@@ -14,6 +14,7 @@
 #include "base/containers/adapters.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
+#include "base/logging.h"
 #include "base/notreached.h"
 #include "base/observer_list.h"
 #include "base/strings/utf_string_conversions.h"
@@ -1037,6 +1038,7 @@ void Widget::Show() {
   ui::mojom::WindowShowState preferred_show_state =
       CanActivate() ? ui::mojom::WindowShowState::kNormal
                     : ui::mojom::WindowShowState::kInactive;
+  auto weak_this = GetWeakPtr();
   if (non_client_view_) {
     // While initializing, the kiosk mode will go to full screen before the
     // widget gets shown. In that case we stay in full screen mode, regardless
@@ -1048,12 +1050,20 @@ void Widget::Show() {
     } else {
       native_widget_->Show(saved_show_state_, gfx::Rect());
     }
+    if (!weak_this) {
+      LOG(ERROR) << "Widget destroyed during Show() with a non-client view.";
+      return;
+    }
     // |saved_show_state_| only applies the first time the window is shown.
     // If we don't reset the value the window may be shown maximized every time
     // it is subsequently shown after being hidden.
     saved_show_state_ = preferred_show_state;
   } else {
     native_widget_->Show(preferred_show_state, gfx::Rect());
+    if (!weak_this) {
+      LOG(ERROR) << "Widget destroyed during Show() without a non-client view.";
+      return;
+    }
   }
 
   HandleShowRequested();
@@ -1063,7 +1073,14 @@ void Widget::Hide() {
   if (!native_widget_) {
     return;
   }
+  auto weak_this = GetWeakPtr();
   native_widget_->Hide();
+  // Visibility change observers may destroy this widget during Hide(), e.g.
+  // when hiding a window re-entrantly hides and destroys this widget. See
+  // crbug.com/564588980.
+  if (!weak_this) {
+    return;
+  }
   internal::AnyWidgetObserverSingleton::GetInstance()->OnAnyWidgetHidden(this);
 }
 
@@ -1071,6 +1088,7 @@ void Widget::ShowInactive() {
   if (!native_widget_) {
     return;
   }
+  auto weak_this = GetWeakPtr();
   // If this gets called with saved_show_state_ ==
   // ui::mojom::WindowShowState::kMaximized, call SetBounds()with the restored
   // bounds to set the correct size. This normally should not happen, but if it
@@ -1078,9 +1096,17 @@ void Widget::ShowInactive() {
   if (saved_show_state_ == ui::mojom::WindowShowState::kMaximized &&
       !initial_restored_bounds_.IsEmpty()) {
     SetBounds(initial_restored_bounds_);
+    if (!weak_this) {
+      LOG(ERROR) << "Widget destroyed during ShowInactive() SetBounds().";
+      return;
+    }
     saved_show_state_ = ui::mojom::WindowShowState::kNormal;
   }
   native_widget_->Show(ui::mojom::WindowShowState::kInactive, gfx::Rect());
+  if (!weak_this) {
+    LOG(ERROR) << "Widget destroyed during ShowInactive() native Show().";
+    return;
+  }
 
   HandleShowRequested();
 }

@@ -7,7 +7,6 @@
 #include "base/check.h"
 #include "base/notreached.h"
 #include "base/types/cxx23_to_underlying.h"
-#include "arkweb/build/features/features.h"
 
 #if BUILDFLAG(ARKWEB_CRASHPAD)
 #include "base/logging.h"
@@ -28,7 +27,15 @@ bool QueryCancellationTraitsForNonCancellables(
 }  // namespace
 
 void BindStateBaseRefCountTraits::Destruct(const BindStateBase* bind_state) {
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+  using DtorPtr = decltype(BindStateBase::destructor_);
+  auto authed = reinterpret_cast<DtorPtr>(
+      AuthInvokeFunc(reinterpret_cast<uintptr_t>(bind_state->destructor_),
+                     &bind_state->destructor_));
+  authed(bind_state);
+#else
   bind_state->destructor_(bind_state);
+#endif
 }
 
 BindStateBase::BindStateBase(InvokeFuncStorage polymorphic_invoke,
@@ -43,7 +50,21 @@ BindStateBase::BindStateBase(
     QueryCancellationTraitsPtr query_cancellation_traits)
     : polymorphic_invoke_(polymorphic_invoke),
       destructor_(destructor),
-      query_cancellation_traits_(query_cancellation_traits) {}
+      query_cancellation_traits_(query_cancellation_traits) {
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+  // Re-sign each field in place. The field address is stable for the object's
+  // lifetime (BindStateBase is heap-allocated and never relocated).
+  polymorphic_invoke_ = reinterpret_cast<InvokeFuncStorage>(PacInvokeFunc(
+      reinterpret_cast<uintptr_t>(polymorphic_invoke_),
+      &polymorphic_invoke_));
+  destructor_ = reinterpret_cast<DestructorPtr>(PacInvokeFunc(
+      reinterpret_cast<uintptr_t>(destructor_), &destructor_));
+  query_cancellation_traits_ =
+      reinterpret_cast<QueryCancellationTraitsPtr>(PacInvokeFunc(
+          reinterpret_cast<uintptr_t>(query_cancellation_traits_),
+          &query_cancellation_traits_));
+#endif
+}
 
 BindStateHolder& BindStateHolder::operator=(BindStateHolder&&) noexcept =
     default;

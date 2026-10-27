@@ -15,7 +15,9 @@
 #include "base/compiler_specific.h"
 #include "base/functional/callback_forward.h"
 #include "base/memory/ref_counted.h"
-
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+#include "arkweb/chromium_ext/base/functional/pac_invoke_func.h"
+#endif
 namespace base {
 
 struct FakeBindState;
@@ -92,12 +94,28 @@ class BASE_EXPORT BindStateBase
   friend struct ::base::FakeBindState;
 
   bool IsCancelled() const {
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    using QueryPtr = decltype(query_cancellation_traits_);
+    auto authed = reinterpret_cast<QueryPtr>(
+        AuthInvokeFunc(reinterpret_cast<uintptr_t>(query_cancellation_traits_),
+                       &query_cancellation_traits_));
+    return authed(this, CancellationQueryMode::kIsCancelled);
+#else
     return query_cancellation_traits_(this,
                                       CancellationQueryMode::kIsCancelled);
+#endif
   }
 
   bool MaybeValid() const {
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    using QueryPtr = decltype(query_cancellation_traits_);
+    auto authed = reinterpret_cast<QueryPtr>(
+        AuthInvokeFunc(reinterpret_cast<uintptr_t>(query_cancellation_traits_),
+                       &query_cancellation_traits_));
+    return authed(this, CancellationQueryMode::kMaybeValid);
+#else
     return query_cancellation_traits_(this, CancellationQueryMode::kMaybeValid);
+#endif
   }
 
   // In C++, it is safe to cast function pointers to function pointers of
@@ -151,7 +169,13 @@ class BASE_EXPORT TRIVIAL_ABI BindStateHolder {
   const scoped_refptr<BindStateBase>& bind_state() const { return bind_state_; }
 
   InvokeFuncStorage polymorphic_invoke() const {
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    return reinterpret_cast<InvokeFuncStorage>(AuthInvokeFunc(
+        reinterpret_cast<uintptr_t>(bind_state_->polymorphic_invoke_),
+        &bind_state_->polymorphic_invoke_));
+#else
     return bind_state_->polymorphic_invoke_;
+#endif
   }
 
  private:

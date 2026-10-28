@@ -20,15 +20,21 @@
 #include "build/build_config.h"
 #include "components/soda/soda_util.h"
 #include "content/browser/browser_main_loop.h"
+#include "content/browser/permissions/permission_util.h"
 #include "content/browser/renderer_host/media/media_stream_manager.h"
 #include "content/browser/renderer_host/media/media_stream_ui_proxy.h"
 #include "content/browser/speech/network_speech_recognition_engine_impl.h"
 #include "content/browser/speech/speech_recognizer_impl.h"
 #include "content/browser/web_contents/web_contents_impl.h"
+#include "content/public/browser/browser_context.h"
 #include "content/public/browser/browser_task_traits.h"
 #include "content/public/browser/browser_thread.h"
 #include "content/public/browser/content_browser_client.h"
 #include "content/public/browser/document_user_data.h"
+#include "content/public/browser/global_routing_id.h"
+#include "content/public/browser/permission_controller.h"
+#include "content/public/browser/permission_descriptor_util.h"
+#include "content/public/browser/permission_result.h"
 #include "content/public/browser/render_frame_host.h"
 #include "content/public/browser/speech_recognition_audio_forwarder_config.h"
 #include "content/public/browser/speech_recognition_event_listener.h"
@@ -47,6 +53,8 @@
 #include "media/mojo/mojom/speech_recognizer.mojom.h"
 #include "mojo/public/cpp/bindings/pending_receiver.h"
 #include "mojo/public/cpp/bindings/self_owned_receiver.h"
+#include "third_party/blink/public/common/permissions/permission_utils.h"
+#include "third_party/blink/public/mojom/permissions/permission_status.mojom.h"
 #include "url/gurl.h"
 #include "url/origin.h"
 
@@ -89,13 +97,19 @@ class FrameSessionTracker
  public:
   using FrameDeletedCallback =
       base::RepeatingCallback<void(int /* session_id */)>;
+  using PermissionRevokedCallback =
+      base::RepeatingCallback<void(int /* session_id */)>;
 
   ~FrameSessionTracker() override {
-    DCHECK_CURRENTLY_ON(BrowserThread::UI);
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
 
-    for (auto session : sessions_) {
-      GetIOThreadTaskRunner({})->PostTask(
-          FROM_HERE, base::BindOnce(frame_deleted_callback_, session));
+    UnsubscribeFromPermissionController();
+
+    if (frame_deleted_callback_) {
+      for (auto session : sessions_) {
+        GetIOThreadTaskRunner({})->PostTask(
+            FROM_HERE, base::BindOnce(frame_deleted_callback_, session));
+      }
     }
   }
 
@@ -110,27 +124,35 @@ class FrameSessionTracker
         static_cast<WebContentsImpl*>(web_contents());
     if (!web_contents_impl || web_contents_impl->GetPageVisibilityState() !=
                                   PageVisibilityState::kVisible) {
-      for (int session : sessions_) {
-        GetIOThreadTaskRunner({})->PostTask(
-            FROM_HERE, base::BindOnce(frame_deleted_callback_, session));
+      UnsubscribeFromPermissionController();
+      if (frame_deleted_callback_) {
+        for (int session : sessions_) {
+          GetIOThreadTaskRunner({})->PostTask(
+              FROM_HERE, base::BindOnce(frame_deleted_callback_, session));
+        }
       }
       sessions_.clear();
+      mic_sessions_.clear();
     }
 #else
     (void)visibility;  // Suppress unused parameter warning
 #endif
   }
 
-  static void CreateObserverForSession(int render_process_id,
-                                       int render_frame_id,
-                                       int session_id,
-                                       FrameDeletedCallback callback) {
-    DCHECK_CURRENTLY_ON(BrowserThread::UI);
+  static void CreateObserverForSession(
+      GlobalRenderFrameHostId global_id,
+      int session_id,
+      bool use_microphone,
+      FrameDeletedCallback frame_deleted_callback,
+      PermissionRevokedCallback permission_revoked_callback) {
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
 
-    RenderFrameHost* render_frame_host =
-        RenderFrameHost::FromID(render_process_id, render_frame_id);
-    if (!render_frame_host)
+    RenderFrameHost* render_frame_host = RenderFrameHost::FromID(global_id);
+    if (!render_frame_host) {
+      GetIOThreadTaskRunner({})->PostTask(
+          FROM_HERE, base::BindOnce(frame_deleted_callback, session_id));
       return;
+    }
 
 #if BUILDFLAG(IS_ANDROID)
     // On Android, background speech recognition is not permitted. (Desktop
@@ -139,8 +161,8 @@ class FrameSessionTracker
         content::WebContents::FromRenderFrameHost(render_frame_host));
     if (!web_contents || web_contents->GetPageVisibilityState() !=
                              PageVisibilityState::kVisible) {
-      GetIOThreadTaskRunner({})->PostTask(FROM_HERE,
-                                          base::BindOnce(callback, session_id));
+      GetIOThreadTaskRunner({})->PostTask(
+          FROM_HERE, base::BindOnce(frame_deleted_callback, session_id));
       return;
     }
 #endif
@@ -150,24 +172,39 @@ class FrameSessionTracker
 
     // This will clobber any previously set callback but it will always
     // be the same binding.
-    tracker->SetCallback(std::move(callback));
-    tracker->AddSession(session_id);
+    tracker->SetCallbacks(std::move(frame_deleted_callback),
+                          std::move(permission_revoked_callback));
+    tracker->AddSession(session_id, use_microphone);
   }
 
-  static void RemoveObserverForSession(int render_process_id,
-                                       int render_frame_id,
+  static void RemoveObserverForSession(GlobalRenderFrameHostId global_id,
                                        int session_id) {
-    DCHECK_CURRENTLY_ON(BrowserThread::UI);
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
 
-    RenderFrameHost* render_frame_host =
-        RenderFrameHost::FromID(render_process_id, render_frame_id);
-    if (!render_frame_host)
+    RenderFrameHost* render_frame_host = RenderFrameHost::FromID(global_id);
+    if (!render_frame_host) {
       return;
+    }
 
     FrameSessionTracker* tracker = GetForCurrentDocument(render_frame_host);
-    if (!tracker)
+    if (!tracker) {
       return;
+    }
     tracker->RemoveSession(session_id);
+  }
+
+  static int GetSessionCountForTesting(  // IN-TEST
+      GlobalRenderFrameHostId global_id) {
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
+    RenderFrameHost* render_frame_host = RenderFrameHost::FromID(global_id);
+    if (!render_frame_host) {
+      return 0;
+    }
+    FrameSessionTracker* tracker = GetForCurrentDocument(render_frame_host);
+    if (!tracker) {
+      return 0;
+    }
+    return tracker->sessions_.size();
   }
 
  private:
@@ -178,16 +215,90 @@ class FrameSessionTracker
   friend class content::DocumentUserData<FrameSessionTracker>;
   DOCUMENT_USER_DATA_KEY_DECL();
 
-  void AddSession(int session_id) { sessions_.insert(session_id); }
+  void AddSession(int session_id, bool use_microphone) {
+    sessions_.insert(session_id);
+    if (use_microphone) {
+      mic_sessions_.insert(session_id);
+      SubscribeToPermissionControllerIfNeeded();
+    }
+  }
 
-  void RemoveSession(int session_id) { sessions_.erase(session_id); }
+  void RemoveSession(int session_id) {
+    sessions_.erase(session_id);
+    mic_sessions_.erase(session_id);
+    UnsubscribeFromPermissionControllerIfNeeded();
+  }
 
-  void SetCallback(FrameDeletedCallback callback) {
-    frame_deleted_callback_ = std::move(callback);
+  void SetCallbacks(FrameDeletedCallback frame_deleted_callback,
+                    PermissionRevokedCallback permission_revoked_callback) {
+    frame_deleted_callback_ = std::move(frame_deleted_callback);
+    permission_revoked_callback_ = std::move(permission_revoked_callback);
+  }
+
+  void SubscribeToPermissionControllerIfNeeded() {
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
+    if (mic_sessions_.empty() || !subscription_id_.is_null()) {
+      return;
+    }
+    PermissionController* controller =
+        render_frame_host().GetBrowserContext()->GetPermissionController();
+    if (!controller) {
+      return;
+    }
+    subscription_id_ = controller->SubscribeToPermissionResultChange(
+        PermissionDescriptorUtil::CreatePermissionDescriptorForPermissionType(
+            blink::PermissionType::AUDIO_CAPTURE),
+        /*render_process_host=*/nullptr, &render_frame_host(),
+        PermissionUtil::GetLastCommittedOriginAsURL(&render_frame_host()),
+        /*should_include_device_status=*/false,
+        base::BindRepeating(&FrameSessionTracker::OnPermissionChanged,
+                            weak_ptr_factory_.GetWeakPtr()));
+  }
+
+  void UnsubscribeFromPermissionControllerIfNeeded() {
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
+    if (mic_sessions_.empty()) {
+      UnsubscribeFromPermissionController();
+    }
+  }
+
+  void UnsubscribeFromPermissionController() {
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
+    if (subscription_id_.is_null()) {
+      return;
+    }
+    PermissionController* controller =
+        render_frame_host().GetBrowserContext()->GetPermissionController();
+    if (controller) {
+      controller->UnsubscribeFromPermissionResultChange(subscription_id_);
+    }
+    subscription_id_ = PermissionController::SubscriptionId();
+  }
+
+  void OnPermissionChanged(PermissionResult permission_result) {
+    CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M159);
+    if (permission_result.status == blink::mojom::PermissionStatus::GRANTED) {
+      return;
+    }
+
+    std::set<int> mic_sessions_to_abort = std::exchange(mic_sessions_, {});
+    UnsubscribeFromPermissionController();
+
+    for (int session_id : mic_sessions_to_abort) {
+      if (permission_revoked_callback_) {
+        GetIOThreadTaskRunner({})->PostTask(
+            FROM_HERE,
+            base::BindOnce(permission_revoked_callback_, session_id));
+      }
+    }
   }
 
   FrameDeletedCallback frame_deleted_callback_;
+  PermissionRevokedCallback permission_revoked_callback_;
   std::set<int> sessions_;
+  std::set<int> mic_sessions_;
+  PermissionController::SubscriptionId subscription_id_;
+  base::WeakPtrFactory<FrameSessionTracker> weak_ptr_factory_{this};
 };
 
 DOCUMENT_USER_DATA_KEY_IMPL(FrameSessionTracker);
@@ -250,6 +361,11 @@ int SpeechRecognitionManagerImpl::CreateSession(
       /*can_render_frame_use_on_device=*/
       false);  // On-device speech recognition may only be used if the callsite
                // explicitly checks if the render frame is permitted to use it.
+}
+
+int SpeechRecognitionManagerImpl::GetSessionTrackerCountForTesting(
+    GlobalRenderFrameHostId global_id) {
+  return FrameSessionTracker::GetSessionCountForTesting(global_id);
 }
 
 void SpeechRecognitionManagerImpl::StartSession(int session_id) {
@@ -367,8 +483,9 @@ void SpeechRecognitionManagerImpl::AbortSession(int session_id) {
   GetUIThreadTaskRunner({})->PostTask(
       FROM_HERE,
       base::BindOnce(&FrameSessionTracker::RemoveObserverForSession,
-                     iter->second->config.initial_context.render_process_id,
-                     iter->second->config.initial_context.render_frame_id,
+                     GlobalRenderFrameHostId(
+                         iter->second->config.initial_context.render_process_id,
+                         iter->second->config.initial_context.render_frame_id),
                      session_id));
 
   AbortSessionImpl(session_id);
@@ -394,6 +511,29 @@ void SpeechRecognitionManagerImpl::AbortSessionImpl(int session_id) {
                      weak_factory_.GetWeakPtr(), session_id, EVENT_ABORT));
 }
 
+void SpeechRecognitionManagerImpl::AbortSessionForPermissionRevocation(
+    int session_id) {
+  CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M159);
+
+  auto iter = sessions_.find(session_id);
+  if (iter == sessions_.end()) {
+    return;
+  }
+
+  if (iter->second->abort_requested) {
+    return;
+  }
+
+  if (iter->second->use_microphone) {
+    OnRecognitionError(
+        session_id, media::mojom::SpeechRecognitionError(
+                        media::mojom::SpeechRecognitionErrorCode::kNotAllowed,
+                        media::mojom::SpeechAudioErrorDetails::kNone));
+  }
+
+  AbortSession(session_id);
+}
+
 void SpeechRecognitionManagerImpl::StopAudioCaptureForSession(int session_id) {
   DCHECK_CURRENTLY_ON(BrowserThread::IO);
 
@@ -404,8 +544,9 @@ void SpeechRecognitionManagerImpl::StopAudioCaptureForSession(int session_id) {
   GetUIThreadTaskRunner({})->PostTask(
       FROM_HERE,
       base::BindOnce(&FrameSessionTracker::RemoveObserverForSession,
-                     iter->second->config.initial_context.render_process_id,
-                     iter->second->config.initial_context.render_frame_id,
+                     GlobalRenderFrameHostId(
+                         iter->second->config.initial_context.render_process_id,
+                         iter->second->config.initial_context.render_frame_id),
                      session_id));
 
   iter->second->ui.reset();
@@ -446,9 +587,11 @@ void SpeechRecognitionManagerImpl::OnRecognitionStart(int session_id) {
   if (iter->second->ui) {
     // Notify the UI that the devices are being used.
     iter->second->ui->OnStarted(
-        base::OnceClosure(), MediaStreamUI::SourceCallback(),
-        MediaStreamUIProxy::WindowIdCallback(), /*label=*/std::string(),
-        /*screen_capture_ids=*/{}, MediaStreamUI::StateChangeCallback());
+        base::BindOnce(&SpeechRecognitionManagerImpl::AbortSession,
+                       weak_factory_.GetWeakPtr(), session_id),
+        MediaStreamUI::SourceCallback(), MediaStreamUIProxy::WindowIdCallback(),
+        /*label=*/std::string(),
+        /*screen_share_ids=*/{}, MediaStreamUI::StateChangeCallback());
   }
 
   if (SpeechRecognitionEventListener* delegate_listener = GetDelegateListener())
@@ -524,6 +667,12 @@ void SpeechRecognitionManagerImpl::OnRecognitionError(
   DCHECK_CURRENTLY_ON(BrowserThread::IO);
   if (!SessionExists(session_id))
     return;
+
+  Session* session = GetSession(session_id);
+  if (session->has_error) {
+    return;
+  }
+  session->has_error = true;
 
   if (SpeechRecognitionEventListener* delegate_listener = GetDelegateListener())
     delegate_listener->OnRecognitionError(session_id, error);
@@ -742,16 +891,21 @@ int SpeechRecognitionManagerImpl::CreateSession(
   session->recognizer = new SpeechRecognizerImplAndroid(this, session_id);
 #endif  //! BUILDFLAG(IS_ANDROID)
 
+  const bool use_microphone = session->use_microphone;
   sessions_[session_id] = std::move(session);
 
   GetUIThreadTaskRunner({})->PostTask(
       FROM_HERE,
       base::BindOnce(
           &FrameSessionTracker::CreateObserverForSession,
-          config.initial_context.render_process_id,
-          config.initial_context.render_frame_id, session_id,
+          GlobalRenderFrameHostId(config.initial_context.render_process_id,
+                                  config.initial_context.render_frame_id),
+          session_id, use_microphone,
           base::BindRepeating(&SpeechRecognitionManagerImpl::AbortSessionImpl,
-                              weak_factory_.GetWeakPtr())));
+                              weak_factory_.GetWeakPtr()),
+          base::BindRepeating(
+              &SpeechRecognitionManagerImpl::AbortSessionForPermissionRevocation,
+              weak_factory_.GetWeakPtr())));
 
   return session_id;
 }
@@ -1003,10 +1157,8 @@ SpeechRecognitionManagerImpl::GetSessionConfig(int session_id) {
   return GetSession(session_id)->config;
 }
 
-SpeechRecognitionManagerImpl::Session::Session()
-    : id(kSessionIDInvalid), abort_requested(false) {}
+SpeechRecognitionManagerImpl::Session::Session() = default;
 
-SpeechRecognitionManagerImpl::Session::~Session() {
-}
+SpeechRecognitionManagerImpl::Session::~Session() = default;
 
 }  // namespace content

@@ -13,6 +13,7 @@
 #include "base/files/file_path.h"
 #include "base/files/safe_base_name.h"
 #include "base/functional/bind.h"
+#include "base/logging.h"
 #include "base/path_service.h"
 #include "base/strings/strcat.h"
 #include "base/strings/utf_string_conversions.h"
@@ -359,7 +360,10 @@ FileSystemAccessHandleBase::GetRenamePermission(
   }
 
   // 1. Check write permission to the target file.
-  CHECK_NE(url().type(), storage::FileSystemType::kFileSystemTypeTemporary);
+  if (url().type() == storage::FileSystemType::kFileSystemTypeTemporary) {
+    LOG(ERROR) << "FileSystemAccess rename: unexpected OPFS source.";
+    return RenamePermission::kDeny;
+  }
   SharedHandleState destination_shared_handle_state =
       manager()->GetSharedHandleStateForNonSandboxedPath(
           content::PathInfo(destination_url.virtual_path(), new_entry_name),
@@ -426,7 +430,10 @@ FileSystemAccessHandleBase::GetRenamePermission(
   } else {
     // Flag on with `kOnlyHomedir` true, but the destination is not in the
     // homedir. Allow gesture bypass.
-    CHECK(features::kOnlyInHomedir.Get());
+    if (!features::kOnlyInHomedir.Get()) {
+      LOG(ERROR) << "FileSystemAccess rename: invalid home-only fallback.";
+      return RenamePermission::kDeny;
+    }
     if (!has_transient_user_activation) {
       return RenamePermission::kDeny;
     } else {

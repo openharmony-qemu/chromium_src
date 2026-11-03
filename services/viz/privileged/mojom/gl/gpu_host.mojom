@@ -142,4 +142,10 @@ interface GpuHost {
   // report dynamic frame loss data from gpu process to browser process
   [EnableIf=arkweb_report_loss_frame]
   ReportDynamicFrameLoss(DynamicFrameDropData data);
+
+  // GPU-side hw video resources of a torn-down hw decoder were
+  // fully released. PIP overlay binds on a decoder-owned window 
+  // are ordered after this event to avoid racing the teardown.
+  [EnableIf=arkweb_pip]
+  HwVideoGpuResourcesReleased();
 };

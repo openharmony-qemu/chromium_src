@@ -7,9 +7,15 @@
 #include <utility>
 
 #include "base/functional/callback_helpers.h"
+#if BUILDFLAG(ARKWEB_PIP)
+#include "base/logging.h"
+#endif
 #include "content/browser/picture_in_picture/picture_in_picture_service_impl.h"
 #include "content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.h"
 #include "content/browser/web_contents/web_contents_impl.h"
+#if BUILDFLAG(ARKWEB_PIP)
+#include "arkweb/chromium_ext/content/browser/picture_in_picture/picture_in_picture_session_for_include.cc"
+#endif
 
 namespace content {
 
@@ -92,6 +98,9 @@ PictureInPictureSession::GetMediaPlayerRemote() {
 }
 
 void PictureInPictureSession::Disconnect() {
+#if BUILDFLAG(ARKWEB_PIP)
+  LOG(INFO) << "[ArkWeb PIP] session Disconnect (media player remote error)";
+#endif
   // |is_stopping_| shouldn't be true for the implementation in //chrome but if
   // the WebContentsDelegate's Picture-in-Picture calls are empty, it's possible
   // for `Disconnect()` to be called even after `StopInternal()` as the

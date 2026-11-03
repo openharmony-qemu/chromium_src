@@ -11,6 +11,7 @@
 #include <optional>
 #include <vector>
 
+#include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/task/sequenced_task_runner.h"
 #include "base/time/default_tick_clock.h"
@@ -138,7 +139,8 @@ class MojoRenderer : public Renderer, public mojom::RendererClient {
   void CancelPendingCallbacks();
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-  void OnRequestVideoSurfaceDone(int32_t surface_id);
+  void OnRequestVideoSurfaceDone(int32_t surface_id,
+                                 base::OnceClosure done_cb);
   void OnInitializedExt();
 #endif // ARKWEB_VIDEO_ASSISTANT
 

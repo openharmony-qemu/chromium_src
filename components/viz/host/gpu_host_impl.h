@@ -274,6 +274,12 @@ class VIZ_HOST_EXPORT GpuHostImpl : public mojom::GpuHost,
   void InitInvisibleThrottle(int strategy, int timeout, int ratio);
 #endif
 
+#if BUILDFLAG(ARKWEB_PIP)
+  // GPU hw video resources released; fans out to pip controllers
+  // via HwVideoReleaseObserverRegistry.
+  void HwVideoGpuResourcesReleased() override;
+#endif
+
 #if BUILDFLAG(ARKWEB_D_VSYNC)
   void SetIsFling(bool is_fling_enabled);
 #endif

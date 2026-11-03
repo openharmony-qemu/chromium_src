@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <utility>
 #include "content/browser/media/session/media_session_controller.h"
 
 #include <memory>
@@ -187,7 +188,11 @@ class TestMediaPlayer : public media::mojom::MediaPlayer {
 
   void SetVideoSurface(int32_t widget_id) override {}
 
-  void PipEnable(bool enable) override {}
+  void PipEnable(bool enable, PipEnableCallback callback) override {
+    if (callback) {
+      std::move(callback).Run();
+    }
+  }
 
   void PipDown(bool enable) override {}
 

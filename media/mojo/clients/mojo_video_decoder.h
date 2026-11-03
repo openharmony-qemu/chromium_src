@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "base/containers/lru_cache.h"
+#include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
@@ -73,6 +74,7 @@ class MojoVideoDecoder final : public VideoDecoder,
   int GetMaxDecodeRequests() const final;
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
   void SetVideoSurface(int32_t widget_id) final;
+  void SetVideoSurface(int32_t widget_id, base::OnceClosure done_cb) final;
   void SetPreciseSeekTarget(int64_t target_timestamp) final;
 #endif // ARKWEB_VIDEO_ASSISTANT
 

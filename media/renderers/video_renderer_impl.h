@@ -24,6 +24,7 @@
 #include "media/base/frame_rate_estimator.h"
 #include "media/base/limits.h"
 #include "media/base/media_log.h"
+#include "base/functional/callback.h"
 #include "media/base/pipeline_status.h"
 #include "media/base/tuneable.h"
 #include "media/base/video_decoder.h"
@@ -239,7 +240,7 @@ class MEDIA_EXPORT VideoRendererImpl
   void PaintFirstFrame_Locked();
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-  void OnRequestVideoSurfaceDone(int surface_id);
+  void OnRequestVideoSurfaceDone(int surface_id, base::OnceClosure done_cb);
 #endif // ARKWEB_VIDEO_ASSISTANT
 
   scoped_refptr<base::SequencedTaskRunner> task_runner_;

@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "cc/layers/layer.h"
 #include "media/mojo/mojom/media_player.mojom-blink.h"
 #include "mojo/public/cpp/bindings/pending_associated_remote.h"
@@ -59,6 +60,15 @@ class VideoWakeLockPictureInPictureSession final
               bool show_play_pause_button) override {}
   void UpdateMediaPosition(
       media_session::mojom::blink::MediaPositionPtr) override {}
+#if BUILDFLAG(ARKWEB_PIP)
+  void UpdateForArkWeb(
+      uint32_t,
+      mojo::PendingAssociatedRemote<media::mojom::blink::MediaPlayer>,
+      const viz::SurfaceId&,
+      const gfx::Size&,
+      bool,
+      mojom::blink::PipVideoOutputMode) override {}
+#endif
 
  private:
   mojo::Receiver<mojom::blink::PictureInPictureSession> receiver_;
@@ -93,6 +103,25 @@ class VideoWakeLockPictureInPictureService final
 
     std::move(callback).Run(std::move(session_remote), gfx::Size());
   }
+
+#if BUILDFLAG(ARKWEB_PIP)
+  void StartSessionForArkWeb(
+      uint32_t player_id,
+      mojo::PendingAssociatedRemote<media::mojom::blink::MediaPlayer>
+          player_remote,
+      const viz::SurfaceId& surface_id,
+      const gfx::Size& natural_size,
+      bool show_play_pause_button,
+      mojo::PendingRemote<mojom::blink::PictureInPictureSessionObserver>
+          session_observer,
+      const gfx::Rect& source_bounds,
+      mojom::blink::PipVideoOutputMode /*output_mode*/,
+      StartSessionForArkWebCallback callback) override {
+    StartSession(player_id, std::move(player_remote), surface_id, natural_size,
+                 show_play_pause_button, std::move(session_observer),
+                 source_bounds, std::move(callback));
+  }
+#endif
 
  private:
   mojo::Receiver<mojom::blink::PictureInPictureService> receiver_;

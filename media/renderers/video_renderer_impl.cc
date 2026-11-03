@@ -1141,9 +1141,10 @@ void VideoRendererImpl::PaintFirstFrame_Locked() {
 }
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-void VideoRendererImpl::OnRequestVideoSurfaceDone(int surface_id) {
+void VideoRendererImpl::OnRequestVideoSurfaceDone(int surface_id,
+                                                  base::OnceClosure done_cb) {
   LOG(INFO) << "OnRequestVideoSurfaceDone(" << surface_id << ")";
-  video_decoder_stream_->SetVideoSurface(surface_id);
+  video_decoder_stream_->SetVideoSurface(surface_id, std::move(done_cb));
 }
 #endif // ARKWEB_VIDEO_ASSISTANT
 

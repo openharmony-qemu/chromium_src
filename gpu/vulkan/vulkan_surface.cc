@@ -252,6 +252,17 @@ void VulkanSurface::Finish() {
 
 bool VulkanSurface::Reshape(const gfx::Size& size,
                             gfx::OverlayTransform transform) {
+#if BUILDFLAG(ARKWEB_PIP)
+  if (size.width() <= 2 && size.height() <= 2 && swap_chain_) {
+// Ignore teardown-time 2x2 resize requests (PIP close): the OH native window may be gone,
+// recreating the swapchain would trigger VK_ERROR_SURFACE_LOST_KHR and GPU process restart.
+// PIP surfaces are never this small (min 320x180), so keep the existing swapchain.
+    LOG(WARNING) << "[ArkWeb PIP] skip tiny reshape widget="
+                 << accelerated_widget_ << " size=" << size.ToString()
+                 << " keep=" << image_size_.ToString();
+    return true;
+  }
+#endif  // BUILDFLAG(ARKWEB_PIP)
   return CreateSwapChain(size, transform);
 }
 

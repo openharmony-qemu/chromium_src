@@ -68,7 +68,8 @@ class MEDIA_MOJO_EXPORT MojoVideoDecoderService final
   void OnOverlayInfoChanged(const OverlayInfo& overlay_info) final;
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-  void SetVideoSurface(int32_t widget_id) final;
+  void SetVideoSurface(int32_t widget_id,
+                       SetVideoSurfaceCallback callback) final;
   void SetPreciseSeekTarget(int64_t target_timestamp) final;
 #endif // ARKWEB_VIDEO_ASSISTANT
 #if BUILDFLAG(ARKWEB_PIP)

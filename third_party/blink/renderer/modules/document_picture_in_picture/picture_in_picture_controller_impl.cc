@@ -197,6 +197,24 @@ void PictureInPictureControllerImpl::EnterPictureInPicture(
     video_bounds = video_element->BoundsInWidget();
   }
 
+#if BUILDFLAG(ARKWEB_PIP)
+  // Pick decoder-surface path for hardware decode, compositor path otherwise.
+  mojom::blink::PipVideoOutputMode output_mode =
+      mojom::blink::PipVideoOutputMode::kCompositorSurface;
+  if (video_element->GetWebMediaPlayer()->SupportVideoSurface()) {
+    output_mode = mojom::blink::PipVideoOutputMode::kDecoderSurface;
+  }
+  picture_in_picture_service_->StartSessionForArkWeb(
+      video_element->GetWebMediaPlayer()->GetPlayerId(),
+      std::move(media_player_remote),
+      video_element->GetWebMediaPlayer()->GetSurfaceId().value(),
+      video_element->GetWebMediaPlayer()->NaturalSize(),
+      ShouldShowPlayPauseButton(*video_element), std::move(session_observer),
+      video_bounds, output_mode,
+      BindOnce(&PictureInPictureControllerImpl::OnEnteredPictureInPicture,
+               WrapPersistent(this), WrapPersistent(video_element),
+               WrapPersistent(resolver)));
+#else
   picture_in_picture_service_->StartSession(
       video_element->GetWebMediaPlayer()->GetPlayerId(),
       std::move(media_player_remote),
@@ -207,6 +225,7 @@ void PictureInPictureControllerImpl::EnterPictureInPicture(
       BindOnce(&PictureInPictureControllerImpl::OnEnteredPictureInPicture,
                WrapPersistent(this), WrapPersistent(video_element),
                WrapPersistent(resolver)));
+#endif  // BUILDFLAG(ARKWEB_PIP)
 }
 
 void PictureInPictureControllerImpl::OnEnteredPictureInPicture(
@@ -601,12 +620,30 @@ void PictureInPictureControllerImpl::OnPictureInPictureStateChange() {
   picture_in_picture_element_->BindMediaPlayerReceiver(
       media_player_remote.InitWithNewEndpointAndPassReceiver());
 
+#if BUILDFLAG(ARKWEB_PIP)
+  // ArkWeb: re-read the player capability on updates; src= changes can swap
+  // the underlying player (e.g. VP9 software decode to H.264 hardware
+  // decode) and therefore the PIP output mode.
+  mojom::blink::PipVideoOutputMode output_mode =
+      mojom::blink::PipVideoOutputMode::kCompositorSurface;
+  if (picture_in_picture_element_->GetWebMediaPlayer() &&
+      picture_in_picture_element_->GetWebMediaPlayer()->SupportVideoSurface()) {
+    output_mode = mojom::blink::PipVideoOutputMode::kDecoderSurface;
+  }
+  picture_in_picture_session_->UpdateForArkWeb(
+      picture_in_picture_element_->GetWebMediaPlayer()->GetPlayerId(),
+      std::move(media_player_remote),
+      picture_in_picture_element_->GetWebMediaPlayer()->GetSurfaceId().value(),
+      picture_in_picture_element_->GetWebMediaPlayer()->NaturalSize(),
+      ShouldShowPlayPauseButton(*picture_in_picture_element_), output_mode);
+#else
   picture_in_picture_session_->Update(
       picture_in_picture_element_->GetWebMediaPlayer()->GetPlayerId(),
       std::move(media_player_remote),
       picture_in_picture_element_->GetWebMediaPlayer()->GetSurfaceId().value(),
       picture_in_picture_element_->GetWebMediaPlayer()->NaturalSize(),
       ShouldShowPlayPauseButton(*picture_in_picture_element_));
+#endif  // BUILDFLAG(ARKWEB_PIP)
 }
 
 void PictureInPictureControllerImpl::OnMediaPositionStateChanged(

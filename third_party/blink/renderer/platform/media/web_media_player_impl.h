@@ -19,6 +19,7 @@
 #endif
 #include "base/cancelable_callback.h"
 #include "base/compiler_specific.h"
+#include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
@@ -370,6 +371,7 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
 
 #if BUILDFLAG(ARKWEB_PIP)
   void PipEnable(bool enable) override;
+  void PipEnable(bool enable, base::OnceClosure done_cb) override;
 #endif
 #if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
   enum DmaBufferState { kHaveExist, kHaveRecycled };

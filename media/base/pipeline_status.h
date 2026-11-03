@@ -267,7 +267,8 @@ using DestroyTextureCB = base::OnceCallback<void()>;
 #endif
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-using SurfaceCreatedCB = base::RepeatingCallback<void(int)>;
+// the completion closure runs once the decoder has left (or attached to) the surface.
+using SurfaceCreatedCB = base::RepeatingCallback<void(int, base::OnceClosure)>;
 using RequestSurfaceCB =
     base::OnceCallback<void(SurfaceCreatedCB, bool, std::string)>;
 using VideoDecoderChangedCB = base::RepeatingCallback<void(bool, std::string)>;

@@ -496,6 +496,10 @@ void GpuServiceImpl::InitializeWithHostInternal(
                           gpu_feature_info_for_hardware_gpu_, gpu_extra_info_);
   gpu_host_ = mojo::SharedRemote<mojom::GpuHost>(gpu_host.Unbind(), io_runner_);
 
+#if BUILDFLAG(ARKWEB_PIP)
+  ArkWebPipRegisterHwVideoReleaseForwarder(gpu_host_);
+#endif
+
 #if BUILDFLAG(ARKWEB_REPORT_LOSS_FRAME)
   InitFrameLossMonitor();
 #endif

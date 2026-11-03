@@ -178,8 +178,12 @@ interface VideoDecoder {
   // Inform the decoder that new OverlayInfo is available.
   OnOverlayInfoChanged(OverlayInfo overlay_info);
 
+  // ArkWeb: attach/detach the decoder to/from a native surface. The reply is
+  // sent once the decoder has actually left the previous surface, so the
+  // caller can hand the window to another producer without racing the codec's
+  // buffer teardown.
   [EnableIf=arkweb_video_assistant]
-  SetVideoSurface(int32 widget_id);
+  SetVideoSurface(int32 widget_id) => ();
 
   [EnableIf=arkweb_video_assistant]
   SetPreciseSeekTarget(int64 target_timestamp);

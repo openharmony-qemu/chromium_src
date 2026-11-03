@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/moving_window.h"
 #include "base/time/time.h"
+#include "base/functional/callback.h"
 #include "media/base/audio_decoder.h"
 #include "media/base/audio_decoder_config.h"
 #include "media/base/channel_layout.h"
@@ -81,6 +82,13 @@ class MEDIA_EXPORT DecoderStreamTraits<DemuxerStream::AUDIO> {
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
   void SetVideoSurface(DecoderType* decoder, int surface_id) {}
+  void SetVideoSurface(DecoderType* decoder,
+                       int surface_id,
+                       base::OnceClosure done_cb) {
+    if (done_cb) {
+      std::move(done_cb).Run();
+    }
+  }
   void SetPreciseSeekTarget(DecoderType* decoder, int64_t target_timestamp) {}
 #endif // ARKWEB_VIDEO_ASSISTANT
 #if BUILDFLAG(ARKWEB_PIP)
@@ -156,6 +164,9 @@ class MEDIA_EXPORT DecoderStreamTraits<DemuxerStream::VIDEO> {
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
   void SetVideoSurface(DecoderType* decoder, int surface_id);
+  void SetVideoSurface(DecoderType* decoder,
+                       int surface_id,
+                       base::OnceClosure done_cb);
   void SetPreciseSeekTarget(DecoderType* decoder, int64_t target_timestamp);
 #endif // ARKWEB_VIDEO_ASSISTANT
 #if BUILDFLAG(ARKWEB_PIP)

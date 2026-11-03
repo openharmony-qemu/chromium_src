@@ -8,6 +8,8 @@
 #include <map>
 #include <set>
 
+#include "arkweb/build/features/features.h"
+#include "base/time/time.h"
 #include "components/viz/common/surfaces/parent_local_surface_id_allocator.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/media_player_id.h"
@@ -27,6 +29,9 @@ class PictureInPictureSession;
 class WebContents;
 class WebContentsImpl;
 enum class PictureInPictureResult;
+#if BUILDFLAG(ARKWEB_PIP)
+enum class PipNativeWindowBindResult : int;
+#endif  // BUILDFLAG(ARKWEB_PIP)
 
 // VideoPictureInPictureWindowControllerImpl is the corner stone of the video
 // Picture-in-Picture feature in the //content layer. It handles the session
@@ -170,12 +175,38 @@ class CONTENT_EXPORT VideoPictureInPictureWindowControllerImpl
       const gfx::Rect& source_bounds,
       mojo::PendingRemote<blink::mojom::PictureInPictureSession>*
           session_remote,
-      gfx::Size* window_size);
+      gfx::Size* window_size,
+      blink::mojom::PipVideoOutputMode output_mode);
   void CloseExt(bool should_pause_video);
   void OnLeavingPictureInPictureExt(bool should_pause_video);
-  void OnPictureInPictureStateChanged(
-      const MediaPlayerId& id, uint32_t state, int32_t width, int32_t height);
+  void OnPictureInPictureStateChanged(const MediaPlayerId& id,
+                                      uint32_t state,
+                                      int32_t width,
+                                      int32_t height);
   void WebContentsDestroyedExt();
+  PipNativeWindowBindResult BindPipNativeWindowExt(
+      void* native_window,
+      int32_t* session_widget_id);
+  void SetPipOutputModeExt(const MediaPlayerId& player_id,
+                           blink::mojom::PipVideoOutputMode output_mode);
+  blink::mojom::PipVideoOutputMode GetPipOutputModeExt() const;
+  void DetachPipSurfaceExt();
+  void ReassertPipContentGeometryExt(const char* reason);
+  void CachePipNativeWindowExt(void* native_window);
+  void ReleasePipNativeWindowCacheExt();
+  void BindDecoderSurfaceForPipPlayerExt();
+  void ArmDeferredReplaceOverlayBind();
+  void OnPipDecoderSurfaceReleasedExt(const MediaPlayerId& player_id);
+  // Called when the GPU hw video release event fires. Latches
+  // the event when expected and resolves any armed wait.
+  void OnHwVideoGpuReleaseExt();
+  // Resolves an armed hw release wait. |primary_signal| distinguishes the GPU
+  // event (INFO) from liveness fallbacks (WARNING).
+  void ResolveHwReleaseWaitExt(const char* reason, bool primary_signal = false);
+  // Shared deferred overlay bind; never binds on a closing window.
+  void RunDeferredOverlayBind(const char* reason);
+  std::optional<MediaPlayerId> GetActivePipPlayerIdExt();
+  bool IsPipSurfaceWidgetIdExt(int32_t widget_id);
 #endif
 
  protected:
@@ -256,6 +287,12 @@ class CONTENT_EXPORT VideoPictureInPictureWindowControllerImpl
   // The session will be nullptr when there is no active session.
   std::unique_ptr<PictureInPictureSession> active_session_;
 
+#if BUILDFLAG(ARKWEB_PIP)
+  // Prevents PictureInPictureSession::Shutdown() from re-entering CloseExt()
+  // while the current close operation is still unwinding.
+  bool is_closing_ext_ = false;
+#endif
+
   // The media position info as last reported to us by MediaSessionImpl.
   std::optional<media_session::MediaPosition> media_session_media_position_;
 
@@ -281,12 +318,65 @@ class CONTENT_EXPORT VideoPictureInPictureWindowControllerImpl
   std::optional<url::Origin> origin_;
 #if BUILDFLAG(ARKWEB_PIP)
   MediaPlayerId pip_media_player_id_{GlobalRenderFrameHostId{0, 0}, 0};
+
+  // Output mode for the active session as reported by the renderer.
+  blink::mojom::PipVideoOutputMode pip_output_mode_ext_ =
+      blink::mojom::PipVideoOutputMode::kDecoderSurface;
+  // Non-owning raw handle to a system-managed OH native window. Kept as a
+  // raw void* on purpose: raw_ptr<T>/MiraclePtr only protects
+  // PartitionAlloc-managed objects (base/memory/raw_ptr.md excludes
+  // pointers that can only point outside PartitionAlloc), while this object
+  // lives in the window manager's native heap — its lifetime is the native
+  // window refcount held under |pip_session_widget_id_| (see below).
+  // Lifetime pairing: CachePipNativeWindowExt() stores the handle and
+  // registers the reference under the session's tracker id;
+  // ReleasePipNativeWindowCacheExt() removes the tracker id, drops the
+  // reference and clears this handle. After a release the handle must not
+  // be used: consumers resolve the window through |pip_session_widget_id_| instead.
+  void* pip_native_window_cache_ = nullptr;
+  int32_t pip_session_widget_id_ = -1;
+  int32_t last_bound_surface_widget_id_ = -1;
+  bool pip_decoder_bind_pending_ = false;
+
+  // The player whose first (unprobed) decoder-mode update was deferred.
+  // SupportVideoSurface() reports mode 0 before the decoder exists, so the
+  // first update cannot be trusted. The second update is the capability
+  // round: mode 0 triggers 0->0 handover rebind, mode 1 triggers migrate.
+  std::optional<MediaPlayerId> pip_probe_player_;
+
+  bool pip_replace_bind_pending_ = false;
+  // The pending handover is a decoder rebind (decoder -> decoder replace)
+  bool pip_replace_decoder_bind_pending_ = false;
+
+  // Deferred overlay bind awaiting GPU hw release event. Exit states only
+  // clear the wait; other states resolve only for a different player.
+  bool pip_overlay_bind_await_hw_release_ = false;
+  // Player current when the wait was armed; fallback gates compare against it.
+  std::optional<MediaPlayerId> pip_hw_release_wait_player_;
+  // Arm time, printed on resolve to distinguish fallback from missing signal.
+  base::TimeTicks pip_hw_release_arm_time_;
+
+  // A src switch was observed in decoder mode: the previous codec is dying
+  // on the pip window. Armed before the GPU release can fire.
+  bool pip_hw_release_expected_ = false;
+  // Latched when the GPU release fires while expected; lets a late capability
+  // round bind immediately. Reset on each new teardown expectation.
+  bool pip_hw_release_observed_ = false;
+
+  // The player that actually holds the decoder-surface binding.
+  std::optional<MediaPlayerId> pip_decoder_bound_player_id_;
+
 #endif
 
   // Callback to notify the observers about the video PiP window creation event.
   base::OnceClosure on_window_created_notify_observers_callback_;
 
   WEB_CONTENTS_USER_DATA_KEY_DECL();
+
+#if BUILDFLAG(ARKWEB_PIP)
+  base::WeakPtrFactory<VideoPictureInPictureWindowControllerImpl> weak_factory_{
+      this};
+#endif  // BUILDFLAG(ARKWEB_PIP)
 };
 
 }  // namespace content

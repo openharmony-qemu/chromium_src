@@ -84,6 +84,10 @@ class ScopedHardwareBufferHandle;
 #include "ohos_nweb/src/capi/nweb_devtools_message_handler.h"
 #endif // ARKWEB_DEVTOOLS
 
+#if BUILDFLAG(ARKWEB_COLOR_CHOOSER)
+#include "content/public/browser/color_chooser.h"
+#endif
+
 class GURL;
 
 namespace base {
@@ -129,7 +133,7 @@ enum class ProtocolHandlerSecurityLevel;
 namespace content {
 
 class AudioStreamBrokerFactory;
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_APPLE)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_APPLE) || BUILDFLAG(ARKWEB_COLOR_CHOOSER)
 class ColorChooser;
 #endif
 class EyeDropperListener;
@@ -521,11 +525,12 @@ class CONTENT_EXPORT WebContentsDelegate {
   virtual JavaScriptDialogManager* GetJavaScriptDialogManager(
       WebContents* source);
 
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(ARKWEB_COLOR_CHOOSER)
   // Called when color chooser should open. Returns the opened color chooser.
   // Returns nullptr if we failed to open the color chooser. The color chooser
-  // is supported/required for Android or iOS.
-  virtual std::unique_ptr<ColorChooser> OpenColorChooser(
+  // is supported/required for Android, iOS, or when ARKWEB_COLOR_CHOOSER is
+  // enabled.
+  virtual std::unique_ptr<content::ColorChooser> OpenColorChooser(
       WebContents* web_contents,
       SkColor color,
       const std::vector<blink::mojom::ColorSuggestionPtr>& suggestions);

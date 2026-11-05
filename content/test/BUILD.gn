@@ -3210,6 +3210,10 @@ test("content_unittests") {
       "../common/android/cpu_time_metrics_unittest.cc",
       "../common/android/gin_java_bridge_value_unittest.cc",
     ]
+  } else if (arkweb_color_chooser) {
+    sources += [
+      "../browser/web_contents/color_chooser_unittest.cc",
+    ]
   }
 
   if (enable_compute_pressure) {

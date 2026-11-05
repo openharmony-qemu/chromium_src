@@ -179,8 +179,8 @@ class Shell : public WebContentsDelegate, public WebContentsObserver {
                             ) override;
 
   void ActivateContents(WebContents* contents) override;
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
-  std::unique_ptr<ColorChooser> OpenColorChooser(
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(ARKWEB_COLOR_CHOOSER)
+  std::unique_ptr<content::ColorChooser> OpenColorChooser(
       WebContents* web_contents,
       SkColor color,
       const std::vector<blink::mojom::ColorSuggestionPtr>& suggestions)

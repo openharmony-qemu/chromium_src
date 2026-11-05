@@ -4,6 +4,10 @@
 
 #include "third_party/blink/renderer/modules/content_extraction/ai_page_content_agent.h"
 
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/content_extraction/page_context_collection.h"
+#endif
+
 #include "base/containers/adapters.h"
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
@@ -1064,6 +1068,12 @@ mojom::blink::AIPageContentPtr AIPageContentAgent::GetAIPageContentInternal(
     return nullptr;
   }
 
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (options.page_context &&
+      !PreparePageContextFrame(*frame, *options.page_context)) {
+    return nullptr;
+  }
+#endif
   ContentBuilder builder(options);
   return builder.Build(*frame);
 }
@@ -1218,6 +1228,11 @@ void AIPageContentAgent::ContentBuilder::AddMetaData(
 bool AIPageContentAgent::ContentBuilder::IsGenericContainer(
     const LayoutObject& object,
     const mojom::blink::AIPageContentAttributes& attributes) const {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (options_->page_context && IsPageContextSemanticElement(object)) {
+    return true;
+  }
+#endif
   if (object.Style()->GetPosition() == EPosition::kFixed) {
     return true;
   }
@@ -1298,7 +1313,11 @@ bool AIPageContentAgent::ContentBuilder::WalkChildren(
   bool has_visible_content = false;
   for (auto* child = object.SlowFirstChild(); child;
        child = child->NextSibling()) {
-    if (ShouldSkipSubtree(*child)) {
+    if (ShouldSkipSubtree(*child)
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+        && !(options_->page_context && GetPageContextChildFrame(*child))
+#endif
+    ) {
       continue;
     }
 
@@ -1315,7 +1334,13 @@ bool AIPageContentAgent::ContentBuilder::WalkChildren(
     bool child_has_visible_content = false;
     auto child_content_node =
         MaybeGenerateContentNode(*child, child_recursion_data);
-    if (!ShouldSkipDescendants(child_content_node)) {
+    bool skip_descendants = ShouldSkipDescendants(child_content_node);
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+    if (options_->page_context) {
+      skip_descendants = PageContextSkipsDescendants(*child, skip_descendants);
+    }
+#endif
+    if (!skip_descendants) {
       if (child_content_node) {
         child_recursion_data.stack_depth++;
       }
@@ -1338,7 +1363,11 @@ bool AIPageContentAgent::ContentBuilder::WalkChildren(
 }
 
 void AIPageContentAgent::ContentBuilder::ProcessIframe(
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+    const LayoutEmbeddedContent& object,
+#else
     const LayoutIFrame& object,
+#endif
     mojom::blink::AIPageContentNode& content_node,
     const RecursionData& recursion_data) {
   CHECK(IsVisible(object));
@@ -1357,6 +1386,17 @@ void AIPageContentAgent::ContentBuilder::ProcessIframe(
   if (!local_frame) {
     return;
   }
+
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (options_->page_context &&
+      !PreparePageContextFrame(*local_frame, *options_->page_context)) {
+    content_node.content_attributes->iframe_data->content =
+        mojom::blink::AIPageContentIframeContent::NewRedactedFrameMetadata(
+            mojom::blink::RedactedFrameMetadata::New(
+                mojom::blink::RedactedFrameMetadata::Reason::kCrossOrigin));
+    return;
+  }
+#endif
 
   if (options_->include_same_site_only && !frame.IsOutermostMainFrame()) {
     const SecurityOrigin* frame_origin =
@@ -1426,7 +1466,15 @@ AIPageContentAgent::ContentBuilder::MaybeGenerateContentNode(
   // Set the attribute type and add any special attributes if the attribute type
   // requires it.
   auto* element = DynamicTo<HTMLElement>(object.GetNode());
-  if (const auto* iframe = GetIFrame(object)) {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  const LayoutEmbeddedContent* iframe = GetIFrame(object);
+  if (options_->page_context) {
+    iframe = GetPageContextChildFrame(object);
+  }
+#else
+  const auto* iframe = GetIFrame(object);
+#endif
+  if (iframe) {
     // If the `iframe` is invisible, it's Document can't override this and must
     // also be invisible.
     if (!IsVisible(object)) {
@@ -1517,6 +1565,11 @@ AIPageContentAgent::ContentBuilder::MaybeGenerateContentNode(
 
   AddNodeGeometry(object, attributes);
   AddLabel(object, attributes);
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (options_->page_context) {
+    ProtectPageContextAttributes(object, attributes);
+  }
+#endif
 
   attributes.is_ad_related = element && element->IsAdRelated();
 
@@ -2000,6 +2053,16 @@ void AIPageContentAgent::ContentBuilder::AddNodeInteractionInfo(
   // The node is not hit-testable which also means no interaction is supported.
   const ComputedStyle& style = *object.Style();
   if (style.UsedPointerEvents() == EPointerEvents::kNone) {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+    const auto* element = DynamicTo<Element>(object.GetNode());
+    if (options_->page_context && element &&
+        element->IsFocusable(Element::UpdateBehavior::kAssertNoLayoutUpdates)) {
+      attributes.node_interaction_info =
+          mojom::blink::AIPageContentNodeInteractionInfo::New();
+      attributes.node_interaction_info->is_focusable = true;
+      attributes.node_interaction_info->is_disabled = is_aria_disabled;
+    }
+#endif
     return;
   }
 
@@ -2019,7 +2082,11 @@ void AIPageContentAgent::ContentBuilder::AddNodeInteractionInfo(
       (form_control_element && form_control_element->IsActuallyDisabled()) ||
       is_aria_disabled;
   if (disabled) {
-    if (node_interaction_info->document_scoped_z_order) {
+    if (node_interaction_info->document_scoped_z_order
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+        || options_->page_context
+#endif
+    ) {
       attributes.node_interaction_info = std::move(node_interaction_info);
       // `is_disabled` is only set for nodes with `document_scoped_z_order`.
       // This implies offscreen nodes will not be marked as disabled.

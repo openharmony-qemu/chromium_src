@@ -5,8 +5,11 @@
 import("//extensions/buildflags/buildflags.gni")
 import("//tools/json_schema_compiler/json_features.gni")
 
-if (is_arkweb && is_arkweb_ext) {
+if (is_arkweb) {
   import("//arkweb/build/features/features.gni")
+  if (is_arkweb_ext) {
+    import("//arkweb/ohos_nweb_ex/build/features/features.gni")
+  }
 }
 
 assert(enable_extensions_core)
@@ -96,12 +99,13 @@ source_set("extensions") {
     "//url",
   ]
 
+  deps += [ "//arkweb/build/features" ]
   if (is_arkweb && is_arkweb_ext) {
-    deps += [
-      "//arkweb/build/features",
-      "//arkweb/ohos_nweb_ex/build/features",
-      "//arkweb/chromium_ext/chrome/common/extensions/api:generated_arkweb_api_json_strings",
-    ]
+    deps += [ "//arkweb/ohos_nweb_ex/build/features" ]
+  }
+  if (is_arkweb &&
+      ((is_arkweb_ext && arkweb_ext_actor) || arkweb_hwext_page_context)) {
+    deps += [ "//arkweb/chromium_ext/chrome/common/extensions/api:generated_arkweb_api_json_strings" ]
   }
 
   # TODO(https://crbug.com/356905053): These sources do not currently build

@@ -55,6 +55,10 @@ group("api_implementations") {
     "//chrome/browser/extensions/api/webrtc_logging_private",
   ]
 
+  if (is_arkweb && arkweb_hwext_page_context) {
+    public_deps += [ "//arkweb/chromium_ext/chrome/browser/extensions/api/hwext" ]
+  }
+
   if (enable_service_discovery) {
     public_deps += [ "//chrome/browser/extensions/api/mdns" ]
   }
@@ -106,7 +110,7 @@ group("api_implementations") {
       ]
     }
 
-    if (is_arkweb_ext) {
+    if (is_arkweb && is_arkweb_ext && arkweb_ext_actor) {
       public_deps += [ "//arkweb/chromium_ext/chrome/browser/extensions/api/hwext_actor" ]
     }
   }  # if (enable_extensions)
@@ -118,7 +122,7 @@ group("api_implementations") {
 function_registration("api_registration") {
   sources = chrome_extensions_api_schema_sources +
             chrome_extensions_api_uncompiled_sources
-  if (is_arkweb && is_arkweb_ext) {
+  if (is_arkweb && is_arkweb_ext && arkweb_ext_actor) {
     sources += arkweb_extensions_api_schema_sources
   }
   impl_dir = "//chrome/browser/extensions/api"
@@ -155,6 +159,11 @@ function_registration("api_registration") {
     "//third_party/metrics_proto",
     "//ui/accessibility:ax_enums_mojo",
   ]
+
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += [ "//arkweb/chromium_ext/chrome/common/extensions/api/hwext_page_context.webidl" ]
+    deps += [ "//arkweb/chromium_ext/chrome/browser/extensions/api/hwext:api_headers" ]
+  }
 
   if (is_chromeos) {
     deps += [
@@ -196,6 +205,7 @@ source_set("keyed_service_factories") {
       "//chrome/browser/chromeos/extensions/wm",
     ]
   }
+  deps += [ "//arkweb/build/features" ]
 }
 
 if (is_win) {

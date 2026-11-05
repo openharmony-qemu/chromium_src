@@ -3,13 +3,20 @@
 # found in the LICENSE file.
 
 import("//mojo/public/tools/bindings/mojom.gni")
+if (is_arkweb) {
+  import("//arkweb/build/features/features.gni")
+}
 
 # This is a separate target to produce legacy bindings so that
 # these interfaces can be used in Blink and WebUI clients.
 mojom("content_extraction") {
   sources = [ "ai_page_content_metadata.mojom" ]
+  if (is_arkweb && arkweb_hwext_page_context) {
+    enabled_features = [ "arkweb_hwext_page_context" ]
+  }
   public_deps = [
     "//mojo/public/mojom/base",
+    "//ui/gfx/geometry/mojom",
     "//url/mojom:url_mojom_gurl",
   ]
 

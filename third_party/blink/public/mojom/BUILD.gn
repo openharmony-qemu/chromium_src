@@ -418,6 +418,10 @@ mojom("mojom_platform") {
   }
 
   enabled_features = []
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += [ "//arkweb/chromium_ext/third_party/blink/public/mojom/content_extraction/page_context.mojom" ]
+    enabled_features += [ "arkweb_hwext_page_context" ]
+  }
   if (use_ozone) {
     enabled_features += [ "is_selection_clipboard_buffer_possible" ]
   }

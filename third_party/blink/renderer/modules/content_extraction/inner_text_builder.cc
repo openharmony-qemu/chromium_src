@@ -4,6 +4,11 @@
 
 #include "third_party/blink/renderer/modules/content_extraction/inner_text_builder.h"
 
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/page_context_sensitive_node.h"
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/content_extraction/page_context_collection.h"
+#endif
+
 #include "third_party/blink/renderer/core/dom/document.h"
 #include "third_party/blink/renderer/core/frame/local_frame.h"
 #include "third_party/blink/renderer/core/html/html_body_element.h"
@@ -35,6 +40,12 @@ InnerTextBuilder::InnerTextBuilder(
 
 void InnerTextBuilder::Build(HTMLElement& body,
                              mojom::blink::InnerTextFrame& frame) {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (params_.page_context &&
+      !PreparePageContextFrame(*body.GetDocument().GetFrame(), *params_.page_context)) {
+    return;
+  }
+#endif
   String inner_text = body.innerText(this);
   unsigned inner_text_offset = 0;
   for (auto& child_iframe : child_iframes_) {
@@ -102,6 +113,15 @@ void InnerTextBuilder::WillVisit(const Node& element, unsigned offset) {
     matching_node_location_ = offset;
   }
 }
+
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+std::optional<String> InnerTextBuilder::ReplacementFor(const Node& node) {
+  if (params_.page_context && IsPageContextSensitiveNode(node)) {
+    return String("****");
+  }
+  return std::nullopt;
+}
+#endif
 
 void InnerTextBuilder::ChildIFrame::Trace(Visitor* visitor) const {
   visitor->Trace(iframe);

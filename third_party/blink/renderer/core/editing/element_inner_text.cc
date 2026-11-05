@@ -104,6 +104,14 @@ class ElementInnerTextCollector final {
 String ElementInnerTextCollector::RunOn(const Element& element) {
   DCHECK(!element.InActiveDocument() || !NeedsLayoutTreeUpdate(element));
 
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (visitor_) {
+    if (auto replacement = visitor_->ReplacementFor(element)) {
+      return *replacement;
+    }
+  }
+#endif
+
   if (visitor_) {
     visitor_->WillVisit(element, result_.length());
   }
@@ -324,6 +332,14 @@ unsigned ElementInnerTextCollector::ProcessFirstLineAndGetOffset(
 
 // The "inner text collection steps".
 void ElementInnerTextCollector::ProcessNode(const Node& node) {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (visitor_) {
+    if (auto replacement = visitor_->ReplacementFor(node)) {
+      result_.EmitText(*replacement);
+      return;
+    }
+  }
+#endif
   // 1. Let items be the result of running the inner text collection steps with
   // each child node of node in tree order, and then concatenating the results
   // to a single list.
@@ -423,6 +439,14 @@ void ElementInnerTextCollector::ProcessNode(const Node& node) {
 
 void ElementInnerTextCollector::ProcessOptionElement(
     const HTMLOptionElement& option_element) {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  if (visitor_) {
+    if (auto replacement = visitor_->ReplacementFor(option_element)) {
+      result_.EmitText(*replacement);
+      return;
+    }
+  }
+#endif
   result_.EmitRequiredLineBreak(1);
   result_.EmitText(option_element.text());
   result_.EmitRequiredLineBreak(1);

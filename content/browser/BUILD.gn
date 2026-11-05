@@ -4046,6 +4046,10 @@ source_set("browser") {
   if (is_chromeos) {
     deps += [ "//ash/constants" ]
   }
+
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += arkweb_page_context_content_browser_sources
+  }
 }
 
 if (is_android) {

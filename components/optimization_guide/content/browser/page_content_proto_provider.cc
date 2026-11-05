@@ -8,6 +8,7 @@
 #include <optional>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/barrier_closure.h"
 #include "base/cancelable_callback.h"
 #include "base/check.h"
@@ -624,7 +625,13 @@ void GetAIPageContent(content::WebContents* web_contents,
                      web_contents->GetPrimaryMainFrame()->GetPageUkmSourceId(),
                      web_contents->GetSize(), std::move(timeout_helper),
                      std::move(done_callback)),
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+      options->page_context ? std::nullopt :
+#endif
       features::GetSubframeGetAIPageContentTimeout(),
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+      options->page_context ? std::nullopt :
+#endif
       features::GetMainFrameGetAIPageContentTimeout());
 }
 

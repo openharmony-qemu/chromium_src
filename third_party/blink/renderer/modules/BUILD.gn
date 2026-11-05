@@ -772,6 +772,10 @@ source_set("unit_tests") {
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
   # enable the diagnostic by removing this line.
   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
+
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += arkweb_page_context_blink_modules_unittest_sources
+  }
 }
 
 if (is_ios) {

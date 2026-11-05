@@ -11,6 +11,8 @@ import "ui/gfx/geometry/mojom/geometry.mojom";
 import "url/mojom/origin.mojom";
 import "url/mojom/url.mojom";
 import "third_party/blink/public/mojom/content_extraction/script_tools.mojom";
+[EnableIf=arkweb_hwext_page_context]
+import "arkweb/chromium_ext/third_party/blink/public/mojom/content_extraction/page_context.mojom";
 
 // This is a mojom representation of the corresponding AnnotatedPageContent
 // proto.
@@ -513,6 +515,14 @@ struct AIPageContentAttributes {
   // Indicates whether the contents of this element have been determined to be
   // an ad.
   bool is_ad_related;
+
+  // PAGE-only semantic value, independent of the native type-specific payload.
+  [EnableIf=arkweb_hwext_page_context]
+  string? page_context_value;
+
+  // PAGE screenshot protection uses the native viewport geometry.
+  [EnableIf=arkweb_hwext_page_context]
+  bool page_context_sensitive;
 };
 
 // A semantic chunk of information on a page. It can represent text, structured
@@ -566,6 +576,8 @@ enum AIPageContentMode {
 };
 
 struct AIPageContentOptions {
+  [EnableIf=arkweb_hwext_page_context]
+  PageContextRequest? page_context;
   // Configures which content is included in the extracted APC.
   AIPageContentMode mode;
 

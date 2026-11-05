@@ -2867,6 +2867,8 @@ Called by update_extension_histograms.py.-->
   <int value="1952"
       label="AUTOFILLPRIVATE_SETWALLETABLEPASSDETECTIONOPTINSTATUS"/>
   <int value="1953" label="METRICSPRIVATE_RECORDEXTENSIONUSAGEUKM"/>
+  <int value="1962" label="HWEXT_PAGECONTEXT_GETPAGECONTEXT"/>
+  <int value="1963" label="HWEXT_PAGECONTEXT_GETIMAGEDATA"/>
 </enum>
 
 <!-- LINT.ThenChange(//extensions/browser/extension_function_histogram_value.h:HistogramValue) -->
@@ -3255,6 +3257,7 @@ Called by update_extension_permission.py.-->
   <int value="261" label="kOmniboxDirectInput"/>
   <int value="262" label="kExperimentalActor"/>
   <int value="263" label="kEnterpriseLogin"/>
+  <int value="266" label="kHwextPageContext"/>
 </enum>
 
 <enum name="ExtensionPolicyReinstallReason">

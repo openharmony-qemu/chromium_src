@@ -47,5 +47,10 @@
 //   }
 
 {
-  // Entries go here.
+  "hwext.pageContext": {
+    "channel": "stable",
+    "dependencies": ["permission:hwext.pageContext"],
+    "contexts": ["privileged_extension"],
+    "platforms": ["ohos"]
+  }
 }

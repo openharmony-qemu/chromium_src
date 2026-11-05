@@ -2296,7 +2296,22 @@ String Node::textContent(bool convert_brs_to_newlines,
     return String();
 
   StringBuilder content;
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  const Node* replaced_subtree = nullptr;
+#endif
   for (const Node& node : NodeTraversal::InclusiveDescendantsOf(*this)) {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+    if (replaced_subtree && node.IsDescendantOf(replaced_subtree)) {
+      continue;
+    }
+    if (visitor) {
+      if (auto replacement = visitor->ReplacementFor(node)) {
+        content.Append(*replacement);
+        replaced_subtree = &node;
+        continue;
+      }
+    }
+#endif
     if (visitor) {
       visitor->WillVisit(node, content.length());
     }

@@ -6,6 +6,9 @@ import("//chrome/common/features.gni")
 import("//pdf/features.gni")
 if (is_arkweb) {
   import("//arkweb/build/features/features.gni")
+  if (is_arkweb_ext) {
+    import("//arkweb/ohos_nweb_ex/build/features/features.gni")
+  }
 }
 
 assert(enable_extensions_core)
@@ -172,7 +175,7 @@ if (is_arkweb) {
 
 chrome_extensions_api_schema_sources = get_path_info(schema_sources_, "abspath")
 
-if (is_arkweb && is_arkweb_ext) {
+if (is_arkweb && is_arkweb_ext && arkweb_ext_actor) {
   arkweb_extensions_api_schema_sources =
       get_path_info(
           [ "//arkweb/chromium_ext/chrome/common/extensions/api/hwext_actor.idl" ],

@@ -82,6 +82,7 @@ static_library("browser") {
   if (!is_android) {
     deps += [ "//components/webauthn/content/browser" ]
   }
+  deps += [ "//arkweb/build/features" ]
 }
 
 proto_library("risk_proto") {

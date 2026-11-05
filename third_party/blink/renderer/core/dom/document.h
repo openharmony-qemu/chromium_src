@@ -33,6 +33,7 @@
 #include <memory>
 #include <optional>
 
+#include "arkweb/build/features/features.h"
 #include "base/check_op.h"
 #include "base/containers/enum_set.h"
 #include "base/containers/lru_cache.h"
@@ -1002,6 +1003,14 @@ class CORE_EXPORT Document : public ContainerNode,
 
   bool WellFormed() const { return well_formed_; }
 
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  const Vector<int32_t>& PageContextPaymentFields() const {
+    return page_context_payment_fields_;
+  }
+  void SetPageContextPaymentFields(Vector<int32_t> fields) {
+    page_context_payment_fields_ = std::move(fields);
+  }
+#endif
   const DocumentToken& Token() const {
     if (!token_.has_value()) {
       token_.emplace();
@@ -2861,6 +2870,9 @@ class CORE_EXPORT Document : public ContainerNode,
   // Mutable because the token is lazily-generated on demand if no token is
   // explicitly set.
   mutable std::optional<DocumentToken> token_;
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  Vector<int32_t> page_context_payment_fields_;
+#endif
 
   DocumentLifecycle lifecycle_;
 

@@ -2036,6 +2036,8 @@ enum HistogramValue {
 #endif  // ARKWEB_EXT_ACTOR
 #endif  // IS_ARKWEB_EXT
 
+  HWEXT_PAGECONTEXT_GETPAGECONTEXT = 1962,
+  HWEXT_PAGECONTEXT_GETIMAGEDATA = 1963,
   // Last entry: Add new entries above, then run:
   // tools/metrics/histograms/update_extension_histograms.py
   ENUM_BOUNDARY

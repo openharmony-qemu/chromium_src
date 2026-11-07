@@ -71,6 +71,15 @@ using base::Time;
 
 namespace history {
 
+#if BUILDFLAG(IS_ARKWEB)
+namespace internal {
+HistoryService::ArkWebPersistFilter& Storage() {
+  static base::NoDestructor<HistoryService::ArkWebPersistFilter> filter;
+  return *filter;
+}
+}  // namespace internal
+#endif  // BUILDFLAG(IS_ARKWEB)
+
 void EmitVisitedLinksAdditionCausedBy404Uma(bool was_addition_caused_by_404) {
   UMA_HISTOGRAM_BOOLEAN("History.VisitedLinks.AdditionCausedBy404",
                         was_addition_caused_by_404);
@@ -1885,5 +1894,20 @@ void HistoryService::LogTransitionMetricsForVisit(
           PageTransitionForVisitedLinks::kOther);
   }
 }
+
+#if BUILDFLAG(IS_ARKWEB)
+// static
+void HistoryService::SetArkWebPersistFilter(ArkWebPersistFilter filter) {
+  DCHECK(filter);
+  DCHECK(internal::Storage().is_null())
+      << "SetArkWebPersistFilter must be called at most once";
+  internal::Storage() = std::move(filter);
+}
+
+// static
+HistoryService::ArkWebPersistFilter HistoryService::GetArkWebPersistFilter() {
+  return internal::Storage();
+}
+#endif  // BUILDFLAG(IS_ARKWEB)
 
 }  // namespace history

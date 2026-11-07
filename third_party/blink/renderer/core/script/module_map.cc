@@ -4,6 +4,9 @@
 
 #include "third_party/blink/renderer/core/script/module_map.h"
 
+#include "third_party/blink/renderer/core/execution_context/execution_context.h"
+#include "third_party/blink/renderer/core/frame/csp/content_security_policy.h"
+#include "third_party/blink/renderer/core/frame/web_feature.h"
 #include "third_party/blink/renderer/core/loader/modulescript/module_script_fetch_request.h"
 #include "third_party/blink/renderer/core/loader/modulescript/module_script_loader.h"
 #include "third_party/blink/renderer/core/loader/modulescript/module_script_loader_client.h"
@@ -148,6 +151,32 @@ void ModuleMap::FetchSingleModuleScript(
     ModuleScriptLoader::Fetch(request, fetch_client_settings_object_fetcher,
                               level, modulator_, custom_fetch_type,
                               loader_registry_, entry);
+  } else {
+    // Module preload does not pass the correct parser state to the CSP check it
+    // performs. Because of this, it may bypass CSP script-src policies when
+    // strict-dynamic is enabled. To avoid a CSP bypass by a preloaded module,
+    // double check that CSP allows the script load now that we have the correct
+    // parser state. If not, abort the load.
+    bool csp_allows_load =
+        ExecutionContext::From(modulator_->GetScriptState())
+            ->GetContentSecurityPolicy()
+            ->AllowScriptFromSource(
+                request.Url(), request.Options().Nonce(),
+                request.Options().GetIntegrityMetadata(),
+                request.Options().ParserState(), request.Url(),
+                ResourceRequest::RedirectStatus::kNoRedirect);
+    if (!csp_allows_load) {
+      UseCounter::Count(ExecutionContext::From(modulator_->GetScriptState()),
+                        WebFeature::kCSPModuleMapMismatch);
+      if (client) {
+        modulator_->TaskRunner()->PostTask(
+            FROM_HERE,
+            blink::BindOnce(&SingleModuleClient::NotifyModuleLoadFinished,
+                            WrapPersistent(client), nullptr,
+                            request.GetModuleImportPhase()));
+      }
+      return;
+    }
   }
   DCHECK(entry);
 

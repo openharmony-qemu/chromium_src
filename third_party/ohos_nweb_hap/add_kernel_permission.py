@@ -1,6 +1,7 @@
 import subprocess
 import sys
 import os
+from pathlib import Path
 
 def main(args):
     llvm_objcopy = args[args.index("--llvm-objcopy") + 1]
@@ -23,6 +24,8 @@ def main(args):
     
     if result.returncode == 0:
         print("add kernelpermission successfully")
+        if "--stamp" in args:
+            Path(args[args.index("--stamp") + 1]).touch()
     else:
         print(f"Command failed with return code: {result.returncode}")
     

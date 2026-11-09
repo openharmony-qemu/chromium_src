@@ -1762,11 +1762,30 @@ void WebView::ApplyWebPreferences(const web_pref::WebPreferences& prefs,
 
   RuntimeEnabledFeatures::SetTouchEventFeatureDetectionEnabled(
       prefs.touch_event_feature_detection_enabled);
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  // Purpose: when CDP setTouchEmulationEnabled is on, skip overriding the
+  // touch-related Settings with platform preferences.
+  // Rationale: ApplyWebPreferences is triggered by OHOS platform preference
+  // updates and unconditionally overwrites the DevToolsEmulator-set values
+  // with prefs, which would clobber navigator.maxTouchPoints etc. with OHOS
+  // defaults; skipping the override via this guard keeps the CDP state.
+  // Necessity: without this, CDP touch emulation is lost after a navigation
+  // or preference refresh.
+  if (!web_view_impl->GetDevToolsEmulator() ||
+      !web_view_impl->GetDevToolsEmulator()->IsTouchEventEmulationEnabled()) {
+    settings->SetMaxTouchPoints(prefs.pointer_events_max_touch_points);
+    settings->SetAvailablePointerTypes(prefs.available_pointer_types);
+    settings->SetPrimaryPointerType(prefs.primary_pointer_type);
+    settings->SetAvailableHoverTypes(prefs.available_hover_types);
+    settings->SetPrimaryHoverType(prefs.primary_hover_type);
+  }
+#else
   settings->SetMaxTouchPoints(prefs.pointer_events_max_touch_points);
   settings->SetAvailablePointerTypes(prefs.available_pointer_types);
   settings->SetPrimaryPointerType(prefs.primary_pointer_type);
   settings->SetAvailableHoverTypes(prefs.available_hover_types);
   settings->SetPrimaryHoverType(prefs.primary_hover_type);
+#endif  // BUILDFLAG(ARKWEB_DEVTOOLS)
   settings->SetOutputDeviceUpdateAbilityType(
       prefs.output_device_update_ability_type);
   settings->SetBarrelButtonForDragEnabled(prefs.barrel_button_for_drag_enabled);

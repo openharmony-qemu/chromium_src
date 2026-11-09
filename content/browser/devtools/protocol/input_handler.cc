@@ -7,6 +7,7 @@
 #include <stddef.h>
 
 #include <memory>
+#include <optional>
 #include <tuple>
 #include <utility>
 #include <vector>
@@ -17,6 +18,7 @@
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
 #include "base/functional/callback_helpers.h"
+#include "base/logging.h"
 #include "base/memory/raw_ptr.h"
 #include "base/strings/stringprintf.h"
 #include "base/strings/utf_string_conversions.h"
@@ -41,7 +43,9 @@
 #include "content/common/input/synthetic_smooth_scroll_gesture_params.h"
 #include "content/common/input/synthetic_tap_gesture.h"
 #include "content/common/input/synthetic_tap_gesture_params.h"
+#include "content/public/browser/web_contents_delegate.h"
 #include "content/public/common/content_features.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
 #include "third_party/blink/public/common/page/page_zoom.h"
 #include "ui/base/dragdrop/mojom/drag_drop_types.mojom-shared.h"
@@ -977,6 +981,19 @@ void InputHandler::DragController::CancelDragging(base::OnceClosure callback) {
     if (auto* view = handler_->GetRootView()) {
       view->GetRenderWidgetHost()->DragSourceSystemDragEnded();
     }
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    // Purpose: after CDP cancels the drag, notify ArkUI/MSDP to reset their
+    // state (fire-and-forget).
+    // Rationale: the drag is already cancelled inside Chromium; ArkUI needs the
+    // reverse notification, equivalent to an ESC cancel.
+    // Necessity: without this, ArkUI/MSDP state becomes inconsistent.
+    if (handler_->web_contents_ && handler_->web_contents_->GetDelegate()) {
+      LOG(INFO) << "CDPCancelDrag: entry (no drag session), notifying delegate";
+      handler_->web_contents_->GetDelegate()->NotifyDragCancelFromChromium();
+    } else {
+      LOG(WARNING) << "CDPCancelDrag: no web_contents/delegate, notify skipped";
+    }
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
     std::move(callback).Run();
     return;
   }
@@ -985,6 +1002,20 @@ void InputHandler::DragController::CancelDragging(base::OnceClosure callback) {
   drag_state_->host->DragSourceEndedAt(drag_state_->pos, drag_state_->pos,
                                        ui::mojom::DragOperation::kNone,
                                        std::move(callback));
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  // Purpose: after CDP cancels the drag, notify ArkUI/MSDP to reset their
+  // state (fire-and-forget).
+  // Rationale: the drag is already cancelled inside Chromium
+  // (DragTargetDragLeave + DragSourceEndedAt); ArkUI needs the reverse
+  // notification, equivalent to an ESC cancel.
+  // Necessity: without this, ArkUI/MSDP state becomes inconsistent.
+  if (handler_->web_contents_ && handler_->web_contents_->GetDelegate()) {
+    LOG(INFO) << "CDPCancelDrag: entry (active drag session), notifying delegate";
+    handler_->web_contents_->GetDelegate()->NotifyDragCancelFromChromium();
+  } else {
+    LOG(WARNING) << "CDPCancelDrag: no web_contents/delegate, notify skipped";
+  }
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
 }
 
 void InputHandler::DragController::UpdateDragging(
@@ -1499,6 +1530,21 @@ void InputHandler::OnWidgetForDispatchDragEvent(
               callback->sendSuccess();
             },
             std::move(callback)));
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    // Purpose: notify ArkUI/MSDP that this dispatched dragCancel also tears
+    //          down any real drag session state on their side.
+    // Rationale: dispatchDragEvent bypasses the DragController state machine
+    //            entirely, so the hooks in CancelDragging never run for this
+    //            path.
+    // Necessity: without this, ArkUI/MSDP state stays inconsistent after the
+    //            dispatched cancel — the reverse notification never fires.
+    if (web_contents_ && web_contents_->GetDelegate()) {
+      LOG(INFO) << "CDPCancelDrag: entry (dispatchDragEvent dragCancel), notifying delegate";
+      web_contents_->GetDelegate()->NotifyDragCancelFromChromium();
+    } else {
+      LOG(WARNING) << "CDPCancelDrag: no web_contents/delegate, notify skipped";
+    }
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
   } else {
     callback->sendFailure(Response::InvalidParams(
         base::StringPrintf("Unexpected event type '%s'", event_type.c_str())));
@@ -1628,6 +1674,22 @@ void InputHandler::DispatchTouchEvent(
 void InputHandler::CancelDragging(
     std::unique_ptr<CancelDraggingCallback> callback) {
   if (!drag_controller_.IsDragging()) {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    // Purpose: notify ArkUI/MSDP to reset drag state when CDP cancels a drag
+    //          it never controlled (e.g. a user-initiated HTML5 drag).
+    // Rationale: upstream early-returns here when drag_state_ is absent, so
+    //            the chain in DragController::CancelDragging is structurally
+    //            unreachable for real (non-CDP) drags; FR-08 requires
+    //            cancelDragging to work for those too.
+    // Necessity: without this, ArkUI/MSDP state stays inconsistent after the
+    //            CDP cancel — the reverse notification never fires.
+    if (web_contents_ && web_contents_->GetDelegate()) {
+      LOG(INFO) << "CDPCancelDrag: entry (no CDP drag session), notifying delegate";
+      web_contents_->GetDelegate()->NotifyDragCancelFromChromium();
+    } else {
+      LOG(WARNING) << "CDPCancelDrag: no web_contents/delegate, notify skipped";
+    }
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
     callback->sendSuccess();
     return;
   }

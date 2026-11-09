@@ -928,6 +928,10 @@ class VideoImageReaderImageBacking::VideoRepresentation
       gfx::GpuFence gpu_fence(std::move(handle));
       std::unique_ptr<gl::GLFence> gl_fence =
           gl::GLFence::CreateFromGpuFence(gpu_fence);
+
+      // Adding a CHECK instead of returning false since we can not gracefully
+      // recover in these cases.
+      CHECK(gl_fence);
       gl_fence->ServerWait();
     }
     return true;

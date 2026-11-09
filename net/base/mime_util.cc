@@ -336,9 +336,15 @@ bool MimeUtil::GetPreferredExtensionForMimeType(
     base::FilePath::StringType* extension) const {
   // Search the MIME type in the platform DB first, then in kPrimaryMappings and
   // kSecondaryMappings.
+#if BUILDFLAG(ARKWEB_UTD_MIME_FALLBACK)
+  return FindPreferredExtension(kPrimaryMappings, mime_type, extension) ||
+         FindPreferredExtension(kSecondaryMappings, mime_type, extension) ||
+         GetPlatformPreferredExtensionForMimeType(mime_type, extension);
+#else
   return GetPlatformPreferredExtensionForMimeType(mime_type, extension) ||
          FindPreferredExtension(kPrimaryMappings, mime_type, extension) ||
          FindPreferredExtension(kSecondaryMappings, mime_type, extension);
+#endif
 }
 
 bool MimeUtil::GetMimeTypeFromFile(const base::FilePath& file_path,
@@ -405,6 +411,11 @@ bool MimeUtil::GetMimeTypeFromExtensionHelper(
     *result = mime_type.value();
     return true;
   }
+
+#if BUILDFLAG(ARKWEB_UTD_MIME_FALLBACK)
+  if (include_platform_types && GetUtdMimeTypeFromExtension(ext, result))
+    return true;
+#endif
 
   return false;
 }

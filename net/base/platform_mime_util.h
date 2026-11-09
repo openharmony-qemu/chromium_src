@@ -35,6 +35,10 @@ class PlatformMimeUtil {
   // Returns true if a corresponding mime type exists.
   bool GetPlatformMimeTypeFromExtension(const base::FilePath::StringType& ext,
                                         std::string* mime_type) const;
+#if BUILDFLAG(ARKWEB_UTD_MIME_FALLBACK)
+  bool GetUtdMimeTypeFromExtension(const base::FilePath::StringType& ext,
+                                   std::string* result) const;
+#endif
 };
 
 }  // namespace net

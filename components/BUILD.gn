@@ -1121,8 +1121,10 @@ if (use_blink) {
 
     if (is_arkweb_ext && arkweb_ext_https_upgrades) {
       sources += [
+        "//arkweb/chromium_ext/chrome/browser/ssl/arkweb_ssl_host_state_delegate_unittest.cc",
         "//arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_interceptor_unittest.cc",
-        #"//arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_navigation_throttle_unittest.cc",
+        "//arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_util_unittest.cc",
+        "//arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_navigation_throttle_unittest.cc",
       ]
     }
 

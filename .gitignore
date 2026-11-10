@@ -513,3 +513,6 @@ ohos_sdk/ohos-sdk/
 ohos_sdk/openharmony/
 ohos_sdk/rust-toolchain/
 ohos_sdk/sdk/
+
+# AI Agents.
+.cac/settings.local.json

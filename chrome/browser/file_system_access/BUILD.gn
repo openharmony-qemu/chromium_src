@@ -148,7 +148,11 @@ source_set("unit_tests") {
   }
 
   if (safe_browsing_mode != 0) {
-    deps += [ "//components/safe_browsing/content/common:file_type_policies_test_support" ]
+    deps += [
+      "//chrome/browser/safe_browsing",
+      "//chrome/browser/safe_browsing:test_support",
+      "//components/safe_browsing/content/common:file_type_policies_test_support",
+    ]
   }
 
   if (!is_android) {

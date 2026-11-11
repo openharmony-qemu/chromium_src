@@ -8001,7 +8001,7 @@ void Document::OnPrepareToStopParsing() {
 
 #if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
 void Document::SetCustomViewportWidth(float width) {
-  LOG(INFO) << "[ViewportWidth] SetCustomViewportWidth width is " << width;
+  LOG(DEBUG) << "[ViewportWidth] SetCustomViewportWidth width is " << width;
   custom_viewport_width_ = width;
 }
 

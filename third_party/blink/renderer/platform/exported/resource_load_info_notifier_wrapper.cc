@@ -226,7 +226,6 @@ void ResourceLoadInfoNotifierWrapper::NotifyResourceLoadCanceled(
 #if BUILDFLAG(ARKWEB_NETWORK_BASE)
   if (!resource_load_info_) {
     LOG(ERROR) << "used shared memory : " << used_shared_memory_;
-    base::debug::DumpWithoutCrashing();
     return;
   }
 #endif  // BUILDFLAG(ARKWEB_NETWORK_BASE)

@@ -11,6 +11,12 @@
 #include "base/containers/to_vector.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/strings/utf_string_conversions.h"
+#include "build/build_config.h"
+#if BUILDFLAG(IS_ARKWEB)
+// Self-contained ArkWeb extension for CDP Autofill.trigger; not compiled
+// stand-alone and therefore not registered in BUILD.gn.
+#include "arkweb/chromium_ext/chrome/browser/devtools/protocol/autofill_handler_for_include.cc"
+#endif  // BUILDFLAG(IS_ARKWEB)
 #include "chrome/browser/devtools/protocol/autofill.h"
 #include "chrome/browser/ui/autofill/autofill_popup_controller_impl.h"
 #include "components/autofill/content/browser/content_autofill_client.h"
@@ -143,6 +149,12 @@ void AutofillHandler::ContinueTrigger(
     std::unique_ptr<protocol::Autofill::Address> address,
     std::unique_ptr<TriggerCallback> callback,
     bool success) {
+#if BUILDFLAG(IS_ARKWEB)
+  ContinueTriggerForArkWeb(frame_rfh, field_id, std::move(frame_id),
+                           std::move(card), std::move(address),
+                           std::move(callback), success);
+  return;
+#else  // BUILDFLAG(IS_ARKWEB)
   autofill::LocalFrameToken frame_token(frame_rfh->GetFrameToken().value());
   autofill::FieldGlobalId global_field_id = {
       frame_token, autofill::FieldRendererId(field_id)};
@@ -241,6 +253,7 @@ void AutofillHandler::ContinueTrigger(
   }
 
   callback->sendSuccess();
+#endif  // BUILDFLAG(IS_ARKWEB)
 }
 
 void AutofillHandler::SetAddresses(
@@ -289,10 +302,17 @@ void AutofillHandler::SetAddresses(
     return;
   }
 
+#if BUILDFLAG(IS_ARKWEB)
+  DLOG(INFO) << "SetAddresses: set addresses, count="
+             << test_address_for_countries.size();
+  autofill_driver->GetAutofillManager().client().set_test_addresses(
+      test_address_for_countries);
+#else
   static_cast<autofill::BrowserAutofillManager&>(
       autofill_driver->GetAutofillManager())
       .client()
       .set_test_addresses(test_address_for_countries);
+#endif  // BUILDFLAG(IS_ARKWEB)
   std::move(callback)->sendSuccess();
 }
 

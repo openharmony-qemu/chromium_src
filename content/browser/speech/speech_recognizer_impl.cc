@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "arkweb/build/features/features.h"
 #include "base/compiler_specific.h"
 #include "base/functional/bind.h"
 #include "base/time/time.h"
@@ -215,8 +216,13 @@ SpeechRecognizerImpl::SpeechRecognizerImpl(
     //  - 1   seconds of silence if time >= 3 seconds
     endpointer_.set_speech_input_complete_silence_length(
         base::Time::kMicrosecondsPerSecond / 2);
+#if BUILDFLAG(ARKWEB_SPEECH)
+    endpointer_.set_long_speech_input_complete_silence_length(
+        base::Time::kMicrosecondsPerSecond / 2);
+#else
     endpointer_.set_long_speech_input_complete_silence_length(
         base::Time::kMicrosecondsPerSecond);
+#endif
     endpointer_.set_long_speech_length(3 * base::Time::kMicrosecondsPerSecond);
   } else {
     // In continuous recognition, the session is automatically ended after 15

@@ -9127,9 +9127,12 @@ void RenderFrameHostImpl::
 
 bool RenderFrameHostImpl::HasSeenRecentXrOverlaySetup() {
   static constexpr base::TimeDelta kMaxInterval = base::Seconds(1);
+  if (last_xr_overlay_setup_time_.is_null()) {
+    return false;
+  }
   base::TimeDelta delta = base::TimeTicks::Now() - last_xr_overlay_setup_time_;
   DVLOG(2) << __func__ << ": return " << (delta <= kMaxInterval);
-  return delta <= kMaxInterval;
+  return delta >= base::TimeDelta() && delta <= kMaxInterval;
 }
 
 void RenderFrameHostImpl::SetIsXrOverlaySetup() {
@@ -9153,12 +9156,12 @@ void RenderFrameHostImpl::EnterFullscreen(
 
   // Entering fullscreen generally requires a transient user activation signal,
   // or another feature-specific transient allowance.
-  if (delegate_->IsTransientActivationRequiredForHtmlFullscreen() &&
-#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-      !HasSeenRecentXrOverlaySetup()) {
-#else
-      !HasSeenRecentXrOverlaySetup() && !options->is_custom_media_player) {
-#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+  if (delegate_->IsTransientActivationRequiredForHtmlFullscreen(
+          this, options->is_xr_overlay)
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+      && !options->is_custom_media_player
+#endif
+      ) {
     // Reject requests made without transient user activation or a token.
     // TODO(lanwei): Investigate whether we can terminate the renderer when
     // transient user activation and the delegated token are both inactive.

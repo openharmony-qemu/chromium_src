@@ -31,6 +31,7 @@ class Message {
   const std::string& data() const { return data_; }
   mojom::SerializationFormat format() const { return format_; }
   bool user_gesture() const { return user_gesture_; }
+  void set_user_gesture(bool user_gesture) { user_gesture_ = user_gesture; }
   bool from_privileged_context() const { return from_privileged_context_; }
 
  private:

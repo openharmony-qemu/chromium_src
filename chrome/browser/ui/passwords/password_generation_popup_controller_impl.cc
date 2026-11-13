@@ -64,16 +64,15 @@ class PasswordGenerationPopupControllerImpl::KeyPressRegistrator {
 
   ~KeyPressRegistrator() = default;
 
-  content::RenderWidgetHost::KeyPressEventCallback RegisterKeyPressHandler(
+  void RegisterKeyPressHandler(
       content::RenderWidgetHost::KeyPressEventCallback handler) {
     DCHECK(callback_.is_null());
     content::RenderWidgetHostView* view = GetView();
     if (!view) {
-      return {};
+      return;
     }
     view->GetRenderWidgetHost()->AddKeyPressEventCallback(handler);
     callback_ = std::move(handler);
-    return callback_;
   }
 
   void RemoveKeyPressHandler() {
@@ -264,16 +263,6 @@ void PasswordGenerationPopupControllerImpl::GeneratePasswordValue(
   }
 }
 
-base::RepeatingCallback<bool(const input::NativeWebKeyboardEvent&)>
-PasswordGenerationPopupControllerImpl::RegisterKeyPressHandler() {
-  return key_press_handler_manager_->RegisterKeyPressHandler(base::BindRepeating(
-      [](base::WeakPtr<PasswordGenerationPopupControllerImpl> weak_this,
-         const input::NativeWebKeyboardEvent& event) {
-        return weak_this && weak_this->HandleKeyPressEvent(event);
-      },
-      GetWeakPtr()));
-}
-
 void PasswordGenerationPopupControllerImpl::Show(GenerationUIState state) {
   CHECK(!current_generated_password_.empty());
   state_ = state;
@@ -286,7 +275,12 @@ void PasswordGenerationPopupControllerImpl::Show(GenerationUIState state) {
       HideImpl();
       return;
     }
-    RegisterKeyPressHandler();
+    key_press_handler_manager_->RegisterKeyPressHandler(base::BindRepeating(
+        [](base::WeakPtr<PasswordGenerationPopupControllerImpl> weak_this,
+           const input::NativeWebKeyboardEvent& event) {
+          return weak_this && weak_this->HandleKeyPressEvent(event);
+        },
+        GetWeakPtr()));
     if (!view_->Show()) {
       // The instance is deleted after this point.
       return;

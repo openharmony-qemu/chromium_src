@@ -11,10 +11,10 @@
 #include <memory>
 #include <utility>
 
-#include "base/check_deref.h"
 #include "base/containers/contains.h"
 #include "base/containers/flat_map.h"
 #include "base/feature_list.h"
+#include "base/logging.h"
 #include "base/memory/raw_ptr.h"
 #include "base/metrics/field_trial.h"
 #include "base/metrics/histogram_functions.h"
@@ -1824,13 +1824,17 @@ void PasswordManager::ProcessClassificationModelPredictions(
     PasswordManagerDriver* driver,
     const autofill::FormData& form,
     const base::flat_map<FieldGlobalId, FieldType>& field_predictions) {
+  if (!driver) {
+    LOG(ERROR) << "Skipping classification model predictions: driver is null.";
+    return;
+  }
   RecordMetricsForModelPredictions(field_predictions,
                                    client_->GetUkmSourceId());
 
   // A combination of driver id and form renderer id allow to identify fields
   // uniquely, so only the renderer ids need to be kept (not global ids).
   auto& predictions_for_form = classifier_model_predictions_[std::make_pair(
-      CHECK_DEREF(driver).GetId(), form.renderer_id())] =
+      driver->GetId(), form.renderer_id())] =
       KeyPredictionsByRendererIds(field_predictions);
 
   if (auto logger = GetLoggerIfAvailable(client_)) {

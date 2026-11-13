@@ -359,7 +359,7 @@ class NET_EXPORT_PRIVATE TransportClientSocketPool
     bool IsEmpty() const {
       return active_socket_count_ == 0 && idle_sockets_.empty() &&
              jobs_.empty() && unbound_requests_.empty() &&
-             bound_requests_.empty();
+             bound_requests_.empty() && jobs_being_destroyed_ == 0;
     }
 
     bool HasAvailableSocketSlot(size_t max_sockets_per_group) const {
@@ -404,6 +404,12 @@ class NET_EXPORT_PRIVATE TransportClientSocketPool
     // removed ConnectJob.
     std::unique_ptr<ConnectJob> RemoveUnboundJob(ConnectJob* job);
     void RemoveAllUnboundJobs();
+
+    // Destroys |job| while tracking the destruction in |jobs_being_destroyed_|
+    // so that the Group is not considered empty until ~ConnectJob() completes.
+    // A ConnectJob destructor can reentrantly invoke callbacks that would
+    // otherwise delete the Group while it is still mid-operation.
+    void DestroyConnectJob(std::unique_ptr<ConnectJob> job);
 
     bool has_unbound_requests() const { return !unbound_requests_.empty(); }
 
@@ -451,10 +457,9 @@ class NET_EXPORT_PRIVATE TransportClientSocketPool
         ConnectJob* connect_job);
 
     // Finds the bound request, if any, corresponding to |client_socket_handle|
-    // and returns it. Destroys the ConnectJob bound to the request, if there
-    // was one.
-    std::unique_ptr<Request> FindAndRemoveBoundRequest(
-        ClientSocketHandle* client_socket_handle);
+    // and removes it. Destroys the ConnectJob bound to the request, if there
+    // was one. Returns true if a request was found.
+    bool FindAndRemoveBoundRequest(ClientSocketHandle* client_socket_handle);
 
     // Change the priority of the request named by |*handle|.  |*handle|
     // must refer to a request currently present in the group.  If |priority|
@@ -569,6 +574,10 @@ class NET_EXPORT_PRIVATE TransportClientSocketPool
                     // |unassigned_jobs_|, or as the associated |job_| of an
                     // element of |unbound_requests_|.
     std::list<raw_ptr<ConnectJob, CtnExperimental>> unassigned_jobs_;
+    // Number of ConnectJobs currently being destroyed by DestroyConnectJob().
+    // While non-zero, the Group must not be treated as empty, since a
+    // ConnectJob destructor may reentrantly run callbacks.
+    size_t jobs_being_destroyed_ = 0;
     RequestQueue unbound_requests_;
     size_t active_socket_count_ = 0;  // number of active client sockets
     // A timer for when to start the backup job.

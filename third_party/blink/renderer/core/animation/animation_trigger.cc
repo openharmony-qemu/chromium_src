@@ -162,7 +162,7 @@ void AnimationTrigger::addAnimation(
     V8AnimationTriggerBehavior activate_behavior,
     V8AnimationTriggerBehavior deactivate_behavior,
     ExceptionState& exception_state) {
-  CHECK(!is_activating_or_deactivating_);
+  CHECK(!forbid_behavior_map_updates_);
 
   if (!animation) {
     return;
@@ -182,7 +182,7 @@ void AnimationTrigger::addAnimation(
 }
 
 void AnimationTrigger::removeAnimation(Animation* animation) {
-  CHECK(!is_activating_or_deactivating_);
+  CHECK(!forbid_behavior_map_updates_);
 
   if (!animation) {
     return;
@@ -237,7 +237,7 @@ void AnimationTrigger::UpdateBehaviorMap(Animation& animation,
 }
 
 void AnimationTrigger::PerformActivate() {
-  base::AutoReset<bool> is_activating(&is_activating_or_deactivating_, true);
+  base::AutoReset<bool> is_activating(&forbid_behavior_map_updates_, true);
 
   for (auto [animation, behaviors] : animation_behavior_map_) {
     if (HasPausedCSSPlayState(animation)) {
@@ -248,7 +248,7 @@ void AnimationTrigger::PerformActivate() {
 }
 
 void AnimationTrigger::PerformDeactivate() {
-  base::AutoReset<bool> is_deactivating(&is_activating_or_deactivating_, true);
+  base::AutoReset<bool> is_deactivating(&forbid_behavior_map_updates_, true);
 
   for (auto [animation, behaviors] : animation_behavior_map_) {
     if (HasPausedCSSPlayState(animation)) {

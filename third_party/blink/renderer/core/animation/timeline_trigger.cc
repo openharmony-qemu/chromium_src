@@ -376,7 +376,7 @@ void TimelineTrigger::HandlePostTripAdd(Animation* animation,
     // We are retroactively activating or deactivating the animation. The same
     // restrictions on activation/deactivation should apply.
     base::AutoReset<bool> is_activating_or_deactivating(
-        &is_activating_or_deactivating_, true);
+        &forbid_behavior_map_updates_, true);
     PerformBehavior(*animation, *new_behavior_for_current_state,
                     exception_state);
     animation->UpdateIfNecessary();

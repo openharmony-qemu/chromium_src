@@ -288,6 +288,13 @@ class VIZ_SERVICE_EXPORT OutputSurface {
   virtual void SetDisplayTransformHint(gfx::OverlayTransform transform) = 0;
   virtual gfx::OverlayTransform GetDisplayTransform() = 0;
 
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  // Called by Display to indicate an active viewport resize.
+  // When true, GetDisplayTransform() should return NONE to avoid
+  // swapchain rotation rebuilds during rapid resizing.
+  virtual void SetResizeDegraded(bool degraded) {}
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
   virtual base::ScopedClosureRunner GetCacheBackBufferCb();
 #endif

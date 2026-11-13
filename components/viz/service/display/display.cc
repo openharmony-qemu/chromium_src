@@ -980,6 +980,39 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
     renderer_->EnsureMinNumberOfBuffers(params.max_pending_swaps + 1);
   }
 
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  // Degrade swapchain rotation to GPU pre-rotation during active resize
+  // to avoid black frames from frequent swapchain rebuilds.
+  // This must be done BEFORE GetDisplayTransform() is called below, so that
+  // the transform and the viewport size (computed from the transform at line
+  // ~1114) are consistent within the same frame.
+  // |current_surface_size_| is the pre-transform size from the renderer and
+  // does not change when degradation toggles, so there is no self-induced
+  // oscillation.
+  // Uses |params.frame_time| (BeginFrame VSync time) instead of Now() to
+  // avoid per-frame clock reads; the timestamp is cleared on recovery so
+  // stable frames short-circuit on is_null() with zero arithmetic.
+  constexpr base::TimeDelta kResizeDegradeTimeout = base::Seconds(1);
+  {
+    bool is_resizing = false;
+    if (current_surface_size_ != last_degrade_surface_size_) {
+      last_degrade_surface_size_ = current_surface_size_;
+      last_degrade_resize_time_ = params.frame_time;
+      is_resizing = true;
+    } else if (!last_degrade_resize_time_.is_null()) {
+      is_resizing =
+          (params.frame_time - last_degrade_resize_time_) < kResizeDegradeTimeout;
+      if (!is_resizing) {
+        last_degrade_resize_time_ = base::TimeTicks();
+      }
+    }
+    if (is_resizing != resize_degraded_sent_) {
+      resize_degraded_sent_ = is_resizing;
+      output_surface_->SetResizeDegraded(is_resizing);
+    }
+  }
+#endif
+
   gfx::OverlayTransform current_display_transform = gfx::OVERLAY_TRANSFORM_NONE;
   Surface* surface = surface_manager_->GetSurfaceForId(current_surface_id_);
   if (surface->HasActiveFrame()) {

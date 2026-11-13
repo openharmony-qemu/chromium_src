@@ -574,6 +574,12 @@ void OutputPresenterOHOS::ScheduleOverlayPlane(
     damage_rect = overlay_plane.damage_rect.IsEmpty()
         ? gfx::Rect(overlay_plane.resource_size_in_pixels)
         : ToEnclosingRect(overlay_plane.damage_rect);
+    // GPU pre-rotation: buffer physical dimensions are swapped relative to
+    // content dimensions. src_rect must be in buffer coordinates.
+    if (transform_ == gfx::OVERLAY_TRANSFORM_ROTATE_CLOCKWISE_90 ||
+        transform_ == gfx::OVERLAY_TRANSFORM_ROTATE_CLOCKWISE_270) {
+      src_rect = gfx::RectF(0, 0, display_rect.height(), display_rect.width());
+    }
   } else {
     if (overlay_plane.priority_hint == gfx::OverlayPriorityHint::kVideo) {
       surface_name = "delegate_child_video";
@@ -693,6 +699,12 @@ void OutputPresenterOHOS::ScheduleOverlayPlane(
   // need to be rotated to the current screen logic rotation direction.
   auto transform =
       is_root ? FromGfxOverlayTransform(transform_) : OH_TRANSFORM_ROTATE_NONE;
+  LOG(DEBUG) << "[DSS-DUAL] OHOS::ScheduleOverlayPlane is_root="
+             << is_root
+             << " gfx_transform=" << static_cast<int>(transform_)
+             << " oh_transform=" << transform
+             << " display_rect=" << display_rect.ToString()
+             << " this=" << this;
 
   surface->SetBufferTransform(transform);
   surface->SetGeometry(src_rect, display_rect, transform);

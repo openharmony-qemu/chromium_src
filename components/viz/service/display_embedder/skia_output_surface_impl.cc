@@ -592,6 +592,13 @@ void SkiaOutputSurfaceImpl::SetDisplayTransformHint(
 }
 
 gfx::OverlayTransform SkiaOutputSurfaceImpl::GetDisplayTransform() {
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  // Degrade swapchain rotation to GPU pre-rotation during active resize
+  // to avoid black frames from frequent swapchain rebuilds.
+  if (resize_degraded_) {
+    return gfx::OverlayTransform::OVERLAY_TRANSFORM_NONE;
+  }
+#endif
   switch (capabilities_.orientation_mode) {
     case OutputSurface::OrientationMode::kLogic:
       return gfx::OverlayTransform::OVERLAY_TRANSFORM_NONE;

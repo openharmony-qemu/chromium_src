@@ -333,6 +333,13 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
 #if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
   int oldWidth_ = 0;
   int oldHeight_ = 0;
+  // Resize degradation detection: tracks |current_surface_size_| changes
+  // to degrade swapchain rotation during active resize. Must be checked
+  // in DrawAndSwap before GetDisplayTransform() is called, so that the
+  // transform and viewport size are consistent within the same frame.
+  gfx::Size last_degrade_surface_size_;
+  base::TimeTicks last_degrade_resize_time_;
+  bool resize_degraded_sent_ = false;
 #endif // ARKWEB_ROTATE_RESIZE
 
 #if DCHECK_IS_ON()

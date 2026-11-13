@@ -288,6 +288,13 @@ bool VulkanSurface::CreateSwapChain(const gfx::Size& size,
   auto vk_transform = transform != gfx::OVERLAY_TRANSFORM_INVALID
                           ? ToVkSurfaceTransformFlag(transform)
                           : surface_caps.currentTransform;
+#if BUILDFLAG(ARKWEB_VULKAN)
+  LOG(DEBUG) << "[DSS] VulkanSurface::CreateSwapChain transform="
+             << static_cast<int>(transform)
+             << " vk_transform=" << vk_transform
+             << " currentTransform=" << surface_caps.currentTransform
+             << " surface_ptr=" << this;
+#endif
   DCHECK(vk_transform == (vk_transform & surface_caps.supportedTransforms));
   if (transform == gfx::OVERLAY_TRANSFORM_INVALID)
     transform = FromVkSurfaceTransformFlag(surface_caps.currentTransform);

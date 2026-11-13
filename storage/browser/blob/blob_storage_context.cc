@@ -392,7 +392,7 @@ void BlobStorageContext::IncrementBlobHandleCount(const std::string& uuid) {
 
 void BlobStorageContext::DecrementBlobHandleCount(const std::string& uuid) {
   scoped_refptr<BlobEntry> entry = registry_.GetEntry(uuid);
-  CHECK_GT(entry->handle_count(), 0u);
+  DCHECK_GT(entry->handle_count(), 0u);
   entry->DecrementHandleCount();
   if (entry->handle_count() == 0) {
     DVLOG(1) << "BlobStorageContext::DecrementBlobHandleCount(" << uuid
@@ -469,7 +469,7 @@ void BlobStorageContext::NotifyTransportCompleteInternal(
 void BlobStorageContext::CancelBuildingBlobInternal(
     scoped_refptr<BlobEntry> entry,
     BlobStatus reason) {
-  CHECK(BlobStatusIsError(reason));
+  DCHECK(BlobStatusIsError(reason));
   entry->OnCancelBuilding(reason);
   FinishBuilding(std::move(entry));
 }

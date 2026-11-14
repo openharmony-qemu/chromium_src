@@ -997,6 +997,12 @@ class CORE_EXPORT LayoutObject : public GarbageCollected<LayoutObject>,
     NOT_DESTROYED();
     return false;
   }
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  virtual bool IsLayoutNative() const {
+    NOT_DESTROYED();
+    return false;
+  }
+#endif
   virtual bool IsLayoutReplaced() const {
     NOT_DESTROYED();
     return false;

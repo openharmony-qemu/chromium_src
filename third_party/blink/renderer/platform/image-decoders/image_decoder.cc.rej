@@ -50,29 +50,6 @@ diff a/third_party/blink/renderer/platform/image-decoders/image_decoder.cc b/thi
  }
  
  wtf_size_t CalculateMaxDecodedBytes(
-@@ -208,10 +216,22 @@ String SniffMimeTypeInternal(scoped_refptr<SegmentReader> reader) {
-   if (CrabbyAVIFImageDecoder::MatchesAVIFSignature(fast_reader)) {
-     return "image/avif";
-   }
- #endif
- 
-+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
-+  if (HEIFImageDecoder::MatchesHeifSignature(reader->GetAsSkData())) {
-+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
-+    ReportPictureDecode("image/heif");
-+#endif
-+    return "image/heif";
-+  }
-+#endif
-+  
-+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
-+    ReportPictureDecode("image/avif");
-+#endif
-   return String();
- }
- 
- // Checks to see if a mime type is an image type with lossy compression, whose
- // size will be restricted via the 'lossy-images-max-bpp' document
 @@ -238,51 +258,63 @@ bool IsLosslessImageMIMEType(const String& mime_type) {
  
  ImageDecoder::ImageDecoder(

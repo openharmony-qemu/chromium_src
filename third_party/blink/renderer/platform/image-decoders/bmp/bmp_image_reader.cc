@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/platform/image-decoders/bmp/bmp_image_reader.h"
 
+#include "arkweb/build/features/features.h"
 #include <array>
 
 #include "base/check.h"

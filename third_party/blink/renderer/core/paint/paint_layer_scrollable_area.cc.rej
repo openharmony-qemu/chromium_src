@@ -1,18 +1,4 @@
 diff a/third_party/blink/renderer/core/paint/paint_layer_scrollable_area.cc b/third_party/blink/renderer/core/paint/paint_layer_scrollable_area.cc	(rejected hunks)
-@@ -655,10 +678,13 @@ gfx::Vector2d PaintLayerScrollableArea::MaximumScrollOffsetInt() const {
-   // than it's overflow clipping box. This is to ensure that content exposed by
-   // hiding the URL bar at the bottom of the screen is visible.
-   gfx::Size visible_size;
-   if (this == controller.RootScrollerArea()) {
-     visible_size = controller.RootScrollerVisibleArea();
-+#if BUILDFLAG(ARKWEB_SCROLLBAR)
-+    utils_->ScaleSize(visible_size);
-+#endif  // ARKWEB_SCROLLBAR
-   } else {
-     visible_size = ToRoundedSize(
-         GetLayoutBox()
-             ->OverflowClipRect(PhysicalOffset(), kIgnoreOverlayScrollbarSize)
-             .size);
 @@ -1397,21 +1423,29 @@ bool PaintLayerScrollableArea::HasHorizontalOverflow() const {
    // problem: it can leave a sliver of horizontal overflow hidden behind the
    // vertical scrollbar without creating a horizontal scrollbar.  This
@@ -66,26 +52,6 @@ diff a/third_party/blink/renderer/core/paint/paint_layer_scrollable_area.cc b/th
  int PaintLayerScrollableArea::HorizontalScrollbarStart() const {
    int x = GetLayoutBox()->BorderLeft().ToInt();
    if (GetLayoutBox()->ShouldPlaceBlockDirectionScrollbarOnLogicalLeft()) {
-@@ -2529,13 +2571,19 @@ PhysicalRect PaintLayerScrollableArea::ScrollIntoView(
-           ? kIgnoreStickyOffset
-           : 0;
- 
-   PhysicalRect local_expose_rect =
-       GetLayoutBox()->AbsoluteToLocalRect(absolute_rect);
-+
-+#if BUILDFLAG(ARKWEB_CLIPBOARD)
-+  ScrollOffset target_offset =
-+      utils_->GetScrollOffset(params, local_expose_rect, scroll_margin);
-+#else
-   ScrollOffset target_offset = scroll_into_view_util::GetScrollOffsetToExpose(
-       *this, local_expose_rect, scroll_margin, *params->align_x.get(),
-       *params->align_y.get());
-+#endif
-   ScrollOffset new_scroll_offset(
-       ClampScrollOffset(gfx::ToRoundedVector2d(target_offset)));
- 
-   ScrollOffset old_scroll_offset = GetScrollOffset();
-   if (params->type == mojom::blink::ScrollType::kUser) {
 @@ -2761,10 +2814,17 @@ bool PaintLayerScrollableArea::UsesCompositedScrolling() const {
           paint_artifact_compositor->UsesCompositedScrolling(
               *properties->Scroll());

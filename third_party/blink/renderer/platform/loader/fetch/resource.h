@@ -502,6 +502,13 @@ class PLATFORM_EXPORT Resource : public GarbageCollected<Resource>,
 
   void DidRemoveClientOrObserver();
 
+#if BUILDFLAG(ARKWEB_INJECT_OFFLINE_RESOURCE)
+  void SetKeepAliveOn() { self_keep_alive_ = SelfKeepAlive<Resource>{this}; }
+  void SetKeepAliveOff() {
+    self_keep_alive_ = SelfKeepAlive<Resource>{nullptr};
+  }
+#endif
+
   void SetIsPreloadedByEarlyHints() { is_preloaded_by_early_hints_ = true; }
 
   bool IsPreloadedByEarlyHints() const { return is_preloaded_by_early_hints_; }
@@ -575,6 +582,11 @@ class PLATFORM_EXPORT Resource : public GarbageCollected<Resource>,
   void ClearData();
 
   virtual void SetEncoding(const String&) {}
+
+#if BUILDFLAG(ARKWEB_V8_COMPILE)
+  virtual String GetArkWebCompile() const { return String(); }
+  virtual void SetArkWebCompile(String arkWebCompile) {}
+#endif
 
   // Call this when the resource is successfully retrieved from MemoryCache.
   void IncrementMemoryCacheHitCount() { ++memory_cache_hit_count_; }

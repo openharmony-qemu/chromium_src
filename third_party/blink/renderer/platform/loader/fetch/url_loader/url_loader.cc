@@ -524,6 +524,9 @@ void URLLoader::LoadSynchronously(
   }
 
   data = sync_load_response.data;
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+  LOG(DEBUG) << "intercept URLLoader::LoadSynchronously---";
+#endif
 }
 
 void URLLoader::LoadAsynchronously(
@@ -534,6 +537,9 @@ void URLLoader::LoadAsynchronously(
         resource_load_info_notifier_wrapper,
     CodeCacheHost* code_cache_host,
     URLLoaderClient* client) {
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+  LOG(DEBUG) << "intercept URLLoader::LoadAsynchronously+++";
+#endif
   if (!context_) {
     return;
   }

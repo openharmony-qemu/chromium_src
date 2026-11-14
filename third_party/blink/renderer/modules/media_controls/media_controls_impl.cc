@@ -1242,6 +1242,7 @@ void MediaControlsImpl::MaybeShowOverlayCastButton() {
 
 void MediaControlsImpl::MakeOpaque() {
   ShowCursor();
+  mediaControlsImplUtils_.MakeOpaqueExt();
   panel_->MakeOpaque();
   MaybeShowOverlayPlayButton();
 }

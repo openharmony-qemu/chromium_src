@@ -227,6 +227,18 @@ String SniffMimeTypeInternal(scoped_refptr<SegmentReader> reader,
   }
 #endif
 
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  if (HEIFImageDecoder::MatchesHeifSignature(reader->GetAsSkData())) {
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+    ReportPictureDecode("image/heif");
+#endif
+    return "image/heif";
+  }
+#endif
+  
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+    ReportPictureDecode("image/avif");
+#endif
   return String();
 }
 

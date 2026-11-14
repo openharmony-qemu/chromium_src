@@ -400,9 +400,9 @@ class PLATFORM_EXPORT ImageDecoder {
   AlphaOption GetAlphaOption() const {
     return premultiply_alpha_ ? kAlphaPremultiplied : kAlphaNotPremultiplied;
   }
-
+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
   cc::AuxImage GetAuxImage() const { return aux_image_; }
-
+#endif
   wtf_size_t GetMaxDecodedBytes() const { return max_decoded_bytes_; }
 
   // Sets the "decode failure" flag.  For caller convenience (since so
@@ -538,7 +538,9 @@ class PLATFORM_EXPORT ImageDecoder {
   const bool premultiply_alpha_;
   const HighBitDepthDecodingOption high_bit_depth_decoding_option_;
   const ColorBehavior color_behavior_;
+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
   const cc::AuxImage aux_image_;
+#endif
   ImageOrientationEnum orientation_ = ImageOrientationEnum::kDefault;
   gfx::Size density_corrected_size_;
 

@@ -785,6 +785,10 @@ void HTMLMediaElement::AttachToNewFrame() {
 }
 
 void HTMLMediaElement::ResetMojoState() {
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  LOG(INFO) << "ResetMojoState";
+  NotifyVideoDestroyed();
+#endif  // ARKWEB_VIDEO_ASSISTANT
   if (media_player_host_remote_)
     media_player_host_remote_->Value().reset();
   media_player_host_remote_ = MakeGarbageCollected<DisallowNewWrapper<
@@ -1843,6 +1847,10 @@ void HTMLMediaElement::StartPlayerLoad() {
 
   const auto preload = EffectivePreloadType();
   web_media_player_->SetPreload(preload);
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  web_media_player_->SetInitialPreload(static_cast<uint32_t>(PreloadType()));
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 
   web_media_player_->RequestRemotePlaybackDisabled(
       FastHasAttribute(html_names::kDisableremoteplaybackAttr));
@@ -3232,6 +3240,9 @@ ScriptPromise<IDLUndefined> HTMLMediaElement::playForBindings(
 
   play_promise_resolvers_.push_back(resolver);
 
+#if BUILDFLAG(ARKWEB_MEDIA)
+  LOG(INFO) << "OhMedia::playForBindings(hash" << std::hex << base::FastHash(base::byte_span_from_ref(this)) << ")";
+#endif // ARKWEB_MEDIA
   std::optional<DOMExceptionCode> code = Play();
   if (code) {
     DCHECK(!play_promise_resolvers_.empty());
@@ -3246,6 +3257,12 @@ ScriptPromise<IDLUndefined> HTMLMediaElement::playForBindings(
 
 std::optional<DOMExceptionCode> HTMLMediaElement::Play() {
   DVLOG(2) << "play(" << *this << ")";
+
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+  if (!is_enabled_HTML_play_) {
+    return std::nullopt;
+  }
+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
 
   std::optional<DOMExceptionCode> exception_code =
       autoplay_policy_->RequestPlay();
@@ -3337,6 +3354,9 @@ void HTMLMediaElement::pause() {
 
 void HTMLMediaElement::PauseInternal(WebMediaPlayer::PauseReason pause_reason) {
   DVLOG(3) << "pauseInternal(" << *this << ")";
+#if BUILDFLAG(ARKWEB_PIP)
+  OnPictureInPictureStateChanged(content::PIP_STATE_PAUSE, 0, 0);
+#endif
 
   if (network_state_ == kNetworkEmpty)
     InvokeResourceSelectionAlgorithm();
@@ -4460,6 +4480,11 @@ void HTMLMediaElement::StopPeriodicTimers() {
 
 void HTMLMediaElement::
     ClearMediaPlayerAndAudioSourceProviderClientWithoutLocking() {
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  LOG(INFO) << "ClearMediaPlayerAndAudioSourceProviderClientWithoutLocking";
+  NotifyVideoDestroyed();
+#endif  // ARKWEB_VIDEO_ASSISTANT
+
   GetAudioSourceProvider().SetClient(nullptr);
   if (web_media_player_) {
     audio_source_provider_.Wrap(nullptr);
@@ -4978,11 +5003,20 @@ void HTMLMediaElement::Trace(Visitor* visitor) const {
   visitor->Trace(load_timer_);
   visitor->Trace(audio_tracks_timer_);
   visitor->Trace(removed_from_document_timer_);
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  visitor->Trace(notify_video_playing_timer_);
+#endif // ARKWEB_VIDEO_ASSISTANT
   visitor->Trace(played_time_ranges_);
   visitor->Trace(async_event_queue_);
   visitor->Trace(error_);
   visitor->Trace(current_source_node_);
   visitor->Trace(next_child_node_to_consider_);
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  visitor->Trace(next_retry_child_node_);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  visitor->Trace(video_experience_reporter_);
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
   visitor->Trace(deferred_load_timer_);
   visitor->Trace(media_source_tracer_);
   visitor->Trace(audio_tracks_);
@@ -5375,6 +5409,12 @@ void HTMLMediaElement::DidMediaMetadataChange(
   for (auto& observer : media_player_observer_remote_set_->Value()) {
     observer->OnMediaMetadataChanged(has_audio, has_video, media_content_type);
   }
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  if (HasAudio()) {
+    html_media_element_utils_.MutedChangedOverlay(muted_);
+  }
+#endif // ARKWEB_VIDEO_ASSISTANT
 
   video_codec_ = has_video ? std::make_optional(video_codec) : std::nullopt;
   audio_codec_ = has_audio ? std::make_optional(audio_codec) : std::nullopt;

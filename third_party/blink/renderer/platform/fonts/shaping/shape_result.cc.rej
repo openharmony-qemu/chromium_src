@@ -14,21 +14,3 @@ diff a/third_party/blink/renderer/platform/fonts/shaping/shape_result.cc b/third
    unsigned char_index_and_bit_field : 16;
    float advance;
  };
-@@ -649,11 +653,17 @@ unsigned ShapeResult::CaretOffsetForHitTest(float x,
-   EnsureGraphemes(text);
- 
-   GlyphIndexResult result;
-   OffsetForPosition(x, BreakGlyphsOption(true), &result);
- 
-+  #if BUILDFLAG(IS_OHOS)
-+  LOG(DEBUG) << "ShapeResult::CaretOffsetForHitTest, x - result.origin_x: "
-+             << (x - result.origin_x) << ", result.advance: " << result.advance;
-+  if (x - result.origin_x <= result.advance * SEGMENTATION_THREDHOLD)
-+#else
-   if (x - result.origin_x <= result.advance / 2)
-+#endif
-     return result.left_character_index;
-   return result.right_character_index;
- }
- 
- unsigned ShapeResult::OffsetToFit(float x, TextDirection line_direction) const {

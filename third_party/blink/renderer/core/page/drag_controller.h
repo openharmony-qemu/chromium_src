@@ -29,6 +29,7 @@
 #include <optional>
 
 #include "third_party/blink/public/common/input/pointer_id.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/core/dom/events/event_target.h"
 #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"

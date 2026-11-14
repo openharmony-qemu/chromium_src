@@ -39,6 +39,9 @@
 #include <memory>
 #include <utility>
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/auto_reset.h"
 #include "base/notreached.h"
 #include "base/strings/strcat.h"
@@ -145,6 +148,10 @@
 #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "url/url_features.h"
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+#include "url/ohos/log_utils.h"
+#endif
 
 namespace blink {
 
@@ -1364,7 +1371,11 @@ void FrameLoader::CommitNavigation(
 
   // TODO(dgozman): get rid of provisional document loader and most of the code
   // below. We should probably call DocumentLoader::CommitNavigation directly.
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  DocumentLoader* new_document_loader = MakeGarbageCollected<ArkWebDocumentLoaderExt>(
+#else
   DocumentLoader* new_document_loader = MakeGarbageCollected<DocumentLoader>(
+#endif
       frame_, navigation_type, std::move(navigation_params),
       std::move(policy_container), std::move(extra_data));
 

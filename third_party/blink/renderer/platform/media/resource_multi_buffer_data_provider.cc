@@ -36,6 +36,10 @@
 #include "third_party/blink/renderer/platform/weborigin/security_origin.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+#include "base/hash/hash.h"
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
 namespace blink {
 
 // Defers Accept-Encoding injection to the network layer for media range
@@ -544,6 +548,10 @@ void ResourceMultiBufferDataProvider::DidFail(const WebURLError& error) {
 
   if (url_data_->url_index() && retries_ < kMaxRetries && pos_ != 0) {
     retries_++;
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  LOG(INFO) << "OhMedia, DidFail reason=" << error.reason() << ", retry time is:" << retries_
+            << "(hash" << std::hex << base::FastHash(base::byte_span_from_ref(this)) << ")";
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
     task_runner_->PostDelayedTask(
         FROM_HERE,
         blink::BindOnce(&ResourceMultiBufferDataProvider::Start,
@@ -553,6 +561,11 @@ void ResourceMultiBufferDataProvider::DidFail(const WebURLError& error) {
   } else {
     // We don't need to continue loading after failure.
     // Note that calling Fail() will most likely delete this object.
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  LOG(INFO) << "OhMedia, DidFail reason=" << error.reason()
+            << ", over retry time(hash" << std::hex << base::FastHash(base::byte_span_from_ref(this)) << ")";
+    url_data_->NotifyMediaWebURLError(error.reason());
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
     url_data_->Fail();
   }
 }

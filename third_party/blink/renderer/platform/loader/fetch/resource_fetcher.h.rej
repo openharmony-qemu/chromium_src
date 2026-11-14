@@ -15,19 +15,3 @@ diff a/third_party/blink/renderer/platform/loader/fetch/resource_fetcher.h b/thi
    // Set the deferring state of each loader owned by this ResourceFetcher. This
    // method must be called when the page freezing state changes.
    // TODO(yhirano): Rename this to a more easily recognizable name.
-@@ -733,10 +738,15 @@ class PLATFORM_EXPORT ResourceFetcher
-   LcppDeferUnusedPreloadPreloadedReason
-       defer_unused_preload_preloaded_reason_for_testing_;
-   features::LcppDeferUnusedPreloadExcludedResourceType
-       defer_unused_preload_excluded_resource_type_for_testing_;
- 
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  bool allow_preload_record_ = true;
-+  KURL main_url_;
-+#endif
-+
-   // The accumulated time taken by `DidLoadResourceFromMemoryCache()`.
-   base::TimeDelta total_taken_time_for_did_load_resource_from_memory_cache_;
- 
-   MemoryPressureListenerRegistration memory_pressure_listener_registration_;
- };

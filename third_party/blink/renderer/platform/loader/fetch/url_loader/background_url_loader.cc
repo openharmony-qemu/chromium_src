@@ -337,6 +337,11 @@ class BackgroundURLLoader::Context
     }
 
    private:
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+    void OnTransferDataWithSharedMemory(base::ReadOnlySharedMemoryRegion region,
+                                        uint64_t buffer_size) override{}
+#endif
+
     scoped_refptr<Context> context_;
     const scoped_refptr<base::SequencedTaskRunner> background_task_runner_;
     std::unique_ptr<BackgroundResponseProcessor> background_response_processor_;

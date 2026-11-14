@@ -31,18 +31,3 @@ diff a/third_party/blink/renderer/core/loader/empty_clients.h b/third_party/blin
  
    void DidStartLoading() override {}
    void DidStopLoading() override {}
-@@ -422,10 +440,14 @@ class CORE_EXPORT EmptyLocalFrameClient : public LocalFrameClient {
-   void DocumentElementAvailable() override {}
-   void RunScriptsAtDocumentElementAvailable() override {}
-   void RunScriptsAtDocumentReady(bool) override {}
-   void RunScriptsAtDocumentIdle() override {}
- 
-+#if BUILDFLAG(ARKWEB_JSPROXY)
-+  void RunScriptsAtHeadElementAvailable() override {}
-+#endif
-+
-   void DidCreateScriptContext(v8::Local<v8::Context>,
-                               int32_t world_id) override {}
-   void WillReleaseScriptContext(v8::Local<v8::Context>,
-                                 int32_t world_id) override {}
-   bool AllowScriptExtensions() override { return false; }

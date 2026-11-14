@@ -144,6 +144,9 @@ class CORE_EXPORT ClassicPendingScript final
 
   // The request is intervened by document.write() intervention.
   bool intervened_ = false;
+#if BUILDFLAG(ARKWEB_V8_COMPILE)
+  String arkWebCompile_ = String();
+#endif
 };
 
 }  // namespace blink

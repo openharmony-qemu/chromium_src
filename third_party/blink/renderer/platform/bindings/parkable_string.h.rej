@@ -23,17 +23,3 @@ diff a/third_party/blink/renderer/platform/bindings/parkable_string.h b/third_pa
  // |ToString()| on a parked string.
  // |Lock()| does *not* unpark a string.
  class PLATFORM_EXPORT ParkableStringImpl
-@@ -362,10 +367,13 @@ ASSERT_SIZE(ParkableStringImpl, void* [3]);
- class PLATFORM_EXPORT ParkableString final {
-   DISALLOW_NEW();
- 
-  public:
-   ParkableString() : impl_(nullptr) {}
-+#if BUILDFLAG(ARKWEB_JAVASCRIPT_BRIDGE)
-+  explicit ParkableString(scoped_refptr<StringImpl>&& impl, bool is_parkable);
-+#endif
-   explicit ParkableString(scoped_refptr<StringImpl>&& impl);
-   ParkableString(scoped_refptr<StringImpl>&& impl,
-                  std::unique_ptr<ParkableStringImpl::SecureDigest> digest);
-   ParkableString(const ParkableString& rhs) : impl_(rhs.impl_) {}
-   ~ParkableString();

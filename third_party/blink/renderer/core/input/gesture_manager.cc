@@ -4,6 +4,7 @@
 
 #include "third_party/blink/renderer/core/input/gesture_manager.h"
 
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/public/common/input/web_input_event.h"
 #include "third_party/blink/public/common/input/web_pointer_event.h"
 #include "third_party/blink/public/mojom/frame/user_activation_notification_type.mojom-blink.h"

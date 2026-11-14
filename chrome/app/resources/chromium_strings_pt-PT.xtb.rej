@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_pt-PT.xtb b/chrome/app/resources/chromium_strings_pt-PT.xtb	(rejected hunks)
-@@ -104,10 +104,11 @@
- <translation id="2190166659037789668">Erro na verificação de atualizações: <ph name="UPDATE_CHECK_ERROR" />.</translation>
- <translation id="2199210295479376551">Remover conta do Chromium</translation>
- <translation id="2210502920229141283">Mantenha-se em segurança quando estiver em viagem com a Navegação segura melhorada no Chromium para iOS</translation>
- <translation id="2210682093923538346">Site perigoso. O Chromium removeu notificações.</translation>
- <translation id="2236949375853147973">A minha atividade</translation>
-+<translation id="2238104961394611930">Ativado • Não é possível verificar a fonte da extensão</translation>
- <translation id="2238130810669087193">Para aceder aos seus endereços e muito mais em todos os seus dispositivos, inicie sessão no Chromium. Este endereço é guardado na sua Conta Google depois de iniciar sessão.</translation>
- <translation id="2241627712206172106">Se partilhar um computador, os amigos e os familiares podem navegar separadamente e configurar o Chromium da forma que quiserem.</translation>
- <translation id="2283803047247799269">Pesquisar este separador com a pesquisa de imagens</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{O Chromium recomenda pausar o separador que está a abrandar o navegador}other{O Chromium recomenda pausar os separadores que estão a abrandar o navegador}}</translation>
- <translation id="2307973900865360088">Manter na Dock</translation>
 @@ -228,10 +229,11 @@
  <translation id="3509308970982693815">Feche todas as janelas do Chromium e tente novamente.</translation>
  <translation id="3522404737534491619">Para partilhar a sua janela, permita a gravação de ecrã para o Chromium nas Definições do sistema</translation>

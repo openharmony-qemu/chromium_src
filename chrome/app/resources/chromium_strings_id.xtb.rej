@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_id.xtb b/chrome/app/resources/chromium_strings_id.xtb	(rejected hunks)
-@@ -104,10 +104,11 @@
- <translation id="2190166659037789668">Error pemeriksaan update: <ph name="UPDATE_CHECK_ERROR" />.</translation>
- <translation id="2199210295479376551">Hapus akun dari Chromium</translation>
- <translation id="2210502920229141283">Tetap aman kapan saja di mana saja dengan Safe Browsing yang Disempurnakan di Chromium untuk iOS</translation>
- <translation id="2210682093923538346">Situs berbahaya. Chromium menghapus izin notifikasi.</translation>
- <translation id="2236949375853147973">Aktivitas Saya</translation>
-+<translation id="2238104961394611930">Hidup • Sumber ekstensi tidak dapat diverifikasi</translation>
- <translation id="2238130810669087193">Untuk mendapatkan alamat dan info Anda yang lain di semua perangkat Anda, login ke Chromium. Alamat ini akan disimpan di Akun Google Anda setelah Anda login.</translation>
- <translation id="2241627712206172106">Jika Anda berbagi komputer, teman dan keluarga bisa menjelajah secara terpisah dan menyiapkan Chromium sesuai keinginannya.</translation>
- <translation id="2283803047247799269">Telusuri tab ini dengan Penelusuran Gambar</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{Chromium merekomendasikan untuk menjeda tab yang memperlambat browser Anda}other{Chromium merekomendasikan untuk menjeda tab yang memperlambat browser Anda}}</translation>
- <translation id="2307973900865360088">Simpan di Dok</translation>
 @@ -228,10 +229,11 @@
  <translation id="3509308970982693815">Tutup semua jendela Chromium dan coba lagi.</translation>
  <translation id="3522404737534491619">Untuk membagikan jendela Anda, izinkan perekaman layar untuk Chromium di Setelan Sistem</translation>

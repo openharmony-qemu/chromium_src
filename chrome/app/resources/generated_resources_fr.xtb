@@ -8,7 +8,7 @@
 <translation id="100323615638474026">Appareil USB (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
 <translation id="1003355351496161312">Navigation sécurisée Google</translation>
 <translation id="1003917207516838287">Historique des téléchargements récents</translation>
-<translation id="1004218526896219317">Accès aux sites</translation>
+<translation id="1004218526896219317">Accès au site</translation>
 <translation id="1005230401424685968">AAAA</translation>
 <translation id="1005274289863221750">Utiliser votre micro et votre caméra</translation>
 <translation id="1005333234656240382">Activer le débogage ADB ?</translation>
@@ -99,6 +99,7 @@
 <translation id="1061904396131502319">Il est presque temps de faire une pause</translation>
 <translation id="10619348099955377">Copier le nom à afficher</translation>
 <translation id="1062407476771304334">Remplacer</translation>
+<translation id="106417762508322279">Autorisations facultatives</translation>
 <translation id="1064236804542808595">Restaurer les raccourcis de l'organisation</translation>
 <translation id="1065369186007547872">Chrome considère que vous ne souhaitez pas recevoir de notifications de ce site. Les demandes sont donc masquées pour réduire les interruptions.</translation>
 <translation id="1066964438793906105">Rechercher des logiciels malveillants</translation>
@@ -613,6 +614,7 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
 <translation id="1462480037563370607">Ajouter des sites manuellement</translation>
 <translation id="1462850958694534228">Examiner la modification de l'icône</translation>
 <translation id="1463112138205428654"><ph name="FILE_NAME" /> a été bloqué par la Protection Avancée.</translation>
+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Cette extension risque de ne plus être prise en charge bientôt}other{Ces extensions pourraient bientôt ne plus être prises en charge}}</translation>
 <translation id="1464044141348608623">Ne pas autoriser les sites à savoir quand vous utilisez activement votre appareil</translation>
 <translation id="1464047267926346987">Stockez vos mots de passe, favoris et plus</translation>
 <translation id="1464597059227482327">Si vous partagez des fichiers avec un Chromebook qui ne figure pas dans vos contacts, assurez-vous que l'option "Visibilité à proximité" est activée sur ce Chromebook. Pour activer la fonctionnalité "Visibilité à proximité", sélectionnez l'option "Visibilité à proximité" en bas à droite. <ph name="LINK_BEGIN" />En savoir plus<ph name="LINK_END" /></translation>
@@ -1434,6 +1436,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="2099466547073823024">Date : <ph name="DATE_RANGE" /></translation>
 <translation id="2099883893520019102">15 dernières minutes</translation>
 <translation id="2101225219012730419">Version :</translation>
+<translation id="2101982145804934852">Autoriser cette extension à lire et modifier vos données sur les sites Web que vous visitez :</translation>
 <translation id="2102396546234652240">Ne pas autoriser les sites à utiliser votre micro</translation>
 <translation id="2102495993840063010">Applications Android</translation>
 <translation id="2104166991923847969">Désactiver le point d'accès automatiquement</translation>
@@ -3097,7 +3100,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3340978935015468852">paramètres</translation>
 <translation id="3341091511696469129">Chrome peut créer et traduire des sous-titres pour les langues affichées ici</translation>
 <translation id="3341699307020049241">Code incorrect. Il vous reste <ph name="RETRIES" /> tentatives.</translation>
-<translation id="3341703758641437857">Autoriser l'accès aux URL de fichier</translation>
+<translation id="3341703758641437857">Autorisation d'accès aux URL de fichiers</translation>
 <translation id="334171495789408663">Jeton copié</translation>
 <translation id="3342361181740736773">"<ph name="TRIGGERING_EXTENSION_NAME" />" souhaite supprimer cette extension.</translation>
 <translation id="334252345105450327">Faire une capture d'écran</translation>
@@ -4105,7 +4108,7 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
 <translation id="4067839975993712852">Marquer l'onglet actif comme lu</translation>
 <translation id="4068776064906523561">Empreintes digitales enregistrées</translation>
 <translation id="4070132839822635162">Ne pas se connecter</translation>
-<translation id="407173827865827707">En cas de clic</translation>
+<translation id="407173827865827707">Lors du clic</translation>
 <translation id="4072805772816336153">Réessayez plus tard</translation>
 <translation id="4074164314564067597">clavier</translation>
 <translation id="407520071244661467">Mise à l'échelle</translation>
@@ -5388,6 +5391,7 @@ Appuyez sur Ctrl+Alt+Baisser la luminosité pour faire un zoom arrière.</transl
 <translation id="5068553687099139861">d'afficher les mots de passe</translation>
 <translation id="506886127401228110">Activer les applications Web isolées</translation>
 <translation id="5068919226082848014">Pizza</translation>
+<translation id="5068995096404904646">Aucune donnée</translation>
 <translation id="5070630163913211970">L'onglet actuel est partagé avec Gemini lorsque vous démarrez une nouvelle discussion. <ph name="LINK_BEGIN" />En savoir plus sur l'IA et la confidentialité<ph name="LINK_END" /></translation>
 <translation id="5071295820492622726">Retour aux téléchargements récents</translation>
 <translation id="5071892329440114717">Afficher les détails de la protection standard</translation>
@@ -10330,6 +10334,7 @@ Cela peut inclure des informations sur les logiciels installés, les fichiers, v
 <translation id="8861568709166518036">Utilisez les boutons à l'écran pour accéder à l'accueil, revenir en arrière et changer d'appli. S'active automatiquement si ChromeVox ou les clics automatiques sont activés.</translation>
 <translation id="8862171793076850931">Autorisation de diffusion refusée. Ouvrez un article du centre d'aide dans un nouvel onglet pour en savoir plus.</translation>
 <translation id="8863753581171631212">Ouvrir le lien dans une nouvelle fenêtre <ph name="APP" /></translation>
+<translation id="8863852141506257401">Désactivé par la liste de blocage</translation>
 <translation id="8864055848767439877">Partage de <ph name="TAB_NAME" /> avec <ph name="APP_NAME" />…</translation>
 <translation id="8864104359314908853">Votre mot de passe est enregistré</translation>
 <translation id="8865112428068029930">Vous utilisez un ordinateur partagé ? Essayez d'ouvrir une fenêtre de navigation privée.</translation>
@@ -10608,6 +10613,7 @@ Cela peut inclure des informations sur les logiciels installés, les fichiers, v
 <translation id="9062873887761404531">Effacer le raccourci de navigation</translation>
 <translation id="9063208415146866933">Erreur de la ligne <ph name="ERROR_LINE_START" /> à la ligne <ph name="ERROR_LINE_END" /></translation>
 <translation id="9064275926664971810">Activer la saisie automatique pour remplir les formulaires d'un simple clic</translation>
+<translation id="9064735624474258556">Cette extension ne peut pas lire et modifier les informations du site ou s'exécuter en arrière-plan</translation>
 <translation id="9065203028668620118">Modifier</translation>
 <translation id="9066394310994446814">Cet élément s'affiche en raison de vos activités précédentes sur les services Google. Vous pouvez consulter vos données, les supprimer et modifier vos paramètres, sur <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
         <ph name="BREAK" />

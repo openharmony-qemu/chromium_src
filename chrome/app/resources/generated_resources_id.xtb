@@ -99,6 +99,7 @@
 <translation id="1061904396131502319">Hampir waktunya istirahat</translation>
 <translation id="10619348099955377">Salin nama tampilan</translation>
 <translation id="1062407476771304334">Ganti</translation>
+<translation id="106417762508322279">Izin opsional</translation>
 <translation id="1064236804542808595">Pulihkan pintasan organisasi</translation>
 <translation id="1065369186007547872">Chrome menganggap Anda tidak ingin menerima notifikasi dari situs ini. Jadi, permintaan disembunyikan untuk mengurangi gangguan.</translation>
 <translation id="1066964438793906105">Memindai malware</translation>
@@ -614,6 +615,7 @@ Periksa sandi Anda kapan saja di <ph name="GOOGLE_PASSWORD_MANAGER" />.</transla
 <translation id="1462480037563370607">Tambahkan situs secara manual</translation>
 <translation id="1462850958694534228">Tinjau pembaruan ikon</translation>
 <translation id="1463112138205428654"><ph name="FILE_NAME" /> diblokir oleh Perlindungan Lanjutan.</translation>
+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Ekstensi ini mungkin akan segera tidak didukung}other{Ekstensi ini mungkin akan segera tidak didukung}}</translation>
 <translation id="1464044141348608623">Jangan izinkan situs mengetahui saat Anda aktif menggunakan perangkat</translation>
 <translation id="1464047267926346987">Simpan sandi, bookmark, dan lainnya</translation>
 <translation id="1464597059227482327">Jika Anda berbagi dengan Chromebook yang tidak ada dalam kontak Anda, pastikan Chromebook sudah mengaktifkan “Visibilitas Berbagi Langsung”. Untuk mengaktifkan “Visibilitas Berbagi Langsung”, pilih pojok kanan bawah lalu pilih untuk mengaktifkan “Visibilitas Berbagi Langsung”. <ph name="LINK_BEGIN" />Pelajari lebih lanjut<ph name="LINK_END" /></translation>
@@ -1235,7 +1237,7 @@ Periksa sandi Anda kapan saja di <ph name="GOOGLE_PASSWORD_MANAGER" />.</transla
 <translation id="1927632033341042996">Jari <ph name="NEW_FINGER_NUMBER" /></translation>
 <translation id="192817607445937251">PIN layar kunci</translation>
 <translation id="192858925209436740">Hubungkan OneDrive ke aplikasi File untuk mengelola dokumen tersimpan dari Chromebook. Anda harus login dengan akun Microsoft Anda.</translation>
-<translation id="1928696683969751773">Update</translation>
+<translation id="1928696683969751773">Pembaruan</translation>
 <translation id="1929343511231420085">Semua port serial</translation>
 <translation id="1929546189971853037">Baca histori penjelajahan Anda di semua perangkat tempat Anda masuk</translation>
 <translation id="1929774028758671973">Kontak dapat berbagi dengan Anda saat mereka berada di sekitar. Anda akan diminta untuk menyetujui permintaan ini. Anda tidak perlu menyetujui berbagi antarperangkat yang login ke <ph name="USER_EMAIL" />.</translation>
@@ -1443,6 +1445,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="2099466547073823024">Tanggal: <ph name="DATE_RANGE" /></translation>
 <translation id="2099883893520019102">15 menit terakhir</translation>
 <translation id="2101225219012730419">Versi:</translation>
+<translation id="2101982145804934852">Izinkan ekstensi ini membaca dan mengubah data Anda di situs web yang Anda kunjungi:</translation>
 <translation id="2102396546234652240">Jangan izinkan situs menggunakan mikrofon Anda</translation>
 <translation id="2102495993840063010">Aplikasi Android</translation>
 <translation id="2104166991923847969">Otomatis nonaktifkan hotspot</translation>
@@ -1563,7 +1566,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="2186539124645132614">Mulai percakapan baru dengan Gemini</translation>
 <translation id="2186711480981247270">Halaman yang dibagikan dari perangkat lain</translation>
 <translation id="2187675480456493911">Disinkronkan dengan perangkat lain di akun Anda. Setelan yang diubah oleh pengguna lain tidak akan disinkronkan. <ph name="LINK_BEGIN" />Pelajari lebih lanjut<ph name="LINK_END" /></translation>
-<translation id="2187906491731510095">Ekstensi diupdate</translation>
+<translation id="2187906491731510095">Ekstensi diperbarui</translation>
 <translation id="2188881192257509750">Buka <ph name="APPLICATION" /></translation>
 <translation id="2188919919468240749">Hapus Grup Tab?</translation>
 <translation id="2190069059097339078">Pembuka Kredensial Wi-Fi</translation>
@@ -2779,7 +2782,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="3083193146044397360">Diblokir sementara untuk melindungi keamanan Anda</translation>
 <translation id="3083899879156272923">Pindahkan layar sambil mempertahankan mouse di tengah layar</translation>
 <translation id="3084121729444215602"><ph name="EXTENSION_NAME" /> disematkan oleh Administrator</translation>
-<translation id="3084548735795614657">Lepaskan untuk memasang</translation>
+<translation id="3084548735795614657">Letakkan untuk memasang</translation>
 <translation id="3084771660770137092">Chrome kehabisan memori atau proses untuk halaman web dihentikan karena beberapa alasan lain. Untuk melanjutkan, muat ulang atau buka halaman lain.</translation>
 <translation id="3085412380278336437">Situs dapat menggunakan kamera Anda</translation>
 <translation id="3087734570205094154">Bawah</translation>
@@ -4119,7 +4122,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="4067839975993712852">Tandai tab saat ini sebagai telah dibaca</translation>
 <translation id="4068776064906523561">Sidik jari yang disimpan</translation>
 <translation id="4070132839822635162">Jangan login</translation>
-<translation id="407173827865827707">Saat diklik</translation>
+<translation id="407173827865827707">Pada saat diklik</translation>
 <translation id="4072805772816336153">Coba lagi nanti</translation>
 <translation id="4074164314564067597">keyboard</translation>
 <translation id="407520071244661467">Skala</translation>
@@ -5403,6 +5406,7 @@ Gunakan Ctrl + Alt + Kurangi kecerahan untuk memperkecil.</translation>
 <translation id="5068553687099139861">menampilkan sandi</translation>
 <translation id="506886127401228110">Aktifkan aplikasi web terisolasi</translation>
 <translation id="5068919226082848014">Pizza</translation>
+<translation id="5068995096404904646">Tidak ada apa pun di sini</translation>
 <translation id="5070630163913211970">Tab saat ini dibagikan kepada Gemini saat Anda memulai percakapan baru. <ph name="LINK_BEGIN" />Pelajari lebih lanjut AI dan privasi<ph name="LINK_END" /></translation>
 <translation id="5071295820492622726">Kembali ke download terbaru</translation>
 <translation id="5071892329440114717">Tampilkan detail perlindungan standar</translation>
@@ -10342,6 +10346,7 @@ Informasi ini dapat mencakup informasi tentang software yang diinstal, file, bro
 <translation id="8861568709166518036">Gunakan tombol di layar untuk membuka layar utama, kembali, dan beralih aplikasi. Setelan ini akan otomatis aktif jika ChromeVox atau klik otomatis diaktifkan.</translation>
 <translation id="8862171793076850931">Izin untuk melakukan transmisi ditolak. Buka artikel pusat bantuan di tab baru untuk mempelajari lebih lanjut.</translation>
 <translation id="8863753581171631212">Buka link di <ph name="APP" /> baru</translation>
+<translation id="8863852141506257401">Mati · Dinonaktifkan berdasarkan daftar blokir</translation>
 <translation id="8864055848767439877">Membagikan <ph name="TAB_NAME" /> ke <ph name="APP_NAME" /></translation>
 <translation id="8864104359314908853">Sandi Anda disimpan</translation>
 <translation id="8865112428068029930">Menggunakan komputer bersama? Coba buka jendela Samaran.</translation>

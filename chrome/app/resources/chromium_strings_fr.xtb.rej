@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_fr.xtb b/chrome/app/resources/chromium_strings_fr.xtb	(rejected hunks)
-@@ -104,10 +104,11 @@ Certaines fonctionnalités ne seront peut-être pas disponibles, et les modifica
- <translation id="2190166659037789668">Erreur lors de la recherche de mises à jour : <ph name="UPDATE_CHECK_ERROR" />.</translation>
- <translation id="2199210295479376551">Retirer le compte de Chromium</translation>
- <translation id="2210502920229141283">Pour vous protéger où que vous soyez, utilisez la navigation sécurisée avec protection renforcée de Chromium pour iOS</translation>
- <translation id="2210682093923538346">Site dangereux. Chromium a supprimé l'autorisation de notification.</translation>
- <translation id="2236949375853147973">Mon activité</translation>
-+<translation id="2238104961394611930">Activé • La source de l'extension ne peut être vérifiée</translation>
- <translation id="2238130810669087193">Pour accéder à vos adresses et plus encore sur tous vos appareils, connectez-vous à Chromium. Cette adresse sera enregistrée dans votre compte Google une fois que vous vous serez connecté.</translation>
- <translation id="2241627712206172106">Si vous partagez un ordinateur avec vos proches, ceux-ci peuvent configurer Chromium comme bon leur semble et naviguer sur le Web à leur manière.</translation>
- <translation id="2283803047247799269">Rechercher dans cet onglet avec la recherche dans des images</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{Chromium recommande de suspendre l'onglet qui ralentit votre navigateur}one{Chromium recommande de suspendre l'onglet qui ralentit votre navigateur}other{Chromium recommande de suspendre les onglets qui ralentissent votre navigateur}}</translation>
- <translation id="2307973900865360088">Garder dans le Dock</translation>
 @@ -228,10 +229,11 @@ Certaines fonctionnalités ne seront peut-être pas disponibles, et les modifica
  <translation id="3509308970982693815">Veuillez fermer toutes les fenêtres de Chromium, puis réessayer.</translation>
  <translation id="3522404737534491619">Pour partager votre fenêtre, autorisez l'enregistrement d'écran pour Chromium dans les réglages système</translation>

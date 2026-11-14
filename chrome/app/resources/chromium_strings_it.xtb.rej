@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_it.xtb b/chrome/app/resources/chromium_strings_it.xtb	(rejected hunks)
-@@ -103,10 +103,11 @@
- <translation id="2190166659037789668">Errore controllo aggiornamenti: <ph name="UPDATE_CHECK_ERROR" />.</translation>
- <translation id="2199210295479376551">Rimuovi account da Chromium</translation>
- <translation id="2210502920229141283">Maggiore sicurezza ovunque ti trovi con la Navigazione sicura avanzata su Chromium per iOS</translation>
- <translation id="2210682093923538346">Sito pericoloso. Chromium ha rimosso le notifiche.</translation>
- <translation id="2236949375853147973">Le mie attività</translation>
-+<translation id="2238104961394611930">Attivato • La sorgente di estensione non può essere verificata</translation>
- <translation id="2238130810669087193">Accedi a Chromium per trovare gli indirizzi e altri dati su tutti i dispositivi Questo indirizzo verrà salvato nel tuo Account Google dopo l'accesso.</translation>
- <translation id="2241627712206172106">Se condividi un computer, i tuoi amici e la tua famiglia possono navigare separatamente e configurare Chromium in base alle proprie esigenze.</translation>
- <translation id="2283803047247799269">Cerca in questa scheda con la ricerca immagini</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{Chromium consiglia di mettere in pausa la scheda che rallenta il browser}other{Chromium consiglia di mettere in pausa le schede che rallentano il browser}}</translation>
- <translation id="2307973900865360088">Mantieni nel dock</translation>
 @@ -227,10 +228,11 @@
  <translation id="3509308970982693815">Chiudi tutte le finestre di Chromium e riprova.</translation>
  <translation id="3522404737534491619">Per condividere la finestra, consenti la Registrazione dello schermo per Chromium nelle Impostazioni di sistema.</translation>

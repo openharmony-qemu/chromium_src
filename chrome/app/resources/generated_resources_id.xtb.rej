@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/generated_resources_id.xtb	(rejected hunks)
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">Selamat datang di <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">Buat Kode QR untuk Link ini</translation>
- <translation id="1061904396131502319">Hampir waktunya istirahat</translation>
- <translation id="10619348099955377">Salin nama tampilan</translation>
- <translation id="1062407476771304334">Ganti</translation>
-+<translation id="106417762508322279">Izin opsional</translation>
- <translation id="1064236804542808595">Pulihkan pintasan organisasi</translation>
- <translation id="1065369186007547872">Chrome menganggap Anda tidak ingin menerima notifikasi dari situs ini. Jadi, permintaan disembunyikan untuk mengurangi gangguan.</translation>
- <translation id="1066964438793906105">Memindai malware</translation>
- <translation id="1067661089446014701">Untuk keamanan tambahan, Anda dapat mengenkripsi sandi di perangkat Anda sebelum disimpan ke Akun Google Anda</translation>
- <translation id="1067922213147265141">Layanan Google lainnya</translation>
 @@ -261,10 +262,11 @@ Periksa sandi Anda kapan saja di <ph name="GOOGLE_PASSWORD_MANAGER" />.</transla
  <translation id="1168704243733734901">Tema AI terbaru <ph name="INDEX" /> dari <ph name="SUBJECT" />, dalam gaya <ph name="STYLE" />, dengan mood <ph name="MOOD" />.</translation>
  <translation id="1168799042879144934">Tanya Google tentang halaman sebelumnya</translation>
@@ -36,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="1201402288615127009">Berikutnya</translation>
  <translation id="1202116106683864634">Yakin ingin menghapus kunci sandi ini?</translation>
  <translation id="1202596434010270079">Aplikasi Kios telah diperbarui. Lepaskan stik USB.</translation>
-@@ -686,10 +688,11 @@ Izin yang telah Anda berikan ke aplikasi dapat berlaku untuk akun ini. Anda dapa
- <translation id="146219525117638703">Status ONC</translation>
- <translation id="146220085323579959">Internet terputus. Periksa koneksi internet Anda dan coba lagi.</translation>
- <translation id="1462480037563370607">Tambahkan situs secara manual</translation>
- <translation id="1462850958694534228">Tinjau pembaruan ikon</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" /> diblokir oleh Perlindungan Lanjutan.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Ekstensi ini mungkin akan segera tidak didukung}other{Ekstensi ini mungkin akan segera tidak didukung}}</translation>
- <translation id="1464044141348608623">Jangan izinkan situs mengetahui saat Anda aktif menggunakan perangkat</translation>
- <translation id="1464047267926346987">Simpan sandi, bookmark, dan lainnya</translation>
- <translation id="1464258312790801189">Akun Anda</translation>
- <translation id="1464597059227482327">Jika Anda berbagi dengan Chromebook yang tidak ada dalam kontak Anda, pastikan Chromebook sudah mengaktifkan “Visibilitas Berbagi Langsung”. Untuk mengaktifkan “Visibilitas Berbagi Langsung”, pilih pojok kanan bawah lalu pilih untuk mengaktifkan “Visibilitas Berbagi Langsung”. <ph name="LINK_BEGIN" />Pelajari lebih lanjut<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Untuk preferensi perangkat, buka Setelan.</translation>
 @@ -1265,11 +1268,11 @@ Izin yang telah Anda berikan ke aplikasi dapat berlaku untuk akun ini. Anda dapa
  <translation id="1833059747301212935">Akses dokumen terbaru dan acara kalender mendatang dengan mudah</translation>
  <translation id="183445248400150852">Situs menggunakan fitur ini untuk mengganti input keyboard Anda, seperti untuk game atau aplikasi desktop jarak jauh</translation>
@@ -61,19 +37,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="1841616161104323629">Data perangkat hilang.</translation>
  <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> nonaktif</translation>
  <translation id="184183613002882946">Tidak, tetap gunakan 1 tombol akses</translation>
-@@ -1401,11 +1404,11 @@ Izin yang telah Anda berikan ke aplikasi dapat berlaku untuk akun ini. Anda dapa
- <translation id="1926339101652878330">Setelan ini dikontrol oleh kebijakan perusahaan. Hubungi administrator Anda untuk informasi selengkapnya.</translation>
- <translation id="1926887872692564784">Kursor</translation>
- <translation id="1927632033341042996">Jari <ph name="NEW_FINGER_NUMBER" /></translation>
- <translation id="192817607445937251">PIN layar kunci</translation>
- <translation id="192858925209436740">Hubungkan OneDrive ke aplikasi File untuk mengelola dokumen tersimpan dari Chromebook. Anda harus login dengan akun Microsoft Anda.</translation>
--<translation id="1928696683969751773">Update</translation>
-+<translation id="1928696683969751773">Pembaruan</translation>
- <translation id="1929343511231420085">Semua port serial</translation>
- <translation id="1929546189971853037">Baca histori penjelajahan Anda di semua perangkat tempat Anda masuk</translation>
- <translation id="1929774028758671973">Kontak dapat berbagi dengan Anda saat mereka berada di sekitar. Anda akan diminta untuk menyetujui permintaan ini. Anda tidak perlu menyetujui berbagi antarperangkat yang login ke <ph name="USER_EMAIL" />.</translation>
- <translation id="1931152874660185993">Tidak ada komponen yang dipasang.</translation>
- <translation id="1931410639376954712">Menginstal <ph name="DEVICE_OS" /></translation>
 @@ -1458,11 +1461,11 @@ Izin yang telah Anda berikan ke aplikasi dapat berlaku untuk akun ini. Anda dapa
  <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
  <translation id="1969550816138571473">Bersiap</translation>
@@ -87,31 +50,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">Lanjutan</translation>
  <translation id="1974159333077206889">Audio yang sama di semua speaker</translation>
  <translation id="1975841812214822307">Buang...</translation>
-@@ -1655,10 +1658,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="2096716221239095980">Hapus semua data</translation>
- <translation id="2097950021134740304">Batalkan melupakan langganan</translation>
- <translation id="2098805196501063469">Periksa sandi yang tersisa</translation>
- <translation id="2099883893520019102">15 menit terakhir</translation>
- <translation id="2101225219012730419">Versi:</translation>
-+<translation id="2101982145804934852">Izinkan ekstensi ini membaca dan mengubah data Anda di situs web yang Anda kunjungi:</translation>
- <translation id="2102396546234652240">Jangan izinkan situs menggunakan mikrofon Anda</translation>
- <translation id="2102495993840063010">Aplikasi Android</translation>
- <translation id="2104166991923847969">Otomatis nonaktifkan hotspot</translation>
- <translation id="2105809836724866556"><ph name="MODULE_TITLE" /> tersembunyi</translation>
- <translation id="2106439768713835453">Bagikan juga audio aplikasi</translation>
-@@ -1775,11 +1779,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="2184272387334793084">Login untuk mendapatkan bookmark dan lainnya di semua perangkat Anda</translation>
- <translation id="2184515124301515068">Izinkan Chrome memilih kapan situs dapat memutar suara (direkomendasikan)</translation>
- <translation id="2186206192313702726">Google Lens</translation>
- <translation id="2186711480981247270">Halaman yang dibagikan dari perangkat lain</translation>
- <translation id="2187675480456493911">Disinkronkan dengan perangkat lain di akun Anda. Setelan yang diubah oleh pengguna lain tidak akan disinkronkan. <ph name="LINK_BEGIN" />Pelajari lebih lanjut<ph name="LINK_END" /></translation>
--<translation id="2187906491731510095">Ekstensi diupdate</translation>
-+<translation id="2187906491731510095">Ekstensi diperbarui</translation>
- <translation id="2188881192257509750">Buka <ph name="APPLICATION" /></translation>
- <translation id="2188919919468240749">Hapus Grup Tab?</translation>
- <translation id="2190069059097339078">Pembuka Kredensial Wi-Fi</translation>
- <translation id="2190355936436201913">(kosong)</translation>
- <translation id="2190967441465539539">Tidak dapat mengakses kamera &amp; mikrofon</translation>
 @@ -1802,11 +1806,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="2204020417499639567">Email telah diisi.</translation>
  <translation id="2204034823255629767">Membaca dan mengubah apa saja yang Anda ketik</translation>
@@ -150,19 +88,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="2920346489891435227">Buka Link di Tampilan Kanan</translation>
  <translation id="2920852127376356161">Tidak diizinkan menangani protokol</translation>
  <translation id="2921081876747860777">Buat sandi untuk melindungi data lokal Anda.</translation>
-@@ -3102,11 +3107,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3082493846131340396">ekstensi</translation>
- <translation id="308268297242056490">URI</translation>
- <translation id="3083193146044397360">Diblokir sementara untuk melindungi keamanan Anda</translation>
- <translation id="3083899879156272923">Pindahkan layar sambil mempertahankan mouse di tengah layar</translation>
- <translation id="3084121729444215602"><ph name="EXTENSION_NAME" /> disematkan oleh Administrator</translation>
--<translation id="3084548735795614657">Lepaskan untuk memasang</translation>
-+<translation id="3084548735795614657">Letakkan untuk memasang</translation>
- <translation id="3084771660770137092">Chrome kehabisan memori atau proses untuk halaman web dihentikan karena beberapa alasan lain. Untuk melanjutkan, muat ulang atau buka halaman lain.</translation>
- <translation id="3085412380278336437">Situs dapat menggunakan kamera Anda</translation>
- <translation id="3088052000289932193">Situs menggunakan MIDI</translation>
- <translation id="3088128611727407543">Menyiapkan profil aplikasi ...</translation>
- <translation id="3088325635286126843">&amp;Ubah nama...</translation>
 @@ -3168,11 +3173,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3130863904455712965">Histori dan lainnya</translation>
  <translation id="313205617302240621">Lupa sandi?</translation>
@@ -270,19 +195,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">Mesin telusur default</translation>
  <translation id="4044964245574571633">Menggunakan penyimpanan Microsoft OneDrive</translation>
  <translation id="4045196801416070837">Suara perangkat</translation>
-@@ -4565,11 +4575,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="4065931125325392744">Ekstensi ini mungkin tidak akan didukung lagi dalam waktu dekat</translation>
- <translation id="4066207411788646768">Periksa koneksi untuk melihat printer yang tersedia dalam jaringan Anda</translation>
- <translation id="4067839975993712852">Tandai tab saat ini sebagai telah dibaca</translation>
- <translation id="4068776064906523561">Sidik jari yang disimpan</translation>
- <translation id="4070132839822635162">Jangan login</translation>
--<translation id="407173827865827707">Saat diklik</translation>
-+<translation id="407173827865827707">Pada saat diklik</translation>
- <translation id="4072805772816336153">Coba lagi nanti</translation>
- <translation id="4074164314564067597">keyboard</translation>
- <translation id="407520071244661467">Skala</translation>
- <translation id="4077623680826964850">Waktu tunggu habis saat melakukan booting atau menghubungkan kembali ke VM.</translation>
- <translation id="4077917118009885966">Iklan diblokir di situs ini</translation>
 @@ -4689,11 +4699,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="4158364720893025815">Lulus</translation>
  <translation id="4159784952369912983">Ungu</translation>
@@ -333,18 +245,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="503155457707535043">Aplikasi sedang didownload</translation>
  <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Alamat}=1{Alamat ({SELECTED_ITEMS})}other{Alamat ({SELECTED_ITEMS})}}</translation>
  <translation id="5032430150487044192">Tidak dapat membuat Kode QR</translation>
-@@ -5969,10 +5981,11 @@ Gunakan Ctrl + Alt + Kurangi kecerahan untuk memperkecil.</translation>
- <translation id="5067399438976153555">Selalu aktif</translation>
- <translation id="5067867186035333991">Tanyakan jika <ph name="HOST" /> ingin mengakses mikrofon Anda</translation>
- <translation id="5068553687099139861">menampilkan sandi</translation>
- <translation id="506886127401228110">Aktifkan aplikasi web terisolasi</translation>
- <translation id="5068919226082848014">Pizza</translation>
-+<translation id="5068995096404904646">Tidak ada apa pun di sini</translation>
- <translation id="5070630163913211970">Tab saat ini dibagikan kepada Gemini saat Anda memulai percakapan baru. <ph name="LINK_BEGIN" />Pelajari lebih lanjut AI dan privasi<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">Kembali ke download terbaru</translation>
- <translation id="5071892329440114717">Tampilkan detail perlindungan standar</translation>
- <translation id="5072500507106264618">Hanya layanan sistem yang dapat menggunakan lokasi Anda</translation>
- <translation id="5072836811783999860">Tampilkan bookmark yang dikelola</translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangi kecerahan untuk memperkecil.</translation>
  <translation id="5240931875940563122">Login dengan ponsel Android</translation>
  <translation id="5241689948221696942">Untuk beberapa produk, tabel perbandingan akan meringkas ulasan dari seluruh web</translation>
@@ -546,18 +446,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="8724859055372736596">&amp;Tampilkan dalam Folder</translation>
  <translation id="8725066075913043281">Coba lagi</translation>
  <translation id="8725178340343806893">Favorit/Bookmark</translation>
-@@ -11480,10 +11502,11 @@ Informasi ini dapat mencakup informasi tentang software yang diinstal, file, bro
- <translation id="8859662783913000679">Akun orang tua</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} akun}other{{COUNT} akun}}</translation>
- <translation id="8861568709166518036">Gunakan tombol di layar untuk membuka layar utama, kembali, dan beralih aplikasi. Setelan ini akan otomatis aktif jika ChromeVox atau klik otomatis diaktifkan.</translation>
- <translation id="8862171793076850931">Izin untuk melakukan transmisi ditolak. Buka artikel pusat bantuan di tab baru untuk mempelajari lebih lanjut.</translation>
- <translation id="8863753581171631212">Buka link di <ph name="APP" /> baru</translation>
-+<translation id="8863852141506257401">Mati · Dinonaktifkan berdasarkan daftar blokir</translation>
- <translation id="8864055848767439877">Membagikan <ph name="TAB_NAME" /> ke <ph name="APP_NAME" /></translation>
- <translation id="8864104359314908853">Sandi Anda disimpan</translation>
- <translation id="8864458770072227512"><ph name="EMAIL" /> dihapus dari perangkat ini</translation>
- <translation id="8865112428068029930">Menggunakan komputer bersama? Coba buka jendela Samaran.</translation>
- <translation id="8867102760244540173">Telusuri tab ...</translation>
 @@ -11798,10 +11821,11 @@ Informasi ini dapat mencakup informasi tentang software yang diinstal, file, bro
  <translation id="9061521313218438086">Jika Chrome menemukan salah satu sandi Anda dalam pelanggaran data publik, Pengelola Sandi Google dapat menawarkan untuk mengubah sandi Anda jika Anda sedang login.</translation>
  <translation id="9061694916020926968">Anda harus login ke Akun Google untuk menggunakan Steam untuk Chromebook (Beta). Login, lalu coba lagi.</translation>

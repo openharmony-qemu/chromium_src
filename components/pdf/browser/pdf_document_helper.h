@@ -216,6 +216,14 @@ class PDFDocumentHelper
   int32_t selection_right_height_ = 0;
   bool has_selection_ = false;
 
+#if BUILDFLAG(ARKWEB_PDF)
+  // Latest page scale factor received from TouchSelectionControllerClient.
+  float page_scale_factor_ = 1.0f;
+
+  std::atomic<bool> is_left_visible_{true};
+  std::atomic<bool> is_right_visible_{true};
+#endif  // BUILDFLAG(ARKWEB_PDF)
+
   bool is_document_load_complete_ = false;
 
   // Whether the plugin has already reported its first content paint. A

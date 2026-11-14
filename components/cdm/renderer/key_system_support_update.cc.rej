@@ -56,16 +56,3 @@ diff a/components/cdm/renderer/key_system_support_update.cc b/components/cdm/ren
            media::kHardwareSecureDecryptionExperiment)) {
      max_experimental_audio_robustness = Robustness::HW_SECURE_CRYPTO;
      max_experimental_video_robustness = Robustness::HW_SECURE_ALL;
-@@ -443,10 +463,12 @@ void AddWidevine(const media::KeySystemCapability& capability,
-   }
- #endif  // BUILDFLAG(IS_WIN)
- }
- #endif  // BUILDFLAG(ENABLE_WIDEVINE)
- 
-+#include "arkweb/chromium_ext/components/cdm/renderer/key_system_support_update_for_include.cc"
-+
- void AddExternalClearKey(const media::KeySystemCapability& /*capability*/,
-                          KeySystemInfos* key_systems) {
-   DVLOG(1) << __func__;
- 
-   if (!base::FeatureList::IsEnabled(media::kExternalClearKeyForTesting)) {

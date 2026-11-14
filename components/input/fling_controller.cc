@@ -108,6 +108,9 @@ bool FlingController::ObserveAndMaybeConsumeGestureEvent(
     TRACE_EVENT_INSTANT("input", "NoActiveFling");
     return true;
   }
+#if BUILDFLAG(ARKWEB_D_VSYNC)
+  SetIsFlingFalse(gesture_event.event.GetType() == WebInputEvent::Type::kGestureFlingCancel && fling_curve_);
+#endif
 
   if (ObserveAndFilterForTapSuppression(gesture_event)) {
     TRACE_EVENT_INSTANT("input", "FilterTapSuppression");

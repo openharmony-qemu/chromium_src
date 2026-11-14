@@ -1,20 +1,4 @@
 diff a/components/viz/service/display/direct_renderer.cc b/components/viz/service/display/direct_renderer.cc	(rejected hunks)
-@@ -51,10 +51,15 @@
- #include "ui/gfx/geometry/rect_conversions.h"
- #include "ui/gfx/geometry/size.h"
- #include "ui/gfx/geometry/transform.h"
- #include "ui/gfx/geometry/transform_util.h"
- 
-+#if BUILDFLAG(ARKWEB_VULKAN) || BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
-+#include "gpu/config/gpu_finch_features.h"
-+#endif
-+#include "arkweb/chromium_ext/components/viz/service/display/direct_renderer_ext.h"
-+
- namespace viz {
- 
- namespace {
- 
- // Enum used for UMA histogram. These enum values must not be changed or
 @@ -99,12 +104,40 @@ DirectRenderer::DirectRenderer(const RendererSettings* settings,
  }
  
@@ -115,25 +99,6 @@ diff a/components/viz/service/display/direct_renderer.cc b/components/viz/servic
      bool skip_root_render_pass_allocation) {
    DCHECK(render_pass_bypass_quads_.empty());
  
-@@ -220,12 +289,17 @@ void DirectRenderer::DrawFrame(
-     // trail to be drawn at the same time.
-     ink_renderer->FinalizePathForDraw();
-   }
-   AddInkDamageToRenderPass(current_frame()->root_render_pass,
-                            current_frame()->root_damage_rect);
--
-+#if BUILDFLAG(ARKWEB_VULKAN)
-+  CHECK_DAMAGE_RECT_WHEN_VULKAN(device_viewport_size)
-+#endif
-   current_frame()->root_damage_rect.Intersect(gfx::Rect(device_viewport_size));
-+#if BUILDFLAG(ARKWEB_VULKAN)
-+  }
-+#endif
-   current_frame()->device_viewport_size = device_viewport_size;
-   current_frame()->display_color_spaces = display_color_spaces;
- 
-   output_surface_->SetNeedsMeasureNextDrawLatency();
-   BeginDrawingFrame();
 @@ -266,10 +340,14 @@ void DirectRenderer::DrawFrame(
      // Android SurfaceControl, and viewport size is need on Windows. These need
      // to be called before ProcessForOverlays.

@@ -101,21 +101,6 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
  
    if (auto control = new_focused_element.DynamicTo<WebFormControlElement>()) {
      if (std::optional<FormAndField> form_and_field =
-@@ -810,10 +851,14 @@ void AutofillAgent::TextFieldDidEndEditing(const WebInputElement& element) {
-   // handling the page. They should not affect any UI in the browser.
-   if (password_generation_agent_ &&
-       password_generation_agent_->ShouldIgnoreBlur()) {
-     return;
-   }
-+#if BUILDFLAG(ARKWEB_DATALIST)
-+  if (is_popup_possibly_visible_)
-+    return;
-+#endif
-   if (auto* autofill_driver = unsafe_autofill_driver()) {
-     autofill_driver->DidEndTextFieldEditing();
-   }
-   password_autofill_agent_->FocusedElementChangedWithCustomSemantics(
-       WebElement(), /*pass_key=*/{});
 @@ -878,14 +923,19 @@ void AutofillAgent::OnTextFieldValueChanged(
                                     IsPasswordRequestManuallyTriggered(false),
                                     password_request.value())) {

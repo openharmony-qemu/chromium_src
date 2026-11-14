@@ -125,9 +125,11 @@ void FrameEvictionManager::StartFrameCullingTimer() {
 void FrameEvictionManager::RegisterUnlockedFrame(
     FrameEvictionManagerClient* frame) {
   unlocked_frames_.emplace_front(frame, clock_->NowTicks());
+#if !BUILDFLAG(IS_ARKWEB)
   if (!idle_frame_culling_timer_.IsRunning()) {
     StartFrameCullingTimer();
   }
+#endif
 }
 
 size_t FrameEvictionManager::GetMaxNumberOfSavedFrames() const {

@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/check_deref.h"
 #include "base/i18n/rtl.h"
 #include "base/memory/raw_ptr.h"

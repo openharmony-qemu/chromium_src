@@ -15,6 +15,7 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/check_deref.h"
 #include "base/feature_list.h"
@@ -1977,6 +1978,9 @@ bool PasswordAutofillAgent::HasAcceptedSuggestionOnOtherField(
 }
 
 void PasswordAutofillAgent::CleanupOnDocumentShutdown() {
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  AsPasswordAutofillAgentExt()->CleanupOnDocumentShutdownExt();
+#endif
   web_input_to_password_info_.clear();
   password_to_username_.clear();
   last_supplied_password_info_iter_ = web_input_to_password_info_.end();

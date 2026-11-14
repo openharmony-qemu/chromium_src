@@ -26,6 +26,9 @@
 #include "base/feature_list_internal.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
+#if BUILDFLAG(IS_OHOS)
+#include "base/logging.h"
+#endif
 #include "base/functional/callback_helpers.h"
 #include "base/memory/ptr_util.h"
 #include "base/memory/raw_ptr.h"

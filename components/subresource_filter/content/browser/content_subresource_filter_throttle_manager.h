@@ -401,6 +401,11 @@ class ContentSubresourceFilterThrottleManager
   // Receiver set for all RenderFrames in this throttle manager's page.
   content::RenderFrameHostReceiverSet<mojom::SubresourceFilterHost> receiver_;
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  content::RenderFrameHostReceiverSet<mojom::UserSubresourceFilterHost>
+      user_receiver_;
+#endif
+
   // Lazily instantiated in EnsureRulesetHandle when the first page level
   // activation is triggered. Will go away when there are no more activated
   // RenderFrameHosts (i.e. activated_frame_hosts_ is empty).

@@ -1,17 +1,4 @@
 diff a/components/subresource_filter/core/common/indexed_ruleset.h b/components/subresource_filter/core/common/indexed_ruleset.h	(rejected hunks)
-@@ -20,10 +20,12 @@
- #include "components/subresource_filter/core/common/flat/indexed_ruleset_generated.h"
- #include "components/subresource_filter/core/common/load_policy.h"
- #include "components/url_pattern_index/url_pattern_index.h"
- #include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
- 
-+#include "arkweb/chromium_ext/components/url_pattern_index/url_pattern_index_ext.h"
-+
- class GURL;
- 
- namespace url {
- class Origin;
- }
 @@ -35,10 +37,14 @@ class UrlRule;
  }  // namespace url_pattern_index
  

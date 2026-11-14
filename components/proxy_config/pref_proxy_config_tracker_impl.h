@@ -101,6 +101,10 @@ class ProxyConfigServiceImpl : public net::ProxyConfigService,
   // Configuration as defined by prefs.
   net::ProxyConfigWithAnnotation pref_config_;
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  raw_ptr<Profile> profile_ = nullptr;
+#endif
+
   // Indicates whether the base service registration is done.
   bool registered_observer_;
 

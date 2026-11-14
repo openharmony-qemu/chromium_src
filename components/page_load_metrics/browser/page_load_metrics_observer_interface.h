@@ -661,6 +661,12 @@ class PageLoadMetricsObserverInterface {
   // Called when the renderer process for the primary main frame is gone.
   virtual void OnPrimaryPageRenderProcessGone() = 0;
 
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  virtual void OnFirstContentfulPaintAfterBackForwardCacheRestoreInPage(
+      const mojom::BackForwardCacheTiming& timing,
+      size_t index) = 0;
+#endif
+
  private:
   base::WeakPtrFactory<PageLoadMetricsObserverInterface> weak_factory_{this};
 };

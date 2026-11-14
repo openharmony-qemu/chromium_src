@@ -1,21 +1,4 @@
 diff a/components/performance_manager/graph/page_node_impl.h b/components/performance_manager/graph/page_node_impl.h	(rejected hunks)
-@@ -123,10 +123,16 @@ class PageNodeImpl
- 
-   void SetType(PageType type);
-   void SetIsFocused(bool is_focused);
-   void SetIsVisible(bool is_visible);
-   void SetIsAudible(bool is_audible);
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_PERSISTENT_TASK)
-+  void SetIsMediaPlaying(bool is_media_playing);
-+  void OneShotMediaPlayerStopped();
-+  void AudioContextPlaybackStarted(content::GlobalRenderFrameHostId rfh_id, int audio_context_id);
-+  void AudioContextPlaybackStopped(content::GlobalRenderFrameHostId rfh_id, int audio_context_id);
-+#endif
-   void SetHasPictureInPicture(bool has_picture_in_picture);
-   void SetLoadingState(LoadingState loading_state);
-   void SetUkmSourceId(ukm::SourceId ukm_source_id);
-   void OnFaviconUpdated();
-   void OnTitleUpdated();
 @@ -152,10 +158,13 @@ class PageNodeImpl
        blink::mojom::PermissionStatus permission_status);
  

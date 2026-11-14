@@ -1,21 +1,4 @@
 diff a/components/pdf/browser/pdf_document_helper.cc b/components/pdf/browser/pdf_document_helper.cc	(rejected hunks)
-@@ -19,10 +19,16 @@
- #include "ui/base/mojom/menu_source_type.mojom.h"
- #include "ui/gfx/geometry/point_conversions.h"
- #include "ui/gfx/geometry/point_f.h"
- #include "ui/touch_selection/touch_editing_controller.h"
- 
-+#if BUILDFLAG(ARKWEB_PDF)
-+#include "base/logging.h"
-+#include "content/browser/renderer_host/render_frame_host_impl.h"
-+#include "arkweb/chromium_ext/components/pdf/browser/pdf_document_helper_for_include.cc"
-+#endif  // BUILDFLAG(ARKWEB_PDF)
-+
- namespace pdf {
- 
- // static
- void PDFDocumentHelper::BindPdfHost(
-     mojo::PendingAssociatedReceiver<mojom::PdfHost> pdf_host,
 @@ -58,26 +64,41 @@ PDFDocumentHelper* PDFDocumentHelper::MaybeGetForWebContents(
        });
  
@@ -58,26 +41,6 @@ diff a/components/pdf/browser/pdf_document_helper.cc b/components/pdf/browser/pd
    touch_selection_controller->HideAndDisallowShowingAutomatically();
  
    touch_selection_controller_client_manager_->InvalidateClient(this);
-@@ -140,11 +161,18 @@ void PDFDocumentHelper::SelectionChanged(const gfx::PointF& left,
-                                          int32_t right_height) {
-   selection_left_ = left;
-   selection_left_height_ = left_height;
-   selection_right_ = right;
-   selection_right_height_ = right_height;
--
-+#if BUILDFLAG(ARKWEB_PDF)
-+  UpdateScaleFactor();
-+  selection_left_.Scale(page_scale_factor_);
-+  selection_right_.Scale(page_scale_factor_);
-+  selection_left_height_ = SafeScale(selection_left_height_, page_scale_factor_);
-+  selection_right_height_ = SafeScale(selection_right_height_, page_scale_factor_);
-+#endif  // BUILDFLAG(ARKWEB_PDF)
-+  
-   DidScroll();
- }
- 
- void PDFDocumentHelper::SetPluginCanSave(bool can_save) {
-   client_->SetPluginCanSave(pdf_host_receivers_.GetCurrentTargetFrame(),
 @@ -214,27 +246,50 @@ void PDFDocumentHelper::SetNeedsAnimate() {}
  
  void PDFDocumentHelper::MoveCaret(const gfx::PointF& position) {

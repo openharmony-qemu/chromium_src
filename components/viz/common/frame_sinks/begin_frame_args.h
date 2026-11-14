@@ -16,6 +16,11 @@
 #include "base/time/time.h"
 #include "components/viz/common/viz_common_export.h"
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+#include "ui/gfx/geometry/rect.h"
+#endif
+
 namespace perfetto {
 class EventContext;
 namespace protos {

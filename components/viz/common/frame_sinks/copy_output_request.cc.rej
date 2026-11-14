@@ -1,24 +1,4 @@
 diff a/components/viz/common/frame_sinks/copy_output_request.cc b/components/viz/common/frame_sinks/copy_output_request.cc	(rejected hunks)
-@@ -17,10 +17,19 @@
- #include "base/trace_event/trace_event.h"
- #include "components/viz/common/frame_sinks/copy_output_result.h"
- #include "third_party/perfetto/include/perfetto/tracing/track.h"
- #include "third_party/skia/include/core/SkBitmap.h"
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/components/viz/common/frame_sinks/arkweb_copy_output_request_utils.h"
-+#include "arkweb/chromium_ext/components/viz/common/frame_sinks/arkweb_copy_output_result_utils.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+#include "arkweb/chromium_ext/base/ohos/blankless/blankless_controller.h"
-+#endif
-+
- namespace {
- 
- constexpr int kMaxPendingSendResult = 4;
- 
- const char* ResultFormatToShortString(
 @@ -73,11 +103,13 @@ CopyOutputRequest::CopyOutputRequest(ResultFormat result_format,
           result_destination_ == ResultDestination::kSystemMemory);
  

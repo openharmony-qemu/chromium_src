@@ -1,19 +1,4 @@
 diff a/components/subresource_filter/tools/indexing_tool.cc b/components/subresource_filter/tools/indexing_tool.cc	(rejected hunks)
-@@ -14,10 +14,14 @@
- #include "components/subresource_filter/core/common/copying_file_stream.h"
- #include "components/subresource_filter/core/common/indexed_ruleset.h"
- #include "components/subresource_filter/core/common/unindexed_ruleset.h"
- #include "components/url_pattern_index/proto/rules.pb.h"
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+#include "base/logging.h"
-+#endif
-+
- namespace subresource_filter {
- 
- bool IndexAndWriteRuleset(const base::FilePath& unindexed_path,
-                           const base::FilePath& indexed_path,
-                           int* out_checksum) {
 @@ -27,29 +31,65 @@ bool IndexAndWriteRuleset(const base::FilePath& unindexed_path,
    }
  

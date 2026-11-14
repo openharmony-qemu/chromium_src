@@ -22,7 +22,11 @@ namespace safe_search_api {
 namespace {
 
 constexpr char kSafeSearchApiUrl[] =
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    "https://xxx";
+#else
     "https://safesearch.googleapis.com/v1:classify";
+#endif
 
 std::string BuildResponse(bool is_porn) {
   base::DictValue dict;

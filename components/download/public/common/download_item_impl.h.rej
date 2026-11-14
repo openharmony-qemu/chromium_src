@@ -1,19 +1,4 @@
 diff a/components/download/public/common/download_item_impl.h b/components/download/public/common/download_item_impl.h	(rejected hunks)
-@@ -10,10 +10,14 @@
- #include <memory>
- #include <optional>
- #include <string>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/files/file_path.h"
- #include "base/functional/callback_forward.h"
- #include "base/memory/raw_ptr.h"
- #include "base/memory/safety_checks.h"
- #include "base/memory/weak_ptr.h"
 @@ -35,22 +39,36 @@
  #include "services/device/public/mojom/wake_lock_provider.mojom.h"
  #include "services/network/public/mojom/fetch_api.mojom-shared.h"

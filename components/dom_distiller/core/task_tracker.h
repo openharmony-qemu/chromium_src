@@ -19,6 +19,7 @@
 #include "components/dom_distiller/core/distiller_page.h"
 #include "components/dom_distiller/core/proto/distilled_page.pb.h"
 
+#include "arkweb/chromium_ext/components/dom_distiller/core/task_tracker_utils.h"
 class GURL;
 
 namespace dom_distiller {

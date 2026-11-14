@@ -1086,6 +1086,8 @@ struct LoginDatabase::PrimaryKeyAndPassword {
   std::string keychain_identifier;
 };
 
+#include "arkweb/chromium_ext/components/password_manager/core/browser/password_store/login_database_for_include.cc"
+
 LoginDatabase::LoginDatabase(const base::FilePath& db_path,
                              IsAccountStore is_account_store,
                              DeletingUndecryptablePasswordsEnabled can_delete)

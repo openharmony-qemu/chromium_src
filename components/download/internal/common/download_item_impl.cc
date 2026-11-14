@@ -79,9 +79,18 @@
 #include "base/time/time.h"
 #endif  // BUILDFLAG(IS_MAC)
 
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+#include "base/command_line.h"
+#include "content/public/common/content_switches.h"
+#endif
+
 namespace download {
 
 namespace {
+
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+const char kRequestMethod[] = "request_method";
+#endif
 
 void DeleteDownloadedFileDone(base::WeakPtr<DownloadItemImpl> item,
                               base::OnceCallback<void(bool)> callback,
@@ -1826,7 +1835,9 @@ void DownloadItemImpl::Start(
   }
 
   TransitionTo(TARGET_PENDING_INTERNAL);
-
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+  LOG(INFO) << "DownloadItemImpl::Start";
+#endif // BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
   job_->Start(download_file_.get(),
               base::BindRepeating(&DownloadItemImpl::OnDownloadFileInitialized,
                                   weak_ptr_factory_.GetWeakPtr()),

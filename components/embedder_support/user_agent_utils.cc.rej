@@ -1,16 +1,4 @@
 diff a/components/embedder_support/user_agent_utils.cc b/components/embedder_support/user_agent_utils.cc	(rejected hunks)
-@@ -34,10 +34,11 @@
- #include "components/prefs/pref_service.h"
- #include "components/version_info/version_info.h"
- #include "net/http/http_util.h"
- #include "third_party/blink/public/common/features.h"
- #include "third_party/blink/public/common/user_agent/user_agent_metadata.h"
-+#include "arkweb/build/features/features.h"
- 
- #if BUILDFLAG(IS_WIN)
- #include <windows.h>
- 
- #include "base/win/registry.h"
 @@ -160,19 +175,21 @@ const std::string& GetWindowsPlatformVersion() {
  }
  #endif  // BUILDFLAG(IS_WIN)

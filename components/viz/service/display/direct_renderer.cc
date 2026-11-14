@@ -53,6 +53,11 @@
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/geometry/transform_util.h"
 
+#if BUILDFLAG(ARKWEB_VULKAN) || BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
+#include "gpu/config/gpu_finch_features.h"
+#endif
+#include "arkweb/chromium_ext/components/viz/service/display/direct_renderer_ext.h"
+
 namespace viz {
 
 namespace {
@@ -230,8 +235,13 @@ void DirectRenderer::DrawFrame(
   }
   AddInkDamageToRenderPass(current_frame()->root_render_pass,
                            current_frame()->root_damage_rect);
-
+#if BUILDFLAG(ARKWEB_VULKAN)
+  CHECK_DAMAGE_RECT_WHEN_VULKAN(device_viewport_size)
+#endif
   current_frame()->root_damage_rect.Intersect(gfx::Rect(device_viewport_size));
+#if BUILDFLAG(ARKWEB_VULKAN)
+  }
+#endif
   current_frame()->device_viewport_size = device_viewport_size;
   current_frame()->display_color_spaces = display_color_spaces;
 

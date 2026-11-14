@@ -274,6 +274,12 @@ class PageLoadMetricsObserver : public PageLoadMetricsObserverInterface {
       const std::vector<mojom::CustomUserTimingMarkPtr>& timings) override {}
   void OnPrimaryPageRenderProcessGone() override {}
 
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  void OnFirstContentfulPaintAfterBackForwardCacheRestoreInPage(
+      const mojom::BackForwardCacheTiming& timing,
+      size_t index) override {}
+#endif
+
  private:
   raw_ptr<PageLoadMetricsObserverDelegate> delegate_ = nullptr;
 };

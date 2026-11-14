@@ -1,19 +1,4 @@
 diff a/components/download/public/common/base_file.h b/components/download/public/common/base_file.h	(rejected hunks)
-@@ -9,10 +9,14 @@
- #include <stdint.h>
- 
- #include <memory>
- #include <string>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/check.h"
- #include "base/files/file.h"
- #include "base/files/file_path.h"
- #include "base/functional/callback.h"
- #include "base/functional/callback_forward.h"
 @@ -31,17 +35,27 @@
  #include "url/gurl.h"
  #include "url/origin.h"

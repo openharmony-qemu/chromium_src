@@ -1,29 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/generated_resources_pl.xtb	(rejected hunks)
-@@ -6,11 +6,11 @@
- <translation id="1002085272681738789">Karta jest ponownie aktywna</translation>
- <translation id="1003088604756913841">Otwórz link w nowym oknie aplikacji <ph name="APP" /></translation>
- <translation id="100323615638474026">Urządzenie USB (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
- <translation id="1003355351496161312">Bezpieczne przeglądanie Google</translation>
- <translation id="1003917207516838287">Najnowsza historia pobierania</translation>
--<translation id="1004218526896219317">Dostęp do stron</translation>
-+<translation id="1004218526896219317">Dostęp do witryny</translation>
- <translation id="1005230401424685968">RRRR</translation>
- <translation id="1005274289863221750">Korzystanie z Twojego mikrofonu i kamery</translation>
- <translation id="1005333234656240382">Włączyć debugowanie ADB?</translation>
- <translation id="1005671386794704751">Pudrowy róż</translation>
- <translation id="1005919400326853998">Wyświetl szczegóły certyfikatu <ph name="CERT_NAME" /> w nowym oknie</translation>
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397"><ph name="DEVICE_TYPE" /> Cię wita!</translation>
- <translation id="1061373870045429865">Utwórz kod QR powiązany z tym linkiem</translation>
- <translation id="1061904396131502319">Wielkimi krokami nadchodzi przerwa</translation>
- <translation id="10619348099955377">Skopiuj wyświetlaną nazwę</translation>
- <translation id="1062407476771304334">Zastąp</translation>
-+<translation id="106417762508322279">Opcjonalne uprawnienia</translation>
- <translation id="1064236804542808595">Przywróć skróty organizacji</translation>
- <translation id="1065369186007547872">Chrome uważa, że nie chcesz otrzymywać powiadomień z tej strony internetowej. Żądania są ukrywane, aby nie przeszkadzać Ci w przeglądaniu.</translation>
- <translation id="1066964438793906105">Skanuj w poszukiwaniu złośliwego oprogramowania</translation>
- <translation id="1067661089446014701">Zanim zapiszesz hasła na koncie Google, zaszyfruj je na urządzeniu, aby zwiększyć ich bezpieczeństwo</translation>
- <translation id="1067922213147265141">Inne usługi Google</translation>
 @@ -261,10 +262,11 @@ Twoje hasła przechowuje <ph name="GOOGLE_PASSWORD_MANAGER" />. Możesz je spraw
  <translation id="1168704243733734901">Ostatni motyw AI: <ph name="INDEX" />, temat: <ph name="SUBJECT" />, styl: <ph name="STYLE" />, nastrój: <ph name="MOOD" />.</translation>
  <translation id="1168799042879144934">Zapytaj Google o poprzednią stronę</translation>
@@ -36,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="1173036203040243666">Ta karta jest połączona z urządzeniem Bluetooth</translation>
  <translation id="1173332155861271669">Szczegóły dostawcy protokołu Passpoint</translation>
  <translation id="1173894706177603556">Zmień nazwę</translation>
-@@ -687,10 +689,11 @@ Na tym koncie mogą obowiązywać uprawnienia przyznane wcześniej aplikacjom. U
- <translation id="146219525117638703">Stan konfiguracji ONC</translation>
- <translation id="146220085323579959">Internet odłączony. Sprawdź połączenie i spróbuj ponownie.</translation>
- <translation id="1462480037563370607">Dodaj witryny ręcznie</translation>
- <translation id="1462850958694534228">Sprawdź zmienioną ikonę</translation>
- <translation id="1463112138205428654">Plik <ph name="FILE_NAME" /> został zablokowany przez Ochronę zaawansowaną.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{To rozszerzenie może wkrótce przestać być obsługiwane}other{Te rozszerzenia mogą wkrótce przestać być obsługiwane}}</translation>
- <translation id="1464044141348608623">Nie zezwalaj witrynom na sprawdzanie, kiedy używasz urządzenia</translation>
- <translation id="1464047267926346987">Zapisuj hasła, zakładki i inne dane</translation>
- <translation id="1464258312790801189">Twoje konta</translation>
- <translation id="1464597059227482327">Jeśli chcesz coś udostępnić użytkownikowi Chromebooka, którego nie masz w kontaktach, upewnij się, że na urządzeniu jest włączona „Widoczność w pobliżu”. Aby włączyć tę opcję, kliknij w prawym dolnym rogu i włącz „Widoczność w pobliżu”. <ph name="LINK_BEGIN" />Więcej informacji<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Aby wyświetlić ustawienia urządzenia, otwórz Ustawienia.</translation>
 @@ -1258,11 +1261,11 @@ Na tym koncie mogą obowiązywać uprawnienia przyznane wcześniej aplikacjom. U
  <translation id="1833059747301212935">Łatwo wyświetlaj ostatnie dokumenty i nadchodzące wydarzenia w kalendarzu</translation>
  <translation id="183445248400150852">Witryny używają tej funkcji do zastępowania sygnałów z klawiatury, na przykład w grach lub aplikacjach pulpitu zdalnego</translation>
@@ -61,31 +24,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="1841616161104323629">Brak rekordu urządzenia.</translation>
  <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> – wyłączono</translation>
  <translation id="184183613002882946">Nie, pozostaw 1 przełącznik</translation>
-@@ -1646,10 +1649,11 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
- <translation id="2096716221239095980">Usuń wszystkie dane</translation>
- <translation id="2097950021134740304">Anuluj zapominanie subskrypcji</translation>
- <translation id="2098805196501063469">Sprawdź pozostałe hasła</translation>
- <translation id="2099883893520019102">Ostatnie 15 minut</translation>
- <translation id="2101225219012730419">Wersja:</translation>
-+<translation id="2101982145804934852">Zezwalaj temu rozszerzeniu na odczytywanie i modyfikowanie danych w witrynach, które odwiedzasz:</translation>
- <translation id="2102396546234652240">Nie zezwalaj witrynom na używanie mikrofonu</translation>
- <translation id="2102495993840063010">Aplikacje na Androida</translation>
- <translation id="2104166991923847969">Automatycznie wyłącz hotspot</translation>
- <translation id="2105809836724866556">Sekcja <ph name="MODULE_TITLE" /> jest ukryta</translation>
- <translation id="2106439768713835453">Udostępnij też dźwięk z aplikacji</translation>
-@@ -1766,11 +1770,11 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
- <translation id="2184272387334793084">Zaloguj się, aby mieć dostęp do haseł oraz innych ustawień i danych na wszystkich swoich urządzeniach</translation>
- <translation id="2184515124301515068">Niech Chrome decyduje, które strony mogą odtwarzać dźwięk (zalecane)</translation>
- <translation id="2186206192313702726">Obiektyw Google</translation>
- <translation id="2186711480981247270">Strona udostępniona z innego urządzenia</translation>
- <translation id="2187675480456493911">Sieć jest zsynchronizowana ze wszystkimi urządzeniami na Twoim koncie. Ustawienia zmienione przez innych użytkowników nie zostaną zsynchronizowane. <ph name="LINK_BEGIN" />Więcej informacji<ph name="LINK_END" /></translation>
--<translation id="2187906491731510095">Rozszerzenia zaktualizowane</translation>
-+<translation id="2187906491731510095">Zaktualizowano rozszerzenia</translation>
- <translation id="2188881192257509750">Otwórz <ph name="APPLICATION" /></translation>
- <translation id="2188919919468240749">Usunąć grupę kart?</translation>
- <translation id="2190069059097339078">Program do pobierania danych logowania do Wi-Fi</translation>
- <translation id="2190355936436201913">(puste)</translation>
- <translation id="2190967441465539539">Brak dostępu do kamery i mikrofonu</translation>
 @@ -1812,10 +1816,11 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
  <translation id="2219081237089444028">Aby ułatwić sobie logowanie, ustaw hasło urządzenia <ph name="DEVICE_TYPE" /></translation>
  <translation id="2220529011494928058">Zgłoś problem</translation>
@@ -129,19 +67,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="2920346489891435227">Otwórz link w widoku po prawej stronie</translation>
  <translation id="2920852127376356161">Nie zezwolono na obsługę protokołów</translation>
  <translation id="2921081876747860777">Utwórz hasło, by chronić swoje dane lokalne.</translation>
-@@ -3075,11 +3080,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="3082493846131340396">rozszerzenia</translation>
- <translation id="308268297242056490">Identyfikator URI</translation>
- <translation id="3083193146044397360">Tymczasowo zablokowano, by chronić Twoje bezpieczeństwo</translation>
- <translation id="3083899879156272923">Przesuwaj ekran, pozostawiając mysz na środku</translation>
- <translation id="3084121729444215602">Rozszerzenie <ph name="EXTENSION_NAME" /> zostało przypięte przez administratora</translation>
--<translation id="3084548735795614657">Przeciągnij tutaj, by zainstalować</translation>
-+<translation id="3084548735795614657">Upuść, aby zainstalować</translation>
- <translation id="3084771660770137092">W przeglądarce Chrome zabrakło pamięci albo proces strony internetowej został zakończony z innego powodu. Aby kontynuować, załaduj stronę ponownie lub przejdź do innej strony.</translation>
- <translation id="3085412380278336437">Strona może używać kamery</translation>
- <translation id="3088052000289932193">Strona używa MIDI</translation>
- <translation id="3088128611727407543">Przygotowuję profil aplikacji…</translation>
- <translation id="3088325635286126843">&amp;Zmień nazwę</translation>
 @@ -3141,11 +3146,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="3130863904455712965">Historia i inne elementy</translation>
  <translation id="313205617302240621">Nie pamiętasz hasła?</translation>
@@ -265,31 +190,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Ukryj hasło</translation>
  <translation id="4565917129334815774">Przechowuj dzienniki systemowe</translation>
  <translation id="4566170377336116390">Jeśli po zarejestrowaniu urządzenia zdecydujesz się zmienić jego tryb, konieczne będzie przywrócenie go do ustawień fabrycznych (użycie funkcji Powerwash).</translation>
-@@ -5892,11 +5904,11 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
- <translation id="5035846135112863536">Aby dowiedzieć się więcej od <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" />, kliknij „Więcej szczegółów” poniżej.</translation>
- <translation id="5037676449506322593">Wybierz wszystko</translation>
- <translation id="5038621320029329200">Certyfikaty zaufane</translation>
- <translation id="5038818366306248416">Poprzednio nie zezwoliłeś(-aś) na żadne rozszerzenia na <ph name="ORIGIN" /></translation>
- <translation id="5039071832298038564">Informacje o sieci urządzenia</translation>
--<translation id="5039804452771397117">Zezwalaj</translation>
-+<translation id="5039804452771397117">Zezwól</translation>
- <translation id="5040262127954254034">Prywatność</translation>
- <translation id="5040823038948176460">Dodatkowe ustawienia treści</translation>
- <translation id="5041509233170835229">Aplikacja Chrome</translation>
- <translation id="504194357571315770">Wymagane działanie</translation>
- <translation id="5043440033854483429">Nazwa musi zawierać od 1 do 15 znaków. Mogą to być litery, cyfry i łączniki (-).</translation>
-@@ -5935,10 +5947,11 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
- <translation id="5067399438976153555">Zawsze włączony</translation>
- <translation id="5067867186035333991">Pytaj, gdy witryna <ph name="HOST" /> chce mieć dostęp do mikrofonu</translation>
- <translation id="5068553687099139861">pokazać hasła</translation>
- <translation id="506886127401228110">Włącz izolowane aplikacje internetowe</translation>
- <translation id="5068919226082848014">Pizza</translation>
-+<translation id="5068995096404904646">Nic tu nie ma</translation>
- <translation id="5070630163913211970">Gdy rozpoczynasz nowy czat, bieżąca karta jest udostępniana Gemini. <ph name="LINK_BEGIN" />Więcej informacji o AI i prywatności<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">Wróć do ostatnio pobranych</translation>
- <translation id="5071892329440114717">Pokaż szczegóły standardowej ochrony</translation>
- <translation id="5072500507106264618">Z Twojej lokalizacji mogą korzystać tylko usługi systemowe</translation>
- <translation id="5072836811783999860">Pokaż zakładki zarządzane</translation>
 @@ -6194,11 +6207,11 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
  <translation id="5240931875940563122">Zaloguj się, używając telefonu</translation>
  <translation id="5241689948221696942">W przypadku niektórych produktów tabele porównawcze zawierają podsumowanie opinii z internetu</translation>
@@ -505,19 +405,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="8391218455464584335">Płyta winylowa</translation>
  <translation id="8391918125842702622">Alert o problemie z wydajnością</translation>
  <translation id="8392726714909453725">Ustawienia funkcji Przeczytaj na głos</translation>
-@@ -11221,11 +11242,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
- <translation id="8709368517685334931">Starsze kolory znajdziesz w sklepie Chrome Web Store</translation>
- <translation id="8710414664106871428">Fantasy</translation>
- <translation id="8710550057342691420">Uporządkuj podobne karty</translation>
- <translation id="8711402221661888347">Pikle</translation>
- <translation id="8711538096655725662">Uruchamia się automatycznie na wszystkich stronach, które odwiedzasz</translation>
--<translation id="8712637175834984815">OK</translation>
-+<translation id="8712637175834984815">Rozumiem</translation>
- <translation id="8713110120305151436">Pokaż opcje ułatwień dostępu w Szybkich ustawieniach</translation>
- <translation id="8713570323158206935">Wyślij <ph name="BEGIN_LINK1" />informacje o systemie<ph name="END_LINK1" /></translation>
- <translation id="8713761545374852805">Możesz uzyskać pomoc w pisaniu opinii, e-maili, postów w mediach społecznościowych, esejów i nie tylko</translation>
- <translation id="871445143952086903">Gdy porównujesz produkty, tytuły kart i adresy URL produktów są wysyłane do Google</translation>
- <translation id="8714731224866194981">Wyświetlać zdjęcia i aplikacje z telefonu. Szybko odpowiadać na powiadomienia o wiadomościach.</translation>
 @@ -11239,10 +11260,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
  <translation id="8719665168401479425">Wykonuj czynności za pomocą gestów z wykorzystaniem twarzy</translation>
  <translation id="8720200012906404956">Szukam sieci komórkowej. <ph name="BEGIN_LINK" />Więcej informacji<ph name="END_LINK" /></translation>
@@ -543,27 +430,3 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039">Problem z logowaniem na konto <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">Poproś rodzica o zatwierdzenie rozszerzenia „<ph name="EXTENSION_NAME" />”</translation>
  <translation id="8813937837706331325">Średnia oszczędność</translation>
-@@ -11444,10 +11466,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="8859662783913000679">Konto rodzica</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} konto}few{{COUNT} konta}many{{COUNT} kont}other{{COUNT} konta}}</translation>
- <translation id="8861568709166518036">Za pomocą przycisków ekranowych możesz przechodzić do strony głównej i wstecz oraz przełączać się między aplikacjami. Funkcja włącza się automatycznie po włączeniu ChromeVoksa lub automatycznych kliknięć.</translation>
- <translation id="8862171793076850931">Uprawnienia do przesyłania zostały odrzucone. Aby dowiedzieć się więcej, otwórz artykuł w Centrum pomocy na nowej karcie.</translation>
- <translation id="8863753581171631212">Otwórz link w nowym oknie aplikacji <ph name="APP" /></translation>
-+<translation id="8863852141506257401">Wyłączono · Wyłączone przez listę zablokowanych</translation>
- <translation id="8864055848767439877">Udostępniam kartę <ph name="TAB_NAME" /> aplikacji <ph name="APP_NAME" /></translation>
- <translation id="8864104359314908853">Hasło zostało zapisane</translation>
- <translation id="8864458770072227512">Konto <ph name="EMAIL" /> zostało usunięte z tego urządzenia</translation>
- <translation id="8865112428068029930">Korzystasz ze wspólnego komputera? Otwórz okno incognito.</translation>
- <translation id="8867102760244540173">Wyszukaj karty…</translation>
-@@ -11762,10 +11785,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="9061521313218438086">Gdy Chrome wykryje, że któreś z Twoich haseł zostało ujawnione w wyniku publicznego naruszenia bezpieczeństwa danych, to gdy się zalogujesz, Menedżer haseł Google może Ci zaproponować zmianę hasła.</translation>
- <translation id="9061694916020926968">Aby używać aplikacji Steam na Chromebooka (beta), musisz się zalogować na konto Google. Zaloguj się i spróbuj ponownie.</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933">Błąd w wierszach od <ph name="ERROR_LINE_START" /> do <ph name="ERROR_LINE_END" /></translation>
- <translation id="9064275926664971810">Włącz autouzupełnianie, by jednym kliknięciem wypełniać formularze</translation>
-+<translation id="9064735624474258556">To rozszerzenie nie może odczytywać i modyfikować informacji o witrynie ani działać w tle</translation>
- <translation id="9065203028668620118">Edytuj</translation>
- <translation id="9066394310994446814">Wyświetlamy ten element na podstawie Twojej wcześniejszej aktywności związanej z korzystaniem z usług Google. Na stronie <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> możesz przejrzeć i usunąć swoje dane oraz zmienić ustawienia.<ph name="BREAK" /><ph name="BREAK" />Więcej informacji o tym, jakie dane zbiera Google i w jakim celu to robi, znajdziesz na stronie <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />.</translation>
- <translation id="9066782832737749352">Zamiana tekstu na mowę</translation>
- <translation id="9068298336633421551">Pozwól na używanie lokalizacji Twojego urządzenia przez aplikacje i usługi Androida, które mają dostęp do lokalizacji. Możemy okresowo gromadzić dane i używać ich anonimowo, by zwiększyć dokładność lokalizacji oraz usprawnić działanie usług opartych na lokalizacji.</translation>
- <translation id="9068598199622656904">Aby użyć skrótu klawiszowego, nie przytrzymuj klawiszy jednocześnie, a naciskaj je pojedynczo</translation>

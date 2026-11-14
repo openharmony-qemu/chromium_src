@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/generated_resources_ms.xtb	(rejected hunks)
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">Selamat datang ke <ph name="DEVICE_TYPE" /> anda</translation>
- <translation id="1061373870045429865">Buat Kod QR untuk Pautan ini</translation>
- <translation id="1061904396131502319">Masa rehat hampir tiba</translation>
- <translation id="10619348099955377">Salin nama paparan</translation>
- <translation id="1062407476771304334">Gantikan</translation>
-+<translation id="106417762508322279">Kebenaran pilihan</translation>
- <translation id="1064236804542808595">Pulihkan pintasan organisasi</translation>
- <translation id="1065369186007547872">Chrome berpendapat bahawa anda tidak mahu pemberitahuan daripada laman ini. Maka, permintaan disembunyikan untuk mengurangkan gangguan.</translation>
- <translation id="1066964438793906105">Imbas perisian hasad</translation>
- <translation id="1067661089446014701">Untuk keselamatan tambahan, anda boleh menyulitkan kata laluan pada peranti sebelum disimpan pada Google Account anda</translation>
- <translation id="1067922213147265141">Perkhidmatan Google yang lain</translation>
 @@ -261,10 +262,11 @@ Semak kata laluan anda pada bila-bila masa dalam <ph name="GOOGLE_PASSWORD_MANAG
  <translation id="1168704243733734901">Tema AI <ph name="INDEX" /> terbaharu daripada <ph name="SUBJECT" />, dalam gaya <ph name="STYLE" /> dengan perasaan <ph name="MOOD" />.</translation>
  <translation id="1168799042879144934">Tanya Google tentang halaman sebelumnya</translation>
@@ -36,31 +24,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">Tidak dapat menghantar skrin</translation>
  <translation id="1185924365081634987">Anda boleh cuba <ph name="GUEST_SIGNIN_LINK_START" />semak imbas sebagai tetamu<ph name="GUEST_SIGNIN_LINK_END" /> untuk membetulkan ralat rangkaian ini juga.</translation>
  <translation id="1187214683155615962">Makluman Masalah Prestasi</translation>
-@@ -686,10 +688,11 @@ Kebenaran yang telah anda berikan kepada apl mungkin dikenakan pada akaun ini. A
- <translation id="146219525117638703">Keadaan ONC</translation>
- <translation id="146220085323579959">Internet terputus. Sila periksa sambungan internet anda dan cuba lagi.</translation>
- <translation id="1462480037563370607">Tambahkan laman secara manual</translation>
- <translation id="1462850958694534228">Semak kemaskinian ikon</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" /> telah disekat oleh Perlindungan Lanjutan.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Sambungan ini mungkin tidak disokong tidak lama lagi}other{Sambungan-sambungan ini mungkin tidak disokong tidak lama lagi}}</translation>
- <translation id="1464044141348608623">Jangan benarkan laman mengetahui waktunya anda aktif menggunakan peranti</translation>
- <translation id="1464047267926346987">Simpan kata laluan, penanda halaman dan pelbagai lagi</translation>
- <translation id="1464258312790801189">Akaun Anda</translation>
- <translation id="1464597059227482327">Jika anda membuat perkongsian dengan Chromebook yang tiada dalam kenalan anda, pastikan “Keterlihatan berdekatan” pada Chromebook tersebut dihidupkan. Untuk menghidupkan “Keterlihatan berdekatan”, pilih bahagian penjuru kanan sebelah bawah dan pilih untuk menghidupkan “Keterlihatan berdekatan”. <ph name="LINK_BEGIN" />Ketahui lebih lanjut<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Untuk pilihan peranti, pergi ke Tetapan.</translation>
-@@ -1401,11 +1404,11 @@ Kebenaran yang telah anda berikan kepada apl mungkin dikenakan pada akaun ini. A
- <translation id="1926339101652878330">Tetapan ini dikawal oleh dasar perusahaan. Sila hubungi pentadbir anda untuk mendapatkan maklumat lanjut.</translation>
- <translation id="1926887872692564784">Kursor</translation>
- <translation id="1927632033341042996">Jari <ph name="NEW_FINGER_NUMBER" /></translation>
- <translation id="192817607445937251">PIN kunci skrin</translation>
- <translation id="192858925209436740">Sambungkan OneDrive kepada apl Fail untuk mengurus dokumen disimpan anda daripada Chromebook anda. Anda perlu log masuk dengan akaun Microsoft anda.</translation>
--<translation id="1928696683969751773">Kemaskinian</translation>
-+<translation id="1928696683969751773">Kemas kini</translation>
- <translation id="1929343511231420085">Sebarang port bersiri</translation>
- <translation id="1929546189971853037">Baca sejarah penyemakan anda pada semua peranti yang anda log masuk.</translation>
- <translation id="1929774028758671973">Kenalan boleh berkongsi dengan anda apabila mereka berada berdekatan. Anda akan diminta untuk meluluskan permintaan ini. Anda tidak perlu meluluskan permintaan perkongsian antara peranti yang dilog masuk ke <ph name="USER_EMAIL" />.</translation>
- <translation id="1931152874660185993">Tiada komponen dipasang.</translation>
- <translation id="1931410639376954712">Memasang <ph name="DEVICE_OS" /></translation>
 @@ -1458,11 +1461,11 @@ Kebenaran yang telah anda berikan kepada apl mungkin dikenakan pada akaun ini. A
  <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
  <translation id="1969550816138571473">Menyediakan</translation>
@@ -74,18 +37,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">Lanjutan</translation>
  <translation id="1974159333077206889">Audio yang sama pada semua pembesar suara</translation>
  <translation id="1975841812214822307">Alih keluar...</translation>
-@@ -1655,10 +1658,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="2096716221239095980">Padamkan semua data</translation>
- <translation id="2097950021134740304">Batalkan tindakan melupakan langganan</translation>
- <translation id="2098805196501063469">Semak kata laluan yang tinggal</translation>
- <translation id="2099883893520019102">15 minit yang lalu</translation>
- <translation id="2101225219012730419">Versi:</translation>
-+<translation id="2101982145804934852">Benarkan sambungan ini untuk membaca dan mengubah suai data anda dalam laman web yang anda lawati:</translation>
- <translation id="2102396546234652240">Jangan benarkan laman menggunakan mikrofon anda</translation>
- <translation id="2102495993840063010">Apl Android</translation>
- <translation id="2104166991923847969">Matikan tempat liputan secara automatik</translation>
- <translation id="2105809836724866556"><ph name="MODULE_TITLE" /> disembunyikan</translation>
- <translation id="2106439768713835453">Turut berkongsi audio aplikasi</translation>
 @@ -1821,10 +1825,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="2219081237089444028">Tetapkan kata laluan <ph name="DEVICE_TYPE" /> untuk lebih memudahkan log masuk</translation>
  <translation id="2220529011494928058">Laporkan isu</translation>
@@ -136,19 +87,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Berkongsi tab kepada <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">Tidak dapat menyambung semula sesi</translation>
  <translation id="3283148363895519428">Ikut arahan pada telefon anda untuk meneruskan persediaan. Pastikan telefon anda berada berdekatan dan Bluetooth dihidupkan.</translation>
-@@ -3443,11 +3449,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="333863344734218290">Memberi anda amaran untuk laman awam &amp; peribadi yang tidak selamat</translation>
- <translation id="3340620525920140773">Muat turun selesai: <ph name="FILE_NAME" />.</translation>
- <translation id="3340978935015468852">tetapan</translation>
- <translation id="3341091511696469129">Chrome boleh membuat dan menterjemahkan sari kata untuk bahasa yang dipaparkan di sini</translation>
- <translation id="3341699307020049241">PIN salah. Anda mempunyai <ph name="RETRIES" /> percubaan lagi.</translation>
--<translation id="3341703758641437857">Membenarkan akses ke URL fail</translation>
-+<translation id="3341703758641437857">Benarkan akses kepada URL fail</translation>
- <translation id="334171495789408663">Token disalin</translation>
- <translation id="3342361181740736773">"<ph name="TRIGGERING_EXTENSION_NAME" />" ingin mengalih keluar sambungan ini.</translation>
- <translation id="334252345105450327">Ambil tangkapan skrin</translation>
- <translation id="3342676858348302881">Pintasan dipilih susun oleh organisasi anda</translation>
- <translation id="3345886924813989455">Tiada penyemak imbas disokong yang ditemui</translation>
 @@ -3701,10 +3707,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="3513019849832307207">Sertai dan buka</translation>
  <translation id="3513563267917474897">Peluncur rona daripada <ph name="MIN_VALUE" /> hingga <ph name="MAX_VALUE" /></translation>
@@ -244,19 +182,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">Enjin carian lalai</translation>
  <translation id="4044964245574571633">Penggunaan storan Microsoft OneDrive</translation>
  <translation id="4045196801416070837">Bunyi peranti</translation>
-@@ -4565,11 +4575,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="4065931125325392744">Sokongan untuk sambungan ini akan dihentikan tidak lama lagi</translation>
- <translation id="4066207411788646768">Sila periksa sambungan anda untuk melihat pencetak yang tersedia dalam rangkaian anda</translation>
- <translation id="4067839975993712852">Tandai tab semasa sebagai dibaca</translation>
- <translation id="4068776064906523561">Cap jari disimpan</translation>
- <translation id="4070132839822635162">Jangan log masuk</translation>
--<translation id="407173827865827707">Apabila diklik</translation>
-+<translation id="407173827865827707">Pada klik</translation>
- <translation id="4072805772816336153">Cuba lagi nanti</translation>
- <translation id="4074164314564067597">papan kekunci</translation>
- <translation id="407520071244661467">Skala</translation>
- <translation id="4077623680826964850">Tamat masa apabila but atau menyambung semula kepada VM.</translation>
- <translation id="4077917118009885966">Iklan disekat di tapak ini</translation>
 @@ -4722,10 +4732,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Eksklusif untuk <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />AI generatif ialah percubaan, dalam pembangunan awal dengan ketersediaan terhad pada masa ini.<ph name="END_PARAGRAPH2" /></translation>
@@ -307,18 +232,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="503155457707535043">Apl sedang dimuat turun</translation>
  <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Alamat}=1{Alamat ({SELECTED_ITEMS})}other{Alamat ({SELECTED_ITEMS})}}</translation>
  <translation id="5032430150487044192">Tidak dapat membuat Kod QR</translation>
-@@ -5969,10 +5981,11 @@ Gunakan Ctrl + Alt + Kurangkan kecerahan untuk zum keluar.</translation>
- <translation id="5067399438976153555">Sentiasa dihidupkan</translation>
- <translation id="5067867186035333991">Tanya jika <ph name="HOST" /> mahu mengakses mikrofon anda</translation>
- <translation id="5068553687099139861">tunjukkan kata laluan</translation>
- <translation id="506886127401228110">Hidupkan apl web terpencil</translation>
- <translation id="5068919226082848014">Piza</translation>
-+<translation id="5068995096404904646">Tiada apa-apa di sini</translation>
- <translation id="5070630163913211970">Tab semasa dikongsi dengan Gemini apabila anda memulakan sembang baharu. <ph name="LINK_BEGIN" />Ketahui perihal AI dan privasi dengan lebih lanjut<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">Kembali ke muat turun terbaharu</translation>
- <translation id="5071892329440114717">Paparkan butiran perlindungan standard</translation>
- <translation id="5072500507106264618">Hanya perkhidmatan sistem boleh menggunakan lokasi anda</translation>
- <translation id="5072836811783999860">Tunjukkan penanda halaman terurus</translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangkan kecerahan untuk zum keluar.</translation>
  <translation id="5240931875940563122">Log masuk dengan telefon Android</translation>
  <translation id="5241689948221696942">Untuk sesetengah produk, jadual perbandingan meringkaskan ulasan daripada seluruh web</translation>
@@ -545,27 +458,3 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039">Tidak dapat mengelog masuk ke <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">Sila minta ibu/bapa meluluskan "<ph name="EXTENSION_NAME" />"</translation>
  <translation id="8813937837706331325">Penjimatan sederhana</translation>
-@@ -11482,10 +11505,11 @@ Maklumat ini termasuk maklumat tentang perisian yang dipasang, fail, penyemak im
- <translation id="8859662783913000679">Akaun ibu bapa</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} akaun}other{{COUNT} akaun}}</translation>
- <translation id="8861568709166518036">Gunakan butang pada skrin untuk menavigasi laman utama, kembali dan menukar apl. Dihidupkan secara automatik jika ChromeVox atau klik automatik dihidupkan.</translation>
- <translation id="8862171793076850931">Kebenaran untuk menghantar ditolak. Buka artikel pusat bantuan dalam tab baharu untuk mengetahui lebih lanjut.</translation>
- <translation id="8863753581171631212">Buka pautan dalam <ph name="APP" /> baharu</translation>
-+<translation id="8863852141506257401">Dimatikan · Dinyahdayakan oleh senarai sekatan</translation>
- <translation id="8864055848767439877">Berkongsi <ph name="TAB_NAME" /> ke <ph name="APP_NAME" /></translation>
- <translation id="8864104359314908853">Kata laluan anda telah disimpan</translation>
- <translation id="8864458770072227512"><ph name="EMAIL" /> telah dialih keluar daripada peranti ini</translation>
- <translation id="8865112428068029930">Menggunakan komputer yang dikongsi? Cuba buka tetingkap Inkognito.</translation>
- <translation id="8867102760244540173">Cari tab...</translation>
-@@ -11800,10 +11824,11 @@ Maklumat ini termasuk maklumat tentang perisian yang dipasang, fail, penyemak im
- <translation id="9061521313218438086">Jika Chrome mendapati salah satu kata laluan anda dalam pelanggaran data umum, Google Password Manager boleh mencadangkan untuk menukar kata laluan sekiranya anda telah log masuk.</translation>
- <translation id="9061694916020926968">Anda perlu log masuk ke Google Account untuk menggunakan Steam untuk Chromebook (Beta). Log masuk dan cuba lagi.</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933">Ralat daripada baris <ph name="ERROR_LINE_START" /> hingga <ph name="ERROR_LINE_END" /></translation>
- <translation id="9064275926664971810">Dayakan Autolengkap untuk mengisi borang dengan satu klikan</translation>
-+<translation id="9064735624474258556">Sambungan ini tidak boleh membaca dan mengubah suai maklumat tapak atau berjalan dalam latar belakang</translation>
- <translation id="9065203028668620118">Edit</translation>
- <translation id="9066394310994446814">Anda melihat item ini berdasarkan aktiviti terdahulu anda menggunakan perkhidmatan Google. Anda boleh melihat data anda, memadamkan data tersebut dan menukar tetapan di <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Ketahui tentang data yang dikumpulkan oleh Google dan tujuan pengumpulan ini di <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />.</translation>

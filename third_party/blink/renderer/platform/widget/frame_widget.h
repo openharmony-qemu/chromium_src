@@ -9,6 +9,7 @@
 #include <optional>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/time/time.h"
 #include "base/types/optional_ref.h"
 #include "cc/input/browser_controls_offset_tag_modifications.h"
@@ -231,6 +232,12 @@ class PLATFORM_EXPORT FrameWidget {
   // This message inserts the ongoing composition.
   virtual void FinishComposingText(bool keep_selection) = 0;
 
+#if BUILDFLAG(ARKWEB_MENU)
+  virtual void RegisterClippedVisualViewportSelectionBounds(
+      gfx::Rect clipped_selection_bounds) = 0;
+
+  virtual void CleanFocusCache() = 0;
+#endif
   virtual bool IsProvisional() = 0;
   virtual cc::ElementId GetScrollableContainerIdAt(
       const gfx::PointF& point) = 0;

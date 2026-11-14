@@ -52,6 +52,16 @@
 #include "util/posix/scoped_mmap.h"
 #include "util/posix/signals.h"
 #include "util/posix/spawn_subprocess.h"
+#include "arkweb/chromium_ext/third_party/crashpad/crashpad/handler/linux/crashpad_client_linux_utils.h"
+
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+#include "third_party/crashpad/crashpad/util/linux/crashpad_dfx.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+std::string g_happen_time = "";
+std::string g_bundle_name = "";
+#endif
 
 namespace crashpad {
 

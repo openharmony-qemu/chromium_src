@@ -1013,6 +1013,9 @@ void MainThreadEventQueue::SetHasPointerRawUpdateEventHandlers(
 }
 
 void MainThreadEventQueue::RequestUnbufferedInputEvents() {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  TRACE_EVENT0("input", "MainThreadEventQueue::RequestUnbufferedInputEvents");
+#endif
   needs_low_latency_until_pointer_up_.store(true, std::memory_order_relaxed);
 }
 

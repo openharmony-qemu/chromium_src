@@ -18,6 +18,8 @@
 #include "gpu/ipc/service/gpu_init.h"
 #include "media/gpu/buildflags.h"
 
+#include "arkweb/chromium_ext/content/gpu/in_process_gpu_thread_utils.h"
+
 #if BUILDFLAG(USE_VAAPI)
 #include "media/gpu/vaapi/vaapi_wrapper.h"
 #endif

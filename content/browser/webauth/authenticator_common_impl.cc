@@ -931,6 +931,9 @@ AuthenticatorCommonImpl::MaybeCreateRequestDelegate() {
       DisableUI();
     }
   }
+#if BUILDFLAG(ARKWEB_FIDO)
+  DisableUI();
+#endif  // BUILDFLAG(ARKWEB_FIDO)
   return delegate;
 }
 
@@ -2223,6 +2226,12 @@ void AuthenticatorCommonImpl::ContinueGetAssertionAfterIsUvpaaOverrideCheck(
 void AuthenticatorCommonImpl::GetClientCapabilities(
     url::Origin caller_origin,
     blink::mojom::Authenticator::GetClientCapabilitiesCallback callback) {
+#if BUILDFLAG(ARKWEB_FIDO)
+  if (device::OhosWebAuthnApi::Instance()->IsAvailable()) {
+    GetClientCapabilitiesExt(caller_origin, std::move(callback));
+    return;
+  }
+#endif // BUILDFLAG(ARKWEB_FIDO)
   // IsPPAA is computed based on the results of IsUVPAA and HybridTransport.
   auto completion_callback =
       base::BindOnce(&InsertIsPPAACapability).Then(std::move(callback));

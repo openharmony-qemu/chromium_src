@@ -27,30 +27,6 @@ diff a/content/public/browser/web_contents_delegate.h b/content/public/browser/w
  class SiteInstance;
  class WebContents;
  class WebContentsView;
-@@ -120,10 +151,23 @@ struct ContextMenuParams;
- struct DropData;
- struct MediaStreamRequest;
- struct OpenURLParams;
- struct Referrer;
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+class CustomMediaPlayer;
-+class CustomMediaPlayerListener;
-+struct MediaInfo;
-+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
-+
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+class MediaPlayerController;
-+class MediaPlayerListener;
-+class VideoAssistant;
-+struct MediaPlayerId;
-+#endif  // ARKWEB_VIDEO_ASSISTANT
-+
- enum class KeyboardEventProcessingResult;
- 
- // Result of an EnterPictureInPicture request.
- enum class PictureInPictureResult {
-   // The request was successful.
 @@ -929,10 +1010,14 @@ class CONTENT_EXPORT WebContentsDelegate {
  
    // If this returns non-null, overrides the behavior of

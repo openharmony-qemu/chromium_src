@@ -179,6 +179,16 @@ bool ContentBrowserClient::IsExplicitNavigation(ui::PageTransition transition) {
   return transition & ui::PAGE_TRANSITION_FROM_ADDRESS_BAR;
 }
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_INC_FREQ)
+bool ContentBrowserClient::ShouldUseMobileFlingCurve() {
+  if (base::SysInfo::IsLowEndDevice()) {
+    LOG(DEBUG) << "low device do not trigger fling";
+    return false;
+  }
+  return true;
+}
+#endif
+
 bool ContentBrowserClient::ShouldUseProcessPerSite(
     BrowserContext* browser_context,
     const SecurityPrincipal& security_principal) {

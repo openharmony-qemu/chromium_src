@@ -23,28 +23,6 @@ diff a/content/public/browser/render_process_host.h b/content/public/browser/ren
    // The macro is maintained by the memory safety team.
    ADVANCED_MEMORY_SAFETY_CHECKS();
  
-@@ -491,10 +510,21 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
-   // (after a new renderer process was created); further calls to Init would
-   // change this value only when they caused the new process to be created after
-   // a crash.
-   virtual const base::TimeTicks& GetLastInitTime() = 0;
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+  // Returns true if this process currently has backgrounded priority.
-+  virtual bool IsProcessBackgrounded() { return false; }
-+
-+  virtual const base::TimeTicks& ProcessBackgroundTime() = 0;
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_THEME_FONT)
-+  virtual void OnThemeFontChange() {}
-+#endif
-+
-   // Returns the priority of this process.
-   virtual base::Process::Priority GetPriority() const = 0;
- 
-   // Returns a list of durations for active KeepAlive requests.
-   // For debugging only. TODO(wjmaclean): Remove once the causes behind
 @@ -788,10 +818,18 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
    // provided by the renderer periodically. On other platforms this value is
    // read from the OS but is cached for a short duration so we don't incur

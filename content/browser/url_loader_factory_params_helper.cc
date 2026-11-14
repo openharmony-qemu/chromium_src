@@ -7,6 +7,7 @@
 #include <optional>
 #include <string_view>
 
+#include "arkweb/build/features/features.h"
 #include "base/command_line.h"
 #include "base/containers/lru_cache.h"
 #include "base/feature_list.h"

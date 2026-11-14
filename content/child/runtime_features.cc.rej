@@ -1,16 +1,4 @@
 diff a/content/child/runtime_features.cc b/content/child/runtime_features.cc	(rejected hunks)
-@@ -5,10 +5,11 @@
- #include "content/child/runtime_features.h"
- 
- #include <string>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/base_switches.h"
- #include "base/command_line.h"
- #include "base/feature_list.h"
- #include "base/memory/raw_ref.h"
- #include "base/metrics/field_trial.h"
 @@ -47,23 +48,31 @@
  #include "ui/events/blink/blink_features.h"
  #include "ui/gfx/switches.h"
@@ -110,18 +98,3 @@ diff a/content/child/runtime_features.cc b/content/child/runtime_features.cc	(re
             raw_ref(features::kUseSystemDefaultAccentColors)},
  #endif
            {"TopicsAPI", raw_ref(features::kPrivacySandboxAdsAPIsOverride),
-@@ -481,10 +512,14 @@ void SetRuntimeFeaturesFromCommandLine(const base::CommandLine& command_line) {
-        true},
-       {wrf::EnableWebGPUDeveloperFeatures,
-        switches::kEnableWebGPUDeveloperFeatures, true},
-       {wrf::EnableWebGPUExperimentalFeatures, switches::kEnableUnsafeWebGPU,
-        true},
-+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
-+      {wrf::EnableNonAdvancedSecurityMode, switches::kDisableNonAdvancedSecurityMode,
-+       false},
-+#endif
-       {wrf::EnableWebAudioBypassOutputBufferingOptOut,
-        blink::switches::kWebAudioBypassOutputBufferingOptOut, true},
-   };
- 
-   for (const auto& mapping : switchToFeatureMapping) {

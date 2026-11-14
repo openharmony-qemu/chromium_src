@@ -1,17 +1,4 @@
 diff a/content/public/browser/web_contents.h b/content/public/browser/web_contents.h	(rejected hunks)
-@@ -64,10 +64,12 @@
- #include "content/public/browser/android/child_process_importance.h"
- #include "content/public/browser/android/selection_popup_delegate.h"
- #include "third_party/jni_zero/jni_zero.h"
- #endif
- 
-+#include "arkweb/chromium_ext/content/public/browser/web_contents_for_include_file.cc"
-+
- namespace base {
- class FilePath;
- }  // namespace base
- 
- namespace blink {
 @@ -338,10 +340,14 @@ class WebContents : public PageNavigator, public base::SupportsUserData {
      // loading requests over that specific network for the WebContents to be
      // created. The value `kInvalidNetworkHandle` indicates that the current

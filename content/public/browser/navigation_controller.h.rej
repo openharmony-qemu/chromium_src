@@ -14,24 +14,6 @@ diff a/content/public/browser/navigation_controller.h b/content/public/browser/n
  #include "content/common/content_export.h"
  #include "content/public/browser/child_process_host.h"
  #include "content/public/browser/global_request_id.h"
-@@ -135,11 +157,17 @@ class NavigationController {
-       std::optional<GURL> initiator_base_url,
-       ui::PageTransition transition,
-       bool is_renderer_initiated,
-       const std::string& extra_headers,
-       BrowserContext* browser_context,
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+      scoped_refptr<network::SharedURLLoaderFactory> blob_url_loader_factory,
-+      GURL* url_to_rewrite = nullptr,
-+      NavigationControllerDelegate* delegate = nullptr);
-+#else
-       scoped_refptr<network::SharedURLLoaderFactory> blob_url_loader_factory);
-+#endif
- 
-   // Extra optional parameters for LoadURLWithParams.
-   struct CONTENT_EXPORT LoadURLParams {
-     explicit LoadURLParams(const GURL& url);
- 
 @@ -340,10 +373,15 @@ class NavigationController {
      // True if the navigation should not be upgraded to HTTPS. This should only
      // be set in very specific circumstances like navigations to captive portal

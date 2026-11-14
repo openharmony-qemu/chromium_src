@@ -17,6 +17,7 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/auto_reset.h"
 #include "base/base_switches.h"
 #include "base/check_op.h"
@@ -11568,6 +11569,13 @@ void WebContentsImpl::OnFocusedElementChangedInFrame(
   }
   RenderWidgetHostViewBase* root_view =
       static_cast<RenderWidgetHostViewBase*>(GetRenderWidgetHostView());
+#if BUILDFLAG(ARKWEB_PDF)
+  const GURL& url = frame->GetLastCommittedURL();
+  if (url.host() == extension_misc::kPdfExtensionId) {
+    root_view = static_cast<RenderWidgetHostViewBase*>(
+        GetOutermostWebContents()->GetRenderWidgetHostView());
+  }
+#endif  // BUILDFLAG(ARKWEB_PDF)
   if (!root_view || !frame->GetView()) {
     return;
   }

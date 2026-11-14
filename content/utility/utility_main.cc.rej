@@ -12,29 +12,6 @@ diff a/content/utility/utility_main.cc b/content/utility/utility_main.cc	(reject
  #include "base/pickle.h"
  #include "content/child/sandboxed_process_thread_type_handler.h"
  #include "content/common/gpu_pre_sandbox_hook_linux.h"
-@@ -105,10 +106,22 @@
- #include "content/utility/sandbox_delegate_data.mojom.h"
- #include "sandbox/policy/win/sandbox_warmup.h"
- #include "sandbox/win/src/sandbox.h"
- #endif  // BUILDFLAG(IS_WIN)
- 
-+#if BUILDFLAG(IS_OHOS)
-+#include "base/file_descriptor_store.h"
-+#include "base/files/file_util.h"
-+#include "base/pickle.h"
-+#include "content/common/gpu_pre_sandbox_hook_linux.h"
-+#include "content/public/common/content_descriptor_keys.h"
-+#include "content/utility/speech/speech_recognition_sandbox_hook_linux.h"
-+#include "sandbox/policy/linux/sandbox_linux.h"
-+#include "services/audio/audio_sandbox_hook_linux.h"
-+#include "services/network/network_sandbox_hook_linux.h"
-+#endif
-+
- #if BUILDFLAG(IS_WIN)
- sandbox::TargetServices* g_utility_target_services = nullptr;
- #endif  // BUILDFLAG(IS_WIN)
- 
- #if BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION) && \
 @@ -147,10 +161,12 @@ std::vector<std::string> GetNetworkContextsParentDirectories() {
  
    return dirs;
@@ -79,23 +56,6 @@ diff a/content/utility/utility_main.cc b/content/utility/utility_main.cc	(reject
    // Regardless of the sandbox status, the VaapiWrapper needs to be initialized
    // for decoder utility processes on devices that use VA-API.
    if (utility_sub_type == media::mojom::VideoDecoderFactoryProcess::Name_) {
-@@ -314,14 +333,16 @@ int UtilityMain(MainFunctionParams parameters) {
-       NOTREACHED();
- #endif  // BUILDFLAG(ENABLE_OOP_PRINTING)
-     case sandbox::mojom::Sandbox::kAudio:
-       pre_sandbox_hook = base::BindOnce(&audio::AudioPreSandboxHook);
-       break;
-+#if !BUILDFLAG(IS_OHOS)
-     case sandbox::mojom::Sandbox::kOnDeviceModelExecution:
-       on_device_model::AddSandboxLinuxOptions(sandbox_options);
-       pre_sandbox_hook = base::BindOnce(&on_device_model::PreSandboxHook);
-       break;
-+#endif  // !BUILDFLAG(IS_OHOS)
-     case sandbox::mojom::Sandbox::kSpeechRecognition:
-       pre_sandbox_hook =
-           base::BindOnce(&speech::SpeechRecognitionPreSandboxHook);
-       break;
- #if BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION) && \
 @@ -351,16 +373,18 @@ int UtilityMain(MainFunctionParams parameters) {
      case sandbox::mojom::Sandbox::kHardwareVideoDecoding:
        pre_sandbox_hook =

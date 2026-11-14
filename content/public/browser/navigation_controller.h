@@ -218,7 +218,13 @@ class NavigationController {
       bool is_renderer_initiated,
       const std::string& extra_headers,
       BrowserContext* browser_context,
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+      scoped_refptr<network::SharedURLLoaderFactory> blob_url_loader_factory,
+      GURL* url_to_rewrite = nullptr,
+      NavigationControllerDelegate* delegate = nullptr);
+#else
       scoped_refptr<network::SharedURLLoaderFactory> blob_url_loader_factory);
+#endif
 
   // Extra optional parameters for LoadURLWithParams.
   struct CONTENT_EXPORT LoadURLParams {

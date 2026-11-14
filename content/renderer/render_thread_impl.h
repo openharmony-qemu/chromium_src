@@ -249,6 +249,10 @@ class CONTENT_EXPORT RenderThreadImpl
   scoped_refptr<DCOMPTextureFactory> GetDCOMPTextureFactory();
 #endif
 
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  scoped_refptr<NativeTextureFactory> GetNativeTexureFactory();
+#endif
+
   blink::WebVideoCaptureImplManager* video_capture_impl_manager() const {
     return vc_manager_.get();
   }
@@ -483,6 +487,13 @@ class CONTENT_EXPORT RenderThreadImpl
 #endif
   void SetIsWebSecurityDisabled(bool value) override;
   void SetIsIsolatedContext(bool value) override;
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+  void SetDrawMode(int mode, base::PassKey<AgentSchedulingGroup>);
+#endif
+
+#if BUILDFLAG(ARKWEB_THEME_FONT)
+  void UpdateThemeFontFile(const std::vector<base::File> theme_fonts) override;
+#endif
   void SetWebUIResourceUrlToCodeCacheMap(
       const base::flat_map<GURL, int>& resource_map) override;
 
@@ -575,6 +586,25 @@ class CONTENT_EXPORT RenderThreadImpl
 #if BUILDFLAG(IS_WIN)
   scoped_refptr<DCOMPTextureFactory> dcomp_texture_factory_;
 #endif
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  scoped_refptr<NativeTextureFactory> native_texture_factory_;
+#endif
+
+#if BUILDFLAG(ARKWEB_READER_MODE)
+  blink::mojom::ReaderModeConfigPtr reader_mode_config_;
+#endif  // ARKWEB_READER_MODE
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  std::atomic<bool> video_load_opt_enable_{false};
+  std::atomic<int> preload_video_time_{4};
+  std::atomic<int> min_cache_time_{2};
+  std::atomic<int> max_cache_time_{6};
+  std::atomic<int> moov_size_{512};
+  std::atomic<int> bit_rate_{2000};
+  std::vector<std::string> support_domains_;
+  mutable std::mutex cloud_control_config_mutex;
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
 
   scoped_refptr<viz::ContextProviderCommandBuffer> shared_main_thread_contexts_;
 

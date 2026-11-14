@@ -13,6 +13,7 @@
 #include <string_view>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/debug/alias.h"
@@ -1414,6 +1415,9 @@ void WebMediaPlayerImpl::SelectedVideoTrackChanged(
   media_metrics_provider_->SetHasTrackChange();
   auto media_track_id = ConvertTrackType(std::move(selected_track_id));
   media_log_->AddEvent<MediaLogEvent::kVideoTrackChange>(media_track_id);
+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
+  LOG(INFO) << "DMABUF::WebMediaPlayerImpl::SelectedVideoTrackChanged";
+#endif
   pipeline_controller_->OnSelectedVideoTrackChanged(media_track_id);
 }
 
@@ -2142,6 +2146,12 @@ void WebMediaPlayerImpl::OnError(media::PipelineStatus status) {
     has_reported_hardware_context_reset_recovery_umas_ = true;
   }
 #endif  // BUILDFLAG(IS_WIN)
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  if (AsWebMediaPlayerImplExt()) {
+    AsWebMediaPlayerImplExt()->SetPipelineStatus(status.code());
+  }
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 
   MaybeSetContainerNameForMetrics();
   simple_watch_timer_.Stop();
@@ -4171,6 +4181,10 @@ void WebMediaPlayerImpl::OnFirstFrame(base::TimeTicks frame_time,
   WriteSplitHistogram<kPlaybackType | kEncrypted>(
       &base::UmaHistogramMediumTimes, SplitHistogramName::kTimeToFirstFrame,
       elapsed);
+#if BUILDFLAG(ARKWEB_MEDIA)
+  LOG(INFO) << __func__ << " OhMedia::delegate_id_:" << delegate_id_
+            << " elapsed:" << elapsed.InSecondsF();
+#endif
 
   media::PipelineStatistics ps = GetPipelineStatistics();
   if (client_) {

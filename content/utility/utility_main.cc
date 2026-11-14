@@ -123,6 +123,18 @@
 #include "services/webnn/public/mojom/webnn_compiler_service.mojom.h"
 #endif  // BUILDFLAG(IS_WIN)
 
+#if BUILDFLAG(IS_OHOS)
+#include "base/file_descriptor_store.h"
+#include "base/files/file_util.h"
+#include "base/pickle.h"
+#include "content/common/gpu_pre_sandbox_hook_linux.h"
+#include "content/public/common/content_descriptor_keys.h"
+#include "content/utility/speech/speech_recognition_sandbox_hook_linux.h"
+#include "sandbox/policy/linux/sandbox_linux.h"
+#include "services/audio/audio_sandbox_hook_linux.h"
+#include "services/network/network_sandbox_hook_linux.h"
+#endif
+
 #if BUILDFLAG(IS_WIN)
 sandbox::TargetServices* g_utility_target_services = nullptr;
 #endif  // BUILDFLAG(IS_WIN)
@@ -342,10 +354,12 @@ int UtilityMain(MainFunctionParams parameters) {
     case sandbox::mojom::Sandbox::kAudio:
       pre_sandbox_hook = base::BindOnce(&audio::AudioPreSandboxHook);
       break;
+#if !BUILDFLAG(IS_OHOS)
     case sandbox::mojom::Sandbox::kOnDeviceModelExecution:
       on_device_model::AddSandboxLinuxOptions(sandbox_options);
       pre_sandbox_hook = base::BindOnce(&on_device_model::PreSandboxHook);
       break;
+#endif  // !BUILDFLAG(IS_OHOS)
     case sandbox::mojom::Sandbox::kSpeechRecognition:
       pre_sandbox_hook =
           base::BindOnce(&speech::SpeechRecognitionPreSandboxHook,

@@ -55,23 +55,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  void RenderFrameImpl::GetInterface(
      const std::string& interface_name,
      mojo::ScopedMessagePipeHandle interface_pipe) {
-@@ -2024,10 +2078,16 @@ void RenderFrameImpl::GetInterface(
-       return;
-   }
- }
- 
- blink::WebFrameWidget* RenderFrameImpl::GetLocalRootWebFrameWidget() {
-+#if BUILDFLAG(ARKWEB_TEST)
-+  if (web_frame_widget_test_mode){
-+    web_frame_widget_test_mode = false;
-+    return web_frame_widget_test;
-+  }
-+#endif
-   return frame_->LocalRoot()->FrameWidget();
- }
- 
- void RenderFrameImpl::ScriptedPrint() {
-   bool user_initiated = GetLocalRootWebFrameWidget()->HandlingInputEvent();
 @@ -2671,10 +2737,31 @@ void RenderFrameImpl::CommitNavigation(
    std::unique_ptr<DocumentState> document_state = BuildDocumentStateFromParams(
        *common_params, *commit_params, std::move(commit_callback),
@@ -281,23 +264,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  void RenderFrameImpl::WillReleaseScriptContext(v8::Local<v8::Context> context,
                                                 int world_id) {
    for (auto& observer : observers_)
-@@ -4743,10 +4980,16 @@ blink::WebString RenderFrameImpl::UserAgentOverride() {
-     return WebString::FromUTF8(GetWebView()
-                                    ->GetRendererPreferences()
-                                    .user_agent_override.ua_string_override);
-   }
- 
-+#if BUILDFLAG(ARKWEB_USERAGENT)
-+  if (auto ark_web_ua = ArkWebUserAgentOverride(this)) {
-+    return *ark_web_ua;
-+  }
-+#endif  // BUILDFLAG(ARKWEB_USERAGENT)
-+
-   return blink::WebString();
- }
- 
- std::optional<blink::UserAgentMetadata>
- RenderFrameImpl::UserAgentMetadataOverride() {
 @@ -4899,10 +5142,13 @@ RenderFrameImpl::MakeDidCommitProvisionalLoadParams(
    // one if this navigation is committing without the browser process asking for
    // it.
@@ -329,61 +295,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
    // Standard URLs must match the reported origin, when it is not unique.
    // This check is very similar to RenderFrameHostImpl::CanCommitOrigin, but
    // adapted to the renderer process side.
-@@ -5142,10 +5393,19 @@ void RenderFrameImpl::UpdateStateForCommit(
-     SendUpdateState();
-   }
- 
-   UpdateNavigationHistory(commit_type, navigation_state);
- 
-+#if BUILDFLAG(ARKWEB_USERAGENT)
-+  DocumentState* document_state =
-+      DocumentState::FromDocumentLoader(frame_->GetDocumentLoader());
-+  if (document_state->must_reset_scroll_and_scale_state()) {
-+    GetWebView()->ResetScrollAndScaleState();
-+    document_state->set_must_reset_scroll_and_scale_state(false);
-+  }
-+#endif
-+
-   if (!frame_->Parent()) {  // Only for top frames.
-     RenderThreadImpl* render_thread_impl = RenderThreadImpl::current();
-     if (render_thread_impl) {  // Can be NULL in tests.
-       render_thread_impl->histogram_customizer()->RenderViewNavigatedToHost(
-           GetLoadingUrl().GetHost(), blink::WebView::GetWebViewCount());
-@@ -5647,10 +5910,16 @@ void RenderFrameImpl::BeginNavigation(
-       observer.DidStartNavigation(url, info->navigation_type);
-     SynchronouslyCommitAboutBlankForBug778318(std::move(info));
-     return;
-   }
- 
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+  if (IsMainFrame()) {
-+    LOG_FEEDBACK(INFO) << "Begin navigation frame_token: " << frame_token_;
-+  }
-+#endif
-+
-   if (!frame_->WillStartNavigation(*info)) {
-     return;
-   }
- 
-   for (auto& observer : observers_) {
-@@ -6004,13 +6273,17 @@ void RenderFrameImpl::SyncSelectionIfRequired(blink::SyncCondition force_sync) {
-         offset = selection.StartOffset() - kExtraCharsBeforeAndAfterSelection;
-       else
-         offset = 0;
-       size_t length =
-           selection.EndOffset() - offset + kExtraCharsBeforeAndAfterSelection;
-+#if BUILDFLAG(ARKWEB_MENU)
-+      text = frame_->RangeAsText(WebRange(offset, length)).Utf16();
-+#else
-       WebString value = controller->TextInputInfo().value;
-       text = value.IsNull() ? value.Utf16()
-                             : value.Substring(offset, length).Utf16();
-+#endif  // BUILDFLAG(ARKWEB_MENU)
-     } else {
-       offset = selection.StartOffset();
-       text = frame_->SelectionAsText().Utf16();
-       // http://crbug.com/101435
-       // In some case, frame->selectionAsText() returned text's length is not
 @@ -6708,10 +6998,14 @@ WebView* RenderFrameImpl::CreateNewWindow(
    // handled through the following |if| is an exception.
    params->allow_popup = false;

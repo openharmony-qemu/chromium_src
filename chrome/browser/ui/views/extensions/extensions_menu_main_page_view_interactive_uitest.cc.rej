@@ -25,17 +25,3 @@ diff a/chrome/browser/ui/views/extensions/extensions_menu_main_page_view_interac
    EXPECT_FALSE(reload_section->GetVisible());
    EXPECT_FALSE(requests_section->GetVisible());
    EXPECT_TRUE(GetExtensionsInRequestAccessSection().empty());
-@@ -1331,10 +1345,13 @@ IN_PROC_BROWSER_TEST_F(ExtensionsMenuMainPageViewInteractiveTest,
-   const extensions::Extension* extension = LoadExtension(
-       test_data_dir_.AppendASCII("blocked_actions/content_scripts"));
-   extensions::ScriptingPermissionsModifier(profile(), extension)
-       .SetWithholdHostPermissions(true);
- 
-+  extensions::PermissionsManagerWaiter waiter(
-+      PermissionsManager::Get(profile()));
-+
-   RunTestSequence(
-       InstrumentTab(kTab),
-       NavigateWebContents(kTab, embedded_test_server()->GetURL("/simple.html")),
- 
-       // Verify extension wants access to the current site.

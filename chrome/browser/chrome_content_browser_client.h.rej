@@ -14,23 +14,6 @@ diff a/chrome/browser/chrome_content_browser_client.h b/chrome/browser/chrome_co
  #include "base/gtest_prod_util.h"
  #include "base/memory/scoped_refptr.h"
  #include "base/memory/weak_ptr.h"
-@@ -50,10 +54,16 @@
- #include "services/network/public/cpp/permissions_policy/permissions_policy_declaration.h"
- #include "services/network/public/mojom/network_context.mojom.h"
- #include "services/network/public/mojom/url_loader_factory.mojom.h"
- #include "third_party/blink/public/mojom/on_device_translation/translation_manager.mojom-forward.h"
- #include "third_party/blink/public/mojom/worker/shared_worker_info.mojom.h"
-+
-+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
-+#include "chrome/common/renderer_configuration.mojom.h"
-+#include "mojo/public/cpp/bindings/associated_remote.h"
-+#endif
-+
- #include "ui/base/clipboard/clipboard_metadata.h"
- 
- class ChromeContentBrowserClientParts;
- class PrefRegistrySimple;
- class ScopedKeepAlive;
 @@ -278,10 +288,14 @@ class ChromeContentBrowserClient : public content::ContentBrowserClient {
    bool ShouldSwapBrowsingInstancesForNavigation(
        content::SiteInstance* site_instance,

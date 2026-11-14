@@ -215,6 +215,10 @@ void ExtensionRegistrar::AddExtension(
   CHECK(delegate_);
   delegate_->PreAddExtension(extension.get(), old);
 
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  LOG_FEEDBACK(INFO) << "add extension " << extension->id();
+#endif
+
   if (was_reloading) {
     failed_to_reload_unpacked_extensions_.erase(extension->path());
     ReplaceReloadedExtension(extension);
@@ -378,6 +382,10 @@ void ExtensionRegistrar::EnableExtension(const ExtensionId& extension_id) {
   // This can happen if sync enables an extension that is not installed yet.
   if (!extension)
     return;
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  LOG_FEEDBACK(INFO) << "enable extension " << extension_id;
+#endif
 
   // Actually enable the extension.
   registry_->AddEnabled(extension);

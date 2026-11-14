@@ -209,6 +209,10 @@
 #include "chrome/browser/signin/dice_web_signin_interceptor_factory.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+#include "libcef/browser/autofill/oh_autofill_client.h"
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 using password_manager::CredentialCache;
 using password_manager::PasswordCredentialFillerImpl;

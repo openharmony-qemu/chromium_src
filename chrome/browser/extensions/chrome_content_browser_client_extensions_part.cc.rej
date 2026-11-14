@@ -67,17 +67,3 @@ diff a/chrome/browser/extensions/chrome_content_browser_client_extensions_part.c
  
  #if BUILDFLAG(ENABLE_GUEST_VIEW)
    // If a webview navigates to a webview accessible resource, extension
-@@ -883,10 +911,13 @@ void ChromeContentBrowserClientExtensionsPart::BrowserURLHandlerCreated(
- 
- void ChromeContentBrowserClientExtensionsPart::
-     GetAdditionalAllowedSchemesForFileSystem(
-         std::vector<std::string>* additional_allowed_schemes) {
-   additional_allowed_schemes->push_back(kExtensionScheme);
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  additional_allowed_schemes->push_back(kArkwebExtensionScheme);
-+#endif
- }
- 
- void ChromeContentBrowserClientExtensionsPart::GetURLRequestAutoMountHandlers(
-     std::vector<storage::URLRequestAutoMountHandler>* handlers) {
- #if BUILDFLAG(ENABLE_EXTENSIONS)

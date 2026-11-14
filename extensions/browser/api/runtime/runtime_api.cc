@@ -54,6 +54,11 @@
 #include "storage/browser/file_system/isolated_context.h"
 #include "url/gurl.h"
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "chrome/browser/extensions/api/tabs/tabs_api.h"
+#include "extensions/common/manifest_handlers/options_page_info.h"
+#endif
+
 using content::BrowserContext;
 
 namespace extensions {

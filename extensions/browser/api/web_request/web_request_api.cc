@@ -103,6 +103,10 @@ namespace web_request = api::web_request;
 
 namespace {
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+const char kWebRequestApiLogTag[] = "[WebRequestAPI]";
+#endif
+
 WebRequestAPI::TestObserver* g_test_observer = nullptr;
 
 constexpr char kExtraInfoKey[] = "_options.extraInfo";

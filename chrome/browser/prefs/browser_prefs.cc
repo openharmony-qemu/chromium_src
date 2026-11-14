@@ -2473,7 +2473,9 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
 
   tabs::RegisterProfilePrefs(registry);
 
+#if !BUILDFLAG(IS_OHOS)
   CertificateManagerPageHandler::RegisterProfilePrefs(registry);
+#endif
 
   actor::ui::RegisterProfilePrefs(registry);
 

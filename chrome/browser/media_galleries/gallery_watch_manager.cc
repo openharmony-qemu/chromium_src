@@ -287,6 +287,10 @@ void GalleryWatchManager::AddWatch(BrowserContext* browser_context,
 
   if (!storage_monitor_observed_) {
     storage_monitor_observed_ = true;
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    if (!storage_monitor::StorageMonitor::GetInstance())
+      return;
+#endif
     storage_monitor::StorageMonitor::GetInstance()->AddObserver(this);
   }
 

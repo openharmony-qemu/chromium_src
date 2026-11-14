@@ -11,21 +11,6 @@ diff a/extensions/browser/api/web_request/web_request_api.cc b/extensions/browse
  #include "base/json/json_writer.h"
  #include "base/lazy_instance.h"
  #include "base/memory/raw_ptr.h"
-@@ -94,10 +95,14 @@ namespace extensions {
- 
- namespace web_request = api::web_request;
- 
- namespace {
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+const char kWebRequestApiLogTag[] = "[WebRequestAPI]";
-+#endif
-+
- WebRequestAPI::TestObserver* g_test_observer = nullptr;
- 
- // These values are persisted to logs. Entries should not be renumbered and
- // numeric values should never be reused.
- //
 @@ -384,10 +389,17 @@ void WebRequestAPI::OnListenerRemoved(const EventListenerInfo& details) {
    // unfortunately, so we'll resort to two code paths for now.
  

@@ -16,28 +16,6 @@ diff a/chrome/browser/extensions/api/extension_action/extension_action_api.cc b/
  namespace extensions {
  
  namespace {
-@@ -249,10 +285,21 @@ ExtensionActionSetTitleFunction::RunExtensionAction() {
-   EXTENSION_FUNCTION_VALIDATE(details_);
-   const std::string* title = details_->FindString("title");
-   EXTENSION_FUNCTION_VALIDATE(title);
-   extension_action_->SetTitle(tab_id_, *title);
-   NotifyChange();
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  NWebExtensionActionSetTitleDetails details;
-+  if (tab_id_ != ExtensionAction::kDefaultTabId) {
-+    details.tabId = tab_id_;
-+  }
-+  details.title = *title;
-+  OHOS::NWeb::NWebExtensionActionCefDelegate::GetInstance()->OnSetTitle(
-+      extension()->id(), details,
-+      OHOS::NWeb::GetExtensionContextType(browser_context()),
-+      include_incognito_information());
-+#endif
-   return RespondNow(NoArguments());
- }
- 
- ExtensionFunction::ResponseAction
- ExtensionActionSetPopupFunction::RunExtensionAction() {
 @@ -382,10 +466,18 @@ ActionGetBadgeTextColorFunction::RunExtensionAction() {
  ActionGetUserSettingsFunction::ActionGetUserSettingsFunction() = default;
  ActionGetUserSettingsFunction::~ActionGetUserSettingsFunction() = default;

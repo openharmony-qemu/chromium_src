@@ -1,23 +1,4 @@
 diff a/chrome/browser/extensions/component_loader.cc b/chrome/browser/extensions/component_loader.cc	(rejected hunks)
-@@ -157,11 +165,18 @@ bool IsNormalSession() {
- ComponentLoader::ComponentExtensionInfo::ComponentExtensionInfo(
-     base::Value::Dict manifest_param,
-     const base::FilePath& directory)
-     : manifest(std::move(manifest_param)), root_directory(directory) {
-   if (!root_directory.IsAbsolute()) {
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+    const base::CommandLine* command_line =
-+        base::CommandLine::ForCurrentProcess();
-+    root_directory =
-+        command_line->GetSwitchValuePath(::switches::kBundleInstallationDir);
-+#else
-     CHECK(base::PathService::Get(chrome::DIR_RESOURCES, &root_directory));
-+#endif
-     root_directory = root_directory.Append(directory);
-   }
-   extension_id = GenerateId(manifest, root_directory);
- }
- 
 @@ -422,10 +437,15 @@ void ComponentLoader::AddWebStoreApp() {
    if (!IsNormalSession()) {
      return;

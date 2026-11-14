@@ -1,29 +1,4 @@
 diff a/chrome/browser/chrome_content_browser_client_receiver_bindings.cc b/chrome/browser/chrome_content_browser_client_receiver_bindings.cc	(rejected hunks)
-@@ -127,10 +132,24 @@
- 
- #if BUILDFLAG(ENABLE_OFFLINE_PAGES)
- #include "chrome/browser/offline_pages/offline_page_tab_helper.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_PRINT)
-+#include "cef/ohos_cef_ext/libcef/browser/printing/ohos_print_manager.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+#include "components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.h"
-+#include "libcef/browser/subresource_filter/adblock_content_subresource_filter_web_contents_helper_factory.h"
-+#include "arkweb/chromium_ext/components/subresource_filter/content/browser/arkweb_content_subresource_filter_throttle_manager_ext.h"
-+#endif  // ARKWEB_ADBLOCK
-+
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+#include "arkweb/chromium_ext/content/browser/media/ohos/ohos_video_experience_reporter.h"
-+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
-+
- namespace {
- 
- #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
- // Helper method for ExposeInterfacesToRenderer() that checks the latest
- // SafeBrowsing pref value on the UI thread before hopping over to the IO
 @@ -333,13 +356,27 @@ void ChromeContentBrowserClient::RegisterBrowserInterfaceBindersForFrame(
      content::RenderFrameHost* render_frame_host,
      mojo::BinderMapWithContext<content::RenderFrameHost*>* map) {

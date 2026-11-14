@@ -45,6 +45,12 @@
 #include "extensions/common/permissions/permissions_data.h"
 #endif
 
+#if BUILDFLAG(IS_OHOS)
+#include "base/functional/callback.h"
+#include "base/task/thread_pool.h"
+#include "components/permissions/permission_request_id.h"
+#endif
+
 namespace {
 
 network::mojom::PermissionsPolicyFeature GetPermissionsPolicyFeature(

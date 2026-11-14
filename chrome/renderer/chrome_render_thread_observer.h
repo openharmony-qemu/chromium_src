@@ -155,6 +155,12 @@ class ChromeRenderThreadObserver : public content::RenderThreadObserver,
       mojo::PendingAssociatedReceiver<chrome::mojom::RendererConfiguration>
           receiver);
 
+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+  void SetContentSettingRules(
+      const RendererContentSettingRules& rules) override;
+  RendererContentSettingRules content_setting_rules_;
+#endif  // BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+
   mojo::Remote<content_settings::mojom::ContentSettingsManager>
       content_settings_manager_;
 

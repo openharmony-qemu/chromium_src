@@ -27,22 +27,6 @@ diff a/net/dns/host_resolver_dns_task.cc b/net/dns/host_resolver_dns_task.cc	(re
  HostResolverDnsTask::~HostResolverDnsTask() = default;
  
  void HostResolverDnsTask::StartNextTransaction() {
-@@ -363,10 +381,15 @@ DnsQueryTypeSet HostResolverDnsTask::MaybeDisableAdditionalQueries(
- 
-   if (types.Has(DnsQueryType::HTTPS)) {
-     if (!secure_ && !client_->CanQueryAdditionalTypesViaInsecureDns()) {
-       https_disabled_ = true;
-       types.Remove(DnsQueryType::HTTPS);
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+    } else if (resolve_context_->IsHttpsDnsFallbackEnabled() &&
-+               !client_->CanQueryAdditionalTypesViaInsecureDns()) {
-+      types.Remove(DnsQueryType::HTTPS);
-+#endif
-     } else {
-       DCHECK(!httpssvc_metrics_);
-       httpssvc_metrics_.emplace(secure_);
-     }
-   }
 @@ -528,17 +561,35 @@ void HostResolverDnsTask::OnDnsTransactionComplete(
    // ERR_NAME_NOT_RESOLVED, so that is not a network error if received with a
    // valid response.

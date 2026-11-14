@@ -423,6 +423,10 @@ int HttpNetworkTransaction::Start(const HttpRequestInfo* request_info,
     return ERR_CACHE_MISS;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
+  AsArkWebHttpNetworkTransactionExt()->StartRecording();
+#endif
+
   DCHECK(request_info->traffic_annotation.is_valid());
   DCHECK(request_info->IsConsistent());
   net_log_ = net_log;
@@ -646,6 +650,9 @@ void HttpNetworkTransaction::DidDrainBodyForAuthRestart(bool keep_alive) {
       next_state_ = STATE_CONNECTED_CALLBACK;
     }
     stream_ = std::move(new_stream);
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+    stream_created_ = true;
+#endif
   }
 
   // Reset the other member variables.

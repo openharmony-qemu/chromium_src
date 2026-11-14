@@ -172,6 +172,11 @@ class MockAudioManager : public AudioManagerBase {
   MOCK_METHOD2(GetPreferredOutputStreamParameters, AudioParameters(
       const std::string& device_id, const AudioParameters& params));
 
+#if BUILDFLAG(ARKWEB_UNITTESTS) && BUILDFLAG(ARKWEB_WEBRTC)
+  AudioParameters GetPreferredInputStreamParameters(
+      const std::string& input_device_id) override {}
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
+
  private:
   media::FakeAudioLogFactory fake_audio_log_factory_;
 };

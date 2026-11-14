@@ -56,6 +56,7 @@
 #include "services/network/throttling/throttling_network_interceptor.h"
 #include "services/network/websocket_factory.h"
 #include "services/network/websocket_interceptor.h"
+#include "arkweb/build/features/features.h"
 
 namespace network {
 namespace {

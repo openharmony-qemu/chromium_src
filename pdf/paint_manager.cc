@@ -43,6 +43,11 @@
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/geometry/vector2d.h"
 #include "ui/gfx/geometry/vector2d_f.h"
+#if BUILDFLAG(ARKWEB_PDF)
+#include "arkweb/chromium_ext/cc/input/input_handler_utils.h"
+#include "arkweb/chromium_ext/pdf/paint_manager_for_include.cc"
+#include "base/trace_event/trace_event.h"
+#endif
 
 namespace chrome_pdf {
 namespace {

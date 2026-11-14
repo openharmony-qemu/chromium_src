@@ -20,6 +20,7 @@
 #include "media/media_buildflags.h"
 #include "ui/gl/gl_features.h"
 #include "ui/gl/gl_utils.h"
+#include "arkweb/build/features/features.h"
 
 #if BUILDFLAG(IS_LINUX)
 #include "base/cpu.h"

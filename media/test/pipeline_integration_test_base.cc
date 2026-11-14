@@ -501,6 +501,9 @@ PipelineStatus PipelineIntegrationTestBase::StartInternal(
   base::RunLoop run_loop;
   pipeline_->Start(
       Pipeline::StartType::kNormal, demuxer_.get(), this,
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+      RequestSurfaceCB(), VideoDecoderChangedCB(),
+#endif // ARKWEB_VIDEO_ASSISTANT
       base::BindOnce(&PipelineIntegrationTestBase::OnStatusCallback,
                      base::Unretained(this), run_loop.QuitClosure()));
   RunUntilQuitOrEndedOrError(&run_loop);

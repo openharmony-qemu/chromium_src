@@ -385,6 +385,10 @@ class NET_EXPORT_PRIVATE ConnectJob {
   // This is called when |this| is deleted.
   base::ScopedClosureRunner done_closure_;
   const NetLogEventType net_log_connect_event_type_;
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  bool from_preload_ = false;
+#endif
 };
 
 }  // namespace net

@@ -1,16 +1,4 @@
 diff a/services/viz/public/cpp/compositing/compositor_frame_metadata_mojom_traits.cc b/services/viz/public/cpp/compositing/compositor_frame_metadata_mojom_traits.cc	(rejected hunks)
-@@ -16,10 +16,11 @@
- #include "third_party/blink/public/common/tokens/tokens_mojom_traits.h"
- #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
- #include "ui/gfx/mojom/display_color_spaces_mojom_traits.h"
- #include "ui/gfx/mojom/selection_bound_mojom_traits.h"
- #include "ui/latency/mojom/latency_info_mojom_traits.h"
-+#include "arkweb/build/features/features.h"
- 
- namespace mojo {
- 
- // static
- bool StructTraits<viz::mojom::CompositorFrameMetadataDataView,
 @@ -29,10 +30,14 @@ bool StructTraits<viz::mojom::CompositorFrameMetadataDataView,
    if (data.device_scale_factor() <= 0) {
      viz::SetDeserializationCrashKeyString("Invalid device scale factor");

@@ -555,6 +555,10 @@ void PipelineImpl::RendererWrapper::Suspend() {
 }
 
 void PipelineImpl::RendererWrapper::Resume(
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+    RequestSurfaceCB request_surface_cb,
+    VideoDecoderChangedCB decoder_changed_cb,
+#endif // ARKWEB_VIDEO_ASSISTANT
     std::unique_ptr<Renderer> default_renderer,
     base::TimeDelta timestamp) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(shared_state_.media_sequence_checker);

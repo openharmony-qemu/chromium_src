@@ -604,6 +604,10 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkService
   // leaking stale listeners between tests.
   std::unique_ptr<net::NetworkChangeNotifier> mock_network_change_notifier_;
 
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  int timeout_override_ = 0;
+  net::handles::NetworkHandle network_for_dns_{net::handles::kInvalidNetworkHandle};
+#endif
 #if BUILDFLAG(IS_LINUX)
   mojo::Remote<mojom::GssapiLibraryLoadObserver> gssapi_library_load_observer_;
 #endif  // BUILDFLAG(IS_LINUX)

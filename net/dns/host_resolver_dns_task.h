@@ -32,6 +32,7 @@
 #include "net/dns/public/secure_dns_mode.h"
 #include "net/dns/resolve_context.h"
 #include "net/log/net_log_with_source.h"
+#include "arkweb/chromium_ext/net/dns/arkweb_host_resolver_dns_task_ext.h"
 
 namespace net {
 

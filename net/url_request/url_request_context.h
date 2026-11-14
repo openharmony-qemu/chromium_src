@@ -27,6 +27,9 @@
 #include "net/net_buildflags.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 #include "net/url_request/url_request.h"
+#if BUILDFLAG(ENABLE_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 
 namespace unexportable_keys {
 class UnexportableKeyService;
@@ -135,6 +138,17 @@ class NET_EXPORT URLRequestContext {
       bool is_for_websockets = false,
       const std::optional<net::NetLogSource> net_log_source =
           std::nullopt) const;
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  std::shared_ptr<URLRequest> CreateRequestForPrpp(
+      const GURL& url,
+      RequestPriority priority,
+      URLRequest::Delegate* delegate,
+      NetworkTrafficAnnotationTag traffic_annotation,
+      bool is_for_websockets = false,
+      const absl::optional<net::NetLogSource> net_log_source =
+          absl::nullopt) const;
+#endif
 
   NetLog* net_log() const { return net_log_; }
 

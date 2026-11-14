@@ -1,18 +1,4 @@
 diff a/net/dns/host_resolver_manager_job.h b/net/dns/host_resolver_manager_job.h	(rejected hunks)
-@@ -34,10 +34,13 @@ namespace net {
- 
- class ResolveContext;
- class HostResolverInternalResult;
- class HostResolverMdnsTask;
- class HostResolverNat64Task;
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+class ArkWebHostResolverManagerJobExt;
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
- 
- // Key used to identify a HostResolverManager::Job.
- struct HostResolverManager::JobKey {
-   JobKey(HostResolver::Host host, ResolveContext* resolve_context);
-   ~JobKey();
 @@ -251,11 +264,15 @@ class HostResolverManager::Job : public PrioritizedDispatcher::Job,
                              int /*os_error*/,
                              int net_error);

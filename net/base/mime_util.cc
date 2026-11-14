@@ -187,6 +187,9 @@ static const MimeInfo kPrimaryMappings[] = {
     {"audio/webm", "webm"},
     {"audio/x-m4a", "m4a"},
     {"image/avif", "avif"},
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+    {"image/heif", "heif,heic,hevc"},
+#endif
     {"image/gif", "gif"},
     {"image/jpeg", "jpeg,jpg,jpe"},
     {"image/jxl", "jxl"},

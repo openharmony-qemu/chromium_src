@@ -16,6 +16,7 @@
 #include <type_traits>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/compiler_specific.h"
 #include "base/containers/fixed_flat_map.h"

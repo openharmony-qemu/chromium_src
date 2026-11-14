@@ -441,6 +441,10 @@ class PdfViewWebPlugin final : public PDFiumEngineClient,
   void SetSelectionBase(const gfx::PointF& base) override;
   void GetPdfBytes(uint32_t size_limit, GetPdfBytesCallback callback) override;
   void GetPageText(int32_t page_index, GetPageTextCallback callback) override;
+#if BUILDFLAG(ARKWEB_PDF)
+  void ClearTextSelection() override;
+  void OnScaleChanged() override;
+#endif  // BUILDFLAG(ARKWEB_PDF)
   void GetMostVisiblePageIndex(
       GetMostVisiblePageIndexCallback callback) override;
   void HasMeaningfulText(HasMeaningfulTextCallback callback) override;

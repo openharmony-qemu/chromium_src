@@ -18,6 +18,7 @@
 #include "ui/gfx/mojom/display_color_spaces_mojom_traits.h"
 #include "ui/gfx/mojom/selection_bound_mojom_traits.h"
 #include "ui/latency/mojom/latency_info_mojom_traits.h"
+#include "arkweb/build/features/features.h"
 
 namespace mojo {
 

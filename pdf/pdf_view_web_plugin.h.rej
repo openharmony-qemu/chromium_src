@@ -14,21 +14,6 @@ diff a/pdf/pdf_view_web_plugin.h b/pdf/pdf_view_web_plugin.h	(rejected hunks)
    void DocumentHasUnsupportedFeature(const std::string& feature) override;
    void DocumentLoadProgress(uint32_t available, uint32_t doc_size) override;
    void FormFieldFocusChange(PDFiumEngineClient::FocusFieldType type) override;
-@@ -422,10 +439,14 @@ class PdfViewWebPlugin final : public PDFiumEngineClient,
-   void MoveRangeSelectionExtent(const gfx::PointF& extent) override;
-   void SetSelectionBounds(const gfx::PointF& base,
-                           const gfx::PointF& extent) override;
-   void GetPdfBytes(uint32_t size_limit, GetPdfBytesCallback callback) override;
-   void GetPageText(int32_t page_index, GetPageTextCallback callback) override;
-+#if BUILDFLAG(ARKWEB_PDF)
-+  void ClearTextSelection() override;
-+  void OnScaleChanged() override;
-+#endif  // BUILDFLAG(ARKWEB_PDF)
-   void GetMostVisiblePageIndex(
-       GetMostVisiblePageIndexCallback callback) override;
- #if BUILDFLAG(ENABLE_PDF_SAVE_TO_DRIVE)
-   void GetSaveDataBufferHandlerForDrive(
-       pdf::mojom::SaveRequestType request_type,
 @@ -643,10 +674,13 @@ class PdfViewWebPlugin final : public PDFiumEngineClient,
    void HandleSetBackgroundColorMessage(const base::Value::Dict& message);
    void HandleSetPresentationModeMessage(const base::Value::Dict& message);

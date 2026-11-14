@@ -30,6 +30,9 @@
 #include "media/base/video_decoder_config.h"
 #include "media/base/video_renderer.h"
 #include "media/base/wall_clock_time_source.h"
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/media/renderers/renderer_impl_for_include.cc"
+#endif
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
@@ -158,6 +161,10 @@ void RendererImpl::Initialize(MediaResource* media_resource,
   client_ = client;
   media_resource_ = media_resource;
   init_cb_ = std::move(init_cb);
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  request_surface_cb_ = std::move(request_surface_cb);
+  decoder_changed_cb_ = std::move(decoder_changed_cb);
+#endif // ARKWEB_VIDEO_ASSISTANT
 
   if (HasEncryptedStream() && !cdm_context_) {
     DVLOG(1) << __func__ << ": Has encrypted stream but CDM is not set.";

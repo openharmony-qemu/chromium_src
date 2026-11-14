@@ -1030,7 +1030,24 @@ TransportClientSocketPool::Group* TransportClientSocketPool::GetOrCreateGroup(
 
 void TransportClientSocketPool::RemoveGroup(const GroupId& group_id) {
   auto it = group_map_.find(group_id);
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          switches::kEnableNwebExHttpDnsFallback)) {
+    if (it == group_map_.end()) {
+      LOG(ERROR) << "the group of this group_id is empty";
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+      LOG_FEEDBACK(ERROR) << "the group of this group_id is empty";
+#endif
+
+      return;
+    }
+  } else {
   CHECK(it != group_map_.end());
+  }
+#else
+  CHECK(it != group_map_.end());
+#endif
 
   RemoveGroup(it);
 }

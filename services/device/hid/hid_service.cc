@@ -32,6 +32,8 @@
 #include "services/device/hid/hid_service_android.h"
 #endif
 
+#include "arkweb/build/features/features.h"
+
 namespace device {
 
 namespace {

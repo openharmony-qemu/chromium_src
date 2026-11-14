@@ -6,6 +6,7 @@
 #include <atomic>
 #include <optional>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/feature_list.h"
 #include "base/no_destructor.h"

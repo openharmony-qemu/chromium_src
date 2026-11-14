@@ -69,6 +69,11 @@
 #include "services/network/upload_progress_tracker.h"
 #include "services/network/url_loader_context.h"
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+#include "arkweb/chromium_ext/services/network/prp_preload/include/preload_runner/prpp_request_loader.h"
+#include "arkweb/chromium_ext/services/network/prp_preload/include/preload_runner/prpp_request_loader_factory.h"
+#endif
+
 namespace net {
 class HttpResponseHeaders;
 class IOBufferWithSize;

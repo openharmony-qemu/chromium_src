@@ -7,6 +7,10 @@
 #include "base/functional/bind.h"
 #include "media/base/demuxer.h"
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+#include "arkweb/chromium_ext/media/filters/pipeline_controller_for_include.cc"
+#endif
+
 namespace media {
 
 PipelineController::PipelineController(

@@ -36,21 +36,6 @@ diff a/media/base/pipeline_impl.cc b/media/base/pipeline_impl.cc	(rejected hunks
    DCHECK(state_ == State::kCreated || state_ == State::kStopped)
        << "Received start in unexpected state: " << GetStateString(state_);
    DCHECK(!demuxer_);
-@@ -443,10 +489,14 @@ void PipelineImpl::RendererWrapper::Suspend() {
-       std::move(fns), base::BindOnce(&RendererWrapper::CompleteSuspend,
-                                      weak_factory_.GetWeakPtr()));
- }
- 
- void PipelineImpl::RendererWrapper::Resume(
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+    RequestSurfaceCB request_surface_cb,
-+    VideoDecoderChangedCB decoder_changed_cb,
-+#endif // ARKWEB_VIDEO_ASSISTANT
-     std::unique_ptr<Renderer> default_renderer,
-     base::TimeDelta timestamp) {
-   DCHECK(media_task_runner_->RunsTasksInCurrentSequence());
- 
-   // Suppress resuming if we're not suspended.
 @@ -473,10 +523,14 @@ void PipelineImpl::RendererWrapper::Resume(
  
    default_renderer_ = std::move(default_renderer);

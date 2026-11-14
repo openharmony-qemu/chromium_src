@@ -108,6 +108,14 @@
 #include "url/scheme_host_port.h"
 #include "url/url_constants.h"
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#define private public
+#include "net/dns/host_resolver_manager_unittest.h"
+#undef private
+#else
+#include "net/dns/host_resolver_manager_unittest.h"
+#endif
+
 #if BUILDFLAG(ENABLE_MDNS)
 #include "net/dns/mdns_client_impl.h"
 #endif  // BUILDFLAG(ENABLE_MDNS)

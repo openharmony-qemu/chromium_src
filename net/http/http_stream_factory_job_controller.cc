@@ -896,6 +896,13 @@ int HttpStreamFactory::JobController::DoResolveProxy() {
 
   CompletionOnceCallback io_callback =
       base::BindOnce(&JobController::OnIOComplete, base::Unretained(this));
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          ::switches::kEnableNwebEx) &&
+      request_info_.retry_with_fallback_proxy) {
+    proxy_info_.set_use_fallback_proxy_direct(true);
+  }
+#endif
   return session_->proxy_resolution_service()->ResolveProxy(
       request_info_.url, request_info_.method,
       request_info_.network_anonymization_key, request_info_.target_network,
@@ -1026,8 +1033,16 @@ int HttpStreamFactory::JobController::DoCreateJobs() {
             enable_ip_based_pooling_for_h2_, net_log_.net_log(),
             NextProto::kProtoUnknown, quic::ParsedQuicVersion::Unsupported(),
             management_config_);
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+        preconnect_backup_job_->SetFromPreload(from_preload_);
+#endif
       }
     }
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    main_job_->SetFromPreload(from_preload_);
+#endif
+
     main_job_->Preconnect(num_streams_);
     return OK;
   }

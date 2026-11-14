@@ -1196,6 +1196,10 @@ void URLLoader::OnSSLCertificateError(net::URLRequest* request,
   }
   url_loader_network_observer_->OnSSLCertificateError(
       url_request_->url(), net_error, ssl_info, fatal,
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+      request->original_url(),
+      request->referrer(),
+#endif
       base::BindOnce(&URLLoader::OnSSLCertificateErrorResponse,
                      weak_ptr_factory_.GetWeakPtr(), ssl_info));
 }
@@ -1203,6 +1207,13 @@ void URLLoader::OnSSLCertificateError(net::URLRequest* request,
 
 void URLLoader::OnResponseStarted(net::URLRequest* url_request, int net_error) {
   DCHECK(url_request == url_request_.get());
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  if (url_loader_utils_->prpp_loader_.get() && (net_error == ohos_prp_preload::PRPP_ERROR) &&
+      !has_received_response_) {
+    url_loader_utils_->CleanupAndRollback();
+    return;
+  }
+#endif
   has_received_response_ = true;
 
   if (keepalive_) {

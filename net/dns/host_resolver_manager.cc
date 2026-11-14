@@ -1549,6 +1549,13 @@ void HostResolverManager::CreateTaskSequence(
       break;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  if (secure_dns_policy == SecureDnsPolicy::kBootstrap &&
+      out_tasks->back() == TaskType::SECURE_DNS_FALLBACK) {
+    out_tasks->pop_back();
+  }
+#endif
+
   // `HOST_RESOLVER_CANONNAME` is only supported through system resolution.
   if (job_key.flags & HOST_RESOLVER_CANONNAME) {
     DCHECK(std::ranges::find(*out_tasks, TaskType::DNS) == out_tasks->end());

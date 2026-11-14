@@ -134,7 +134,12 @@ void BlinkNotificationServiceImpl::GetPermissionStatus(
     return;
   }
 
+#if BUILDFLAG(ARKWEB_NOTIFICATION)
+  AsBlinkNotificationServiceImplExt()->GetPermissionStatusExt(
+      std::move(callback));
+#else
   std::move(callback).Run(CheckPermissionStatus());
+#endif // ARKWEB_NOTIFICATION
 }
 
 void BlinkNotificationServiceImpl::OnConnectionError() {

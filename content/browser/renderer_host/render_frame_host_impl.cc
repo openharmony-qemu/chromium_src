@@ -6390,6 +6390,13 @@ void RenderFrameHostImpl::DidChangeBackForwardCacheDisablingFeatures(
     BackForwardCacheBlockingDetails details) {
   renderer_reported_bfcache_blocking_details_ = std::move(details);
 
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  if (GetBackForwardCacheDisablingFeatures().Has(blink::scheduler::WebSchedulerTrackedFeature::kEnableCacheNativeEmbed)) {
+    LOG(INFO) << "NativeEmbed BFCache, render frame host received NativeEmbed feature, render frame host global id = " \
+      << GetGlobalId();
+  }
+#endif
+
   MaybeEvictFromBackForwardCache();
 }
 
@@ -8115,7 +8122,9 @@ void RenderFrameHostImpl::DownloadURL(
   }
   devtools_instrumentation::ApplyNetworkOverridesForDownload(this,
                                                              parameters.get());
-
+#if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
+  DownloadURLForOverrideUA(blink_parameters, parameters.get());
+#endif
   StartDownload(std::move(parameters), std::move(blob_url_loader_factory));
 }
 
@@ -9448,6 +9457,11 @@ void RenderFrameHostImpl::EvictFromBackForwardCacheWithFlattenedAndTreeReasons(
   // TODO(523032062): CHECK-exclusion: Convert to a CHECK once we are confident
   // it won't be triggered.
   DCHECK(IsBackForwardCacheEnabled());
+
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  LOG(INFO) << "RenderFrameHostImpl::" << __func__ << " the value of can_stored flattened_reasons is: "
+            << can_store.flattened_reasons.ToString();
+#endif
 
   RenderFrameHostImpl* top_document = GetOutermostMainFrame();
 

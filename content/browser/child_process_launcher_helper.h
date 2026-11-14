@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 
+#include "arkweb/build/features/features.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/read_only_shared_memory_region.h"
 #include "base/memory/ref_counted.h"
@@ -284,7 +285,9 @@ class ChildProcessLauncherHelper
   void CloseProcessOnLauncherThread();
 
   std::string GetProcessType();
-
+#if BUILDFLAG(ARKWEB_TEST)
+#define private public
+#endif
  private:
   friend class base::RefCountedThreadSafe<ChildProcessLauncherHelper>;
 

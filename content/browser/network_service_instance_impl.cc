@@ -341,6 +341,13 @@ void CreateInProcessNetworkService(
 #endif  // BUILDFLAG(IS_ANDROID)
     GetNetworkServiceDedicatedThread().StartWithOptions(std::move(options));
     task_runner = GetNetworkServiceDedicatedThread().task_runner();
+#if BUILDFLAG(ARKWEB_PERFORMANCE_INC_FREQ)
+    using namespace OHOS::NWeb;
+    ResSchedClientAdapter::ReportKeyThread(
+        ResSchedStatusAdapter::THREAD_CREATED, base::GetCurrentProcId(),
+        GetNetworkServiceDedicatedThread().GetThreadId().raw(),
+        ResSchedRoleAdapter::USER_INTERACT);
+#endif
     task_runner->PostTask(
         FROM_HERE, base::BindOnce([]() {
           mojo::InterfaceEndpointClient::SetThreadNameSuffixForMetrics(

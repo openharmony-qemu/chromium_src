@@ -15,6 +15,7 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/base64.h"
 #include "base/check_op.h"
 #include "base/command_line.h"

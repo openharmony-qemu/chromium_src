@@ -53,6 +53,10 @@
 #include "url/gurl.h"
 #include "v8/include/v8-version-string.h"
 
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+#include "arkweb/build/features/features.h"
+#endif // BUILDFLAG(ARKWEB_DEVTOOLS)
+
 using blink::PermissionType;
 
 namespace content {

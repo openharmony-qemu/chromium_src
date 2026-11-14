@@ -79,21 +79,6 @@ diff a/content/browser/renderer_host/media/video_capture_host.cc b/content/brows
    DCHECK_CURRENTLY_ON(BrowserThread::IO);
    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("video_and_image_capture"),
                 "VideoCaptureHost::Start");
-@@ -287,10 +309,14 @@ void VideoCaptureHost::Start(
- 
-   DCHECK(!base::Contains(device_id_to_observer_map_, device_id));
-   auto& observer_in_map = device_id_to_observer_map_[device_id];
-   observer_in_map.Bind(std::move(observer));
- 
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+  implUtils->ReportStartScreenCapture();
-+#endif
-+
-   const VideoCaptureControllerID controller_id(device_id);
-   if (controllers_.find(controller_id) != controllers_.end()) {
-     observer_in_map->OnStateChanged(media::mojom::VideoCaptureResult::NewState(
-         media::mojom::VideoCaptureState::STARTED));
-     NotifyStreamAdded();
 @@ -302,15 +328,19 @@ void VideoCaptureHost::Start(
                  base::BindOnce(&VideoCaptureHost::OnControllerAdded,
                                 weak_factory_.GetWeakPtr(), device_id));

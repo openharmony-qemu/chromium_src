@@ -788,6 +788,9 @@ class CONTENT_EXPORT RenderFrameHostImpl
   gfx::NativeWindow GetTopLevelNativeWindow() override;
   bool CanFireAccessibilityEvents() const override;
   bool AccessibilityIsRootFrame() const override;
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+  RenderFrameHostImpl* AccessibilityRenderFrameHost() override;
+#endif
   bool ShouldSuppressAXLoadComplete() override;
   WebContentsAccessibility* AccessibilityGetWebContentsAccessibility() override;
   bool AccessibilityIsWebContentSource() override;

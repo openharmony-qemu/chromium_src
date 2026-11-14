@@ -1386,6 +1386,9 @@ void GpuDataManagerImplPrivate::UpdateGpuPreferences(
 }
 
 void GpuDataManagerImplPrivate::DisableHardwareAcceleration() {
+#if BUILDFLAG(IS_OHOS)
+  SetVulkanIcdAddress();
+#endif
   hardware_disabled_explicitly_ = true;
   while (HardwareAccelerationEnabled())
     FallBackToNextGpuMode();

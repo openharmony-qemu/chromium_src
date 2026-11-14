@@ -1,19 +1,4 @@
 diff a/content/browser/renderer_host/render_frame_host_manager.cc b/content/browser/renderer_host/render_frame_host_manager.cc	(rejected hunks)
-@@ -97,10 +97,14 @@
- 
- #if BUILDFLAG(IS_MAC)
- #include "ui/gfx/mac/scoped_cocoa_disable_screen_updates.h"
- #endif  // BUILDFLAG(IS_MAC)
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/content/browser/renderer_host/ark_web_render_frame_host_manager.h"
-+#endif  // BUILDFLAG(IS_ARKWEB)
-+
- namespace content {
- 
- using LifecycleStateImpl = RenderFrameHostImpl::LifecycleStateImpl;
- using perfetto::protos::pbzero::ChromeTrackEvent;
- 
 @@ -1259,10 +1263,15 @@ void RenderFrameHostManager::UnloadOldFrame(
      // evicted from BFCache.
      BackForwardCacheCanStoreDocumentResultWithTree bfcache_eligibility =
@@ -70,17 +55,3 @@ diff a/content/browser/renderer_host/render_frame_host_manager.cc b/content/brow
    RenderFrameHostImpl* parent = frame_tree_node_->parent();
    DCHECK(!parent ||
           dest_site_instance->IsRelatedSiteInstance(parent->GetSiteInstance()));
-@@ -4583,10 +4603,13 @@ void RenderFrameHostManager::CreateRenderFrameProxy(
-                                 RenderFrameHostImpl::LifecycleStateImplToString(
-                                     parent_rfh->lifecycle_state()));
-       DCHECK(render_view_host);
-     }
-     if (!render_view_host) {
-+#if BUILDFLAG(IS_ARKWEB)
-+      LOG(ERROR) << "RenderFrameHostManager::CreateRenderFrameProxy, rvh is nullptr";
-+#endif
-       // Before creating a new RenderFrameProxyHost, ensure a RenderViewHost
-       // exists for |group|, as it creates the page level structure in Blink.
-       render_view_host = frame_tree_node_->frame_tree().CreateRenderViewHost(
-           group, /*main_frame_routing_id=*/IPC::mojom::kRoutingIdNone,
-           /*renderer_initiated_creation=*/false,

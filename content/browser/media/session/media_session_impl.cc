@@ -1117,6 +1117,10 @@ AudioFocusDelegate::AudioFocusResult MediaSessionImpl::RequestSystemAudioFocus(
 
   should_unduck_on_focus_gained_ = true;
 
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+  LOG(INFO) << "RequestSystemAudioFocus" << static_cast<int32_t>(audio_focus_type);
+#endif // ARKWEB_MEDIA_POLICY
+
   AudioFocusDelegate::AudioFocusResult result =
       delegate_->RequestAudioFocus(audio_focus_type);
   desired_audio_focus_type_ = audio_focus_type;

@@ -24,6 +24,10 @@
 #include "media/capture/video/video_frame_receiver.h"
 #include "media/capture/video_capture_types.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+#include "video_capture_manager.h"
+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
 
 namespace content {
 

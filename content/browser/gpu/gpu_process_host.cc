@@ -144,6 +144,14 @@
 #include "components/vrp_flags/vrp_flags.h"  // nogncheck
 #endif
 
+#if BUILDFLAG(ARKWEB_OOP_GPU_PROCESS)
+#include "content/browser/renderer_host/render_process_host_impl.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+#include "third_party/ohos_ndk/includes/ohos_adapter/res_sched_client_adapter.h"
+#endif
+
 namespace content {
 
 base::subtle::Atomic32 GpuProcessHost::gpu_crash_count_ = 0;

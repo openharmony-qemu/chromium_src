@@ -369,6 +369,9 @@ RenderProcessPriority::RenderProcessPriority(bool visible,
                                              bool is_spare_renderer,
                                              ChildProcessImportance importance
 #else
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+                                             base::TimeTicks background_time,
+#endif
                                              std::optional<
                                                  base::Process::Priority>
                                                  priority_override

@@ -11,34 +11,6 @@ diff a/content/browser/renderer_host/navigation_controller_impl.cc b/content/bro
  #include "content/browser/browser_context_impl.h"
  #include "content/browser/browser_url_handler_impl.h"
  #include "content/browser/devtools/devtools_instrumentation.h"
-@@ -108,10 +109,13 @@
- #include "services/metrics/public/cpp/ukm_recorder.h"
- #include "services/metrics/public/cpp/ukm_source_id.h"
- #include "services/network/public/mojom/fetch_api.mojom.h"
- #include "services/network/public/mojom/url_response_head.mojom-shared.h"
- #include "skia/ext/platform_canvas.h"
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+#include "third_party/abseil-cpp/absl/types/optional.h"
-+#endif
- #include "third_party/blink/public/common/blob/blob_utils.h"
- #include "third_party/blink/public/common/chrome_debug_urls.h"
- #include "third_party/blink/public/common/history/session_history_constants.h"
- #include "third_party/blink/public/common/mime_util/mime_util.h"
- #include "third_party/blink/public/common/navigation/navigation_params.h"
-@@ -1479,10 +1599,13 @@ base::WeakPtr<NavigationHandle> NavigationControllerImpl::LoadURL(
-     const std::string& extra_headers) {
-   LoadURLParams params(url);
-   params.referrer = referrer;
-   params.transition_type = transition;
-   params.extra_headers = extra_headers;
-+#if BUILDFLAG(IS_ARKWEB)
-+  params.override_user_agent = NavigationController::UA_OVERRIDE_TRUE;
-+#endif
-   return LoadURLWithParams(params);
- }
- 
- base::WeakPtr<NavigationHandle> NavigationControllerImpl::LoadURLWithParams(
-     const LoadURLParams& params) {
 @@ -1501,10 +1624,13 @@ base::WeakPtr<NavigationHandle> NavigationControllerImpl::LoadURLWithParams(
    }
  

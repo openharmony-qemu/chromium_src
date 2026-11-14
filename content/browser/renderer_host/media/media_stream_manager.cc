@@ -3566,6 +3566,11 @@ void MediaStreamManager::Closed(
   SendLogMessage(base::StringPrintf("Closed({stream_type=%s}, {session_id=%s})",
                                     StreamTypeToString(stream_type),
                                     capture_session_id.ToString().c_str()));
+
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+  AsMediaStreamManagerExt()->SendScreenCaptureState(capture_session_id.ToString(), SCREEN_CAPTURE_STOPED);
+  AsMediaStreamManagerExt()->RemoveNWebIdBySession(capture_session_id);
+#endif // defined(ARKWEB_EX_SCREEN_CAPTURE)
 }
 
 void MediaStreamManager::DevicesEnumerated(

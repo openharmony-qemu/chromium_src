@@ -176,6 +176,10 @@ void ReportDesktopCaptureImplementationAndType(
 DesktopCaptureImplementation CreatePlatformDependentVideoCaptureDevice(
     NativeScreenCapturePicker* picker,
     const DesktopMediaID& desktop_id,
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+    bool is_picker_show,
+    int nweb_id,
+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
     std::unique_ptr<PipScreenCaptureCoordinatorProxy>
         pip_screen_capture_coordinator_proxy,
     std::unique_ptr<media::VideoCaptureDevice>& device_out,

@@ -104,6 +104,10 @@
 #include "ui/gfx/mac/scoped_cocoa_disable_screen_updates.h"
 #endif  // BUILDFLAG(IS_MAC)
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/content/browser/renderer_host/ark_web_render_frame_host_manager.h"
+#endif  // BUILDFLAG(IS_ARKWEB)
+
 namespace content {
 
 using perfetto::protos::pbzero::ChromeTrackEvent;
@@ -4780,6 +4784,9 @@ void RenderFrameHostManager::CreateRenderFrameProxy(
       CHECK(render_view_host);
     }
     if (!render_view_host) {
+#if BUILDFLAG(IS_ARKWEB)
+      LOG(ERROR) << "RenderFrameHostManager::CreateRenderFrameProxy, rvh is nullptr";
+#endif
       // Before creating a new RenderFrameProxyHost, ensure a RenderViewHost
       // exists for |group|, as it creates the page level structure in Blink.
       render_view_host = frame_tree_node_->frame_tree().CreateRenderViewHost(

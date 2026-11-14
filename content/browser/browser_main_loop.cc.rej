@@ -24,28 +24,6 @@ diff a/content/browser/browser_main_loop.cc b/content/browser/browser_main_loop.
  #endif
    // No memory monitor on other platforms...
  
-@@ -1484,10 +1504,21 @@ void BrowserMainLoop::PostCreateThreadsImpl() {
-   if (base::FeatureList::IsEnabled(features::kFontSrcLocalMatching)) {
-     FontUniqueNameLookup::GetInstance();
-   }
- #endif
- 
-+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
-+  media::SetMediaDrmBridgeClient(GetContentClient()->GetMediaDrmBridgeClient());
-+  CdmRegistry::GetInstance()->Init();
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_WPT)
-+  if (base::FeatureList::IsEnabled(features::kFontSrcLocalMatching)) {
-+    FontUniqueNameLookup::GetInstance();
-+  }
-+#endif  // BUILDFLAG(ARKWEB_WPT)
-+
- #if defined(ENABLE_IPC_FUZZER)
-   SetFileUrlPathAliasForIpcFuzzer();
- #endif
- }
- 
 @@ -1549,10 +1580,16 @@ void BrowserMainLoop::InitializeMojo() {
    // need to start tracing for all other tracing agents, which require threads.
    // We can only do this after starting the main message loop to avoid calling

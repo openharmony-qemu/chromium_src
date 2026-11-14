@@ -87,6 +87,10 @@
 #include "url/origin.h"
 #include "url/url_constants.h"
 
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+#include "base/debug/dump_without_crashing.h"
+#endif
+
 namespace content {
 
 namespace {

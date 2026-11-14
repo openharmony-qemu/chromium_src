@@ -45,20 +45,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.h b/content/browser/
                                   int32_t world_id) override;
    void ExecuteJavaScriptWithUserGestureForTests(
        const std::u16string& javascript,
-@@ -747,10 +776,13 @@ class CONTENT_EXPORT RenderFrameHostImpl
-       base::OnceCallback<void(ui::AXPlatformTreeManager* hit_manager,
-                               ui::AXNodeID hit_node_id)> opt_callback) override;
-   gfx::NativeWindow GetTopLevelNativeWindow() override;
-   bool CanFireAccessibilityEvents() const override;
-   bool AccessibilityIsRootFrame() const override;
-+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
-+  RenderFrameHostImpl* AccessibilityRenderFrameHost() override;
-+#endif
-   bool ShouldSuppressAXLoadComplete() override;
-   WebContentsAccessibility* AccessibilityGetWebContentsAccessibility() override;
-   bool AccessibilityIsWebContentSource() override;
- 
-   // ui::AXNodeIdDelegate:
 @@ -2467,10 +2515,16 @@ class CONTENT_EXPORT RenderFrameHostImpl
    void SetVirtualKeyboardMode(ui::mojom::VirtualKeyboardMode mode) override;
    void VisibilityChanged(blink::mojom::FrameVisibility) override;

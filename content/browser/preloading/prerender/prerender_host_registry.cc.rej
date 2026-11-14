@@ -1,19 +1,4 @@
 diff a/content/browser/preloading/prerender/prerender_host_registry.cc b/content/browser/preloading/prerender/prerender_host_registry.cc	(rejected hunks)
-@@ -47,10 +47,14 @@
- #include "services/network/public/cpp/simple_url_loader.h"
- #include "third_party/abseil-cpp/absl/cleanup/cleanup.h"
- #include "third_party/blink/public/common/features.h"
- #include "url/gurl.h"
- 
-+#if BUILDFLAG(ARKWEB_EXT_UA)
-+#include "arkweb/chromium_ext/content/public/common/content_switches_ext.h"
-+#endif
-+
- namespace content {
- 
- namespace {
- 
- bool IsBackground(Visibility visibility) {
 @@ -985,13 +1003,29 @@ std::set<FrameTreeNodeId> PrerenderHostRegistry::CancelHosts(
      const std::vector<FrameTreeNodeId>& frame_tree_node_ids,
      const PrerenderCancellationReason& reason) {

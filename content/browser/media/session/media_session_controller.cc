@@ -290,6 +290,13 @@ bool MediaSessionController::IsMediaSessionNeeded() const {
   if (!is_playback_in_progress_)
     return false;
 
+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+  if (media_content_type_ == media::MediaContentType::kTransient) {
+    LOG(INFO) << __func__<< ", media_content_type_: media::MediaContentType::Transient";
+    return false;
+  }
+#endif // BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+
   // If the media content has an associated Remote Playback session started, we
   // should request audio focus regardless of whether the tab is muted.
   media_session::mojom::MediaSessionInfoPtr session_info =

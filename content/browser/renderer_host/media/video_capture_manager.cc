@@ -39,6 +39,7 @@
 #include "media/capture/mojom/video_capture_types.mojom.h"
 #include "media/capture/video/video_capture_device.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
+#include "arkweb/build/features/features.h"
 
 namespace {
 
@@ -249,6 +250,14 @@ void VideoCaptureManager::Close(
           base::NotFatalUntil::M158);
   }
   sessions_.erase(session_it);
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  std::lock_guard<std::mutex> lock(NWebIdMutex_);
+  auto nWebId_it = nWebId_.find(capture_session_id);
+  if (nWebId_it == nWebId_.end()) {
+    return;
+  }
+  nWebId_.erase(nWebId_it);
+#endif  // BUILDFLAG(ARKWEB_WEBRTC)
 }
 
 void VideoCaptureManager::ApplySubCaptureTarget(
@@ -1042,6 +1051,9 @@ VideoCaptureManager::GetOrCreateController(
           device_info.id, device_info.type, params,
           video_capture_provider_->CreateDeviceLauncher(),
           emit_log_message_cb_);
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+  new_controller->SetScreenCaptureListener(this);
+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
   controllers_.push_back(new_controller);
   return new_controller;
 }

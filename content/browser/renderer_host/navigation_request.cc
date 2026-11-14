@@ -10444,7 +10444,11 @@ void NavigationRequest::OnCommitTimeout() {
   render_process_blocked_state_changed_subscription_ = {};
 
   GetRenderFrameHost()->GetRenderWidgetHost()->RendererIsUnresponsive(
+#if !BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
       RenderWidgetHostImpl::RendererIsUnresponsiveReason::
+#else
+      RendererIsUnresponsiveReason::
+#endif
           kNavigationRequestCommitTimeout,
       base::BindRepeating(&NavigationRequest::RestartCommitTimeout,
                           weak_factory_.GetWeakPtr()));

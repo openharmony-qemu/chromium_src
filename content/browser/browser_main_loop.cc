@@ -1560,6 +1560,17 @@ void BrowserMainLoop::PostCreateThreadsImpl() {
   FontUniqueNameLookup::GetInstance();
 #endif
 
+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
+  media::SetMediaDrmBridgeClient(GetContentClient()->GetMediaDrmBridgeClient());
+  CdmRegistry::GetInstance()->Init();
+#endif
+
+#if BUILDFLAG(ARKWEB_WPT)
+  if (base::FeatureList::IsEnabled(features::kFontSrcLocalMatching)) {
+    FontUniqueNameLookup::GetInstance();
+  }
+#endif  // BUILDFLAG(ARKWEB_WPT)
+
 #if defined(ENABLE_IPC_FUZZER)
   SetFileUrlPathAliasForIpcFuzzer();
 #endif

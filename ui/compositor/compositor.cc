@@ -12,6 +12,8 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/components/viz/host/host_frame_sink_manager_utils.h"
 #include "base/check.h"
 #include "base/command_line.h"
 #include "base/dcheck_is_on.h"

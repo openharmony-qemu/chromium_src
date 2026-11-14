@@ -755,7 +755,11 @@ bool TouchSelectionController::ActivateSelectionIfNecessary() {
 
   if (!start_selection_handle_) {
     start_selection_handle_ =
+#if BUILDFLAG(ARKWEB_MENU)
+        std::make_unique<TouchHandleExt>(this, start_orientation_, viewport_rect_);
+#else
         std::make_unique<TouchHandle>(this, start_orientation_, viewport_rect_);
+#endif
   } else {
     start_selection_handle_->SetEnabled(true);
     start_selection_handle_->SetViewportRect(viewport_rect_);
@@ -763,7 +767,11 @@ bool TouchSelectionController::ActivateSelectionIfNecessary() {
 
   if (!end_selection_handle_) {
     end_selection_handle_ =
+#if BUILDFLAG(ARKWEB_MENU)
+        std::make_unique<TouchHandleExt>(this, end_orientation_, viewport_rect_);
+#else
         std::make_unique<TouchHandle>(this, end_orientation_, viewport_rect_);
+#endif
   } else {
     end_selection_handle_->SetEnabled(true);
     end_selection_handle_->SetViewportRect(viewport_rect_);

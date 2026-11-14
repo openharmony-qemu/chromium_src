@@ -30,7 +30,9 @@
 
 // The feature is not applicable to 32-bit address space.
 #if PA_BUILDFLAG(HAS_64_BIT_POINTERS)
-
+#if PA_BUILDFLAG(IS_OHOS)
+bool IsOhosTsanRuntime();
+#endif
 namespace partition_alloc {
 
 namespace internal {

@@ -352,6 +352,16 @@ ListValue Value::TakeList() && {
   return std::move(GetList());
 }
 
+#if BUILDFLAG(IS_ARKWEB)
+Value* Value::FindPath(std::string_view path) {
+  return GetDict().FindByDottedPath(path);
+}
+
+const Value* Value::FindPath(std::string_view path) const {
+  return GetDict().FindByDottedPath(path);
+}
+#endif
+
 DictValue::DictValue() = default;
 
 DictValue::DictValue(flat_map<std::string, std::unique_ptr<Value>> storage)

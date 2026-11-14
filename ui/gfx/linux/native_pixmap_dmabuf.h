@@ -46,6 +46,10 @@ class COMPONENT_EXPORT(GFX) NativePixmapDmaBuf : public gfx::NativePixmap {
                             gfx::GpuFenceHandle acquire_fence) override;
   gfx::NativePixmapHandle ExportHandle() const override;
 
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  void* GetWindowBuffer() override { return native_window_buffer_; }
+#endif
+
  protected:
   ~NativePixmapDmaBuf() override;
 
@@ -53,6 +57,9 @@ class COMPONENT_EXPORT(GFX) NativePixmapDmaBuf : public gfx::NativePixmap {
   gfx::Size size_;
   viz::SharedImageFormat format_;
   gfx::NativePixmapHandle handle_;
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  raw_ptr<void> native_window_buffer_;
+#endif
 };
 
 }  // namespace gfx

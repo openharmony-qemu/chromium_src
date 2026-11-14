@@ -11,21 +11,6 @@ diff a/gpu/command_buffer/service/shared_image/shared_image_factory.cc b/gpu/com
  #include "base/debug/dump_without_crashing.h"
  #include "base/metrics/histogram_functions.h"
  #include "base/strings/string_split.h"
-@@ -89,10 +91,14 @@
- 
- #if BUILDFLAG(IS_ANDROID)
- #include "gpu/command_buffer/service/shared_image/ahardwarebuffer_image_backing_factory.h"
- #endif  // BUILDFLAG(IS_ANDROID)
- 
-+#if BUILDFLAG(ARKWEB_VULKAN)
-+#include "gpu/command_buffer/service/shared_image/ohos_native_buffer_image_backing_factory.h"
-+#endif
-+
- #if BUILDFLAG(USE_DAWN)
- #include "gpu/command_buffer/service/shared_image/dawn_image_backing_factory.h"
- #endif  // BUILDFLAG(USE_DAWN)
- 
- namespace gpu {
 @@ -503,11 +519,15 @@ bool SharedImageFactory::CreateSharedImage(const Mailbox& mailbox,
          mailbox, format, surface_handle, size, color_space, surface_origin,
          alpha_type, SharedImageUsageSet(usage), debug_label,

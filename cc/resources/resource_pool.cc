@@ -179,6 +179,11 @@ void ResourcePool::DecrementSizeCount(
 constexpr base::TimeDelta ResourcePool::kDefaultExpirationDelay;
 constexpr base::TimeDelta ResourcePool::kDefaultMaxFlushDelay;
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+constexpr base::TimeDelta ResourcePool::kDefaultMaxExpirationDelay;
+constexpr size_t ResourcePool::kUnusedResourcesToKeep;
+#endif
+
 ResourcePool::ResourcePool(
     viz::ClientResourceProvider* resource_provider,
     viz::RasterContextProvider* context_provider,

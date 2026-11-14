@@ -165,6 +165,10 @@ class CC_EXPORT ProxyImpl : public LayerTreeHostImplDelegate,
   void SetVideoNeedsBeginFrames(bool needs_begin_frames) override;
   void DidChangeBeginFrameSourcePaused(bool paused) override;
   void SetDeferBeginMainFrameFromImpl(bool defer_begin_main_frame) override;
+#if BUILDFLAG(ARKWEB_WEBGL)
+  void SetDeferInvalidationForFastMainFrameFromImpl(
+           bool defer_invalidation_for_fast_main_frame) override;
+#endif
   bool IsInsideDraw() override;
   void RenewTreePriority() override;
   void PostDelayedAnimationTaskOnImplThread(base::OnceClosure task,
@@ -223,7 +227,13 @@ class CC_EXPORT ProxyImpl : public LayerTreeHostImplDelegate,
   void ScheduledActionPerformImplSideInvalidation() override;
   void FrameIntervalUpdated(base::TimeDelta interval) override {}
   void OnBeginImplFrameDeadline() override;
-
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  void HandleScrollUpdateForInternalBeginFrame(
+      const viz::BeginFrameArgs& args) override;
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+  void OnScheduledActionDraw() override;
+#endif
   DrawResult DrawInternal(bool forced_draw);
 
   bool IsImplThread() const;
@@ -271,6 +281,10 @@ class CC_EXPORT ProxyImpl : public LayerTreeHostImplDelegate,
   bool next_frame_is_newly_committed_frame_;
 
   bool inside_draw_;
+
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
+  bool pinch_smooth_ = false;
+#endif
 
   raw_ptr<TaskRunnerProvider> task_runner_provider_;
 

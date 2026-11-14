@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "gpu/config/gpu_finch_features.h"
+#include "arkweb/build/features/features.h"
 
 #include <string_view>
 
@@ -682,7 +683,11 @@ bool ShouldEnableDrDc() {
   }
 #endif
 
+#if BUILDFLAG(ARKWEB_DRDC)
+  return features::IsDrDcForVulkan();
+#else
   return base::FeatureList::IsEnabled(kEnableDrDc);
+#endif
 }
 
 bool IsSkiaGraphitePrecompilationEnabled(
@@ -712,6 +717,9 @@ bool IsLegacyIpcDisabled() {
 
 #if BUILDFLAG(IS_ANDROID)
 bool IsAndroidSurfaceControlEnabled() {
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+  return false;
+#endif
   if (base::android::android_info::sdk_int() <=
           base::android::android_info::SDK_VERSION_S &&
       (IsDeviceBlocked(base::android::android_info::device(), "capri|caprip") ||

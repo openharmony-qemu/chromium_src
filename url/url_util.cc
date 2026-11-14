@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "url/url_util.h"
+#include "arkweb/build/features/features.h"
 
 #include <stddef.h>
 #include <string.h>

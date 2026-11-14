@@ -131,6 +131,10 @@ class COMPONENT_EXPORT(DEVICE_FIDO) FidoDiscoveryFactory {
   bool force_hybrid_discovery() const { return force_hybrid_discovery_; }
 #endif  // BUILDFLAG(IS_WIN)
 
+#if BUILDFLAG(ARKWEB_FIDO)
+  virtual std::unique_ptr<FidoDiscoveryBase> CreateOhosFidoDiscovery();
+#endif  // BUILDFLAG(ARKWEB_FIDO)
+
 #if BUILDFLAG(IS_CHROMEOS)
   // Sets a callback to generate an identifier when making DBUS requests to
   // u2fd.

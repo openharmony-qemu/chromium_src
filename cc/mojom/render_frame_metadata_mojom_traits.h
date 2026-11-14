@@ -15,6 +15,7 @@
 #include "services/viz/public/cpp/compositing/local_surface_id_mojom_traits.h"
 #include "skia/public/mojom/skcolor4f_mojom_traits.h"
 #include "third_party/skia/include/core/SkColor.h"
+#include "arkweb/build/features/features.h"
 
 namespace mojo {
 

@@ -124,7 +124,12 @@ enum class SharedImageBackingType {
   kDXGISwapChain = 17,
   kWrappedGraphiteTexture = 18,
   kDawn = 19,
+#if BUILDFLAG(ARKWEB_VULKAN)
+  kOHOSNativeBuffer = 20,
+  kMaxValue = kOHOSNativeBuffer
+#else
   kMaxValue = kDawn
+#endif
 };
 
 #if BUILDFLAG(IS_WIN)

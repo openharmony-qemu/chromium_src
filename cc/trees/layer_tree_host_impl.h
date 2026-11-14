@@ -16,6 +16,10 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"
 #include "base/containers/lru_cache.h"
@@ -666,6 +670,11 @@ class CC_EXPORT LayerTreeHostImpl : public TileManagerClient,
     return CommitsToActiveTree() ? active_tree_.get() : pending_tree_.get();
   }
   virtual void ActivateSyncTree();
+
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS) && BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SLIDE)
+  virtual void HandleScrollUpdateForInternalBeginFrame(
+      const viz::BeginFrameArgs& args);
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
 
   // Shortcuts to layers/nodes on the active tree.
   ScrollNode* InnerViewportScrollNode() const;

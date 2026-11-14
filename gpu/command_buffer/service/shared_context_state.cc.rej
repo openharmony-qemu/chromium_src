@@ -13,21 +13,6 @@ diff a/gpu/command_buffer/service/shared_context_state.cc b/gpu/command_buffer/s
  
  #endif
  
-@@ -81,10 +82,14 @@
- 
- #if BUILDFLAG(IS_WIN)
- #include "ui/gl/gl_angle_util_win.h"
- #endif
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
-+#include "arkweb/ohos_nweb/src/sysevent/event_reporter.h"
-+#endif
- namespace gpu {
- namespace {
- 
- static constexpr size_t kInitialScratchDeserializationBufferSize = 1024;
- 
 @@ -302,11 +307,12 @@ SharedContextState::SharedContextState(
        || gr_context_type_ == GrContextType::kGL
  #endif

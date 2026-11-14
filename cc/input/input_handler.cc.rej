@@ -50,21 +50,3 @@ diff a/cc/input/input_handler.cc b/cc/input/input_handler.cc	(rejected hunks)
                                       ui::ScrollInputType source) {
    DCHECK(source == ui::ScrollInputType::kTouchscreen ||
           source == ui::ScrollInputType::kWheel);
-@@ -1499,10 +1540,17 @@ ActivelyScrollingType InputHandler::GetActivelyScrollingType() const {
- 
- bool InputHandler::IsHandlingTouchSequence() const {
-   return is_handling_touch_sequence_;
- }
- 
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+void InputHandler::HandleScrollUpdateForInternalBeginFrame(
-+    const viz::BeginFrameArgs& args) {
-+  handler_utils_->HandleScrollUpdateForInternalBeginFrame(args);
-+}
-+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+
- bool InputHandler::IsCurrentScrollMainRepainted() const {
-   const ScrollNode* scroll_node = CurrentlyScrollingNode();
-   if (scroll_node) {
-     uint32_t repaint_reasons =
-         GetScrollTree().GetMainThreadRepaintReasons(*scroll_node);

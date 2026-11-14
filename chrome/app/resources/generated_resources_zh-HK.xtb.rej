@@ -1,29 +1,4 @@
 diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources/generated_resources_zh-HK.xtb	(rejected hunks)
-@@ -6,11 +6,11 @@
- <translation id="1002085272681738789">讓分頁恢復「使用中」狀態</translation>
- <translation id="1003088604756913841">在 <ph name="APP" />的新視窗中開啟連結</translation>
- <translation id="100323615638474026">USB 裝置 (<ph name="VENDOR_ID" />：<ph name="PRODUCT_ID" />)</translation>
- <translation id="1003355351496161312">Google 安全瀏覽</translation>
- <translation id="1003917207516838287">最近的下載記錄</translation>
--<translation id="1004218526896219317">網站存取權</translation>
-+<translation id="1004218526896219317">有權瀏覽的網站</translation>
- <translation id="1005230401424685968">YYYY</translation>
- <translation id="1005274289863221750">使用您的麥克風和相機</translation>
- <translation id="1005333234656240382">要啟用 ADB 偵錯嗎？</translation>
- <translation id="1005671386794704751">玫瑰粉紅</translation>
- <translation id="1005919400326853998">在新對話框中查看「<ph name="CERT_NAME" />」的憑證詳情</translation>
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">歡迎使用 <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">為此連結建立 QR 碼</translation>
- <translation id="1061904396131502319">快到休息時間了</translation>
- <translation id="10619348099955377">複製顯示名稱</translation>
- <translation id="1062407476771304334">取代</translation>
-+<translation id="106417762508322279">可選權限</translation>
- <translation id="1064236804542808595">還原機構捷徑</translation>
- <translation id="1065369186007547872">Chrome 判斷你不想接收這個網站的通知，因此會隱藏要求，減少干擾。</translation>
- <translation id="1066964438793906105">掃瞄是否有惡意軟件</translation>
- <translation id="1067661089446014701">為進一步加強安全性，建議先在裝置上將密碼加密，再儲存至您的 Google 帳戶</translation>
- <translation id="1067922213147265141">其他 Google 服務</translation>
 @@ -157,10 +158,11 @@
  <translation id="1094219634413363886">如果系統在此受管裝置上開始錄製內容，您將會見到通知</translation>
  <translation id="1095879482467973146">網上 Google 密碼管理工具</translation>
@@ -60,18 +35,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="1408980562518920698">管理個人資料</translation>
  <translation id="1410197035576869800">應用程式圖示</translation>
  <translation id="1410616244180625362">繼續允許 <ph name="HOST" /> 存取您的相機</translation>
-@@ -686,10 +691,11 @@
- <translation id="146219525117638703">ONC 狀態</translation>
- <translation id="146220085323579959">互聯網已中斷連線。請檢查互聯網連線，然後再試一次。</translation>
- <translation id="1462480037563370607">手動新增網站</translation>
- <translation id="1462850958694534228">檢查新圖示</translation>
- <translation id="1463112138205428654">「進階保護功能」已封鎖 <ph name="FILE_NAME" />。</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{此擴展程式可能很快將不再受支援}other{這些擴展程式可能很快將不再受支援}}</translation>
- <translation id="1464044141348608623">不允許網站偵測您使用裝置的時間</translation>
- <translation id="1464047267926346987">儲存密碼、書籤等項目</translation>
- <translation id="1464258312790801189">您的帳戶</translation>
- <translation id="1464597059227482327">如果要與未設定為聯絡人的 Chromebook 分享內容，請確認該 Chromebook 已啟用「咫尺共享」分享設定。如要開啟「咫尺共享」分享設定，請選取右下角，然後選取開啟「咫尺共享」分享設定。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">如要開啟裝置偏好設定，請前往「設定」。</translation>
 @@ -1264,11 +1270,11 @@
  <translation id="1833059747301212935">輕鬆存取最近使用的文件和近期日曆活動</translation>
  <translation id="183445248400150852">網站會使用此功能來取代鍵盤輸入，例如遊戲或遠端桌面應用程式</translation>
@@ -133,18 +96,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="2081816110395725788">使用電池時閒置電源</translation>
  <translation id="2082187087049518845">將分頁分組</translation>
  <translation id="2082510809738716738">選擇主題色彩</translation>
-@@ -1655,10 +1662,11 @@
- <translation id="2096716221239095980">刪除所有資料</translation>
- <translation id="2097950021134740304">取消清除訂閱</translation>
- <translation id="2098805196501063469">檢查餘下的密碼</translation>
- <translation id="2099883893520019102">過去 15 分鐘</translation>
- <translation id="2101225219012730419">版本：</translation>
-+<translation id="2101982145804934852">允許此擴展程式讀取和更改您在所瀏覽的網站上保留的所有數據：</translation>
- <translation id="2102396546234652240">不允許網站使用麥克風</translation>
- <translation id="2102495993840063010">Android 應用程式</translation>
- <translation id="2104166991923847969">自動關閉熱點</translation>
- <translation id="2105809836724866556">「<ph name="MODULE_TITLE" />」已隱藏</translation>
- <translation id="2106439768713835453">同時分享應用程式音訊</translation>
 @@ -1765,21 +1773,21 @@
  <translation id="2177950615300672361">無痕式分頁：<ph name="TAB_NAME" /></translation>
  <translation id="2178056538281447670">Microsoft 365</translation>
@@ -246,19 +197,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="2920346489891435227">在右邊畫面中開啟連結</translation>
  <translation id="2920852127376356161">不允許處理通訊協定</translation>
  <translation id="2921081876747860777">請建立密碼以保護您的本機資料。</translation>
-@@ -3101,11 +3110,11 @@
- <translation id="3082493846131340396">擴充程式</translation>
- <translation id="308268297242056490">URI</translation>
- <translation id="3083193146044397360">已暫時封鎖相關權限以保障您的安全</translation>
- <translation id="3083899879156272923">以滑鼠游標為中心移動畫面</translation>
- <translation id="3084121729444215602">管理員固定咗「<ph name="EXTENSION_NAME" />」</translation>
--<translation id="3084548735795614657">拖曳即可安裝</translation>
-+<translation id="3084548735795614657">拖放以安裝</translation>
- <translation id="3084771660770137092">Chrome 記憶體不足或其他某些原因導致網頁處理程序終止。如要繼續執行，請重新載入或前往其他網頁。</translation>
- <translation id="3085412380278336437">網站可以使用您的相機</translation>
- <translation id="3088052000289932193">網站正在使用 MIDI 裝置</translation>
- <translation id="3088128611727407543">正在準備應用程式設定檔…</translation>
- <translation id="3088325635286126843">重新命名(&amp;R)…</translation>
 @@ -3117,10 +3126,11 @@
  <translation id="3093714882666365141">不允許網站安裝付款處理常式</translation>
  <translation id="3094080575472025333">封鎖應用程式</translation>
@@ -429,19 +367,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="404493185430269859">預設搜尋引擎</translation>
  <translation id="4044964245574571633">使用 Microsoft OneDrive 儲存空間</translation>
  <translation id="4045196801416070837">裝置音效</translation>
-@@ -4561,11 +4578,11 @@
- <translation id="4065931125325392744">系統可能即將停止支援此擴充程式</translation>
- <translation id="4066207411788646768">請檢查您的連線，以查看網絡中的可用打印機</translation>
- <translation id="4067839975993712852">將目前的分頁標示為已讀</translation>
- <translation id="4068776064906523561">已儲存的指紋</translation>
- <translation id="4070132839822635162">不要登入</translation>
--<translation id="407173827865827707">僅在點擊時</translation>
-+<translation id="407173827865827707">輕觸時</translation>
- <translation id="4072805772816336153">請稍後再試</translation>
- <translation id="4074164314564067597">鍵盤</translation>
- <translation id="407520071244661467">縮放比例</translation>
- <translation id="4077623680826964850">啟動或重新連接虛擬機器逾時。</translation>
- <translation id="4077917118009885966">已封鎖此網站的廣告</translation>
 @@ -4705,10 +4722,11 @@
  <translation id="4181602000363099176">20 倍</translation>
  <translation id="4181841719683918333">語言</translation>
@@ -491,19 +416,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="4565377596337484307">隱藏密碼</translation>
  <translation id="4565917129334815774">儲存系統記錄</translation>
  <translation id="4566170377336116390">如果要在完成註冊後切換裝置，您需要將裝置回復原廠設定 (Powerwash)。</translation>
-@@ -5323,11 +5343,11 @@
- <translation id="4613144866899789710">正在取消安裝 Linux…</translation>
- <translation id="4613271546271159013">擴充功能已變更開啟新分頁時所顯示的頁面。</translation>
- <translation id="461613135510474570">句子</translation>
- <translation id="461661862154729886">電源</translation>
- <translation id="4617001782309103936">太短</translation>
--<translation id="4617270414136722281">擴充程式選項</translation>
-+<translation id="4617270414136722281">擴展程式選項</translation>
- <translation id="4617880081511131945">無法建立連線</translation>
- <translation id="4619564267100705184">驗證身分</translation>
- <translation id="4619615317237390068">在其他裝置上開啟的分頁</translation>
- <translation id="4620757807254334872">滑鼠</translation>
- <translation id="4620809267248568679">這項設定是由擴充功能執行。</translation>
 @@ -5907,11 +5928,11 @@
  <translation id="5024992827689317672">資料已刪除</translation>
  <translation id="5026492829171796515">登入即可新增 Google 帳戶</translation>
@@ -517,18 +429,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="503155457707535043">正在下載應用程式</translation>
  <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{地址}=1{地址 ({SELECTED_ITEMS})}other{地址 ({SELECTED_ITEMS})}}</translation>
  <translation id="5032430150487044192">無法建立 QR 碼</translation>
-@@ -5962,10 +5983,11 @@
- <translation id="5067399438976153555">保持開啟</translation>
- <translation id="5067867186035333991">當 <ph name="HOST" /> 要求存取麥克風時詢問我。</translation>
- <translation id="5068553687099139861">顯示密碼</translation>
- <translation id="506886127401228110">開啟隔離的網絡應用程式</translation>
- <translation id="5068919226082848014">薄餅</translation>
-+<translation id="5068995096404904646">這裡沒有任何通知，往前走吧。</translation>
- <translation id="5070630163913211970">發起新對話時，系統會與 Gemini 分享目前分頁。<ph name="LINK_BEGIN" />進一步瞭解 AI 和私隱權<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">返去最近嘅下載項目</translation>
- <translation id="5071892329440114717">顯示標準保護功能詳情</translation>
- <translation id="5072500507106264618">只有系統服務可使用你的位置</translation>
- <translation id="5072836811783999860">顯示受管理書籤</translation>
 @@ -6208,11 +6230,11 @@
  <translation id="5233736638227740678">貼上(&amp;P)</translation>
  <translation id="5234523649284990414">ChromeOS 的螢幕閱讀器 ChromeVox 主要供失明和低視力人士使用，可協助他們透過語音合成器或點字顯示器閱讀螢幕上顯示的文字。按一下空白鍵以啟用 ChromeVox。ChromeVox 啟動後，系統會提供快速導覽。</translation>
@@ -924,19 +824,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="8356409598322585307">您已註冊此裝置，因此無需再註冊。</translation>
  <translation id="8357388086258943206">安裝 Linux 時發生錯誤</translation>
  <translation id="8358685469073206162">您要還原網頁嗎？</translation>
-@@ -11244,11 +11279,11 @@
- <translation id="8709368517685334931">你可在 Chrome 網上應用程式商店找到舊版色彩主題</translation>
- <translation id="8710414664106871428">奇幻</translation>
- <translation id="8710550057342691420">整理類似的分頁</translation>
- <translation id="8711402221661888347">漢堡</translation>
- <translation id="8711538096655725662">在您瀏覽的所有網站上自動執行</translation>
--<translation id="8712637175834984815">我知道了</translation>
-+<translation id="8712637175834984815">知道了</translation>
- <translation id="8713110120305151436">在「快速設定」中顯示無障礙功能選項</translation>
- <translation id="8713570323158206935">傳送<ph name="BEGIN_LINK1" />系統資料<ph name="END_LINK1" /></translation>
- <translation id="8713761545374852805">你可以獲取評論、電郵、社交媒體貼文、論文等方面的協助</translation>
- <translation id="871445143952086903">比較產品時，產品的分頁標題和網址會傳送至 Google</translation>
- <translation id="8714731224866194981">查看手機上的相片和應用程式。快速回覆訊息通知。</translation>
 @@ -11262,10 +11297,11 @@
  <translation id="8719665168401479425">運用面部表情執行操作</translation>
  <translation id="8720200012906404956">正在尋找流動網絡。<ph name="BEGIN_LINK" />瞭解詳情<ph name="END_LINK" /></translation>
@@ -962,18 +849,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="8813698869395535039">無法登入 <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">要求家長核准安裝「<ph name="EXTENSION_NAME" />」</translation>
  <translation id="8813937837706331325">節省中量記憶體</translation>
-@@ -11463,10 +11499,11 @@
- <translation id="8859662783913000679">家長帳戶</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} 個帳戶}other{{COUNT} 個帳戶}}</translation>
- <translation id="8861568709166518036">使用畫面上的按鈕前往主畫面、返回及切換應用程式。啟用 ChromeVox 或自動點擊功能時，系統會自動開啟這項設定。</translation>
- <translation id="8862171793076850931">投放權限被拒。請在新分頁開啟說明中心文章以瞭解詳情。</translation>
- <translation id="8863753581171631212">在「<ph name="APP" />」的新視窗中開啟連結</translation>
-+<translation id="8863852141506257401">已關閉 • 已被黑名單禁用</translation>
- <translation id="8864055848767439877">正在與 <ph name="APP_NAME" /> 共用 <ph name="TAB_NAME" /></translation>
- <translation id="8864104359314908853">已儲存密碼</translation>
- <translation id="8864458770072227512">已從此裝置移除 <ph name="EMAIL" /></translation>
- <translation id="8865112428068029930">與其他人共用電腦嗎？請嘗試開啟無痕式視窗。</translation>
- <translation id="8867102760244540173">搜尋分頁…</translation>
 @@ -11781,11 +11818,12 @@
  <translation id="9061521313218438086">如果 Chrome 發現你的密碼在公開資料外洩事件中外洩，「Google 密碼管理工具」可能會在你登入時提議為你更改密碼。</translation>
  <translation id="9061694916020926968">您需要登入 Google 帳戶，才能使用 Chromebook 版 Steam (Beta 版本)。請登入帳戶，然後再試一次。</translation>

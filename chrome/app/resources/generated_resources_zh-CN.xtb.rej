@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources/generated_resources_zh-CN.xtb	(rejected hunks)
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">欢迎使用 <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">为此链接创建二维码</translation>
- <translation id="1061904396131502319">快到休息时间了</translation>
- <translation id="10619348099955377">复制显示名称</translation>
- <translation id="1062407476771304334">替换</translation>
-+<translation id="106417762508322279">可选权限</translation>
- <translation id="1064236804542808595">恢复组织快捷方式</translation>
- <translation id="1065369186007547872">Chrome 认为您不想接收来自该网站的通知，因此会隐藏请求，减少干扰。</translation>
- <translation id="1066964438793906105">不妨扫描以检测是否有恶意软件</translation>
- <translation id="1067661089446014701">为了提高安全性，您可以先在设备上对密码进行加密，然后再将其保存到您的 Google 账号</translation>
- <translation id="1067922213147265141">其他 Google 服务</translation>
 @@ -157,10 +158,11 @@
  <translation id="1094219634413363886">如果系统在此受管设备上开始录制，您会看到通知</translation>
  <translation id="1095879482467973146">网页版 Google 密码管理工具</translation>
@@ -47,18 +35,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="1408980562518920698">管理个人信息</translation>
  <translation id="1410197035576869800">应用图标</translation>
  <translation id="1410616244180625362">继续允许 <ph name="HOST" /> 使用您的摄像头</translation>
-@@ -683,10 +688,11 @@
- <translation id="146219525117638703">ONC 状态</translation>
- <translation id="146220085323579959">互联网连接已断开。请检查您的互联网连接并重试。</translation>
- <translation id="1462480037563370607">手动添加网站</translation>
- <translation id="1462850958694534228">查看图标更新</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" /> 已被高级保护功能屏蔽。</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{此扩展程序可能很快将不再受支持}other{这些扩展程序可能很快将不再受支持}}</translation>
- <translation id="1464044141348608623">不允许网站了解您何时在主动使用自己的设备</translation>
- <translation id="1464047267926346987">存储您的密码、书签等数据</translation>
- <translation id="1464258312790801189">您的账号</translation>
- <translation id="1464597059227482327">如果您的分享对象是一部不在您通讯录中的 Chromebook，请确保该 Chromebook 已开启“附近分享”的高可见度模式。如需开启“附近分享”的高可见度模式，请选择右下角，然后选择开启“附近分享”的高可见度模式。<ph name="LINK_BEGIN" />了解详情<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">若想指定设备偏好设置，请转到“设置”页面。</translation>
 @@ -1549,10 +1555,11 @@
  <translation id="2039464276165755892">当系统检测到有人在窥视时隐藏通知内容</translation>
  <translation id="2040460856718599782">糟糕！尝试验证您的身份时出现错误。请仔细检查您的登录凭据，然后重试。</translation>
@@ -83,18 +59,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="2081816110395725788">使用电池时让电源闲置</translation>
  <translation id="2082187087049518845">为标签页建组</translation>
  <translation id="2082510809738716738">选择一种主题背景颜色</translation>
-@@ -1638,10 +1646,11 @@
- <translation id="2096716221239095980">删除所有数据</translation>
- <translation id="2097950021134740304">取消清除订阅</translation>
- <translation id="2098805196501063469">检查其余的密码</translation>
- <translation id="2099883893520019102">过去 15 分钟</translation>
- <translation id="2101225219012730419">版本：</translation>
-+<translation id="2101982145804934852">允许此扩展程序读取和更改您在所访问的网站上留存的所有数据：</translation>
- <translation id="2102396546234652240">不允许网站使用您的麦克风</translation>
- <translation id="2102495993840063010">Android 应用</translation>
- <translation id="2104166991923847969">自动关闭热点</translation>
- <translation id="2105809836724866556">已隐藏<ph name="MODULE_TITLE" /></translation>
- <translation id="2106439768713835453">同时分享应用音频</translation>
 @@ -1804,10 +1813,11 @@
  <translation id="2219081237089444028">设置 <ph name="DEVICE_TYPE" /> 密码，以便更轻松地登录</translation>
  <translation id="2220529011494928058">报告问题</translation>
@@ -277,18 +241,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="4565377596337484307">隐藏密码</translation>
  <translation id="4565917129334815774">存储系统日志</translation>
  <translation id="4566170377336116390">若想在注册后切换，您需为相应设备恢复出厂设置（对设备执行 Powerwash 操作）。</translation>
-@@ -5944,10 +5970,11 @@
- <translation id="5067399438976153555">始终启用</translation>
- <translation id="5067867186035333991">当 <ph name="HOST" /> 想要使用麦克风时询问我</translation>
- <translation id="5068553687099139861">显示密码</translation>
- <translation id="506886127401228110">开启独立式 Web 应用</translation>
- <translation id="5068919226082848014">披萨</translation>
-+<translation id="5068995096404904646">这里没有任何通知，往前走吧。</translation>
- <translation id="5070630163913211970">开始新对话时，系统会与 Gemini 分享当前标签页。<ph name="LINK_BEGIN" />详细了解 AI 和隐私权<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">返回至近期的下载内容</translation>
- <translation id="5071892329440114717">显示标准保护详情</translation>
- <translation id="5072500507106264618">只有系统服务才能使用您的位置信息</translation>
- <translation id="5072836811783999860">显示受管理的书签</translation>
 @@ -6620,10 +6647,11 @@
  <translation id="5529554942700688235">内存节省摘要，已释放 <ph name="MEMORY_VALUE" /></translation>
  <translation id="5530977410273748884">如需将密码保存到 Google 密码管理工具，请点击钥匙图标</translation>
@@ -459,30 +411,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="8855242995793521265">不会显著减慢浏览器或设备的运行速度。</translation>
  <translation id="8855977033756560989">该 Chromebook 企业版设备捆绑了 Chrome 企业版升级许可。要充分利用企业版功能，请使用 Google 管理控制台账号注册该设备。</translation>
  <translation id="8856028055086294840">恢复应用和网页</translation>
-@@ -11452,10 +11496,11 @@
- <translation id="8859662783913000679">家长账号</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} 个账号}other{{COUNT} 个账号}}</translation>
- <translation id="8861568709166518036">使用屏幕按钮转到主屏幕、返回以及切换应用。如果开启了 ChromeVox 或自动点击功能，系统会自动开启此设置。</translation>
- <translation id="8862171793076850931">投放权限遭拒。在新标签页中打开帮助中心文章，了解详情。</translation>
- <translation id="8863753581171631212">在<ph name="APP" />的新窗口中打开链接</translation>
-+<translation id="8863852141506257401">已关闭 • 已被黑名单禁用</translation>
- <translation id="8864055848767439877">正在与 <ph name="APP_NAME" /> 共享“<ph name="TAB_NAME" />”</translation>
- <translation id="8864104359314908853">您的密码已保存</translation>
- <translation id="8864458770072227512"><ph name="EMAIL" /> 已从此设备中移除</translation>
- <translation id="8865112428068029930">使用的是共用计算机？请尝试打开一个无痕式窗口。</translation>
- <translation id="8867102760244540173">搜索标签页…</translation>
-@@ -11770,10 +11815,11 @@
- <translation id="9061521313218438086">如果 Chrome 发现您的密码在公开数据泄露事件中外泄，Google 密码管理工具可能会在您登录时建议更改密码。</translation>
- <translation id="9061694916020926968">您需要登录 Google 账号，才能使用 Steam for Chromebook（Beta 版）。请登录，然后重试。</translation>
- <translation id="9062468308252555888">14 倍</translation>
- <translation id="9063208415146866933">第 <ph name="ERROR_LINE_START" /> 行到第 <ph name="ERROR_LINE_END" /> 行存在错误</translation>
- <translation id="9064275926664971810">启用自动填充功能后，只需点击一次即可填写多个表单</translation>
-+<translation id="9064735624474258556">此扩展程序无法读取和更改网站信息，也无法在后台运行</translation>
- <translation id="9065203028668620118">修改</translation>
- <translation id="9066394310994446814">这项内容是系统根据您以前使用 Google 服务的活动记录向您显示的。您可在 <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> 上查看/删除您的数据以及更改您的设置。
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         如需了解 Google 会收集哪些数据及相应原因，请访问 <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />。</translation>
 @@ -12109,6 +12155,8 @@
  <translation id="996250603853062861">正在建立安全连接...</translation>
  <translation id="997143476478634194">网站会在您访问时自动采用此设置。网站通常会发送通知，以便您知悉重大新闻或聊天消息。</translation>

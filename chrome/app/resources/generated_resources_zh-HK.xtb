@@ -8,7 +8,7 @@
 <translation id="100323615638474026">USB 裝置 (<ph name="VENDOR_ID" />：<ph name="PRODUCT_ID" />)</translation>
 <translation id="1003355351496161312">Google 安全瀏覽</translation>
 <translation id="1003917207516838287">最近的下載記錄</translation>
-<translation id="1004218526896219317">網站存取權</translation>
+<translation id="1004218526896219317">有權瀏覽的網站</translation>
 <translation id="1005230401424685968">YYYY</translation>
 <translation id="1005274289863221750">使用您的麥克風和相機</translation>
 <translation id="1005333234656240382">要啟用 ADB 偵錯嗎？</translation>
@@ -99,6 +99,7 @@
 <translation id="1061904396131502319">快到休息時間了</translation>
 <translation id="10619348099955377">複製顯示名稱</translation>
 <translation id="1062407476771304334">取代</translation>
+<translation id="106417762508322279">可選權限</translation>
 <translation id="1064236804542808595">還原機構捷徑</translation>
 <translation id="1065369186007547872">Chrome 判斷你不想接收這個網站的通知，因此會隱藏要求，減少干擾。</translation>
 <translation id="1066964438793906105">掃瞄是否有惡意軟件</translation>
@@ -615,6 +616,7 @@
 <translation id="1462480037563370607">手動新增網站</translation>
 <translation id="1462850958694534228">檢查新圖示</translation>
 <translation id="1463112138205428654">「進階保護功能」已封鎖 <ph name="FILE_NAME" />。</translation>
+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{此擴展程式可能很快將不再受支援}other{這些擴展程式可能很快將不再受支援}}</translation>
 <translation id="1464044141348608623">不允許網站偵測您使用裝置的時間</translation>
 <translation id="1464047267926346987">儲存密碼、書籤等項目</translation>
 <translation id="1464597059227482327">如果要與未設定為聯絡人的 Chromebook 分享內容，請確認該 Chromebook 已啟用「咫尺共享」分享設定。如要開啟「咫尺共享」分享設定，請選取右下角，然後選取開啟「咫尺共享」分享設定。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
@@ -1444,6 +1446,7 @@
 <translation id="2099466547073823024">日期：<ph name="DATE_RANGE" /></translation>
 <translation id="2099883893520019102">過去 15 分鐘</translation>
 <translation id="2101225219012730419">版本：</translation>
+<translation id="2101982145804934852">允許此擴展程式讀取和更改您在所瀏覽的網站上保留的所有數據：</translation>
 <translation id="2102396546234652240">不允許網站使用麥克風</translation>
 <translation id="2102495993840063010">Android 應用程式</translation>
 <translation id="2104166991923847969">自動關閉熱點</translation>
@@ -2780,7 +2783,7 @@
 <translation id="3083193146044397360">已暫時封鎖相關權限以保障您的安全</translation>
 <translation id="3083899879156272923">以滑鼠游標為中心移動畫面</translation>
 <translation id="3084121729444215602">管理員固定咗「<ph name="EXTENSION_NAME" />」</translation>
-<translation id="3084548735795614657">拖曳即可安裝</translation>
+<translation id="3084548735795614657">拖放以安裝</translation>
 <translation id="3084771660770137092">Chrome 記憶體不足或其他某些原因導致網頁處理程序終止。如要繼續執行，請重新載入或前往其他網頁。</translation>
 <translation id="3085412380278336437">網站可以使用您的相機</translation>
 <translation id="3087734570205094154">下方</translation>
@@ -4119,7 +4122,7 @@
 <translation id="4067839975993712852">將目前的分頁標示為已讀</translation>
 <translation id="4068776064906523561">已儲存的指紋</translation>
 <translation id="4070132839822635162">不要登入</translation>
-<translation id="407173827865827707">僅在點擊時</translation>
+<translation id="407173827865827707">輕觸時</translation>
 <translation id="4072805772816336153">請稍後再試</translation>
 <translation id="4074164314564067597">鍵盤</translation>
 <translation id="407520071244661467">縮放比例</translation>
@@ -4794,7 +4797,7 @@
 <translation id="461613135510474570">句子</translation>
 <translation id="461661862154729886">電源</translation>
 <translation id="4617001782309103936">太短</translation>
-<translation id="4617270414136722281">擴充程式選項</translation>
+<translation id="4617270414136722281">擴展程式選項</translation>
 <translation id="4617880081511131945">無法建立連線</translation>
 <translation id="4619564267100705184">驗證身分</translation>
 <translation id="4619615317237390068">在其他裝置上開啟的分頁</translation>
@@ -5403,6 +5406,7 @@
 <translation id="5068553687099139861">顯示密碼</translation>
 <translation id="506886127401228110">開啟隔離的網絡應用程式</translation>
 <translation id="5068919226082848014">薄餅</translation>
+<translation id="5068995096404904646">這裡沒有任何通知，往前走吧。</translation>
 <translation id="5070630163913211970">發起新對話時，系統會與 Gemini 分享目前分頁。<ph name="LINK_BEGIN" />進一步瞭解 AI 和私隱權<ph name="LINK_END" /></translation>
 <translation id="5071295820492622726">返去最近嘅下載項目</translation>
 <translation id="5071892329440114717">顯示標準保護功能詳情</translation>
@@ -10146,7 +10150,7 @@
 <translation id="8710414664106871428">奇幻</translation>
 <translation id="8711402221661888347">漢堡</translation>
 <translation id="8711538096655725662">在您瀏覽的所有網站上自動執行</translation>
-<translation id="8712637175834984815">我知道了</translation>
+<translation id="8712637175834984815">知道了</translation>
 <translation id="8713110120305151436">在「快速設定」中顯示無障礙功能選項</translation>
 <translation id="8713570323158206935">傳送<ph name="BEGIN_LINK1" />系統資料<ph name="END_LINK1" /></translation>
 <translation id="8713761545374852805">你可以獲取評論、電郵、社交媒體貼文、論文等方面的協助</translation>
@@ -10335,6 +10339,7 @@
 <translation id="8861568709166518036">使用畫面上的按鈕前往主畫面、返回及切換應用程式。啟用 ChromeVox 或自動點擊功能時，系統會自動開啟這項設定。</translation>
 <translation id="8862171793076850931">投放權限被拒。請在新分頁開啟說明中心文章以瞭解詳情。</translation>
 <translation id="8863753581171631212">在「<ph name="APP" />」的新視窗中開啟連結</translation>
+<translation id="8863852141506257401">已關閉 • 已被黑名單禁用</translation>
 <translation id="8864055848767439877">正在與 <ph name="APP_NAME" /> 共用 <ph name="TAB_NAME" /></translation>
 <translation id="8864104359314908853">已儲存密碼</translation>
 <translation id="8865112428068029930">與其他人共用電腦嗎？請嘗試開啟無痕式視窗。</translation>

@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/span_reader.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/notreached.h"

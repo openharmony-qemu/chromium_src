@@ -376,6 +376,13 @@ struct BLINK_COMMON_EXPORT WebPreferences {
   bool scale_all_fonts_if_no_meta_text_scale_tag = false;
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  uint32_t scrollbar_color;
+#endif  // BUILDFLAG(ARKWEB_SCROLLBAR)
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  bool cast_enabled = false;
+#endif
+
 // TODO(crbug.com/1284805): Remove IS_ANDROID once WebView supports WebAuthn.
 // TODO(crbug.com/1382970): Remove IS_FUCHSIA and merge with the block above
 // once all Content embedders on Fuchsia support WebAuthn.

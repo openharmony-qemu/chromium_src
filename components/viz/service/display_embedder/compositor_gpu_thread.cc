@@ -234,6 +234,9 @@ bool CompositorGpuThread::Initialize() {
   // Wait until thread is started and Init() is executed in order to return
   // updated |init_succeeded_|.
   WaitUntilThreadStarted();
+#if BUILDFLAG(IS_ARKWEB)
+  CompositorGpuThreadUtils::CompositorGptThreadInitializeUtils(this);
+#endif
   return init_succeeded_;
 }
 

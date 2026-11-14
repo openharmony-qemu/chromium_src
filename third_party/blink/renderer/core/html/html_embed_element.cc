@@ -108,6 +108,11 @@ void HTMLEmbedElement::ParseAttribute(
       SetNeedsPluginUpdate(true);
       GetLayoutObject()->SetNeedsLayoutAndFullPaintInvalidation(
           "Embed type changed");
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+      if (IsNativeType()) {
+        ReattachOnPluginChangeIfNeeded();
+      }
+#endif
     }
   } else if (params.name == html_names::kCodeAttr) {
     // TODO(rendering-core): Remove this branch? It's not in the spec and we're

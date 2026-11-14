@@ -41,18 +41,3 @@ diff a/third_party/blink/renderer/core/frame/local_frame_view.cc b/third_party/b
      for (const auto& area : frame_view.scrollable_areas_.Values()) {
        if (area->ScrollsOverflow()) {
          area->EnqueueScrollSnapChangingEventFromImplIfNeeded();
-@@ -3315,10 +3359,14 @@ void LocalFrameView::UpdateStyleAndLayout() {
-         GetScrollableArea()->VisibleContentRect().size();
-     bool visual_viewport_size_changed =
-         (new_visual_viewport_size != visual_viewport_size);
-     SetNeedsUpdateGeometries();
-     PerformPostLayoutTasks(visual_viewport_size_changed);
-+
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+    utils_->PerformLayoutOnPreload(GetFrame().GetDocument());
-+#endif
-     GetFrame().GetDocument()->LayoutUpdated();
-   }
-   UpdateGeometriesIfNeeded();
- }
- 

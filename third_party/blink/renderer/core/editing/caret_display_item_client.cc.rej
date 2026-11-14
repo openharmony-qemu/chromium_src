@@ -37,24 +37,6 @@ diff a/third_party/blink/renderer/core/editing/caret_display_item_client.cc b/th
  namespace {
  
  inline bool CaretRendersInsideNode(const Node* node) {
-@@ -203,10 +221,17 @@ void CaretDisplayItemClient::UpdateStyleAndLayoutIfNeeded(
-     color_ = Color();
-     local_rect_ = PhysicalRect();
-     return;
-   }
- 
-+#if BUILDFLAG(ARKWEB_MENU)
-+  if (caret_display_item_client_utils_ &&
-+      caret_display_item_client_utils_->IsViewportScale(new_layout_block)) {
-+    needs_paint_invalidation_ = true;
-+  }
-+#endif
-+
-   const PhysicalBoxFragment* const new_box_fragment =
-       rect_and_block.box_fragment;
-   if (new_box_fragment != box_fragment_) {
-     // The caret property tree space may have changed.
-     layout_block_->GetFrameView()->SetPaintArtifactCompositorNeedsUpdate();
 @@ -337,13 +362,30 @@ void CaretDisplayItemClient::PaintCaret(
      recorder.emplace(context, *this, display_item_type,
                       ToPixelSnappedRect(drawing_rect));

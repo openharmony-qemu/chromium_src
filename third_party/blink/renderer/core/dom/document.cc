@@ -3364,6 +3364,10 @@ void Document::Initialize() {
 
   if (View())
     View()->DidAttachDocument();
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  MakeGarbageCollected<DocumentUtils>()->DocumentInitializeUtils(fetcher_, base_url_);
+#endif
 }
 
 void Document::Shutdown() {
@@ -4480,6 +4484,9 @@ bool Document::CheckCompletedInternal() {
   }
 
   // OK, completed. Fire load completion events as needed.
+#if BUILDFLAG(IS_ARKWEB)
+  TRACE_EVENT1("blink", "Document::CheckCompletedInternal", "node_count", node_count_);
+#endif
   SetReadyState(kComplete);
   const bool load_event_needed = LoadEventStillNeeded();
   if (load_event_needed) {

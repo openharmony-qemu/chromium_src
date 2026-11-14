@@ -29,6 +29,7 @@
 #include <optional>
 #include <tuple>
 
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/editing/ime/arkweb_input_method_controller_utils.h"
 #include "base/feature_list.h"
 #include "third_party/blink/public/common/features.h"
 #include "third_party/blink/public/mojom/input/focus_type.mojom-blink.h"
@@ -570,7 +571,11 @@ bool InputMethodController::FinishComposingText(
     RevealSelectionScope reveal_selection_scope(GetFrame());
 
     if (is_too_long) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+      std::ignore = arkweb_input_method_controller_utils_->ReplaceCompositionEx(ComposingText(), true);
+#else
       std::ignore = ReplaceComposition(ComposingText());
+#endif
     } else {
       Clear();
       DispatchCompositionEndEvent(GetFrame(), composing);

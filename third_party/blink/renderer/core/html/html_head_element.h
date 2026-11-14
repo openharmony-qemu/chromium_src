@@ -40,6 +40,10 @@ class CORE_EXPORT HTMLHeadElement final : public HTMLElement {
   }
 
   bool HasNonInBodyInsertionMode() const override { return true; }
+
+#if BUILDFLAG(ARKWEB_JSPROXY)
+  void RunScriptsAtHeadElementAvailable();
+#endif
 };
 
 }  // namespace blink

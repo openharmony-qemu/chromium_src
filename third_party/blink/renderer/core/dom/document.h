@@ -111,6 +111,10 @@
 #include "third_party/blink/renderer/platform/mojo/heap_mojo_remote.h"
 #endif
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif // IS_ARKWEB_EXT
+
 namespace base {
 class SingleThreadTaskRunner;
 class UnguessableToken;

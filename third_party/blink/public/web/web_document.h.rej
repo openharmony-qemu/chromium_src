@@ -19,37 +19,3 @@ diff a/third_party/blink/public/web/web_document.h b/third_party/blink/public/we
  namespace ui {
  struct AXTreeUpdate;
  class AXMode;
-@@ -64,10 +73,13 @@ class WebFormControlElement;
- class WebElementCollection;
- class WebLocalFrame;
- class WebString;
- class WebURL;
- struct WebDistillabilityFeatures;
-+#if BUILDFLAG(ARKWEB_READER_MODE)
-+struct WebDistillabilityMatchInfo;
-+#endif
- 
- using WebStyleSheetKey = WebString;
- 
- // An enumeration used to enumerate usage of APIs that may prevent a document
- // from entering the back forward cache. |kAllow| means usage of the API will
-@@ -80,10 +92,19 @@ enum class BackForwardCacheAware { kAllow, kPossiblyDisallow };
- class BLINK_EXPORT WebDocument : public WebNode {
-  public:
-   WebDocument() = default;
-   WebDocument(const WebDocument& e) = default;
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  enum class StyleSheetType : int32_t {
-+    kNormal,
-+    kAdBlock,
-+    kUserAdBlock,
-+    kManualAdBlock
-+  };
-+#endif
-+
-   WebDocument& operator=(const WebDocument& e) {
-     WebNode::Assign(e);
-     return *this;
-   }
-   void Assign(const WebDocument& e) { WebNode::Assign(e); }

@@ -38,8 +38,14 @@
 #include "third_party/blink/renderer/platform/heap/member.h"
 #include "ui/gfx/selection_bound.h"
 
-namespace blink {
+#if BUILDFLAG(ARKWEB_MENU)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/editing/caret_display_item_client_utils.h"
+#endif  // BUILDFLAG(ARKWEB_MENU)
 
+namespace blink {
+#if BUILDFLAG(ARKWEB_MENU)
+class CaretDisplayItemClientUtils;
+#endif
 class GraphicsContext;
 class LayoutBlock;
 class Node;

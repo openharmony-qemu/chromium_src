@@ -211,6 +211,14 @@ base::TimeDelta DisplayScheduler::GetDeadlineOffset(
   return BeginFrameArgs::DefaultEstimatedDisplayDrawTime(interval);
 }
 
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+void DisplayScheduler::SetShouldFrameSubmissionBeforeDraw(bool should) {
+#if !defined(COMPONENT_BUILD) // FIXME
+  display_scheduler_utils_->SetShouldFrameSubmissionBeforeDraw(should);
+#endif
+}
+#endif  // BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+
 // This is used to force an immediate swap before a resize.
 void DisplayScheduler::ForceImmediateSwapIfPossible() {
   TRACE_EVENT0("viz", "DisplayScheduler::ForceImmediateSwapIfPossible");

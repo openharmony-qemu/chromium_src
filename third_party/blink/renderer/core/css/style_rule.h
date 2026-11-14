@@ -186,6 +186,11 @@ class CORE_EXPORT StyleRuleBase : public GarbageCollected<StyleRuleBase> {
                               CSSRule* parent_rule,
                               bool trigger_use_counters) const;
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  bool is_for_adblock_ : 1;
+  bool is_for_user_adblock_ : 1;
+#endif
+
   const uint8_t type_;
 };
 

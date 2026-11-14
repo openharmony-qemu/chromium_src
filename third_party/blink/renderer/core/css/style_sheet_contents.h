@@ -291,6 +291,12 @@ class CORE_EXPORT StyleSheetContents final
 
   void Trace(Visitor*) const;
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  void SetStyleSheetType(WebDocument::StyleSheetType type);
+  bool IsForAdBlock() const { return is_for_adblock_; }
+  bool IsForUserAdBlock() const { return is_for_user_adblock_; }
+#endif
+
  private:
   StyleSheetContents& operator=(const StyleSheetContents&) = delete;
   void InvalidateCachedMixins();

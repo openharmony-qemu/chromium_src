@@ -133,6 +133,10 @@ std::unique_ptr<VizCompositorThreadType> CreateAndStartCompositorThread() {
 
   CHECK(thread->StartWithOptions(std::move(thread_options)));
 
+#if BUILDFLAG(ARKWEB_OOP_GPU_PROCESS)
+  ReportThreadForInit(thread);
+#endif
+
   thread->task_runner()->PostTask(
       FROM_HERE, base::BindOnce([]() {
         mojo::InterfaceEndpointClient::SetThreadNameSuffixForMetrics(

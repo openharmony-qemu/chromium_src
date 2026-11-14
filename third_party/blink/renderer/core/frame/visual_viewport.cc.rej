@@ -14,24 +14,6 @@ diff a/third_party/blink/renderer/core/frame/visual_viewport.cc b/third_party/bl
  
  void VisualViewport::Reset() {
    SetScaleAndLocation(1, is_pinch_gesture_active_, gfx::PointF());
-@@ -655,11 +680,17 @@ void VisualViewport::InitializeScrollbars() {
- 
-   scrollbar_layer_horizontal_ = nullptr;
-   scrollbar_layer_vertical_ = nullptr;
-   if (VisualViewportSuppliesScrollbars() &&
-       !GetPage().GetSettings().GetHideScrollbars()) {
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+    if (!GetPage().GetSettings().GetHorizontalHideScrollbars())
-+#endif
-     UpdateScrollbarLayer(kHorizontalScrollbar);
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+    if (!GetPage().GetSettings().GetVerticalHideScrollbars())
-+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
-     UpdateScrollbarLayer(kVerticalScrollbar);
-   }
- 
-   // Ensure existing LocalFrameView scrollbars are removed if the visual
-   // viewport scrollbars are now supplied, or created if the visual viewport no
 @@ -718,20 +749,31 @@ void VisualViewport::UpdateScrollbarLayer(ScrollbarOrientation orientation) {
              : cc::ScrollbarOrientation::kVertical;
      scrollbar_layer = cc::SolidColorScrollbarLayer::Create(

@@ -181,6 +181,13 @@ class VIZ_SERVICE_EXPORT GpuServiceImpl
                            EstablishGpuChannelCallback callback) override;
   void SetChannelClientPid(int32_t client_id,
                            base::ProcessId client_pid) override;
+#if BUILDFLAG(ARKWEB_OOP_GPU_PROCESS)
+  void GetSurfaceId(int32_t native_embed_id,
+                    GetSurfaceIdCallback callback) override;
+  void SetTransformHint(uint32_t rotation, uint32_t window_id) override;
+  void DestroyNativeWindow(uint32_t native_window_id) override;
+  void Discard(uint32_t native_window_id) override;
+#endif
   void SetChannelDiskCacheHandle(
       int32_t client_id,
       const gpu::GpuDiskCacheHandle& handle) override;

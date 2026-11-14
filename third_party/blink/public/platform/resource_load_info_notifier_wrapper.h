@@ -63,6 +63,9 @@ class BLINK_PLATFORM_EXPORT ResourceLoadInfoNotifierWrapper {
   void NotifyResourceLoadCompleted(
       const network::URLLoaderCompletionStatus& status);
   void NotifyResourceLoadCanceled(int net_error);
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+  void SetUsedSharedMemory() { used_shared_memory_ = true; }
+#endif
 
  private:
   SEQUENCE_CHECKER(sequence_checker_);

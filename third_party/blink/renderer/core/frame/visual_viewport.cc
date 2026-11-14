@@ -819,7 +819,13 @@ void VisualViewport::InitializeScrollbars() {
   scrollbar_delegate_vertical_ = nullptr;
   if (VisualViewportSuppliesScrollbars() &&
       !GetPage().GetSettings().GetHideScrollbars()) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+    if (!GetPage().GetSettings().GetHorizontalHideScrollbars())
+#endif
     UpdateScrollbarLayer(kHorizontalScrollbar);
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+    if (!GetPage().GetSettings().GetVerticalHideScrollbars())
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
     UpdateScrollbarLayer(kVerticalScrollbar);
   }
 

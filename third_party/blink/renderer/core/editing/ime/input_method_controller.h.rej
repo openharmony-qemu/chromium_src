@@ -30,17 +30,3 @@ diff a/third_party/blink/renderer/core/editing/ime/input_method_controller.h b/t
      kKeepSelection,
    };
  
-@@ -190,10 +194,13 @@ class CORE_EXPORT InputMethodController final
- 
-   Editor& GetEditor() const;
-   LocalFrame& GetFrame() const;
- 
-   String ComposingText() const;
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+  Member<ArkwebInputMethodControllerUtils> arkweb_input_method_controller_utils_;
-+#endif
-   void SelectComposition() const;
- 
-   EphemeralRange EphemeralRangeForOffsets(const PlainTextRange&) const;
- 
-   // Returns true if selection offsets were successfully set.

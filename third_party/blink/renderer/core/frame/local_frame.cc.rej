@@ -16,22 +16,6 @@ diff a/third_party/blink/renderer/core/frame/local_frame.cc b/third_party/blink/
  #include "services/network/public/cpp/features.h"
  #include "services/network/public/mojom/content_security_policy.mojom-blink.h"
  #include "services/network/public/mojom/source_location.mojom-blink.h"
-@@ -421,11 +432,15 @@ void LocalFrame::Init(Frame* opener,
-   CoreInitializer::GetInstance().InitLocalFrame(*this);
- 
-   GetInterfaceRegistry()->AddInterface(BindRepeating(
-       &LocalFrame::BindTextFragmentReceiver, WrapWeakPersistent(this)));
-   DCHECK(!mojo_handler_);
-+#if BUILDFLAG(IS_ARKWEB)
-+  mojo_handler_ = MakeGarbageCollected<ArkWebLocalFrameMojoHandlerExt>(*this);
-+#else
-   mojo_handler_ = MakeGarbageCollected<LocalFrameMojoHandler>(*this);
-+#endif
- 
-   SetOpenerDoNotNotify(opener);
-   loader_.Init(document_token, std::move(policy_container), storage_key,
-                document_ukm_source_id, creator_base_url);
- }
 @@ -534,10 +549,13 @@ void LocalFrame::Trace(Visitor* visitor) const {
    visitor->Trace(window_controls_overlay_changed_delegate_);
    visitor->Trace(image_downloader_impl_);
@@ -90,22 +74,6 @@ diff a/third_party/blink/renderer/core/frame/local_frame.cc b/third_party/blink/
    if (!document)
      return;
  
-@@ -1721,10 +1755,15 @@ void LocalFrame::SetZoomFactors(float layout_zoom_factor,
-       return;
-   }
- 
-   bool layout_zoom_changed = (layout_zoom_factor != layout_zoom_factor_);
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+  LocalFrameUtil::SetLayoutAndTextZoomFactorsExt(
-+      this, layout_zoom_factor, text_zoom_factor, layout_zoom_changed, page);
-+#endif
-+
-   layout_zoom_factor_ = layout_zoom_factor;
-   text_zoom_factor_ = text_zoom_factor;
-   css_zoom_factor_ = css_zoom_factor;
- 
-   if (!GetDocument()->StandardizedBrowserZoomEnabled()) {
 @@ -1737,10 +1776,14 @@ void LocalFrame::SetZoomFactors(float layout_zoom_factor,
                                            text_zoom_factor_, css_zoom_factor_);
        } else {

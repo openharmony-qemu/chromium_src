@@ -86,6 +86,26 @@ mojom::blink::FullscreenOptionsPtr ToMojoOptions(
   fullscreen_options->prefers_status_bar =
       request_type & FullscreenRequestType::kForXrArWithCamera;
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  fullscreen_options->is_custom_media_player =
+      request_type & FullscreenRequestType::kForCustomMediaPlayer;
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  fullscreen_options->is_custom_media_player =
+      request_type & FullscreenRequestType::kForCustomMediaPlayer;
+#endif  // BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+
+#if BUILDFLAG(ARKWEB_FULLSCREEN)
+  if (video_natural_size.has_value()) {
+    fullscreen_options->video_natural_size = video_natural_size.value();
+  }
+#endif  // BUILDFLAG(ARKWEB_FULLSCREEN)
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+   fullscreen_options->overlay_fullscreen = overlay_fullscreen;
+#endif // ARKWEB_VIDEO_ASSISTANT
+
   return fullscreen_options;
 }
 
@@ -340,7 +360,10 @@ void FullscreenController::FullscreenElementChanged(
 
   if (new_element) {
     DCHECK(Fullscreen::IsFullscreenElement(*new_element));
-
+#if BUILDFLAG(ARKWEB_FULLSCREEN)
+    LOG(WARNING) << "OhMedia::FullscreenElementChanged new_element = "
+                 << new_element->localName();
+#endif // BUILDFLAG(ARKWEB_FULLSCREEN)
     if (auto* video_element = DynamicTo<HTMLVideoElement>(*new_element)) {
       video_element->DidEnterFullscreen();
     }

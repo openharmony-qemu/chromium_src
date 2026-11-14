@@ -17,20 +17,6 @@ diff a/third_party/blink/renderer/core/frame/local_frame_client_impl.cc b/third_
    }
  
    // |initiator_frame_token| and |initiator_navigation_state_keep_alive_handle|
-@@ -670,10 +689,13 @@ void LocalFrameClientImpl::BeginNavigation(
-   navigation_info->actual_navigation_start = actual_navigation_start;
-   navigation_info->initiator_frame_token =
-       base::OptionalFromPtr(initiator_frame_token);
-   navigation_info->initiator_navigation_state_keep_alive_handle =
-       std::move(initiator_navigation_state_keep_alive_handle);
-+#if BUILDFLAG(ARKWEB_EXT_RECEIVE_RESPONSE)
-+  navigation_info->is_triggered_by_js = is_triggered_by_js;
-+#endif
-   LocalFrame* origin_frame =
-       origin_window ? origin_window->GetFrame() : nullptr;
-   if (origin_frame) {
-     // Many navigation paths do not pass an |initiator_frame_token|, so we need
-     // to compute it here.
 @@ -1267,6 +1304,21 @@ void LocalFrameClientImpl::BindDevToolsAgent(
  
  bool LocalFrameClientImpl::IsDomStorageDisabled() const {

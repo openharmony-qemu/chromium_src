@@ -264,7 +264,9 @@ class CORE_EXPORT HTMLFormElement final : public HTMLElement {
   ListedElement::List listed_elements_for_autofill_;
   // Do not access image_elements_ directly. Use ImageElements() instead.
   HeapVector<Member<HTMLImageElement>> image_elements_;
-
+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE)
+  uint64_t unique_renderer_form_id_;
+#endif
   base::OnceClosure cancel_last_submission_;
 
   using McpToolCallbackResult =

@@ -175,7 +175,13 @@
 #include "third_party/blink/renderer/platform/wtf/uuid.h"
 #include "ui/display/screen_info.h"
 #include "v8/include/v8.h"
+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_AREA)
+#include "third_party/blink/renderer/core/frame/ark_web.h"
+#endif // ARKWEB_SCROLLBAR_AVOID_AREA
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "third_party/blink/renderer/core/frame/detect_simulated_click_risk_enhanced_impl.h"
+#endif // IS_ARKWEB
 namespace blink {
 
 namespace {

@@ -90,6 +90,9 @@
 #include "third_party/blink/renderer/platform/transforms/matrix_transform_operation.h"
 #include "third_party/blink/renderer/platform/transforms/perspective_transform_operation.h"
 #include "third_party/blink/renderer/platform/transforms/skew_transform_operation.h"
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/css/css_utils.h"
+#endif
 
 namespace blink {
 
@@ -4371,8 +4374,16 @@ CSSValueList* ComputedStyleUtils::ValueForGapDecorationRuleShorthand(
         return nullptr;
       }
 
+#if BUILDFLAG(IS_ARKWEB)
+      // revert pr 6576943
+      CSSValueList* gap_rule = CSSValueList::CreateSpaceSeparated();
+      gap_rule->Append(width_values->Item(i));
+      gap_rule->Append(style_values->Item(i));
+      gap_rule->Append(color_values->Item(i));
+#else
       CSSValueList* gap_rule = GetValueListForGapRule(
           width_values->Item(i), style_values->Item(i), color_values->Item(i));
+#endif
       result->Append(*gap_rule);
     }
   }

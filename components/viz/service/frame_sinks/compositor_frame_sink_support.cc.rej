@@ -110,21 +110,6 @@ diff a/components/viz/service/frame_sinks/compositor_frame_sink_support.cc b/com
  
    base::TimeTicks now_time = base::TimeTicks::Now();
    pending_received_frame_times_.emplace(
-@@ -763,10 +884,14 @@ SubmitResult CompositorFrameSinkSupport::MaybeSubmitCompositorFrame(
-   }
-   for (ui::LatencyInfo& latency : frame.metadata.latency_info) {
-     if (latency.latency_components().size() > 0) {
-       latency.AddLatencyNumberWithTimestamp(
-           ui::DISPLAY_COMPOSITOR_RECEIVED_FRAME_COMPONENT, now_time);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
-+                        std::to_string(latency.trace_id()), "step", "DISPLAY_COMPOSITOR_RECEIVED_FRAME_COMPONENT");
-+#endif
-     }
-   }
- 
-   base::ScopedClosureRunner frame_rejected_callback(
-       base::BindOnce(&CompositorFrameSinkSupport::DidRejectCompositorFrame,
 @@ -992,15 +1129,23 @@ SubmitResult CompositorFrameSinkSupport::MaybeSubmitCompositorFrame(
      case Surface::QueueFrameResult::ACCEPTED_ACTIVE:
        // Nothing to do here.

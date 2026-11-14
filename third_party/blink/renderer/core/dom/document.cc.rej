@@ -16,35 +16,6 @@ diff a/third_party/blink/renderer/core/dom/document.cc b/third_party/blink/rende
  namespace blink {
  
  namespace {
-@@ -3314,10 +3319,14 @@ void Document::Initialize() {
-   GetFrame()->DidAttachDocument();
-   lifecycle_.AdvanceTo(DocumentLifecycle::kStyleClean);
- 
-   if (View())
-     View()->DidAttachDocument();
-+
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  MakeGarbageCollected<DocumentUtils>()->DocumentInitializeUtils(fetcher_, base_url_);
-+#endif
- }
- 
- void Document::Shutdown() {
-   TRACE_EVENT_WITH_FLOW0("blink", "Document::shutdown", TRACE_ID_LOCAL(this),
-                          TRACE_EVENT_FLAG_FLOW_IN);
-@@ -4418,10 +4427,13 @@ bool Document::CheckCompletedInternal() {
-     if (!ShouldComplete())
-       return false;
-   }
- 
-   // OK, completed. Fire load completion events as needed.
-+#if BUILDFLAG(IS_ARKWEB)
-+  TRACE_EVENT1("blink", "Document::CheckCompletedInternal", "node_count", node_count_);
-+#endif
-   SetReadyState(kComplete);
-   const bool load_event_needed = LoadEventStillNeeded();
-   if (load_event_needed) {
-     ImplicitClose();
-   }
 @@ -4974,10 +4986,14 @@ void Document::SetURL(const KURL& url) {
  
    TRACE_EVENT_WITH_FLOW1("blink", "Document::SetURL", TRACE_ID_LOCAL(this),

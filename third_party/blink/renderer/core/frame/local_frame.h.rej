@@ -14,21 +14,6 @@ diff a/third_party/blink/renderer/core/frame/local_frame.h b/third_party/blink/r
  #include "base/time/time.h"
  #include "base/unguessable_token.h"
  #include "build/build_config.h"
-@@ -97,10 +101,14 @@
- #include "third_party/blink/renderer/platform/scheduler/public/frame_scheduler.h"
- #include "third_party/perfetto/include/perfetto/tracing/traced_value_forward.h"
- #include "ui/gfx/geometry/transform.h"
- #include "ui/gfx/image/image_skia.h"
- 
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/media/video_url_loader_manager.h"
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-+
- namespace base {
- class SingleThreadTaskRunner;
- }
- 
- namespace gfx {
 @@ -166,10 +174,13 @@ class WebInputEventAttribution;
  class WebPluginContainerImpl;
  class WebPrescientNetworking;

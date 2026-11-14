@@ -73,6 +73,9 @@ class WebElementCollection;
 class WebLocalFrame;
 class WebURL;
 struct WebDistillabilityFeatures;
+#if BUILDFLAG(ARKWEB_READER_MODE)
+struct WebDistillabilityMatchInfo;
+#endif
 
 using WebStyleSheetKey = WebString;
 
@@ -90,6 +93,15 @@ class BLINK_EXPORT WebDocument : public WebNode {
       cppgc::SourceLocation loc = BLINK_WEB_NODE_LOCATION_FROM_HERE)
       : WebNode(loc) {}
   WebDocument(const WebDocument& e) = default;
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  enum class StyleSheetType : int32_t {
+    kNormal,
+    kAdBlock,
+    kUserAdBlock,
+    kManualAdBlock
+  };
+#endif
 
   WebDocument& operator=(const WebDocument& e) {
     WebNode::Assign(e);

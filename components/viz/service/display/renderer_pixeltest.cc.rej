@@ -1,18 +1,4 @@
 diff a/components/viz/service/display/renderer_pixeltest.cc b/components/viz/service/display/renderer_pixeltest.cc	(rejected hunks)
-@@ -68,10 +68,13 @@
- #include "ui/gfx/geometry/rect_f.h"
- #include "ui/gfx/geometry/skia_conversions.h"
- #include "ui/gfx/geometry/transform_util.h"
- #include "ui/gfx/video_types.h"
- #include "ui/gl/gl_implementation.h"
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
-+#include "arkweb/chromium_ext/components/viz/service/display/renderer_pixeltest_ext.h"
-+#endif
- 
- namespace viz {
- namespace {
- const gfx::DisplayColorSpaces kRec601DisplayColorSpaces(
-     gfx::ColorSpace(gfx::ColorSpace::PrimaryID::SMPTE170M,
 @@ -2028,14 +2066,21 @@ TEST_P(IntersectingQuadPixelTest, TexturedQuads) {
        base::FilePath(FILE_PATH_LITERAL("intersecting_blue_green_squares.png")));
  }

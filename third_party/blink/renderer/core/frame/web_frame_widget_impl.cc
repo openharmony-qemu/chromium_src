@@ -35,6 +35,8 @@
 #include <optional>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/widget/widget_base_utils.h"
 #include "base/auto_reset.h"
 #include "base/containers/to_vector.h"
 #include "base/debug/crash_logging.h"

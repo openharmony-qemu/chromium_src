@@ -28,26 +28,3 @@ diff a/content/public/browser/content_browser_client.h b/content/public/browser/
    //   true  - The check was successfully performed without throwing a
    //           Java exception. |*ignore_navigation| is set to the
    //           result of the check in this case.
-@@ -3298,10 +3354,22 @@ class CONTENT_EXPORT ContentBrowserClient {
-   // swap, which used to fire those events at that timing.
-   virtual bool ShouldDispatchPagehideDuringCommit(
-       BrowserContext* browser_context,
-       const GURL& destination_url);
- 
-+#if BUILDFLAG(ARKWEB_USERAGENT)
-+  virtual std::string GetUAStringForHost(const std::string& host);
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  virtual void OnReportNewNavigationInfo(
-+      WebContents* web_contents,
-+      const net::WebNavigationInfo& navigation_info) {}
-+
-+  virtual bool ShouldReportNewNavigationInfo() { return false; }
-+#endif
-+
-   // Called when the tracing service is started.
-   virtual void OnTracingServiceStarted() {}
- 
-   // Called when the tracing service has stopped.
-   virtual void OnTracingServiceStopped() {}

@@ -124,6 +124,20 @@ class CONTENT_EXPORT DevToolsManagerDelegate {
   virtual scoped_refptr<DevToolsAgentHost>
   CreateNewTarget(const GURL& url, TargetType target_type, bool new_window);
 
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  // Async version of CreateNewTarget. Calls |callback| with (success, target_id).
+  // Note: This is only meaningful for ARKWEB builds.
+  // |browser_context| specifies the BrowserContext for the new target. If
+  // null, the delegate chooses a default context.
+  using CreateNewTargetCallback =
+      base::OnceCallback<void(bool success, const std::string& target_id)>;
+  virtual void CreateNewTargetAsync(const GURL& url,
+                                    TargetType target_type,
+                                    bool new_window,
+                                    BrowserContext* browser_context,
+                                    CreateNewTargetCallback callback) {}
+#endif
+
   // Returns the list of browser contexts exposed to browser automation. This
   // MUST include contexts previously created via CreateBrowserContext(), but
   // embedder may choose to omit some contexts that were not created via

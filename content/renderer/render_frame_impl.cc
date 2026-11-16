@@ -2904,6 +2904,16 @@ void RenderFrameImpl::CommitNavigation(
       .total_lifecycle_events_processing_time_on_commit =
       total_lifecycle_events_processing_time_on_commit;
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  navigation_params->custom_viewport_width = commit_params->custom_viewport_width;
+#endif
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  OnCommitNavigation(common_params->url, is_client_redirect,
+                     common_params->navigation_type, devtools_navigation_token,
+                     commit_params->navigation_delivery_type);
+#endif
+
   if (frame_->IsOutermostMainFrame() &&
       commit_params->isolated_app_policy.has_value()) {
     navigation_params->isolated_app_policy = base::ToVector(
@@ -4484,6 +4494,18 @@ void RenderFrameImpl::DidDispatchDOMContentLoadedEvent() {
   for (auto& observer : observers_) {
     observer.DidDispatchDOMContentLoadedEvent();
   }
+
+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
+  if (IsMainFrame()) {
+    LOG(WARNING) << "event_message: content load finished, routing_id: "
+                 <<  ", url: ***";
+  }
+#endif
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  if (IsMainFrame()) {
+    OnDidDispatchDOMContentLoadedEvent();
+  }
+#endif  // ARKWEB_LOGGER_REPORT
 
   // Check whether we have new encoding name.
   UpdateEncoding(frame_, frame_->View()->PageEncoding().Utf8());

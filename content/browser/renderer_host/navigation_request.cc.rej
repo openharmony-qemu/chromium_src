@@ -193,20 +193,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
          renderer_cancellation_listener,
      std::optional<std::u16string> embedder_shared_storage_context)
      : frame_tree_node_(frame_tree_node),
-@@ -1729,10 +1814,13 @@ NavigationRequest::NavigationRequest(
-       previous_page_ukm_source_id_(GetPageUkmSourceId(frame_tree_node_)),
-       cookie_observers_(std::make_unique<CookieAccessObservers>(
-           base::BindRepeating(&NavigationRequest::NotifyCookiesAccessed,
-                               base::Unretained(this)))),
-       is_pdf_(is_pdf),
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+      extra_headers_(extra_headers),
-+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
-       is_embedder_initiated_fenced_frame_navigation_(
-           is_embedder_initiated_fenced_frame_navigation),
-       fenced_frame_properties_(
-           is_embedder_initiated_fenced_frame_navigation
-               ? std::make_optional(FencedFrameProperties(common_params_->url))
 @@ -1741,10 +1829,11 @@ NavigationRequest::NavigationRequest(
        has_ad_auction_headers_attribute_(frame_tree_node->ad_auction_headers()),
        request_method_(common_params_->method),
@@ -268,53 +254,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
  
    if (!GetContentClient()->browser()->ShouldOverrideUrlLoading(
            frame_tree_node_->frame_tree_node_id(),
-@@ -5257,19 +5439,46 @@ void NavigationRequest::OnRequestFailedInternal(
-   // net_error is a certificate error.
-   EnterChildTraceEvent("OnRequestFailed", this, "error", status.error_code);
-   SetState(WILL_FAIL_REQUEST);
-   processing_navigation_throttle_ = false;
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+  if (common_params_ && begin_params_) {
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+    if (base::FeatureList::IsEnabled(features::kExtraHeaderOptEnable)) {
-+      common_params_->headers = GetCompleteHeaders();
-+    } else {
-+      common_params_->headers = begin_params_->headers;
-+    }
-+#else
-+    common_params_->headers = begin_params_->headers;
-+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  }
-+#endif // BUILDFLAG(ARKWEB_NETWORK_BASE)
-+
-   // Ensure the pending entry also gets discarded if it has no other active
-   // requests.
-   pending_entry_ref_.reset();
- 
-   net_error_ = static_cast<net::Error>(status.error_code);
-   extended_error_code_ = status.extended_error_code;
-   resolve_error_info_ = status.resolve_error_info;
-   navigation_handle_timing_.request_failed_time = base::TimeTicks::Now();
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  if (nav_request_utils_) {
-+    network::URLLoaderCompletionStatus temp_status = status;
-+    if (!temp_status.navigation_info.has_value() && response_head_ &&
-+        response_head_->status.has_value() &&
-+        response_head_->status->navigation_info.has_value()) {
-+      temp_status.navigation_info =
-+          response_head_->status->navigation_info.value();
-+    }
-+    nav_request_utils_->PopulateNavigationInfo(temp_status);
-+  }
-+#endif
-+
-   if (MaybeCancelFailedNavigation())
-     return;
- 
-   // Only notify the NavigationHandleTiming update if the navigation will commit
-   // an error page (instead of getting ignored and deleted above).
 @@ -5429,10 +5658,28 @@ NavigationRequest::ComputeErrorPageProcess() {
    // By policy we can isolate all error pages from both the current and
    // destination processes.

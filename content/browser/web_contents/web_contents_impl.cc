@@ -4739,6 +4739,13 @@ void WebContentsImpl::Init(const WebContents::CreateParams& params,
   DateTimeChooser::CreateDateTimeChooser(this);
 #endif
 
+#if BUILDFLAG(ARKWEB_CSS_INPUT_TIME)
+  DateTimeChooserOHOS::CreateForWebContents(this);
+#endif  // #if BUILDFLAG(ARKWEB_CSS_INPUT_TIME)
+#if BUILDFLAG(ARKWEB_AI)
+  EchoAIManagerOHOS::CreateForWebContents(this);
+#endif  // #if BUILDFLAG(ARKWEB_AI)
+
   SchedulerLoopQuarantineWebContentsObserver::MaybeCreateForWebContents(this);
   RedirectChainDetector::MaybeCreateForWebContents(this);
   BtmWebContentsObserver::MaybeCreateForWebContents(this);
@@ -5647,6 +5654,30 @@ void WebContentsImpl::SetPrimaryMainFrameViewVisibility(Visibility visibility) {
 
   SetVisibilityForChildViews(view_is_visible);
 }
+
+#if BUILDFLAG(ARKWEB_OFFLINE_WEB_EVICT_BACK_BUFFERS)
+void WebContentsImpl::EvictFrameBackBuffersWhenNWebWasHidden() {
+  implUtils_->EvictFrameBackBuffersWhenNWebWasHidden();
+}
+
+void WebContentsImpl::SetIsOfflineWebComponent() {
+  implUtils_->SetIsOfflineWebComponent();
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+void WebContentsImpl::DiscardCompositingResources() {
+  implUtils_->DiscardCompositingResources();
+}
+
+bool WebContentsImpl::IsWebContentsFocused() const {
+  return implUtils_ && implUtils_->IsWebContentsFocused();
+}
+
+bool WebContentsImpl::IsSingleScreen() const {
+  return implUtils_ && implUtils_->IsSingleScreen();
+}
+#endif
 
 #if BUILDFLAG(IS_ANDROID)
 void WebContentsImpl::UpdateUserGestureCarryoverInfo() {

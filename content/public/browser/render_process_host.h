@@ -965,6 +965,10 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
       RenderProcessCountMode mode =
           RenderProcessCountMode::kIncludePrerenderOnlyOrEmptyProcess);
 
+#if BUILDFLAG(ARKWEB_I18N)
+  static void OnLocaleChangedToRenderer(const std::string& update_locale);
+#endif
+
   // Allows tests to override host interface binding behavior. Any interface
   // binding request which would normally pass through the RPH's internal
   // IOThreadHostImpl::BindHostReceiver() will pass through |callback| first if
@@ -974,6 +978,28 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
                                    mojo::GenericPendingReceiver* receiver)>;
   static void InterceptBindHostReceiverForTesting(
       BindHostReceiverInterceptor callback);
+
+#if BUILDFLAG(IS_ARKWEB)
+  static void SetRenderProcessMode(RenderProcessMode mode);
+  static RenderProcessMode render_process_mode();
+
+  enum class RenderType {
+    kExtension = 0,
+    kPdf = 1,
+    kWebUI = 2,
+  };
+
+  std::map<RenderType, unsigned> special_render_numbers_ {
+    {RenderType::kExtension, 0},
+    {RenderType::kPdf, 0},
+    {RenderType::kWebUI, 0},
+  };
+#endif
+
+#if BUILDFLAG(ARKWEB_NETWORK_DFX) && BUILDFLAG(ARKWEB_NWEB_EX)
+  virtual base::TimeTicks GetChildProcessStartTime() const = 0;
+#endif
+
 };
 
 }  // namespace content

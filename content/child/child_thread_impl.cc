@@ -109,10 +109,22 @@
 
 #include "base/time/time.h"
 #endif
+
 // Function provided by libclang_rt.profile-*.a, declared and documented at:
 // https://github.com/llvm/llvm-project/blob/master/compiler-rt/lib/profile/InstrProfiling.h
 extern "C" void __llvm_profile_set_file_object(FILE* File, int EnableMerge);
 #endif
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+#include "third_party/blink/public/web/web_view.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+#if defined(OS_OHOS)
+#include "arkweb/chromium_ext/content/common/hicollie_freeze_reporter/hicollie_freeze_reporter.h"
+#endif  //  defined(OS_OHOS)
+#include "arkweb/chromium_ext/content/browser/dfx/appfreeze_monitor_render_impl.h"
+#endif  //  BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
 
 namespace content {
 namespace {

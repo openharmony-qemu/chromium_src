@@ -1,16 +1,4 @@
 diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected hunks)
-@@ -101,10 +107,11 @@
- #include "services/network/public/cpp/header_util.h"
- #include "services/network/public/cpp/ip_address_space_util.h"
- #include "services/network/public/cpp/loading_params.h"
- #include "services/network/public/cpp/net_adapters.h"
- #include "services/network/public/cpp/network_switches.h"
-+#include "services/network/public/cpp/orb/orb_api.h"
- #include "services/network/public/cpp/parsed_headers.h"
- #include "services/network/public/cpp/resource_request.h"
- #include "services/network/public/cpp/sri_message_signatures.h"
- #include "services/network/public/mojom/client_security_state.mojom-forward.h"
- #include "services/network/public/mojom/client_security_state.mojom.h"
 @@ -355,11 +378,18 @@ URLLoader::URLLoader(
          url_loader_network_observer,
      ObserverWrapper<mojom::DevToolsObserver> devtools_observer,

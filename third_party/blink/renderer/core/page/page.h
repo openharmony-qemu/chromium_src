@@ -81,6 +81,7 @@ class ContextMenuController;
 class Document;
 class DragCaret;
 class DragController;
+class DragControllerExt;
 class FocusController;
 class Frame;
 class LinkHighlight;
@@ -118,6 +119,7 @@ class CORE_EXPORT Page final : public GarbageCollected<Page>,
                                public SettingsDelegate,
                                public PageScheduler::Delegate {
   friend class Settings;
+  friend class PageUtils;
 
  public:
   // Any pages not owned by a web view should be created using this method.

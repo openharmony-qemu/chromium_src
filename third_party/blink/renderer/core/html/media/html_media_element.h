@@ -144,6 +144,7 @@ class CORE_EXPORT HTMLMediaElement
   };
 
   bool IsMediaElement() const override { return true; }
+  friend class HTMLMediaElementUtils;
 
   static MIMETypeRegistry::SupportsType GetSupportsType(const ContentType&);
 

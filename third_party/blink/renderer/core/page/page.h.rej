@@ -24,18 +24,6 @@ diff a/third_party/blink/renderer/core/page/page.h b/third_party/blink/renderer/
  #endif
  
  typedef uint64_t LinkHash;
-@@ -125,10 +126,11 @@ typedef uint64_t LinkHash;
- // Note that frames can be local or remote to this process.
- class CORE_EXPORT Page final : public GarbageCollected<Page>,
-                                public SettingsDelegate,
-                                public PageScheduler::Delegate {
-   friend class Settings;
-+  friend class PageUtils;
- 
-  public:
-   // Any pages not owned by a web view should be created using this method.
-   static Page* CreateNonOrdinary(
-       ChromeClient& chrome_client,
 @@ -612,10 +613,14 @@ class CORE_EXPORT Page final : public GarbageCollected<Page>,
      suspend_capture_observer_ = suspend_capture_observer;
    }

@@ -241,23 +241,6 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
  
    if ((options_ & mojom::kURLLoadOptionSniffMimeType)) {
      if (ShouldSniffContent(url_request_->url(), *response_)) {
-@@ -1920,10 +2091,16 @@ void URLLoader::CancelRequestIfNonceMatchesAndUrlNotExempted(
-     }
-   }
- }
- 
- void URLLoader::NotifyCompleted(int error_code) {
-+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
-+  if (url_request_->isolation_info().request_type() ==
-+                        net::IsolationInfo::RequestType::kMainFrame) {
-+    ReportMainResourceMetrics(url_request_.get(), error_code);
-+  }
-+#endif // BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
-   // Ensure sending the final upload progress message here, since
-   // OnResponseCompleted can be called without OnResponseStarted on cancellation
-   // or error cases.
-   if (upload_progress_tracker_) {
-     upload_progress_tracker_->OnUploadCompleted();
 @@ -1989,28 +2166,56 @@ void URLLoader::NotifyCompleted(int error_code) {
        DCHECK(cors_error_status_.has_value());
        status.error_code = net::ERR_FAILED;

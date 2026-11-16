@@ -2859,6 +2859,13 @@ bool PaintLayerScrollableArea::UsesCompositedScrolling() const {
 }
 
 bool PaintLayerScrollableArea::VisualViewportSuppliesScrollbars() const {
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  if (auto* layout_view = DynamicTo<LayoutView>(GetLayoutBox())) {
+    if (!base::FeatureList::IsEnabled(::features::kOverlayVisualScrollbar)) {
+      return false;
+    }
+  }
+#endif  // ARKWEB_SCROLLBAR
   LocalFrame* frame = GetLayoutBox()->GetFrame();
   if (!frame || !frame->GetSettings())
     return false;

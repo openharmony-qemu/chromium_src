@@ -48,6 +48,11 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkServiceNetworkDelegate
 
   ~NetworkServiceNetworkDelegate() override;
 
+  virtual NetworkServiceNetworkDelegateExt*
+  AsNetworkServiceNetworkDelegateExt() {
+    return nullptr;
+  }
+
   void set_enable_referrers(bool enable_referrers) {
     enable_referrers_ = enable_referrers;
   }

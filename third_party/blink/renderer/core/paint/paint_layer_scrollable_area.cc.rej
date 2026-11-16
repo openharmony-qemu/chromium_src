@@ -52,21 +52,3 @@ diff a/third_party/blink/renderer/core/paint/paint_layer_scrollable_area.cc b/th
  int PaintLayerScrollableArea::HorizontalScrollbarStart() const {
    int x = GetLayoutBox()->BorderLeft().ToInt();
    if (GetLayoutBox()->ShouldPlaceBlockDirectionScrollbarOnLogicalLeft()) {
-@@ -2761,10 +2814,17 @@ bool PaintLayerScrollableArea::UsesCompositedScrolling() const {
-          paint_artifact_compositor->UsesCompositedScrolling(
-              *properties->Scroll());
- }
- 
- bool PaintLayerScrollableArea::VisualViewportSuppliesScrollbars() const {
-+#if BUILDFLAG(ARKWEB_SCROLLBAR)
-+  if (auto* layout_view = DynamicTo<LayoutView>(GetLayoutBox())) {
-+    if (!base::FeatureList::IsEnabled(::features::kOverlayVisualScrollbar)) {
-+      return false;
-+    }
-+  }
-+#endif  // ARKWEB_SCROLLBAR
-   LocalFrame* frame = GetLayoutBox()->GetFrame();
-   if (!frame || !frame->GetSettings())
-     return false;
- 
-   // On desktop, we always use the layout viewport's scrollbars.

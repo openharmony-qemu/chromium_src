@@ -132,6 +132,17 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
       public media::DemuxerManager::Client,
       public WebSurfaceLayerBridgeObserver {
  public:
+  friend class WebMediaPlayerImplExt;
+  friend class WebMediaPlayerImplUtils;
+
+  virtual blink::WebMediaPlayerImplExt* AsWebMediaPlayerImplExt() {
+    return nullptr;
+  }
+  virtual base::WeakPtr<WebMediaPlayerImplExt> WebMediaPlayerImplExtWeakThis() {
+    return nullptr;
+  }
+  std::unique_ptr<WebMediaPlayerImplUtils> webMediaPlayerImplUtils_;
+
   // Constructs a WebMediaPlayer implementation using Chromium's media stack.
   // |delegate| and |renderer_factory_selector| must not be null.
   WebMediaPlayerImpl(

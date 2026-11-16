@@ -357,6 +357,24 @@ void Compositor::SetLayerTreeFrameSink(
     mojo::AssociatedRemote<viz::mojom::DisplayPrivate> display_private) {
   layer_tree_frame_sink_requested_ = false;
   display_private_ = std::move(display_private);
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+  compositor_utils_->SetDrawMode(compositor_utils_->drawMode_);
+#endif
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  compositor_utils_->SetNativeInnerWeb(compositor_utils_->isInnerWeb_);
+#endif
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+  compositor_utils_->SetBypassVsyncCondition(compositor_utils_->condition_);
+#endif
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  compositor_utils_->SetAsyncStackId(compositor_utils_->stackId_);
+#endif
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  if (base::ohos::IsDelegatedCompositingEnabledOhos()) {
+    compositor_utils_->UpdateFocusAndScreenStatus(
+        compositor_utils_->is_focused_, compositor_utils_->is_single_screen_);
+  }
+#endif
   host_->SetLayerTreeFrameSink(std::move(layer_tree_frame_sink));
   // Display properties are reset when the output surface is lost, so update it
   // to match the Compositor's.

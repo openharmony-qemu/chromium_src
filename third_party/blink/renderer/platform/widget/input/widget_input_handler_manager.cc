@@ -506,6 +506,9 @@ void WidgetInputHandlerManager::WillShutdown() {
   if (synchronous_compositor_registry_)
     synchronous_compositor_registry_->DestroyProxy();
 #endif
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  manager_utils_->DestroyProxy();
+#endif
   input_handler_proxy_.reset();
   dropped_event_counts_timer_.reset();
 }

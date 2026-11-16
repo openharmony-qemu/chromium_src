@@ -1554,7 +1554,7 @@ void WidgetBase::UpdateCompositionInfo(bool immediate_request) {
 }
 
 void WidgetBase::ForceTextInputStateUpdate() {
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_INPUT_EVENTS)
   base::WeakPtr<WidgetBase> weak_this = weak_ptr_factory_.GetWeakPtr();
   UpdateSelectionBounds();
   if (!weak_this) {
@@ -1863,11 +1863,14 @@ void WidgetBase::OnImeEventGuardFinish(ImeEventGuard* guard) {
     return;
   ime_event_guard_ = nullptr;
 
+#if BUILDFLAG(ARKWEB_MENU)
+  is_need_change_cursor_ = true;
+#endif
   // While handling an ime event, text input state and selection bounds updates
   // are ignored. These must explicitly be updated once finished handling the
   // ime event.
   UpdateSelectionBounds();
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ARKWEB)
   if (!guard->IsValid()) {
     return;
   }

@@ -1309,6 +1309,7 @@ void WidgetBase::UpdateTextInputStateInternal(bool show_virtual_keyboard,
       ui::mojom::VirtualKeyboardVisibilityRequest::NONE;
   std::optional<gfx::Rect> control_bounds;
   std::optional<gfx::Rect> selection_bounds;
+  HashMap<String, String> input_atrributes;
   if (frame_widget) {
     new_info = frame_widget->TextInputInfo();
     if (!weak_this) {

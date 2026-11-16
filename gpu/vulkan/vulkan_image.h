@@ -62,6 +62,7 @@ class COMPONENT_EXPORT(VULKAN) VulkanImage {
       VkImageTiling image_tiling = VK_IMAGE_TILING_OPTIMAL);
 
   static std::unique_ptr<VulkanImage> CreateFromGpuMemoryBufferHandle(
+      scoped_refptr<gfx::NativePixmap> pixmap,
       VulkanDeviceQueue* device_queue,
       gfx::GpuMemoryBufferHandle gmb_handle,
       const gfx::Size& size,

@@ -1,16 +1,4 @@
 diff a/gpu/vulkan/vulkan_image.h b/gpu/vulkan/vulkan_image.h	(rejected hunks)
-@@ -63,10 +64,11 @@ class COMPONENT_EXPORT(VULKAN) VulkanImage {
-       VkImageTiling image_tiling = VK_IMAGE_TILING_OPTIMAL,
-       const void* extra_image_create_info = nullptr,
-       const void* extra_memory_allocation_info = nullptr);
- 
-   static std::unique_ptr<VulkanImage> CreateFromGpuMemoryBufferHandle(
-+      scoped_refptr<gfx::NativePixmap> pixmap,
-       VulkanDeviceQueue* device_queue,
-       gfx::GpuMemoryBufferHandle gmb_handle,
-       const gfx::Size& size,
-       VkFormat format,
-       VkImageUsageFlags usage,
 @@ -187,20 +189,21 @@ class COMPONENT_EXPORT(VULKAN) VulkanImage {
                                      VkImageCreateFlags flags,
                                      VkImageTiling image_tiling,

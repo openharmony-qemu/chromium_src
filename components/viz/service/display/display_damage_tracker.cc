@@ -231,7 +231,9 @@ bool DisplayDamageTracker::OnSurfaceDamaged(
     if (display_damaged)
       surfaces_to_ack_on_next_draw_.push_back(surface_id);
   }
-
+  TRACE_EVENT2("viz", "DisplayDamageTracker::OnSurfaceDamaged",
+               "adisplay_damaged", display_damaged,
+               "surface_id ?= root_surface_id_", (surface_id == root_surface_id_));
   if (surface_id == root_surface_id_)
     UpdateRootFrameMissing();
 

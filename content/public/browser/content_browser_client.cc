@@ -1257,7 +1257,7 @@ base::DictValue ContentBrowserClient::GetNetLogConstants() {
   return base::DictValue();
 }
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_NETWORK_LOAD)
 bool ContentBrowserClient::ShouldOverrideUrlLoading(
     FrameTreeNodeId frame_tree_node_id,
     bool browser_initiated,

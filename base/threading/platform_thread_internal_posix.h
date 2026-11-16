@@ -53,7 +53,7 @@ int GetThreadNiceValue(PlatformThreadId id);
 
 bool SetThreadNiceFromType(PlatformThreadId thread_id, ThreadType thread_type);
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 void SetThreadTypeLinux(ProcessId process_id,
                         PlatformThreadId thread_id,
                         ThreadType thread_type);

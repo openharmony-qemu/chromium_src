@@ -1,17 +1,4 @@
 diff a/content/browser/scheduler/responsiveness/native_event_observer.cc b/content/browser/scheduler/responsiveness/native_event_observer.cc	(rejected hunks)
-@@ -13,11 +13,11 @@
- // Proceed with header includes in usual order.
- #include "content/browser/scheduler/responsiveness/native_event_observer.h"
- 
- #include "ui/events/platform/platform_event_source.h"
- 
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
- #include "ui/aura/env.h"
- #include "ui/events/event.h"
- #endif
- 
- #if BUILDFLAG(IS_WIN)
 @@ -37,11 +37,11 @@ NativeEventObserver::NativeEventObserver(
  
  NativeEventObserver::~NativeEventObserver() {

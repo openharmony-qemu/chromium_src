@@ -26,12 +26,14 @@
 #include "media/filters/hls_manifest_demuxer_engine.h"
 #include "media/filters/manifest_demuxer.h"
 #endif  // BUILDFLAG(ENABLE_HLS_DEMUXER)
-
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
+#include "arkweb/chromium_ext/media/base/ohos_media_player_demuxer.h"
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
 namespace media {
 
 namespace {
 
-#if BUILDFLAG(ENABLE_HLS_DEMUXER)
+#if BUILDFLAG(ENABLE_HLS_DEMUXER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
 
 // These values are persisted to logs. Entries should not be renumbered and
 // numeric values should never be reused.

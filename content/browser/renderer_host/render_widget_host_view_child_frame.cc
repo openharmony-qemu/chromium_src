@@ -471,7 +471,7 @@ gfx::Size RenderWidgetHostViewChildFrame::GetCompositorViewportPixelSize() {
   return gfx::ScaleToCeiledSize(initial_size_, GetDeviceScaleFactor());
 }
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
 bool RenderWidgetHostViewChildFrame::IsTouchSequencePotentiallyActiveOnViz() {
   RenderWidgetHostViewBase* root_view = GetRootView();
   if (!root_view) {

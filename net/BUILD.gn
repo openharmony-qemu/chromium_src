@@ -3436,6 +3436,20 @@ target(_test_target_type, "net_unittests") {
   } else if (optimize_for_size) {
     defines += [ "NET_DISABLE_ZSTD_COMPRESS" ]
   }
+  if (is_ohos) {
+    sources += [
+      "//arkweb/chromium_ext/net/cert/test_root_certs_ohos.cc",
+      "//net/tools/transport_security_state_generator/cert_util.cc",
+    ]
+    sources += arkweb_net_dns_unittest_sources
+    defines += [ "NET_UNITTESTS_OHOS_ENABLE" ]
+  }
+  if (defined(arkweb_ext_http_dns_fallback) && arkweb_ext_http_dns_fallback || is_ohos) {
+    ldflags += [
+      "-Wl,--wrap=OH_NetConn_GetDefaultNet",
+      "-Wl,--wrap=OH_NetConn_GetConnectionProperties",
+    ]
+  }
 
   fuzztests = [
     "CRLSetTest.ParseDoesNotCrash",

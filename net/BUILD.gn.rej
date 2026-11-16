@@ -47,31 +47,6 @@ diff a/net/BUILD.gn b/net/BUILD.gn	(rejected hunks)
  # list above) will instead use a remote server.
  use_remote_test_server =
      !enable_python_utils && (enable_websockets || (is_cronet_build && !is_ios))
-@@ -3148,10 +3227,24 @@ target(_test_target_type, "net_unittests") {
-   configs += [ "//build/config:precompiled_headers" ]
-   defines = []
-   if (disable_zstd_filter) {
-     defines += [ "NET_DISABLE_ZSTD" ]
-   }
-+  if (is_ohos) {
-+    sources += [
-+      "//arkweb/chromium_ext/net/cert/test_root_certs_ohos.cc",
-+      "//net/tools/transport_security_state_generator/cert_util.cc",
-+    ]
-+    sources += arkweb_net_dns_unittest_sources
-+    defines += [ "NET_UNITTESTS_OHOS_ENABLE" ]
-+  }
-+  if (defined(arkweb_ext_http_dns_fallback) && arkweb_ext_http_dns_fallback || is_ohos) {
-+    ldflags += [
-+      "-Wl,--wrap=OH_NetConn_GetDefaultNet",
-+      "-Wl,--wrap=OH_NetConn_GetConnectionProperties",
-+    ]
-+  }
- 
-   fuzztests = [
-     "HpackHeaderTableFuzzTest.CanCallMethodSequence",
-     "HttpNoVarySearchTest.AreEquivalentImplementationsMatch",
-     "PickleTest.FuzzRoundTrip",
 @@ -3199,10 +3292,27 @@ target(_test_target_type, "net_unittests") {
      "//third_party/zlib",
      "//url",

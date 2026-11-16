@@ -310,6 +310,16 @@ test("capture_unittests") {
     "//ui/gfx:test_support",
   ]
 
+  if (arkweb_unittests) {
+    import("//arkweb/chromium_ext/media/capture/video/ohos/arkweb_media_capture_video_ohos_ext.gni")
+
+    include_dirs = ohos_src_includes
+    deps += [ 
+      "//content/public/child",
+    ]
+    sources += arkweb_media_capture_video_ohos_unittests
+  }
+
   if (is_linux) {
     deps += [ "video/linux:unit_tests" ]
     data += [ "//media/test/data/one_frame_1280x720.mjpeg" ]

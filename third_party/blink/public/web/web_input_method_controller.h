@@ -8,9 +8,13 @@
 #include <vector>
 
 #include "third_party/blink/public/mojom/input/input_handler.mojom-forward.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/public/platform/web_text_input_info.h"
 #include "third_party/blink/public/web/web_range.h"
 #include "third_party/blink/public/web/web_widget.h"
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+#include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
+#endif
 #include "ui/base/ime/ime_text_span.h"
 
 namespace gfx {

@@ -14,13 +14,3 @@ diff a/third_party/blink/renderer/core/frame/web_frame_widget_impl.h b/third_par
    void Close(DetachReason detach_reason);
  
    // Returns the WebFrame that this widget is attached to. It will be a local
-@@ -1296,6 +1310,9 @@ class CORE_EXPORT WebFrameWidgetImpl
-   bool throttling_frame_rate_ = false;
- };
- 
- }  // namespace blink
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/frame/web_frame_widget_impl_ext.h"
-+#endif  // BUILDFLAG(IS_ARKWEB)
- #endif  // THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_WEB_FRAME_WIDGET_IMPL_H_

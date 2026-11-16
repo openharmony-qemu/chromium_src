@@ -944,6 +944,10 @@ class CORE_EXPORT HTMLMediaElement
   ReadyState ready_state_ = kHaveNothing;
   ReadyState ready_state_maximum_ = kHaveNothing;
 
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+  bool is_enabled_HTML_play_ = true;
+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
+
   SourceMetadata current_src_;
   KURL current_src_after_redirects_;
 

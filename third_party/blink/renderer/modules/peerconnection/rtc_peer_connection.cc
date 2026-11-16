@@ -193,6 +193,9 @@
 #include "third_party/webrtc/rtc_base/ssl_identity.h"
 #include "v8/include/v8-local-handle.h"
 #include "v8/include/v8-value.h"
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+#include "ohos_nweb/src/nweb_advanced_security.h"
+#endif
 
 namespace blink {
 

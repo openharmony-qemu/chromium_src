@@ -1,19 +1,4 @@
 diff a/third_party/blink/renderer/core/dom/document.h b/third_party/blink/renderer/core/dom/document.h	(rejected hunks)
-@@ -300,10 +304,14 @@ class DocumentMetadataServer;
- class FrameMetadataObserverRegistry;
- class InnerHtmlAgent;
- class InnerTextAgent;
- class RTCPeerConnectionController;
- 
-+#if BUILDFLAG(ARKWEB_CLIPBOARD)
-+class EditorCommand;
-+#endif  // ARKWEB_CLIPBOARD
-+
- template <typename EventType>
- class EventWithHitTestResults;
- 
- enum class CSSPropertyID;
- 
 @@ -3485,10 +3513,18 @@ class CORE_EXPORT Document : public ContainerNode,
    // in blink::Document.  It should be in a per-Frame class like
    // blink::LocalDOMWindow and blink::LocalFrame.

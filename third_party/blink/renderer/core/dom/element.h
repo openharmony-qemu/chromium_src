@@ -2238,6 +2238,12 @@ class CORE_EXPORT Element : public ContainerNode {
   void ClearSkeletonPseudo();
   PseudoElement& EnsureSkeletonPseudo();
 
+#if BUILDFLAG(ARKWEB_AI)
+  bool hasArkWebShadowRoot() const {
+    return AuthorShadowRoot() != nullptr;
+  };
+#endif
+
  protected:
   // Returns true if this element is a native password field or has been
   // identified as a custom password field via CSS or JS heuristics.

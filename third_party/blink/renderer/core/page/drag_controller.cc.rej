@@ -26,23 +26,6 @@ diff a/third_party/blink/renderer/core/page/drag_controller.cc b/third_party/bli
  #endif
  
  #if DCHECK_IS_ON()
-@@ -152,11 +158,15 @@ DragController::DragController(Page* page)
-       document_under_mouse_(nullptr),
-       drag_initiator_(nullptr),
-       file_input_element_under_mouse_(nullptr),
-       document_is_handling_drag_(false),
-       drag_destination_action_(kDragDestinationActionNone),
--      did_initiate_drag_(false) {}
-+      did_initiate_drag_(false) {
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  utils_ = MakeGarbageCollected<DragControllerUtils>(this);
-+#endif
-+}
- 
- static DocumentFragment* DocumentFragmentFromDragData(
-     DragData* drag_data,
-     LocalFrame* frame,
-     Range* context,
 @@ -1063,11 +1081,13 @@ bool DragController::PopulateDragDataTransfer(LocalFrame* src,
    SetExecutionContext(src->DomWindow());
  

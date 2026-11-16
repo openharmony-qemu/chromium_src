@@ -3607,11 +3607,21 @@ void HTMLMediaElement::setMuted(bool muted) {
 
   PseudoStateChanged(CSSSelector::kPseudoMuted);
 
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  if (HasAudio()) {
+    html_media_element_utils_.MutedChangedOverlay(muted_);
+  }
+#endif
+
   ScheduleNamedEvent(event_type_names::kVolumechange);
 
   // If it is unmute and AutoplayPolicy doesn't want the playback to continue,
   // pause the playback.
-  if (EffectiveMediaVolume() && !autoplay_policy_->RequestAutoplayUnmute())
+  if (EffectiveMediaVolume() && !autoplay_policy_->RequestAutoplayUnmute()
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+     && !IsCustomMediaPlayerEnabled()
+#endif // ARKWEB_VIDEO_ASSISTANT
+  )
     pause();
 
   // If playback was not paused by the autoplay policy and got unmuted, the

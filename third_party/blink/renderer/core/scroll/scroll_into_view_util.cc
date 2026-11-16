@@ -819,7 +819,12 @@ ScrollOffset GetScrollOffsetToExpose(
     const PhysicalRect& local_expose_rect,
     const PhysicalBoxStrut& expose_scroll_margin,
     const mojom::blink::ScrollAlignment& align_x,
-    const mojom::blink::ScrollAlignment& align_y) {
+    const mojom::blink::ScrollAlignment& align_y
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+    ,
+    const int32_t scroll_offset_limit
+#endif
+) {
   // Represent the rect in the container's scroll-origin coordinate.
   PhysicalRect expose_rect_no_margin = local_expose_rect;
   expose_rect_no_margin.Move(scroll_area.LocalToScrollOriginOffset());

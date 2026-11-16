@@ -11,17 +11,3 @@ diff a/third_party/blink/renderer/modules/peerconnection/rtc_peer_connection.cc 
  #include "base/feature_list.h"
  #include "base/lazy_instance.h"
  #include "base/memory/ptr_util.h"
-@@ -141,10 +142,13 @@
- #include "third_party/webrtc/api/dtls_transport_interface.h"
- #include "third_party/webrtc/api/jsep.h"
- #include "third_party/webrtc/api/peer_connection_interface.h"
- #include "third_party/webrtc/api/priority.h"
- #include "third_party/webrtc/rtc_base/ssl_identity.h"
-+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
-+#include "ohos_nweb/src/nweb_advanced_security.h"
-+#endif
- 
- namespace blink {
- 
- namespace {
- 

@@ -34,6 +34,9 @@
 #include <string_view>
 #include <utility>
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/auto_reset.h"
 #include "base/feature_list.h"
 #include "base/logging.h"

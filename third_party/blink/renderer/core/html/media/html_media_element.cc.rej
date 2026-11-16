@@ -47,33 +47,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
    LocalFrame* frame = document.GetFrame();
    if (frame) {
      remote_playback_client_ =
-@@ -3200,15 +3371,25 @@ void HTMLMediaElement::setMuted(bool muted) {
-   if (muted_ == muted)
-     return;
- 
-   muted_ = muted;
- 
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  if (HasAudio()) {
-+    html_media_element_utils_.MutedChangedOverlay(muted_);
-+  }
-+#endif
-+
-   ScheduleNamedEvent(event_type_names::kVolumechange);
- 
-   // If it is unmute and AutoplayPolicy doesn't want the playback to continue,
-   // pause the playback.
--  if (EffectiveMediaVolume() && !autoplay_policy_->RequestAutoplayUnmute())
-+  if (EffectiveMediaVolume() && !autoplay_policy_->RequestAutoplayUnmute()
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+     && !IsCustomMediaPlayerEnabled()
-+#endif // ARKWEB_VIDEO_ASSISTANT
-+  )
-     pause();
- 
-   // If playback was not paused by the autoplay policy and got unmuted, the
-   // element is marked as being allowed to play unmuted.
-   if (EffectiveMediaVolume() && PotentiallyPlaying())
 @@ -3994,18 +4197,61 @@ void HTMLMediaElement::UpdatePlayState(
             << ", isPlaying = " << base::ToString(is_playing);
  

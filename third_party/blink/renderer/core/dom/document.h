@@ -291,6 +291,10 @@ class WebMouseEvent;
 class WorkletAnimationController;
 class V8VisibilityState;
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+class EditorCommand;
+#endif  // ARKWEB_CLIPBOARD
+
 template <typename EventType>
 class EventWithHitTestResults;
 

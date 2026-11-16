@@ -1522,4 +1522,7 @@ class CORE_EXPORT WebFrameWidgetImpl
 
 }  // namespace blink
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/frame/web_frame_widget_impl_ext.h"
+#endif  // BUILDFLAG(IS_ARKWEB)
 #endif  // THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_WEB_FRAME_WIDGET_IMPL_H_

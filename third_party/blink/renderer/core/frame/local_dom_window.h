@@ -101,6 +101,12 @@ class V8FrameRequestCallback;
 struct WebPictureInPictureWindowOptions;
 class WindowAgent;
 
+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_AREA)
+class ArkWeb;
+#endif // ARKWEB_SCROLLBAR_AVOID_AREA
+#if BUILDFLAG(IS_ARKWEB)
+class DetectSimulatedClickRiskEnhancedImpl;
+#endif // IS_ARKWEB
 namespace scheduler {
 class TaskAttributionInfo;
 }

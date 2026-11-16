@@ -171,7 +171,11 @@ DragController::DragController(Page* page)
       file_input_element_under_mouse_(nullptr),
       document_is_handling_drag_(false),
       drag_destination_action_(kDragDestinationActionNone),
-      did_initiate_drag_(false) {}
+      did_initiate_drag_(false) {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  utils_ = MakeGarbageCollected<DragControllerUtils>(this);
+#endif
+}
 
 namespace {
 

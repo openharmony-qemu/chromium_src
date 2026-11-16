@@ -212,6 +212,10 @@ void TouchSelectionController::HandleTapEvent(const gfx::PointF& location,
 void TouchSelectionController::HandleLongPressEvent(
     base::TimeTicks event_time,
     const gfx::PointF& location) {
+#if BUILDFLAG(ARKWEB_VIBRATE)
+  if (auto* ext = AsTouchSelectionControllerExt())
+    ext->SetLongPressEvent(true);
+#endif  // BUILDFLAG(ARKWEB_VIBRATE)
   longpress_drag_selector_.OnLongPressEvent(event_time, location);
   response_pending_input_event_ = InputEventType::kLongPress;
   drag_selector_initiating_gesture_ = DragSelectorInitiatingGesture::kLongPress;
@@ -407,7 +411,10 @@ bool TouchSelectionController::WillHandleTouchEventImpl(
       longpress_drag_selector_.WillHandleTouchEvent(event)) {
     return true;
   }
-
+#if BUILDFLAG(ARKWEB_AI)
+  if (auto* ext = AsTouchSelectionControllerExt())
+    ext->SetTouchNumsForHandle(event);
+#endif
   if (active_status_ == ActiveStatus::kInsertionActive) {
     DCHECK(insertion_handle_);
     return insertion_handle_->WillHandleTouchEvent(event);

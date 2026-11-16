@@ -98,37 +98,6 @@ diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/tou
         start_orientation_ == TouchHandleOrientation::RIGHT) &&
        (end_orientation_ == TouchHandleOrientation::RIGHT ||
         end_orientation_ == TouchHandleOrientation::LEFT)) {
-@@ -195,10 +242,14 @@ void TouchSelectionController::HandleTapEvent(const gfx::PointF& location,
- }
- 
- void TouchSelectionController::HandleLongPressEvent(
-     base::TimeTicks event_time,
-     const gfx::PointF& location) {
-+#if BUILDFLAG(ARKWEB_VIBRATE)
-+  if (auto* ext = AsTouchSelectionControllerExt())
-+    ext->SetLongPressEvent(true);
-+#endif  // BUILDFLAG(ARKWEB_VIBRATE)
-   longpress_drag_selector_.OnLongPressEvent(event_time, location);
-   response_pending_input_event_ = LONG_PRESS;
-   drag_selector_initiating_gesture_ = DragSelectorInitiatingGesture::kLongPress;
- }
- 
-@@ -372,11 +423,14 @@ bool TouchSelectionController::WillHandleTouchEventImpl(
-   show_touch_handles_ = true;
-   if (config_.enable_longpress_drag_selection &&
-       longpress_drag_selector_.WillHandleTouchEvent(event)) {
-     return true;
-   }
--
-+#if BUILDFLAG(ARKWEB_AI)
-+  if (auto* ext = AsTouchSelectionControllerExt())
-+    ext->SetTouchNumsForHandle(event);
-+#endif
-   if (active_status_ == INSERTION_ACTIVE) {
-     DCHECK(insertion_handle_);
-     return insertion_handle_->WillHandleTouchEvent(event);
-   }
- 
 @@ -637,16 +743,24 @@ void TouchSelectionController::OnSelectionChanged() {
  
  bool TouchSelectionController::ActivateInsertionIfNecessary() {

@@ -40,6 +40,9 @@ class MockPasswordStoreInterface : public PasswordStoreInterface {
               UpdateLoginWithPrimaryKey,
               (StoredCredential, const StoredCredential&, base::OnceClosure),
               (override));
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  MOCK_METHOD(void, UpdateLoginDisplayName, (const PasswordForm&), (override));
+#endif
   MOCK_METHOD(void,
               RemoveLogin,
               (const base::Location&, const StoredCredential&),

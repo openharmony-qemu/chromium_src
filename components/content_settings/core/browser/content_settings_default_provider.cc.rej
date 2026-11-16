@@ -1,20 +1,4 @@
 diff a/components/content_settings/core/browser/content_settings_default_provider.cc b/components/content_settings/core/browser/content_settings_default_provider.cc	(rejected hunks)
-@@ -36,10 +38,15 @@
- #include "components/prefs/pref_registry.h"
- #include "components/prefs/pref_service.h"
- #include "components/prefs/scoped_user_pref_update.h"
- #include "url/gurl.h"
- 
-+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
-+#include "arkweb/chromium_ext/components/content_settings/core/browser/content_settings_default_provider_for_include.cc"
-+#endif
-+
-+
- namespace content_settings {
- 
- namespace {
- 
- // These settings are no longer used, and should be deleted on profile startup.
 @@ -211,12 +218,20 @@ bool DefaultProvider::SetWebsiteSetting(
    // pass on the ownership.
    base::Value value(std::move(in_value));

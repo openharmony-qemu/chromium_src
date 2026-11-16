@@ -26,6 +26,11 @@
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "ui/gfx/presentation_feedback.h"
 
+#include "arkweb/chromium_ext/components/viz/service/display/display_scheduler_utils.h"
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
+
 namespace viz {
 
 namespace {

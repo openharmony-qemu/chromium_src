@@ -1644,4 +1644,43 @@ bool FrameSinkManagerImpl::IsChildOf(const FrameSinkId& parent,
   return it->second.children.contains(child);
 }
 
+#if BUILDFLAG(ARKWEB_OCCLUDED_OPT)
+void FrameSinkManagerImpl::SetEnableLowerFrameRate(
+    bool enabled,
+    const FrameSinkId& frame_sink_id) {
+    managerImplUtils->SetEnableLowerFrameRate(enabled, frame_sink_id);
+}
+
+void FrameSinkManagerImpl::SetEnableHalfFrameRate(
+    bool enabled,
+    const FrameSinkId& frame_sink_id) {
+    managerImplUtils->SetEnableHalfFrameRate(enabled, frame_sink_id);
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_VIDEO_LTPO)
+void FrameSinkManagerImpl::UpdateVSyncFrequency(
+    const FrameSinkId& frame_sink_id,
+    uint32_t client_id) {
+    managerImplUtils->UpdateVSyncFrequency(frame_sink_id, client_id);
+}
+void FrameSinkManagerImpl::ResetVSyncFrequency(
+    const FrameSinkId& frame_sink_id) {
+    managerImplUtils->ResetVSyncFrequency(frame_sink_id);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_PIP)
+void FrameSinkManagerImpl::SetPipActive(
+    bool active,
+    const FrameSinkId& frame_sink_id) {
+    managerImplUtils->SetPipActive(active, frame_sink_id);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+void FrameSinkManagerImpl::ClearBlanklessSnapshotInfo(uint64_t blankless_key) {
+  managerImplUtils->ClearBlanklessSnapshotInfo(blankless_key);
+}
+#endif
 }  // namespace viz

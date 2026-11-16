@@ -1,20 +1,4 @@
 diff a/components/prefs/pref_service.cc b/components/prefs/pref_service.cc	(rejected hunks)
-@@ -201,10 +202,15 @@ const PrefService::Preference* PrefService::FindPreference(
-   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-   auto it = prefs_map_.find(path);
-   if (it != prefs_map_.end())
-     return &(it->second);
-   const base::Value* default_value = nullptr;
-+#if BUILDFLAG(ARKWEB_BUGFIX_CRASH)
-+  if (!pref_registry_->defaults()) {
-+    return nullptr;
-+  }
-+#endif
-   if (!pref_registry_->defaults()->GetValue(path, &default_value)) {
-     return nullptr;
-   }
-   it = prefs_map_
-            .insert(std::make_pair(
 @@ -507,17 +523,13 @@ void PrefService::SetUserPrefValue(std::string_view path,
                                     base::Value new_value) {
    DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);

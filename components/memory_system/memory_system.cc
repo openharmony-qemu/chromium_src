@@ -65,6 +65,10 @@
 #include "base/allocator/etw_allocation_observer_win.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_GWP_ASAN)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
+
 namespace memory_system {
 namespace {
 

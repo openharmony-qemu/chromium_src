@@ -139,6 +139,10 @@ class FakeDisplaySchedulerClient : public DisplaySchedulerClient {
     return calls;
   }
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  void ReenableSwapCheck(const SurfaceId& surface_id, int width, int height) override {}
+#endif // ARKWEB_UNITTESTS
+
  protected:
   raw_ptr<TestDisplayDamageTracker> damage_tracker_ = nullptr;
   int draw_and_swap_count_;

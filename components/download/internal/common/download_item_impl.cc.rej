@@ -1,18 +1,4 @@
 diff a/components/download/internal/common/download_item_impl.cc b/components/download/internal/common/download_item_impl.cc	(rejected hunks)
-@@ -26,10 +26,13 @@
- #include <memory>
- #include <optional>
- #include <utility>
- #include <vector>
- 
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/check_is_test.h"
- #include "base/files/file_util.h"
- #include "base/format_macros.h"
- #include "base/functional/bind.h"
- #include "base/functional/callback_helpers.h"
 @@ -475,11 +493,20 @@ DownloadItemImpl::DownloadItemImpl(DownloadItemImplDelegate* delegate,
        download_source_(info.download_source)
  #if BUILDFLAG(IS_ANDROID)

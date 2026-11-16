@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "arkweb/build/features/features.h"
 #include "components/metrics/net/net_metrics_log_uploader.h"
 
 #include <sstream>

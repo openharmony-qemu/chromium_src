@@ -50,6 +50,11 @@ class PasswordManagerDriver {
 
   virtual ~PasswordManagerDriver() = default;
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  friend class PasswordManagerDriverExt;
+  virtual PasswordManagerDriverExt* AsPasswordManagerDriverExt() { return nullptr; }
+#endif
+
   // Returns driver id which is unique in the current tab.
   virtual DriverId GetId() const = 0;
 

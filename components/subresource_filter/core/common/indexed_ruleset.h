@@ -41,6 +41,10 @@ class UrlRule;
 namespace subresource_filter {
 
 class FirstPartyOrigin;
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+class ArkWebRulesetIndexerExt;
+class ArkWebIndexedRulesetMatcherExt;
+#endif
 
 // Returns a hash for a style rule's anchor (e.g., a class or ID name without
 // the '.' or '#' prefix). This is meant to provide the exact same hash value as
@@ -219,5 +223,9 @@ class IndexedRulesetMatcher {
 };
 
 }  // namespace subresource_filter
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+#include "arkweb/chromium_ext/components/subresource_filter/core/common/arkweb_indexed_ruleset_ext.h"
+#endif
 
 #endif  // COMPONENTS_SUBRESOURCE_FILTER_CORE_COMMON_INDEXED_RULESET_H_

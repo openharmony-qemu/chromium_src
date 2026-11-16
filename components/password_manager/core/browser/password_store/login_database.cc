@@ -2364,6 +2364,11 @@ void LoginDatabase::InitializeStatementStrings(const SQLTableBuilder& builder) {
   id_and_password_statement_ =
       "SELECT id, password_value, keychain_identifier FROM logins WHERE " +
       all_unique_key_column_names;
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  DCHECK(update_display_name_statement_.empty());
+  update_display_name_statement_ = "UPDATE logins SET display_name=? WHERE " +
+                                   all_unique_key_column_names;
+#endif
 }
 
 base::flat_map<InsecureType, InsecurityMetadata>

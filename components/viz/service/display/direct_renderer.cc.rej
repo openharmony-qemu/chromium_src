@@ -99,21 +99,6 @@ diff a/components/viz/service/display/direct_renderer.cc b/components/viz/servic
      bool skip_root_render_pass_allocation) {
    DCHECK(render_pass_bypass_quads_.empty());
  
-@@ -266,10 +340,14 @@ void DirectRenderer::DrawFrame(
-     // Android SurfaceControl, and viewport size is need on Windows. These need
-     // to be called before ProcessForOverlays.
-     overlay_processor_->SetDisplayTransformHint(
-         output_surface_->GetDisplayTransform());
-     overlay_processor_->SetViewportSize(device_viewport_size);
-+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
-+    overlay_processor_->UpdateFocusAndScreenStatus(is_focused_,
-+                                                   is_single_screen_);
-+#endif
- 
-     // Before ProcessForOverlay calls into the hardware to ask about whether the
-     // overlay setup can be handled, we need to set up the primary plane.
-     std::optional<OverlayCandidate> primary_plane;
-     if (output_surface_->capabilities().renderer_allocates_images) {
 @@ -399,14 +485,35 @@ void DirectRenderer::DrawFrame(
    if (!use_partial_swap_ && !skip_drawing_root_render_pass)
      needs_full_frame_redraw = true;

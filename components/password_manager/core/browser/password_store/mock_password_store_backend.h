@@ -62,6 +62,12 @@ class MockPasswordStoreBackend : public PasswordStoreBackend {
               AddLoginAsync,
               (StoredCredential cred, PasswordChangesOrErrorReply callback),
               (override));
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  MOCK_METHOD(void,
+              UpdateLoginDisplayNameAsync,
+              (const PasswordForm& form),
+              (override));
+#endif
   MOCK_METHOD(void,
               UpdateLoginAsync,
               (StoredCredential cred, PasswordChangesOrErrorReply callback),

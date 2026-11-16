@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "components/js_injection/renderer/js_communication.h"
+#include "arkweb/chromium_ext/components/js_injection/renderer/js_communication_utils.h"
 
 #include <algorithm>
 
@@ -361,4 +362,26 @@ mojom::JsToBrowserMessaging* JsCommunication::GetJsToJavaMessage(
   return name_iterator->second->js_to_java_messaging();
 }
 
+#if BUILDFLAG(ARKWEB_JSPROXY)
+void JsCommunication::AddPendingJavascriptAtDocumentStart(
+    mojom::DocumentStartJavaScriptPtr script_ptr,
+    mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) {
+  DocumentStartJavaScript* script = new DocumentStartJavaScript{
+      script_ptr->origin_matcher,
+      blink::WebString::FromUTF16(script_ptr->script), script_ptr->script_id};
+  swap_scripts_.push_back(std::unique_ptr<DocumentStartJavaScript>(script));
+
+  implUtils_->AddPendingJavascriptAtDocumentStartRegexRules(script_regex_rules_ptr);
+}
+
+void JsCommunication::CommitPendingJavascriptsAtDocumentStart() {
+  scripts_.clear();
+  for (auto& item : swap_scripts_) {
+    scripts_.push_back(std::move(item));
+  }
+  swap_scripts_.clear();
+
+  implUtils_->CommitPendingJavascriptsAtDocumentStartRegexRules();
+}
+#endif
 }  // namespace js_injection

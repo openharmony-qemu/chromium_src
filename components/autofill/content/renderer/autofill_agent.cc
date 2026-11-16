@@ -1509,6 +1509,12 @@ void AutofillAgent::AcceptDataListSuggestion(
   DoFillFieldWithValue(new_value, form_control, WebAutofillState::kNotFilled);
 }
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+void AutofillAgent::FillAccountSuggestion(const std::u16string& username, const std::u16string& password) {
+  AsAutofillAgentExt()->ArkFillAccountSuggestion(username, password);
+}
+#endif
+
 void AutofillAgent::PreviewPasswordSuggestion(const std::u16string& username,
                                               const std::u16string& password) {
   WebFormControlElement last_queried_element = this->last_queried_element();
@@ -2164,6 +2170,12 @@ void AutofillAgent::DidReceiveLeftPointerDownBeforeDispatch(
     const blink::WebNode& target_node) {
   javascript_autofill_tracker_.HandleMousedown(target_node);
 }
+
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+void AutofillAgent::PreSuppressKeyboardIfNeed(const blink::WebNode& node) {
+  AsAutofillAgentExt()->OhPreSuppressKeyboardIfNeed(node);
+}
+#endif
 
 void AutofillAgent::SelectControlSelectionChanged(
     const WebFormControlElement& element) {

@@ -132,6 +132,9 @@ class PasswordStoreBackend {
                              PasswordChangesOrErrorReply callback) = 0;
   virtual void UpdateLoginAsync(StoredCredential cred,
                                 PasswordChangesOrErrorReply callback) = 0;
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  virtual void UpdateLoginDisplayNameAsync(const PasswordForm& form) = 0;
+#endif
   virtual void RemoveLoginAsync(const base::Location& location,
                                 StoredCredential cred,
                                 PasswordChangesOrErrorReply callback) = 0;

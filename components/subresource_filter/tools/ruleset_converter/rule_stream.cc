@@ -393,6 +393,10 @@ bool TransferRules(RuleInputStream* input,
                    RuleOutputStream* url_rules_output,
                    RuleOutputStream* style_rules_output,
                    int chrome_version) {
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  int total_url_rule_counts = 0;
+  int total_css_rule_counts = 0;
+#endif
   while (true) {
     auto rule_type = input->FetchNextRule();
     if (rule_type == url_pattern_index::proto::RULE_TYPE_UNSPECIFIED) {

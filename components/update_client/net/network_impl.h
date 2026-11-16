@@ -19,6 +19,10 @@
 #include "services/network/public/mojom/url_response_head.mojom-forward.h"
 
 namespace network {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+struct ResourceRequest;
+#endif
+
 class SharedURLLoaderFactory;
 class SimpleURLLoader;
 }  // namespace network

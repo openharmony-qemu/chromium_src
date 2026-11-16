@@ -5,6 +5,7 @@
 #ifndef COMPONENTS_PASSWORD_MANAGER_CORE_BROWSER_PASSWORD_FORM_FILLING_H_
 #define COMPONENTS_PASSWORD_MANAGER_CORE_BROWSER_PASSWORD_FORM_FILLING_H_
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/span.h"
 #include "base/memory/raw_ptr.h"
 #include "components/autofill/core/common/unique_ids.h"

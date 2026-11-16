@@ -1,19 +1,4 @@
 diff a/components/printing/renderer/print_render_frame_helper.h b/components/printing/renderer/print_render_frame_helper.h	(rejected hunks)
-@@ -276,10 +284,14 @@ class PrintRenderFrameHelper
-   void PrintFrameContent(mojom::PrintFrameContentParamsPtr params,
-                          PrintFrameContentCallback callback) override;
-   void PrintingDone(bool success) override;
-   void ConnectToPdfRenderer() override;
-   void PrintNodeUnderContextMenu() override;
-+#if BUILDFLAG(ARKWEB_PRINT)
-+  void DidDispatchPrintEvent(bool isBefore) override;
-+  void ApplicationPrintRequestedPages() override;
-+#endif  // BUILDFLAG(ARKWEB_PRINT)
- 
-   // Update |ignore_css_margins_| based on settings.
-   void UpdateFrameMarginsCssInfo(const base::Value::Dict& settings);
- 
- #if BUILDFLAG(ENABLE_PRINT_PREVIEW)
 @@ -343,16 +355,16 @@ class PrintRenderFrameHelper
  
  #if BUILDFLAG(ENABLE_PRINT_PREVIEW)
@@ -35,18 +20,3 @@ diff a/components/printing/renderer/print_render_frame_helper.h b/components/pri
    // Returns final print settings from the user.
    // WARNING: |this| may be gone after this method returns.
    mojom::PrintPagesParamsPtr GetPrintSettingsFromUser(
-@@ -421,10 +433,14 @@ class PrintRenderFrameHelper
- 
-   // Called when the connection with the |preview_ui_| goes away.
-   void OnPreviewDisconnect();
- #endif  // BUILDFLAG(ENABLE_PRINT_PREVIEW)
- 
-+#if BUILDFLAG(ARKWEB_PRINT)
-+  bool CheckCancel();
-+#endif // BUILDFLAG(ARKWEB_PRINT)
-+
-   // `settings` must be valid.
-   void SetPrintPagesParams(const mojom::PrintPagesParams& settings);
- 
-   // Quits active runloop waiting for Mojo reply. It's called when
-   // |print_manager_host_| is disconnected before the replies.

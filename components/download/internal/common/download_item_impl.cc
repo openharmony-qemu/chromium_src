@@ -28,6 +28,9 @@
 #include <utility>
 #include <vector>
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/check_is_test.h"
 #include "base/files/file.h"
 #include "base/files/file_util.h"

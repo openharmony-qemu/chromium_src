@@ -1,34 +1,4 @@
 diff a/components/crx_file/crx_verifier.cc b/components/crx_file/crx_verifier.cc	(rejected hunks)
-@@ -26,10 +26,14 @@
- #include "components/crx_file/id_util.h"
- #include "crypto/hash.h"
- #include "crypto/secure_util.h"
- #include "crypto/signature_verifier.h"
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+#include "arkweb/chromium_ext/components/crx_file/crx_key_service.h"
-+#endif // ARKWEB_ARKWEB_EXTENSIONS
-+
- namespace crx_file {
- 
- namespace {
- 
- using KeyHash = std::array<uint8_t, crypto::hash::kSha256Size>;
-@@ -175,10 +212,14 @@ VerifierResult VerifyCrx3(
-       std::pair<ProofFetcher, crypto::SignatureVerifier::SignatureAlgorithm>>
-       proof_types = {
-           std::make_pair(rsa, crypto::SignatureVerifier::RSA_PKCS1_SHA256),
-           std::make_pair(ecdsa, crypto::SignatureVerifier::ECDSA_SHA256)};
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  const auto allowed_set = BuildAllowedPublisherSet();
-+#endif
-+
-   bool found_publisher_key = false;
- 
-   // Initialize all verifiers and update them with
-   // [prefix][signed-header-size][signed-header].
-   // Clear any elements of required_key_set that are encountered, and watch for
 @@ -188,15 +229,22 @@ VerifierResult VerifyCrx3(
        const std::string& key = proof.public_key();
        const std::string& sig = proof.signature();

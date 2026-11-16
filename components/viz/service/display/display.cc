@@ -797,6 +797,10 @@ int Display::GetCurrentAllocatedBuffers() const {
   return renderer_ ? renderer_->GetCurrentAllocatedBuffers() : 0;
 }
 
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+void AddDebugQuad(AggregatedRenderPass& last_render_pass);
+#endif
+
 bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
   TRACE_EVENT0("viz", "Display::DrawAndSwap");
 #if !BUILDFLAG(IS_APPLE)
@@ -1127,6 +1131,12 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
         "viz,benchmark", "Graphics.Pipeline.WaitForSwap",
         perfetto::NamedTrack("Graphics.Pipeline", display_trace_id));
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    for (auto& latency : frame.latency_info) {
+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
+                        std::to_string(latency.trace_id()), "step", "STEP_DRAW_AND_SWAP");
+    }
+#endif
     IssueDisplayRenderingStatsEvent();
     DirectRenderer::SwapFrameData swap_frame_data;
     swap_frame_data.latency_info = std::move(frame.latency_info);
@@ -1149,6 +1159,11 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
                              StepName::STEP_SEND_BUFFER_SWAP);
           data->set_display_trace_id(swap_trace_id);
         });
+
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
+                      std::to_string(swap_frame_data.swap_trace_id), "step", "SendBufferSwap");
+#endif
 
 #if BUILDFLAG(IS_APPLE)
     swap_frame_data.frame_data.ca_layer_error_code =

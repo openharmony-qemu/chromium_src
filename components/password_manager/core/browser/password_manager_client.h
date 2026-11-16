@@ -146,6 +146,9 @@ class PasswordManagerClient {
   PasswordManagerClient& operator=(const PasswordManagerClient&) = delete;
 
   virtual ~PasswordManagerClient() = default;
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  virtual PasswordManagerClientExt* AsPasswordManagerClientExt() { return nullptr; }
+#endif
 
   // Convenience helper that calls the 2-argument version with std::nullopt.
   // TODO(crbug.com/523735038): Clean up the helper and remove the `url`
@@ -631,4 +634,7 @@ class PasswordManagerClient {
 
 }  // namespace password_manager
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+#include "arkweb/chromium_ext/components/password_manager/core/browser/password_manager_client_ext.h"
+#endif
 #endif  // COMPONENTS_PASSWORD_MANAGER_CORE_BROWSER_PASSWORD_MANAGER_CLIENT_H_

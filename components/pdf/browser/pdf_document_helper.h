@@ -93,6 +93,10 @@ class PDFDocumentHelper
                     const gfx::PointF& position) override;
   std::unique_ptr<ui::TouchHandleDrawable> CreateDrawable() override;
   void DidScroll() override;
+#if BUILDFLAG(ARKWEB_PDF)
+  void ClearTextSelection() override;
+  void OnScaleChanged(float new_page_scale_factor) override;
+#endif  // BUILDFLAG(ARKWEB_PDF)
 
   // ui::TouchSelectionMenuClient:
   bool IsCommandIdEnabled(int command_id, bool can_paste) const override;

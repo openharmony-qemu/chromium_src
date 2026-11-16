@@ -62,6 +62,25 @@ class JsCommunication
       const std::u16string& js_object_name,
       int32_t world_id);
 
+#if BUILDFLAG(ARKWEB_JSPROXY)
+  void AddPendingJavascriptAtDocumentStart(
+      mojom::DocumentStartJavaScriptPtr script_ptr,
+      mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) override;
+
+  void AddPendingJavascriptAtDocumentEnd(
+      mojom::DocumentEndJavaScriptPtr script_ptr,
+      mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) override;
+
+  void AddPendingJavascriptAtHeadReady(
+      mojom::DocumentStartJavaScriptPtr script_ptr,
+      mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) override;
+
+  void CommitPendingJavascriptsAtDocumentStart() override;
+
+  void CommitPendingJavascriptsAtDocumentEnd() override;
+
+  void CommitPendingJavascriptsAtHeadReady() override;
+#endif
  private:
   class JsObjectInfo;
   struct JavaScriptExecutable;

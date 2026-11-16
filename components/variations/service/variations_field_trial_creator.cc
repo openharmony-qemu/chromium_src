@@ -61,6 +61,10 @@
 #include "components/version_info/version_info.h"
 #include "ui/base/l10n/l10n_util.h"
 
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+#include "content/public/common/content_switches.h"
+#endif
+
 namespace variations {
 namespace {
 

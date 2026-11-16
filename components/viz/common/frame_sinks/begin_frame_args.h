@@ -269,6 +269,13 @@ struct VIZ_COMMON_EXPORT BeginFrameArgs {
   // field IS serialized over Mojo.
   std::optional<base::TimeDelta> deadline_derived_interval;
 
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+  gfx::Rect draw_rect;
+#endif
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  bool internal_frame = false;
+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+
  private:
   BeginFrameArgs(uint64_t source_id,
                  uint64_t sequence_number,

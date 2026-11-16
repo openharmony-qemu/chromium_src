@@ -46,6 +46,11 @@
 #include "services/device/public/cpp/device_features.h"
 #endif  // !BUILDFLAG(IS_IOS)
 
+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+#include "arkweb/chromium_ext/components/content_settings/core/browser/content_settings_default_provider_for_include.cc"
+#endif
+
+
 namespace content_settings {
 
 namespace {

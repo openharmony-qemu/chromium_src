@@ -219,23 +219,6 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
            case mojom::FieldActionType::kReplaceSelection:
              content_editable.PasteText(
                  WebString::FromUTF16(value),
-@@ -1311,10 +1414,16 @@ void AutofillAgent::AcceptDataListSuggestion(
-   }
-   DoFillFieldWithValue(new_value, last_queried_element,
-                        WebAutofillState::kNotFilled);
- }
- 
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+void AutofillAgent::FillAccountSuggestion(const std::u16string& username, const std::u16string& password) {
-+  AsAutofillAgentExt()->ArkFillAccountSuggestion(username, password);
-+}
-+#endif
-+
- void AutofillAgent::PreviewPasswordSuggestion(const std::u16string& username,
-                                               const std::u16string& password) {
-   WebFormControlElement last_queried_element = last_queried_element_.GetField();
-   if (!last_queried_element) {
-     return;
 @@ -1418,10 +1527,18 @@ void AutofillAgent::ShowSuggestions(
      LOG(WARNING) << "Autofill suggestions are disabled because the document "
                      "isn't a secure context.";
@@ -291,20 +274,3 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
            features::kAutofillAndroidKeyboardAccessoryDynamicPositioning)) {
      last_left_mouse_down_or_gesture_tap_in_node_caused_focus_ = is_focused;
    } else {
-@@ -1780,10 +1918,16 @@ void AutofillAgent::DidReceiveLeftMouseDownOrGestureTapInNode(
- #else
-   last_left_mouse_down_or_gesture_tap_in_node_caused_focus_ = is_focused;
- #endif
- }
- 
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+void AutofillAgent::PreSuppressKeyboardIfNeed(const blink::WebNode& node) {
-+  AsAutofillAgentExt()->OhPreSuppressKeyboardIfNeed(node);
-+}
-+#endif
-+
- void AutofillAgent::SelectControlSelectionChanged(
-     const WebFormControlElement& element) {
-   if (WebDocument document = GetDocument();
-       !document || !document.GetFrame() ||
-       !document.GetFrame()->HasTransientUserActivation() ||

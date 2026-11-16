@@ -193,6 +193,11 @@ class PageLoadMetricsForwardObserver final
       const std::vector<mojom::CustomUserTimingMarkPtr>& timings) override;
 
   void OnPrimaryPageRenderProcessGone() override;
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  void OnFirstContentfulPaintAfterBackForwardCacheRestoreInPage(
+      const mojom::BackForwardCacheTiming& timing,
+      size_t index) override;
+#endif
 
   // Holds the forward target observer running in the parent PageLoadTracker.
   base::WeakPtr<PageLoadMetricsObserverInterface> parent_observer_;

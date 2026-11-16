@@ -534,6 +534,12 @@ std::string GetUserAgent() {
   return GetUserAgentInternal();
 }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+std::string GetUserAgentByHost(const std::string& host) {
+  return content::GetUserAgentByHost(host);
+}
+#endif
+
 const blink::UserAgentBrandList GetUserAgentBrandMajorVersionList(
     std::optional<blink::UserAgentBrandVersion> additional_brand_version) {
   return GetUserAgentBrandMajorVersionListInternal(additional_brand_version);

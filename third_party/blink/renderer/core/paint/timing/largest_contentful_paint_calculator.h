@@ -224,6 +224,9 @@ class CORE_EXPORT LargestContentfulPaintCalculator final
   // and is not reported anywhere (neither to metrics, nor to the web exposed
   // API).
   LargestContentfulPaintDetails latest_lcp_details_;
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  bool is_for_blankless_only_ = false;
+#endif
 
   Member<Delegate> delegate_;
 

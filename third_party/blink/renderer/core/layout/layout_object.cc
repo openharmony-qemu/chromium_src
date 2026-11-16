@@ -513,7 +513,9 @@ LayoutObject::LayoutObject(Node* node)
 #if DCHECK_IS_ON()
   fragment_->SetIsFirst();
 #endif
-
+#if BUILDFLAG(ARKWEB_MENU)
+  imp_utils_ = MakeGarbageCollected<LayoutObjectUtils>(this);
+#endif
   InstanceCounters::IncrementCounter(InstanceCounters::kLayoutObjectCounter);
   if (node_)
     GetFrameView()->IncrementLayoutObjectCount();
@@ -1775,7 +1777,11 @@ void LayoutObject::MarkParentForSpannerOrOutOfFlowPositionedChange() {
   const LayoutBox* containing_block = ContainingBlock();
   while (object != containing_block) {
     object->SetChildNeedsLayout(kMarkOnlyThis);
+#if BUILDFLAG(IS_ARKWEB)
+    object = object->Parent();
+#else
     object = object->Container();
+#endif
   }
   // Finally mark the parent block for layout. This will mark everything which
   // has an OOF-positioned object or column spanner in a LayoutResult as

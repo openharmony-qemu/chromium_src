@@ -51,22 +51,6 @@ diff a/third_party/blink/renderer/platform/image-decoders/image_decoder.h b/thir
        AnimationOption animation_option = AnimationOption::kUnspecified);
  
    virtual String FilenameExtension() const = 0;
-@@ -420,13 +432,13 @@ class PLATFORM_EXPORT ImageDecoder {
-   ColorProfileTransform* ColorTransform();
- 
-   AlphaOption GetAlphaOption() const {
-     return premultiply_alpha_ ? kAlphaPremultiplied : kAlphaNotPremultiplied;
-   }
--
-+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
-   cc::AuxImage GetAuxImage() const { return aux_image_; }
--
-+#endif
-   wtf_size_t GetMaxDecodedBytes() const { return max_decoded_bytes_; }
- 
-   // Sets the "decode failure" flag.  For caller convenience (since so
-   // many callers want to return false after calling this), returns false
-   // to enable easy tailcalling.  Subclasses may override this to also
 @@ -465,11 +477,13 @@ class PLATFORM_EXPORT ImageDecoder {
  
   protected:
@@ -81,17 +65,3 @@ diff a/third_party/blink/renderer/platform/image-decoders/image_decoder.h b/thir
    // Calculates the most recent frame whose image data may be needed in
    // order to decode frame |frame_index|, based on frame disposal methods
    // and |frame_rect_is_opaque|, where |frame_rect_is_opaque| signifies whether
-@@ -557,11 +571,13 @@ class PLATFORM_EXPORT ImageDecoder {
-   scoped_refptr<SegmentReader> data_;  // The encoded data.
-   Vector<ImageFrame, 1> frame_buffer_cache_;
-   const bool premultiply_alpha_;
-   const HighBitDepthDecodingOption high_bit_depth_decoding_option_;
-   const ColorBehavior color_behavior_;
-+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
-   const cc::AuxImage aux_image_;
-+#endif
-   ImageOrientationEnum orientation_ = ImageOrientationEnum::kDefault;
-   gfx::Size density_corrected_size_;
- 
-   // The maximum amount of memory a decoded image should require. Ideally,
-   // image decoders should downsample large images to fit under this limit

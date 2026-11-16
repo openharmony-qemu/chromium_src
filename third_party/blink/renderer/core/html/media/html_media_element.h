@@ -695,6 +695,19 @@ class CORE_EXPORT HTMLMediaElement
   void RequestMediaRemoting() override {}
   void RequestVisibility(
       RequestVisibilityCallback request_visibility_cb) override {}
+
+#if BUILDFLAG(ARKWEB_PIP)
+  void PipDown(bool enable) override {}
+  void PipEnable(bool enable) override;
+  void RequestExitPictureInPicture() override {}
+  void NotifyPipResize() override {}
+  void PipRequestPlay() override {}
+#endif
+#if BUILDFLAG(ARKWEB_MEDIA_MEMORY_PRESSURE)
+  void NotifyMemoryLevel(int32_t level) override;
+  base::MemoryPressureListener::MemoryPressureLevel memory_pressure_level_ =
+      base::MemoryPressureListener::MEMORY_PRESSURE_LEVEL_NONE;
+#endif
   void RecordAutoPictureInPictureInfo(
       const media::PictureInPictureEventsInfo::AutoPipInfo&
           auto_picture_in_picture_info) override;

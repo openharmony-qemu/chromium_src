@@ -1,33 +1,4 @@
 diff a/third_party/blink/renderer/core/loader/frame_loader.cc b/third_party/blink/renderer/core/loader/frame_loader.cc	(rejected hunks)
-@@ -37,10 +37,13 @@
- #include "third_party/blink/renderer/core/loader/frame_loader.h"
- 
- #include <memory>
- #include <utility>
- 
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/auto_reset.h"
- #include "base/notreached.h"
- #include "base/time/time.h"
- #include "base/trace_event/typed_macros.h"
- #include "base/unguessable_token.h"
-@@ -139,10 +142,14 @@
- #include "third_party/blink/renderer/platform/weborigin/security_policy.h"
- #include "third_party/blink/renderer/platform/wtf/text/string_utf8_adaptor.h"
- #include "third_party/blink/renderer/platform/wtf/text/wtf_string.h"
- #include "url/url_features.h"
- 
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+#include "url/ohos/log_utils.h"
-+#endif
-+
- namespace blink {
- 
- namespace {
- 
- void LogJavaScriptUrlHistogram(LocalDOMWindow* origin_window,
 @@ -225,10 +232,14 @@ FrameLoader::FrameLoader(LocalFrame* frame)
                WebScopedVirtualTimePauser::VirtualTaskDuration::kInstant)) {
    DCHECK(frame_);
@@ -92,22 +63,6 @@ diff a/third_party/blink/renderer/core/loader/frame_loader.cc b/third_party/blin
        return;
      }
  
-@@ -1268,11 +1333,15 @@ void FrameLoader::CommitNavigation(
-         std::move(navigation_params->policy_container));
-   }
- 
-   // TODO(dgozman): get rid of provisional document loader and most of the code
-   // below. We should probably call DocumentLoader::CommitNavigation directly.
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  DocumentLoader* new_document_loader = MakeGarbageCollected<ArkWebDocumentLoaderExt>(
-+#else
-   DocumentLoader* new_document_loader = MakeGarbageCollected<DocumentLoader>(
-+#endif
-       frame_, navigation_type, std::move(navigation_params),
-       std::move(policy_container), std::move(extra_data));
- 
-   CommitDocumentLoader(
-       new_document_loader,
 @@ -881,11 +920,27 @@ void FrameLoader::StartNavigation(FrameLoadRequest& request,
    // Do not navigate to an invalid "javascript:" scheme URL under the standard
    // compliant non special scheme url parsing.

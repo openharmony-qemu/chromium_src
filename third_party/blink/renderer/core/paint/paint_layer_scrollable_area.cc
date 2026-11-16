@@ -2611,9 +2611,15 @@ PhysicalRect PaintLayerScrollableArea::ScrollIntoView(
 
   PhysicalRect local_expose_rect =
       GetLayoutBox()->AbsoluteToLocalRect(absolute_rect);
+
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  ScrollOffset target_offset =
+      utils_->GetScrollOffset(params, local_expose_rect, scroll_margin);
+#else
   ScrollOffset target_offset = scroll_into_view_util::GetScrollOffsetToExpose(
       *this, local_expose_rect, scroll_margin, *params->align_x.get(),
       *params->align_y.get());
+#endif
   ScrollOffset new_scroll_offset(
       ClampScrollOffset(gfx::ToRoundedVector2d(target_offset)));
 
@@ -3832,6 +3838,9 @@ gfx::Vector2d PaintLayerScrollableArea::ComputeScrollableSize() const {
   gfx::Size visible_size;
   if (this == controller.RootScrollerArea()) {
     visible_size = controller.RootScrollerVisibleArea();
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+    utils_->ScaleSize(visible_size);
+#endif  // ARKWEB_SCROLLBAR
   } else {
     visible_size = ToRoundedSize(
         GetLayoutBox()->OverflowClipRect(kIgnoreOverlayScrollbarSize).size);

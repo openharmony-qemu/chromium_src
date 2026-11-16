@@ -327,6 +327,15 @@ class PLATFORM_EXPORT UrlData : public RefCounted<UrlData> {
   ResourceMultiBuffer multibuffer_;
   Vector<RedirectCB> redirect_callbacks_;
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  MediaWebURLErrorCB media_url_error_cb_;
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  bool use_video_load_opt_ = false;
+  bool need_fall_back_ = false;
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
   THREAD_CHECKER(thread_checker_);
 };
 

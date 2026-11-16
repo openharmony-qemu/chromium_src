@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/page/drag_controller.h b/third_party/blink/renderer/core/page/drag_controller.h	(rejected hunks)
-@@ -27,10 +27,11 @@
- #define THIRD_PARTY_BLINK_RENDERER_CORE_PAGE_DRAG_CONTROLLER_H_
- 
- #include <optional>
- 
- #include "third_party/blink/public/common/input/pointer_id.h"
-+#include "arkweb/build/features/features.h"
- #include "third_party/blink/renderer/core/core_export.h"
- #include "third_party/blink/renderer/core/dom/events/event_target.h"
- #include "third_party/blink/renderer/core/execution_context/execution_context_lifecycle_observer.h"
- #include "third_party/blink/renderer/core/page/drag_actions.h"
- #include "third_party/blink/renderer/platform/heap/garbage_collected.h"
 @@ -55,19 +56,30 @@ class LocalFrame;
  class FrameSelection;
  class HTMLInputElement;

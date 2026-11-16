@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/input/gesture_manager.cc b/third_party/blink/renderer/core/input/gesture_manager.cc	(rejected hunks)
-@@ -2,10 +2,11 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
- #include "third_party/blink/renderer/core/input/gesture_manager.h"
- 
-+#include "arkweb/build/features/features.h"
- #include "third_party/blink/public/common/input/web_input_event.h"
- #include "third_party/blink/public/common/input/web_pointer_event.h"
- #include "third_party/blink/public/mojom/frame/user_activation_notification_type.mojom-blink.h"
- #include "third_party/blink/public/public_buildflags.h"
- #include "third_party/blink/renderer/core/annotation/annotation_agent_impl.h"
 @@ -107,10 +114,16 @@ HitTestRequest::HitTestRequestType GestureManager::GetHitTypeForGestureType(
      case WebInputEvent::Type::kGestureTap:
        return hit_type | HitTestRequest::kRelease;

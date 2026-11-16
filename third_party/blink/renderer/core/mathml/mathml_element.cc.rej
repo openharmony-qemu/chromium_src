@@ -24,22 +24,6 @@ diff a/third_party/blink/renderer/core/mathml/mathml_element.cc b/third_party/bl
  
  MathMLElement::MathMLElement(const QualifiedName& tagName,
                               Document& document,
-@@ -38,10 +42,15 @@ static inline bool IsDisallowedMathSizeAttribute(const AtomicString& value) {
-          EqualIgnoringASCIICase(value, "larger") ||
-          EqualIgnoringASCIICase(value, "math");
- }
- 
- bool MathMLElement::IsPresentationAttribute(const QualifiedName& name) const {
-+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
-+  if (Cssutils::IsMathFormulaDisabledMode()) {
-+    return Element::IsPresentationAttribute(name);
-+  }
-+#endif
-   if (name == html_names::kDirAttr || name == mathml_names::kMathsizeAttr ||
-       name == mathml_names::kMathcolorAttr ||
-       name == mathml_names::kMathbackgroundAttr ||
-       name == mathml_names::kScriptlevelAttr ||
-       name == mathml_names::kDisplaystyleAttr) {
 @@ -117,10 +132,16 @@ void MathMLElement::CollectStyleForPresentationAttribute(
      Element::CollectStyleForPresentationAttribute(name, value, style);
    }

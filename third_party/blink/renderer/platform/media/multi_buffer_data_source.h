@@ -164,6 +164,19 @@ class PLATFORM_EXPORT MultiBufferDataSource
 
   bool cancel_on_defer_for_testing() const { return cancel_on_defer_; }
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  void SetMediaWebURLErrorCB(MediaWebURLErrorCB callback);
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  void SetVLOParams(uint16_t preload,
+                    uint16_t max,
+                    uint16_t min,
+                    uint16_t bitrate,
+                    uint16_t moov_size,
+                    std::string video_id);
+  void VLOUpdateBufferSizes();
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
  protected:
   void OnRedirected(const scoped_refptr<UrlData>& new_destination);
 

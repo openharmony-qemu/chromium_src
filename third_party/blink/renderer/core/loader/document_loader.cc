@@ -34,6 +34,9 @@
 #include <optional>
 #include <utility>
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/auto_reset.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/to_vector.h"
@@ -386,6 +389,9 @@ struct SameSizeAsDocumentLoader
   Member<HistoryItem> history_item;
   Member<DocumentParser> parser;
   Member<SubresourceFilter> subresource_filter;
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  Member<SubresourceFilter> user_subresource_filter;
+#endif
   AtomicString original_referrer;
   ResourceResponse response;
   mutable WrappedResourceResponse response_wrapper;
@@ -645,6 +651,9 @@ DocumentLoader::DocumentLoader(
       browsing_context_group_token_(params_->browsing_context_group_token),
       modified_runtime_features_(std::move(params_->modified_runtime_features)),
       content_settings_(std::move(params_->content_settings)),
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+      custom_viewport_width_(params_->custom_viewport_width),
+#endif
       initial_permission_statuses_(ConvertPermissionStatusFlatMapToHashMap(
           params_->initial_permission_statuses)),
       force_new_document_sequence_number_(

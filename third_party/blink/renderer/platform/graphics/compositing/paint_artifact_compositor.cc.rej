@@ -15,24 +15,6 @@ diff a/third_party/blink/renderer/platform/graphics/compositing/paint_artifact_c
  // cc property trees make use of a sequence number to identify when tree
  // topology changes. For now we naively increment the sequence number each time
  // we update the property trees. We should explore optimizing our management of
-@@ -1020,10 +1025,17 @@ void PaintArtifactCompositor::Update(
-   // Make compositing decisions, storing the result in |pending_layers_|.
-   pending_layers_ = Layerizer(*this, artifact, old_size).Layerize();
-   PendingLayer::DecompositeTransforms(pending_layers_);
- 
-   LayerListBuilder layer_list_builder;
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  LayerListBuilder layer_list_builder_for_video;
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-+#if BUILDFLAG(ARKWEB_SAME_LAYER)
-+  LayerListBuilder layer_list_builder_for_infinity;
-+  LayerListBuilder layer_list_builder_for_overlay;
-+#endif
-   PropertyTreeManager property_tree_manager(*this, *host->property_trees(),
-                                             *root_layer_, layer_list_builder,
-                                             g_s_property_tree_sequence_number);
- 
-   UpdateCompositorViewportProperties(viewport_properties, property_tree_manager,
 @@ -1082,11 +1094,20 @@ void PaintArtifactCompositor::Update(
  
      int scroll_id =

@@ -244,10 +244,18 @@ void DragController::ClearDragCaret() const {
 }
 
 void DragController::DragEnded() {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  AsDragControllerExt()->RestoreDragLinkEffects();
+  AsDragControllerExt()->SetIsDragging(false);
+#endif
   drag_initiator_ = nullptr;
   did_initiate_drag_ = false;
   drag_pointer_id_.reset();
   page_->GetDragCaret().Clear();
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  AsDragControllerExt()->RestoreDragTextEffects();
+  AsDragControllerExt()->RestoreDragImageEffects();
+#endif
   // When dragging occurs, the mousedown event is triggered, causing the caret's
   // blinking state to be suspended. Therefore, it is necessary to reset the
   // blinking state after dragging.
@@ -1175,11 +1183,13 @@ gfx::Rect DragRectForImage(const DragImage* drag_image,
   return gfx::Rect(origin, new_size);
 }
 
+#if !BUILDFLAG(ARKWEB_DRAG_DROP)
 std::unique_ptr<DragImage> DragImageForLink(const KURL& link_url,
                                             const String& link_text,
                                             float device_scale_factor) {
   return DragImage::Create(link_url, link_text, device_scale_factor);
 }
+#endif
 
 gfx::Rect DragRectForLink(const DragImage* link_image,
                           const gfx::Point& origin,
@@ -1232,6 +1242,12 @@ std::unique_ptr<DragImage> DragController::DragImageForSelection(
   const PaintFlags paint_flags =
       PaintFlag::kSelectionDragImageOnly | PaintFlag::kOmitCompositingInfo;
 
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  paint_flags |= PaintFlag::kGlobalPaintDragSelection;
+  if (!visibleRect.IsEmpty()) {
+    painting_rect = IntersectRects(painting_rect, visibleRect);
+  }
+#endif
   PaintRecordBuilder builder;
   frame.View()->PaintOutsideOfLifecycle(
       builder.Context(), paint_flags,
@@ -1247,7 +1263,9 @@ std::unique_ptr<DragImage> DragController::DragImageForSelection(
       builder, property_tree_state);
 }
 
+#if !BUILDFLAG(ARKWEB_DRAG_DROP)
 namespace {
+#endif
 
 void SelectEnclosingAnchorIfContentEditable(LocalFrame* frame) {
   const auto visible_selection =

@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/modules/webaudio/panner_handler.cc b/third_party/blink/renderer/modules/webaudio/panner_handler.cc	(rejected hunks)
-@@ -4,10 +4,11 @@
- 
- #include "third_party/blink/renderer/modules/webaudio/panner_handler.h"
- 
- #include <array>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/compiler_specific.h"
- #include "base/metrics/histogram_functions.h"
- #include "base/synchronization/lock.h"
- #include "third_party/blink/renderer/modules/webaudio/audio_listener.h"
- #include "third_party/blink/renderer/modules/webaudio/audio_node_input.h"
 @@ -582,12 +583,17 @@ void PannerHandler::CalculateAzimuthElevation(
  
    // Don't use gfx::AngleBetweenVectorsInDegrees here.  It produces the wrong

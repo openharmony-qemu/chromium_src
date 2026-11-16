@@ -780,6 +780,11 @@ class PLATFORM_EXPORT ResourceFetcher
   features::LcppDeferUnusedPreloadExcludedResourceType
       defer_unused_preload_excluded_resource_type_for_testing_;
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  bool allow_preload_record_ = true;
+  KURL main_url_;
+#endif
+
   // The accumulated time taken by `DidLoadResourceFromMemoryCache()`.
   base::TimeDelta total_taken_time_for_did_load_resource_from_memory_cache_;
 };

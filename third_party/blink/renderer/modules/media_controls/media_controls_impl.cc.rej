@@ -18,15 +18,3 @@ diff a/third_party/blink/renderer/modules/media_controls/media_controls_impl.cc 
  #include "third_party/blink/public/platform/user_metrics_action.h"
  #include "third_party/blink/renderer/bindings/core/v8/v8_mutation_observer_init.h"
  #include "third_party/blink/renderer/core/css/css_property_value_set.h"
-@@ -1096,10 +1184,11 @@ void MediaControlsImpl::MaybeShowOverlayPlayButton() {
-     overlay_play_button_->SetIsDisplayed(true);
- }
- 
- void MediaControlsImpl::MakeOpaque() {
-   ShowCursor();
-+  mediaControlsImplUtils_.MakeOpaqueExt();
-   panel_->MakeOpaque();
-   MaybeShowOverlayPlayButton();
- }
- 
- void MediaControlsImpl::MakeOpaqueFromPointerEvent() {

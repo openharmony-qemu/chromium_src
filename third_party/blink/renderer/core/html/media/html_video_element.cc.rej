@@ -17,28 +17,6 @@ diff a/third_party/blink/renderer/core/html/media/html_video_element.cc b/third_
  namespace {
  // Represents the visibility threshold to be used by the
  // |visibility_tracker_|. Where visibility is defined as: intersecting
-@@ -99,11 +106,20 @@ HTMLVideoElement::HTMLVideoElement(Document& document)
-       video_has_played_(false),
-       mostly_filling_viewport_(false),
-       cache_deleting_timer_(
-           GetDocument().GetTaskRunner(TaskType::kInternalMedia),
-           this,
--          &HTMLVideoElement::ResetCache) {
-+          &HTMLVideoElement::ResetCache)
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+      ,
-+      hbs_preload_time_(kVideoPreloadTimeDefault),
-+      hbs_min_cache_time_(kVideoMinCacheTimeDefault),
-+      hbs_max_cache_time_(kVideoMaxCacheTimeDefault),
-+      hbs_moov_size_(kVideoMoovSizeDefault),
-+      hbs_bitrate_(kVideoBitrateDefault)
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-+{
-   if (document.GetSettings()) {
-     default_poster_url_ =
-         AtomicString(document.GetSettings()->GetDefaultVideoPosterURL());
-   }
- 
 @@ -218,10 +244,13 @@ void HTMLVideoElement::ParseAttribute(
      const KURL poster_image_url = PosterImageURL();
      // Load the poster if set, |VideoPainter| will decide whether to draw
@@ -94,24 +72,6 @@ diff a/third_party/blink/renderer/core/html/media/html_video_element.cc b/third_
  void HTMLVideoElement::DidExitFullscreen() {
    UpdateControlsVisibility();
  
-@@ -511,10 +559,17 @@ void HTMLVideoElement::DidExitFullscreen() {
- 
-   if (RuntimeEnabledFeatures::VideoAutoFullscreenEnabled() &&
-       !FastHasAttribute(html_names::kPlaysinlineAttr)) {
-     pause();
-   }
-+
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  FullscreenChanged(false);
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  html_media_element_utils_.FullscreenChangedOverlay(false);
-+#endif
- }
- 
- void HTMLVideoElement::DidMoveToNewDocument(Document& old_document) {
-   if (image_loader_)
-     image_loader_->ElementDidMoveToNewDocument();
 @@ -754,18 +821,23 @@ void HTMLVideoElement::OnEnteredPictureInPicture() {
  
    PseudoStateChanged(CSSSelector::kPseudoPictureInPicture);

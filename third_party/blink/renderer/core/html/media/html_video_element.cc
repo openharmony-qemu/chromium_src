@@ -134,7 +134,16 @@ HTMLVideoElement::HTMLVideoElement(Document& document)
       cache_deleting_timer_(
           GetDocument().GetTaskRunner(TaskType::kInternalMedia),
           this,
-          &HTMLVideoElement::ResetCache) {
+          &HTMLVideoElement::ResetCache)
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+      ,
+      hbs_preload_time_(kVideoPreloadTimeDefault),
+      hbs_min_cache_time_(kVideoMinCacheTimeDefault),
+      hbs_max_cache_time_(kVideoMaxCacheTimeDefault),
+      hbs_moov_size_(kVideoMoovSizeDefault),
+      hbs_bitrate_(kVideoBitrateDefault)
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+{
   if (document.GetSettings()) {
     default_poster_url_ =
         AtomicString(document.GetSettings()->GetDefaultVideoPosterURL());
@@ -876,6 +885,13 @@ void HTMLVideoElement::DidExitFullscreen() {
       !FastHasAttribute(html_names::kPlaysinlineAttr)) {
     pause();
   }
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  FullscreenChanged(false);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  html_media_element_utils_.FullscreenChangedOverlay(false);
+#endif
 }
 
 void HTMLVideoElement::DidMoveToNewDocument(Document& old_document) {

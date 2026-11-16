@@ -1194,6 +1194,13 @@ void PaintArtifactCompositor::Update(
   PendingLayer::DecompositeTransforms(pending_layers_);
 
   LayerListBuilder layer_list_builder;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  LayerListBuilder layer_list_builder_for_video;
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  LayerListBuilder layer_list_builder_for_infinity;
+  LayerListBuilder layer_list_builder_for_overlay;
+#endif
   PropertyTreeManager property_tree_manager(*this, *host->property_trees(),
                                             *root_layer_, layer_list_builder,
                                             g_s_property_tree_sequence_number);

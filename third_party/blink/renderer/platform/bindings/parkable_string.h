@@ -373,6 +373,9 @@ class PLATFORM_EXPORT ParkableString final {
 
  public:
   ParkableString() : impl_(nullptr) {}
+#if BUILDFLAG(ARKWEB_JAVASCRIPT_BRIDGE)
+  explicit ParkableString(scoped_refptr<StringImpl>&& impl, bool is_parkable);
+#endif
   explicit ParkableString(scoped_refptr<StringImpl>&& impl);
   ParkableString(scoped_refptr<StringImpl>&& impl,
                  std::unique_ptr<SecureStringDigest> digest);

@@ -1,21 +1,4 @@
 diff a/third_party/blink/renderer/core/paint/timing/text_paint_timing_detector.h b/third_party/blink/renderer/core/paint/timing/text_paint_timing_detector.h	(rejected hunks)
-@@ -120,10 +120,16 @@ class CORE_EXPORT TextPaintTimingDetector final
-     return ltp_manager_.UpdateMetricsCandidate();
-   }
-   void ReportLargestIgnoredText();
-   void Trace(Visitor*) const;
- 
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+  void SetForBlankless();
-+  uint32_t GetFrameIndex() const;
-+  void SetFrameIndex(uint32_t frame_index);
-+#endif
-+
-  private:
-   friend class LargestContentfulPaintCalculatorTest;
- 
-   // The state of `LayoutObject`s being tracked in the `recorded_set_`.
-   enum class TextPaintStatus { kPainted, kAllowRepaint };
 @@ -165,10 +171,13 @@ class CORE_EXPORT TextPaintTimingDetector final
    bool recording_largest_text_paint_ = true;
  

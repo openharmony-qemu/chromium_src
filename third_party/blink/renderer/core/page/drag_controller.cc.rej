@@ -43,29 +43,6 @@ diff a/third_party/blink/renderer/core/page/drag_controller.cc b/third_party/bli
      DragData* drag_data,
      LocalFrame* frame,
      Range* context,
-@@ -217,14 +227,22 @@ bool DragController::DragIsMove(FrameSelection& selection,
- void DragController::ClearDragCaret() {
-   page_->GetDragCaret().Clear();
- }
- 
- void DragController::DragEnded() {
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  AsDragControllerExt()->RestoreDragLinkEffects();
-+  AsDragControllerExt()->SetIsDragging(false);
-+#endif
-   drag_initiator_ = nullptr;
-   did_initiate_drag_ = false;
-   drag_pointer_id_.reset();
-   page_->GetDragCaret().Clear();
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  AsDragControllerExt()->RestoreDragTextEffects();
-+  AsDragControllerExt()->RestoreDragImageEffects();
-+#endif
-   // When dragging occurs, the mousedown event is triggered, causing the caret's
-   // blinking state to be suspended. Therefore, it is necessary to reset the
-   // blinking state after dragging.
-   if (auto* focused_frame = page_->GetFocusController().FocusedFrame()) {
-     focused_frame->Selection().SetCaretBlinkingSuspended(false);
 @@ -1063,11 +1081,13 @@ bool DragController::PopulateDragDataTransfer(LocalFrame* src,
    SetExecutionContext(src->DomWindow());
  
@@ -112,24 +89,6 @@ diff a/third_party/blink/renderer/core/page/drag_controller.cc b/third_party/bli
  }
  
  gfx::Rect DragRectForImage(const DragImage* drag_image,
-@@ -1166,15 +1195,17 @@ gfx::Rect DragRectForImage(const DragImage* drag_image,
-   gfx::Point origin = drag_initiation_location +
-                       gfx::ToRoundedVector2d(gfx::ScaleVector2d(offset, scale));
-   return gfx::Rect(origin, new_size);
- }
- 
-+#if !BUILDFLAG(ARKWEB_DRAG_DROP)
- std::unique_ptr<DragImage> DragImageForLink(const KURL& link_url,
-                                             const String& link_text,
-                                             float device_scale_factor) {
-   return DragImage::Create(link_url, link_text, device_scale_factor);
- }
-+#endif
- 
- gfx::Rect DragRectForLink(const DragImage* link_image,
-                           const gfx::Point& origin,
-                           float device_scale_factor,
-                           float page_scale_factor) {
 @@ -1205,11 +1238,16 @@ gfx::RectF DragController::ClippedSelection(const LocalFrame& frame) {
  }
  
@@ -147,37 +106,6 @@ diff a/third_party/blink/renderer/core/page/drag_controller.cc b/third_party/bli
  
    frame.View()->UpdateAllLifecyclePhasesExceptPaint(
        DocumentUpdateReason::kDragImage);
-@@ -1217,10 +1255,16 @@ std::unique_ptr<DragImage> DragController::DragImageForSelection(
- 
-   gfx::RectF painting_rect = DragController::ClippedSelection(frame);
-   PaintFlags paint_flags =
-       PaintFlag::kSelectionDragImageOnly | PaintFlag::kOmitCompositingInfo;
- 
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  paint_flags |= PaintFlag::kGlobalPaintDragSelection;
-+  if (!visibleRect.IsEmpty()) {
-+    painting_rect = IntersectRects(painting_rect, visibleRect);
-+  }
-+#endif
-   PaintRecordBuilder builder;
-   frame.View()->PaintOutsideOfLifecycle(
-       builder.Context(), paint_flags,
-       CullRect(gfx::ToEnclosingRect(painting_rect)));
- 
-@@ -1232,11 +1276,13 @@ std::unique_ptr<DragImage> DragController::DragImageForSelection(
-   return DataTransfer::CreateDragImageForFrame(
-       frame, opacity, painting_rect.size(), painting_rect.OffsetFromOrigin(),
-       builder, property_tree_state);
- }
- 
-+#if !BUILDFLAG(ARKWEB_DRAG_DROP)
- namespace {
-+#endif
- 
- void SelectEnclosingAnchorIfContentEditable(LocalFrame* frame) {
-   if (frame->Selection()
-           .ComputeVisibleSelectionInDOMTreeDeprecated()
-           .IsCaret() &&
 @@ -1262,11 +1308,16 @@ std::unique_ptr<DragImage> DetermineDragImageAndRect(
      gfx::Point& effective_drag_initiation_location,
      LocalFrame* frame,

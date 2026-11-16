@@ -955,6 +955,9 @@ void WidgetInputHandlerManager::InitOnInputHandlingThread(
     synchronous_compositor_registry_->CreateProxy(input_handler_proxy_.get());
   }
 #endif
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  manager_utils_->CreateProxy();
+#endif
 }
 
 void WidgetInputHandlerManager::BindChannel(
@@ -1215,7 +1218,11 @@ void WidgetInputHandlerManager::DidHandleInputEventSentToMain(
             ctx, trace_id,
             ChromeLatencyInfo2::Step::STEP_HANDLED_INPUT_EVENT_MAIN_OR_IMPL);
       });
-
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow",
+                    "trace_id", std::to_string(latency_info.trace_id()), "step",
+                    "STEP_HANDLED_INPUT_EVENT_MAIN_OR_IMPL");
+#endif
   std::optional<cc::TouchAction> touch_action_for_ack = touch_action_from_main;
   if (!touch_action_for_ack.has_value()) {
     TRACE_EVENT_INSTANT("input", "Using allowed_touch_action");

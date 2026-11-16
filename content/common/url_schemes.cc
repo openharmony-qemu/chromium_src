@@ -10,6 +10,7 @@
 #include <iterator>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/no_destructor.h"
 #include "base/strings/string_util.h"
 #include "build/build_config.h"

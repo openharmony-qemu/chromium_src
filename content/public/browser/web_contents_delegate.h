@@ -153,6 +153,19 @@ struct MediaStreamRequest;
 struct OpenURLParams;
 struct Referrer;
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+class CustomMediaPlayer;
+class CustomMediaPlayerListener;
+struct MediaInfo;
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+class MediaPlayerController;
+class MediaPlayerListener;
+class VideoAssistant;
+struct MediaPlayerId;
+#endif  // ARKWEB_VIDEO_ASSISTANT
+
 enum class KeyboardEventProcessingResult;
 
 // Result of an EnterPictureInPicture request.

@@ -11,21 +11,6 @@ diff a/third_party/blink/renderer/platform/weborigin/security_origin.cc b/third_
  #include "services/network/public/cpp/is_potentially_trustworthy.h"
  #include "third_party/blink/public/common/features.h"
  #include "third_party/blink/renderer/platform/blob/blob_url.h"
-@@ -54,10 +55,14 @@
- #include "url/url_canon.h"
- #include "url/url_canon_ip.h"
- #include "url/url_constants.h"
- #include "url/url_util.h"
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+#include "content/public/common/url_constants.h"
-+#endif
-+
- namespace blink {
- 
- namespace {
- 
- const String& EnsureNonNull(const String& string) {
 @@ -407,25 +412,34 @@ bool SecurityOrigin::CanReadContent(const KURL& url) const {
  
    return false;

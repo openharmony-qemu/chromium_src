@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/third_party/blink/renderer/platform/media/web_media_player_impl.cc	(rejected hunks)
-@@ -10,10 +10,11 @@
- #include <memory>
- #include <string>
- #include <string_view>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/check.h"
- #include "base/command_line.h"
- #include "base/debug/alias.h"
- #include "base/debug/crash_logging.h"
- #include "base/feature_list.h"
 @@ -601,10 +609,18 @@ WebMediaPlayerImpl::WebMediaPlayerImpl(
  #if BUILDFLAG(IS_ANDROID)
    renderer_factory_selector_->SetRemotePlayStateChangeCB(
@@ -111,37 +99,6 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/thir
      }
  
      was_suspended_for_frame_closed_or_frozen_ = true;
-@@ -1298,10 +1375,13 @@ void WebMediaPlayerImpl::EnabledAudioTracksChanged(
- void WebMediaPlayerImpl::SelectedVideoTrackChanged(
-     std::optional<WebMediaPlayer::TrackId> selected_track_id) {
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
-   auto media_track_id = ConvertTrackType(std::move(selected_track_id));
-   media_log_->AddEvent<MediaLogEvent::kVideoTrackChange>(media_track_id);
-+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
-+  LOG(INFO) << "DMABUF::WebMediaPlayerImpl::SelectedVideoTrackChanged";
-+#endif
-   pipeline_controller_->OnSelectedVideoTrackChanged(media_track_id);
- }
- 
- gfx::Size WebMediaPlayerImpl::NaturalSize() const {
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
-@@ -1952,10 +2043,16 @@ void WebMediaPlayerImpl::OnError(media::PipelineStatus status) {
-     ScheduleRestart();
-     return;
-   }
- #endif  // BUILDFLAG(IS_WIN)
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+  if (AsWebMediaPlayerImplExt()) {
-+    AsWebMediaPlayerImplExt()->SetPipelineStatus(status.code());
-+  }
-+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
-+
-   MaybeSetContainerNameForMetrics();
-   simple_watch_timer_.Stop();
-   media_log_->NotifyError(status);
-   media_metrics_provider_->OnError(status);
-   if (playback_events_recorder_)
 @@ -2039,11 +2136,15 @@ void WebMediaPlayerImpl::OnMetadata(const media::PipelineMetadata& metadata) {
        if (!always_enable_overlays_ && !DoesOverlaySupportMetadata())
          DisableOverlay();
@@ -372,19 +329,4 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/thir
    if (HasVideo() && IsInVideoPictureInPicture()) {
      return false;
    }
- 
-@@ -3952,10 +4218,14 @@ void WebMediaPlayerImpl::OnFirstFrame(base::TimeTicks frame_time,
-   const base::TimeDelta elapsed = frame_time - load_start_time_;
-   media_metrics_provider_->SetTimeToFirstFrame(elapsed);
-   WriteSplitHistogram<kPlaybackType | kEncrypted>(
-       &base::UmaHistogramMediumTimes, SplitHistogramName::kTimeToFirstFrame,
-       elapsed);
-+#if BUILDFLAG(ARKWEB_MEDIA)
-+  LOG(INFO) << __func__ << " OhMedia::delegate_id_:" << delegate_id_
-+            << " elapsed:" << elapsed.InSecondsF();
-+#endif
- 
-   media::PipelineStatistics ps = GetPipelineStatistics();
-   if (client_) {
-     client_->OnFirstFrame(frame_time, ps.video_bytes_decoded);
  

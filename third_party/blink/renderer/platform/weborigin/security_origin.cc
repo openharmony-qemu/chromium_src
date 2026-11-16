@@ -59,6 +59,10 @@
 #include "url/url_constants.h"
 #include "url/url_util.h"
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "content/public/common/url_constants.h"
+#endif
+
 namespace blink {
 
 namespace {

@@ -25,20 +25,6 @@ diff a/third_party/blink/renderer/platform/widget/input/widget_input_handler_man
    dropped_event_counts_timer_.reset();
  }
  
-@@ -1042,10 +1067,13 @@ void WidgetInputHandlerManager::InitOnInputHandlingThread(
-   if (sync_compositing) {
-     DCHECK(synchronous_compositor_registry_);
-     synchronous_compositor_registry_->CreateProxy(input_handler_proxy_.get());
-   }
- #endif
-+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
-+  manager_utils_->CreateProxy();
-+#endif
- }
- 
- void WidgetInputHandlerManager::BindChannel(
-     mojo::PendingReceiver<mojom::blink::WidgetInputHandler> receiver) {
-   if (!receiver.is_valid())
 @@ -1177,11 +1209,16 @@ void WidgetInputHandlerManager::DidHandleInputEventSentToCompositor(
                  &WidgetInputHandlerManager::SendDroppedPointerDownCounts,
                  this));
@@ -57,20 +43,3 @@ diff a/third_party/blink/renderer/platform/widget/input/widget_input_handler_man
                           TRACE_EVENT_SCOPE_THREAD);
      DCHECK_EQ(event->Event().GetType(),
                WebInputEvent::Type::kGestureScrollBegin);
-@@ -1296,11 +1333,15 @@ void WidgetInputHandlerManager::DidHandleInputEventSentToMain(
-         base::TaskAnnotator::EmitTaskTimingDetails(ctx);
-         ui::LatencyInfo::FillTraceEvent(
-             ctx, trace_id,
-             ChromeLatencyInfo2::Step::STEP_HANDLED_INPUT_EVENT_MAIN_OR_IMPL);
-       });
--
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow",
-+                    "trace_id", std::to_string(latency_info.trace_id()), "step",
-+                    "STEP_HANDLED_INPUT_EVENT_MAIN_OR_IMPL");
-+#endif
-   std::optional<cc::TouchAction> touch_action_for_ack = touch_action_from_main;
-   if (!touch_action_for_ack.has_value()) {
-     TRACE_EVENT_INSTANT0("input", "Using allowed_touch_action",
-                          TRACE_EVENT_SCOPE_THREAD);
-     touch_action_for_ack = touch_action_from_compositor;

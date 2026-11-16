@@ -551,6 +551,17 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
   // a crash.
   virtual const base::TimeTicks& GetLastInitTime() = 0;
 
+#if BUILDFLAG(IS_ARKWEB)
+  // Returns true if this process currently has backgrounded priority.
+  virtual bool IsProcessBackgrounded() { return false; }
+
+  virtual const base::TimeTicks& ProcessBackgroundTime() = 0;
+#endif
+
+#if BUILDFLAG(ARKWEB_THEME_FONT)
+  virtual void OnThemeFontChange() {}
+#endif
+
   // Returns the priority of this process.
   virtual base::Process::Priority GetPriority() const = 0;
 

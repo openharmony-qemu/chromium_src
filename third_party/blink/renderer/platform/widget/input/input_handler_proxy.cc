@@ -1440,6 +1440,11 @@ InputHandlerProxy::EventDisposition InputHandlerProxy::HandleGestureScrollEnd(
     cc::EventMetrics* metrics) {
   TRACE_EVENT0("input", "InputHandlerProxy::HandleGestureScrollEnd");
 
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  // After dragging the scrollbar by hand,
+  // we need to call MouseLeave() to make the scrollbar FADE_OUT.
+  input_handler_->MouseLeave();
+#endif  // ARKWEB_SCROLLBAR
   const cc::ElementId latched_element_id =
       input_handler_->LatchedScrollerElementId();
 

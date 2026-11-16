@@ -190,7 +190,12 @@ bool RendererWebMediaPlayerDelegate::IsStale(int player_id) {
 }
 
 void RendererWebMediaPlayerDelegate::OnPageVisibilityChanged(
+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
     blink::mojom::PageVisibilityState visibility_state) {
+#else
+    blink::mojom::PageVisibilityState visibility_state,
+    bool storing_in_bfcache) {
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
   // Treat 'hidden but painting' as 'visible', since whatever is consuming the
   // painted output (e.g., Picture in Picture), probably wants the video.
   // Otherwise, the player might optimize the video away.

@@ -1,16 +1,4 @@
 diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc	(rejected hunks)
-@@ -15,10 +15,11 @@
- #include <string_view>
- #include <tuple>
- #include <utility>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/auto_reset.h"
- #include "base/base_switches.h"
- #include "base/check_op.h"
- #include "base/command_line.h"
- #include "base/containers/contains.h"
 @@ -755,10 +788,15 @@ class JavaScriptDialogDismissNotifier {
    JavaScriptDialogDismissNotifier& operator=(
        const JavaScriptDialogDismissNotifier&) = delete;
@@ -341,24 +329,6 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
    // Reset the focus state from DidStartNavigation to false if a new load starts
    // afterward, in case loading logic triggers a FocusLocationBarByDefault call.
    should_focus_location_bar_by_default_ = false;
-@@ -10198,10 +10570,17 @@ void WebContentsImpl::OnFocusedElementChangedInFrame(
-   OPTIONAL_TRACE_EVENT1("content",
-                         "WebContentsImpl::OnFocusedElementChangedInFrame",
-                         "render_frame_host", frame);
-   RenderWidgetHostViewBase* root_view =
-       static_cast<RenderWidgetHostViewBase*>(GetRenderWidgetHostView());
-+#if BUILDFLAG(ARKWEB_PDF)
-+  const GURL& url = frame->GetLastCommittedURL();
-+  if (url.host() == extension_misc::kPdfExtensionId) {
-+    root_view = static_cast<RenderWidgetHostViewBase*>(
-+        GetOutermostWebContents()->GetRenderWidgetHostView());
-+  }
-+#endif  // BUILDFLAG(ARKWEB_PDF)
-   if (!root_view || !frame->GetView()) {
-     return;
-   }
-   // Convert to screen coordinates from window coordinates by adding the
-   // window's origin.
 @@ -11939,14 +12347,17 @@ RenderFrameHostImpl* WebContentsImpl::GetProspectiveOuterDocument() {
  void WebContentsImpl::RenderFrameHostStateChanged(
      RenderFrameHost* render_frame_host,

@@ -21,18 +21,3 @@ diff a/content/child/child_thread_impl.h b/content/child/child_thread_impl.h	(re
  
    void Init(const Options& options);
  
-@@ -205,10 +217,14 @@ class ChildThreadImpl : public IPC::Listener, virtual public ChildThread {
- 
-   // ChildThreadImpl state which lives on the IO thread, including its
-   // implementation of the mojom ChildProcess interface.
-   scoped_refptr<IOThreadState> io_thread_state_;
- 
-+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
-+  bool webkit_inited_ = false;
-+#endif
-+
-   std::unique_ptr<ChildPerformanceCoordinator> performance_coordinator_;
- 
-   base::WeakPtrFactory<ChildThreadImpl> weak_factory_{this};
- };
- 

@@ -72,6 +72,8 @@
 #include "third_party/jni_zero/jni_zero.h"
 #endif
 
+#include "arkweb/chromium_ext/content/public/browser/web_contents_for_include_file.cc"
+
 namespace base {
 class FilePath;
 }  // namespace base

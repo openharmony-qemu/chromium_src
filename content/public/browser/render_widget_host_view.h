@@ -8,6 +8,10 @@
 #include <optional>
 #include <string>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"
 #include "base/types/expected.h"

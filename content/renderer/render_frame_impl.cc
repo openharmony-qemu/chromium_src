@@ -2228,6 +2228,12 @@ void RenderFrameImpl::GetInterface(
 }
 
 blink::WebFrameWidget* RenderFrameImpl::GetLocalRootWebFrameWidget() {
+#if BUILDFLAG(ARKWEB_TEST)
+  if (web_frame_widget_test_mode){
+    web_frame_widget_test_mode = false;
+    return web_frame_widget_test;
+  }
+#endif
   return frame_->LocalRoot()->FrameWidget();
 }
 
@@ -5158,6 +5164,12 @@ blink::WebString RenderFrameImpl::UserAgentOverride() {
                                    .user_agent_override.ua_string_override);
   }
 
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  if (auto ark_web_ua = ArkWebUserAgentOverride(this)) {
+    return *ark_web_ua;
+  }
+#endif  // BUILDFLAG(ARKWEB_USERAGENT)
+
   return blink::WebString();
 }
 
@@ -5531,6 +5543,15 @@ void RenderFrameImpl::UpdateStateForCommit(
     ui::PageTransition transition,
     NavigationState* navigation_state) {
   UpdateNavigationHistory(commit_type, navigation_state);
+
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  DocumentState* document_state =
+      DocumentState::FromDocumentLoader(frame_->GetDocumentLoader());
+  if (document_state->must_reset_scroll_and_scale_state()) {
+    GetWebView()->ResetScrollAndScaleState();
+    document_state->set_must_reset_scroll_and_scale_state(false);
+  }
+#endif
 
   if (!frame_->Parent()) {  // Only for top frames.
     RenderThreadImpl* render_thread_impl = RenderThreadImpl::current();
@@ -6049,6 +6070,12 @@ void RenderFrameImpl::BeginNavigation(
     return;
   }
 
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  if (IsMainFrame()) {
+    LOG_FEEDBACK(INFO) << "Begin navigation frame_token: " << frame_token_;
+  }
+#endif
+
   if (!frame_->WillStartNavigation(*info)) {
     return;
   }
@@ -6419,9 +6446,13 @@ void RenderFrameImpl::SyncSelectionIfRequired(blink::SyncCondition force_sync) {
       }
       size_t length =
           selection.EndOffset() - offset + kExtraCharsBeforeAndAfterSelection;
+#if BUILDFLAG(ARKWEB_MENU)
+      text = frame_->RangeAsText(WebRange(offset, length)).Utf16();
+#else
       WebString value = controller->TextInputInfo().value;
       text = value.IsNull() ? value.Utf16()
                             : value.Substring(offset, length).Utf16();
+#endif  // BUILDFLAG(ARKWEB_MENU)
     } else {
       offset = selection.StartOffset();
       text = frame_->SelectionAsText().Utf16();

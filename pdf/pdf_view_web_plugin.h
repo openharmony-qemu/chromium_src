@@ -410,6 +410,10 @@ class PdfViewWebPlugin final : public PDFiumEngineClient,
   std::vector<SearchStringResult> SearchString(const std::u16string& needle,
                                                const std::u16string& haystack,
                                                bool case_sensitive) override;
+#if BUILDFLAG(ARKWEB_PDF)
+  void NotifyPdfScrollAtBottom(float scroll_position_y, float max_y);
+  static int32_t CastFpdfErrorToPdfLoadEvent(int pdf_error);
+#endif  // BUILDFLAG(ARKWEB_PDF)
   void DocumentLoadComplete() override;
   void OnFirstContentPainted() override;
   void DocumentLoadFailed() override;

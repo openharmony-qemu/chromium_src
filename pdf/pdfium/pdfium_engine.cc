@@ -1768,6 +1768,9 @@ void PDFiumEngine::ContinueFind(bool case_sensitive) {
 bool PDFiumEngine::HandleInputEvent(const blink::WebInputEvent& event) {
   base::ScopedClosureRunner unload_preventer = CreateScopedDeferredPageUnload();
   bool rv = false;
+#if BUILDFLAG(ARKWEB_PDF)
+  LOG(DEBUG) << "PDFiumEngine::HandleInputEvent " << event.GetType();
+#endif
   switch (event.GetType()) {
     case blink::WebInputEvent::Type::kMouseDown:
       rv = OnMouseDown(static_cast<const blink::WebMouseEvent&>(event));

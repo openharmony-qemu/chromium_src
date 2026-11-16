@@ -18,6 +18,9 @@
 #include "third_party/skia/include/core/SkRefCnt.h"
 #include "third_party/skia/include/core/SkSurface.h"
 #include "ui/gfx/geometry/size.h"
+#if BUILDFLAG(ARKWEB_PDF)
+#include "base/threading/thread.h"
+#endif
 
 class SkImage;
 class SkSurface;
@@ -161,6 +164,10 @@ class PaintManager {
   // synchronization. Must be called on main thread.
   void BufferFinishedOnMainThread(std::unique_ptr<BufferData> data);
 
+#if BUILDFLAG(ARKWEB_PDF)
+  void DoPaintAtScrollStopped();
+#endif  // BUILDFLAG(ARKWEB_PDF)
+
  private:
   // Makes sure there is a callback that will trigger a paint at a later time.
   // This will be either a Flush callback telling us we're allowed to generate
@@ -168,8 +175,12 @@ class PaintManager {
   // to the message loop via ExecuteOnMainThread.
   void EnsureCallbackPending();
 
+#if BUILDFLAG(ARKWEB_PDF)
+  void DoPaint(bool is_repainting);
+#else
   // Does the client paint and executes a Flush if necessary.
   void DoPaint();
+#endif
 
   // Executes a Flush.
   void Flush();
@@ -256,6 +267,11 @@ class PaintManager {
 
   // True when the view size just changed and we're waiting for a paint.
   bool view_size_changed_waiting_for_paint_ = false;
+
+#if BUILDFLAG(ARKWEB_PDF)
+  scoped_refptr<base::SingleThreadTaskRunner> main_thread_task_runner_;
+  PaintAggregator::PaintUpdate last_update_rect;
+#endif
 
   base::WeakPtrFactory<PaintManager> weak_factory_{this};
   // We need a separate WeakPtrFactory which is only invalidated on destruction

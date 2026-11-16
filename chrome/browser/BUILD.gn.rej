@@ -378,16 +378,3 @@ diff a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn	(rejected hunks)
    }
    if (safe_browsing_mode == 1) {
      public_deps += [ "//chrome/browser/ui/webui/reset_password:mojo_bindings" ]
-@@ -9336,11 +9497,11 @@ if (!is_android) {
-       "//chrome/browser/web_applications/app_service",
-       "//net:test_support",
-       "//ui/webui/resources/cr_components/app_management:mojo_bindings",
-     ]
- 
--    if (is_win || is_mac || is_linux) {
-+    if (is_win || is_mac || is_linux || is_ohos) {
-       public_deps += [ "//chrome/browser/ui/webui/app_home:mojo_bindings" ]
-     }
-   }
- }
- 

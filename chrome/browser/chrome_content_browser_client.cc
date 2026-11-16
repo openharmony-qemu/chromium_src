@@ -4631,7 +4631,11 @@ bool ChromeContentBrowserClient::CanCreateWindow(
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE) && BUILDFLAG(ENABLE_GUEST_VIEW)
 
 #if BUILDFLAG(ENABLE_PLATFORM_APPS)
-  if (target_url.SchemeIs(extensions::kExtensionScheme)) {
+  if (target_url.SchemeIs(extensions::kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || target_url.SchemeIs(extensions::kArkwebExtensionScheme)
+#endif
+  ) {
     // Intentionally duplicating |registry| code from above because we want to
     // reduce calls to retrieve them as this function is a SYNC IPC handler.
     auto* registry = extensions::ExtensionRegistry::Get(profile);
@@ -6901,7 +6905,7 @@ void ChromeContentBrowserClient::
     }
   }
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
-        // BUILDFLAG(IS_CHROMEOS)
+        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ARKWEB)
 
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   content::BrowserContext* browser_context =
@@ -7263,7 +7267,11 @@ bool ChromeContentBrowserClient::WillCreateRestrictedCookieManager(
     mojo::PendingReceiver<network::mojom::RestrictedCookieManager>* receiver) {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-  if (origin.scheme() == extensions::kExtensionScheme) {
+  if (origin.scheme() == extensions::kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || origin.scheme() == extensions::kArkwebExtensionScheme
+#endif
+  ) {
     DCHECK_EQ(network::mojom::RestrictedCookieManagerRole::SCRIPT, role);
     extensions::ChromeExtensionCookies::Get(browser_context)
         ->CreateRestrictedCookieManager(origin, isolation_info,
@@ -7313,6 +7321,12 @@ bool ChromeContentBrowserClient::ConfigureNetworkContextParams(
     network_context_params->user_agent = GetUserAgent();
     network_context_params->accept_language = GetApplicationLocale();
   }
+
+#if BUILDFLAG(ARKWEB_SSL_AUTH_ALGO) || BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+  ChromeContentBrowserClientUtils::SSLConfigAndRegisterObserverExt(
+      context, network_context_params);
+#endif  // BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST) ||
+        // BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
 
   return true;
 }
@@ -9269,7 +9283,11 @@ base::FilePath ChromeContentBrowserClient::GetChildProcessPath(int flags) {
 bool ChromeContentBrowserClient::ShouldUseFirstPartyStorageKey(
     const url::Origin& origin) {
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-  return origin.scheme() == extensions::kExtensionScheme;
+  return origin.scheme() == extensions::kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+         || origin.scheme() == extensions::kArkwebExtensionScheme
+#endif
+      ;
 #else
   return false;
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)

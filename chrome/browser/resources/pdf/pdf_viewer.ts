@@ -549,7 +549,9 @@ export class PdfViewerElement extends PdfViewerBaseElement {
   }
 
   getBackgroundColor(): number {
-    return BACKGROUND_COLOR;
+    /* arkweb_pdf parses URL to extract background color parameter */
+    const backgroundColor = getBackgroundColorFromURL(this.originalUrl);
+    return backgroundColor;
   }
 
   setPluginSrc(plugin: HTMLEmbedElement) {

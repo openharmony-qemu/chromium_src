@@ -26,16 +26,3 @@ diff a/components/feature_engagement/public/feature_constants.h b/components/fea
      kIPHAutofillBnplAffirmZipOrKlarnaSuggestionFeature);
  FEATURE_CONSTANTS_DECLARE_FEATURE(
      kIPHAutofillCardInfoRetrievalSuggestionFeature);
-@@ -414,11 +415,11 @@ FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillVirtualCardSuggestionFeature);
- FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHCookieControlsFeature);
- FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHPlusAddressCreateSuggestionFeature);
- FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHAutofillEnableLoyaltyCardsFeature);
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) ||
-         // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) ||
--        // BUILDFLAG(IS_FUCHSIA)
-+        // BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_OHOS)
- 
- #if BUILDFLAG(IS_CHROMEOS)
- FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHGrowthFramework);
- FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHGoogleOneOfferNotificationFeature);
- FEATURE_CONSTANTS_DECLARE_FEATURE(kIPHLauncherSearchHelpUiFeature);

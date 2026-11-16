@@ -25,11 +25,19 @@
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
 #include "url/gurl.h"
 
+#include "arkweb/chromium_ext/components/dom_distiller/core/distiller_ohos.h"
+
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
+
 namespace dom_distiller {
 
+class DistillerOhos;
 class DistillerImpl;
+class DistillerImplUtils;
 
-class Distiller {
+class Distiller : public DistillerOhos {
  public:
   using DistillationFinishedCallback =
       base::OnceCallback<void(std::unique_ptr<DistilledArticleProto> proto,

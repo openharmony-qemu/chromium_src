@@ -11,18 +11,3 @@ diff a/chrome/browser/resources/pdf/pdf_viewer.ts b/chrome/browser/resources/pdf
  import {SaveToDriveBubbleRequestType, SaveToDriveState} from './constants.js';
  // </if> enable_pdf_save_to_drive
  import type {MessageData} from './controller.js';
-@@ -475,11 +544,13 @@ export class PdfViewerElement extends PdfViewerBaseElement {
-     super.disconnectedCallback();
-   }
-   // </if> enable_pdf_ink2 or enable_pdf_save_to_drive
- 
-   getBackgroundColor(): number {
--    return BACKGROUND_COLOR;
-+    /* arkweb_pdf parses URL to extract background color parameter */
-+    const backgroundColor = getBackgroundColorFromURL(this.originalUrl);
-+    return backgroundColor;
-   }
- 
-   setPluginSrc(plugin: HTMLEmbedElement) {
-     plugin.src = this.browserApi!.getStreamInfo().streamUrl;
-   }

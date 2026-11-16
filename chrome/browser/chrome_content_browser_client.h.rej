@@ -29,18 +29,3 @@ diff a/chrome/browser/chrome_content_browser_client.h b/chrome/browser/chrome_co
                                      const GURL& url) override;
    bool ShouldEnableStrictSiteIsolation() override;
    std::optional<bool> GetOverrideValueForOriginKeyedProcesses() override;
-@@ -1231,10 +1254,14 @@ class ChromeContentBrowserClient : public content::ContentBrowserClient {
-   virtual std::unique_ptr<HttpAuthCoordinator> CreateHttpAuthCoordinator();
- 
-  private:
-   friend class DisableWebRtcEncryptionFlagTest;
-   friend class InProcessBrowserTest;
-+  friend class ChromeContentBrowserClientUtils;
-+#if BUILDFLAG(ARKWEB_TEST)
-+  friend class ChromeContentBrowserClientForIncludeTest;
-+#endif  // BUILDFLAG(ARKWEB_TEST)
- 
-   FRIEND_TEST_ALL_PREFIXES(ChromeSiteIsolationPolicyTest,
-                            IsolatedOriginsContainChromeOrigins);
- 
-   // Initializes `network_contexts_parent_directory_` and

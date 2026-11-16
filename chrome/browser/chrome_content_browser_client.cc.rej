@@ -370,19 +370,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
          request_initiator_origin->scheme() == webapps::kIsolatedAppScheme;
      if (content::AreIsolatedWebAppsEnabled(browser_context) &&
          !browser_context->ShutdownStarted() && is_initiator_iwa) {
-@@ -6305,11 +6512,11 @@ void ChromeContentBrowserClient::
-                                browser_context, request_initiator_origin));
-       }
-     }
-   }
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
--        // BUILDFLAG(IS_CHROMEOS)
-+        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ARKWEB)
- 
- #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-   content::BrowserContext* browser_context =
-       content::RenderProcessHost::FromID(render_process_id)
-           ->GetBrowserContext();
 @@ -6320,10 +6527,16 @@ void ChromeContentBrowserClient::
  
    factories->emplace(extensions::kExtensionScheme,
@@ -400,23 +387,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
      extensions::ExtensionRegistry* registry =
          extensions::ExtensionRegistry::Get(
              Profile::FromBrowserContext(browser_context));
-@@ -6561,11 +6784,15 @@ bool ChromeContentBrowserClient::WillCreateRestrictedCookieManager(
-     int process_id,
-     int routing_id,
-     mojo::PendingReceiver<network::mojom::RestrictedCookieManager>* receiver) {
-   DCHECK_CURRENTLY_ON(BrowserThread::UI);
- #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
--  if (origin.scheme() == extensions::kExtensionScheme) {
-+  if (origin.scheme() == extensions::kExtensionScheme
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+      || origin.scheme() == extensions::kArkwebExtensionScheme
-+#endif
-+  ) {
-     DCHECK_EQ(network::mojom::RestrictedCookieManagerRole::SCRIPT, role);
-     extensions::ChromeExtensionCookies::Get(browser_context)
-         ->CreateRestrictedCookieManager(origin, isolation_info,
-                                         std::move(*receiver));
-     return true;
 @@ -6594,23 +6826,44 @@ void ChromeContentBrowserClient::OnNetworkServiceCreated(
    }
  
@@ -462,23 +432,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
    if (service) {
      service->ConfigureNetworkContextParams(in_memory, relative_partition_path,
                                             network_context_params,
-@@ -6619,10 +6872,16 @@ bool ChromeContentBrowserClient::ConfigureNetworkContextParams(
-     // Set default params.
-     network_context_params->user_agent = GetUserAgentBasedOnPolicy(context);
-     network_context_params->accept_language = GetApplicationLocale();
-   }
- 
-+#if BUILDFLAG(ARKWEB_SSL_AUTH_ALGO) || BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
-+  ChromeContentBrowserClientUtils::SSLConfigAndRegisterObserverExt(
-+      context, network_context_params);
-+#endif  // BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST) ||
-+        // BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
-+
-   return true;
- }
- 
- std::vector<base::FilePath>
- ChromeContentBrowserClient::GetNetworkContextsParentDirectory() {
 @@ -6715,11 +6981,15 @@ bool ChromeContentBrowserClient::IsSecurityLevelAcceptableForWebAuthn(
    if (profile->GetPrefs()->GetBoolean(
            webauthn::pref_names::kAllowWithBrokenCerts)) {
@@ -529,20 +482,3 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
          render_frame_host->GetProcess()->GetDeprecatedID(),
          APIPermissionID::kClipboardRead);
    }
-@@ -8386,11 +8715,15 @@ std::string ChromeContentBrowserClient::GetChildProcessSuffix(int child_flags) {
- #endif  // BUILDFLAG(IS_MAC)
- 
- bool ChromeContentBrowserClient::ShouldUseFirstPartyStorageKey(
-     const url::Origin& origin) {
- #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
--  return origin.scheme() == extensions::kExtensionScheme;
-+  return origin.scheme() == extensions::kExtensionScheme
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+         || origin.scheme() == extensions::kArkwebExtensionScheme
-+#endif
-+      ;
- #else
-   return false;
- #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)
- }
- 

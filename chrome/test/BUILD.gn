@@ -1328,6 +1328,9 @@ if (!is_android) {
   test("browser_tests") {
     use_xvfb = use_xvfb_in_this_config
 
+    if (arkweb_test) {
+      configs += [ "//cef/libcef/features:config" ]
+    }
     configs += [ "//build/config:precompiled_headers" ]
     configs += [ ":disable_thinlto_cache_flags" ]
     defines = [ "HAS_OUT_OF_PROC_TEST_RUNNER" ]

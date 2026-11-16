@@ -1,17 +1,4 @@
 diff a/chrome/app/generated_resources.grd b/chrome/app/generated_resources.grd	(rejected hunks)
-@@ -3836,11 +3850,11 @@ are declared in tools/grit/grit_args.gni.
-           Pin to Taskbar
-         </message>
-       </if>
- 
-       <!-- Bluetooth Device Credentials (i.e. PIN/Passkey) dialog -->
--      <if expr="is_win or is_linux or is_chromeos">
-+      <if expr="is_win or is_linux or is_chromeos or is_ohos">
-         <message name="IDS_BLUETOOTH_DEVICE_CREDENTIALS_TITLE" desc="Title of the Bluetooth device credentials prompt dialog.">
-           Device Credentials
-         </message>
-         <!--
-           NOTE: As per Bluetooth spec. v4.2 [Vol 3, Part C] (section 3.2.3.2):
 @@ -5289,10 +5303,13 @@ are declared in tools/grit/grit_args.gni.
          The newest version of "<ph name="EXTENSION_NAME">$1<ex>Gmail Checker</ex></ph>" has been disabled because it requires more permissions.
        </message>

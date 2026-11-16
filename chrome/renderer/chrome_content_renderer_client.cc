@@ -781,11 +781,20 @@ void ChromeContentRendererClient::RenderFrameCreated(
 
   if (!render_frame->IsInFencedFrameTree() ||
       base::FeatureList::IsEnabled(blink::features::kFencedFramesAPIChanges)) {
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+    auto password_autofill_agent = std::make_unique<PasswordAutofillAgentExt>(
+#else
     auto password_autofill_agent = std::make_unique<PasswordAutofillAgent>(
+#endif  // ARKWEB_PASSWORD_AUTOFILL
         render_frame, associated_interfaces);
     auto password_generation_agent = std::make_unique<PasswordGenerationAgent>(
         render_frame, password_autofill_agent.get(), associated_interfaces);
-    new AutofillAgent(render_frame, std::move(password_autofill_agent),
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+    new AutofillAgentExt(
+#else
+    new AutofillAgent(
+#endif      
+      render_frame, std::move(password_autofill_agent),
                       std::move(password_generation_agent),
                       associated_interfaces);
   }

@@ -110,6 +110,12 @@ interface AutofillAgent {
   AcceptDataListSuggestion(
       FieldRendererId field, mojo_base.mojom.String16 value);
 
+  // Tells the renderer to fill the username and password with with given
+  // values on openharmony system.
+  [EnableIf=arkweb_password_autofill]
+  FillAccountSuggestion(mojo_base.mojom.String16 username,
+                        mojo_base.mojom.String16 password);
+
   // Tells the renderer to preview the username and password with the given
   // values.
   PreviewPasswordSuggestion(

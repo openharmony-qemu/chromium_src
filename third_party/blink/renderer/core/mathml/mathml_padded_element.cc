@@ -91,6 +91,11 @@ void MathMLPaddedElement::CollectStyleForPresentationAttribute(
 
 LayoutObject* MathMLPaddedElement::CreateLayoutObject(
     const ComputedStyle& style) {
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+  if (Cssutils::IsMathFormulaDisabledMode()) {
+    return MathMLElement::CreateLayoutObject(style);
+  }
+#endif
   return style.IsDisplayMath()
              ? MakeGarbageCollected<LayoutMathMLBlockWithAnonymousMrow>(this)
              : MathMLElement::CreateLayoutObject(style);

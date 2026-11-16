@@ -25,6 +25,48 @@
 #include "components/permissions/contexts/geolocation_permission_context_android.h"
 #endif
 
+#if BUILDFLAG(IS_OHOS)
+class MockGeolocationPermissionContextOHOS
+    : public permissions::GeolocationPermissionContext {
+ public:
+  MockGeolocationPermissionContextOHOS(content::BrowserContext* browser_context,
+                                       std::unique_ptr<Delegate> delegate)
+      : permissions::GeolocationPermissionContext(browser_context,
+                                                  std::move(delegate)) {}
+
+  MockGeolocationPermissionContextOHOS(
+      const MockGeolocationPermissionContextOHOS&) = delete;
+  MockGeolocationPermissionContextOHOS& operator=(
+      const MockGeolocationPermissionContextOHOS&) = delete;
+
+  ~MockGeolocationPermissionContextOHOS() override = default;
+};
+
+permissions::PermissionManager::PermissionContextMap
+CreatePermissionContextsOHOS(Profile* profile) {
+  permissions::PermissionManager::PermissionContextMap permission_contexts;
+  permission_contexts[ContentSettingsType::GEOLOCATION] =
+      std::make_unique<MockGeolocationPermissionContextOHOS>(
+          profile,
+          std::make_unique<GeolocationPermissionContextDelegate>(profile));
+  return permission_contexts;
+}
+
+class MockPermissionMangerOHOS : public permissions::PermissionManager {
+ public:
+  explicit MockPermissionMangerOHOS(Profile* profile)
+      : permissions::PermissionManager(profile,
+                                       CreatePermissionContextsOHOS(profile)) {}
+  ~MockPermissionMangerOHOS() override = default;
+};
+
+std::unique_ptr<KeyedService> CreateTestingPermissionManagerOHOS(
+    content::BrowserContext* context) {
+  Profile* profile = Profile::FromBrowserContext(context);
+  return std::make_unique<MockPermissionMangerOHOS>(profile);
+}
+#endif
+
 class GeolocationPermissionContextDelegateTests
     : public ChromeRenderViewHostTestHarness {
  protected:

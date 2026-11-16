@@ -1,18 +1,4 @@
 diff a/chrome/browser/prefs/browser_prefs.cc b/chrome/browser/prefs/browser_prefs.cc	(rejected hunks)
-@@ -7,10 +7,13 @@
- #include <array>
- #include <optional>
- #include <string>
- #include <string_view>
- 
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/files/file_path.h"
- #include "base/files/file_util.h"
- #include "base/time/time.h"
- #include "base/trace_event/trace_event.h"
- #include "build/android_buildflags.h"
 @@ -549,18 +556,41 @@
  
  #if BUILDFLAG(ENTERPRISE_DATA_CONTROLS)

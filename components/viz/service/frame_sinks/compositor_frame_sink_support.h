@@ -595,8 +595,17 @@ class VIZ_SERVICE_EXPORT CompositorFrameSinkSupport
 
 
 
-  base::WeakPtrFactory<CompositorFrameSinkSupport> weak_factory_{this};
-};
+  #if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+    // Track consecutive no-damage frames for throttling
+    int consecutive_no_damage_frames_ = 0;
+    static constexpr int kNoDamageThrottleThreshold = 4;
+    // Track whether frame throttling is currently active
+    bool is_throttled_ = false;
+    bool is_throttle_enabled = OHOS::NWeb::OhosAdapterHelper::GetInstance()
+                                      .GetSystemPropertiesInstance()
+                                      .GetBoolParameter("web.throttle.enabled", false);
+  #endif
+  base::WeakPtrFactory<CompositorFrameSinkSupport> weak_factory_{this};};
 
 }  // namespace viz
 

@@ -35,26 +35,3 @@ diff a/components/viz/service/frame_sinks/compositor_frame_sink_support.h b/comp
    // SurfaceClient implementation.
    void OnSurfaceCommitted(Surface* surface) override;
    void OnSurfaceActivated(Surface* surface) override;
-@@ -557,11 +588,20 @@ class VIZ_SERVICE_EXPORT CompositorFrameSinkSupport
- 
-   // If exists, then we need to notify this callback when we have a
-   // SurfaceAnimationManager.
-   base::OnceCallback<void()> surface_animation_manager_callback_;
- 
--  base::WeakPtrFactory<CompositorFrameSinkSupport> weak_factory_{this};
--};
-+  #if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+    // Track consecutive no-damage frames for throttling
-+    int consecutive_no_damage_frames_ = 0;
-+    static constexpr int kNoDamageThrottleThreshold = 4;
-+    // Track whether frame throttling is currently active
-+    bool is_throttled_ = false;
-+    bool is_throttle_enabled = OHOS::NWeb::OhosAdapterHelper::GetInstance()
-+                                      .GetSystemPropertiesInstance()
-+                                      .GetBoolParameter("web.throttle.enabled", false);
-+  #endif
-+  base::WeakPtrFactory<CompositorFrameSinkSupport> weak_factory_{this};};
- 
- }  // namespace viz
- 
- #endif  // COMPONENTS_VIZ_SERVICE_FRAME_SINKS_COMPOSITOR_FRAME_SINK_SUPPORT_H_

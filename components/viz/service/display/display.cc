@@ -16,6 +16,7 @@
 #include <utility>
 #include <variant>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/containers/flat_set.h"
 #include "base/debug/dump_without_crashing.h"
@@ -512,6 +513,16 @@ void Display::InvalidateCurrentSurfaceId() {
   // which won't happen when display is hidden).
   surface_manager_->GarbageCollectSurfaces();
 }
+
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+void Display::ReenableSwapCheck(const SurfaceId& surface_id,
+                                int width,
+                                int height) {
+#if !defined(COMPONENT_BUILD) // FIXME
+  display_utils_->ReenableSwapCheck(surface_id, width, height);
+#endif
+}
+#endif // ARKWEB_MAXIMIZE_RESIZE
 
 void Display::SetColorMatrix(const SkM44& matrix) {
   if (output_surface_)

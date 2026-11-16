@@ -33,23 +33,6 @@ diff a/chrome/browser/extensions/chrome_content_browser_client_extensions_part.c
    }
  
    // Don't translate to effective URLs in all other cases.
-@@ -714,11 +734,15 @@ bool ChromeContentBrowserClientExtensionsPart::IsBuiltinComponent(
-     content::BrowserContext* browser_context,
-     const url::Origin& origin) {
- #if !BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-   return false;
- #else
--  if (origin.scheme() != kExtensionScheme) {
-+  if (origin.scheme() != kExtensionScheme
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+      && origin.scheme() != extensions::kArkwebExtensionScheme
-+#endif
-+  ) {
-     return false;
-   }
- 
-   const auto& extension_id = origin.host();
- 
 @@ -829,11 +853,15 @@ bool ChromeContentBrowserClientExtensionsPart::
    // of an installed extension would get the wrong preferences.
    // TODO(crbug.com/40265045): Once the `web_prefs` have been set based on

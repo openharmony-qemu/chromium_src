@@ -43,7 +43,12 @@ void FindTabHelper::StartFinding(std::u16string search_string,
                                  bool case_sensitive,
                                  bool find_match,
                                  bool scroll_to_match,
-                                 bool run_synchronously_for_testing) {
+                                 bool run_synchronously_for_testing
+#if BUILDFLAG(ARKWEB_FIND_IN_PAGE)
+                                 ,
+                                 bool new_session
+#endif
+) {
   // Remove the carriage return character, which generally isn't in web content.
   const char16_t kInvalidChars[] = u"\r";
   base::RemoveChars(search_string, kInvalidChars, &search_string);

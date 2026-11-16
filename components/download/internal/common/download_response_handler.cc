@@ -7,6 +7,9 @@
 #include <memory>
 
 #include "base/byte_size.h"
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/metrics/histogram_functions.h"
 #include "components/download/public/common/download_stats.h"
 #include "components/download/public/common/download_url_parameters.h"
@@ -15,6 +18,12 @@
 #include "services/network/public/cpp/record_ontransfersizeupdate_utils.h"
 #include "services/network/public/cpp/resource_request.h"
 #include "services/network/public/mojom/early_hints.mojom.h"
+#include "arkweb/build/features/features.h"
+
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+#include "base/command_line.h"
+#include "content/public/common/content_switches.h"
+#endif
 
 namespace download {
 

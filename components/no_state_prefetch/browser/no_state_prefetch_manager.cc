@@ -500,7 +500,12 @@ NoStatePrefetchManager::StartPrefetchingWithPreconnectFallback(
     const std::optional<url::Origin>& initiator_origin,
     const gfx::Rect& bounds,
     SessionStorageNamespaceHandle* session_storage_namespace,
-    base::WeakPtr<content::PreloadingAttempt> attempt) {
+    base::WeakPtr<content::PreloadingAttempt> attempt
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+    ,
+    const std::string& extra_headers
+#endif  // ARKWEB_NO_STATE_PREFETCH
+) {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
 
   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();

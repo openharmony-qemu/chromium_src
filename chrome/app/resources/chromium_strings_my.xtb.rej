@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_my.xtb b/chrome/app/resources/chromium_strings_my.xtb	(rejected hunks)
-@@ -107,10 +107,11 @@
- <translation id="2190166659037789668">အပ်ဒိတ်စစ်ဆေးရန် အမှား- <ph name="UPDATE_CHECK_ERROR" />။</translation>
- <translation id="2199210295479376551">Chromium မှ အကောင့်ကို ဖယ်ရှားရန်</translation>
- <translation id="2210502920229141283">iOS အတွက် Chromium တွင် ‘အရည်အသွေးမြှင့် ဘေးကင်းလုံခြုံသည့် အသုံးပြုမှု’ ဖြင့် သွားရင်းလာရင်း ပိုလုံခြုံနိုင်သည်</translation>
- <translation id="2210682093923538346">အန္တရာယ်ရှိသည့် ဝဘ်ဆိုက်။ Chromium သည် အကြောင်းကြားချက်များကို ဖယ်ရှားလိုက်သည်။</translation>
- <translation id="2236949375853147973">ကျွန်ုပ်၏လုပ်ဆောင်ချက်</translation>
-+<translation id="2238104961394611930">ဖွင့် • Extension ၏ ရင်းမြစ်ကို အတည်ပြု၍ မရနိုင်ပါ</translation>
- <translation id="2238130810669087193">သင့်စက်အားလုံးတွင် လိပ်စာနှင့် အခြားအရာများရယူရန် Chromium သို့ လက်မှတ်ထိုးဝင်ပါ။ လက်မှတ်ထိုးဝင်ပြီးနောက် ဤလိပ်စာကို သင့် Google Account တွင် သိမ်းပါမည်။</translation>
- <translation id="2241627712206172106">သင်သည် ကွန်ပျူတာကို မျှသုံးနေသည် ဆိုလျှင်၊ မိတ်ဆွေများ နှင့် မိသားစုသည် သီးခြားစီ ဝင်ကြည့်နိုင်ကြကာ သူတို့ စိတ်ကြိုက် ပုံစံဖြင့် Chromium ကို သတ်မှတ်ပေးနိုင်ကြသည်။</translation>
- <translation id="2283803047247799269">‘ပုံဖြင့်ရှာဖွေမှု’ သုံး၍ ဤတဘ်ကို ရှာရန်</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{သင့်ဘရောင်ဇာအား နှေးစေသော တဘ်ကို ခဏရပ်ရန် Chromium က အကြံပြုသည်}other{သင့်ဘရောင်ဇာအား နှေးစေသော တဘ်များကို ခဏရပ်ရန် Chromium က အကြံပြုသည်}}</translation>
- <translation id="2307973900865360088">အထိုင်တွင် ဆက်ထားရန်</translation>
 @@ -231,10 +232,11 @@
  <translation id="3509308970982693815">ကျေးဇူးပြု၍ Chromium ၐင်းဒိုးများကို ပိတ်ပြီး ထပ်စမ်းပါ။</translation>
  <translation id="3522404737534491619">သင့်ဝင်းဒိုးကို မျှဝေရန် ‘စနစ် ဆက်တင်များ’ တွင် Chromium အတွက် ဖန်သားပြင်ရိုက်ကူးခြင်းကို ခွင့်ပြုပါ</translation>

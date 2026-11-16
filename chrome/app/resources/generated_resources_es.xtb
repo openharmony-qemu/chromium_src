@@ -8,7 +8,7 @@
 <translation id="100323615638474026">Dispositivo USB (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
 <translation id="1003355351496161312">Navegación segura de Google</translation>
 <translation id="1003917207516838287">Historial de descargas recientes</translation>
-<translation id="1004218526896219317">Acceso a sitios</translation>
+<translation id="1004218526896219317">Acceso al sitio</translation>
 <translation id="1005230401424685968">AAAA</translation>
 <translation id="1005274289863221750">Utilizar el micrófono y la cámara</translation>
 <translation id="1005333234656240382">¿Quieres habilitar la depuración ADB?</translation>
@@ -99,6 +99,7 @@
 <translation id="1061904396131502319">Ya casi es la hora de hacer un descanso</translation>
 <translation id="10619348099955377">Copiar nombre visible</translation>
 <translation id="1062407476771304334">Reemplazar</translation>
+<translation id="106417762508322279">Permisos opcionales</translation>
 <translation id="1064236804542808595">Restaurar accesos directos de la organización</translation>
 <translation id="1065369186007547872">Chrome cree que no quieres recibir notificaciones de este sitio. Por lo tanto, las solicitudes se ocultan para reducir las interrupciones.</translation>
 <translation id="1066964438793906105">Buscar malware</translation>
@@ -613,6 +614,7 @@ Comprueba tus contraseñas en cualquier momento en el <ph name="GOOGLE_PASSWORD_
 <translation id="1462480037563370607">Añadir sitios manualmente</translation>
 <translation id="1462850958694534228">Revisa la actualización del icono</translation>
 <translation id="1463112138205428654">Protección Avanzada ha bloqueado <ph name="FILE_NAME" />.</translation>
+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Es posible que esta extensión deje de ser compatible pronto}other{Es posible que estas extensiones dejen de ser compatibles pronto}}</translation>
 <translation id="1464044141348608623">No permitir que los sitios sepan cuándo usas activamente tu dispositivo</translation>
 <translation id="1464047267926346987">Almacena tus contraseñas, marcadores y más</translation>
 <translation id="1464597059227482327">Si vas a compartir archivos con un Chromebook que no está en tus contactos, comprueba que esté activada la opción Visibilidad Nearby. Para activar Visibilidad Nearby, selecciona la esquina inferior derecha y, después, la opción Visibilidad Nearby para activarla. <ph name="LINK_BEGIN" />Más información<ph name="LINK_END" /></translation>
@@ -1554,7 +1556,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="2186539124645132614">Iniciar nueva conversación con Gemini</translation>
 <translation id="2186711480981247270">Página compartida desde otro dispositivo</translation>
 <translation id="2187675480456493911">La red está sincronizada con otros dispositivos de tu cuenta. Los ajustes modificados por otros usuarios no se sincronizarán. <ph name="LINK_BEGIN" />Más información<ph name="LINK_END" /></translation>
-<translation id="2187906491731510095">Se han actualizado las extensiones</translation>
+<translation id="2187906491731510095">Extensiones actualizadas</translation>
 <translation id="2188881192257509750">Abrir <ph name="APPLICATION" /></translation>
 <translation id="2188919919468240749">¿Eliminar grupo de pestañas?</translation>
 <translation id="2190069059097339078">Aplicación para obtener credenciales Wi-Fi</translation>
@@ -2768,7 +2770,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="3083193146044397360">Bloqueado temporalmente para proteger tu seguridad</translation>
 <translation id="3083899879156272923">Mover la pantalla manteniendo el ratón en el centro</translation>
 <translation id="3084121729444215602">Tu administrador ha fijado <ph name="EXTENSION_NAME" /></translation>
-<translation id="3084548735795614657">Soltar para instalar</translation>
+<translation id="3084548735795614657">Arrastrar aquí para instalar</translation>
 <translation id="3084771660770137092">El proceso de la página web puede haber finalizado porque se haya agotado la memoria de Chrome o por algún otro motivo. Para continuar, vuelve a cargar la página o accede a otra.</translation>
 <translation id="3085412380278336437">El sitio web puede usar la cámara</translation>
 <translation id="3087734570205094154">Abajo</translation>
@@ -3100,7 +3102,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="3340978935015468852">configuración</translation>
 <translation id="3341091511696469129">Chrome puede crear y traducir subtítulos en los idiomas que se muestran aquí</translation>
 <translation id="3341699307020049241">PIN incorrecto. Te quedan <ph name="RETRIES" /> intentos.</translation>
-<translation id="3341703758641437857">Permitir acceso a URL de archivo</translation>
+<translation id="3341703758641437857">Permitir acceso a URL de archivos</translation>
 <translation id="334171495789408663">Token copiado</translation>
 <translation id="3342361181740736773">"<ph name="TRIGGERING_EXTENSION_NAME" />" quiere quitar esta extensión.</translation>
 <translation id="334252345105450327">Haz una captura de pantalla</translation>
@@ -4782,7 +4784,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="461613135510474570">Oración</translation>
 <translation id="461661862154729886">Fuente de energía</translation>
 <translation id="4617001782309103936">Demasiado corto</translation>
-<translation id="4617270414136722281">Opciones de extensión</translation>
+<translation id="4617270414136722281">Opciones de la extensión</translation>
 <translation id="4617880081511131945">No se puede establecer conexión</translation>
 <translation id="4619564267100705184">Demostrar mi identidad</translation>
 <translation id="4619615317237390068">Pestañas de otros dispositivos</translation>
@@ -5390,6 +5392,7 @@ Usa Ctrl + Alt + Reducir el brillo para reducir la pantalla.</translation>
 <translation id="5068553687099139861">mostrar contraseñas</translation>
 <translation id="506886127401228110">Activar aplicaciones web aisladas</translation>
 <translation id="5068919226082848014">Pizza</translation>
+<translation id="5068995096404904646">No hay resultados</translation>
 <translation id="5070630163913211970">La pestaña actual se comparte con Gemini cuando inicias una conversación. <ph name="LINK_BEGIN" />Más información sobre IA y privacidad<ph name="LINK_END" /></translation>
 <translation id="5071295820492622726">Volver a las descargas recientes</translation>
 <translation id="5071892329440114717">Mostrar detalles de la protección estándar</translation>
@@ -10329,6 +10332,7 @@ Puede tratarse de información sobre el software instalado, los archivos, el nav
 <translation id="8861568709166518036">Usa los botones de la pantalla para ir a la pantalla de inicio, volver atrás y cambiar de aplicación. Se habilita automáticamente si se han activado ChromeVox o los clics automáticos.</translation>
 <translation id="8862171793076850931">Se ha rechazado el permiso para enviar contenido. Abre un artículo del Centro de Ayuda en una pestaña nueva para obtener más información.</translation>
 <translation id="8863753581171631212">Abrir enlace en una ventana nueva de <ph name="APP" /></translation>
+<translation id="8863852141506257401">Desactivada · Deshabilitada por lista de bloqueo</translation>
 <translation id="8864055848767439877">Compartiendo <ph name="TAB_NAME" /> con <ph name="APP_NAME" /></translation>
 <translation id="8864104359314908853">Se ha guardado tu contraseña</translation>
 <translation id="8865112428068029930">¿Usas un ordenador compartido? Prueba a abrir una ventana de Incógnito.</translation>
@@ -10607,6 +10611,7 @@ Puede tratarse de información sobre el software instalado, los archivos, el nav
 <translation id="9062873887761404531">Borrar combinación de teclas de navegación</translation>
 <translation id="9063208415146866933">Error de la línea <ph name="ERROR_LINE_START" /> a la <ph name="ERROR_LINE_END" /></translation>
 <translation id="9064275926664971810">Habilita Autocompletar para rellenar formularios web con un solo clic</translation>
+<translation id="9064735624474258556">Esta extensión no puede leer ni modificar la información del sitio ni ejecutarse en segundo plano</translation>
 <translation id="9065203028668620118">Editar</translation>
 <translation id="9066394310994446814">Este elemento se muestra por tu actividad anterior en los servicios de Google. Puedes consultar tus datos, eliminarlos y cambiar los ajustes en <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
         <ph name="BREAK" />

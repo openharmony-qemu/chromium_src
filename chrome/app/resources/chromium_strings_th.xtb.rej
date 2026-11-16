@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_th.xtb b/chrome/app/resources/chromium_strings_th.xtb	(rejected hunks)
-@@ -103,10 +103,11 @@
- <translation id="2190166659037789668">ข้อผิดพลาดในการตรวจสอบการอัปเดต: <ph name="UPDATE_CHECK_ERROR" /></translation>
- <translation id="2199210295479376551">นำบัญชีออกจาก Chromium</translation>
- <translation id="2210502920229141283">ใช้งานได้อย่างปลอดภัยมากขึ้นทุกที่ทุกเวลาด้วย Safe Browsing พร้อมการปกป้องที่ดียิ่งขึ้นใน Chromium สำหรับ iOS</translation>
- <translation id="2210682093923538346">เว็บไซต์อันตราย Chromium นำสิทธิ์เข้าถึงการแจ้งเตือนออกแล้ว</translation>
- <translation id="2236949375853147973">กิจกรรมของฉัน</translation>
-+<translation id="2238104961394611930">เปิด • ไม่สามารถยืนยันแหล่งที่มาของส่วนขยายได้</translation>
- <translation id="2238130810669087193">ลงชื่อเข้าใช้ Chromium เพื่อรับที่อยู่และข้อมูลอื่นๆ ในทุกอุปกรณ์ ระบบจะบันทึกที่อยู่นี้ไว้ในบัญชี Google หลังจากที่คุณลงชื่อเข้าใช้</translation>
- <translation id="2241627712206172106">ถ้าคุณให้ผู้อื่นใช้คอมพิวเตอร์ร่วมด้วย เพื่อนๆ และครอบครัวของคุณสามารถท่องเว็บแยกกันได้และตั้งค่า Chromium ได้ตามที่พวกเขาต้องการ</translation>
- <translation id="2283803047247799269">ค้นหาแท็บนี้ด้วยการค้นหารูปภาพ</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{Chromium แนะนำให้หยุดแท็บที่ทำให้เบราว์เซอร์ทำงานช้าลงชั่วคราว}other{Chromium แนะนำให้หยุดแท็บที่ทําให้เบราว์เซอร์ทำงานช้าลงชั่วคราว}}</translation>
- <translation id="2307973900865360088">ปักหมุดไว้ที่แถบแอป</translation>
 @@ -227,10 +228,11 @@
  <translation id="3509308970982693815">โปรดปิดหน้าต่าง Chromium ทั้งหมดแล้วลองอีกครั้ง</translation>
  <translation id="3522404737534491619">หากต้องการแชร์หน้าต่าง ให้อนุญาตการบันทึกหน้าจอสำหรับ Chromium ใน "การตั้งค่าระบบ"</translation>

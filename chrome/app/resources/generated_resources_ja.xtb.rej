@@ -1,29 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/generated_resources_ja.xtb	(rejected hunks)
-@@ -6,11 +6,11 @@
- <translation id="1002085272681738789">タブが再びアクティブになりました</translation>
- <translation id="1003088604756913841">新しい <ph name="APP" /> ウィンドウでリンクを開く</translation>
- <translation id="100323615638474026">USB デバイス（<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />）</translation>
- <translation id="1003355351496161312">Google セーフ ブラウジング</translation>
- <translation id="1003917207516838287">最近のダウンロード履歴</translation>
--<translation id="1004218526896219317">サイトへのアクセス</translation>
-+<translation id="1004218526896219317">サイトアクセス</translation>
- <translation id="1005230401424685968">YYYY</translation>
- <translation id="1005274289863221750">マイクとカメラを使用する</translation>
- <translation id="1005333234656240382">ADB デバッグを有効にしますか？</translation>
- <translation id="1005671386794704751">ローズ</translation>
- <translation id="1005919400326853998">新しいダイアログで <ph name="CERT_NAME" /> の証明書の詳細を表示します</translation>
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397"><ph name="DEVICE_TYPE" /> へようこそ</translation>
- <translation id="1061373870045429865">このリンクの QR コードを作成</translation>
- <translation id="1061904396131502319">もうすぐ休憩の時間です</translation>
- <translation id="10619348099955377">表示名をコピー</translation>
- <translation id="1062407476771304334">置換</translation>
-+<translation id="106417762508322279">オプションの権限</translation>
- <translation id="1064236804542808595">組織のショートカットを復元</translation>
- <translation id="1065369186007547872">このサイトからの通知をご希望でないと判断されました。ブラウジングの妨げにならないようリクエストは非表示になっています。</translation>
- <translation id="1066964438793906105">マルウェアをスキャン</translation>
- <translation id="1067661089446014701">セキュリティ強化のため、Google アカウントに保存する前にデバイス上でパスワードを暗号化できます。</translation>
- <translation id="1067922213147265141">他の Google サービス</translation>
 @@ -261,10 +262,11 @@
  <translation id="1168704243733734901">最近の AI テーマ <ph name="INDEX" />/<ph name="SUBJECT" />、スタイル: <ph name="STYLE" />、ムード: <ph name="MOOD" />。</translation>
  <translation id="1168799042879144934">前のページについて Google に質問する</translation>
@@ -49,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="1201402288615127009">次へ</translation>
  <translation id="1202116106683864634">このパスキーを削除してもよろしいですか？</translation>
  <translation id="1202596434010270079">キオスクアプリを更新しました。USB スティックを取り外してください。</translation>
-@@ -685,10 +687,11 @@
- <translation id="146219525117638703">ONC 状態</translation>
- <translation id="146220085323579959">インターネットが切断されました。お使いのインターネット接続を確認してから、もう一度お試しください。</translation>
- <translation id="1462480037563370607">サイトを手動で追加</translation>
- <translation id="1462850958694534228">新しいアイコンを確認</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" /> は高度な保護機能によってブロックされました。</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{この拡張機能は、まもなくサポートされなくなる可能性があります}other{これらの拡張機能は、まもなくサポートされなくなる可能性があります}}</translation>
- <translation id="1464044141348608623">サイトによるデバイスのアクティブ状態の検出を許可しない</translation>
- <translation id="1464047267926346987">パスワードやブックマークなどを保存できます</translation>
- <translation id="1464258312790801189">お使いのアカウント</translation>
- <translation id="1464597059227482327">連絡先に登録されていない Chromebook と共有する場合は、その Chromebook で [周辺ユーザーによる検出] がオンになっていることを確認してください。[周辺ユーザーによる検出] をオンにするには、右下の隅を選択してから [周辺ユーザーによる検出] をオンにします。<ph name="LINK_BEGIN" />詳細<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">デバイス設定を行うには、[設定] に移動してください。</translation>
 @@ -1255,11 +1258,11 @@
  <translation id="1833059747301212935">最近使用したドキュメントや今後のカレンダーの予定に簡単にアクセスできます</translation>
  <translation id="183445248400150852">サイトは、ゲームやリモート デスクトップ アプリなどでのユーザーのキーボード入力をオーバーライドするために、この機能を使用します</translation>
@@ -87,18 +50,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">詳細設定</translation>
  <translation id="1974159333077206889">すべてのスピーカーで同じ音声を再生</translation>
  <translation id="1975841812214822307">削除...</translation>
-@@ -1642,10 +1645,11 @@
- <translation id="2096716221239095980">すべてのデータを削除</translation>
- <translation id="2097950021134740304">登録の削除をキャンセル</translation>
- <translation id="2098805196501063469">他のパスワードを確認</translation>
- <translation id="2099883893520019102">過去 15 分間</translation>
- <translation id="2101225219012730419">バージョン:</translation>
-+<translation id="2101982145804934852">この拡張機能に、アクセスするウェブサイト上のデータの読み取りと変更を許可します。</translation>
- <translation id="2102396546234652240">サイトにマイクの使用を許可しない</translation>
- <translation id="2102495993840063010">Android アプリ</translation>
- <translation id="2104166991923847969">アクセス ポイントを自動的にオフにする</translation>
- <translation id="2105809836724866556"><ph name="MODULE_TITLE" /> を非表示にしました</translation>
- <translation id="2106439768713835453">アプリケーションの音声も共有する</translation>
 @@ -1789,11 +1793,11 @@
  <translation id="2204020417499639567">メールを入力しました。</translation>
  <translation id="2204034823255629767">すべての入力内容の読み取りと変更</translation>
@@ -168,19 +119,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="2920346489891435227">右側のビューでリンクを開く</translation>
  <translation id="2920852127376356161">プロトコルの処理を許可しないサイト</translation>
  <translation id="2921081876747860777">ローカルデータを保護するパスワードを作成してください。</translation>
-@@ -3084,11 +3089,11 @@
- <translation id="3082493846131340396">拡張機能</translation>
- <translation id="308268297242056490">URI</translation>
- <translation id="3083193146044397360">セキュリティ保護のために一時的にブロックされています</translation>
- <translation id="3083899879156272923">マウスを画面の中央に固定して画面を移動する</translation>
- <translation id="3084121729444215602"><ph name="EXTENSION_NAME" /> は管理者によって固定されています</translation>
--<translation id="3084548735795614657">ここにドロップすると、インストールされます</translation>
-+<translation id="3084548735795614657">ドロップしてインストール</translation>
- <translation id="3084771660770137092">Chrome のメモリが不足しているか、ウェブページのプロセスが何らかの原因で終了しました。続行するには、ページを再読み込みするか別のページに移動してください。</translation>
- <translation id="3085412380278336437">サイトにカメラの使用が許可されています</translation>
- <translation id="3088052000289932193">サイトで MIDI が使用されています</translation>
- <translation id="3088128611727407543">アプリのプロファイルを準備しています...</translation>
- <translation id="3088325635286126843">名前を変更(&amp;R)...</translation>
 @@ -3150,11 +3155,11 @@
  <translation id="3130863904455712965">履歴、その他</translation>
  <translation id="313205617302240621">パスワードを忘れた場合</translation>
@@ -219,19 +157,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">タブを <ph name="APP_NAME" /> と共有します</translation>
  <translation id="328265255303378234">セッションを再開できません</translation>
  <translation id="3283148363895519428">スマートフォンの指示に沿って設定を続けます。スマートフォンが近くにあり、Bluetooth がオンになっていることをご確認ください。</translation>
-@@ -3423,11 +3429,11 @@
- <translation id="333863344734218290">安全でない公開サイトと非公開サイトについて警告する</translation>
- <translation id="3340620525920140773"><ph name="FILE_NAME" /> のダウンロードが完了しました。</translation>
- <translation id="3340978935015468852">設定</translation>
- <translation id="3341091511696469129">ここに表示されている言語の字幕を作成および翻訳できます</translation>
- <translation id="3341699307020049241">PIN が正しくありません。あと <ph name="RETRIES" /> 回試行できます。</translation>
--<translation id="3341703758641437857">ファイルの URL へのアクセスを許可する</translation>
-+<translation id="3341703758641437857">ファイルURLへのアクセス許可</translation>
- <translation id="334171495789408663">トークンをコピーしました</translation>
- <translation id="3342361181740736773">「<ph name="TRIGGERING_EXTENSION_NAME" />」によってこの拡張機能が削除されます。</translation>
- <translation id="334252345105450327">スクリーンショットを撮って</translation>
- <translation id="3342676858348302881">組織で設定されたショートカットを表示します</translation>
- <translation id="3345886924813989455">サポートされているブラウザが見つかりませんでした</translation>
 @@ -3681,10 +3687,11 @@
  <translation id="3513019849832307207">参加して開く</translation>
  <translation id="3513563267917474897">色相スライダー <ph name="MIN_VALUE" />～<ph name="MAX_VALUE" /></translation>
@@ -306,19 +231,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">デフォルトの検索エンジン</translation>
  <translation id="4044964245574571633">Microsoft OneDrive のストレージを使用</translation>
  <translation id="4045196801416070837">デバイスのサウンド</translation>
-@@ -4544,11 +4554,11 @@
- <translation id="4065931125325392744">この拡張機能はまもなくサポートされなくなる可能性があります</translation>
- <translation id="4066207411788646768">ネットワークで使用できるプリンタを表示するには、インターネット接続を確認してください</translation>
- <translation id="4067839975993712852">現在のタブを既読にする</translation>
- <translation id="4068776064906523561">保存した指紋</translation>
- <translation id="4070132839822635162">ログインしない</translation>
--<translation id="407173827865827707">クリックされた場合のみ</translation>
-+<translation id="407173827865827707">クリック時</translation>
- <translation id="4072805772816336153">しばらくしてからもう一度お試しください</translation>
- <translation id="4074164314564067597">キーボード</translation>
- <translation id="407520071244661467">倍率</translation>
- <translation id="4077623680826964850">VM の起動時または VM への再接続時にタイムアウトしました。</translation>
- <translation id="4077917118009885966">このサイトで広告がブロックされました</translation>
 @@ -4700,10 +4710,11 @@
  <translation id="4191892134568599822"><ph name="FEATURE_NAME" /> で受信しますか？</translation>
  <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" /><ph name="DEVICE_TYPE" /> 限定です。<ph name="END_PARAGRAPH1" /><ph name="BEGIN_PARAGRAPH2" />生成 AI は試験運用版で開発の初期段階のため、現時点では利用が制限されています。<ph name="END_PARAGRAPH2" /></translation>
@@ -343,44 +255,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">パスワードを表示しない</translation>
  <translation id="4565917129334815774">システムログを保存</translation>
  <translation id="4566170377336116390">登録後に変更する場合は、デバイスを出荷時の設定にリセットする（Powerwash）必要があります。</translation>
-@@ -5306,11 +5318,11 @@
- <translation id="4613144866899789710">Linux のインストールをキャンセルしています...</translation>
- <translation id="4613271546271159013">拡張機能によって、新しいタブを開いたときに表示されるページが変更されました。</translation>
- <translation id="461613135510474570">文</translation>
- <translation id="461661862154729886">電源</translation>
- <translation id="4617001782309103936">短すぎます</translation>
--<translation id="4617270414136722281">拡張機能のオプション</translation>
-+<translation id="4617270414136722281">拡張オプション</translation>
- <translation id="4617880081511131945">接続を確立できません</translation>
- <translation id="4619564267100705184">本人確認</translation>
- <translation id="4619615317237390068">他のデバイスからのタブ</translation>
- <translation id="4620757807254334872">マウス</translation>
- <translation id="4620809267248568679">この設定は拡張機能によって行われました。</translation>
-@@ -5902,11 +5914,11 @@
- <translation id="5035846135112863536">下の [詳細] を選択して、<ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> の詳細をご覧ください。</translation>
- <translation id="5037676449506322593">すべてを選択</translation>
- <translation id="5038621320029329200">信頼できる証明書</translation>
- <translation id="5038818366306248416"><ph name="ORIGIN" /> の拡張機能を一切許可しないよう選択しています</translation>
- <translation id="5039071832298038564">デバイスのネットワーク情報</translation>
--<translation id="5039804452771397117">許可する</translation>
-+<translation id="5039804452771397117">許可</translation>
- <translation id="5040262127954254034">プライバシー</translation>
- <translation id="5040823038948176460">その他のコンテンツの設定</translation>
- <translation id="5041509233170835229">Chrome アプリ</translation>
- <translation id="504194357571315770">対応が必要</translation>
- <translation id="5043440033854483429">名前には文字、数字、ハイフン（-）を使用できます。1～15 文字の間で指定してください。</translation>
-@@ -5945,10 +5957,11 @@
- <translation id="5067399438976153555">常にオン</translation>
- <translation id="5067867186035333991"><ph name="HOST" /> がマイクへのアクセスを必要としているときは確認画面を表示する</translation>
- <translation id="5068553687099139861">パスワードを表示</translation>
- <translation id="506886127401228110">独立したウェブアプリをオンにする</translation>
- <translation id="5068919226082848014">ピザ</translation>
-+<translation id="5068995096404904646">ここには何もありません</translation>
- <translation id="5070630163913211970">新しいチャットを開始すると、現在のタブが Gemini と共有されます。<ph name="LINK_BEGIN" />AI とプライバシーの詳細<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">最近のダウンロードに戻る</translation>
- <translation id="5071892329440114717">標準保護機能の詳細を表示</translation>
- <translation id="5072500507106264618">システム サービスのみが位置情報を使用できます</translation>
- <translation id="5072836811783999860">管理対象のブックマークを表示</translation>
 @@ -6202,11 +6215,11 @@
  <translation id="5240931875940563122">Android スマートフォンでログイン</translation>
  <translation id="5241689948221696942">一部の商品について、ウェブから収集したレビューの概要が比較表に表示されます</translation>
@@ -582,27 +456,3 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039"><ph name="USERNAME" /> にログインできません</translation>
  <translation id="8813872945700551674">保護者の方に「<ph name="EXTENSION_NAME" />」を承認してもらいましょう</translation>
  <translation id="8813937837706331325">中量の節約</translation>
-@@ -11450,10 +11472,11 @@
- <translation id="8859662783913000679">保護者のアカウント</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} 件のアカウント}other{{COUNT} 件のアカウント}}</translation>
- <translation id="8861568709166518036">画面上のボタンを使用して、ホームに移動したり、戻ったり、アプリを切り替えたりできます。ChromeVox または自動クリックがオンになっている場合は、自動的にオンになります。</translation>
- <translation id="8862171793076850931">キャストの権限が拒否されました。新しいタブでヘルプセンター記事を開いて詳細を確認します。</translation>
- <translation id="8863753581171631212">新しい <ph name="APP" /> でリンクを開く</translation>
-+<translation id="8863852141506257401">オフ・ブロックリストにより無効化</translation>
- <translation id="8864055848767439877"><ph name="TAB_NAME" /> を <ph name="APP_NAME" /> に共有しています</translation>
- <translation id="8864104359314908853">パスワードを保存しました</translation>
- <translation id="8864458770072227512"><ph name="EMAIL" /> はこのデバイスから削除されました</translation>
- <translation id="8865112428068029930">共有のパソコンをお使いの場合は、シークレット ウィンドウをご活用ください。</translation>
- <translation id="8867102760244540173">タブを検索...</translation>
-@@ -11768,10 +11791,11 @@
- <translation id="9061521313218438086">一般に報告されているデータ侵害でパスワードが検出された場合、Google パスワード マネージャーによってログイン時にパスワードの変更を促すメッセージが表示されます。</translation>
- <translation id="9061694916020926968">Steam for Chromebook（ベータ版）を使用するには、Google アカウントにログインする必要があります。ログインしてから、もう一度お試しください。</translation>
- <translation id="9062468308252555888">14 倍</translation>
- <translation id="9063208415146866933"><ph name="ERROR_LINE_START" />～<ph name="ERROR_LINE_END" /> 行目にエラーがあります</translation>
- <translation id="9064275926664971810">フォームにワンクリックで自動入力できるようにします</translation>
-+<translation id="9064735624474258556">この拡張機能は、サイト情報の読み取りや変更、バックグラウンドでの実行ができません</translation>
- <translation id="9065203028668620118">編集</translation>
- <translation id="9066394310994446814">このアイテムは、Google サービスでの過去のアクティビティに基づいて表示されています。自分のデータの確認や削除、設定の変更は <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> で行うことができます。
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Google が収集するデータの詳細や理由については、<ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" /> をご覧ください。</translation>

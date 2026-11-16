@@ -1,29 +1,4 @@
 diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/generated_resources_es.xtb	(rejected hunks)
-@@ -6,11 +6,11 @@
- <translation id="1002085272681738789">Pestaña activa de nuevo</translation>
- <translation id="1003088604756913841">Abrir enlace en una ventana nueva de <ph name="APP" /></translation>
- <translation id="100323615638474026">Dispositivo USB (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
- <translation id="1003355351496161312">Navegación segura de Google</translation>
- <translation id="1003917207516838287">Historial de descargas recientes</translation>
--<translation id="1004218526896219317">Acceso a sitios</translation>
-+<translation id="1004218526896219317">Acceso al sitio</translation>
- <translation id="1005230401424685968">AAAA</translation>
- <translation id="1005274289863221750">Utilizar el micrófono y la cámara</translation>
- <translation id="1005333234656240382">¿Quieres habilitar la depuración ADB?</translation>
- <translation id="1005671386794704751">Rosa</translation>
- <translation id="1005919400326853998">Ver los detalles del certificado de <ph name="CERT_NAME" /> en un nuevo cuadro de diálogo</translation>
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">Te damos la bienvenida a <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">Crear código QR para este enlace</translation>
- <translation id="1061904396131502319">Ya casi es la hora de hacer un descanso</translation>
- <translation id="10619348099955377">Copiar nombre visible</translation>
- <translation id="1062407476771304334">Reemplazar</translation>
-+<translation id="106417762508322279">Permisos opcionales</translation>
- <translation id="1064236804542808595">Restaurar accesos directos de la organización</translation>
- <translation id="1065369186007547872">Chrome cree que no quieres recibir notificaciones de este sitio. Por lo tanto, las solicitudes se ocultan para reducir las interrupciones.</translation>
- <translation id="1066964438793906105">Buscar malware</translation>
- <translation id="1067661089446014701">Para mayor seguridad, puedes cifrar las contraseñas en tu dispositivo antes de que se guarden en tu cuenta de Google</translation>
- <translation id="1067922213147265141">Otros servicios de Google</translation>
 @@ -261,10 +262,11 @@ Comprueba tus contraseñas en cualquier momento en el <ph name="GOOGLE_PASSWORD_
  <translation id="1168704243733734901">Tema reciente generado por IA n.º <ph name="INDEX" /> de <ph name="SUBJECT" />, con el estilo <ph name="STYLE" /> y el estado de ánimo <ph name="MOOD" /></translation>
  <translation id="1168799042879144934">Preguntar a Google sobre la página anterior</translation>
@@ -49,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">No se puede enviar la pantalla</translation>
  <translation id="1185924365081634987">También puedes intentar <ph name="GUEST_SIGNIN_LINK_START" />navegar como invitado<ph name="GUEST_SIGNIN_LINK_END" /> para solucionar el problema de red.</translation>
  <translation id="1187214683155615962">Alerta de problema de rendimiento</translation>
-@@ -685,10 +687,11 @@ Los permisos que hayas dado a aplicaciones se pueden aplicar a esta cuenta. Pued
- <translation id="146219525117638703">Estado ONC</translation>
- <translation id="146220085323579959">Internet está desconectado. Comprueba la conexión a Internet y vuelve a intentarlo.</translation>
- <translation id="1462480037563370607">Añadir sitios manualmente</translation>
- <translation id="1462850958694534228">Revisa la actualización del icono</translation>
- <translation id="1463112138205428654">Protección Avanzada ha bloqueado <ph name="FILE_NAME" />.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Es posible que esta extensión deje de ser compatible pronto}other{Es posible que estas extensiones dejen de ser compatibles pronto}}</translation>
- <translation id="1464044141348608623">No permitir que los sitios sepan cuándo usas activamente tu dispositivo</translation>
- <translation id="1464047267926346987">Almacena tus contraseñas, marcadores y más</translation>
- <translation id="1464258312790801189">Tus cuentas</translation>
- <translation id="1464597059227482327">Si vas a compartir archivos con un Chromebook que no está en tus contactos, comprueba que esté activada la opción Visibilidad Nearby. Para activar Visibilidad Nearby, selecciona la esquina inferior derecha y, después, la opción Visibilidad Nearby para activarla. <ph name="LINK_BEGIN" />Más información<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Para ver las preferencias del dispositivo, ve a Configuración.</translation>
 @@ -1448,11 +1451,11 @@ Los permisos que hayas dado a aplicaciones se pueden aplicar a esta cuenta. Pued
  <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
  <translation id="1969550816138571473">Preparando</translation>
@@ -86,19 +49,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="2111670510994270194">Nueva pestaña a la derecha</translation>
  <translation id="2111778868023567359">No volverás a ver grupos de pestañas en esta página</translation>
  <translation id="2112554630428445878">Te damos la bienvenida, <ph name="USERNAME" /></translation>
-@@ -1765,11 +1769,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="2184272387334793084">Inicia sesión para acceder a tus contraseñas y más en todos tus dispositivos</translation>
- <translation id="2184515124301515068">Permitir que Chrome elija cuándo los sitios pueden reproducir sonidos (recomendado)</translation>
- <translation id="2186206192313702726">Google Lens</translation>
- <translation id="2186711480981247270">Página compartida desde otro dispositivo</translation>
- <translation id="2187675480456493911">La red está sincronizada con otros dispositivos de tu cuenta. Los ajustes modificados por otros usuarios no se sincronizarán. <ph name="LINK_BEGIN" />Más información<ph name="LINK_END" /></translation>
--<translation id="2187906491731510095">Se han actualizado las extensiones</translation>
-+<translation id="2187906491731510095">Extensiones actualizadas</translation>
- <translation id="2188881192257509750">Abrir <ph name="APPLICATION" /></translation>
- <translation id="2188919919468240749">¿Eliminar grupo de pestañas?</translation>
- <translation id="2190069059097339078">Aplicación para obtener credenciales Wi-Fi</translation>
- <translation id="2190355936436201913">(vacío)</translation>
- <translation id="2190967441465539539">No se puede acceder a la cámara ni al micrófono</translation>
 @@ -1792,11 +1796,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="2204020417499639567">Correo electrónico rellenado.</translation>
  <translation id="2204034823255629767">Leer y modificar todo lo que escribas</translation>
@@ -142,19 +92,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">Exportación finalizada correctamente</translation>
  <translation id="2355314311311231464">Se ha producido un error en la configuración porque no se ha podido acceder a los detalles de tu cuenta. Vuelve a intentarlo. Código de error: <ph name="ERROR_CODE" />.</translation>
  <translation id="2355477091455974894">Opciones de ahorro de energía</translation>
-@@ -3090,11 +3095,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="3082493846131340396">extensiones</translation>
- <translation id="308268297242056490">URI</translation>
- <translation id="3083193146044397360">Bloqueado temporalmente para proteger tu seguridad</translation>
- <translation id="3083899879156272923">Mover la pantalla manteniendo el ratón en el centro</translation>
- <translation id="3084121729444215602">Tu administrador ha fijado <ph name="EXTENSION_NAME" /></translation>
--<translation id="3084548735795614657">Soltar para instalar</translation>
-+<translation id="3084548735795614657">Arrastrar aquí para instalar</translation>
- <translation id="3084771660770137092">El proceso de la página web puede haber finalizado porque se haya agotado la memoria de Chrome o por algún otro motivo. Para continuar, vuelve a cargar la página o accede a otra.</translation>
- <translation id="3085412380278336437">El sitio web puede usar la cámara</translation>
- <translation id="3088052000289932193">El sitio web está usando MIDI</translation>
- <translation id="3088128611727407543">Preparando perfil de la aplicación…</translation>
- <translation id="3088325635286126843">&amp;Cambiar nombre...</translation>
 @@ -3156,11 +3161,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="3130863904455712965">Historial y más</translation>
  <translation id="313205617302240621">¿Has olvidado tu contraseña?</translation>
@@ -180,19 +117,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Compartiendo una pestaña con <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">No se puede reanudar la sesión</translation>
  <translation id="3283148363895519428">Sigue las instrucciones de tu teléfono para continuar con la configuración. Asegúrate de que tu teléfono esté cerca y tenga el Bluetooth activado.</translation>
-@@ -3431,11 +3437,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="333863344734218290">Te avisa de los sitios públicos y privados no seguros</translation>
- <translation id="3340620525920140773">Descarga completa: <ph name="FILE_NAME" />.</translation>
- <translation id="3340978935015468852">configuración</translation>
- <translation id="3341091511696469129">Chrome puede crear y traducir subtítulos en los idiomas que se muestran aquí</translation>
- <translation id="3341699307020049241">PIN incorrecto. Te quedan <ph name="RETRIES" /> intentos.</translation>
--<translation id="3341703758641437857">Permitir acceso a URL de archivo</translation>
-+<translation id="3341703758641437857">Permitir acceso a URL de archivos</translation>
- <translation id="334171495789408663">Token copiado</translation>
- <translation id="3342361181740736773">"<ph name="TRIGGERING_EXTENSION_NAME" />" quiere quitar esta extensión.</translation>
- <translation id="334252345105450327">Haz una captura de pantalla</translation>
- <translation id="3342676858348302881">Tu organización gestiona los accesos directos</translation>
- <translation id="3345886924813989455">No se ha encontrado ningún navegador compatible.</translation>
 @@ -3689,10 +3695,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="3513019849832307207">Unirme y abrir</translation>
  <translation id="3513563267917474897">Control deslizante del tono de <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
@@ -291,31 +215,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Ocultar contraseña</translation>
  <translation id="4565917129334815774">Almacenar registros del sistema</translation>
  <translation id="4566170377336116390">Si quieres cambiarlo después de registrarte, tendrás que restablecer el estado de fábrica (Powerwash) de tu dispositivo.</translation>
-@@ -5316,11 +5328,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="4613144866899789710">Cancelando la instalación de Linux...</translation>
- <translation id="4613271546271159013">Una extensión ha cambiado la página que se muestra cuando abres una nueva pestaña.</translation>
- <translation id="461613135510474570">Oración</translation>
- <translation id="461661862154729886">Fuente de energía</translation>
- <translation id="4617001782309103936">Demasiado corto</translation>
--<translation id="4617270414136722281">Opciones de extensión</translation>
-+<translation id="4617270414136722281">Opciones de la extensión</translation>
- <translation id="4617880081511131945">No se puede establecer conexión</translation>
- <translation id="4619564267100705184">Demostrar mi identidad</translation>
- <translation id="4619615317237390068">Pestañas de otros dispositivos</translation>
- <translation id="4620757807254334872">ratón</translation>
- <translation id="4620809267248568679">Una extensión aplica esta opción.</translation>
-@@ -5955,10 +5967,11 @@ Usa Ctrl + Alt + Reducir el brillo para reducir la pantalla.</translation>
- <translation id="5067399438976153555">Siempre activado</translation>
- <translation id="5067867186035333991">Preguntar si <ph name="HOST" /> quiere acceder al micrófono</translation>
- <translation id="5068553687099139861">mostrar contraseñas</translation>
- <translation id="506886127401228110">Activar aplicaciones web aisladas</translation>
- <translation id="5068919226082848014">Pizza</translation>
-+<translation id="5068995096404904646">No hay resultados</translation>
- <translation id="5070630163913211970">La pestaña actual se comparte con Gemini cuando inicias una conversación. <ph name="LINK_BEGIN" />Más información sobre IA y privacidad<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">Volver a las descargas recientes</translation>
- <translation id="5071892329440114717">Mostrar detalles de la protección estándar</translation>
- <translation id="5072500507106264618">Solo los servicios del sistema pueden usar tu ubicación</translation>
- <translation id="5072836811783999860">Mostrar marcadores administrados</translation>
 @@ -6214,11 +6227,11 @@ Usa Ctrl + Alt + Reducir el brillo para reducir la pantalla.</translation>
  <translation id="5240931875940563122">Iniciar sesión con un teléfono Android</translation>
  <translation id="5241689948221696942">En el caso de algunos productos, las tablas comparativas resumen reseñas de Internet</translation>
@@ -517,27 +416,3 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039">No se puede iniciar sesión como <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">Pídele a tu padre o a tu madre que apruebe "<ph name="EXTENSION_NAME" />"</translation>
  <translation id="8813937837706331325">Ahorro medio</translation>
-@@ -11466,10 +11488,11 @@ Puede tratarse de información sobre el software instalado, los archivos, el nav
- <translation id="8859662783913000679">Cuenta parental</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} cuenta}other{{COUNT} cuentas}}</translation>
- <translation id="8861568709166518036">Usa los botones de la pantalla para ir a la pantalla de inicio, volver atrás y cambiar de aplicación. Se habilita automáticamente si se han activado ChromeVox o los clics automáticos.</translation>
- <translation id="8862171793076850931">Se ha rechazado el permiso para enviar contenido. Abre un artículo del Centro de Ayuda en una pestaña nueva para obtener más información.</translation>
- <translation id="8863753581171631212">Abrir enlace en una ventana nueva de <ph name="APP" /></translation>
-+<translation id="8863852141506257401">Desactivada · Deshabilitada por lista de bloqueo</translation>
- <translation id="8864055848767439877">Compartiendo <ph name="TAB_NAME" /> con <ph name="APP_NAME" /></translation>
- <translation id="8864104359314908853">Se ha guardado tu contraseña</translation>
- <translation id="8864458770072227512">Se ha eliminado <ph name="EMAIL" /> del dispositivo</translation>
- <translation id="8865112428068029930">¿Usas un ordenador compartido? Prueba a abrir una ventana de Incógnito.</translation>
- <translation id="8867102760244540173">Buscar pestañas...</translation>
-@@ -11784,10 +11807,11 @@ Puede tratarse de información sobre el software instalado, los archivos, el nav
- <translation id="9061521313218438086">Si Chrome detecta que una de tus contraseñas aparece en una brecha pública de seguridad de datos, el Gestor de contraseñas de Google puede ofrecerte cambiarla si has iniciado sesión.</translation>
- <translation id="9061694916020926968">Debes iniciar sesión en una cuenta de Google para usar Steam para Chromebook (beta). Inicia sesión y vuelve a intentarlo.</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933">Error de la línea <ph name="ERROR_LINE_START" /> a la <ph name="ERROR_LINE_END" /></translation>
- <translation id="9064275926664971810">Habilita Autocompletar para rellenar formularios web con un solo clic</translation>
-+<translation id="9064735624474258556">Esta extensión no puede leer ni modificar la información del sitio ni ejecutarse en segundo plano</translation>
- <translation id="9065203028668620118">Editar</translation>
- <translation id="9066394310994446814">Este elemento se muestra por tu actividad anterior en los servicios de Google. Puedes consultar tus datos, eliminarlos y cambiar los ajustes en <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Si quieres saber qué datos recoge Google y por qué lo hace, visita <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />.</translation>

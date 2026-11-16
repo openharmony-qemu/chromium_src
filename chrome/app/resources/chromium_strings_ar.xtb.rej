@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_ar.xtb b/chrome/app/resources/chromium_strings_ar.xtb	(rejected hunks)
-@@ -104,10 +104,11 @@
- <translation id="2190166659037789668">خطأ في عملية التحقق من التحديث: <ph name="UPDATE_CHECK_ERROR" />.</translation>
- <translation id="2199210295479376551">‏إزالة الحساب من Chromium</translation>
- <translation id="2210502920229141283">‏يمكنك الحفاظ على أمانك أثناء التنقّل باستخدام ميزة "الحماية المحسّنة للتصفّح الآمن" في Chromium على أجهزة iOS</translation>
- <translation id="2210682093923538346">‏هذا الموقع الإلكتروني خطير، لذلك أزال Chromium إذن الإشعارات.</translation>
- <translation id="2236949375853147973">نشاطي</translation>
-+<translation id="2238104961394611930">قيد التشغيل • يتعذر التحقق من مصدر هذا الامتداد</translation>
- <translation id="2238130810669087193">‏يمكنك تسجيل الدخول إلى Chromium للوصول إلى العناوين وغيرها على جميع أجهزتك. وسيتم حفظ هذا العنوان في حسابك على Google بعد تسجيل الدخول.</translation>
- <translation id="2241627712206172106">‏إذا كنت تشارك الكمبيوتر مع أصدقائك وعائلتك، فبإمكانهم التصفح على حدة وإعداد Chromium على النحو الذي يريدونه.</translation>
- <translation id="2283803047247799269">البحث في علامة التبويب هذه باستخدام ميزة "البحث بالصور"</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{‏ينصح Chromium بإيقاف علامة التبويب التي تبطئ المتصفّح مؤقتًا}zero{‏ينصح Chromium بإيقاف علامات التبويب التي تبطئ المتصفّح مؤقتًا}two{‏ينصح Chromium بإيقاف علامتَي التبويب اللتين تبطئان المتصفّح مؤقتًا}few{‏ينصح Chromium بإيقاف علامات التبويب التي تبطئ المتصفّح مؤقتًا}many{‏ينصح Chromium بإيقاف علامات التبويب التي تبطئ المتصفّح مؤقتًا}other{‏ينصح Chromium بإيقاف علامات التبويب التي تبطئ المتصفّح مؤقتًا}}</translation>
- <translation id="2307973900865360088">‏إبقاء التطبيق في شريط التطبيقات (Dock)</translation>
 @@ -228,10 +229,11 @@
  <translation id="3509308970982693815">‏يُرجى إغلاق جميع نوافذ Chromium وإعادة المحاولة.</translation>
  <translation id="3522404737534491619">‏لمشاركة النافذة، يجب السماح بتسجيل الشاشة في Chromium ضِمن "إعدادات النظام" (System Settings)</translation>

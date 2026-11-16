@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_es.xtb b/chrome/app/resources/chromium_strings_es.xtb	(rejected hunks)
-@@ -106,10 +106,11 @@ Es posible que algunas funciones no estén disponibles y que no se guarden los c
- <translation id="2190166659037789668">Error de comprobación de actualizaciones: <ph name="UPDATE_CHECK_ERROR" />.</translation>
- <translation id="2199210295479376551">Eliminar cuenta de Chromium</translation>
- <translation id="2210502920229141283">Aumenta tu seguridad estés donde estés con Navegación segura mejorada en Chromium para iOS</translation>
- <translation id="2210682093923538346">Sitio peligroso. Chromium ha eliminado las notificaciones.</translation>
- <translation id="2236949375853147973">Mi Actividad</translation>
-+<translation id="2238104961394611930">Activada • No se puede verificar el origen de la extensión</translation>
- <translation id="2238130810669087193">Para acceder a tus direcciones y más en todos tus dispositivos, inicia sesión en Chromium. Esta dirección se guardará en tu cuenta de Google cuando inicies sesión.</translation>
- <translation id="2241627712206172106">Si compartes un ordenador, tus amigos y familiares pueden navegar de forma independiente y configurar Chromium a su gusto.</translation>
- <translation id="2283803047247799269">Buscar en esta pestaña con la búsqueda por imágenes</translation>
- <translation id="2287771843518581140">{NUM_TABS,plural, =1{Chromium recomienda pausar la pestaña que ralentiza tu navegador}other{Chromium recomienda pausar las pestañas que ralentizan tu navegador}}</translation>
- <translation id="2307973900865360088">Mantener en el Dock</translation>
 @@ -230,10 +231,11 @@ Es posible que algunas funciones no estén disponibles y que no se guarden los c
  <translation id="3509308970982693815">Cierra todas las ventanas de Chromium e inténtalo de nuevo.</translation>
  <translation id="3522404737534491619">Para compartir tu ventana, permite la grabación de pantalla de Chromium en Ajustes del sistema</translation>

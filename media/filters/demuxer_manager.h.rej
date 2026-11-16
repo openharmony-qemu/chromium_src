@@ -1,17 +1,4 @@
 diff a/media/filters/demuxer_manager.h b/media/filters/demuxer_manager.h	(rejected hunks)
-@@ -105,11 +115,11 @@ class MEDIA_EXPORT DemuxerManager {
-   void InvalidateWeakPtrs();
- 
-   void OnPipelineError(PipelineStatus error);
-   void SetLoadedUrl(GURL url);
-   const GURL& LoadedUrl() const;
--#if BUILDFLAG(ENABLE_HLS_DEMUXER)
-+#if BUILDFLAG(ENABLE_HLS_DEMUXER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
-   PipelineStatus SelectHlsFallbackMechanism(bool cryptographic_url);
- #endif  // BUILDFLAG(ENABLE_HLS_DEMUXER)
-   void DisallowFallback();
- 
-   // Methods that help manage demuxers
 @@ -123,10 +133,13 @@ class MEDIA_EXPORT DemuxerManager {
    // if a demuxer couldn't be created.
    PipelineStatus CreateDemuxer(

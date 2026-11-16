@@ -1791,6 +1791,62 @@ source_set("core") {
     ]
   }
 
+  if (is_ohos) {
+    sources += [
+      "first_run/first_run_internal_linux.cc",
+      "memory_details_linux.cc",
+      "enterprise/signals/signals_aggregator_factory.cc",
+      "enterprise/signals/signals_aggregator_factory.h",
+      "enterprise/signals/system_signals_service_host_factory.cc",
+      "enterprise/signals/system_signals_service_host_factory.h",
+      "enterprise/signals/user_permission_service_factory.cc",
+      "enterprise/signals/user_permission_service_factory.h",
+      "enterprise/signals/user_delegate_impl.cc",
+      "enterprise/signals/user_delegate_impl.h",
+      "enterprise/signin/managed_profile_creation_controller.cc",
+      "enterprise/signin/managed_profile_creation_controller.h",
+      "obsolete_system/obsolete_system_stub.cc",
+      "policy/browser_dm_token_storage_linux.cc",
+      "policy/browser_dm_token_storage_linux.h",
+      "supervised_user/linux_mac_windows/supervised_user_web_content_handler_impl.cc",
+      "supervised_user/linux_mac_windows/supervised_user_web_content_handler_impl.h",
+      "supervised_user/linux_mac_windows/parent_access_view.cc",
+      "supervised_user/linux_mac_windows/parent_access_view.h",
+      "supervised_user/linux_mac_windows/parent_access_dialog_result_observer.cc",
+      "supervised_user/linux_mac_windows/parent_access_dialog_result_observer.h",
+      "enterprise/profile_management/profile_management_features.cc",
+      "enterprise/profile_management/profile_management_features.h",
+      "supervised_user/supervised_user_verification_page.cc",
+      "supervised_user/supervised_user_verification_page.h",
+      "supervised_user/supervised_user_verification_page_youtube.cc",
+      "supervised_user/supervised_user_verification_page_youtube.h",
+    ]
+
+    if (arkweb_test) {
+      sources += [
+        "enterprise/signin/managed_profile_required_navigation_throttle.cc",
+        "enterprise/signin/managed_profile_required_navigation_throttle.h",
+      ]
+    }
+
+    if (arkweb_asan) {
+      sources += [
+        "enterprise/connectors/device_trust/attestation/browser/attestation_switches.cc",
+        "enterprise/connectors/device_trust/attestation/browser/attestation_switches.h",
+        "enterprise/connectors/device_trust/attestation/browser/browser_attestation_service.cc",
+        "enterprise/connectors/device_trust/attestation/browser/browser_attestation_service.h",
+        "enterprise/connectors/device_trust/attestation/browser/crypto_utility.cc",
+        "enterprise/connectors/device_trust/attestation/browser/crypto_utility.h",
+        "enterprise/connectors/device_trust/attestation/browser/google_keys.cc",
+        "enterprise/connectors/device_trust/attestation/browser/google_keys.h",
+        "enterprise/connectors/device_trust/attestation/browser/device_attester.cc",
+        "enterprise/connectors/device_trust/attestation/browser/device_attester.h",
+        "enterprise/connectors/device_trust/attestation/browser/profile_attester.cc",
+        "enterprise/connectors/device_trust/attestation/browser/profile_attester.h",
+      ]
+    }
+  }
+
   if (is_linux || is_chromeos) {
     sources += [
       "chrome_browser_main_linux.cc",
@@ -2131,6 +2187,14 @@ source_set("core") {
     ]
   }
 
+  if (enable_arkweb) {
+    deps += [ "//arkweb/build/features" ]
+  }
+
+  if (enable_arkweb) {
+    public_deps += [ "//arkweb/build/features" ]
+  }
+
   if (enable_builtin_search_provider_assets) {
     deps += [
       "//third_party/search_engines_data:search_engines_scaled_resources_grit",
@@ -2163,6 +2227,43 @@ source_set("core") {
         deps += [ "//chrome/browser/android/vr:vr_jni_headers" ]
       }
     }
+  }
+
+  if (is_ohos) {
+    sources += [
+      "first_run/upgrade_util_linux.cc",
+      "first_run/upgrade_util_linux.h",
+      "//arkweb/chromium_ext/chrome/browser/shell_integration_ohos.cc",
+      "//arkweb/chromium_ext/chrome/browser/platform_util_ohos.cc",
+      "//arkweb/chromium_ext/chrome/browser/icon_loader_ohos.cc",
+    ]
+    if (arkweb_asan) {
+      sources += [
+        "shell_integration_linux.cc",
+        "shell_integration_linux.h",
+      ]
+    }
+    deps += [
+      "//chrome/app/theme:chrome_unscaled_resources_grit"
+    ]
+  }
+
+    if (arkweb_asan) {
+    sources -= []
+  }
+
+  if (is_arkweb) {
+    sources += [
+      "media/webrtc/window_icon_util_ozone.cc",
+    ]
+    sources += arkweb_chrome_browser_notifications_sources
+    deps += [
+      "//ohos/adapter:adapter",
+    ]
+  }
+
+  if (is_arkweb) {
+    sources += [ "fullscreen_linux.cc" ]
   }
 
   if (is_posix) {

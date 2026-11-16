@@ -121,6 +121,11 @@ source_set("browser") {
     "//ui/base",
     "//ui/events/blink:blink_features",
   ]
+
+  #if BUILDFLAG(ARKWEB_BFCACHE)
+  if (is_arkweb) {
+    sources += arkweb_components_page_load_metrics_browser_sources
+  }  #endif  // BUILDFLAG(ARKWEB_BFCACHE)
 }
 
 source_set("test_support") {

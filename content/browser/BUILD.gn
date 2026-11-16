@@ -2426,6 +2426,54 @@ source_set("browser") {
     "worker_host/worker_util.h",
   ]
 
+  if (defined(arkweb_logger_report) && arkweb_logger_report) {
+    deps += [
+      "//base:base_static",
+      "//base:base",
+    ]
+  }
+
+  if (arkweb_arkweb_extensions && !is_component_build) {
+    deps += [
+      "//extensions/common:mojom",
+    ]
+  }
+
+  if (arkweb_webrtc) {
+    import("//arkweb/chromium_ext/content/browser/renderer_host/media/arkweb_content_browser_renderer_host_media.gni")
+    sources += arkweb_content_browser_renderer_host_media_sources
+  }
+
+  if (is_arkweb_ext &&report_sys_event) {
+    defines += [ "REPORT_SYS_EVENT" ]
+  }
+
+  if (defined(arkweb_reader_mode) && arkweb_reader_mode) {
+    deps += [ "//components/dom_distiller/content/common/mojom" ]
+  }
+
+  if (arkweb_blank_screen_monitor) {
+    deps += [
+      "//arkweb/chromium_ext/components/blank_screen:frame_analysis",
+      "//arkweb/chromium_ext/components/blank_screen:blank_screen_monitor",
+      "//arkweb/chromium_ext/components/blank_screen:blank_screen_monitor_browser",
+    ]
+    sources += [
+      "//arkweb/chromium_ext/components/blank_screen/gpu_evidence_collector.cc",
+      "//arkweb/chromium_ext/components/blank_screen/gpu_evidence_collector.h",
+      "//arkweb/chromium_ext/components/blank_screen/blank_screen_monitor.cc",
+      "//arkweb/chromium_ext/components/blank_screen/blank_screen_monitor.h",
+    ]
+  }
+
+  if (arkweb_software_compositor) {
+    sources += [
+      "//arkweb/chromium_ext/content/browser/ohos/software_compositor_host_ohos.cc",
+      "//arkweb/chromium_ext/content/browser/ohos/software_compositor_host_ohos.h",
+    ]
+    sources += arkweb_content_browser_renderer_host_sources
+  }
+
   if (is_android) {
     sources += [
       "memory_pressure/user_level_memory_pressure_signal_generator.cc",
@@ -3579,6 +3627,10 @@ source_set("browser") {
       deps += [ "//media/mojo/mojom:web_speech_recognition" ]
     }
 
+    if (defined(arkweb_fido) && arkweb_fido) {
+      sources += arkweb_webauth_ext_sources
+    }
+
     deps += [
       "//components/device_event_log",
       "//components/password_manager/core/common",
@@ -3660,6 +3712,38 @@ source_set("browser") {
     deps += [
       "//components/tracing:tracing_etw",
       "//ui/base/ime/win",
+    ]
+  }
+
+  if (arkweb_suspend_all_timers) {
+    import(
+        "//arkweb/chromium_ext/content/browser/ohos/arkweb_content_browser_ohos_ext.gni")
+    sources += arkweb_content_browser_ohos_sources
+    include_dirs = ohos_src_includes
+    deps += [ "//ohos_glue:ohos_adapter_glue_source" ]
+  }
+
+  if (is_arkweb && arkweb_wpt) {
+    sources += arkweb_content_browser_font_unique_name_lookup_sources
+    sources += [
+      "font_unique_name_lookup/font_unique_name_lookup_service.cc",
+      "font_unique_name_lookup/font_unique_name_lookup_service.h",
+    ]
+    deps += [
+      "//build/config/freetype",
+      "//third_party/blink/public/common:font_unique_name_table_proto",
+      "//third_party/blink/public/mojom:mojom_platform_blink"
+    ]
+  }
+
+  if (defined(arkweb_custom_fonts) && arkweb_custom_fonts) {
+    sources += arkweb_custom_font_lookup_content_browser_sources
+  }
+
+  if (arkweb_css_input_time) {
+    sources += [
+      "//arkweb/chromium_ext/content/browser/ohos/date_time_chooser_ohos.cc",
+      "//arkweb/chromium_ext/content/browser/ohos/date_time_chooser_ohos.h",
     ]
   }
 
@@ -3822,6 +3906,40 @@ source_set("browser") {
       "devtools/protocol/native_profiling_handler.h",
       "profiling_utils.cc",
     ]
+  }
+
+  if (arkweb_media) {
+    import(
+        "//arkweb/chromium_ext/media/base/ohos/arkweb_media_base_ohos_ext.gni")
+
+    sources += arkweb_media_base_ohos_sources
+
+    lib_dirs = []
+    if (target_cpu == "arm") {
+      lib_dirs += [
+        "//ohos_sdk/openharmony/native/sysroot/usr/lib/arm-linux-ohos/",
+      ]
+    } else if (target_cpu == "arm64") {
+      lib_dirs += [ "//ohos_sdk/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos/" ]
+    } else if (target_cpu == "x86" || target_cpu == "x64") {
+      lib_dirs += [ "//ohos_sdk/openharmony/native/sysroot/usr/lib/x86_64-linux-ohos/" ]
+    }
+
+    libs = [ "native_window" ]
+
+    defines += [ "IS_MEDIA_IMPL" ]
+  }
+
+  #if BUILDFLAG(ARKWEB_BFCACHE)
+  if (is_arkweb) {
+    sources += [
+      "//arkweb/chromium_ext/content/browser/renderer_host/ark_web_back_forward_cache_impl.cc",
+      "//arkweb/chromium_ext/content/browser/renderer_host/ark_web_back_forward_cache_impl.h",
+    ]
+  }  #endif // BUILDFLAG(ARKWEB_BFCACHE)
+
+  if (defined(is_arkweb_ext) && is_arkweb_ext) {
+    sources += chromium_content_browser_ext_gn_sources
   }
 
   # TODO(crbug.com/371609830): Remove dep on experiment end.

@@ -967,6 +967,13 @@ void RenderThreadImpl::RegisterSchemes() {
   // googlechrome:
   WebString google_chrome_scheme(WebString::FromAscii(kGoogleChromeScheme));
   WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(google_chrome_scheme);
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  WebString arkweb_scheme(WebString::FromASCII(kArkWebUIScheme));
+  WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(arkweb_scheme);
+  WebSecurityPolicy::RegisterURLSchemeAsNotAllowingJavascriptURLs(
+      arkweb_scheme);
+#endif
 }
 
 void RenderThreadImpl::RecordAction(const base::UserMetricsAction& action) {
@@ -1729,6 +1736,17 @@ void RenderThreadImpl::OnRendererBackgrounded() {
   discardable_memory_allocator_->OnBackgrounded();
   base::allocator::PartitionAllocSupport::Get()->OnBackgrounded();
   blink::OnProcessBackgrounded();
+
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+  if (has_reported_initial_foreground_memory_ &&
+      !has_reported_background_memory_) {
+    if (!MemoryMonitorImpl::GetInstance()->IsInitialized()) {
+      return;
+    }
+    has_reported_background_memory_ = true;
+    MemoryMonitorImpl::GetInstance()->StartCollectBasicRenderMemory(true);
+  }
+#endif
 }
 
 void RenderThreadImpl::OnRendererForegrounded() {
@@ -1739,6 +1757,16 @@ void RenderThreadImpl::OnRendererForegrounded() {
       MainFrameCounter::has_main_frame());
   blink::OnProcessForegrounded();
   process_foregrounded_count_++;
+
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+  if (!has_reported_initial_foreground_memory_) {
+    if (!MemoryMonitorImpl::GetInstance()->IsInitialized()) {
+      return;
+    }
+    has_reported_initial_foreground_memory_ = true;
+    MemoryMonitorImpl::GetInstance()->StartCollectBasicRenderMemory(false);
+  }
+#endif
 }
 
 void RenderThreadImpl::OnRendererInterfaceReceiver(

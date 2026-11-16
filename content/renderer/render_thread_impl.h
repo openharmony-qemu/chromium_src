@@ -118,6 +118,10 @@ class VariationsRenderThreadObserver;
 class DCOMPTextureFactory;
 #endif
 
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+class NativeTextureFactory;
+#endif
+
 // The RenderThreadImpl class represents the main thread, where `blink::WebView`
 // instances live.  Most of the communication occurs in the form of mojo IPC
 // messages, however there is still some legacy IPC messages.  They are

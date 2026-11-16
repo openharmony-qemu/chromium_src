@@ -29,24 +29,6 @@ diff a/content/renderer/render_thread_impl.cc b/content/renderer/render_thread_i
    // SetRuntimeFeaturesDefaultsAndUpdateFromArgs() so that command line
    // arguments take precedence over (and can disable) "test" features.
    GetContentClient()
-@@ -933,10 +960,17 @@ void RenderThreadImpl::RegisterSchemes() {
-   WebSecurityPolicy::RegisterURLSchemeAsError(error_scheme);
- 
-   // googlechrome:
-   WebString google_chrome_scheme(WebString::FromASCII(kGoogleChromeScheme));
-   WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(google_chrome_scheme);
-+
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  WebString arkweb_scheme(WebString::FromASCII(kArkWebUIScheme));
-+  WebSecurityPolicy::RegisterURLSchemeAsDisplayIsolated(arkweb_scheme);
-+  WebSecurityPolicy::RegisterURLSchemeAsNotAllowingJavascriptURLs(
-+      arkweb_scheme);
-+#endif
- }
- 
- void RenderThreadImpl::RecordAction(const base::UserMetricsAction& action) {
-   GetRendererHost()->RecordUserMetricsAction(action.str_);
- }
 @@ -1470,10 +1504,22 @@ void RenderThreadImpl::SetWebKitSharedTimersSuspended(bool suspend) {
    if (suspend) {
      main_thread_scheduler_->PauseTimersForAndroidWebView();
@@ -70,48 +52,6 @@ diff a/content/renderer/render_thread_impl.cc b/content/renderer/render_thread_i
  #endif
  }
  
-@@ -1653,20 +1699,41 @@ void RenderThreadImpl::OnRendererBackgrounded() {
-   UpdateForegroundCrashKey(/*foreground=*/false);
-   main_thread_scheduler_->SetRendererBackgrounded(true);
-   discardable_memory_allocator_->OnBackgrounded();
-   base::allocator::PartitionAllocSupport::Get()->OnBackgrounded();
-   blink::OnProcessBackgrounded();
-+
-+#if BUILDFLAG(ARKWEB_CRASHPAD)
-+  if (has_reported_initial_foreground_memory_ &&
-+      !has_reported_background_memory_) {
-+    if (!MemoryMonitorImpl::GetInstance()->IsInitialized()) {
-+      return;
-+    }
-+    has_reported_background_memory_ = true;
-+    MemoryMonitorImpl::GetInstance()->StartCollectBasicRenderMemory(true);
-+  }
-+#endif
- }
- 
- void RenderThreadImpl::OnRendererForegrounded() {
-   UpdateForegroundCrashKey(/*foreground=*/true);
-   main_thread_scheduler_->SetRendererBackgrounded(false);
-   discardable_memory_allocator_->OnForegrounded();
-   base::allocator::PartitionAllocSupport::Get()->OnForegrounded(
-       MainFrameCounter::has_main_frame());
-   blink::OnProcessForegrounded();
-   process_foregrounded_count_++;
-+
-+#if BUILDFLAG(ARKWEB_CRASHPAD)
-+  if (!has_reported_initial_foreground_memory_) {
-+    if (!MemoryMonitorImpl::GetInstance()->IsInitialized()) {
-+      return;
-+    }
-+    has_reported_initial_foreground_memory_ = true;
-+    MemoryMonitorImpl::GetInstance()->StartCollectBasicRenderMemory(false);
-+  }
-+#endif
- }
- 
- void RenderThreadImpl::OnMemoryPressure(
-     base::MemoryPressureLevel memory_pressure_level) {
-   TRACE_EVENT(
 @@ -1759,9 +1826,18 @@ void RenderThreadImpl::OnMemoryPressureFromBrowserReceived(
    if (!blink_platform_impl_) {
      return;

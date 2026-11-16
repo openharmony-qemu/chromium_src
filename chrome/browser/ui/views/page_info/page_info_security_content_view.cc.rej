@@ -28,15 +28,3 @@ diff a/chrome/browser/ui/views/page_info/page_info_security_content_view.cc b/ch
  
      std::u16string subtitle_text;
      // Only show the EV certificate details if there are no errors or mixed
-@@ -146,10 +154,11 @@ void PageInfoSecurityContentView::SetIdentityInfo(
-             base::UTF8ToUTF16(certificate_->subject().organization_names[0]),
-             base::UTF8ToUTF16(certificate_->subject().country_name));
-       }
-     }
- 
-+#if BUILDFLAG(CHROME_ROOT_STORE_SUPPORTED)
-     if (base::FeatureList::IsEnabled(net::features::kVerifyQWACs)) {
-       std::u16string qwac_title =
-           l10n_util::GetStringUTF16(IDS_PAGE_INFO_QWAC_STATUS_TITLE);
-       const ui::ImageModel qwac_icon =
-           PageInfoViewFactory::GetImageModel(vector_icons::kQwacStatusIcon);

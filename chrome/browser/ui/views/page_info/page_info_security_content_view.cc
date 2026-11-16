@@ -163,6 +163,7 @@ void PageInfoSecurityContentView::SetIdentityInfo(
       }
     }
 
+#if BUILDFLAG(CHROME_ROOT_STORE_SUPPORTED)
     if (base::FeatureList::IsEnabled(net::features::kVerifyQWACs)) {
       std::u16string qwac_title =
           l10n_util::GetStringUTF16(IDS_PAGE_INFO_QWAC_STATUS_TITLE);

@@ -1190,17 +1190,21 @@ void ChromeDownloadManagerDelegate::ShouldCompleteDownloadInternal(
 bool ChromeDownloadManagerDelegate::ShouldCompleteDownload(
     DownloadItem* item,
     base::OnceClosure user_complete_callback) {
+#if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
+  return true;
+#else
   return IsDownloadReadyForCompletion(
       item, base::BindOnce(
                 &ChromeDownloadManagerDelegate::ShouldCompleteDownloadInternal,
                 weak_ptr_factory_.GetWeakPtr(), item->GetId(),
                 std::move(user_complete_callback)));
+#endif
 }
 
 bool ChromeDownloadManagerDelegate::ShouldOpenDownload(
     DownloadItem* item,
     content::DownloadOpenDelayedCallback callback) {
-#if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
+#if BUILDFLAG(ENABLE_EXTENSIONS_CORE) && !BUILDFLAG(IS_ARKWEB)
   if (extensions::util::IsExtensionDownload(*item) &&
       !extensions::WebstoreInstaller::GetAssociatedApproval(*item) &&
       !profile_->IsOffTheRecord()) {
@@ -1589,7 +1593,7 @@ void ChromeDownloadManagerDelegate::NotifyExtensions(
   CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M161);
   CHECK(!download->IsTransient(), base::NotFatalUntil::M161);
 
-#if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
+#if BUILDFLAG(ENABLE_EXTENSIONS_CORE) && (!BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS))
   extensions::ExtensionDownloadsEventRouter* router =
       DownloadCoreServiceFactory::GetForBrowserContext(profile_)
           ->GetExtensionEventRouter();

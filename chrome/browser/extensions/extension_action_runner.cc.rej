@@ -14,18 +14,6 @@ diff a/chrome/browser/extensions/extension_action_runner.cc b/chrome/browser/ext
  #include "chrome/browser/ui/browser_finder.h"
  #include "chrome/browser/ui/browser_window.h"
  #include "chrome/browser/ui/extensions/extensions_dialogs.h"
-@@ -440,10 +450,11 @@ void ExtensionActionRunner::DidFinishNavigation(
-   for (auto& scripts : pending_scripts_) {
-     RunCallbackOnPendingScript(scripts.second, false);
-   }
-   pending_scripts_.clear();
-   web_request_blocked_.clear();
-+  extensions_to_ignore_active_tab_granted_.clear();
-   was_used_on_page_ = false;
- 
-   // Note: This needs to be called *after* the maps have been updated, so that
-   // when the UI updates, this object returns the proper result for "wants to
-   // run".
 @@ -458,10 +469,15 @@ void ExtensionActionRunner::DidFinishNavigation(
                                            navigation_handle->GetNavigationId());
    }

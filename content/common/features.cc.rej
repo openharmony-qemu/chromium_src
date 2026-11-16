@@ -27,21 +27,6 @@ diff a/content/common/features.cc b/content/common/features.cc	(rejected hunks)
  BASE_FEATURE(kEmbeddingRequiresOptIn, base::FEATURE_DISABLED_BY_DEFAULT);
  
  // Enables error reporting for JS errors inside DevTools frontend host
-@@ -362,10 +381,14 @@ BASE_FEATURE(kIOSurfaceCapturer, base::FEATURE_ENABLED_BY_DEFAULT);
- #endif
- 
- // When enabled, child process will not terminate itself when IPC is reset.
- BASE_FEATURE(kKeepChildProcessAfterIPCReset, base::FEATURE_DISABLED_BY_DEFAULT);
- 
-+// When enabled, the renderer process will be killed if it provides
-+// invalid (non-allowlisted) headers in a navigation request.
-+BASE_FEATURE(kKillOnInvalidNavigationHeaders, base::FEATURE_ENABLED_BY_DEFAULT);
-+
- // Enables Local Network Access checks for all types of web workers.
- //
- // The exact checks run are the same as for other document subresources, and
- // depends on the state of the main Local Network Access feature flags
- //`kLocalNetworkAccessChecks`.
 @@ -653,10 +676,14 @@ BASE_FEATURE(kServiceWorkerStaticRouterStartServiceWorker,
  // When disabled the ServiceWorker Client.url property will be the document URL
  // including changes to history.pushState().

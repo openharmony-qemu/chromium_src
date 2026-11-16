@@ -110,22 +110,6 @@ diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/thir
        status: {"iOS": "", "default": "stable"},
      },
      // This is to add an option to enable the Reveal button on password inputs while waiting ::reveal gets standardized.
-@@ -4137,10 +4159,15 @@
-       // the buffer before resolving the read request.
-       // https://chromestatus.com/feature/6396991665602560
-       name: "ReadableStreamBYOBReaderReadMinOption",
-       status: "stable",
-     },
-+    {
-+      // Shipping in M148, so should be removed around M150.
-+      name: "RecheckParentDuringNodeVectorInsertion",
-+      status: "stable",
-+    },
-     {
-       name: "RecordSameDocumentPresentationTimeOnce",
-       status: "stable",
-     },
-     // If enabled, both Accept-Language HTTP header and JavaScript getter will
 @@ -4677,10 +4706,15 @@
        name: "SendBeaconThrowForBlobWithNonSimpleType",
        public: true,

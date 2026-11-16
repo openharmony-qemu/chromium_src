@@ -1,16 +1,4 @@
 diff a/chrome/browser/extensions/script_injection_tracker_browsertest.cc b/chrome/browser/extensions/script_injection_tracker_browsertest.cc	(rejected hunks)
-@@ -47,10 +47,11 @@
- #include "extensions/browser/user_script_manager.h"
- #include "extensions/common/extension_features.h"
- #include "extensions/common/features/feature_channel.h"
- #include "extensions/common/manifest_handlers/permissions_parser.h"
- #include "extensions/test/extension_test_message_listener.h"
-+#include "extensions/test/permissions_manager_waiter.h"
- #include "extensions/test/result_catcher.h"
- #include "extensions/test/test_content_script_load_waiter.h"
- #include "extensions/test/test_extension_dir.h"
- #include "net/dns/mock_host_resolver.h"
- #include "net/test/embedded_test_server/controllable_http_response.h"
 @@ -162,10 +163,66 @@ class ScriptInjectionTrackerBrowserTest : public ExtensionBrowserTest {
  
      content::WebContents* new_web_contents = GetActiveWebContents();

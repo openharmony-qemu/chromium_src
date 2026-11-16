@@ -1,28 +1,4 @@
 diff a/content/browser/renderer_host/ipc_utils.cc b/content/browser/renderer_host/ipc_utils.cc	(rejected hunks)
-@@ -6,10 +6,11 @@
- 
- #include <optional>
- #include <utility>
- 
- #include "base/debug/crash_logging.h"
-+#include "base/debug/dump_without_crashing.h"
- #include "base/strings/to_string.h"
- #include "content/browser/bad_message.h"
- #include "content/browser/blob_storage/chrome_blob_storage_context.h"
- #include "content/browser/child_process_security_policy_impl.h"
- #include "content/browser/renderer_host/frame_tree_node.h"
-@@ -21,10 +22,11 @@
- #include "content/public/browser/browser_thread.h"
- #include "content/public/browser/child_process_host.h"
- #include "content/public/browser/render_process_host.h"
- #include "content/public/common/url_constants.h"
- #include "mojo/public/cpp/system/message_pipe.h"
-+#include "net/http/http_request_headers.h"
- #include "third_party/blink/public/mojom/navigation/navigation_params.mojom.h"
- 
- namespace content {
- 
- namespace {
 @@ -422,6 +428,37 @@ bool VerifyNavigationInitiator(
    }
  

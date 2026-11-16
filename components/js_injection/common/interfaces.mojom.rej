@@ -1,41 +1,4 @@
 diff a/components/js_injection/common/interfaces.mojom b/components/js_injection/common/interfaces.mojom	(rejected hunks)
-@@ -32,10 +32,36 @@ struct DocumentStartJavaScript {
-   int32 script_id;
-   mojo_base.mojom.String16 script;
-   origin_matcher.mojom.OriginMatcher origin_matcher;
- };
- 
-+// DocumentJavaScriptRegexRules struct contains the JavaScript snippet |script| and
-+// the regex rules |script_regex_rules|. We will run the script if the frame's
-+// regex rules matches any rules in the |script_regex_rules|.
-+[EnableIf=arkweb_jsproxy]
-+struct ScriptRegexRule {
-+  mojo_base.mojom.String16 second_level_domain;
-+  mojo_base.mojom.String16 rule;
-+};
-+
-+[EnableIf=arkweb_jsproxy]
-+struct DocumentJavaScriptRegexRules {
-+  int32 script_id;
-+  mojo_base.mojom.String16 script;
-+  array<ScriptRegexRule> script_regex_rules;
-+};
-+
-+// DocumentEndJavaScript struct contains the JavaScript snippet |script| and
-+// the corresponding |origin_matcher|. We will run the script if the frame's
-+// origin matches any rules in the |origin_matcher| when document end.
-+[EnableIf=arkweb_js_on_document_end]
-+struct DocumentEndJavaScript {
-+  int32 script_id;
-+  mojo_base.mojom.String16 script;
-+  origin_matcher.mojom.OriginMatcher origin_matcher;
-+};
-+
- // The ArrayBuffer arm of the JsWebMessage union below, which contains the
- // ArrayBuffer payload sent between JavaScript and browser.
- struct JsWebMessageArrayBufferValue {
-   mojo_base.mojom.BigBuffer array_buffer_value;
-   // If is_resizable_by_user_javascript is false, then max_byte_length is
 @@ -99,6 +125,70 @@ interface JsCommunication {
    // allowed_origin_rules.
    AddDocumentStartScript(js_injection.mojom.DocumentStartJavaScript script);

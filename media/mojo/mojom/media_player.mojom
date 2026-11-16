@@ -141,6 +141,106 @@ interface MediaPlayerObserver {
   // Notifies that the video visibility has changed.
   OnVideoVisibilityChanged(bool meets_visibility_threshold);
 
+  [EnableIf=arkweb_custom_video_player]
+  UpdateLayerRect(gfx.mojom.Rect rect);
+
+  [EnableIf=arkweb_custom_video_player]
+  FullscreenChanged(bool is_fullscreen);
+
+  [EnableIf=arkweb_video_assistant]
+  OnVideoPlaying(VideoAttributesForVAST video_attributes);
+
+  [EnableIf=arkweb_video_assistant]
+  OnUpdateVideoAttributes(VideoAttributesForVAST video_attributes);
+
+  [EnableIf=arkweb_video_assistant]
+  OnVideoDestroyed();
+
+  // Notifies that the title of playing content.
+  [EnableIf=arkweb_media_avsession]
+  OnGetMediaTitle(string data);
+
+  // Notifies that the video poster of playing content.
+  [EnableIf=arkweb_media_avsession]
+  OnGetVideoPoster(string data);
+
+  // Notifies that the title of playing content initialized.
+  [EnableIf=arkweb_media_avsession]
+  OnInitMediaTitle();
+
+  // Notifies that the video poster of playing content initialized.
+  [EnableIf=arkweb_media_avsession]
+  OnInitVideoPoster();
+
+  [EnableIf=arkweb_video_assistant]
+  OnFullScreenOverlayEnter(MediaInfoForVAST media_info);
+
+  [EnableIf=arkweb_video_assistant]
+  OnAVCastStarted(MediaInfoForVAST media_info);
+
+  [EnableIf=arkweb_video_assistant]
+  UpdatePlayStateOverlay(uint32 playState);
+
+  [EnableIf=arkweb_video_assistant]
+  MutedChangedOverlay(bool muted);
+
+  [EnableIf=arkweb_video_assistant]
+  PlaybackRateChangedOverlay(double playback_rate);
+
+  [EnableIf=arkweb_video_assistant]
+  DurationChangedOverlay(double duration);
+
+  [EnableIf=arkweb_video_assistant]
+  TimeUpdateOverlay(double current_time);
+
+  [EnableIf=arkweb_video_assistant]
+  BufferedEndTimeChangedOverlay(double buffered_end_time);
+
+  [EnableIf=arkweb_video_assistant]
+  EndedOverlay();
+
+  [EnableIf=arkweb_video_assistant]
+  FullscreenChangedOverlay(bool fullscreen);
+
+  [EnableIf=arkweb_video_assistant]
+  SeekingOverlay();
+
+  [EnableIf=arkweb_video_assistant]
+  SeekingFinishedOverlay();
+
+  [EnableIf=arkweb_video_assistant]
+  ErrorOverlay(int32 error_code, string error_msg);
+
+  [EnableIf=arkweb_video_assistant]
+  VideoSizeChangedOverlay(int32 width, int32 height);
+
+  [EnableIf=arkweb_video_assistant]
+  FullscreenOverlayChanged(bool fullscreen_overlay, string decoder_name);
+
+  [EnableIf=arkweb_video_assistant]
+  OnVolumeChanged(double volume);
+
+  [EnableIf=arkweb_pip]
+  OnPictureInPictureStateChanged(uint32 state, int32 width, int32 height);
+
+  [EnableIf=arkweb_media_cast]
+  OnMediaCastEnter();
+ 
+  [EnableIf=arkweb_media_cast]
+  OnNotifyMeidaCastUri(string media_uri);
+ 
+  [EnableIf=arkweb_media_cast]
+  HandleStopMediaCast();
+ 
+  [EnableIf=arkweb_media_cast]
+  UpdateRemotePlayState(bool is_playing);
+ 
+  [EnableIf=arkweb_media_cast]
+  UpdateRemotePlayPosition(int64 position);
+ 
+  [EnableIf=arkweb_media_cast]
+  SetPauseByAvcast(bool pause_avcast);
+
   // Notifies the browser process of save video frame's availability.
   OnVideoFrameAvailabilityChanged(bool available);
 };

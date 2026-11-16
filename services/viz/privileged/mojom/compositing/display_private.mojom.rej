@@ -11,23 +11,3 @@ diff a/services/viz/privileged/mojom/compositing/display_private.mojom b/service
  [DirectReceiver]
  interface DisplayPrivate {
    SetDisplayVisible(bool visible);
-@@ -27,10 +28,19 @@ interface DisplayPrivate {
-   // Attempts to immediately swap a frame with the current size if possible,
-   // then will no longer swap until Resize() is called with a non-empty size.
-   [EnableIf=is_win, Sync]
-   DisableSwapUntilResize() => ();
- 
-+  [EnableIf=is_ohos, Sync]
-+  SetShouldFrameSubmissionBeforeDraw(bool should) => ();
-+
-+  [EnableIf=is_ohos]
-+  SetDrawRect(gfx.mojom.Rect rect);
-+
-+  [EnableIf=is_ohos]
-+  SetDrawMode(int32 mode);
-+
-   // Resizes the display.
-   Resize(gfx.mojom.Size size);
- 
-   // Sets the matrix that will be used to transform the output color of the
-   // display. This only works in GPU compositing.

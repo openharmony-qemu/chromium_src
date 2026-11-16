@@ -546,8 +546,10 @@ struct NetworkContextParams {
 
   // Binds to the cookie manager associated with this network context, which
   // should only be handed out to trusted processes.
-  [EnableIf=is_android]
+  // #if BUILDFLAG(ARKWEB_COOKIE)
+  [EnableIf=is_android_or_arkweb_cookie]
   pending_receiver<CookieManager>? cookie_manager;
+  // #endif
 
   // Callback interface for signaling that the provisional cookie store has
   // been closed and it's safe to open the cookie database. Used by Android
@@ -656,6 +658,11 @@ struct NetworkContextParams {
   // created out of this, will perform all network request using only
   // |bound_network|.
   int64 bound_network = -1;
+
+  // #ifdef ARKWEB_LOGGER_REPORT
+  [EnableIf=arkweb_logger_report]
+  bool is_strict_log_mode = true;
+  // #endif ARKWEB_LOGGER_REPORT
 
   // Enables usage of net::dns::StaleHostResolver. This is only available
   // as opt-in in Android. This will be used during constructing
@@ -1795,6 +1802,18 @@ interface NetworkContext {
                               string sct_list)
       => (int32 error_code, CertVerifyResult cv_result, bool pkp_bypassed);
 
+  [EnableIf=arkweb_prp_preload]
+  InitPRParallelPreloadMgr();
+
+  [EnableIf=arkweb_prp_preload]
+  StartPage(string url, NetworkAnonymizationKey networkAnonymizationKey, uint64 addr_web_handle) => (string page_origin_url);
+
+  [EnableIf=arkweb_prp_preload]
+  StopPage(uint64 addr_web_handle);
+
+  [EnableIf=arkweb_prp_preload]
+  SetURLLoaderFactoryParam(URLLoaderFactoryParams params);
+
   // Performs 2-QWAC verification. Returns the verified 2-QWAC certificate
   // chain if `binding` is a valid 2-QWAC binding for `hostname` which binds
   // `tls_certificate`, or null otherwise.
@@ -1992,6 +2011,12 @@ interface NetworkContext {
            MutableNetworkTrafficAnnotationTag traffic_annotation,
            mojo_base.mojom.UnguessableToken network_restrictions_id);
 
+  [EnableIf=arkweb_custom_dns]
+  SetHostIP(string HostName, array<string> Address, uint32 AliveTime);
+
+  [EnableIf=arkweb_custom_dns]
+  ClearHostIP(string HostName);
+
   // Gets the DeviceBoundSessionManager associated with this network context.
   //
   // This must only be passed to trusted processes.
@@ -2003,6 +2028,11 @@ interface NetworkContext {
   // origins.
   AddQuicHints(array<url.mojom.SchemeHostPort> origins,
                NetworkAnonymizationKey network_anonymization_key);
+
+  [EnableIf=arkweb_media]
+  LookupServerBasicAuthCredentials(
+      url.mojom.Url url, NetworkAnonymizationKey network_anonymization_key)
+      => (AuthCredentials? credentials);
 
   // Requests that the network service prioritizes QUIC connections to hostnames
   // matching the given wildcard suffixes (e.g. ".google.com"). Unlike

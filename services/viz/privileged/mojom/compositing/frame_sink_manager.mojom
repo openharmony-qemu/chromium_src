@@ -375,9 +375,16 @@ interface FrameSinkManagerClient {
       blink.mojom.SameDocNavigationScreenshotDestinationToken destination_token,
       CopyOutputResult copy_output_result);
 
+  // Send restore render fit callback to host client
+  [EnableIf=arkweb_maximize_resize]
+  RestoreRenderFit(uint32 client_id, uint32 sink_id);
+
   // Called by Viz when the connection is established and the shared memory for
   // touch state is available.
   OnVizTouchStateAvailable(mojo_base.mojom.ReadOnlySharedMemoryRegion region);
+
+  [EnableIf=arkweb_rotate_resize]
+  ModifyRenderFit(int32 fitType, uint32 client_id, uint32 sink_id);
 
   // Called by Viz when a view transition requests to allow the browser to
   // shutdown the old renderer process.

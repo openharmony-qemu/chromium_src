@@ -164,6 +164,12 @@ interface GpuChannel {
       int32 route_id,
       pending_associated_receiver<DCOMPTexture> receiver) => (bool success);
 
+  [Sync, EnableIf=is_arkweb] CreateNativeTexture(
+      int32 native_id,
+      int32 texture_owner_mode,
+      bool is_custom_media_player,
+      pending_associated_receiver<StreamTexture> receiver) => (int32 native_embed_id);
+
   // Instructs the command buffer to wait asynchronously until its State is
   // changed by the reader to have a current token value within the (inclusive)
   // range [start, end]. Once in range, the command buffer will reply and
@@ -215,6 +221,15 @@ interface GpuChannel {
   CopyNativeGmbToSharedMemoryAsync(gfx.mojom.GpuMemoryBufferHandle
       buffer_handle, mojo_base.mojom.UnsafeSharedMemoryRegion shared_memory)
                      => (bool success);
+
+  [EnableIf=arkweb_blank_optimize]
+  SetBlanklessDumpInfo(uint32 nweb_id, uint64 blankless_key, uint64 frame_sink_id, int32 lcp_time, int64 pref_hash);
+
+  [Sync, EnableIf=arkweb_heif_support]
+  DecodeHeif(mojo_base.mojom.BigBuffer heif_data)
+      => (array<uint8> pixels, 
+          gfx.mojom.Size size, 
+          string error);
 
   // Signals the completion of an asynchronous wait for `sync_tokens`.
   SignalSyncToken(array<SyncToken> sync_tokens) => ();

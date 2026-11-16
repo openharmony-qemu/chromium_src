@@ -397,6 +397,10 @@ class NET_EXPORT ClientSocketPool : public LowerLayeredPool {
     additional_capacity_ = additional_capacity;
   }
 
+#if BUILDFLAG(ARKWEB_NETWORK_SERVICE)
+  virtual void SetSocketIdleTimeout(int32_t timeout) {}
+#endif
+
   const SocketPoolAdditionalCapacity& AdditionalCapacityForTest() const {
     return AdditionalCapacity();
   }

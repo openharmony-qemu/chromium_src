@@ -368,6 +368,8 @@ class TestResolveProxyDelegate : public ProxyDelegate {
   void SetProxyResolutionService(
       ProxyResolutionService* proxy_resolution_service) override {}
 
+#include "arkweb/chromium_ext/net/proxy_resolution/test_resolve_proxy_delegate_for_include.cc"
+
  private:
   int num_resolve_proxy_called_ = 0;
   bool add_proxy_ = false;

@@ -13,17 +13,3 @@ diff a/net/http/http_network_transaction.cc b/net/http/http_network_transaction.
  #include "base/feature_list.h"
  #include "base/format_macros.h"
  #include "base/functional/bind.h"
-@@ -22,10 +23,13 @@
- #include "base/metrics/sparse_histogram.h"
- #include "base/notreached.h"
- #include "base/strings/string_number_conversions.h"
- #include "base/strings/string_util.h"
- #include "base/time/time.h"
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
-+#include "base/trace_event/trace_event.h"
-+#endif
- #include "base/timer/timer.h"
- #include "base/trace_event/trace_event.h"
- #include "base/tracing/protos/chrome_track_event.pbzero.h"
- #include "base/values.h"
- #include "build/build_config.h"

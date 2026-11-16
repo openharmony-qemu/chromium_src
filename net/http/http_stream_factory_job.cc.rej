@@ -1,22 +1,4 @@
 diff a/net/http/http_stream_factory_job.cc b/net/http/http_stream_factory_job.cc	(rejected hunks)
-@@ -781,10 +781,17 @@ int HttpStreamFactory::Job::DoInitConnectionImpl() {
-       if (job_type_ == PRECONNECT) {
-         return OK;
-       }
-       negotiated_protocol_ = NextProto::kProtoHTTP2;
-       next_state_ = STATE_CREATE_STREAM;
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+      resolve_info_ = existing_spdy_session_->GetResolveInfo();
-+      if (delegate_) {
-+        delegate_->AddExtraConnectionAttemptsToRequest(
-+            this, existing_spdy_session_->GetExtraConnectionAttempts());
-+      }
-+#endif
-       return OK;
-     }
-   }
- 
-   establishing_tunnel_ = !UsingHttpProxyWithoutTunnel();
 @@ -805,11 +812,17 @@ int HttpStreamFactory::Job::DoInitConnectionImpl() {
      return PreconnectSocketsForHttpRequest(
          destination_, request_info_.load_flags, priority_, session_,

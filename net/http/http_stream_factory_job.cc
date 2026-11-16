@@ -813,6 +813,13 @@ int HttpStreamFactory::Job::DoInitConnectionImpl() {
         return OK;
       }
       next_state_ = STATE_CREATE_STREAM;
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+      resolve_info_ = existing_spdy_session_->GetResolveInfo();
+      if (delegate_) {
+        delegate_->AddExtraConnectionAttemptsToRequest(
+            this, existing_spdy_session_->GetExtraConnectionAttempts());
+      }
+#endif
       return OK;
     }
   }

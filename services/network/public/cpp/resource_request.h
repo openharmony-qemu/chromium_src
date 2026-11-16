@@ -195,6 +195,9 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE) ResourceRequest {
   // `CreateForRedirect()` is no-op when for `RequestType::kOther`.
   void UpdateOnRedirect(const net::RedirectInfo& redirect_info);
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
+  int request_id_perf_stat_;
+#endif
   // See comments in network.mojom.URLRequest in url_request.mojom for details
   // of each field.
   // LINT.IfChange(ResourceRequestFields)

@@ -17,24 +17,6 @@ diff a/net/dns/dns_transaction.cc b/net/dns/dns_transaction.cc	(rejected hunks)
  
    int DoSendQuery(int rv) {
      DCHECK_NE(ERR_IO_PENDING, rv);
-@@ -1257,10 +1269,17 @@ class DnsTransactionImpl final : public DnsTransaction {
- 
-   void SetRequestPriority(RequestPriority priority) override {
-     request_priority_ = priority;
-   }
- 
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  void SetNotNeedMoreAttemptIPQueryType(
-+      uint16_t not_need_more_attempt_query_type) override {
-+    not_need_more_attempt_query_type_ = not_need_more_attempt_query_type;
-+  }
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+
-  private:
-   // Wrapper for the result of a DnsUDPAttempt.
-   struct AttemptResult {
-     AttemptResult() = default;
-     AttemptResult(int rv, const DnsAttempt* attempt)
 @@ -1442,10 +1461,15 @@ class DnsTransactionImpl final : public DnsTransaction {
      DCHECK(secure_);
  
@@ -51,18 +33,3 @@ diff a/net/dns/dns_transaction.cc b/net/dns/dns_transaction.cc	(rejected hunks)
                              resolve_context_->url_request_context(),
                              resolve_context_->isolation_info(),
                              request_priority_, /*is_probe=*/false);
-@@ -1781,10 +1812,14 @@ class DnsTransactionImpl final : public DnsTransaction {
-   std::unique_ptr<DnsServerIterator> dns_server_iterator_;
- 
-   base::OneShotTimer timer_;
-   std::unique_ptr<base::ElapsedTimer> time_from_start_;
- 
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  uint16_t not_need_more_attempt_query_type_ = dns_protocol::kTypeANY;
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+
-   base::SafeRef<ResolveContext> resolve_context_;
-   RequestPriority request_priority_ = DEFAULT_PRIORITY;
- 
-   THREAD_CHECKER(thread_checker_);
- 

@@ -104,6 +104,10 @@
 #include "components/winhttp/scoped_hinternet.h"
 #endif  // BUILDFLAG(IS_WIN)
 
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+#include "arkweb/chromium_ext/net/base/fallback_proxy_constants.h"
+#endif
+
 namespace net {
 class HttpResponseHeaders;
 class ProxyServer;

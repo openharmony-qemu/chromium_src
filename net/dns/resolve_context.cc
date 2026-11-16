@@ -810,4 +810,8 @@ EchMode ResolveContext::GetEchMode(std::string_view host) const {
   return url_request_context_->ssl_config_service()->GetEchMode(host);
 }
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+#include "arkweb/chromium_ext/net/dns/resolve_context_for_include.cc"
+#endif
+
 }  // namespace net

@@ -391,6 +391,11 @@ void URLLoaderFactory::CreateLoaderAndStartWithSyncClient(
         std::move(resource_request.trusted_params->response_body_stream->pipe);
   }
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  std::shared_ptr<ohos_prp_preload::PRPPRequestLoader> prpp_loader;
+  std::shared_ptr<ohos_prp_preload::PRRequestInfo> preload_info;
+  factoryUtils_->PreloadRequestInit(resource_request, prpp_loader,  preload_info);
+#endif
   auto loader = std::make_unique<URLLoader>(
       *this,
       base::BindOnce(&cors::CorsURLLoaderFactory::DestroyURLLoader,

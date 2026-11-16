@@ -202,6 +202,11 @@ class NET_EXPORT CookieStore {
   // pre-loading of the cookies for it.
   virtual void OnPreconnect(const GURL& url);
 
+#if BUILDFLAG(ARKWEB_COOKIE)
+  virtual void SetAllCookiesAsync(const CookieList& list,
+                                  SetCookiesCallback callback) {}
+#endif
+
  private:
   // Used to determine whether a particular cookie should be subject to legacy
   // or non-legacy access semantics.

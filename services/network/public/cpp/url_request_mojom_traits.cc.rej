@@ -1,16 +1,4 @@
 diff a/services/network/public/cpp/url_request_mojom_traits.cc b/services/network/public/cpp/url_request_mojom_traits.cc	(rejected hunks)
-@@ -4,10 +4,11 @@
- 
- #include "services/network/public/cpp/url_request_mojom_traits.h"
- 
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/debug/dump_without_crashing.h"
- #include "base/metrics/histogram_macros.h"
- #include "base/notreached.h"
- #include "base/time/time.h"
- #include "mojo/public/cpp/base/file_mojom_traits.h"
 @@ -201,16 +211,37 @@ bool StructTraits<
    out->is_favicon = data.is_favicon();
    out->original_destination = data.original_destination();

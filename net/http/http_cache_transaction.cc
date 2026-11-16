@@ -1702,6 +1702,10 @@ int HttpCache::Transaction::DoCacheReadResponseComplete(int result) {
 
   // Record the time immediately before the cached response is parsed.
   read_headers_since_ = TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+               "responseStart", read_headers_since_);
+#endif
 
   if (result != cache_buf_->size() ||
       !HttpCache::ParseResponseInfo(cache_buf_->span(), &response_,

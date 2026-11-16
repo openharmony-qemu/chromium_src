@@ -6,6 +6,7 @@
 
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/debug/dump_without_crashing.h"
 #include "base/notreached.h"
 #include "base/time/time.h"

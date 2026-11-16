@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "arkweb/build/features/features.h"
 #include "base/strings/stringprintf.h"
 #include "base/types/expected.h"
 #include "base/types/expected_macros.h"

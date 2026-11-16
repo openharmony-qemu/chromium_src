@@ -77,6 +77,10 @@ class NET_EXPORT NetworkAnonymizationKey {
   static NetworkAnonymizationKey CreateEmptyWithPartition(
       NetworkIsolationPartition network_isolation_partition);
 
+#if BUILDFLAG(ARKWEB_CUSTOM_DNS)
+  NetworkAnonymizationKey(bool should_check_top_frame_site);
+#endif
+
   NetworkAnonymizationKey(
       const NetworkAnonymizationKey& network_anonymization_key);
   NetworkAnonymizationKey(NetworkAnonymizationKey&& network_anonymization_key);

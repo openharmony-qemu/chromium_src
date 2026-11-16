@@ -16014,4 +16014,8 @@ TEST_F(HostResolverManagerTest,
   EXPECT_EQ(3u, proc_->GetCaptureList().size());
 }
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/net/dns/host_resolver_manager_for_include_unittest.cc"
+#endif  // ARKWEB_UNITTESTS
+
 }  // namespace net

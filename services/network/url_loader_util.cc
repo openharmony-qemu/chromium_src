@@ -801,7 +801,11 @@ mojom::URLResponseHeadPtr BuildResponseHead(
   }
 
   response->request_cookies = request_cookies;
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  url_loader_utils->SetRequestStartTime(response, load_timing_info);
+#else
   response->request_start = url_request.creation_time();
+#endif
   response->response_start = response_start;
   response->encoded_data_length = url_request.GetTotalReceivedBytes().InBytes();
   response->auth_challenge_info = url_request.auth_challenge_info();

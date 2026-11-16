@@ -51,6 +51,18 @@ class TransportConnectSubJob {
     return std::move(transport_socket_);
   }
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  void SetFromPreload(bool from_preload) { from_preload_ = from_preload; }
+
+  bool IsFromPreload() const { return from_preload_; }
+#endif
+
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+  StreamSocket* Socket() {
+    return transport_socket_ ? transport_socket_.get() : nullptr;
+  }
+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+
  private:
   enum State {
     STATE_NONE,

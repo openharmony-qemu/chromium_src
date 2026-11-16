@@ -484,6 +484,13 @@ class DnsTransactionImpl final : public DnsTransaction {
     return doh_details_;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  void SetNotNeedMoreAttemptIPQueryType(
+      uint16_t not_need_more_attempt_query_type) override {
+    not_need_more_attempt_query_type_ = not_need_more_attempt_query_type;
+  }
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+
  private:
   // Wrapper for the result of a DnsUDPAttempt.
   struct AttemptResult {
@@ -1132,6 +1139,10 @@ class DnsTransactionImpl final : public DnsTransaction {
 
   base::OneShotTimer timer_;
   std::unique_ptr<base::ElapsedTimer> time_from_start_;
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  uint16_t not_need_more_attempt_query_type_ = dns_protocol::kTypeANY;
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
 
   base::SafeRef<ResolveContext> resolve_context_;
 

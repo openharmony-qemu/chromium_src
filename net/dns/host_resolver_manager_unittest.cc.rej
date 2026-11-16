@@ -12,14 +12,3 @@ diff a/net/dns/host_resolver_manager_unittest.cc b/net/dns/host_resolver_manager
  #include <iterator>
  #include <limits>
  #include <optional>
-@@ -14370,6 +14376,10 @@ TEST_F(HostResolverManagerTest,
- TEST_F(HostResolverManagerTest,
-        IPv4AddressLiteralInIPv6OnlyNetworkBadAddressSync) {
-   IPv4AddressLiteralInIPv6OnlyNetworkBadAddressTest(false);
- }
- 
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
-+#include "arkweb/chromium_ext/net/dns/host_resolver_manager_for_include_unittest.cc"
-+#endif  // ARKWEB_UNITTESTS
-+
- }  // namespace net

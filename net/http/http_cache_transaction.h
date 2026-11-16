@@ -185,6 +185,10 @@ class NET_EXPORT_PRIVATE HttpCache::Transaction : public HttpTransaction {
   ConnectionAttempts GetConnectionAttempts() const override;
   void CloseConnectionOnDestruction() override;
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ConnectionAttempts GetExtraConnectionAttempts() const override;
+#endif
+
   // Invoked when parallel validation cannot proceed due to response failure
   // and this transaction needs to be restarted.
   void SetValidatingCannotProceed();
@@ -229,6 +233,9 @@ class NET_EXPORT_PRIVATE HttpCache::Transaction : public HttpTransaction {
     base::ByteSize total_sent_bytes;
     base::ByteSize received_body_bytes;
     ConnectionAttempts old_connection_attempts;
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+    ConnectionAttempts old_extra_connection_attempts;
+#endif
     IPEndPoint old_remote_endpoint;
   };
 

@@ -91,18 +91,3 @@ diff a/net/socket/client_socket_pool.h b/net/socket/client_socket_pool.h	(reject
    // Parameters that, in combination with GroupId, proxy, websocket information,
    // and global state, are sufficient to create a ConnectJob.
    //
-@@ -367,10 +427,14 @@ class NET_EXPORT ClientSocketPool : public LowerLayeredPool {
-   static const int kMaxConnectRetryIntervalMs = 250;
- 
-   static base::TimeDelta used_idle_socket_timeout();
-   static void set_used_idle_socket_timeout(base::TimeDelta timeout);
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_SERVICE)
-+  virtual void SetSocketIdleTimeout(int32_t timeout) {}
-+#endif
-+
-   const SocketPoolAdditionalCapacity& AdditionalCapacityForTest() const {
-     return AdditionalCapacity();
-   }
- 
-  protected:

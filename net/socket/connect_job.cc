@@ -153,6 +153,25 @@ std::optional<ResolutionDetails> ConnectJob::GetResolutionDetails() const {
   return std::nullopt;
 }
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+void ConnectJob::SetResolveInfoToSocket(const ResolveInfo& resolve_info) {
+  if (socket_) {
+    socket_->SetDnsResolveInfo(resolve_info);
+  }
+}
+
+void ConnectJob::SetExtraConnectionAttemptsToSocket(
+    const ConnectionAttempts& extra_connection_attempts) {
+  if (socket_) {
+    socket_->SetExtraConnectionAttempt(extra_connection_attempts);
+  }
+}
+
+ConnectionAttempts ConnectJob::GetExtraConnectionAttempts() const {
+  return {};
+}
+#endif
+
 bool ConnectJob::IsSSLError() const {
   return false;
 }
@@ -242,6 +261,10 @@ void ConnectJob::StopTimerAndLogConnectCompletion(int net_error) {
 
   net_error_ = net_error;
   connect_timing_.connect_end = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+               "connectEnd", connect_timing_.connect_end);
+#endif
   net_log().EndEventWithNetErrorCode(net_log_connect_event_type_, net_error);
 }
 

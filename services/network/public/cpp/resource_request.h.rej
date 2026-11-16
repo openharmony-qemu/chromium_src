@@ -1,18 +1,4 @@
 diff a/services/network/public/cpp/resource_request.h b/services/network/public/cpp/resource_request.h	(rejected hunks)
-@@ -154,10 +155,13 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE) ResourceRequest {
- 
-   bool EqualsForTesting(const ResourceRequest& request) const;
-   bool SendsCookies() const;
-   bool SavesCookies() const;
- 
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
-+  int request_id_perf_stat_;
-+#endif
-   // See comments in network.mojom.URLRequest in url_request.mojom for details
-   // of each field.
-   // LINT.IfChange(ResourceRequestFields)
-   std::string method = net::HttpRequestHeaders::kGetMethod;
-   GURL url;
 @@ -254,12 +261,38 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE) ResourceRequest {
    std::optional<base::UnguessableToken> attribution_reporting_src_token;
    std::optional<base::UnguessableToken> keepalive_token;

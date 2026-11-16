@@ -933,7 +933,12 @@ void HostResolverDnsTask::HandleTransactionResults(
     // Disallow fallback. Otherwise DNS could be reattempted without HTTPS
     // queries, and that would hide this error instead of triggering upgrade.
     OnFailure(ERR_DNS_NAME_HTTPS_ONLY, /*allow_fallback=*/false,
-              &transaction_results);
+              &transaction_results
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+              ,
+              transaction_info->type
+#endif
+    );
     return;
   }
 

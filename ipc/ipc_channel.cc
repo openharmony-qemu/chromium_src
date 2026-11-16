@@ -34,11 +34,11 @@ namespace IPC {
 
 namespace {
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(ARKWEB_RENDER_PROCESS_STARTUP)
 
 int g_global_pid = 0;
 
-#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(ARKWEB_RENDER_PROCESS_STARTUP)
 
 class ThreadSafeChannelProxy : public mojo::ThreadSafeProxy {
  public:
@@ -97,7 +97,7 @@ std::unique_ptr<Channel> Channel::Create(
                                       ipc_task_runner, proxy_task_runner));
 }
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(ARKWEB_RENDER_PROCESS_STARTUP)
 // static
 void Channel::SetGlobalPid(int pid) {
   g_global_pid = pid;
@@ -107,7 +107,7 @@ void Channel::SetGlobalPid(int pid) {
 int Channel::GetGlobalPid() {
   return g_global_pid;
 }
-#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(ARKWEB_RENDER_PROCESS_STARTUP)
 
 void Channel::WillConnect() {
   did_start_connect_ = true;

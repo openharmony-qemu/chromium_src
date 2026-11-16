@@ -71,6 +71,9 @@ export class TestService extends TestBrowserProxy implements ServiceInterface {
       'setItemCollectsErrors',
       'setItemEnabled',
       'setItemHostAccess',
+      // #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      'setItemOptionalPermission',
+      // #endif
       'setItemPinnedToToolbar',
       'setItemSafetyCheckWarningAcknowledged',
       'setProfileInDevMode',

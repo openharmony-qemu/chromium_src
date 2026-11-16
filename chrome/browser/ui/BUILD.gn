@@ -1687,7 +1687,7 @@ group("ui_public_dependencies") {
       "//ui/views/controls/webview",
     ]
   }
-  if (chrome_root_store_cert_management_ui) {
+  if (chrome_root_store_cert_management_ui || is_ohos) {
     public_deps += [ "//chrome/browser/resources/certificate_manager:mojom" ]
   }
 }

@@ -62,10 +62,10 @@ UserPermissionServiceFactory::UserPermissionServiceFactory()
               .Build()) {
   DependsOn(IdentityManagerFactory::GetInstance());
   DependsOn(policy::ManagementServiceFactory::GetInstance());
-#if !BUILDFLAG(IS_ANDROID)
+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_ARKWEB)
   DependsOn(
       enterprise_connectors::DeviceTrustConnectorServiceFactory::GetInstance());
-#endif  // !BUILDFLAG(IS_ANDROID)
+#endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_ARKWEB)
 }
 
 UserPermissionServiceFactory::~UserPermissionServiceFactory() = default;

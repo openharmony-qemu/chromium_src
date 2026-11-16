@@ -89,6 +89,10 @@ class SchedulerClient {
   virtual void DidChangeBeginFrameSourcePaused(bool paused) = 0;
   virtual void FrameIntervalUpdated(base::TimeDelta interval) = 0;
   virtual void OnBeginImplFrameDeadline() = 0;
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  virtual void HandleScrollUpdateForInternalBeginFrame(
+      const viz::BeginFrameArgs& args) {}
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
 
  protected:
   virtual ~SchedulerClient() {}
@@ -96,6 +100,7 @@ class SchedulerClient {
 
 class CC_EXPORT Scheduler : public viz::BeginFrameObserverBase {
  public:
+  friend class SchedulerUtils;
   Scheduler(SchedulerClient* client,
             const SchedulerSettings& scheduler_settings,
             int layer_tree_host_id,

@@ -176,7 +176,7 @@ class TestBrowserWindow : public BrowserWindow,
   void ShowAvatarBubbleFromAvatarButton(bool is_source_keyboard) override {}
 
 #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
-    BUILDFLAG(IS_LINUX)
+    BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
   void ShowHatsDialog(
       const std::string& site_id,
       const std::optional<std::string>& hats_histogram_name,

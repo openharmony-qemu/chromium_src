@@ -26,16 +26,3 @@ diff a/components/feature_engagement/public/feature_constants.cc b/components/fe
               base::FEATURE_ENABLED_BY_DEFAULT);
  BASE_FEATURE(kIPHAutofillBnplAffirmZipOrKlarnaSuggestionFeature,
               "IPH_AutofillBnplAffirmZipOrKlarnaSuggestion",
-@@ -919,11 +920,11 @@ BASE_FEATURE(kIPHPlusAddressCreateSuggestionFeature,
- BASE_FEATURE(kIPHAutofillEnableLoyaltyCardsFeature,
-              "IPH_AutofillEnableLoyaltyCards",
-              base::FEATURE_ENABLED_BY_DEFAULT);
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) ||
-         // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) ||
--        // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
-+        // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_OHOS)
- 
- #if BUILDFLAG(IS_CHROMEOS)
- BASE_FEATURE(kIPHGrowthFramework,
-              "IPH_GrowthFramework",
-              base::FEATURE_ENABLED_BY_DEFAULT);

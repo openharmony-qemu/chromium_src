@@ -9,6 +9,7 @@ import("//build/rust/rust_static_library.gni")
 import("//build/rust/rust_static_library.gni")
 import("//build_overrides/build.gni")
 import("//third_party/protobuf/proto_library.gni")
+import("//arkweb/build/features/features.gni")
 
 if (is_android) {
   import("//build/config/android/rules.gni")
@@ -753,6 +754,12 @@ target(_target_type, "test_trace_processor") {
     info_plist = "tracing/test_trace_processor_impl.plist"
     output_name = "TestTraceProcessor"
     bundle_deps_filter = [ "//third_party/icu:icudata" ]
+  }
+
+  if (arkweb_unittests){
+    deps += [
+      "//base:base"
+    ]
   }
 }
 

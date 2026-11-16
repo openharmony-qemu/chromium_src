@@ -19,7 +19,7 @@
 
 using BPKUR = enterprise_management::BrowserPublicKeyUploadRequest;
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) ||
-        // BUILDFLAG(IS_ANDROID)
+        // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
 
 #if BUILDFLAG(IS_MAC)
 #include "chrome/common/channel_info.h"

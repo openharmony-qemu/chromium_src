@@ -200,16 +200,3 @@ diff a/chrome/browser/ui/BUILD.gn b/chrome/browser/ui/BUILD.gn	(rejected hunks)
    if (enable_pdf) {
      deps += [
        # TODO(crbug.com/372750819): Remove this dependency when the following
-@@ -5532,11 +5591,11 @@ static_library("ui_public_dependencies") {
-       "//build:branding_buildflags",
-       "//ui/views",
-       "//ui/views/controls/webview",
-     ]
-   }
--  if (chrome_root_store_cert_management_ui) {
-+  if (chrome_root_store_cert_management_ui || is_ohos) {
-     public_deps += [ "//chrome/browser/resources/certificate_manager:mojom" ]
-   }
- }
- 
- source_set("layout_constants") {

@@ -1,28 +1,4 @@
 diff a/chrome/browser/chrome_browser_main.cc b/chrome/browser/chrome_browser_main.cc	(rejected hunks)
-@@ -439,18 +440,23 @@ StartupProfileInfo CreateInitialProfile(
-       !last_used_profile_set) {
-     profile_info = GetFallbackStartupProfile();
-   }
- 
-   if (profile_info.mode == StartupProfileMode::kError) {
-+#if !BUILDFLAG(IS_OHOS)
-+    // TODO:OHOS
-     ProfileErrorType error_type =
-         profile_dir_specified ? ProfileErrorType::CREATE_FAILURE_SPECIFIED
-                               : ProfileErrorType::CREATE_FAILURE_ALL;
- 
-     // TODO(lwchkg): What diagnostics do you want to include in the feedback
-     // report when an error occurs?
-     ShowProfileErrorDialog(error_type, IDS_COULDNT_STARTUP_PROFILE_ERROR,
-                            "Error creating initial profile.");
-+#else
-+  LOG(ERROR) << "Error creating initial profile.";
-+#endif
-     return profile_info;
-   }
- #endif
- 
-   UMA_HISTOGRAM_LONG_TIMES(
 @@ -463,11 +469,11 @@ OSStatus KeychainCallback(SecKeychainEvent keychain_event,
                            SecKeychainCallbackInfo* info, void* context) {
    return noErr;

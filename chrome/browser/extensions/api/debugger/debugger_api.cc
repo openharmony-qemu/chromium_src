@@ -165,7 +165,11 @@ void DebuggeeFromDebuggerSession(Debuggee& dst, const DebuggerSession& src) {
 #if BUILDFLAG(ENABLE_PDF)
 // Returns whether `url` is the URL for the built-in PDF extension.
 bool IsPdfExtensionUrl(const GURL& url) {
-  return url.GetScheme() == kExtensionScheme &&
+  return (url.GetScheme() == kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+          || url.GetScheme() == kArkwebExtensionScheme
+#endif
+          ) &&
          url.GetHost() == extension_misc::kPdfExtensionId;
 }
 

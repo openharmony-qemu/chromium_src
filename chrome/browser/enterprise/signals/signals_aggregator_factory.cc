@@ -97,9 +97,9 @@ SignalsAggregatorFactory::SignalsAggregatorFactory()
     : ProfileKeyedServiceFactory(
           "SignalsAggregator",
           ProfileSelections::BuildForRegularAndIncognito()) {
-#if !BUILDFLAG(IS_ANDROID)
+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
   DependsOn(SystemSignalsServiceHostFactory::GetInstance());
-#endif  // !BUILDFLAG(IS_ANDROID)
+#endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
   DependsOn(UserPermissionServiceFactory::GetInstance());
   DependsOn(enterprise::ProfileIdServiceFactory::GetInstance());
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \

@@ -1,20 +1,4 @@
 diff a/build/config/clang/clang.gni b/build/config/clang/clang.gni	(rejected hunks)
-@@ -27,10 +27,15 @@ if (is_chromeos || is_android) {
-                       target_sysroot == "")
- }
- 
- default_clang_base_path = "//third_party/llvm-build/Release+Asserts"
- 
-+if (is_arkweb) {
-+  import("//build/config/ohos/config.gni")
-+  default_clang_base_path = ohos_toolchain_root
-+}
-+
- # These platforms have been well-tested with clang modules.
- # Platforms not in this list *may* work with clang modules, but we don't
- # guarantee it, and we don't test them on CI/CQ with modules, so breakages may
- # occur.
- android_supported_cpus = [
 @@ -88,17 +93,11 @@ declare_args() {
    # For details on the current state of modules in Chromium see
    # https://chromium.googlesource.com/chromium/src/+/main/docs/modules.md

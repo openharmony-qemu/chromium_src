@@ -14,22 +14,3 @@ diff a/cc/layers/layer_impl.h b/cc/layers/layer_impl.h	(rejected hunks)
    // as this mirrors that method.
    virtual bool IsSnappedToPixelGridInTarget();
  
-@@ -517,10 +525,18 @@ class CC_EXPORT LayerImpl {
- 
-   virtual viz::ViewTransitionElementResourceId ViewTransitionResourceId() const;
- 
-   virtual void SetInInvisibleLayerTree() {}
- 
-+#if BUILDFLAG(ARKWEB_TEST)
-+  virtual LayerImplUtils* layer_impl_utils() {
-+#else
-+  LayerImplUtils* layer_impl_utils() {
-+#endif  // BUILDFLAG(ARKWEB_TEST)
-+    return layer_impl_utils_.get();
-+  }
-+
-   enum : uint8_t {
-     kChangedPropertyTreeIndex = 1 << 0,
-     kChangedGeneralProperty = 1 << 1,
-     kChangedAllProperties = kChangedPropertyTreeIndex | kChangedGeneralProperty,
-   };

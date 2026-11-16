@@ -70,6 +70,11 @@
 #include "third_party/icu/source/i18n/unicode/timezone.h"
 #endif
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/base/i18n/icu_util_ohos.h"
+#endif
+
 namespace base::i18n {
 
 // Exposed to help debug https://crbug.com/40064988

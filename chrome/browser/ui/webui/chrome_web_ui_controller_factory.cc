@@ -366,7 +366,11 @@ ChromeWebUIControllerFactory::GetFaviconResourceBytes(
     ui::ResourceScaleFactor scale_factor) const {
 #if !BUILDFLAG(IS_ANDROID)
   // The extension scheme is handled in GetFaviconForURL.
-  if (page_url.SchemeIs(extensions::kExtensionScheme)) {
+  if (page_url.SchemeIs(extensions::kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || page_url.SchemeIs(extensions::kArkwebExtensionScheme)
+#endif
+  ) {
     NOTREACHED();
   }
 #endif

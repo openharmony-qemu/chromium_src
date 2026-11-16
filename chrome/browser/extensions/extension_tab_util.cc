@@ -11,6 +11,7 @@
 #include <memory>
 #include <optional>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/auto_reset.h"
 #include "base/containers/fixed_flat_set.h"

@@ -27,6 +27,8 @@
 
 #include <memory>
 
+#include "arkweb/build/features/features.h"
+
 #include "base/features.h"
 #include "base/location.h"
 #include "base/test/metrics/histogram_tester.h"

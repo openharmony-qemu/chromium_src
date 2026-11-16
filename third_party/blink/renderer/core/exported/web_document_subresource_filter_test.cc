@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "third_party/blink/public/platform/web_document_subresource_filter.h"
+#include "arkweb/build/features/features.h"
 
 #include <algorithm>
 

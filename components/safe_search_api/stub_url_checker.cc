@@ -5,6 +5,7 @@
 #include "components/safe_search_api/stub_url_checker.h"
 
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/byte_size.h"
 #include "base/json/json_writer.h"

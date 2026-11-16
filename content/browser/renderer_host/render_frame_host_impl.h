@@ -20,6 +20,7 @@
 #include <string_view>
 #include <utility>
 #include <vector>
+#include "arkweb/build/features/features.h"
 
 #include "base/check.h"
 #include "base/check_op.h"

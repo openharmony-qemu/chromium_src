@@ -16,6 +16,7 @@
 #include "components/viz/service/display/display_damage_tracker.h"
 #include "components/viz/service/performance_hint/hint_session.h"
 #include "components/viz/service/viz_service_export.h"
+#include "arkweb/build/features/features.h"
 #include "ui/gfx/presentation_feedback.h"
 
 namespace viz {

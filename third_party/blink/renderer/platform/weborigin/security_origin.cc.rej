@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/platform/weborigin/security_origin.cc b/third_party/blink/renderer/platform/weborigin/security_origin.cc	(rejected hunks)
-@@ -32,10 +32,11 @@
- 
- #include <memory>
- #include <string>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/containers/contains.h"
- #include "net/base/url_util.h"
- #include "services/network/public/cpp/is_potentially_trustworthy.h"
- #include "third_party/blink/public/common/features.h"
- #include "third_party/blink/renderer/platform/blob/blob_url.h"
 @@ -407,25 +412,34 @@ bool SecurityOrigin::CanReadContent(const KURL& url) const {
  
    return false;

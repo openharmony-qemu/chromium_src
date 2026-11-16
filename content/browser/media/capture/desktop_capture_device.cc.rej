@@ -1,16 +1,4 @@
 diff a/content/browser/media/capture/desktop_capture_device.cc b/content/browser/media/capture/desktop_capture_device.cc	(rejected hunks)
-@@ -54,10 +54,11 @@
- #include "third_party/webrtc/modules/desktop_capture/desktop_capturer.h"
- #include "third_party/webrtc/modules/desktop_capture/fake_desktop_capturer.h"
- #include "third_party/webrtc/modules/desktop_capture/mouse_cursor_monitor.h"
- #include "third_party/webrtc_overrides/rtc_base/diagnostic_logging.h"
- #include "ui/gfx/icc_profile.h"
-+#include "arkweb/build/features/features.h"
- 
- #if BUILDFLAG(IS_WIN)
- #include "base/win/windows_version.h"
- #endif
- 
 @@ -213,27 +214,45 @@ class ScopedHighResolutionTimer {
  // process where webrtc is running.
  // This is not thread safe and can't be used in other places.

@@ -1,16 +1,4 @@
 diff a/components/safe_browsing/core/browser/hashprefix_realtime/hash_realtime_service.cc b/components/safe_browsing/core/browser/hashprefix_realtime/hash_realtime_service.cc	(rejected hunks)
-@@ -2,10 +2,11 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
- #include "components/safe_browsing/core/browser/hashprefix_realtime/hash_realtime_service.h"
- 
-+#include "arkweb/build/features/features.h"
- #include "base/base64url.h"
- #include "base/containers/contains.h"
- #include "base/metrics/histogram_functions.h"
- #include "base/metrics/histogram_macros.h"
- #include "base/strings/escape.h"
 @@ -571,14 +579,19 @@ std::string HashRealTimeService::GetResourceUrl(
    base::Base64UrlEncode(request_data,
                          base::Base64UrlEncodePolicy::INCLUDE_PADDING,

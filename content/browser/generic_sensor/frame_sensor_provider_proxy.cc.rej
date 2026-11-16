@@ -1,16 +1,4 @@
 diff a/content/browser/generic_sensor/frame_sensor_provider_proxy.cc b/content/browser/generic_sensor/frame_sensor_provider_proxy.cc	(rejected hunks)
-@@ -5,10 +5,11 @@
- #include "content/browser/generic_sensor/frame_sensor_provider_proxy.h"
- 
- #include <vector>
- 
- #include "base/notreached.h"
-+#include "arkweb/build/features/features.h"
- #include "content/browser/renderer_host/render_frame_host_impl.h"
- #include "content/public/browser/browser_context.h"
- #include "content/public/browser/permission_controller.h"
- #include "content/public/browser/permission_descriptor_util.h"
- #include "content/public/browser/permission_request_description.h"
 @@ -76,10 +81,55 @@ void FrameSensorProviderProxy::GetSensor(device::mojom::SensorType type,
      std::move(callback).Run(
          device::mojom::SensorCreationResult::ERROR_NOT_ALLOWED, nullptr);

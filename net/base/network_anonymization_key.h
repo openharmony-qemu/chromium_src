@@ -11,6 +11,7 @@
 #include <string>
 #include <tuple>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/memory/ref_counted.h"
 #include "base/memory/scoped_refptr.h"

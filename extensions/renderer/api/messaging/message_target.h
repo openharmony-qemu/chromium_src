@@ -7,6 +7,7 @@
 
 #include <optional>
 #include <string>
+#include "arkweb/build/features/features.h"
 
 #include "extensions/common/api/messaging/signing_certificate.h"
 #include "extensions/common/extension_id.h"

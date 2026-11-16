@@ -8,6 +8,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include "arkweb/build/features/features.h"
 
 #include "base/byte_size.h"
 #include "base/time/time.h"

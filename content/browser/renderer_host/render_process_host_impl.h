@@ -14,6 +14,7 @@
 #include <set>
 #include <string>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/check.h"
 #include "base/containers/flat_set.h"

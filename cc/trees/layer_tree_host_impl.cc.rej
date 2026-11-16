@@ -192,39 +192,6 @@ diff a/cc/trees/layer_tree_host_impl.cc b/cc/trees/layer_tree_host_impl.cc	(reje
    std::vector<viz::ResourceId> resources;
    for (const auto& render_pass : frame->render_passes) {
      for (auto* quad : render_pass->quad_list) {
-@@ -3749,12 +3844,32 @@ void LayerTreeHostImpl::DidNotProduceFrame(const viz::BeginFrameAck& ack,
-             return "kDrawThrottled";
-         }
-         return "";
-       }(),
-       "Frame Sequence Number", ack.frame_id.sequence_number);
-+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+  bool is_scrolling = CurrentlyScrollingNode() != nullptr ||
-+    IsPinchGestureActive() ||
-+    GetActivelyScrollingType() != ActivelyScrollingType::kNone ||
-+    mutator_host_->HasImplOnlyAutoScrollAnimatingElement();
-+  if (is_scrolling) {
-+    frame_rate_estimator_.ClearBeginFrameThrottleSettings();
-+  } else {
-+    frame_rate_estimator_.DidNotProduceFrameWithReason(reason);
-+  }
-+#endif
-   if (layer_tree_frame_sink_) {
-+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+	  viz::BeginFrameAck adjust_ack = ack;
-+    if (IsThrottleEnable()) {
-+      adjust_ack.preferred_frame_interval = frame_rate_estimator_.GetPreferredInterval();
-+      ThrottleFrameStart();
-+    }
-+    layer_tree_frame_sink_->DidNotProduceFrame(adjust_ack, reason);
-+#else
-     layer_tree_frame_sink_->DidNotProduceFrame(ack, reason);
-+#endif
-   }
-   if (reason == FrameSkippedReason::kNoDamage ||
-       !base::FeatureList::IsEnabled(
-           features::kDropMetricsFromNonProducedFramesOnlyIfTheyHadNoDamage)) {
-     // While scrolling, we save all event metrics. It is possible that this
 @@ -4609,10 +4739,12 @@ void LayerTreeHostImpl::ReleaseLayerTreeFrameSink() {
        features::kSkipFinishDuringReleaseLayerTreeFrameSink);
  #if BUILDFLAG(IS_WIN)
@@ -238,31 +205,3 @@ diff a/cc/trees/layer_tree_host_impl.cc b/cc/trees/layer_tree_host_impl.cc	(reje
    if (should_finish && layer_tree_frame_sink_->context_provider()) {
      // TODO(kylechar): Exactly where this finish call is still required is not
      // obvious. Attempts have been made to remove it which caused problems, eg.
-@@ -4986,10 +5128,27 @@ void LayerTreeHostImpl::DidScrollContent(ElementId element_id,
-     // won't be recorded.
-     SetNeedsRedraw(/*animation_only=*/false, /*skip_if_inside_draw=*/false);
-   }
- }
- 
-+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
-+void LayerTreeHostImpl::ScheduledActionDraw() {
-+  client_->OnScheduledActionDraw();
-+}
-+
-+void LayerTreeHostImpl::OnSetBypassVsyncCondition(int32_t condition) {
-+  if (!layer_tree_frame_sink_) {
-+    LOG(INFO)
-+        << "layer_tree_frame_sink_::need_layer_tree_frame_sink_:true";
-+      need_layer_tree_frame_sink_ = true;
-+      condition_ = condition;
-+      return ;
-+  }
-+  layer_tree_frame_sink_->OnSetBypassVsyncCondition(condition);
-+}
-+#endif
-+
- float LayerTreeHostImpl::DeviceScaleFactor() const {
-   return active_tree_->device_scale_factor();
- }
- 
- float LayerTreeHostImpl::PageScaleFactor() const {

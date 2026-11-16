@@ -453,6 +453,10 @@ class CC_EXPORT LayerImpl {
   // and additionally destructively moves non-copied bits of state.
   virtual void MovePropertiesToActiveLayer(LayerImpl* active_layer);
 
+#if BUILDFLAG(ARKWEB_WEBGL)
+  virtual bool ShouldDeferImplInvalidation() const;
+#endif
+
   // Internal to property tree construction (which only happens in tests on a
   // LayerImpl tree. See Layer::IsSnappedToPixelGridInTarget() for explanation,
   // as this mirrors that method.

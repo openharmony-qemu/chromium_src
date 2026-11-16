@@ -44,19 +44,3 @@ diff a/gpu/ipc/service/gpu_init.cc b/gpu/ipc/service/gpu_init.cc	(rejected hunks
    InitializeDawnProcs();
  #if !BUILDFLAG(IS_ANDROID)
    if (gpu_preferences_.gr_context_type == GrContextType::kGraphiteDawn) {
-@@ -1333,10 +1346,15 @@ bool GpuInit::InitializeDawn() {
-   return false;
- }
- 
- bool GpuInit::InitializeVulkan() {
- #if BUILDFLAG(ENABLE_VULKAN)
-+#if BUILDFLAG(ARKWEB_VULKAN)
-+  if (!features::IsUsingVulkan()) {
-+    return false;
-+  }
-+#endif
-   TRACE_EVENT("gpu,startup", "gpu::GpuInit::InitializeVulkan");
-   DCHECK(gpu_feature_info_.status_values[GPU_FEATURE_TYPE_VULKAN] ==
-              kGpuFeatureStatusEnabled ||
-          gpu_feature_info_
-                  .status_values[GPU_FEATURE_TYPE_WEBGPU_ON_VK_VIA_GL_INTEROP] ==

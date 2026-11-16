@@ -29,6 +29,7 @@
 #include "base/synchronization/lock.h"
 #include "base/types/pass_key.h"
 #include "build/build_config.h"
+#include "arkweb/build/features/features.h"
 
 namespace variations {
 class VariationsService;
@@ -44,6 +45,9 @@ class FieldTrial;
 class FieldTrialList;
 class PersistentMemoryAllocator;
 class FeatureVisitor;
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+class FeatureListUtils;
+#endif
 
 class RuntimeFieldTrialInfo;
 

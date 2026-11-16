@@ -153,4 +153,10 @@ void FilteredGestureProvider::DisableScrollUpdateCompensation() {
   gesture_filter_.DisableScrollUpdateCompensation();
 }
 
+#if BUILDFLAG(ARKWEB_AI)
+void FilteredGestureProvider::OnAITextSelected() {
+  gesture_provider_->AsGestureProviderExt()->OnAITextSelected();
+}
+#endif
+
 }  // namespace ui

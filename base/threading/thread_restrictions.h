@@ -684,6 +684,12 @@ class BASE_EXPORT ScopedAllowBlocking {
 #if BUILDFLAG(IS_IOS)
   friend class ::ProfileIOSDirectoryBuilder;
 #endif
+#if BUILDFLAG(ARKWEB_MSGPORT)
+  friend class ::ArkWebBrowserHostExtImpl;
+#endif
+#if BUILDFLAG(ARKWEB_API_INIT_WEB_ENGINE)
+  friend class ::ScopedAllowBlockingForNwebInit;
+#endif
 
   // Sorted by function name (with namespace), ignoring the return type.
   friend Profile* ::GetLastProfileMac();  // http://crbug.com/1176734

@@ -44,18 +44,3 @@ diff a/cc/mojo_embedder/async_layer_tree_frame_sink.h b/cc/mojo_embedder/async_l
  
    // mojom::CompositorFrameSinkClient implementation:
    void DidReceiveCompositorFrameAck(
-@@ -249,10 +273,14 @@ class CC_MOJO_EMBEDDER_EXPORT AsyncLayerTreeFrameSink
-       num_did_not_produce_frame_before_internal_begin_frame_source_;
-   uint64_t num_did_not_produce_frame_since_last_submit_ = 0;
-   bool use_internal_begin_frame_source_ = false;
-   std::unique_ptr<viz::DelayBasedBeginFrameSource> internal_begin_frame_source_;
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+  raw_ptr<AsyncLayerTreeFrameSinkUtils> async_layer_tree_frame_sink_utils_;
-+#endif
-+
-   uint64_t manual_sequence_number_ = 0;
- 
-   base::WeakPtrFactory<AsyncLayerTreeFrameSink> weak_factory_{this};
- };
- 

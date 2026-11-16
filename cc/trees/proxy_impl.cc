@@ -285,6 +285,8 @@ void ProxyImpl::SendEarlyFinalBeginMainFrame() {
   host_impl_->DidSendEarlyFinalBeginMainFrame();
 }
 
+#include "arkweb/chromium_ext/cc/trees/proxy_impl_for_include.cc"
+
 void ProxyImpl::SetNeedsRedrawOnImpl(const gfx::Rect& damage_rect) {
   DCHECK(IsImplThread());
   host_impl_->SetViewportDamage(damage_rect);

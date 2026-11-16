@@ -134,6 +134,10 @@ class BASE_EXPORT MemoryMappedFile {
   // The underlying file that is mapped.
   const File& file() const { return file_; }
 
+#if BUILDFLAG(IS_ARKWEB) && (BUILDFLAG(ARKWEB_HAP_DECOMPRESSED) || BUILDFLAG(ARKWEB_MEM))
+  void SetOhosFileMapper(std::shared_ptr<OHOS::NWeb::OhosFileMapper>& mapper);
+#endif
+
  private:
   // Given the arbitrarily aligned memory region [start, size], returns the
   // boundaries of the region aligned to the granularity specified by the OS,

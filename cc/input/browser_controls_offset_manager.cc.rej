@@ -13,28 +13,6 @@ diff a/cc/input/browser_controls_offset_manager.cc b/cc/input/browser_controls_o
  #include "base/types/optional_ref.h"
  #include "cc/input/browser_controls_offset_manager_client.h"
  #include "cc/input/browser_controls_offset_tag_modifications.h"
-@@ -497,10 +512,21 @@ gfx::Vector2dF BrowserControlsOffsetManager::ScrollBy(
-   // the scroll delta, we will calculate a shown ratio for the controls. The
-   // top controls have the priority because they need to visually be in sync
-   // with the web contents.
-   bool base_on_top_controls = TopControlsHeight();
- 
-+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
-+  // When top controls are fixed (min_ratio == 1.0) but bottom controls can
-+  // scroll, we must base calculations on bottom controls. Otherwise the
-+  // normalized_shown_ratio will always be 1.0, preventing bottom controls
-+  // from hiding.
-+  if (base_on_top_controls && TopControlsMinShownRatio() == 1.f &&
-+      BottomControlsHeight() && BottomControlsMinShownRatio() < 1.f) {
-+    base_on_top_controls = false;
-+  }
-+#endif
-+
-   float old_top_offset = ContentTopOffset();
-   float baseline_content_offset = base_on_top_controls
-                                       ? baseline_top_content_offset_
-                                       : baseline_bottom_content_offset_;
-   // The top and bottom controls ratios can be calculated independently.
 @@ -521,16 +547,28 @@ gfx::Vector2dF BrowserControlsOffsetManager::ScrollBy(
    } else {
      normalized_shown_ratio =
@@ -87,36 +65,3 @@ diff a/cc/input/browser_controls_offset_manager.cc b/cc/input/browser_controls_o
    }
  
    StartAnimationIfNecessary();
-@@ -722,10 +769,32 @@ void BrowserControlsOffsetManager::StartAnimationIfNecessary() {
-        TopControlsShownRatio() == 1.f) &&
-       (BottomControlsShownRatio() == BottomControlsMinShownRatio() ||
-        BottomControlsShownRatio() == 1.f))
-     return;
- 
-+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
-+  // When top controls are fixed (min_ratio == 1.0), use bottom controls
-+  // ratio to decide animation direction, since top ratio cannot change.
-+  // This also avoids division by zero in normalized_top_ratio calculation.
-+  if (TopControlsMinShownRatio() == 1.f && BottomControlsHeight() &&
-+      BottomControlsMinShownRatio() < 1.f) {
-+    float normalized_bottom_ratio =
-+        (BottomControlsShownRatio() - BottomControlsMinShownRatio()) /
-+        (1.f - BottomControlsMinShownRatio());
-+    if (normalized_bottom_ratio >= 1.f - controls_hide_threshold_) {
-+      SetupAnimation(AnimationDirection::kShowingControls);
-+    } else if (normalized_bottom_ratio <= controls_show_threshold_) {
-+      SetupAnimation(AnimationDirection::kHidingControls);
-+    } else {
-+      SetupAnimation(accumulated_scroll_delta_ <= 0.f
-+                         ? AnimationDirection::kShowingControls
-+                         : AnimationDirection::kHidingControls);
-+    }
-+    return;
-+  }
-+#endif
-+
-   float normalized_top_ratio =
-       (TopControlsShownRatio() - TopControlsMinShownRatio()) /
-       (1.f - TopControlsMinShownRatio());
-   if (normalized_top_ratio >= 1.f - controls_hide_threshold_) {
-     // If we're showing so much that the hide threshold won't trigger, show.

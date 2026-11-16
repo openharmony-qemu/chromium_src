@@ -739,6 +739,17 @@ gfx::Vector2dF BrowserControlsOffsetManager::ScrollByPrecise(
   float controls_height =
       base_on_top_controls ? TopControlsHeight() : BottomControlsHeight();
 
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  // When top controls are fixed (min_ratio == 1.0) but bottom controls can
+  // scroll, we must base calculations on bottom controls. Otherwise the
+  // normalized_shown_ratio will always be 1.0, preventing bottom controls
+  // from hiding.
+  if (base_on_top_controls && TopControlsMinShownRatio() == 1.f &&
+      BottomControlsHeight() && BottomControlsMinShownRatio() < 1.f) {
+    base_on_top_controls = false;
+  }
+#endif
+
   float old_top_offset = ContentTopOffset();
   float baseline_content_offset = base_on_top_controls
                                       ? baseline_top_content_offset_
@@ -1275,6 +1286,28 @@ void BrowserControlsOffsetManager::StartAnimationIfNecessary() {
        BottomControlsShownRatio() == 1.0f)) {
     return;
   }
+
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  // When top controls are fixed (min_ratio == 1.0), use bottom controls
+  // ratio to decide animation direction, since top ratio cannot change.
+  // This also avoids division by zero in normalized_top_ratio calculation.
+  if (TopControlsMinShownRatio() == 1.f && BottomControlsHeight() &&
+      BottomControlsMinShownRatio() < 1.f) {
+    float normalized_bottom_ratio =
+        (BottomControlsShownRatio() - BottomControlsMinShownRatio()) /
+        (1.f - BottomControlsMinShownRatio());
+    if (normalized_bottom_ratio >= 1.f - controls_hide_threshold_) {
+      SetupAnimation(AnimationDirection::kShowingControls);
+    } else if (normalized_bottom_ratio <= controls_show_threshold_) {
+      SetupAnimation(AnimationDirection::kHidingControls);
+    } else {
+      SetupAnimation(accumulated_scroll_delta_ <= 0.f
+                         ? AnimationDirection::kShowingControls
+                         : AnimationDirection::kHidingControls);
+    }
+    return;
+  }
+#endif
 
   float normalized_top_ratio =
       (TopControlsShownRatio() - TopControlsMinShownRatio()) /

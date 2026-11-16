@@ -126,6 +126,12 @@ class CC_PAINT_EXPORT ServiceImageTransferCacheEntry final
   ServiceImageTransferCacheEntry& operator=(
       ServiceImageTransferCacheEntry&& other);
 
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  bool BuildFromRGBAHardwareDecodedImage(GrDirectContext* context,
+                                         std::vector<sk_sp<SkImage>> plane_images,
+                                         size_t buffer_byte_size);
+#endif
+
   // ServiceTransferCacheEntry implementation:
   size_t CachedSize() const final;
   bool Deserialize(GrDirectContext* gr_context,

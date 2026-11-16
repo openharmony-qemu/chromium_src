@@ -236,6 +236,10 @@ class CC_MOJO_EMBEDDER_EXPORT AsyncLayerTreeFrameSink
   viz::FrameTimingDetailsMap timing_details_;
 
 
+#if BUILDFLAG(IS_ARKWEB)
+  raw_ptr<AsyncLayerTreeFrameSinkUtils> async_layer_tree_frame_sink_utils_;
+#endif
+
   uint64_t manual_sequence_number_ = 0;
 
   base::WeakPtrFactory<AsyncLayerTreeFrameSink> weak_factory_{this};

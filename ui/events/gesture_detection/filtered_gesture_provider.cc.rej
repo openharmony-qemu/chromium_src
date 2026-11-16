@@ -28,16 +28,3 @@ diff a/ui/events/gesture_detection/filtered_gesture_provider.cc b/ui/events/gest
  FilteredGestureProvider::TouchHandlingResult
  FilteredGestureProvider::OnTouchEvent(const MotionEvent& event) {
    DCHECK(!handling_event_);
-@@ -139,6 +153,12 @@ bool FilteredGestureProvider::RequiresDoubleTapGestureEvents() const {
- void FilteredGestureProvider::ForwardGestureEvent(
-     const GestureEventData& event) {
-   client_->OnGestureEvent(event);
- }
- 
-+#if BUILDFLAG(ARKWEB_AI)
-+void FilteredGestureProvider::OnAITextSelected() {
-+  gesture_provider_->AsGestureProviderExt()->OnAITextSelected();
-+}
-+#endif
-+
- }  // namespace ui

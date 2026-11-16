@@ -1,16 +1,4 @@
 diff a/gpu/command_buffer/service/gles2_cmd_decoder.cc b/gpu/command_buffer/service/gles2_cmd_decoder.cc	(rejected hunks)
-@@ -20,10 +20,11 @@
- #include <set>
- #include <string_view>
- #include <unordered_map>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/compiler_specific.h"
- #include "base/containers/contains.h"
- #include "base/containers/flat_set.h"
- #include "base/containers/heap_array.h"
- #include "base/containers/queue.h"
 @@ -13407,10 +13432,16 @@ void GLES2DecoderImpl::DoCopyTexImage2D(
    if (!CheckBoundReadFramebufferValid(func_name,
                                        GL_INVALID_FRAMEBUFFER_OPERATION)) {

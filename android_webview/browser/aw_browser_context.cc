@@ -156,6 +156,10 @@ AwBrowserContext::AwBrowserContext(std::string name,
   TRACE_EVENT("android_webview", "AwBrowserContext::AwBrowserContext", "name",
               name_);
 
+#if BUILDFLAG(ARKWEB_WEBSTORAGE)
+  LOG(INFO) << "AwBrowserContext SetBrowserProfileType, context : "
+      << reinterpret_cast<uintptr_t>(this) % 100000000;
+#endif  // BUILDFLAG(ARKWEB_WEBSTORAGE)
   profile_metrics::SetBrowserProfileType(
       this, profile_metrics::BrowserProfileType::kRegular);
 

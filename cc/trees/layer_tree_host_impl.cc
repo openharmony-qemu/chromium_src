@@ -3660,8 +3660,28 @@ void LayerTreeHostImpl::DidNotProduceFrame(const viz::BeginFrameAck& ack,
         return "";
       }(),
       "Frame Sequence Number", ack.frame_id.sequence_number);
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  bool is_scrolling = CurrentlyScrollingNode() != nullptr ||
+    IsPinchGestureActive() ||
+    GetActivelyScrollingType() != ActivelyScrollingType::kNone ||
+    mutator_host_->HasImplOnlyAutoScrollAnimatingElement();
+  if (is_scrolling) {
+    frame_rate_estimator_.ClearBeginFrameThrottleSettings();
+  } else {
+    frame_rate_estimator_.DidNotProduceFrameWithReason(reason);
+  }
+#endif
   if (layer_tree_frame_sink_) {
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+	  viz::BeginFrameAck adjust_ack = ack;
+    if (IsThrottleEnable()) {
+      adjust_ack.preferred_frame_interval = frame_rate_estimator_.GetPreferredInterval();
+      ThrottleFrameStart();
+    }
+    layer_tree_frame_sink_->DidNotProduceFrame(adjust_ack, reason);
+#else
     layer_tree_frame_sink_->DidNotProduceFrame(ack, reason);
+#endif
   }
   if (reason == FrameSkippedReason::kNoDamage) {
     // While scrolling, we save all event metrics. It is possible that this
@@ -4760,6 +4780,23 @@ void LayerTreeHostImpl::DidScrollContent(ElementId element_id,
     SetNeedsRedraw(/*animation_only=*/false, /*skip_if_inside_draw=*/false);
   }
 }
+
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+void LayerTreeHostImpl::ScheduledActionDraw() {
+  client_->OnScheduledActionDraw();
+}
+
+void LayerTreeHostImpl::OnSetBypassVsyncCondition(int32_t condition) {
+  if (!layer_tree_frame_sink_) {
+    LOG(INFO)
+        << "layer_tree_frame_sink_::need_layer_tree_frame_sink_:true";
+      need_layer_tree_frame_sink_ = true;
+      condition_ = condition;
+      return ;
+  }
+  layer_tree_frame_sink_->OnSetBypassVsyncCondition(condition);
+}
+#endif
 
 float LayerTreeHostImpl::DeviceScaleFactor() const {
   return settings().use_painted_device_scale_factor

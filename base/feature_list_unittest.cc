@@ -201,8 +201,22 @@ class FeatureListTest : public testing::Test {
     feature.cached_value.store(value, std::memory_order_relaxed);
   }
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  void SetUp() override {
+    auto feature_list = std::make_unique<FeatureList>();
+    test_feature_list_ = feature_list.get();
+    scoped_feature_list_.InitWithFeatureList(std::move(feature_list));
+  }
+
+  void TearDown() override { g_feature_list_instance = nullptr; }
+
+ protected:
+  test::ScopedFeatureList scoped_feature_list_;
+  FeatureList* test_feature_list_;
+#else
  private:
   test::ScopedFeatureList scoped_feature_list_;
+#endif
 };
 
 TEST_F(FeatureListTest, DefaultStates) {

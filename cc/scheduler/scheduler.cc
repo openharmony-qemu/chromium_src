@@ -38,6 +38,7 @@
 #include "services/tracing/public/cpp/perfetto/macros.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "third_party/perfetto/protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.pbzero.h"
+#include "arkweb/build/features/features.h"
 
 namespace cc {
 
@@ -620,9 +621,22 @@ void Scheduler::BeginImplFrameWithDeadline(const viz::BeginFrameArgs& args) {
   // main_frame_to_active is fast, we should consider using
   // BeginImplFrameDeadlineMode::LATE instead to avoid putting the main
   // thread in high latency mode. See crbug.com/753146.
+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
+  static base::TimeDelta interval = adjusted_args.interval;
+  int64_t interval_ms = interval.InMicroseconds();
+  TRACE_EVENT1("cc,benchmark", "Scheduler::BeginImplFrameWithDeadline", "interval", interval_ms);
+  if (base::ohos::IsMobileDevice() && state_machine_.is_scrolling() && interval_ms > 0) {
+    interval = std::min(interval, adjusted_args.interval);
+  } else {
+    interval = adjusted_args.interval;
+  }
+  base::TimeDelta bmf_to_activate_threshold =
+      interval - compositor_timing_history_->DrawDurationEstimate() - kDeadlineFudgeFactor;
+#else
   base::TimeDelta bmf_to_activate_threshold =
       adjusted_args.interval -
       compositor_timing_history_->DrawDurationEstimate() - kDeadlineFudgeFactor;
+#endif
 
   base::TimeDelta bmf_to_activate_estimate_critical =
       compositor_timing_history_

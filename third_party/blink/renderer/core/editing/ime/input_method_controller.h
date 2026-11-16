@@ -52,11 +52,14 @@ class LocalDOMWindow;
 class LocalFrame;
 class Range;
 enum class TypingContinuation;
+class ArkwebInputMethodControllerUtils;
 
 class CORE_EXPORT InputMethodController final
     : public GarbageCollected<InputMethodController>,
       public ExecutionContextLifecycleObserver {
  public:
+  friend class ArkwebInputMethodControllerUtils;
+  ArkwebInputMethodControllerUtils& GetArkwebUtilsInstance();
   enum ConfirmCompositionBehavior {
     kDoNotKeepSelection,
     kKeepSelection,

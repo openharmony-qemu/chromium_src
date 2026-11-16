@@ -280,6 +280,17 @@ test("compositor_unittests") {
     "transform_animation_curve_adapter_unittest.cc",
   ]
 
+  if (arkweb_unittests) {
+    include_dirs = ohos_src_includes
+    sources += arkweb_ui_compositor_test_sources
+    sources += [
+      "//arkweb/chromium_ext/content/renderer/host_proxy.cc",
+      "//arkweb/chromium_ext/content/renderer/host_proxy.h",
+      "//arkweb/chromium_ext/content/renderer/render_remote_proxy_ohos.cc",
+      "//arkweb/chromium_ext/content/renderer/render_remote_proxy_ohos.h",
+    ]
+  }
+
   data = [ "//ui/gfx/test/data/compositor/" ]
 
   deps = [

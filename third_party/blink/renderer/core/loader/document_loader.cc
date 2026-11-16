@@ -1109,6 +1109,10 @@ void DocumentLoader::UpdateForSameDocumentNavigation(
   TRACE_EVENT1("blink", "FrameLoader::updateForSameDocumentNavigation", "url",
                new_url.GetString().Ascii());
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  AsArkWebDocumentLoaderExt()->UpdateAllowPreloadRecord();
+#endif
+
   bool same_item_sequence_number =
       history_item_ && history_item &&
       history_item_->ItemSequenceNumber() == history_item->ItemSequenceNumber();

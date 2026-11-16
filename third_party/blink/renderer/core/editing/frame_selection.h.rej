@@ -11,28 +11,3 @@ diff a/third_party/blink/renderer/core/editing/frame_selection.h b/third_party/b
  #include "third_party/blink/renderer/core/core_export.h"
  #include "third_party/blink/renderer/core/editing/ephemeral_range.h"
  #include "third_party/blink/renderer/core/editing/forward.h"
-@@ -129,18 +133,23 @@ struct LayoutTextSelectionStatus {
-   unsigned start;
-   unsigned end;
-   SelectionIncludeEnd include_end;
- };
- 
--class CORE_EXPORT FrameSelection final
-+class CORE_EXPORT FrameSelection
-     : public GarbageCollected<FrameSelection> {
-  public:
-   explicit FrameSelection(LocalFrame&);
-   FrameSelection(const FrameSelection&) = delete;
-   FrameSelection& operator=(const FrameSelection&) = delete;
-   ~FrameSelection();
- 
-+#if BUILDFLAG(ARKWEB_MENU)
-+  friend class FrameSelectionExt;
-+  virtual FrameSelectionExt* AsFrameSelectionExt() { return nullptr; }
-+#endif  // ARKWEB_MENU
-+
-   bool IsAvailable() const;
-   // You should not call |document()| when |!isAvailable()|.
-   Document& GetDocument() const;
-   LocalFrame* GetFrame() const { return frame_.Get(); }
-   // Note that RootEditableElementOrDocumentElement can return null if the

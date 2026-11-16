@@ -647,6 +647,14 @@ WebMediaPlayerImpl::WebMediaPlayerImpl(
       base::BindPostTaskToCurrentDefault(blink::BindRepeating(
           &WebMediaPlayerImpl::OnRemotePlayStateChange, weak_this_)));
 #endif  // defined (IS_ANDROID)
+#if BUILDFLAG(ARKWEB_MEDIA)
+  if (base::ohos::IsPcMode() && is_background_suspend_enabled_) {
+    LOG(INFO) << "OhMedia, WebMediaPlayerImpl is PcMode, background_suspend shoule be false";
+    is_background_suspend_enabled_ = false;
+  }
+#endif // defined (ARKWEB_MEDIA)
+
+  webMediaPlayerImplUtils_ = std::make_unique<WebMediaPlayerImplUtils>(this);
 }
 
 WebMediaPlayerImpl::~WebMediaPlayerImpl() {

@@ -466,6 +466,9 @@ void MetricsWebContentsObserver::ResourceLoadComplete(
     const content::GlobalRequestID& request_id,
     const GURL& original_url,
     const blink::mojom::ResourceLoadInfo& resource_load_info) {
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  OnResourceLoadComplete(render_frame_host, request_id, resource_load_info);
+#endif
   if (!ShouldTrackScheme(resource_load_info.final_url.scheme())) {
     return;
   }

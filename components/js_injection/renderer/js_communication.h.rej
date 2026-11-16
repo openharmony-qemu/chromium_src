@@ -30,36 +30,6 @@ diff a/components/js_injection/renderer/js_communication.h b/components/js_injec
    void WillReleaseScriptContext(v8::Local<v8::Context> context,
                                  int32_t world_id) override;
    void OnDestruct() override;
-@@ -54,10 +75,29 @@ class JsCommunication
-   void RunScriptsAtDocumentStart();
- 
-   mojom::JsToBrowserMessaging* GetJsToJavaMessage(
-       const std::u16string& js_object_name);
- 
-+#if BUILDFLAG(ARKWEB_JSPROXY)
-+  void AddPendingJavascriptAtDocumentStart(
-+      mojom::DocumentStartJavaScriptPtr script_ptr,
-+      mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) override;
-+
-+  void AddPendingJavascriptAtDocumentEnd(
-+      mojom::DocumentEndJavaScriptPtr script_ptr,
-+      mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) override;
-+
-+  void AddPendingJavascriptAtHeadReady(
-+      mojom::DocumentStartJavaScriptPtr script_ptr,
-+      mojom::DocumentJavaScriptRegexRulesPtr script_regex_rules_ptr) override;
-+
-+  void CommitPendingJavascriptsAtDocumentStart() override;
-+
-+  void CommitPendingJavascriptsAtDocumentEnd() override;
-+
-+  void CommitPendingJavascriptsAtHeadReady() override;
-+#endif
-  private:
-   class JsObjectInfo;
-   struct DocumentStartJavaScript;
- 
-   void BindPendingReceiver(
 @@ -68,10 +108,13 @@ class JsCommunication
  
    // In some cases DidClearWindowObject will be called twice in a row, we need

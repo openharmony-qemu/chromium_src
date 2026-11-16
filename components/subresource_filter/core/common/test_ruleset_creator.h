@@ -117,6 +117,27 @@ class TestRulesetCreator {
   void CreateTestRulesetFromContents(std::vector<uint8_t> ruleset_contents,
                                      TestRuleset* ruleset);
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  url_pattern_index::proto::CssRule MakeCssRule(std::string_view suffix,
+                             bool is_allowlist = false);
+  void CreateCssRulesetWithPathSuffix(std::string_view suffix,
+                                   TestRulesetPair* test_ruleset_pair);
+  // Same as above, but only creates an unindexed ruleset.
+  void CreateUnindexedRulesetWithPathSuffix(
+      std::string_view suffix,
+      TestRuleset* test_unindexed_ruleset);
+  void CreateCssRulesetWithSubstrings(std::vector<std::string_view> substrings,
+                                   TestRulesetPair* test_ruleset_pair);
+  void CreateCssRulesetWithManySuffixes(std::string_view suffix,
+                                     int num_of_suffixes,
+                                     TestRulesetPair* test_ruleset_pair);
+  void CreateRulesetWithCssRules(
+      const std::vector<url_pattern_index::proto::CssRule>& rules,
+      TestRulesetPair* test_ruleset_pair);
+  void CreateUnindexedRulesetWithCssRules(
+      const std::vector<url_pattern_index::proto::CssRule>& rules,
+      TestRuleset* test_unindexed_ruleset);
+#endif
  private:
   std::unique_ptr<base::ScopedTempDir> scoped_temp_dir_;
   int next_unique_file_suffix = 1;

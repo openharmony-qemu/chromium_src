@@ -79,6 +79,9 @@ class PasswordStore : public PasswordStoreInterface {
       StoredCredential new_form,
       const StoredCredential& old_primary_key,
       base::OnceClosure completion = base::DoNothing()) override;
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  void UpdateLoginDisplayName(const PasswordForm& form) override;
+#endif
   void RemoveLogin(const base::Location& location,
                    const StoredCredential& form) override;
   void RemoveLoginsCreatedBetween(const base::Location& location,

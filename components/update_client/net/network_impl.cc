@@ -34,6 +34,10 @@
 #include "net/base/request_priority.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "components/embedder_support/user_agent_utils.h"
+#endif
+
 namespace {
 
 const net::NetworkTrafficAnnotationTag traffic_annotation =

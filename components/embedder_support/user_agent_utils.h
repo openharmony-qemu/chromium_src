@@ -34,6 +34,10 @@ std::optional<std::string> GetUserAgentFromCommandLine();
 // User-Agent reduction phase features.
 std::string GetUserAgent();
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+std::string GetUserAgentByHost(const std::string& host);
+#endif
+
 // Return UserAgentMetadata, `only_low_entropy_ch` indicates whether only
 // populate the low entropy client hints.
 blink::UserAgentMetadata GetUserAgentMetadata(bool only_low_entropy_ch = false);

@@ -229,6 +229,10 @@ class VIZ_COMMON_EXPORT BeginFrameSource {
   virtual void DidFinishFrame(BeginFrameObserver* obs,
                               DisplaySchedulerDrawResult result) = 0;
 
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+  virtual void OnSetBypassVsyncCondition(int32_t condition) {}
+#endif
+
   // Add/Remove an observer from the source. When no observers are added the BFS
   // should shut down its timers, disable vsync, etc.
   virtual void AddObserver(BeginFrameObserver* obs) = 0;
@@ -481,6 +485,30 @@ class VIZ_COMMON_EXPORT ExternalBeginFrameSource : public BeginFrameSource {
   // Notifies when the refresh rate of the display is updated. |refresh_rate| is
   // the rate in frames per second.
   virtual void UpdateRefreshRate(float refresh_rate) {}
+#endif
+
+#if BUILDFLAG(ARKWEB_SYNC_RENDER) && BUILDFLAG(ARKWEB_PERFORMANCE_JITTER)
+  // Set Current display client Frame sink ID.
+  virtual void SetDrawRect(const gfx::Rect& new_rect) {}
+#endif
+
+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_PERFORMANCE_JITTER)
+  // Set Current display client Frame sink ID.
+  virtual void SetCurrentFrameSinkId(const FrameSinkId& frame_sink_id) {}
+#endif
+
+#if BUILDFLAG(ARKWEB_OCCLUDED_OPT)
+  virtual void SetEnableLowerFrameRate(bool enabled) {}
+  virtual void SetEnableHalfFrameRate(bool enabled) {}
+#endif
+
+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
+  virtual void UpdateVSyncFrequency(int frame_rate) {}
+  virtual void ResetVSyncFrequency() {}
+#endif
+
+#if BUILDFLAG(ARKWEB_PIP)
+  virtual void SetPipActive(bool active) {}
 #endif
 
   // Notifies the begin frame source of the desired frame interval for the

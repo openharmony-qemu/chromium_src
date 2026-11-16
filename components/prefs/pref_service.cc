@@ -220,6 +220,11 @@ const PrefService::Preference* PrefService::FindPreference(
   if (it != prefs_map_.end())
     return it->second.get();
   const base::Value* default_value = nullptr;
+#if BUILDFLAG(ARKWEB_BUGFIX_CRASH)
+  if (!pref_registry_->defaults()) {
+    return nullptr;
+  }
+#endif
   if (!pref_registry_->defaults()->GetValue(path, &default_value)) {
     return nullptr;
   }

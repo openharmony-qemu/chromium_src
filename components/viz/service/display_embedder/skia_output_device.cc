@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/check_op.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/notimplemented.h"
@@ -305,6 +306,9 @@ gpu::SwapBuffersCompleteParams SkiaOutputDevice::SwapInfo::Complete(
     gfx::SwapCompletionResult result,
     const std::optional<gfx::Rect>& damage_rect,
     std::vector<gpu::Mailbox> released_overlays,
+#if BUILDFLAG(ARKWEB_SWAP_BUFFER_TRACE)
+    const gpu::Mailbox& primary_plane_mailbox,
+#endif
     int64_t swap_trace_id) {
   swap_response_.result = result.swap_result;
   swap_response_.timings.swap_end = base::TimeTicks::Now();

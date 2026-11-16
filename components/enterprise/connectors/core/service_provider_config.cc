@@ -8,6 +8,7 @@
 #include <iterator>
 #include <string_view>
 
+#include "arkweb/build/features/features.h"
 #include "base/json/json_reader.h"
 #include "components/enterprise/connectors/core/common.h"
 

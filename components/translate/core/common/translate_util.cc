@@ -28,7 +28,11 @@ constexpr int kMaxNumberOfAutoNever = 2;
 
 namespace translate {
 
+#if BUILDFLAG(IS_ARKWEB)
+const char kSecurityOrigin[] = "https://x.x.x.x";
+#else
 const char kSecurityOrigin[] = "https://translate.googleapis.com/";
+#endif // BUILDFLAG(IS_ARKWEB)
 
 GURL GetTranslateSecurityOrigin() {
   std::string security_origin(kSecurityOrigin);

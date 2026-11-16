@@ -56,6 +56,7 @@
 #include "services/viz/privileged/mojom/compositing/frame_sink_video_capture.mojom.h"
 #include "services/viz/privileged/mojom/compositing/frame_sinks_metrics_recorder.mojom.h"
 #include "services/viz/public/mojom/compositing/video_detector_observer.mojom.h"
+#include "arkweb/build/features/features.h"
 
 #if BUILDFLAG(IS_MAC)
 namespace ui {

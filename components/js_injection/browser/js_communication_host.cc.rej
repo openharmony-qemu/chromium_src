@@ -26,27 +26,3 @@ diff a/components/js_injection/browser/js_communication_host.cc b/components/js_
  }
  
  void JsCommunicationHost::RenderFrameDeleted(
-@@ -286,10 +289,23 @@ void JsCommunicationHost::RenderFrameHostStateChanged(
- void JsCommunicationHost::NotifyFrameForAllDocumentStartJavaScripts(
-     content::RenderFrameHost* render_frame_host) {
-   for (const auto& script : scripts_) {
-     NotifyFrameForAddDocumentStartJavaScript(&script, render_frame_host);
-   }
-+#if BUILDFLAG(ARKWEB_JSPROXY)
-+  for (const auto& regex_rules : js_communication_host_utils_->start_scripts_regex_rules_) {
-+    js_communication_host_utils_->NotifyFrameForAddDocumentStartJavaScriptRegexRules(
-+      &regex_rules, render_frame_host);
-+  }
-+  for (const auto& script : js_communication_host_utils_->head_ready_scripts_) {
-+    js_communication_host_utils_->NotifyFrameForAddHeadReadyJavaScript(&script, render_frame_host);
-+  }
-+  for (const auto& regex_rules : js_communication_host_utils_->head_ready_regex_rules_) {
-+    js_communication_host_utils_->NotifyFrameForAddHeadReadyJavaScriptRegexRules(
-+      &regex_rules, render_frame_host);
-+  }
-+#endif
- }
- 
- void JsCommunicationHost::NotifyFrameForWebMessageListener(
-     content::RenderFrameHost* render_frame_host) {
-   // AddWebMessageHostFactory() uses this method with ForEachFrame() from JNI.

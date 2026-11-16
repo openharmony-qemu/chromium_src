@@ -1274,6 +1274,10 @@ void SkiaRenderer::SwapBuffers(SwapFrameData swap_frame_data) {
     }
   }
 
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  output_frame.skip_present = frame_should_skip_present_;
+  frame_should_skip_present_ = false;
+#endif
   skia_output_surface_->SwapBuffers(std::move(output_frame));
   swap_buffer_rect_ = gfx::Rect();
 

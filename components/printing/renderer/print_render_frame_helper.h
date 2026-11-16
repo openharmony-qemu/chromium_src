@@ -290,6 +290,10 @@ class PrintRenderFrameHelper
   void PrintingDone(bool success) override;
   void ConnectToPdfRenderer() override;
   void PrintNodeUnderContextMenu() override;
+#if BUILDFLAG(ARKWEB_PRINT)
+  void DidDispatchPrintEvent(bool isBefore) override;
+  void ApplicationPrintRequestedPages() override;
+#endif  // BUILDFLAG(ARKWEB_PRINT)
 
   // Update |ignore_css_margins_| based on settings.
   void UpdateFrameMarginsCssInfo(const base::DictValue& settings);
@@ -435,6 +439,10 @@ class PrintRenderFrameHelper
   // Called when the connection with the |preview_ui_| goes away.
   void OnPreviewDisconnect();
 #endif  // BUILDFLAG(ENABLE_PRINT_PREVIEW)
+
+#if BUILDFLAG(ARKWEB_PRINT)
+  bool CheckCancel();
+#endif // BUILDFLAG(ARKWEB_PRINT)
 
   // `settings` must be valid.
   void SetPrintPagesParamsForPrinting(const mojom::PrintPagesParams& settings);

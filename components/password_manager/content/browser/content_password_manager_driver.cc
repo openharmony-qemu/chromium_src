@@ -147,6 +147,11 @@ bool ContentPasswordManagerDriver::HasValidURL(bool may_kill_renderer) {
     return false;
   }
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  if (!url.SchemeIsHTTPOrHTTPS())
+    return false;
+#endif
+
   return password_manager::bad_message::CheckChildProcessSecurityPolicyForURL(
       render_frame_host_, url,
       password_manager::BadMessageReason::CPMD_BAD_ORIGIN_FORM_SUBMITTED,

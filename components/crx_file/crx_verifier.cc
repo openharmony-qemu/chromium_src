@@ -36,6 +36,10 @@
 #include "crypto/secure_util.h"
 #include "crypto/sign.h"
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "arkweb/chromium_ext/components/crx_file/crx_key_service.h"
+#endif // ARKWEB_ARKWEB_EXTENSIONS
+
 namespace crx_file {
 
 namespace {
@@ -227,6 +231,10 @@ VerifierResult VerifyCrx3(
       proof_types = {
           std::make_pair(rsa, crypto::sign::SignatureKind::RSA_PKCS1_SHA256),
           std::make_pair(ecdsa, crypto::sign::SignatureKind::ECDSA_SHA256)};
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  const auto allowed_set = BuildAllowedPublisherSet();
+#endif
 
   bool found_publisher_key = false;
 

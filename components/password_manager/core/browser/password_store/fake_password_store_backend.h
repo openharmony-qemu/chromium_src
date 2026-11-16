@@ -101,6 +101,9 @@ class FakePasswordStoreBackend : public PasswordStoreBackend {
                      PasswordChangesOrErrorReply callback) override;
   void UpdateLoginAsync(StoredCredential cred,
                         PasswordChangesOrErrorReply callback) override;
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  void UpdateLoginDisplayNameAsync(const PasswordForm& form) override;
+#endif
   void RemoveLoginAsync(const base::Location& location,
                         StoredCredential cred,
                         PasswordChangesOrErrorReply callback) override;

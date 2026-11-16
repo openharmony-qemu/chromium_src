@@ -130,12 +130,24 @@ PDFDocumentHelper* PDFDocumentHelper::MaybeGetForFullPagePdf(
   return MaybeGetForWebContents(contents);
 }
 
+#if !BUILDFLAG(ARKWEB_PDF)
 PDFDocumentHelper::PDFDocumentHelper(
     content::RenderFrameHost* rfh,
     std::unique_ptr<PDFDocumentHelperClient> client)
     : content::DocumentUserData<PDFDocumentHelper>(rfh),
       pdf_host_receivers_(content::WebContents::FromRenderFrameHost(rfh), this),
       client_(std::move(client)) {}
+#else
+PDFDocumentHelper::PDFDocumentHelper(
+    content::RenderFrameHost* rfh,
+    std::unique_ptr<PDFDocumentHelperClient> client)
+    : content::DocumentUserData<PDFDocumentHelper>(rfh),
+      pdf_host_receivers_(content::WebContents::FromRenderFrameHost(rfh), this),
+      client_(std::move(client)) {
+    SetIsPdfDocument(true);
+    UpdateScaleFactor();
+}
+#endif  // !BUILDFLAG(ARKWEB_PDF)
 
 PDFDocumentHelper::~PDFDocumentHelper() {
   if (pdf_rwh_) {
@@ -146,6 +158,9 @@ PDFDocumentHelper::~PDFDocumentHelper() {
     return;
   }
 
+#if BUILDFLAG(ARKWEB_PDF)
+  SetIsPdfDocument(false);
+#endif  // BUILDFLAG(ARKWEB_PDF)
   ui::TouchSelectionController* touch_selection_controller =
       touch_selection_controller_client_manager_->GetTouchSelectionController();
   touch_selection_controller->HideAndDisallowShowingAutomatically();
@@ -427,6 +442,24 @@ bool PDFDocumentHelper::IsCommandIdEnabled(int command_id,
   // selection changed message?
   bool readable = true;
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  switch (command_id) {
+    case ui::TouchEditable::QM_EDITFLAG_CAN_CUT:
+      command_id = ui::TouchEditable::kCut;
+      break;
+    case ui::TouchEditable::QM_EDITFLAG_CAN_COPY:
+      command_id = ui::TouchEditable::kCopy;
+      break;
+    case ui::TouchEditable::QM_EDITFLAG_CAN_PASTE:
+      command_id = ui::TouchEditable::kPaste;
+      break;
+    case ui::TouchEditable::QM_EDITFLAG_CAN_SELECT_ALL:
+      command_id = ui::TouchEditable::kSelectAll;
+      break;
+    default:
+      command_id = ui::TouchEditable::QM_EDITFLAG_NONE;
+  }
+#endif
   switch (command_id) {
     case std::to_underlying(ui::TouchEditable::MenuCommands::kCopy):
       return readable && has_selection_;

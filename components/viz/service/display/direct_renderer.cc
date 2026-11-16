@@ -319,6 +319,10 @@ void DirectRenderer::DrawFrame(
     overlay_processor_->SetDisplayTransformHint(
         output_surface_->GetDisplayTransform());
     overlay_processor_->SetViewportSize(device_viewport_size);
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+    overlay_processor_->UpdateFocusAndScreenStatus(is_focused_,
+                                                   is_single_screen_);
+#endif
 
     // Attempt to replace some or all of the quads of the root render pass with
     // overlays.

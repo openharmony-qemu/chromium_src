@@ -23,6 +23,10 @@
 #include "components/sync/model/data_type_controller_delegate.h"
 #include "sql/transaction.h"
 
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+#include "arkweb/chromium_ext/components/password_manager/core/browser/password_store/login_database_async_helper_for_include.cc"
+#endif
+
 namespace password_manager {
 
 LoginDatabaseAsyncHelper::LoginDatabaseAsyncHelper(

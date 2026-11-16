@@ -1,19 +1,4 @@
 diff a/components/subresource_filter/core/common/indexed_ruleset.h b/components/subresource_filter/core/common/indexed_ruleset.h	(rejected hunks)
-@@ -35,10 +37,14 @@ class UrlRule;
- }  // namespace url_pattern_index
- 
- namespace subresource_filter {
- 
- class FirstPartyOrigin;
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+class ArkWebRulesetIndexerExt;
-+class ArkWebIndexedRulesetMatcherExt;
-+#endif
- 
- // Detailed result of IndexedRulesetMatcher::Verify.
- // Note: Logged to UMA, keep in sync with SubresourceFilterVerifyStatus in
- // enums.xml.  Add new entries to the end and do not renumber.
- enum class VerifyStatus {
 @@ -90,22 +101,33 @@ class RulesetIndexer {
    }
  
@@ -48,14 +33,3 @@ diff a/components/subresource_filter/core/common/indexed_ruleset.h b/components/
    static bool Verify(base::span<const uint8_t> buffer,
                       int expected_checksum,
                       std::string_view uma_tag);
-@@ -158,6 +180,10 @@ class IndexedRulesetMatcher {
-   url_pattern_index::UrlPatternIndexMatcher deactivation_;
- };
- 
- }  // namespace subresource_filter
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+#include "arkweb/chromium_ext/components/subresource_filter/core/common/arkweb_indexed_ruleset_ext.h"
-+#endif
-+
- #endif  // COMPONENTS_SUBRESOURCE_FILTER_CORE_COMMON_INDEXED_RULESET_H_

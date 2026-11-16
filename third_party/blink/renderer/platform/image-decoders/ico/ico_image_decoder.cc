@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/renderer/platform/image-decoders/png/png_image_decoder.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"
 

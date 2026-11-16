@@ -1575,6 +1575,11 @@ void DragController::DoSystemDrag(const gfx::Point& drag_initiation_location,
   SkBitmap drag_image = drag_overlay_.drag_image
                             ? drag_overlay_.drag_image->Bitmap()
                             : SkBitmap();
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  AsDragControllerExt()->StartDragTextEffects();
+  AsDragControllerExt()->StartDragImageEffects();
+  AsDragControllerExt()->StartDragLinkEffects();
+#endif
   page_->GetChromeClient().StartDragging(frame, drag_data, drag_operation_mask,
                                          std::move(drag_image), cursor_offset,
                                          drag_obj_rect);

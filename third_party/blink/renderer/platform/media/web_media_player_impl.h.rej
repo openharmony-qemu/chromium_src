@@ -12,28 +12,6 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.h b/third
  // helps prevent raw strings from being scattered throughout the source, and
  // can provide a convenient way to remember to update the histograms.xml file
  // when changes or additions are made.
-@@ -274,12 +291,21 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
-       WebFullscreenVideoStatus fullscreen_video_status) override;
-   void OnHasNativeControlsChanged(bool) override;
-   void OnDisplayTypeChanged(WebMediaPlayer::DisplayType display_type) override;
- 
-   // WebMediaPlayerDelegate::Observer implementation.
-+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-   void OnPageHidden() override;
-+#else
-+  void OnPageHidden(bool storing_in_bfcache) override;
-+#endif
-+
-+#if !BUILDFLAG(ARKWEB_BFCACHE)
-   void OnPageShown() override;
-+#else
-+  void OnPageShown(bool restoring_in_bfcache) override;
-+#endif // BUILDFLAG(ARKWEB_BFCACHE)
-   void OnFrameHidden() override;
-   void OnFrameShown() override;
-   void OnIdleTimeout() override;
- 
-   void RequestRemotePlaybackDisabled(bool disabled) override;
 @@ -1125,10 +1160,42 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
    base::TimeTicks last_frame_request_time_;
  

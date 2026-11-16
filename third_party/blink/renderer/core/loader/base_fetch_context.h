@@ -89,6 +89,9 @@ class CORE_EXPORT BaseFetchContext : public FetchContext {
   virtual net::SiteForCookies GetSiteForCookies() const = 0;
 
   virtual SubresourceFilter* GetSubresourceFilter() const = 0;
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  virtual SubresourceFilter* GetUserSubresourceFilter() const = 0;
+#endif
   virtual bool ShouldBlockWebSocketByMixedContentCheck(
       const KURL&,
       network::mojom::blink::IPAddressSpace target_address_space) const = 0;

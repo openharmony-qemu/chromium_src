@@ -1,26 +1,4 @@
 diff a/third_party/blink/renderer/core/html/media/html_video_element.h b/third_party/blink/renderer/core/html/media/html_video_element.h	(rejected hunks)
-@@ -169,10 +186,21 @@ class CORE_EXPORT HTMLVideoElement final : public HTMLMediaElement,
- 
-   MediaVideoVisibilityTracker* visibility_tracker_for_tests() const {
-     return visibility_tracker_.Get();
-   }
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
-+  MediaRemotingInterstitial& GetMediaRemotingInterstitial() { return *remoting_interstitial_; }
-+  void UpdateUiPlayState(bool is_playing) final;
-+  void UpdateUiPlayPosition(int64_t position) final;
-+  void UpdateRemotePlayState(bool is_playing);
-+  void UpdateRemotePlayPosition(int64_t position);
-+  void NotifyRemoteInterstitial(MediaControlsSizingClass sizing_class);
-+  void UpdateRemoteFullScreenCss();
-+  MediaControlsSizingClass GetMediaControlsSizingClass() { return sizing_class_;}
-+#endif // BUILDFLAG(ARKWEB_MEDIA_CAST)
-+
-   VideoFrameCallbackRequester* GetVideoFrameCallbackRequester() const {
-     return video_frame_callback_requester_;
-   }
-   void SetVideoFrameCallbackRequester(VideoFrameCallbackRequester* requester) {
-     video_frame_callback_requester_ = requester;
 @@ -282,11 +329,33 @@ class CORE_EXPORT HTMLVideoElement final : public HTMLMediaElement,
    // Used to fulfill blink::Image requests (CreateImage(),
    // GetSourceImageForCanvas(), etc). Created on demand.

@@ -39,26 +39,3 @@ diff a/third_party/blink/renderer/core/css/properties/computed_style_utils.cc b/
    CHECK_EQ(shorthand.length(), 3u);
    CHECK(shorthand.properties()[0]->IDEquals(
        CSSGapDecorationUtils::GetLonghandProperty(
-@@ -4220,14 +4236,22 @@ CSSValueList* ComputedStyleUtils::ValueForGapDecorationRuleShorthand(
-           rules_count != color_repeat_value->Values().length()) {
-         return nullptr;
-       }
- 
-       for (size_t j = 0; j < rules_count; ++j) {
-+#if BUILDFLAG(IS_ARKWEB)
-+        // revert pr 6576943
-+        CSSValueList* gap_rule = CSSValueList::CreateSpaceSeparated();
-+        gap_rule->Append(width_repeat_value->Values().Item(j));
-+        gap_rule->Append(style_repeat_value->Values().Item(j));
-+        gap_rule->Append(color_repeat_value->Values().Item(j));
-+#else
-         CSSValueList* gap_rule =
-             GetValueListForGapRule(width_repeat_value->Values().Item(j),
-                                    style_repeat_value->Values().Item(j),
-                                    color_repeat_value->Values().Item(j));
-+#endif
-         repeated_gap_rules->Append(*gap_rule);
-       }
- 
-       CSSValue* repeater_gap_rule =
-           MakeGarbageCollected<cssvalue::CSSRepeatValue>(repetitions,

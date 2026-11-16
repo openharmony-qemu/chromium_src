@@ -37,17 +37,3 @@ diff a/third_party/blink/renderer/platform/image-decoders/image_decoder.h b/thir
    // Similar to above, but does not allow mime sniffing. Creates explicitly
    // based on the |mime_type| value.
    static std::unique_ptr<ImageDecoder> CreateByMimeType(
-@@ -465,11 +477,13 @@ class PLATFORM_EXPORT ImageDecoder {
- 
-  protected:
-   ImageDecoder(AlphaOption alpha_option,
-                HighBitDepthDecodingOption high_bit_depth_decoding_option,
-                ColorBehavior color_behavior,
-+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
-                cc::AuxImage aux_image,
-+#endif
-                wtf_size_t max_decoded_bytes);
- 
-   // Calculates the most recent frame whose image data may be needed in
-   // order to decode frame |frame_index|, based on frame disposal methods
-   // and |frame_rect_is_opaque|, where |frame_rect_is_opaque| signifies whether

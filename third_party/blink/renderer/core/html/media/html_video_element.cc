@@ -411,6 +411,18 @@ void HTMLVideoElement::ParseAttribute(
     if (picture_in_picture_interstitial_) {
       picture_in_picture_interstitial_->OnPosterImageChanged();
     }
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  } else if (params.name == html_names::kHbspreloadtimeAttr) {
+    CheckAndSetValue(params.name, &hbs_preload_time_);
+  } else if (params.name == html_names::kHbsmaxcachetimeAttr) {
+    CheckAndSetValue(params.name, &hbs_max_cache_time_);
+  } else if (params.name == html_names::kHbsmincachetimeAttr) {
+    CheckAndSetValue(params.name, &hbs_min_cache_time_);
+  } else if (params.name == html_names::kHbsbitrateAttr) {
+    CheckAndSetValue(params.name, &hbs_bitrate_);
+  } else if (params.name == html_names::kHbsmoovsizeAttr) {
+    CheckAndSetValue(params.name, &hbs_moov_size_);
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
   } else {
     HTMLMediaElement::ParseAttribute(params);
   }

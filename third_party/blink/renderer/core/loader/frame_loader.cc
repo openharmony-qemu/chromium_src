@@ -1316,6 +1316,12 @@ void FrameLoader::CommitNavigation(
       document_loader_->SetSentDidFinishLoad();
       previous_document_loader_for_xslt_ = document_loader_.Get();
     }
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    LOG_FEEDBACK(INFO) << "Frame loader CommitNavigation, url: "
+                       << url::LogUtils::ConvertUrlWithMask(
+                              navigation_params->url.GetString().Utf8());
+#endif
+
     if (!DetachDocument()) {
       DCHECK(!is_provisional);
       return;

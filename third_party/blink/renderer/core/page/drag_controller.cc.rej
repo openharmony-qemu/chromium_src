@@ -240,22 +240,6 @@ diff a/third_party/blink/renderer/core/page/drag_controller.cc b/third_party/bli
  
  void DragController::DoSystemDrag(DragImage* image,
                                    const gfx::Rect& drag_obj_rect,
-@@ -1411,10 +1501,15 @@ void DragController::DoSystemDrag(DragImage* image,
-   WebDragData drag_data = data_transfer->GetDataObject()->ToWebDragData();
-   drag_data.SetReferrerPolicy(drag_initiator_->GetReferrerPolicy());
-   DragOperationsMask drag_operation_mask = data_transfer->SourceOperation();
- 
-   SkBitmap drag_image = image ? image->Bitmap() : SkBitmap();
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  AsDragControllerExt()->StartDragTextEffects();
-+  AsDragControllerExt()->StartDragImageEffects();
-+  AsDragControllerExt()->StartDragLinkEffects();
-+#endif
-   page_->GetChromeClient().StartDragging(frame, drag_data, drag_operation_mask,
-                                          std::move(drag_image), cursor_offset,
-                                          drag_obj_rect);
- }
- 
 @@ -1452,9 +1547,12 @@ void DragController::Trace(Visitor* visitor) const {
    visitor->Trace(page_);
    visitor->Trace(document_under_mouse_);

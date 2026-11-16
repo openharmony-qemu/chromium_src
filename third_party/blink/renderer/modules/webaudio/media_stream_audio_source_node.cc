@@ -117,7 +117,18 @@ MediaStreamAudioSourceNode* MediaStreamAudioSourceNode::Create(
 
   // Initializes the node with the stereo output channel.
   node->SetFormat(2, context.sampleRate());
-
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  LOG(DEBUG) << "MediaStreamAudioSourceNode::Create, SetOnSourcePausedChangedCallback";
+  // Wire up pause state callback from the underlying sink to this node.
+  node->GetMediaStreamAudioSourceHandler().SetOnSourcePausedChangedCallback(
+      base::BindRepeating(
+      [](WeakPersistent<MediaStreamAudioSourceNode> weak_node, bool is_paused) {
+        if (weak_node) {
+          weak_node->OnSourcePausedChanged(is_paused);
+        }
+      },
+      WrapWeakPersistent(node)));
+#endif // ARKWEB_MEDIA_CAPTURE
   return node;
 }
 

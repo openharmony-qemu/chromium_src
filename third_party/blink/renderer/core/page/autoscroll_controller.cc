@@ -305,7 +305,10 @@ bool CanScrollDirection(LayoutBox* layout_box,
                                     ? maximum_scroll_offset.x() > 0
                                     : maximum_scroll_offset.y() > 0);
   }
-
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  LOG(DEBUG) << "AutoscrollController::CanScrollDirection can_scroll:"
+             << can_scroll;
+#endif
   return can_scroll;
 }
 

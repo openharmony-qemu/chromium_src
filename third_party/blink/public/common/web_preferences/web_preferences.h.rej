@@ -1,19 +1,4 @@
 diff a/third_party/blink/public/common/web_preferences/web_preferences.h b/third_party/blink/public/common/web_preferences/web_preferences.h	(rejected hunks)
-@@ -7,10 +7,14 @@
- 
- #include <map>
- #include <string>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "build/build_config.h"
- #include "net/nqe/effective_connection_type.h"
- #include "third_party/blink/public/common/common_export.h"
- #include "third_party/blink/public/mojom/css/preferred_color_scheme.mojom-shared.h"
- #include "third_party/blink/public/mojom/css/preferred_contrast.mojom-shared.h"
 @@ -155,32 +222,35 @@ struct BLINK_COMMON_EXPORT WebPreferences {
        mojom::EditingBehavior::kEditingMacBehavior;
  #endif

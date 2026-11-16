@@ -135,7 +135,9 @@ class CORE_EXPORT CaretDisplayItemClient final
   Member<const LayoutBlock> previous_layout_block_;
 
   WeakMember<const PhysicalBoxFragment> box_fragment_;
-
+#if BUILDFLAG(ARKWEB_MENU)
+  Member<CaretDisplayItemClientUtils> caret_display_item_client_utils_;
+#endif // BUILDFLAG(ARKWEB_MENU)
   // The text node at the current block-caret position.
   // It is used to invalidate its LayoutObject when the caret moves so the
   // character is repainted with the second value of caret-color if it's

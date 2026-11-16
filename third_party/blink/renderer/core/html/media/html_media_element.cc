@@ -154,6 +154,8 @@
 #define LOG_OFFICIAL_TIME_STATUS 0
 #endif
 
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_media_element_for_include.cc"
+
 namespace blink {
 
 using WeakMediaElementSet = GCedHeapHashSet<WeakMember<HTMLMediaElement>>;
@@ -161,6 +163,11 @@ using DocumentElementSetMap =
     HeapHashMap<WeakMember<Document>, Member<WeakMediaElementSet>>;
 
 namespace {
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+const base::TimeDelta kVideoFreezeTimeThresholdDefault =
+    base::Milliseconds(100);
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 
 // When a media element that is actively playing is moved to a new document,
 // restore playback after the (frame-resource-releasing) load algorithm runs,
@@ -1080,6 +1087,10 @@ void HTMLMediaElement::ScheduleEvent(Event* event) {
 void HTMLMediaElement::LoadTimerFired(TimerBase*) {
   // Text track selection is scheduled separately on the kMediaElementEvent
   // task source via ScheduleAutomaticTextTrackSelection().
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  media_format_ = "";
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+
   if (pending_action_flags_ & kLoadMediaResource) {
     if (load_state_ == kLoadingFromSourceElement)
       LoadNextSourceChild();
@@ -3368,6 +3379,9 @@ void HTMLMediaElement::PlayInternal() {
   can_autoplay_ = false;
 
   OnPlay();
+#if BUILDFLAG(ARKWEB_PIP)
+  OnPictureInPictureStateChanged(content::PIP_STATE_PLAY, 0, 0);
+#endif
 
   SetIgnorePreloadNone();
   UpdatePlayState();
@@ -3376,6 +3390,9 @@ void HTMLMediaElement::PlayInternal() {
 void HTMLMediaElement::pause() {
   DVLOG(2) << "pause(" << *this << ")";
 
+#if BUILDFLAG(ARKWEB_MEDIA)
+  LOG(WARNING) << "OhMedia::pause(hash" << std::hex << base::FastHash(base::byte_span_from_ref(this)) << ")";
+#endif // ARKWEB_MEDIA
   autoplay_policy_->StopAutoplayMutedWhenVisible();
   PauseInternal(WebMediaPlayer::PauseReason::kPauseCalled);
 }
@@ -4470,8 +4487,21 @@ void HTMLMediaElement::UpdatePlayState(
           RecordMediaPlaybackInterruptionType(
               MediaPlaybackInterruptionType::kFrameHiddenWhilePlaying);
         }
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+        if (played_by_custom_mp_) {
+          web_media_player_->PauseWithReason(
+              media::ActionReason::kCustomRenderer);
+        } else {
+          web_media_player_->Pause(pause_reason.value());
+        }
+#else
         web_media_player_->Pause(pause_reason.value());
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
       }
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+      html_media_element_utils_.UpdatePlayStateOverlay(HTMLMediaElementUtils::PlayState::kPause);
+#endif
 
     }
 

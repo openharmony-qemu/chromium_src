@@ -279,6 +279,28 @@ class CORE_EXPORT HTMLMediaElement
   ScriptPromise<IDLUndefined> playForBindings(ScriptState*);
   std::optional<DOMExceptionCode> Play();
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  void ScheduleVideoFreezeEvent() override;
+  double freezeTime();
+  double playedTime();
+  std::string AddErrorCodeToMessage(WebMediaPlayer::NetworkState error,
+                                    const String &input_message);
+  void ReportMediaLoadingErrorMessage(const std::string& error_type,
+                                      WebMediaPlayer::NetworkState error,
+                                      const String& message,
+                                      bool is_message_not_clear);
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  std::string videoId() override;
+  uint16_t hbsMediaPreloadTime() override;
+  uint16_t hbsMediaMaxCacheTime() override;
+  uint16_t hbsMediaMinCacheTime() override;
+  uint16_t hbsMediaBitrate() override;
+  uint16_t hbsMediaMoovSize() override;
+  bool IsUseVideoLoadOptimization() const;
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
   void pause();
   double latencyHint() const;
   void setLatencyHint(double);

@@ -750,6 +750,10 @@ bool ContextMenuController::ShowContextMenu(
       data.media_type = mojom::blink::ContextMenuDataMediaType::kImage;
       data.media_flags |= ContextMenuData::kMediaCanPrint;
       data.has_image_contents = HitTestResult::GetImage(potential_image_node);
+#if BUILDFLAG(ARKWEB_MENU)
+      AsContextMenuControllerExt()->SetImageRectFromPotentialImageNode(
+          data, potential_image_node);
+#endif  // BUILDFLAG(ARKWEB_MENU)    
       if (auto* image_element =
               DynamicTo<HTMLImageElement>(potential_image_node)) {
         data.image_replacement_frame_token =

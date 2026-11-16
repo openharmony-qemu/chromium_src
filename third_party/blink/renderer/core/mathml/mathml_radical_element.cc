@@ -22,6 +22,11 @@ bool MathMLRadicalElement::HasIndex() const {
 
 LayoutObject* MathMLRadicalElement::CreateLayoutObject(
     const ComputedStyle& style) {
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+  if (Cssutils::IsMathFormulaDisabledMode()) {
+    return MathMLElement::CreateLayoutObject(style);
+  }
+#endif
   if (!style.IsDisplayMath()) {
     return MathMLElement::CreateLayoutObject(style);
   }

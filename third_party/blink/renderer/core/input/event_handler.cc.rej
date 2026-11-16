@@ -40,17 +40,3 @@ diff a/third_party/blink/renderer/core/input/event_handler.cc b/third_party/blin
        ui::Cursor custom_cursor = ui::Cursor::NewCustom(
            image->AsSkBitmapForCurrentFrame(kRespectImageOrientation),
            DetermineHotSpot(*image, hot_spot_specified, hot_spot), scale);
-@@ -2155,10 +2184,13 @@ WebInputEventResult EventHandler::SendContextMenuEvent(
-     last_scrollbar_under_mouse_->MouseUp(event);
- 
-   PhysicalOffset position_in_contents(v->ConvertFromRootFrame(
-       gfx::ToFlooredPoint(event.PositionInRootFrame())));
-   HitTestRequest request(HitTestRequest::kActive);
-+#if BUILDFLAG(ARKWEB_EXT_FREE_COPY)
-+  SendContextMenuEventExt(event, request);
-+#endif
-   Document& document = *frame_->GetDocument();
-   MouseEventWithHitTestResults mev =
-       document.PerformMouseEventHitTest(request, position_in_contents, event);
-   // Since |Document::performMouseEventHitTest()| modifies layout tree for
-   // setting hover element, we need to update layout tree for requirement of

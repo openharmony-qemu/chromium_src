@@ -1,27 +1,4 @@
 diff a/third_party/blink/renderer/core/html/media/html_video_element.cc b/third_party/blink/renderer/core/html/media/html_video_element.cc	(rejected hunks)
-@@ -229,10 +258,22 @@ void HTMLVideoElement::ParseAttribute(
-     // image, instead, it shows a grayscaled and blurred copy.
-     if (remoting_interstitial_)
-       remoting_interstitial_->OnPosterImageChanged();
-     if (picture_in_picture_interstitial_)
-       picture_in_picture_interstitial_->OnPosterImageChanged();
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+  } else if (params.name == html_names::kHbspreloadtimeAttr) {
-+    CheckAndSetValue(params.name, &hbs_preload_time_);
-+  } else if (params.name == html_names::kHbsmaxcachetimeAttr) {
-+    CheckAndSetValue(params.name, &hbs_max_cache_time_);
-+  } else if (params.name == html_names::kHbsmincachetimeAttr) {
-+    CheckAndSetValue(params.name, &hbs_min_cache_time_);
-+  } else if (params.name == html_names::kHbsbitrateAttr) {
-+    CheckAndSetValue(params.name, &hbs_bitrate_);
-+  } else if (params.name == html_names::kHbsmoovsizeAttr) {
-+    CheckAndSetValue(params.name, &hbs_moov_size_);
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-   } else {
-     HTMLMediaElement::ParseAttribute(params);
-   }
- }
- 
 @@ -754,18 +821,23 @@ void HTMLVideoElement::OnEnteredPictureInPicture() {
  
    PseudoStateChanged(CSSSelector::kPseudoPictureInPicture);

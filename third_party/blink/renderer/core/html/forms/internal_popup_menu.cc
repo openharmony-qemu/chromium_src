@@ -770,6 +770,9 @@ void InternalPopupMenu::Update(bool force_update) {
       owner_element_->VisibleBoundsInLocalRoot(),
       OwnerElement().GetDocument().View());
   AddProperty("anchorRectInScreen", anchor_rect_in_screen, data);
+#if BUILDFLAG(ARKWEB_HTML_SELECT)
+  PopupUtils::AddAvailRectInWebToData(owner_element_->GetDocument().GetFrame(), data);
+#endif
   PagePopupClient::AddLiteral("}\n", data);
   Vector<char> flatten_data = std::move(data).CopyAs<Vector<char>>();
   popup_->PostMessageToPopup(

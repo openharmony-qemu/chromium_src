@@ -97,6 +97,9 @@ class CORE_EXPORT TextPaintTimingDetector final
   HeapVector<Member<TextRecord>> texts_queued_for_paint_time_;
 
   Member<PaintTimingDetector> paint_timing_detector_;
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  bool is_for_blankless_only_ = false;
+#endif
 };
 
 }  // namespace blink

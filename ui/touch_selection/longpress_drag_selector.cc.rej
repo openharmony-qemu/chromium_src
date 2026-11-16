@@ -27,17 +27,3 @@ diff a/ui/touch_selection/longpress_drag_selector.cc b/ui/touch_selection/longpr
      case MotionEvent::Action::MOVE:
        break;
  
-@@ -50,10 +56,13 @@ bool LongPressDragSelector::WillHandleTouchEvent(const MotionEvent& event) {
-     return false;
- 
-   gfx::PointF position(event.GetX(), event.GetY());
-   if (state_ == DRAGGING) {
-     gfx::PointF drag_position = position + longpress_drag_selection_offset_;
-+#if BUILDFLAG(ARKWEB_MENU)
-+    drag_position = position;
-+#endif
-     client_->OnDragUpdate(*this, drag_position);
-     return true;
-   }
- 
-   // We can't use |touch_down_position_| as the offset anchor, as

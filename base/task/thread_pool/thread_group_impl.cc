@@ -292,6 +292,13 @@ ThreadGroupImpl::ThreadGroupImpl(
       record_lock_contention_(record_lock_contention),
       histogram_label_(histogram_label) {
   DCHECK(!thread_group_label_.empty());
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING) && !BUILDFLAG(ARKWEB_TEST)
+  base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
+  cmd_enable_report_thread_pool_ = false;
+  if (command_line) {
+    cmd_enable_report_thread_pool_ = command_line->HasSwitch(switches::kEnableReportThreadPoolForeg);
+  }
+#endif
 }
 
 void ThreadGroupImpl::Start(

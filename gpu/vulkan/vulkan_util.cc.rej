@@ -1,16 +1,4 @@
 diff a/gpu/vulkan/vulkan_util.cc b/gpu/vulkan/vulkan_util.cc	(rejected hunks)
-@@ -5,10 +5,11 @@
- #include "gpu/vulkan/vulkan_util.h"
- 
- #include <algorithm>
- #include <string_view>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/compiler_specific.h"
- #include "base/logging.h"
- #include "base/metrics/histogram_macros.h"
- #include "base/strings/pattern.h"
- #include "base/strings/string_split.h"
 @@ -478,26 +479,32 @@ bool CheckVulkanCompatibilities(
    return false;
  #else

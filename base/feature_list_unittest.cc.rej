@@ -38,30 +38,3 @@ diff a/base/feature_list_unittest.cc b/base/feature_list_unittest.cc	(rejected h
  BASE_FEATURE(kFeatureOnByDefault,
               kFeatureOnByDefaultName,
               FEATURE_ENABLED_BY_DEFAULT);
-@@ -66,12 +95,26 @@ class FeatureListTest : public testing::Test {
-   }
-   FeatureListTest(const FeatureListTest&) = delete;
-   FeatureListTest& operator=(const FeatureListTest&) = delete;
-   ~FeatureListTest() override = default;
- 
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
-+  void SetUp() override {
-+    auto feature_list = std::make_unique<FeatureList>();
-+    test_feature_list_ = feature_list.get();
-+    scoped_feature_list_.InitWithFeatureList(std::move(feature_list));
-+  }
-+
-+  void TearDown() override { g_feature_list_instance = nullptr; }
-+
-+ protected:
-+  test::ScopedFeatureList scoped_feature_list_;
-+  FeatureList* test_feature_list_;
-+#else
-  private:
-   test::ScopedFeatureList scoped_feature_list_;
-+#endif
- };
- 
- TEST_F(FeatureListTest, DefaultStates) {
-   EXPECT_TRUE(FeatureList::IsEnabled(kFeatureOnByDefault));
-   EXPECT_FALSE(FeatureList::IsEnabled(kFeatureOffByDefault));

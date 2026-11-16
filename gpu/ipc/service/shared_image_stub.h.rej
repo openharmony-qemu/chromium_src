@@ -1,17 +1,4 @@
 diff a/gpu/ipc/service/shared_image_stub.h b/gpu/ipc/service/shared_image_stub.h	(rejected hunks)
-@@ -15,10 +15,12 @@
- #include "gpu/ipc/common/command_buffer_id.h"
- #include "gpu/ipc/common/gpu_channel.mojom.h"
- #include "gpu/ipc/service/gpu_ipc_service_export.h"
- #include "ui/gfx/gpu_extra_info.h"
- 
-+#include "arkweb/build/features/features.h"
-+
- #if BUILDFLAG(IS_WIN)
- #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
- #endif
- 
- namespace gfx {
 @@ -32,15 +34,21 @@ struct GpuFenceHandle;
  namespace gpu {
  class SharedContextState;

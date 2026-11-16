@@ -41,6 +41,9 @@ class TestAXPlatformTreeManagerDelegate : public AXPlatformTreeManagerDelegate {
   bool ShouldSuppressAXLoadComplete() override;
   content::WebContentsAccessibility*
     AccessibilityGetWebContentsAccessibility() override;
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  content::RenderFrameHostImpl* AccessibilityRenderFrameHost() override;
+#endif
   bool AccessibilityIsWebContentSource() override;
   ui::AXMode GetScopedAccessibilityMode() const override;
   void SetScopedAccessibilityMode(ui::AXMode mode);

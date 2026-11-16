@@ -53,6 +53,9 @@ bool LongPressDragSelector::WillHandleTouchEvent(const MotionEvent& event) {
   gfx::PointF position(event.GetX(), event.GetY());
   if (state_ == SelectionState::kDragging) {
     gfx::PointF drag_position = position + longpress_drag_selection_offset_;
+#if BUILDFLAG(ARKWEB_MENU)
+    drag_position = position;
+#endif
     client_->OnDragUpdate(*this, drag_position);
     return true;
   }

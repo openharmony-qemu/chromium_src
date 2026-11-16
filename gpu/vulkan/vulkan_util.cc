@@ -6,6 +6,7 @@
 
 #include <algorithm>
 
+#include "arkweb/build/features/features.h"
 #include "base/compiler_specific.h"
 #include "base/logging.h"
 #include "base/metrics/histogram_macros.h"

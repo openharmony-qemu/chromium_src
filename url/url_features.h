@@ -48,6 +48,12 @@ COMPONENT_EXPORT(URL) BASE_DECLARE_FEATURE(kPreservePercentEncodedDotInPath);
 // When enabled, use the precomputed result of GURL::SchemeIsHTTPOrHTTPS().
 COMPONENT_EXPORT(URL) BASE_DECLARE_FEATURE(kCacheGurlSchemeIsHttpOrHttpsResult);
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+// Returns true if kStandardCompliantNonSpecialSchemeURLParsing feature is
+// enabled. See url::kStandardCompliantNonSpecialSchemeURLParsing for details.
+COMPONENT_EXPORT(URL) bool IsUsingStandardCompliantNonSpecialSchemeURLParsing();
+#endif
+
 }  // namespace url
 
 #endif  // URL_URL_FEATURES_H_

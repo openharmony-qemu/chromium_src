@@ -17,6 +17,8 @@
 #include "gpu/ipc/common/gpu_channel.mojom.h"
 #include "gpu/ipc/service/gpu_ipc_service_export.h"
 
+#include "arkweb/build/features/features.h"
+
 #if BUILDFLAG(IS_WIN)
 #include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
 #endif

@@ -1477,6 +1477,11 @@ bool GpuInitLegacy::InitializeDawn() {
 
 bool GpuInitLegacy::InitializeVulkan() {
 #if BUILDFLAG(ENABLE_VULKAN)
+#if BUILDFLAG(ARKWEB_VULKAN)
+  if (!features::IsUsingVulkan()) {
+    return false;
+  }
+#endif
   TRACE_EVENT("gpu,startup", "gpu::GpuInit::InitializeVulkan");
   DCHECK(gpu_feature_info_.IsFeatureEnabled(GPU_FEATURE_TYPE_VULKAN) ||
          gpu_feature_info_.IsFeatureEnabled(GPU_FEATURE_TYPE_SKIA_GRAPHITE) ||

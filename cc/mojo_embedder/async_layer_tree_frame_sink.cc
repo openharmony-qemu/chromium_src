@@ -141,6 +141,10 @@ bool AsyncLayerTreeFrameSink::BindToClient(LayerTreeFrameSinkClient* client) {
     params->no_compositor_frame_acks = no_compositor_frame_acks_;
     compositor_frame_sink_ptr_->SetParams(std::move(params));
   }
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  compositor_frame_sink_ptr_->InitializeCompositorFrameSinkType(
+      viz::mojom::CompositorFrameSinkType::kLayerTree);
+#endif
 
 #if BUILDFLAG(IS_ANDROID)
   std::vector<viz::Thread> threads;
@@ -259,6 +263,12 @@ void AsyncLayerTreeFrameSink::SubmitCompositorFrame(
   TRACE_EVENT(TRACE_DISABLED_BY_DEFAULT("viz.hit_testing_flow"),
               "Event.Pipeline", perfetto::Flow::Global(negated_trace_id),
               "step", "SubmitHitTestData");
+
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  if (async_layer_tree_frame_sink_utils_->SubmitCompositorFrameArkWebSoftCom(frame)) {
+    return;
+  }
+#endif
 
   TRACE_EVENT(
       "graphics.pipeline", "Graphics.Pipeline",
@@ -390,6 +400,9 @@ void AsyncLayerTreeFrameSink::OnBeginFrame(
   }
 
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  async_layer_tree_frame_sink_utils_->OnBeginFrameArkWebDfxTrace(adjusted_args.trace_id);
+#endif
   if (begin_frame_source_)
     begin_frame_source_->OnBeginFrame(adjusted_args);
 }

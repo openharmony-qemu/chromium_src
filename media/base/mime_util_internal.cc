@@ -434,7 +434,7 @@ void MimeUtil::AddSupportedMediaFormats() {
   // Add a metric to see how often this mimetype is served to the HLS player
   // with success/failure playback.
   AddContainerWithCodecs("audio/x-mpegurl", hls_codecs);
-#endif  // BUILDFLAG(ENABLE_HLS_DEMUXER)
+#endif  // BUILDFLAG(ENABLE_HLS_DEMUXER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
 #endif  // BUILDFLAG(USE_PROPRIETARY_CODECS)
 }
 

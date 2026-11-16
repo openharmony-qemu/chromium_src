@@ -117,6 +117,14 @@ int TransportConnectSubJob::DoTransportConnect() {
     return dict;
   });
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  if (parent_job_ && base::CommandLine::ForCurrentProcess()->HasSwitch(
+                         switches::kEnableNwebEx)) {
+    parent_job_->extra_connection_attempts_.emplace_back(
+        ConnectionAttempt(CurrentAddress(), 0));
+  }
+#endif
+
   transport_socket_->ApplySocketTag(parent_job_->socket_tag());
 
   // If there's a `websocket_endpoint_lock_manager`, then this is a WebSocket

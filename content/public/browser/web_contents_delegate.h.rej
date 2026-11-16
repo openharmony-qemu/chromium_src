@@ -1,16 +1,4 @@
 diff a/content/public/browser/web_contents_delegate.h b/content/public/browser/web_contents_delegate.h	(rejected hunks)
-@@ -15,10 +15,11 @@
- #include "base/functional/callback.h"
- #include "base/memory/raw_ptr.h"
- #include "base/memory/scoped_refptr.h"
- #include "base/types/expected.h"
- #include "build/build_config.h"
-+#include "components/autofill/core/browser/suggestions/suggestion.h"
- #include "content/common/content_export.h"
- #include "content/public/browser/eye_dropper.h"
- #include "content/public/browser/fullscreen_types.h"
- #include "content/public/browser/invalidate_type.h"
- #include "content/public/browser/media_stream_request.h"
 @@ -109,10 +135,15 @@ class ColorChooser;
  class EyeDropperListener;
  class FileSelectListener;

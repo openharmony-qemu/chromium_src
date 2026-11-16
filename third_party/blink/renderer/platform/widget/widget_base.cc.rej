@@ -38,18 +38,6 @@ diff a/third_party/blink/renderer/platform/widget/widget_base.cc b/third_party/b
  void WidgetBase::DidCommitAndDrawCompositorFrame() {
    // NOTE: Tests may break if this event is renamed or moved. See
    // tab_capture_performancetest.cc.
-@@ -1165,10 +1196,11 @@ void WidgetBase::UpdateTextInputStateInternal(bool show_virtual_keyboard,
-   blink::WebTextInputInfo new_info;
-   ui::mojom::VirtualKeyboardVisibilityRequest last_vk_visibility_request =
-       ui::mojom::VirtualKeyboardVisibilityRequest::NONE;
-   std::optional<gfx::Rect> control_bounds;
-   std::optional<gfx::Rect> selection_bounds;
-+  HashMap<String, String> input_atrributes;
-   if (frame_widget) {
-     new_info = frame_widget->TextInputInfo();
-     // This will be used to decide whether or not to show VK when VK policy is
-     // manual.
-     last_vk_visibility_request =
 @@ -1176,10 +1208,11 @@ void WidgetBase::UpdateTextInputStateInternal(bool show_virtual_keyboard,
  
      // Check whether the keyboard should always be hidden for the currently

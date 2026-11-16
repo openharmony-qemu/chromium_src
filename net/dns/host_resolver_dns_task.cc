@@ -957,7 +957,7 @@ void HostResolverDnsTask::HandleTransactionResults(
               &transaction_results
 #if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
               ,
-              transaction_info.type
+              transaction_info->type
 #endif
     );
     return;
@@ -992,6 +992,18 @@ void HostResolverDnsTask::HandleTransactionResults(
     result_refs.insert(it->get());
     saved_results_.insert(std::move(transaction_results.extract(it++).value()));
   }
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  if (base::FeatureList::IsEnabled(
+          network::features::kEnableNwebExHttpDnsFallback) &&
+      utils) {
+    HostCache::Entry legacy_results(saved_results_, base::Time::Now(),
+                                    tick_clock_->NowTicks(),
+                                    HostCache::Entry::SOURCE_DNS);
+    utils->ArkWebSetNotNeedQueryType(legacy_results.error(),
+                                     transaction_info->type);
+  }
+#endif
 
   OnTransactionsFinished(
       SingleTransactionResults(transaction_info->type, std::move(result_refs)));

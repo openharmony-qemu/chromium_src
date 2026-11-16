@@ -5,6 +5,8 @@
 #ifndef THIRD_PARTY_BLINK_PUBLIC_PLATFORM_RESOURCE_REQUEST_BLOCKED_REASON_H_
 #define THIRD_PARTY_BLINK_PUBLIC_PLATFORM_RESOURCE_REQUEST_BLOCKED_REASON_H_
 
+#include "arkweb/build/features/features.h"
+
 namespace blink {
 // If updating this enum, also update DevTools protocol usages.
 // Contact devtools owners for help.
@@ -25,8 +27,15 @@ enum class ResourceRequestBlockedReason {
   kCorpNotSameOriginAfterDefaultedToSameOriginByCoepAndDip,
   kCorpNotSameSite,
   kConversionRequest,
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  kMaliciousUrl,
+#endif
   kSRIMessageSignatureMismatch,
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  kMax = kMaliciousUrl,
+#else
   kMax = kConversionRequest,
+#endif
 };
 
 }  // namespace blink

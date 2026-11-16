@@ -1099,7 +1099,12 @@ void WidgetInputHandlerManager::DidHandleInputEventSentToCompositor(
       }
     }
   }
-
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow",
+                    "trace_id",
+                    std::to_string(event->latency_info().trace_id()), "step",
+                    "STEP_DID_HANDLE_INPUT_AND_OVERSCROLL");
+#endif
   if (event_disposition == InputHandlerProxy::REQUIRES_MAIN_THREAD_HIT_TEST) {
     TRACE_EVENT_INSTANT("input", "PostingHitTestToMainThread");
     DCHECK_EQ(event->Event().GetType(),

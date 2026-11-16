@@ -203,6 +203,10 @@ cc::ManagedMemoryPolicy GetGpuMemoryPolicy(
   }
 
   actual.bytes_limit_when_visible = mb_limit_when_visible * 1024 * 1024;
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+  SetMaxVisibleBytes(actual);
+#endif
+
   return actual;
 }
 

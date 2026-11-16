@@ -1,16 +1,4 @@
 diff a/media/video/software_video_encoder_test.cc b/media/video/software_video_encoder_test.cc	(rejected hunks)
-@@ -4,10 +4,11 @@
- 
- #include <array>
- #include <memory>
- #include <string>
- 
-+#include "base/containers/heap_array.h"
- #include "base/feature_list.h"
- #include "base/functional/callback_helpers.h"
- #include "base/logging.h"
- #include "base/memory/scoped_refptr.h"
- #include "base/strings/string_number_conversions.h"
 @@ -1472,10 +1509,11 @@ INSTANTIATE_TEST_SUITE_P(VpxTemporalSvc,
                           SVCVideoEncoderTest,
                           ::testing::ValuesIn(kVpxSVCParams),

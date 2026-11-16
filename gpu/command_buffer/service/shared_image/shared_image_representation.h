@@ -42,6 +42,12 @@ class VulkanImplementation;
 }  // namespace gpu
 #endif  // BUILDFLAG(ENABLE_VULKAN)
 
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+#include "base/memory/weak_ptr.h"
+
+extern "C" typedef struct OH_NativeBuffer OH_NativeBuffer;
+#endif
+
 #if BUILDFLAG(IS_WIN)
 #include <d3d11.h>
 #include <d3d12.h>

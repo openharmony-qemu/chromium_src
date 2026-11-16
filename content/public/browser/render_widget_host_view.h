@@ -152,6 +152,25 @@ class CONTENT_EXPORT RenderWidgetHostView {
   // `std::nullopt` clears the override.
   virtual void SetHasFocusForTesting(std::optional<bool> has_focus) {}
 
+#if BUILDFLAG(ARKWEB_OCCLUDED_OPT)
+  virtual void EvictFrameBackBuffers() {}
+  virtual bool GetScrollable() = 0;
+#endif
+
+#if BUILDFLAG(ARKWEB_CLEAN_BUFFERS_WHEN_INVISIBLE)
+  virtual void SetIfNeedCleanBuffers(bool need_clean_buffers) {}
+#endif
+
+#if BUILDFLAG(ARKWEB_OFFLINE_WEB_EVICT_BACK_BUFFERS)
+  virtual void SetIsOfflineWebComponentInactive(bool is_inactive) {}
+#endif
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  virtual void DiscardCompositingResources() {}
+  virtual void UpdateFocusAndScreenStatus(
+      bool is_focus, bool is_single_screen) {}
+#endif
+
   // Whether the view is showing.
   virtual bool IsShowing() = 0;
 

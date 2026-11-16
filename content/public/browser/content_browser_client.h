@@ -3345,6 +3345,18 @@ class CONTENT_EXPORT ContentBrowserClient {
   // navigations even if there was no user activation.
   virtual bool AllowNonActivatedCrossOriginPaintHolding();
 
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  virtual std::string GetUAStringForHost(const std::string& host);
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  virtual void OnReportNewNavigationInfo(
+      WebContents* web_contents,
+      const net::WebNavigationInfo& navigation_info) {}
+
+  virtual bool ShouldReportNewNavigationInfo() { return false; }
+#endif
+
   // Called when the tracing service is started.
   virtual void OnTracingServiceStarted() {}
 

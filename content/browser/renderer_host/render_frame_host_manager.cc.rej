@@ -1,21 +1,4 @@
 diff a/content/browser/renderer_host/render_frame_host_manager.cc b/content/browser/renderer_host/render_frame_host_manager.cc	(rejected hunks)
-@@ -1274,10 +1283,16 @@ void RenderFrameHostManager::UnloadOldFrame(
-     }
-     TRACE_EVENT("navigation", "BackForwardCache_MaybeStorePage",
-                 "old_render_frame_host", old_render_frame_host,
-                 "bfcache_eligibility",
-                 bfcache_eligibility.flattened_reasons.ToString());
-+
-+#if BUILDFLAG(ARKWEB_BFCACHE) || BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+    ArkWebUnloadOldFrame(old_render_frame_host.get(), back_forward_cache,
-+                         bfcache_eligibility.flattened_reasons.ToString(),
-+                         can_store);
-+#endif  // BUILDFLAG(ARKWEB_BFCACHE) || BUILDFLAG(ARKWEB_LOGGER_REPORT)
-     if (view_transition_commit_info.has_view_transition_resources) {
-       base::UmaHistogramBoolean("Navigation.ViewTransition.PerformsUnload",
-                                 !can_store);
-     }
-     if (can_store) {
 @@ -1853,16 +1868,22 @@ RenderFrameHostManager::GetFrameHostForNavigation(
            : reason;
    scoped_refptr<SiteInstanceImpl> dest_site_instance =

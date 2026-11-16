@@ -1761,6 +1761,9 @@ NavigationRequest::NavigationRequest(
           ResolveEmbedderIsolationInfo(frame_tree_node,
                                        embedder_isolation_mode,
                                        navigation_id_)),
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+      extra_headers_(extra_headers),
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
       is_embedder_initiated_fenced_frame_navigation_(
           is_embedder_initiated_fenced_frame_navigation),
       fenced_frame_properties_(
@@ -5925,6 +5928,20 @@ void NavigationRequest::OnRequestFailedInternal(
   SetState(WILL_FAIL_REQUEST);
   processing_navigation_throttle_ = false;
 
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+  if (common_params_ && begin_params_) {
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+    if (base::FeatureList::IsEnabled(features::kExtraHeaderOptEnable)) {
+      common_params_->headers = GetCompleteHeaders();
+    } else {
+      common_params_->headers = begin_params_->headers;
+    }
+#else
+    common_params_->headers = begin_params_->headers;
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  }
+#endif // BUILDFLAG(ARKWEB_NETWORK_BASE)
+
   // Ensure the pending entry also gets discarded if it has no other active
   // requests.
   pending_entry_ref_.reset();
@@ -5933,6 +5950,19 @@ void NavigationRequest::OnRequestFailedInternal(
   extended_error_code_ = status.extended_error_code;
   resolve_error_info_ = status.resolve_error_info;
   navigation_handle_timing_.request_failed_time = base::TimeTicks::Now();
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  if (nav_request_utils_) {
+    network::URLLoaderCompletionStatus temp_status = status;
+    if (!temp_status.navigation_info.has_value() && response_head_ &&
+        response_head_->status.has_value() &&
+        response_head_->status->navigation_info.has_value()) {
+      temp_status.navigation_info =
+          response_head_->status->navigation_info.value();
+    }
+    nav_request_utils_->PopulateNavigationInfo(temp_status);
+  }
+#endif
 
   if (MaybeCancelFailedNavigation()) {
     return;

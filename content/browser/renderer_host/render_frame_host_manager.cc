@@ -1467,6 +1467,12 @@ void RenderFrameHostManager::UnloadOldFrame(
                 "bfcache_eligibility",
                 bfcache_eligibility.flattened_reasons.ToString());
 
+#if BUILDFLAG(ARKWEB_BFCACHE) || BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    ArkWebUnloadOldFrame(old_render_frame_host.get(), back_forward_cache,
+                         bfcache_eligibility.flattened_reasons.ToString(),
+                         can_store);
+#endif  // BUILDFLAG(ARKWEB_BFCACHE) || BUILDFLAG(ARKWEB_LOGGER_REPORT)
+
     if (can_store) {
       bool is_same_process =
           (old_render_frame_host->GetProcess() ==

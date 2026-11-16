@@ -329,7 +329,7 @@ class PLATFORM_EXPORT FontCache final {
   static int32_t status_font_height_;
 #endif  // BUILDFLAG(IS_WIN)
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
   static float device_scale_factor_;
 #endif
 
@@ -370,7 +370,7 @@ class PLATFORM_EXPORT FontCache final {
 
 AtomicString ToAtomicString(const SkString&);
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
 // TODO(crbug.com/1241875) Can this be simplified?
 // static
 inline const char* FontCache::GetLocaleSpecificFamilyName(

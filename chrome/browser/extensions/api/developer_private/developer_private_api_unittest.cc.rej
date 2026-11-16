@@ -32,14 +32,3 @@ diff a/chrome/browser/extensions/api/developer_private/developer_private_api_uni
        base::MakeRefCounted<api::DeveloperPrivateInstallDroppedFileFunction>();
    function->SetRenderFrameHost(web_contents->GetPrimaryMainFrame());
  
-@@ -3985,6 +4006,10 @@ TEST_F(DeveloperPrivateApiTransportModeUnitTest,
-   EXPECT_FALSE(info.can_upload_as_account_extension);
-   EXPECT_FALSE(CanUploadToAccount(*extension));
- }
- #endif  // !BUILDFLAG(IS_CHROMEOS)
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+#include "arkweb/chromium_ext/chrome/browser/extensions/api/developer_private/developer_private_api_unittest_for_include.cc"
-+#endif  // ARKWEB_ARKWEB_EXTENSIONS
-+
- }  // namespace extensions

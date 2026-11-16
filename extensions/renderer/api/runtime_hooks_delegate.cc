@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/containers/span.h"
 #include "base/strings/strcat.h"

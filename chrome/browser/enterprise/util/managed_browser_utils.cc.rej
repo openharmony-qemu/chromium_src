@@ -11,40 +11,6 @@ diff a/chrome/browser/enterprise/util/managed_browser_utils.cc b/chrome/browser/
  #include "chrome/browser/ui/managed_ui.h"
  #include "components/enterprise/browser/reporting/common_pref_names.h"
  #include "components/enterprise/connectors/core/features.h"
-@@ -77,10 +78,15 @@ namespace enterprise_util {
- // at the 17th characters.
- constexpr int kMaximumEnterpriseCustomLabelLengthCutOff = 17;
- 
- namespace {
- 
-+#if BUILDFLAG(IS_OHOS)
-+base::NoDestructor<base::Value::List> g_templist;
-+base::NoDestructor<GURL> g_tempurl;
-+#endif  // BUILDFLAG(IS_OHOS)
-+
- // Returns client certificate auto-selection filters configured for the given
- // URL in |ContentSettingsType::AUTO_SELECT_CERTIFICATE| content setting. The
- // format of the returned filters corresponds to the "filter" property of the
- // AutoSelectCertificateForUrls policy as documented at policy_templates.json.
- base::Value::List GetCertAutoSelectionFilters(Profile* profile,
-@@ -244,10 +259,17 @@ net::NetworkTrafficAnnotationTag GetTrafficAnnotationForPolicy(
-         })");
-   }
- }
- }  // namespace
- 
-+#if BUILDFLAG(IS_OHOS)
-+void SetTemplistForOhosTest(base::Value::List list, GURL url) {
-+  *g_tempurl = std::move(url);
-+  *g_templist = std::move(list);
-+}
-+#endif  // BUILDFLAG(IS_OHOS)
-+
- bool IsBrowserManaged(Profile* profile) {
-   DCHECK(profile);
-   return policy::ManagementServiceFactory::GetForProfile(profile)->IsManaged();
- }
- 
 @@ -272,12 +294,16 @@ void AutoSelectCertificates(
      net::ClientCertIdentityList client_certs,
      net::ClientCertIdentityList* matching_client_certs,

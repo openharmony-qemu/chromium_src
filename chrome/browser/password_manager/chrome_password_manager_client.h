@@ -151,6 +151,11 @@ class ChromePasswordManagerClient
 
   ~ChromePasswordManagerClient() override;
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  friend class ChromePasswordManagerClientExt;
+  virtual ChromePasswordManagerClientExt* AsChromePasswordManagerClientExt() { return nullptr; }
+#endif
+
   // PasswordManagerClient implementation.
   using password_manager::PasswordManagerClient::IsFillingEnabled;
   using password_manager::PasswordManagerClient::IsSavingAndFillingEnabled;

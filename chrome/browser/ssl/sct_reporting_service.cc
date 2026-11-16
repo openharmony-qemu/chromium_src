@@ -99,12 +99,20 @@ constexpr net::NetworkTrafficAnnotationTag kSCTHashdanceTrafficAnnotation =
         })");
 
 constexpr char kSBSCTAuditingReportURL[] =
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    "https://x.x.x";
+#else
     "https://safebrowsing.google.com/safebrowsing/clientreport/"
     "chrome-sct-auditing";
+#endif
 
 constexpr char kHashdanceLookupQueryURL[] =
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    "https://x.x.x";
+#else
     "https://sctauditing-pa.googleapis.com/v1/knownscts/"
     "length/$1/prefix/$2?key=";
+#endif
 
 // Default sampling rate is 1/10,000 certificates.
 constexpr double kDefaultSamplingRate = 0.0001;

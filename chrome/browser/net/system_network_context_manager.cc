@@ -915,8 +915,10 @@ void SystemNetworkContextManager::OnNetworkServiceCreatedInternal(
   // NetworkContext is created, but before anything has the chance to use it.
   stub_resolver_config_reader_.UpdateNetworkService(true /* record_metrics */);
 
+#if !BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
   // Configure SCT Auditing in the NetworkService.
   SCTReportingService::ReconfigureAfterNetworkRestart();
+#endif
 
   component_updater::PKIMetadataComponentInstallerService::GetInstance()
       ->ReconfigureAfterNetworkRestart();

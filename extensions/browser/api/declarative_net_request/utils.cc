@@ -65,6 +65,15 @@ static_assert(url_pattern_index::kUrlPatternIndexFormatVersion == 16,
 // Maximum size in bytes of a single ruleset file.
 constexpr size_t kMaxRulesetJsonBytes = std::numeric_limits<int>::max() - 1;
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+// This static assert is meant to catch cases where
+// url pattern_index: : kCssPatternIndexFormatVersion is incremented without
+// updating kIndexedRulesetFormatVersion.
+static_assert(url_pattern_index::kCssPatternIndexFormatVersion == 1,
+              "kCssPatternIndexFormatVersion has changed, make sure you've "
+              "also updated kIndexedRulesetFormatVersion above.");
+#endif
+
 constexpr int kInvalidIndexedRulesetFormatVersion = -1;
 int g_indexed_ruleset_format_version_for_testing =
     kInvalidIndexedRulesetFormatVersion;

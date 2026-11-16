@@ -86,6 +86,12 @@ class HttpsOnlyModeTabHelper
     return is_typed_schemeless_upgrade_;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+  void set_is_ssl_error(bool is_ssl_error) { is_ssl_error_ = is_ssl_error; }
+
+  bool is_ssl_error() const { return is_ssl_error_; }
+#endif
+
  private:
   explicit HttpsOnlyModeTabHelper(content::WebContents* web_contents);
   friend class content::WebContentsUserData<HttpsOnlyModeTabHelper>;
@@ -130,6 +136,10 @@ class HttpsOnlyModeTabHelper
   bool is_exempt_error_ = false;
 
   bool is_typed_schemeless_upgrade_ = false;
+
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+  bool is_ssl_error_ = false;
+#endif
 
   WEB_CONTENTS_USER_DATA_KEY_DECL();
 };

@@ -3942,4 +3942,8 @@ TEST_F(DeveloperPrivateApiUnitTest,
                 function.get(), std::move(args), profile()));
 }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "arkweb/chromium_ext/chrome/browser/extensions/api/developer_private/developer_private_api_unittest_for_include.cc"
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
+
 }  // namespace extensions

@@ -346,6 +346,12 @@ bool InstallVerifier::MustRemainDisabled(
   bool verified = true;
   if (InstallSigner::GetForcedNotFromWebstore().contains(extension->id())) {
     verified = false;
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  } else if (ShouldBypassStoreCheckForArkwebWebstoreType(*extension)) {
+    // ArkWeb external webstore_type bypasses store-origin and store membership
+    // checks here. CRX package signature validation already ran earlier.
+    verified = true;
+#endif
   } else if (!IsFromStore(*extension, context_)) {
     verified = false;
   } else if (!signature_ && (!bootstrap_check_complete_ ||

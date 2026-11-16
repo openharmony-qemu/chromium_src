@@ -193,6 +193,10 @@
 #include "chrome/browser/ui/search/new_tab_page_navigation_throttle.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+#include "arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_navigation_throttle.h"
+#endif
+
 namespace {
 
 // Wrapper for SSLErrorHandler::HandleSSLError() that supplies //chrome-level
@@ -630,6 +634,10 @@ void CreateAndAddChromeThrottlesForNavigation(
 #endif  // !BUILDFLAG(IS_ANDROID)
 
   actor::ActorNavigationThrottle::MaybeCreateAndAdd(registry);
+
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+  OhosHttpsUpgradesNavigationThrottle::MaybeCreateAndAdd(registry);
+#endif
 
   dom_distiller::DistillerPageWebContents::MaybeCreateAndAddNavigationThrottle(
       registry);

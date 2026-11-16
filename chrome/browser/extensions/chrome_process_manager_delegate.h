@@ -57,6 +57,9 @@ class ChromeProcessManagerDelegate : public ProcessManagerDelegate,
 
   void StartTearDown();
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  void OnOtrProfileAdded(Profile* profile) override;
+#endif // ARKWEB_ARKWEB_EXTENSIONS
  private:
   base::ScopedObservation<GlobalBrowserCollection, BrowserCollectionObserver>
       browser_collection_observation_{this};

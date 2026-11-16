@@ -45,10 +45,12 @@ bool ShouldDisplayInExtensionSettings(Manifest::Type type,
   return true;
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 bool ShouldDisplayInExtensionSettings(const Extension& extension) {
   return ShouldDisplayInExtensionSettings(extension.GetType(),
                                           extension.location());
 }
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
 
 std::u16string GetFixupExtensionNameForUIDisplay(
     const std::u16string& extension_name) {

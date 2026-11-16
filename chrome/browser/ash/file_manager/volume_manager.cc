@@ -1152,6 +1152,10 @@ void VolumeManager::OnRemovableStorageAttached(
   base::RemoveChars(info.location(), kRootPath, &storage_name);
   CHECK(!storage_name.empty(), base::NotFatalUntil::M160);
   if (get_mtp_storage_info_callback_.is_null()) {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    if (!storage_monitor::StorageMonitor::GetInstance()) 
+      return;
+#endif
     storage_monitor::StorageMonitor::GetInstance()
         ->media_transfer_protocol_manager()
         ->GetStorageInfo(storage_name,

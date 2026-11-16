@@ -109,6 +109,10 @@ namespace supervised_user {
 class DeviceParentalControls;
 }  // namespace supervised_user
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+class BrowserProcessImplExt;
+#endif
+
 // Real implementation of BrowserProcess that creates and returns the services.
 class BrowserProcessImpl : public BrowserProcess,
                            public KeepAliveStateObserver {

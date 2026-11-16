@@ -35,6 +35,14 @@ class FeatureProvider {
   // Gets a FeatureProvider for a specific type, like "permission".
   static const FeatureProvider* GetByName(std::string_view name);
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  void UpdateFeature(const std::string& name,
+                     const std::string& url,
+                     std::string_view pattern) const;
+ 
+  static void UpdateFeatures();
+#endif
+
   // Directly access the common FeatureProvider types.
   // Each is equivalent to GetByName('featuretype').
   static const FeatureProvider* GetAPIFeatures();

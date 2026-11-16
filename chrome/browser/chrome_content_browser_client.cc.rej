@@ -1,19 +1,4 @@
 diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_content_browser_client.cc	(rejected hunks)
-@@ -505,10 +506,14 @@
- #include "ui/base/resource/resource_bundle_android.h"
- #include "ui/base/ui_base_paths.h"
- #include "ui/display/util/display_util.h"
- #endif
- 
-+#if BUILDFLAG(IS_OHOS)
-+#include "chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.h"
-+#endif
-+
- #if !BUILDFLAG(IS_ANDROID)
- #include "chrome/browser/actor/actor_features.h"
- #include "chrome/browser/actor/actor_keyed_service.h"
- #include "chrome/browser/actor/actor_keyed_service_factory.h"
- #include "chrome/browser/contextual_tasks/contextual_tasks_ui_service.h"
 @@ -577,25 +582,29 @@
  #include "chromeos/components/kiosk/kiosk_utils.h"
  #include "chromeos/constants/chromeos_features.h"
@@ -100,18 +85,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
  // applications from a sandboxed iframe.
  // https://chromestatus.com/feature/5680742077038592
  const char kDisableSandboxExternalProtocolSwitch[] =
-@@ -1353,10 +1398,11 @@ bool IsActorActingOnWebContents(WebContents* web_contents) {
-   return tab_interface && actor_service->IsActiveOnTab(*tab_interface);
- }
- #endif
- 
- }  // namespace
-+#include "arkweb/chromium_ext/chrome/browser/chrome_content_browser_client_for_include.cc"
- 
- // static
- ChromeContentBrowserClient::PopupNavigationDelegateFactory&
- ChromeContentBrowserClient::GetPopupNavigationDelegateFactoryForTesting() {
-   return g_popup_navigation_delegate_factory;
 @@ -2014,11 +2067,15 @@ bool ChromeContentBrowserClient::ShouldTreatURLSchemeAsFirstPartyWhenTopLevel(
    // a list of available accounts on the NTP (chrome://new-tab-page), etc.
    if (is_embedded_origin_secure && scheme == content::kChromeUIScheme) {
@@ -187,38 +160,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
      }
    }
  #endif
-@@ -4475,10 +4574,16 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
-     WebPreferences* web_prefs) {
-   Profile* profile =
-       Profile::FromBrowserContext(web_contents->GetBrowserContext());
-   PrefService* prefs = profile->GetPrefs();
- 
-+#if BUILDFLAG(ARKWEB_ZOOM)
-+  CefRefPtr<CefBrowserHostBase> browser_host =
-+      ChromeContentBrowserClientUtils::OverrideWebkitPrefsGetBrowserHost(
-+          web_contents, this);
-+#endif
-+
- // Fill font preferences. These are not registered on Android unless we're built
- // with extensions (the chrome.fontSettings API can change these).
- // - http://crbug.com/308033, http://crbug.com/696364.
- #if !BUILDFLAG(IS_ANDROID) || BUILDFLAG(ENABLE_DESKTOP_ANDROID_EXTENSIONS)
-   // Enabling the FontFamilyCache needs some KeyedService that might not be
-@@ -4808,11 +4919,14 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
-     WebPreferences* web_prefs) {
-   bool prefs_changed = false;
- 
-   const auto autoplay_policy = GetAutoplayPolicyForWebContents(web_contents);
-   prefs_changed |= (web_prefs->autoplay_policy != autoplay_policy);
-+
-+#if !BUILDFLAG(ARKWEB_MEDIA_POLICY)
-   web_prefs->autoplay_policy = autoplay_policy;
-+#endif
- 
- #if !BUILDFLAG(IS_ANDROID)
-   const bool require_transient_activation_for_get_display_media =
-       capture_policy::IsTransientActivationRequiredForGetDisplayMedia(
-           web_contents);
 @@ -4847,18 +4961,23 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
        web_prefs->is_forced_colors_disabled != old_is_forced_colors_disabled;
  
@@ -243,21 +184,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
    auto* delegate = TabAndroid::FromWebContents(web_contents)
                         ? static_cast<android::TabWebContentsDelegateAndroid*>(
                               web_contents->GetDelegate())
-@@ -5399,10 +5535,14 @@ void ChromeContentBrowserClient::RemovePresentationObserver(
- }
- 
- void ChromeContentBrowserClient::CreateThrottlesForNavigation(
-     content::NavigationThrottleRegistry& registry) {
-   CreateAndAddChromeThrottlesForNavigation(registry);
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  auto* navigation_handle = &registry.GetNavigationHandle();
-+  ChromeContentBrowserClientUtils::TrigAdBlockEnabledExt(navigation_handle);
-+#endif  // ARKWEB_ADBLOCK
- }
- 
- std::vector<std::unique_ptr<content::CommitDeferringCondition>>
- ChromeContentBrowserClient::CreateCommitDeferringConditionsForNavigation(
-     content::NavigationHandle* navigation_handle,
 @@ -5878,10 +6025,35 @@ ChromeContentBrowserClient::CreateURLLoaderThrottles(
        signin::URLLoaderThrottle::MaybeCreate(std::move(delegate), wc_getter);
    if (signin_throttle) {
@@ -358,23 +284,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
          request_initiator_origin->scheme() == webapps::kIsolatedAppScheme;
      if (content::AreIsolatedWebAppsEnabled(browser_context) &&
          !browser_context->ShutdownStarted() && is_initiator_iwa) {
-@@ -6320,10 +6527,16 @@ void ChromeContentBrowserClient::
- 
-   factories->emplace(extensions::kExtensionScheme,
-                      extensions::CreateExtensionURLLoaderFactory(
-                          render_process_id, render_frame_id));
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  factories->emplace(extensions::kArkwebExtensionScheme,
-+                     extensions::CreateExtensionURLLoaderFactory(
-+                         render_process_id, render_frame_id));
-+#endif
-+
-   const extensions::Extension* extension = nullptr;
-   if (request_initiator_origin != std::nullopt) {
-     extensions::ExtensionRegistry* registry =
-         extensions::ExtensionRegistry::Get(
-             Profile::FromBrowserContext(browser_context));
 @@ -6594,23 +6826,44 @@ void ChromeContentBrowserClient::OnNetworkServiceCreated(
    }
  

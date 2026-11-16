@@ -1,16 +1,4 @@
 diff a/extensions/renderer/api/messaging/send_message_tester.h b/extensions/renderer/api/messaging/send_message_tester.h	(rejected hunks)
-@@ -5,10 +5,11 @@
- #ifndef EXTENSIONS_RENDERER_API_MESSAGING_SEND_MESSAGE_TESTER_H_
- #define EXTENSIONS_RENDERER_API_MESSAGING_SEND_MESSAGE_TESTER_H_
- 
- #include <string>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/memory/raw_ptr.h"
- #include "v8/include/v8-forward.h"
- 
- namespace extensions {
- class ScriptContext;
 @@ -52,20 +53,30 @@ class SendMessageTester {
    v8::Local<v8::Value> TestSendNativeMessage(
        const std::string& args,

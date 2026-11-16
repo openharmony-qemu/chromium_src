@@ -1017,7 +1017,11 @@ int ChromeBrowserMainParts::PreEarlyInitialization() {
 
   // Create BrowserProcess in PreEarlyInitialization() so that we can load
   // field trials (and all it depends upon).
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  browser_process_ = std::make_unique<BrowserProcessImplExt>(startup_data_);
+#else
   browser_process_ = std::make_unique<BrowserProcessImpl>(startup_data_);
+#endif
 
 #if BUILDFLAG(IS_ANDROID)
   startup_data_->CreateProfilePrefService();
@@ -1026,6 +1030,13 @@ int ChromeBrowserMainParts::PreEarlyInitialization() {
   bool failed_to_load_resource_bundle = false;
   const int load_local_state_result =
       OnLocalStateLoaded(&failed_to_load_resource_bundle);
+
+#if BUILDFLAG(IS_OHOS)
+  // TODO:OHOS
+  if (browser_process_) {
+    return content::RESULT_CODE_NORMAL_EXIT;
+  }
+#endif
 
   if (load_local_state_result == CHROME_RESULT_CODE_MISSING_DATA &&
       failed_to_load_resource_bundle) {

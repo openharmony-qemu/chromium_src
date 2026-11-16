@@ -7,6 +7,9 @@ module blink.mojom;
 import "mojo/public/mojom/base/string16.mojom";
 import "mojo/public/mojom/base/time.mojom";
 import "skia/public/mojom/skcolor.mojom";
+
+[EnableIf=arkweb_copy_option]
+import "arkweb/chromium_ext/third_party/blink/public/mojom/copy_options.mojom";
 import "third_party/blink/public/mojom/css/preferred_color_scheme.mojom";
 import "third_party/blink/public/mojom/css/preferred_contrast.mojom";
 import "third_party/blink/public/mojom/v8_cache_options.mojom";
@@ -415,7 +418,8 @@ struct WebPreferences {
   [EnableIf=is_android]
   int32 text_size_contrast_factor;
 
-  [EnableIf=is_android]
+  // BUILDFLAG(IS_ARKWEB)
+  [EnableIf=is_android_or_arkweb]
   bool force_enable_zoom;
 
   [EnableIf=is_android]

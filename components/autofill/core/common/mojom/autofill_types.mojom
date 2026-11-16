@@ -201,6 +201,31 @@ enum ButtonTitleType {
   SPAN = 7                         // e.g. <span name='btn'>
 };
 
+[EnableIf=arkweb_password_autofill]
+enum OhosPasswordFormAutofillState {
+    kNotRequested,
+    kHasBeenRequested,
+    kTextChanged,
+};
+ 
+[EnableIf=arkweb_password_autofill]
+enum OhosInputElementType {
+    kInvalid,
+    kUsernameType,
+    kPasswordType,
+};
+ 
+// autofill::InputFillRequestData
+struct InputFillRequestData {
+    FieldRendererId field_renderer_id;
+    bool is_focused;
+    OhosInputElementType type;
+    gfx.mojom.RectF bounds;
+    mojo_base.mojom.String16 value;
+    mojo_base.mojom.String16 placeholder;
+    string autocomplete_attr;
+};
+
 // autofill::FrameToken (components/autofill/core/common/unique_ids.h)
 struct FrameToken {
   // The token wrapped by a LocalFrameToken or a RemoteFrameToken.

@@ -344,6 +344,9 @@ struct URLResponseHead {
   // be set for proxy auth.
   bool did_use_server_http_auth = false;
 
+  [EnableIf=arkweb_ext_navigation]
+  URLLoaderCompletionStatus? status;
+
   // True if Sec-Private-Verification-Token was removed because cookies were
   // included.
   bool pvt_token_removed_due_to_cookies = false;

@@ -8,6 +8,7 @@
 
 #include <algorithm>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/feature.h"
 #include "base/feature_list.h"

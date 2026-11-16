@@ -12,6 +12,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/check.h"
 #include "base/check_op.h"

@@ -32,6 +32,7 @@
 
 #include <memory>
 #include <optional>
+#include "arkweb/build/features/features.h"
 
 #include "base/files/file_util.h"
 #include "base/files/scoped_temp_dir.h"

@@ -37,6 +37,7 @@
 #include <optional>
 #include <string>
 #include <utility>
+#include "arkweb/build/features/features.h"
 #include <vector>
 
 #include "base/check.h"

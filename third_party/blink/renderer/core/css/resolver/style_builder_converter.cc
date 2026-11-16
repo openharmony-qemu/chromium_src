@@ -30,6 +30,7 @@
 #include <optional>
 #include <ranges>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/notreached.h"
 #include "build/build_config.h"

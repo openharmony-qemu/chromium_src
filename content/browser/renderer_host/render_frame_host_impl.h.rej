@@ -1,16 +1,4 @@
 diff a/content/browser/renderer_host/render_frame_host_impl.h b/content/browser/renderer_host/render_frame_host_impl.h	(rejected hunks)
-@@ -19,10 +19,11 @@
- #include <string>
- #include <string_view>
- #include <utility>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/containers/flat_map.h"
- #include "base/containers/flat_set.h"
- #include "base/containers/unique_ptr_adapters.h"
- #include "base/files/file_path.h"
- #include "base/functional/callback.h"
 @@ -2532,10 +2586,15 @@ class CONTENT_EXPORT RenderFrameHostImpl
    void MaybeStartOutermostMainFrameNavigation(
        const std::vector<GURL>& urls) override;

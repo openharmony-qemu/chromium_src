@@ -1,16 +1,4 @@
 diff a/components/viz/service/display/display_scheduler_base.h b/components/viz/service/display/display_scheduler_base.h	(rejected hunks)
-@@ -12,10 +12,11 @@
- #include "base/threading/platform_thread.h"
- #include "base/time/time.h"
- #include "components/viz/service/display/display_damage_tracker.h"
- #include "components/viz/service/performance_hint/hint_session.h"
- #include "components/viz/service/viz_service_export.h"
-+#include "arkweb/build/features/features.h"
- 
- namespace viz {
- 
- struct BeginFrameAck;
- class DisplayDamageTracker;
 @@ -60,10 +67,16 @@ class VIZ_SERVICE_EXPORT DisplaySchedulerBase
        base::TimeDelta frame_time,
        base::flat_set<base::PlatformThreadId> animation_thread_ids,

@@ -8,6 +8,7 @@
 
 #include <array>
 #include <memory>
+#include "arkweb/build/features/features.h"
 #include <vector>
 
 #include "base/debug/crash_logging.h"

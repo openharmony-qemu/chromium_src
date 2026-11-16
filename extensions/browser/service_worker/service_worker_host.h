@@ -7,6 +7,7 @@
 
 #include <string>
 #include <vector>
+#include "arkweb/build/features/features.h"
 
 #include "base/auto_reset.h"
 #include "base/functional/callback.h"

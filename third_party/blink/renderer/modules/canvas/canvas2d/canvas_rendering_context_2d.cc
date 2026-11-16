@@ -39,6 +39,7 @@
 #include <optional>
 #include <string_view>
 #include <utility>
+#include "arkweb/build/features/features.h"
 
 #include "base/byte_size.h"
 #include "base/check.h"

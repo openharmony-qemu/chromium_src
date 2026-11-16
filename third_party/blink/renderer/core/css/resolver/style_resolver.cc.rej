@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/css/resolver/style_resolver.cc b/third_party/blink/renderer/core/css/resolver/style_resolver.cc	(rejected hunks)
-@@ -30,10 +30,11 @@
- 
- #include "third_party/blink/renderer/core/css/resolver/style_resolver.h"
- 
- #include <optional>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/containers/adapters.h"
- #include "base/memory/stack_allocated.h"
- #include "base/types/optional_util.h"
- #include "third_party/blink/public/mojom/use_counter/metrics/web_feature.mojom-blink.h"
- #include "third_party/blink/public/web/web_print_page_description.h"
 @@ -505,17 +509,34 @@ void ApplyLengthConversionFlags(StyleResolverState& state) {
  void ApplyInertness(StyleResolverState& state) {
    std::optional<bool> html_inert;

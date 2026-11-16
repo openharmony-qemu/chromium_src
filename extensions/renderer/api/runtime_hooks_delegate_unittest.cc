@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "extensions/renderer/api/runtime_hooks_delegate.h"
+#include "arkweb/build/features/features.h"
 
 #include <array>
 #include <cstdint>

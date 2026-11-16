@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "services/network/public/cpp/features.h"
+#include "arkweb/build/features/features.h"
 
 #include "base/byte_size.h"
 #include "base/feature_list.h"

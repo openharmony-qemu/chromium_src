@@ -41,6 +41,7 @@
 #include "third_party/blink/public/web/modules/media/audio/audio_device_factory.h"
 #include "third_party/blink/public/web/web_local_frame.h"
 #include "third_party/blink/public/web/web_local_frame_client.h"
+#include "arkweb/build/features/features.h"
 
 using blink::AudioDeviceFactory;
 using blink::WebAudioLatencyHint;

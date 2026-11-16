@@ -5,6 +5,7 @@
 #include "third_party/blink/renderer/platform/widget/widget_base.h"
 
 #include <algorithm>
+#include "arkweb/build/features/features.h"
 
 #include "base/check.h"
 #include "base/command_line.h"

@@ -6,6 +6,7 @@
 #define SERVICES_NETWORK_PUBLIC_CPP_URL_LOADER_COMPLETION_STATUS_MOJOM_TRAITS_H_
 
 #include <optional>
+#include "arkweb/build/features/features.h"
 
 #include "base/byte_size.h"
 #include "base/component_export.h"

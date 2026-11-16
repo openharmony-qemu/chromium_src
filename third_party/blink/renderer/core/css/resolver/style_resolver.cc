@@ -31,6 +31,7 @@
 #include "third_party/blink/renderer/core/css/resolver/style_resolver.h"
 
 #include <optional>
+#include "arkweb/build/features/features.h"
 #include <ranges>
 
 #include "base/memory/stack_allocated.h"

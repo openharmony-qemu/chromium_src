@@ -12,6 +12,7 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include "arkweb/build/features/features.h"
 
 #include "base/byte_size.h"
 #include "base/component_export.h"

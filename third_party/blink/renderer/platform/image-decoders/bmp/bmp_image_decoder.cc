@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "third_party/blink/renderer/platform/image-decoders/bmp/bmp_image_decoder.h"
+#include "arkweb/build/features/features.h"
 
 #include "third_party/blink/renderer/platform/image-decoders/segment_reader.h"
 #include "third_party/blink/renderer/platform/wtf/text/atomic_string.h"

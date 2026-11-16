@@ -1,16 +1,4 @@
 diff a/chrome/browser/extensions/extension_tab_util.cc b/chrome/browser/extensions/extension_tab_util.cc	(rejected hunks)
-@@ -10,10 +10,11 @@
- #include <cmath>
- #include <memory>
- #include <optional>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/containers/fixed_flat_set.h"
- #include "base/hash/hash.h"
- #include "base/metrics/histogram_functions.h"
- #include "base/notimplemented.h"
- #include "base/strings/stringprintf.h"
 @@ -168,11 +174,15 @@ int GetTabIdForExtensions(const WebContents* web_contents) {
    Browser* browser = chrome::FindBrowserWithTab(web_contents);
    if (browser && !ExtensionTabUtil::BrowserSupportsTabs(browser)) {

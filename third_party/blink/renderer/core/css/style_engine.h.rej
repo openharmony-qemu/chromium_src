@@ -23,33 +23,3 @@ diff a/third_party/blink/renderer/core/css/style_engine.h b/third_party/blink/re
  class ElementRuleCollector;
  class Font;
  class FontSelector;
-@@ -799,10 +802,14 @@ class CORE_EXPORT StyleEngine final : public GarbageCollected<StyleEngine>,
-   double GetCachedRandomBaseValue(RandomValueSharing random_value_sharing,
-                                   const Element* element,
-                                   AtomicString property_name,
-                                   size_t property_value_index);
- 
-+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
-+  bool GetNightModeEnabled() const { return night_mode_enabled_; }
-+#endif
-+
-  private:
-   void UpdateCounters(const Element& element,
-                       CountersAttachmentContext& context);
-   // FontSelectorClient implementation.
-   void FontsNeedUpdate(FontSelector*, FontInvalidationReason) override;
-@@ -1192,10 +1199,14 @@ class CORE_EXPORT StyleEngine final : public GarbageCollected<StyleEngine>,
- 
-   Color forced_background_color_;
- 
-   bool force_dark_mode_enabled_{false};
- 
-+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
-+  bool night_mode_enabled_{false};
-+#endif
-+
-   friend class NodeTest;
-   friend class StyleEngineTest;
-   friend class WhitespaceAttacherTest;
-   friend class StyleCascadeTest;
-   friend class StyleImageCacheTest;

@@ -13,18 +13,3 @@ diff a/third_party/blink/renderer/core/exported/web_view_impl.h b/third_party/bl
  #include "base/debug/stack_trace.h"
  #include "base/gtest_prod_util.h"
  #include "base/memory/scoped_refptr.h"
-@@ -674,10 +712,14 @@ class CORE_EXPORT WebViewImpl final : public WebView,
-   FRIEND_TEST_ALL_PREFIXES(WebViewTest, ContextMenuAndDrag);
- 
-   friend class frame_test_helpers::WebViewHelper;
-   friend class SimCompositor;
-   friend class WebView;  // So WebView::Create can call our constructor
-+#if BUILDFLAG(ARKWEB_TEST)
-+  friend class WebViewImplTest; // For testing purposes
-+  friend class WebLocalFrameImplTest;
-+#endif
- 
-   void AcceptLanguagesChanged();
-   void ThemeChanged();
- 
-   // Update the target url locally and tell the browser that the target URL has

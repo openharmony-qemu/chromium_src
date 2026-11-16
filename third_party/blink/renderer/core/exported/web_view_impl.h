@@ -722,6 +722,10 @@ class CORE_EXPORT WebViewImpl final : public WebView,
   friend class frame_test_helpers::WebViewHelper;
   friend class SimCompositor;
   friend class WebView;  // So WebView::Create can call our constructor
+#if BUILDFLAG(ARKWEB_TEST)
+  friend class WebViewImplTest; // For testing purposes
+  friend class WebLocalFrameImplTest;
+#endif
 
   void ThemeChanged();
 

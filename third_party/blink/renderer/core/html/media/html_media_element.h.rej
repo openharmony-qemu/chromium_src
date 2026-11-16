@@ -127,21 +127,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_p
    void RequestSeekBackward(base::TimeDelta seek_time) override;
    void RequestSeekTo(base::TimeDelta seek_time) override;
    void RequestEnterPictureInPicture() override {}
-@@ -814,10 +993,14 @@ class CORE_EXPORT HTMLMediaElement
-   double default_playback_rate_;
-   NetworkState network_state_;
-   ReadyState ready_state_;
-   ReadyState ready_state_maximum_;
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+  bool is_enabled_HTML_play_ = true;
-+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+
-   SourceMetadata current_src_;
-   KURL current_src_after_redirects_;
- 
-   Member<MediaStreamDescriptor> src_object_stream_descriptor_;
-   Member<MediaSourceHandle> src_object_media_source_handle_;
 @@ -888,10 +1071,15 @@ class CORE_EXPORT HTMLMediaElement
    double fragment_end_time_;
  

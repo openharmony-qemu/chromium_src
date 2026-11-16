@@ -35,6 +35,7 @@
 #include <optional>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/debug/alias.h"
 #include "base/feature_list.h"

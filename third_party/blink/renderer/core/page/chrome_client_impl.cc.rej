@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/page/chrome_client_impl.cc b/third_party/blink/renderer/core/page/chrome_client_impl.cc	(rejected hunks)
-@@ -33,10 +33,11 @@
- 
- #include <memory>
- #include <optional>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/debug/alias.h"
- #include "build/build_config.h"
- #include "cc/animation/animation_host.h"
- #include "cc/animation/animation_timeline.h"
- #include "cc/layers/picture_layer.h"
 @@ -1408,10 +1488,19 @@ void ChromeClientImpl::JavaScriptChangedValue(HTMLFormControlElement& element,
                                                bool was_autofilled) {
    Document& doc = element.GetDocument();

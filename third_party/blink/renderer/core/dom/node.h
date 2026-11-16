@@ -1243,6 +1243,10 @@ class CORE_EXPORT Node : public EventTarget {
     data_ = new_data;
   }
 
+#if BUILDFLAG(ARKWEB_AI)
+  int getArkWebDomNodeId() { return GetDomNodeId(); }
+#endif
+
  private:
   enum NodeFlags : uint32_t {
     // getNodeType() is called extensively. As it's called quite a bit its

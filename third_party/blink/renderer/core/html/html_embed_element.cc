@@ -140,7 +140,14 @@ void HTMLEmbedElement::ParseAttribute(
       SetNeedsPluginUpdate(true);
       ReattachOnPluginChangeIfNeeded(/*require_layout=*/false);
     }
-  } else {
+  }
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  else if (IsNativeType() && params.name == html_names::kArkwebnativestyleAttr) {
+    NativeEmbedOverlay(params);
+    Utils()->AnalysisStretchContentToFillBounds(params);
+  }
+#endif
+  else {
     HTMLPlugInElement::ParseAttribute(params);
   }
 }

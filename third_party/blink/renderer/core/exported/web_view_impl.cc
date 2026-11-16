@@ -34,6 +34,11 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/command_line.h"
 #include "base/debug/crash_logging.h"
 #include "base/memory/scoped_refptr.h"

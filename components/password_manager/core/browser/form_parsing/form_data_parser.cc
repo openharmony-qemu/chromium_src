@@ -1597,6 +1597,10 @@ FormParsingResult FormDataParser::ParseAndReturnParsingResult(
        FieldValueIsTooShortForSaving(significant_fields.new_password))) {
     significant_fields.is_fallback = true;
   }
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  LOG(INFO) << "[Autofill] Username detection method:"
+            << static_cast<int>(method);
+#endif
   return FormParsingResult(
       AssemblePasswordForm(
           form_data, significant_fields, std::move(all_alternative_passwords),

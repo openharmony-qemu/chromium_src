@@ -1,19 +1,4 @@
 diff a/components/content_settings/core/browser/content_settings_default_provider.cc b/components/content_settings/core/browser/content_settings_default_provider.cc	(rejected hunks)
-@@ -4,11 +4,13 @@
- 
- #include "components/content_settings/core/browser/content_settings_default_provider.h"
- 
- #include <memory>
- #include <string>
--
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/auto_reset.h"
- #include "base/feature_list.h"
- #include "base/functional/bind.h"
- #include "base/memory/ptr_util.h"
- #include "base/metrics/histogram_functions.h"
 @@ -36,10 +38,15 @@
  #include "components/prefs/pref_registry.h"
  #include "components/prefs/pref_service.h"

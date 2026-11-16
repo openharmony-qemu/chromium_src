@@ -27,6 +27,12 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/touch_selection/touch_editing_controller.h"
 
+#if BUILDFLAG(ARKWEB_PDF)
+#include "base/logging.h"
+#include "content/browser/renderer_host/render_frame_host_impl.h"
+#include "arkweb/chromium_ext/components/pdf/browser/pdf_document_helper_for_include.cc"
+#endif  // BUILDFLAG(ARKWEB_PDF)
+
 namespace pdf {
 
 namespace {
@@ -206,7 +212,14 @@ void PDFDocumentHelper::SelectionChanged(const gfx::PointF& left,
   selection_left_height_ = left_height;
   selection_right_ = right;
   selection_right_height_ = right_height;
-
+#if BUILDFLAG(ARKWEB_PDF)
+  UpdateScaleFactor();
+  selection_left_.Scale(page_scale_factor_);
+  selection_right_.Scale(page_scale_factor_);
+  selection_left_height_ = SafeScale(selection_left_height_, page_scale_factor_);
+  selection_right_height_ = SafeScale(selection_right_height_, page_scale_factor_);
+#endif  // BUILDFLAG(ARKWEB_PDF)
+  
   DidScroll();
 }
 

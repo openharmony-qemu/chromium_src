@@ -36,21 +36,6 @@ diff a/components/viz/common/frame_sinks/begin_frame_source.h b/components/viz/c
    virtual void AddObserver(BeginFrameObserver* obs) = 0;
    virtual void RemoveObserver(BeginFrameObserver* obs) = 0;
  
-@@ -225,10 +231,14 @@ class VIZ_COMMON_EXPORT BeginFrameSource {
-   virtual void SetVSyncDisplayID(int64_t display_id) {}
- 
-   virtual void SetUpdateVSyncParametersCallback(
-       UpdateVSyncParametersCallback callback) {}
- 
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+  virtual void SendInternalBeginFrame() {}
-+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+
-  protected:
-   // Returns whether begin-frames to clients should be withheld (because the gpu
-   // is still busy, for example). If this returns true, then OnGpuNoLongerBusy()
-   // will be called once the gpu becomes available and the begin-frames can be
-   // dispatched to clients again.
 @@ -442,10 +452,34 @@ class VIZ_COMMON_EXPORT ExternalBeginFrameSource : public BeginFrameSource {
    // Notifies when the refresh rate of the display is updated. |refresh_rate| is
    // the rate in frames per second.
@@ -86,17 +71,3 @@ diff a/components/viz/common/frame_sinks/begin_frame_source.h b/components/viz/c
    virtual void SetPreferredInterval(base::TimeDelta interval) {}
  
    // Returns the minimium supported frame interval for a given BFS.
-@@ -463,10 +497,13 @@ class VIZ_COMMON_EXPORT ExternalBeginFrameSource : public BeginFrameSource {
- 
-   BeginFrameArgs last_begin_frame_args_;
-   base::flat_set<raw_ptr<BeginFrameObserver, CtnExperimental>> observers_;
-   raw_ptr<ExternalBeginFrameSourceClient> client_;
-   bool paused_ = false;
-+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
-+  int32_t condition_ = 0;
-+#endif
- 
-  private:
-   BeginFrameArgs pending_begin_frame_args_;
-   base::MetricsSubSampler metrics_sub_sampler_;
- };

@@ -126,6 +126,12 @@ class PageNodeImpl
   void SetIsFocused(bool is_focused);
   void SetIsVisible(bool is_visible);
   void SetIsAudible(bool is_audible);
+#if BUILDFLAG(ARKWEB_PERFORMANCE_PERSISTENT_TASK)
+  void SetIsMediaPlaying(bool is_media_playing);
+  void OneShotMediaPlayerStopped();
+  void AudioContextPlaybackStarted(content::GlobalRenderFrameHostId rfh_id, int audio_context_id);
+  void AudioContextPlaybackStopped(content::GlobalRenderFrameHostId rfh_id, int audio_context_id);
+#endif
   void SetHasPictureInPicture(bool has_picture_in_picture);
   void SetLoadingState(LoadingState loading_state);
   void SetIsUserOrBrowserInitiatedLoad(bool is_user_or_browser_initiated_load);

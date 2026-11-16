@@ -1544,6 +1544,11 @@ bool CompareKeys(const PropertyNode& node, const std::string& key) {
 
 Schema Schema::GetKnownProperty(const std::string& key) const {
   CHECK(valid());
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+  if (base::Value::Type::DICT != type()) {
+    LOG(INFO) << "Schema::GetKnownProperty current-type is :" << type();
+  }
+#endif
   CHECK_EQ(base::Value::Type::DICT, type());
   const PropertiesNode* node = storage_->properties(node_->extra);
   if (node->begin == kInvalid || node->end == kInvalid) {

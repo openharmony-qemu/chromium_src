@@ -11,6 +11,10 @@
 #include <optional>
 #include <string>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/check.h"
 #include "base/files/file.h"
 #include "base/files/file_path.h"

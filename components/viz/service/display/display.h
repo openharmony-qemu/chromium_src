@@ -331,6 +331,11 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
   mojom::DisplayVisibility visibility_ = mojom::DisplayVisibility::kInvisible;
   bool output_is_secure_ = false;
 
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  int oldWidth_ = 0;
+  int oldHeight_ = 0;
+#endif // ARKWEB_ROTATE_RESIZE
+
 #if DCHECK_IS_ON()
   std::unique_ptr<gpu::ScopedAllowScheduleGpuTask>
       allow_schedule_gpu_task_during_destruction_;

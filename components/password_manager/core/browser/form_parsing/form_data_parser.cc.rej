@@ -84,18 +84,3 @@ diff a/components/password_manager/core/browser/form_parsing/form_data_parser.cc
  
  // For each relevant field of |fields| computes additional data useful for
  // parsing and wraps that in a ProcessedField. Returns the vector of all those
-@@ -1490,10 +1543,14 @@ FormParsingResult FormDataParser::ParseAndReturnParsingResult(
-       ((!significant_fields.new_password &&
-         FieldValueIsTooShortForSaving(significant_fields.password)) ||
-        FieldValueIsTooShortForSaving(significant_fields.new_password))) {
-     significant_fields.is_fallback = true;
-   }
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+  LOG(INFO) << "[Autofill] Username detection method:"
-+            << static_cast<int>(method);
-+#endif
-   return FormParsingResult(
-       AssemblePasswordForm(
-           form_data, significant_fields, std::move(all_alternative_passwords),
-           std::move(all_alternative_usernames), server_predictions_),
-       method, is_new_password_reliable, suggestion_banned_fields,

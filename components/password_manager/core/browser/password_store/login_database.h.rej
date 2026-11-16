@@ -1,19 +1,4 @@
 diff a/components/password_manager/core/browser/password_store/login_database.h b/components/password_manager/core/browser/password_store/login_database.h	(rejected hunks)
-@@ -7,10 +7,14 @@
- 
- #include <memory>
- #include <string>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/files/file_path.h"
- #include "base/functional/callback.h"
- #include "base/functional/callback_helpers.h"
- #include "base/pickle.h"
- #include "build/build_config.h"
 @@ -98,10 +102,15 @@ class LoginDatabase : public EncryptDecryptInterface {
    // null.
    [[nodiscard]] PasswordStoreChangeList UpdateLogin(

@@ -9,6 +9,7 @@
 
 #include <memory>
 
+#include "arkweb/build/features/features.h"
 #include "base/component_export.h"
 #include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
@@ -293,6 +294,12 @@ class COMPONENT_EXPORT(INPUT) InputRouterImpl
       DispatchToRendererCallback& dispatch_callback);
   void ProcessDeferredGestureEventQueue();
   void OnSetCompositorAllowedTouchAction(cc::TouchAction touch_action);
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  bool native_result_ = false;
+  bool mouse_native_result_ = false;
+  std::unique_ptr<ArkwebInputRouterImplUtils> arkweb_input_router_impl_utils_;
+#endif
 
   raw_ptr<InputRouterClient> client_;
   raw_ptr<InputDispositionHandler> disposition_handler_;

@@ -34,6 +34,17 @@
 #include "third_party/blink/public/common/input/web_input_event.h"
 #include "ui/base/mojom/menu_source_type.mojom.h"
 #include "ui/latency/latency_info.h"
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/components/input/arkweb_input_router_impl_ext.h"
+
+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
+#include "base/ohos/ltpo/include/sliding_observer.h"
+#include "content/browser/gpu/gpu_process_host.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+#include "base/ohos/sys_info_utils_ext.h"
+#endif
 
 using blink::WebGestureEvent;
 using blink::WebInputEvent;
@@ -221,7 +232,11 @@ void RenderInputRouter::SetupInputRouter(float device_scale_factor) {
 
   bool was_active = input_router_ && input_router_->IsActive();
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  input_router_ = std::make_unique<ArkwebInputRouterImplExt>(
+#else
   input_router_ = std::make_unique<InputRouterImpl>(
+#endif
       this, this, fling_scheduler_.get(),
       GetInputRouterConfigForPlatform(task_runner_));
 
@@ -570,6 +585,9 @@ void RenderInputRouter::ForwardGestureEventWithLatencyInfo(
   TRACE_EVENT1("input", "RenderInputRouter::ForwardGestureEvent", "type",
                WebInputEvent::GetName(gesture_event.GetType()));
 
+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
+  ReportSlidingFrameRate(gesture_event);
+#endif
   input::GestureEventWithLatencyInfo gesture_with_latency(gesture_event,
                                                           latency_info);
 

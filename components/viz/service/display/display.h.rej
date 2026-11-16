@@ -41,22 +41,6 @@ diff a/components/viz/service/display/display.h b/components/viz/service/display
    void DidReceiveReleasedOverlays(
        const std::vector<gpu::Mailbox>& released_overlays) override;
    void AddChildWindowToBrowser(gpu::SurfaceHandle child_window) override;
-@@ -295,10 +328,15 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
-   gfx::DisplayColorSpaces display_color_spaces_;
-   bool visible_ = false;
-   bool swapped_since_resize_ = false;
-   bool output_is_secure_ = false;
- 
-+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
-+  int oldWidth_ = 0;
-+  int oldHeight_ = 0;
-+#endif // ARKWEB_ROTATE_RESIZE
-+
- #if DCHECK_IS_ON()
-   std::unique_ptr<gpu::ScopedAllowScheduleGpuTask>
-       allow_schedule_gpu_task_during_destruction_;
- #endif
-   std::unique_ptr<DisplayCompositorMemoryAndTaskController> gpu_dependency_;
 @@ -352,10 +390,14 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
  
    uint64_t frame_sequence_number_ = 0;

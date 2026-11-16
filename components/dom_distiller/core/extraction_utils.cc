@@ -19,6 +19,9 @@
 #include "third_party/dom_distiller_js/dom_distiller.pb.h"
 #include "third_party/dom_distiller_js/dom_distiller_json_converter.h"
 #include "ui/base/resource/resource_bundle.h"
+#if BUILDFLAG(ARKWEB_READER_MODE)
+#include "arkweb/chromium_ext/components/dom_distiller/core/distiller_page_ohos.h"
+#endif
 
 namespace dom_distiller {
 namespace {

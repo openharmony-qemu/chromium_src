@@ -5,6 +5,8 @@
 #include "components/safe_browsing/core/browser/realtime/url_lookup_service_base.h"
 
 #include <memory>
+
+#include "arkweb/build/features/features.h"
 #include <optional>
 #include <string>
 

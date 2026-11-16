@@ -23,6 +23,8 @@
 #include "components/url_pattern_index/url_pattern_index.h"
 #include "third_party/flatbuffers/src/include/flatbuffers/flatbuffers.h"
 
+#include "arkweb/chromium_ext/components/url_pattern_index/url_pattern_index_ext.h"
+
 class GURL;
 
 namespace url {

@@ -96,6 +96,9 @@ class FrameNodeImpl
       mojom::WebMemoryMeasurement::Mode mode,
       OnWebMemoryMeasurementRequestedCallback callback) override;
   void OnFreezingOriginTrialOptOut() override;
+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE)
+  void OnFormEditingStateChanged(uint64_t form_id, bool did_submit) override;
+#endif
 
   // Partial FrameNode implementation:
   const blink::LocalFrameToken& GetFrameToken() const override;

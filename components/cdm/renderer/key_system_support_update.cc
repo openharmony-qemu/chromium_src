@@ -411,6 +411,8 @@ void AddWidevine(const media::KeySystemCapability& capability,
 }
 #endif  // BUILDFLAG(ENABLE_WIDEVINE)
 
+#include "arkweb/chromium_ext/components/cdm/renderer/key_system_support_update_for_include.cc"
+
 void AddExternalClearKey(const media::KeySystemCapability& /*capability*/,
                          KeySystemInfos* key_systems) {
   DVLOG(1) << __func__;

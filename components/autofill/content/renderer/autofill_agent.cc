@@ -862,6 +862,10 @@ void AutofillAgent::TextFieldDidEndEditing(const WebInputElement& element) {
       password_generation_agent_->ShouldIgnoreBlur()) {
     return;
   }
+#if BUILDFLAG(ARKWEB_DATALIST)
+  if (is_popup_possibly_visible_)
+    return;
+#endif
   if (auto* autofill_driver = unsafe_autofill_driver()) {
     autofill_driver->DidEndTextFieldEditing();
   }

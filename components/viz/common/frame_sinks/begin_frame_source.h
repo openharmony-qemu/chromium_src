@@ -253,6 +253,10 @@ class VIZ_COMMON_EXPORT BeginFrameSource {
   virtual void SetUpdateVSyncParametersCallback(
       UpdateVSyncParametersCallback callback) {}
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  virtual void SendInternalBeginFrame() {}
+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+
  protected:
   // Returns whether begin-frames to clients should be withheld (because the gpu
   // is still busy, for example). If this returns true, then OnGpuNoLongerBusy()
@@ -510,6 +514,9 @@ class VIZ_COMMON_EXPORT ExternalBeginFrameSource : public BeginFrameSource {
   base::flat_set<raw_ptr<BeginFrameObserver, CtnExperimental>> observers_;
   raw_ptr<ExternalBeginFrameSourceClient> client_;
   bool paused_ = false;
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+  int32_t condition_ = 0;
+#endif
 
  private:
   BeginFrameArgs pending_begin_frame_args_;

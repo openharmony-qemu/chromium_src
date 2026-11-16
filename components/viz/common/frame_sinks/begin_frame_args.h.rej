@@ -1,20 +1,4 @@
 diff a/components/viz/common/frame_sinks/begin_frame_args.h b/components/viz/common/frame_sinks/begin_frame_args.h	(rejected hunks)
-@@ -14,10 +14,15 @@
- 
- #include "base/location.h"
- #include "base/time/time.h"
- #include "components/viz/common/viz_common_export.h"
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
-+#include "ui/gfx/geometry/rect.h"
-+#endif
-+
- namespace perfetto {
- class EventContext;
- namespace protos {
- namespace pbzero {
- class BeginFrameArgsV2;
 @@ -235,10 +240,17 @@ struct VIZ_COMMON_EXPORT BeginFrameArgs {
    // Note `deadline` is not yet updated to one of these deadline since some
    // code still assumes `deadline` is a multiple of `interval` from

@@ -80,6 +80,11 @@ constexpr int kMaximumEnterpriseCustomLabelLengthCutOff = 17;
 
 namespace {
 
+#if BUILDFLAG(IS_OHOS)
+base::NoDestructor<base::Value::List> g_templist;
+base::NoDestructor<GURL> g_tempurl;
+#endif  // BUILDFLAG(IS_OHOS)
+
 // Returns client certificate auto-selection filters configured for the given
 // URL in |ContentSettingsType::AUTO_SELECT_CERTIFICATE| content setting. The
 // format of the returned filters corresponds to the "filter" property of the
@@ -255,6 +260,13 @@ net::NetworkTrafficAnnotationTag GetTrafficAnnotationForPolicy(
   }
 }
 }  // namespace
+
+#if BUILDFLAG(IS_OHOS)
+void SetTemplistForOhosTest(base::Value::List list, GURL url) {
+  *g_tempurl = std::move(url);
+  *g_templist = std::move(list);
+}
+#endif  // BUILDFLAG(IS_OHOS)
 
 bool IsBrowserManaged(Profile* profile) {
   CHECK(profile, base::NotFatalUntil::M161);

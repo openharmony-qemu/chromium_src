@@ -125,6 +125,12 @@ class ExtensionsClient {
   // (e.g. via tabs.captureVisibleTab or pageCapture.saveAsMHTML).
   virtual bool IsCapturableURL(const GURL& url, std::string* error) const;
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  virtual void SetWebstoreBaseURL(const GURL& url) {}
+  virtual void SetNewWebstoreBaseURL(const GURL& url) {}
+  virtual void SetWebstoreUpdateURL(const GURL& url) {}
+#endif
+
   // Returns the base webstore URL prefix.
   virtual const GURL& GetWebstoreBaseURL() const = 0;
 

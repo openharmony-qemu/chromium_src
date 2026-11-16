@@ -1,19 +1,4 @@
 diff a/chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc b/chrome/browser/ui/webui/chrome_web_ui_controller_factory.cc	(rejected hunks)
-@@ -142,10 +142,14 @@
- 
- #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
- #include "chrome/browser/ui/webui/extensions/extensions_ui.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+#include "cef/ohos_cef_ext/libcef//browser/net/ohos_net_export_ui.h"
-+#endif
-+
- using content::WebUI;
- using content::WebUIController;
- using ui::WebDialogUI;
- 
- namespace {
 @@ -289,11 +293,15 @@ void ChromeWebUIControllerFactory::GetFaviconForURL(
    GURL url(page_url);
  #if BUILDFLAG(ENABLE_EXTENSIONS)

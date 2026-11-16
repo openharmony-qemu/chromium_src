@@ -1,21 +1,4 @@
 diff a/extensions/browser/install_verifier.cc b/extensions/browser/install_verifier.cc	(rejected hunks)
-@@ -272,10 +344,16 @@ bool InstallVerifier::MustRemainDisabled(
- 
-   bool verified = true;
-   if (base::Contains(InstallSigner::GetForcedNotFromWebstore(),
-                      extension->id())) {
-     verified = false;
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  } else if (ShouldBypassStoreCheckForArkwebWebstoreType(*extension)) {
-+    // ArkWeb external webstore_type bypasses store-origin and store membership
-+    // checks here. CRX package signature validation already ran earlier.
-+    verified = true;
-+#endif
-   } else if (!IsFromStore(*extension, context_)) {
-     verified = false;
-   } else if (!signature_ && (!bootstrap_check_complete_ ||
-                              GetStatus() < VerifyStatus::ENFORCE_STRICT)) {
-     // If we don't have a signature yet, we'll temporarily consider every
 @@ -416,20 +504,46 @@ void InstallVerifier::BeginFetch() {
      ids_to_sign.insert(operation.ids.begin(), operation.ids.end());
    }

@@ -27,22 +27,6 @@ diff a/chrome/browser/extensions/extension_tab_util.cc b/chrome/browser/extensio
  bool IsFileUrl(const GURL& url) {
    return url.SchemeIsFile() || (url.SchemeIs(content::kViewSourceScheme) &&
                                  GURL(url.GetContent()).SchemeIsFile());
-@@ -263,11 +273,15 @@ std::optional<GURL> GetOptionsPageUrlToNavigate(const Extension* extension) {
-     // Options page tab is Extension settings pointed at that Extension's ID,
-     // e.g. chrome://extensions?options=...
-     GURL::Replacements replacements;
-     const std::string query = base::StringPrintf("options=%s", extension->id());
-     replacements.SetQueryStr(query);
-+#if BUILDFLAG(ARKWEB_NWEB_EX)
-+    return GURL("hwbrowser://extensions/").ReplaceComponents(replacements);
-+#else
-     return GURL(chrome::kChromeUIExtensionsURL).ReplaceComponents(replacements);
-+#endif
-   }
- }
- 
- }  // namespace
- 
 @@ -350,11 +364,15 @@ base::expected<base::Value::Dict, std::string> ExtensionTabUtil::OpenTab(
    // will override this default.
    bool pinned = params.pinned.value_or(false);
@@ -60,18 +44,3 @@ diff a/chrome/browser/extensions/extension_tab_util.cc b/chrome/browser/extensio
      Profile* original_profile = browser->GetProfile()->GetOriginalProfile();
  
      browser = chrome::FindTabbedBrowser(original_profile, false);
-@@ -629,10 +651,14 @@ api::tabs::Tab ExtensionTabUtil::CreateTabObject(
-       tab_object.opener_tab_id = GetTabIdForExtensions(opener->GetContents());
-     }
-   }
- #endif
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  UpdateWithNWebExtensionTabInfo(tab_object);
-+#endif
-+
-   ScrubTabForExtension(extension, contents, &tab_object, scrub_tab_behavior);
-   return tab_object;
- }
- 
- // static

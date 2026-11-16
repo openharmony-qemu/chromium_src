@@ -105,18 +105,3 @@ diff a/chrome/browser/extensions/extension_install_prompt.cc b/chrome/browser/ex
  ExtensionInstallPrompt::GetReEnablePromptTypeForExtension(
      content::BrowserContext* context,
      const extensions::Extension* extension) {
-@@ -531,10 +585,14 @@ void ExtensionInstallPrompt::OnInstallSuccess(
- }
- 
- void ExtensionInstallPrompt::OnInstallFailure(
-     const extensions::CrxInstallError& error) {
-   install_ui_->OnInstallFailure(error);
-+
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  ohos::InstallationErrorInfoBarDelegate::ShowInfoBar(error);
-+#endif // BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
- }
- 
- std::unique_ptr<ExtensionInstallPrompt::Prompt>
- ExtensionInstallPrompt::GetPromptForTesting() {
-   return std::move(prompt_);

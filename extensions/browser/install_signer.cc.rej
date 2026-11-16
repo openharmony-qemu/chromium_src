@@ -58,19 +58,3 @@ diff a/extensions/browser/install_signer.cc b/extensions/browser/install_signer.
      ReportErrorViaCallback();
      return;
    }
-@@ -360,10 +440,15 @@ void InstallSigner::ReportErrorViaCallback() {
- }
- 
- void InstallSigner::ParseFetchResponse(
-     std::unique_ptr<std::string> response_body) {
-   if (!response_body || response_body->empty()) {
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+    LOG_FEEDBACK(INFO) << "response is empty,net error is "
-+                       << simple_loader_->NetError();
-+#endif
-+
-     ReportErrorViaCallback();
-     return;
-   }
-   VLOG(1) << "Got response: " << *response_body;
- 

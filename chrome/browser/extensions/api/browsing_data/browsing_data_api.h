@@ -107,6 +107,13 @@ class BrowsingDataSettingsFunction : public ExtensionFunction {
   bool isDataTypeSelected(browsing_data::BrowsingDataType data_type);
 
   raw_ptr<PrefService> prefs_ = nullptr;
+ #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  static void OnGetSettings(const base::WeakPtr<BrowsingDataSettingsFunction>& function,
+                            const NWebExtensionBrowsingDataSettings& settings,
+                            const std::optional<std::string>& error);
+  bool call_get_settings_ = false;
+  base::WeakPtrFactory<BrowsingDataSettingsFunction> weak_ptr_factory_settings_{this};
+#endif
 };
 
 // This serves as a base class from which the browsing data API removal

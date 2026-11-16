@@ -138,6 +138,10 @@ class ResourceCoordinatorParts;
 class TabManager;
 }  // namespace resource_coordinator
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+class BrowserProcessImplExt;
+#endif
+
 namespace ui {
 class UnownedUserDataHost;
 }  // namespace ui

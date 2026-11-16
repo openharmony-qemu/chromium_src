@@ -324,6 +324,33 @@ Dispatcher::Dispatcher(
   // this enabled-ness is too late.
   WorkerThreadDispatcher::Get()->Init(RenderThread::Get());
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  // Register WebSecurityPolicy allowlists for the arkweb-extension:// scheme.
+  WebString arkWebExtension_scheme(WebString::FromASCII(kArkwebExtensionScheme));
+
+  WebSecurityPolicy::RegisterURLSchemeAsSupportingFetchAPI(
+      arkWebExtension_scheme);
+  // Extension resources, when loaded as the top-level document, should bypass
+  // Blink's strict first-party origin checks.
+  WebSecurityPolicy::RegisterURLSchemeAsFirstPartyWhenTopLevel(
+      arkWebExtension_scheme);
+ 
+  // Disallow running javascript URLs on the chrome-extension scheme.
+  WebSecurityPolicy::RegisterURLSchemeAsNotAllowingJavascriptURLs(
+      arkWebExtension_scheme);
+ 
+  if (base::FeatureList::IsEnabled(features::kSharedArrayBuffer)) {
+    WebSecurityPolicy::RegisterURLSchemeAsAllowingSharedArrayBuffers(
+        arkWebExtension_scheme);
+  }
+ 
+  // chrome-extension: resources should be allowed to register ServiceWorkers.
+  WebSecurityPolicy::RegisterURLSchemeAsAllowingServiceWorkers(
+      arkWebExtension_scheme);
+ 
+  WebSecurityPolicy::RegisterURLSchemeAsAllowingWasmEvalCSP(
+      arkWebExtension_scheme);
+#endif
   // Register WebSecurityPolicy allowlists for the chrome-extension:// scheme.
   WebString extension_scheme(WebString::FromAscii(kExtensionScheme));
 

@@ -134,20 +134,6 @@ diff a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc	(
  #if BUILDFLAG(IS_CHROMEOS)
    ash::InitializeFeatureListDependentDBus();
  #endif
-@@ -947,11 +965,13 @@ void ChromeMainDelegate::CommonEarlyInitialization() {
- #endif
- 
-   // Enable Split cache by default here and not in content/ so as to not
-   // impact non-Chrome embedders like WebView, Cronet etc. This only enables
-   // it if not already overridden by command line, field trial etc.
-+#if !BUILDFLAG(IS_ARKWEB)
-   net::HttpCache::SplitCacheFeatureEnableByDefault();
-+#endif
- 
-   // Similarly, enable network state partitioning by default.
-   net::NetworkAnonymizationKey::PartitionByDefault();
- 
-   // Start memory observation as early as possible so it can start recording
 @@ -1311,35 +1334,36 @@ void ChromeMainDelegate::PreSandboxStartup() {
    const base::CommandLine& command_line =
        *base::CommandLine::ForCurrentProcess();

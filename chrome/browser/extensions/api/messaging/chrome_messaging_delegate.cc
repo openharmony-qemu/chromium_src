@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "arkweb/build/features/features.h"
 #include "base/check_op.h"
 #include "base/functional/callback.h"
 #include "build/build_config.h"
@@ -28,6 +29,12 @@
 
 #if BUILDFLAG(IS_ANDROID)
 #include "chrome/browser/extensions/api/messaging/android/native_message_android_port.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && BUILDFLAG(IS_ARKWEB_EXT)
+#include "base/task/bind_post_task.h"
+#include "arkweb/ohos_nweb/src/cef_delegate/nweb_extension_connect_native.h"
+#include "arkweb/chromium_ext/extensions/browser/api/messaging/browser_message_port.h"
 #endif
 
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
@@ -145,6 +152,27 @@ ChromeMessagingDelegate::CreateReceiverForNativeApp(
                                              std::move(native_host));
 #endif  // BUILDFLAG(IS_ANDROID)
 }
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && BUILDFLAG(IS_ARKWEB_EXT)
+std::unique_ptr<MessagePort>
+ChromeMessagingDelegate::CreateReceiverForBrowserMessage(
+    content::BrowserContext*,
+    base::WeakPtr<MessagePort::ChannelDelegate> channel_delegate,
+    content::RenderFrameHost*,
+    const ExtensionId& extension_id,
+    const PortId& receiver_port_id) {
+  return std::make_unique<BrowserMessagePort>(
+      std::move(channel_delegate), receiver_port_id, extension_id,
+      base::BindRepeating(
+          [](const ExtensionId& extension_id, const std::string& message_json,
+             BrowserMessagePort::BrowserMessageResponseCallback callback) {
+            OHOS::NWeb::NWebConnectNativeManager::GetInstance()
+                ->SendBrowserMessage(
+                    extension_id, message_json,
+                    base::BindPostTaskToCurrentDefault(std::move(callback)));
+          }));
+}
+#endif  // BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && BUILDFLAG(IS_ARKWEB_EXT)
 
 void ChromeMessagingDelegate::QueryIncognitoConnectability(
     content::BrowserContext* context,

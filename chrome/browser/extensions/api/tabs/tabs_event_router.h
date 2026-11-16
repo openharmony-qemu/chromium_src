@@ -11,6 +11,7 @@
 #include <set>
 #include <string>
 
+#include "arkweb/build/features/features.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"
 #include "base/memory/weak_ptr.h"
@@ -63,6 +64,10 @@ class TabsEventRouter : public favicon::FaviconDriverObserver,
   TabsEventRouter(const TabsEventRouter&) = delete;
   TabsEventRouter& operator=(const TabsEventRouter&) = delete;
   ~TabsEventRouter() override;
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "cef/ohos_cef_ext/libcef/browser/extensions/api/tabs/tabs_event_router_for_include_file.cc"
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 
  private:
   // The platform delegate is basically a platform-specific addendum to this

@@ -23,22 +23,3 @@ diff a/extensions/common/features/feature_provider.h b/extensions/common/feature
  class FeatureProvider {
   public:
    FeatureProvider();
-@@ -30,10 +36,18 @@ class FeatureProvider {
-   virtual ~FeatureProvider();
- 
-   // Gets a FeatureProvider for a specific type, like "permission".
-   static const FeatureProvider* GetByName(const std::string& name);
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  void UpdateFeature(const std::string& name,
-+                     const std::string& url,
-+                     std::string_view pattern) const;
-+ 
-+  static void UpdateFeatures();
-+#endif
-+
-   // Directly access the common FeatureProvider types.
-   // Each is equivalent to GetByName('featuretype').
-   static const FeatureProvider* GetAPIFeatures();
-   static const FeatureProvider* GetManifestFeatures();
-   static const FeatureProvider* GetPermissionFeatures();

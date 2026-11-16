@@ -12,6 +12,7 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/fixed_flat_set.h"
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
@@ -677,6 +678,13 @@ void WebRequestAPI::OnListenerRemoved(const EventListenerInfo& details) {
     extra_info_spec = registration->extra_info_spec;
     web_view_instance_id = registration->web_view_instance_id;
   }
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  LOG(INFO) << kWebRequestApiLogTag
+            << " Remove listener <sub_event_name:" << sub_event_name
+            << ", is_lazy:" << details.is_lazy
+            << "> for extension_id=" << details.extension_id;
+#endif
 
   // The way we handle the listener removal depends on whether this was a
   // lazy listener registration (indicated by a null browser context on

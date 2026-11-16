@@ -1,19 +1,4 @@
 diff a/extensions/browser/api/web_request/extension_web_request_event_router.cc b/extensions/browser/api/web_request/extension_web_request_event_router.cc	(rejected hunks)
-@@ -95,10 +95,14 @@ enum class RequestAction {
- constexpr char kEventMessage[] = "webViewInternal.onMessage";
- 
- constexpr char kWebRequestEventPrefix[] = "webRequest.";
- constexpr char kWebViewEventPrefix[] = "webViewInternal.";
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+const char kWebRequestApiLogTag[] = "[WebRequestAPI]";
-+#endif
-+
- constexpr size_t kWebRequestEventPrefixLen =
-     std::char_traits<char>::length(kWebRequestEventPrefix);
- constexpr size_t kWebViewEventPrefixLen =
-     std::char_traits<char>::length(kWebViewEventPrefix);
- 
 @@ -1879,10 +1891,15 @@ void WebRequestEventRouter::OnEventHandled(
    // listener that fails to re-register upon wake-up (via
    // `cannot_dispatch_callback`) causes the request to resume before other

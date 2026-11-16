@@ -528,6 +528,11 @@ class Profile : public content::BrowserContext {
     lifecycle_state_ = lifecycle_state;
   }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  bool HasOTRProfile();
+  Profile* GetOTRProfile();
+#endif
+
  protected:
   // Creates an OffTheRecordProfile which points to this Profile.
   static std::unique_ptr<Profile> CreateOffTheRecordProfile(

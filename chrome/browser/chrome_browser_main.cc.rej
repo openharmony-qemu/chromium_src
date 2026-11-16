@@ -25,40 +25,6 @@ diff a/chrome/browser/chrome_browser_main.cc b/chrome/browser/chrome_browser_mai
  #endif
  
    // Always add ChromeBrowserMainExtraPartsGpu last to make sure
-@@ -933,11 +939,15 @@ int ChromeBrowserMainParts::PreEarlyInitialization() {
-   for (auto& chrome_extra_part : chrome_extra_parts_)
-     chrome_extra_part->PreEarlyInitialization();
- 
-   // Create BrowserProcess in PreEarlyInitialization() so that we can load
-   // field trials (and all it depends upon).
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  browser_process_ = std::make_unique<BrowserProcessImplExt>(startup_data_);
-+#else
-   browser_process_ = std::make_unique<BrowserProcessImpl>(startup_data_);
-+#endif
- 
- #if BUILDFLAG(IS_ANDROID)
-   startup_data_->CreateProfilePrefService();
- #endif
- 
-@@ -952,10 +962,17 @@ int ChromeBrowserMainParts::PreEarlyInitialization() {
-       startup_data_->chrome_feature_list_creator();
-   browser_process_->SetMetricsServices(
-       chrome_feature_list_creator->TakeMetricsServicesManager(),
-       chrome_feature_list_creator->GetMetricsServicesManagerClient());
- 
-+#if BUILDFLAG(IS_OHOS)
-+  // TODO:OHOS
-+  if (browser_process_) {
-+    return content::RESULT_CODE_NORMAL_EXIT;
-+  }
-+#endif
-+
-   if (load_local_state_result == CHROME_RESULT_CODE_MISSING_DATA &&
-       failed_to_load_resource_bundle) {
-     if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-             switches::kNoErrorDialogs)) {
-       return CHROME_RESULT_CODE_MISSING_DATA;
 @@ -1224,17 +1244,19 @@ int ChromeBrowserMainParts::PreCreateThreadsImpl() {
  #endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
  #endif  // !BUILDFLAG(ENABLE_CEF)

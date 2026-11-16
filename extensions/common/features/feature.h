@@ -222,6 +222,10 @@ class Feature {
   }
   bool no_parent() const { return feature_data_->no_parent; }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  virtual void add_matches(const GURL& url, std::string_view pattern) = 0;
+#endif
+
   // Gets the platform the code is currently running on.
   static Platform GetCurrentPlatform();
 

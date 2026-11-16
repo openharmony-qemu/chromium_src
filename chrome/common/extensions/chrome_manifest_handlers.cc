@@ -49,6 +49,10 @@ void RegisterChromeManifestHandlers(ManifestHandlerRegistry* registry) {
 #if BUILDFLAG(IS_CHROMEOS)
   registry->RegisterHandler(std::make_unique<FileBrowserHandlerParser>());
 #endif
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  registry->RegisterHandler(std::make_unique<CustomHandler>());
+#endif
 }
 
 }  // namespace extensions

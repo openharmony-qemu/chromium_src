@@ -170,6 +170,10 @@ void ExtensionInstallPrompt::OnInstallSuccess(
 void ExtensionInstallPrompt::OnInstallFailure(
     const extensions::CrxInstallError& error) {
   install_ui_->OnInstallFailure(error);
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  ohos::InstallationErrorInfoBarDelegate::ShowInfoBar(error);
+#endif // BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 }
 
 void ExtensionInstallPrompt::SetUseAppInstalledBubble(bool use_bubble) {

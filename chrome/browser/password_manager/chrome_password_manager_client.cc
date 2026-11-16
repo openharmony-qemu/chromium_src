@@ -1840,6 +1840,9 @@ bool ChromePasswordManagerClient::CanShowBubbleOnURL(const GURL& url) {
               scheme) &&
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
           scheme != extensions::kExtensionScheme &&
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+          scheme != extensions::kArkwebExtensionScheme &&
+#endif
 #endif
           scheme != content::kChromeDevToolsScheme);
 }

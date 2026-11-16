@@ -7,6 +7,7 @@
 #include <memory>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/feature_list.h"
 #include "base/no_destructor.h"
 #include "build/build_config.h"

@@ -284,6 +284,10 @@
 
 #include "chrome/browser/ui/webui/management/management_ui.h"
 
+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
+#include "components/cdm/browser/media_drm_storage_impl.h"
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 #include "chrome/browser/accessibility/accessibility_prefs/android/accessibility_prefs_controller.h"
 #include "chrome/browser/android/ntp/recent_tabs_page_prefs.h"
@@ -1735,6 +1739,10 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
   SSLConfigServiceManager::RegisterPrefs(registry);
   subresource_filter::IndexedRulesetVersion::RegisterPrefs(
       registry, subresource_filter::kSafeBrowsingRulesetConfig.filter_tag);
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  subresource_filter::UserIndexedRulesetVersion::RegisterPrefs(
+      registry, subresource_filter::kSafeBrowsingUserRulesetConfig.filter_tag);
+#endif  // TODO:jiang   升级之后,兼容性
   SystemNetworkContextManager::RegisterPrefs(registry);
   tracing::RegisterPrefs(registry);
   update_client::RegisterPrefs(registry);
@@ -1765,6 +1773,11 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
 
 #if BUILDFLAG(ENABLE_BACKGROUND_MODE)
   BackgroundModeManager::RegisterPrefs(registry);
+#endif
+
+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
+  LOG(INFO) << "[DRM]" << __func__;
+  cdm::MediaDrmStorageImpl::RegisterProfilePrefs(registry);
 #endif
 
 #if BUILDFLAG(IS_ANDROID)
@@ -2169,6 +2182,18 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry,
   omnibox_everywhere::prefs::RegisterProfilePrefs(registry);
 #endif
   ZeroSuggestProvider::RegisterProfilePrefs(registry);
+#if BUILDFLAG(ARKWEB_EXT_UA)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          switches::kEnableNwebExUa)) {
+    nweb_ex::AlloyBrowserUAConfig::RegisterProfilePrefs(registry);
+  }
+#endif
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  ohos_user_agent::UAPushConfig::RegisterProfilePrefs(registry);
+#endif
+#if BUILDFLAG(ARKWEB_CLOUD_CONTROL) && BUILDFLAG(IS_ARKWEB_EXT)
+  nweb_ex::AlloyBrowserEngineGlobalConfig::RegisterProfilePrefs(registry);
+#endif
   NtpCustomBackgroundService::RegisterProfilePrefs(registry);
 
 #if BUILDFLAG(ENABLE_SESSION_SERVICE)

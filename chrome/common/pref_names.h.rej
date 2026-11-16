@@ -1,16 +1,4 @@
 diff a/chrome/common/pref_names.h b/chrome/common/pref_names.h	(rejected hunks)
-@@ -20,10 +20,11 @@
- #include "content/public/common/buildflags.h"
- #include "extensions/buildflags/buildflags.h"
- #include "pdf/buildflags.h"
- #include "printing/buildflags/buildflags.h"
- #include "rlz/buildflags/buildflags.h"
-+#include "arkweb/build/features/features.h"
- 
- namespace prefs {
- 
- // *************** PROFILE PREFS ***************
- // These are attached to the user profile
 @@ -2170,20 +2171,29 @@ inline constexpr char kTaskManagerEndProcessEnabled[] =
  
  // A collection of position, size, and other data relating to app windows to

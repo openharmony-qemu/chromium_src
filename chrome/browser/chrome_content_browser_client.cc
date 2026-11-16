@@ -574,6 +574,10 @@
 #include "ui/display/util/display_util.h"
 #endif
 
+#if BUILDFLAG(IS_OHOS)
+#include "chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.h"
+#endif
+
 #if !BUILDFLAG(IS_ANDROID)
 #include "chrome/browser/actor/actor_keyed_service.h"
 #include "chrome/browser/actor/actor_keyed_service_factory.h"
@@ -1586,6 +1590,7 @@ std::optional<GURL> GetIwaCustomManifestUrl(
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE) && !BUILDFLAG(IS_ANDROID)
 
 }  // namespace
+#include "arkweb/chromium_ext/chrome/browser/chrome_content_browser_client_for_include.cc"
 
 // static
 GURL ChromeContentBrowserClient::GetPrewarmUrl() {
@@ -4747,6 +4752,12 @@ void ChromeContentBrowserClient::OverrideWebPreferences(
       Profile::FromBrowserContext(web_contents->GetBrowserContext());
   PrefService* prefs = profile->GetPrefs();
 
+#if BUILDFLAG(ARKWEB_ZOOM)
+  CefRefPtr<CefBrowserHostBase> browser_host =
+      ChromeContentBrowserClientUtils::OverrideWebkitPrefsGetBrowserHost(
+          web_contents, this);
+#endif
+
 // Fill font preferences. These are not registered on Android unless we're built
 // with extensions (the chrome.fontSettings API can change these).
 // - http://crbug.com/40337093, http://crbug.com/41304476.
@@ -5122,7 +5133,10 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
 
   const auto autoplay_policy = GetAutoplayPolicyForWebContents(web_contents);
   prefs_changed |= (web_prefs->autoplay_policy != autoplay_policy);
+
+#if !BUILDFLAG(ARKWEB_MEDIA_POLICY)
   web_prefs->autoplay_policy = autoplay_policy;
+#endif
 
   const bool clipboard_focus_exempt = IsClipboardFocusExemptOrigin(
       web_contents->GetPrimaryMainFrame()->GetLastCommittedOrigin());
@@ -5821,6 +5835,10 @@ void ChromeContentBrowserClient::RemovePresentationObserver(
 void ChromeContentBrowserClient::CreateThrottlesForNavigation(
     content::NavigationThrottleRegistry& registry) {
   CreateAndAddChromeThrottlesForNavigation(registry);
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  auto* navigation_handle = &registry.GetNavigationHandle();
+  ChromeContentBrowserClientUtils::TrigAdBlockEnabledExt(navigation_handle);
+#endif  // ARKWEB_ADBLOCK
 }
 
 void ChromeContentBrowserClient::CreateThrottlesForCommitWithoutUrlLoader(
@@ -6923,6 +6941,12 @@ void ChromeContentBrowserClient::
       extensions::CreateExtensionURLLoaderFactory(
           content::ChildProcessId::FromUnsafeValue(render_process_id),
           render_frame_id));
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  factories->emplace(extensions::kArkwebExtensionScheme,
+                     extensions::CreateExtensionURLLoaderFactory(
+                         render_process_id, render_frame_id));
+#endif
 
   const extensions::Extension* extension = nullptr;
   if (request_initiator_origin != std::nullopt) {

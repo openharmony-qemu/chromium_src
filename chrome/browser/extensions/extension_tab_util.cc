@@ -252,7 +252,11 @@ std::optional<GURL> GetOptionsPageUrlToNavigate(const Extension* extension) {
     GURL::Replacements replacements;
     const std::string query = base::StringPrintf("options=%s", extension->id());
     replacements.SetQueryStr(query);
+#if BUILDFLAG(ARKWEB_NWEB_EX)
+    return GURL("hwbrowser://extensions/").ReplaceComponents(replacements);
+#else
     return GURL(chrome::kChromeUIExtensionsURL).ReplaceComponents(replacements);
+#endif
   }
 }
 
@@ -478,6 +482,10 @@ api::tabs::Tab ExtensionTabUtil::CreateTabObject(
       tab_object.opener_tab_id = GetTabIdForExtensions(*opener_contents);
     }
   }
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  UpdateWithNWebExtensionTabInfo(tab_object);
+#endif
 
   ScrubTabForExtension(extension, contents, &tab_object, scrub_tab_behavior);
   return tab_object;

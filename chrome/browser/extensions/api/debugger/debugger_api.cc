@@ -622,6 +622,10 @@ bool ExtensionDevToolsClientHost::Attach() {
 #endif
   }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  NotifyShowConfirmInfoBar();
+#endif // ARKWEB_ARKWEB_EXTENSIONS
+
   if (extension_service_worker_id_) {
     ProcessManager* process_manager = ProcessManager::Get(profile_);
     CHECK(process_manager);

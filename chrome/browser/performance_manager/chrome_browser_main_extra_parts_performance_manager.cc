@@ -96,6 +96,14 @@
 #include "components/performance_manager/public/freezing/freezing.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_PERSISTENT_TASK)
+#include "ohos_nweb/browser/performance_manager/policies/background_task_policy.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_BFCACHE)
+#include "ohos_nweb/browser/performance_manager/policies/ohos_bfcache_policy.h"
+#endif
+
 namespace {
 
 ChromeBrowserMainExtraPartsPerformanceManager* g_instance = nullptr;

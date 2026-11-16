@@ -67,41 +67,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
                ChromeTrackEvent::kRenderProcessHost, *this);
    TRACE_EVENT_BEGIN("shutdown", "Browser.RenderProcessHostImpl", tracing_track_,
                      ChromeTrackEvent::kRenderProcessHost, *this);
-@@ -3836,10 +3969,34 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
-       switches::kIpcDumpDirectory,
-       switches::kIpcFuzzerTestcase,
- #endif
- #if BUILDFLAG(IS_CHROMEOS)
-       switches::kSchedulerBoostUrgent,
-+#endif
-+#if BUILDFLAG(IS_OHOS)
-+      switches::kBundleInstallationDir,
-+#endif
-+#if BUILDFLAG(IS_ARKWEB)
-+      switches::kBundleName,
-+      switches::kPixelRatio,
-+      switches::kOhSchemeHandlerCustomScheme,
-+      switches::kOhosEnableVulkan,
-+      switches::kDisableMobileStyleSheet,
-+      switches::kDisableNextPreviousFlag,
-+#endif
-+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
-+      switches::kAdSecValue,
-+      switches::kDisableMathml,
-+      switches::kDisablePdfExtension,
-+      switches::kDisableServiceWorker,
-+      switches::kDisableNonProxyUDP,
-+#endif
-+#if BUILDFLAG(ARKWEB_GWP_ASAN)
-+      switches::kOhosEnableGwpAsanType,
-+#endif
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
-+      switches::kEnableReportThreadPoolForeg,
- #endif
-   };
-   renderer_cmd->CopySwitchesFrom(browser_cmd, kSwitchNames);
- 
-   // |switches::kGaiaConfig| can be set via browser command-line arguments,
 @@ -4002,21 +4159,24 @@ bool RenderProcessHostImpl::FastShutdownIfPossible(size_t page_count,
    base::UmaHistogramBoolean(
        "BrowserRenderProcessHost.FastShutdownIfPossible.Total", true);

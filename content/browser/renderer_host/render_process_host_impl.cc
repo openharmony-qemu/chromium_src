@@ -4193,6 +4193,30 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
 #if BUILDFLAG(IS_CHROMEOS)
       switches::kSchedulerBoostUrgent,
 #endif
+#if BUILDFLAG(IS_OHOS)
+      switches::kBundleInstallationDir,
+#endif
+#if BUILDFLAG(IS_ARKWEB)
+      switches::kBundleName,
+      switches::kPixelRatio,
+      switches::kOhSchemeHandlerCustomScheme,
+      switches::kOhosEnableVulkan,
+      switches::kDisableMobileStyleSheet,
+      switches::kDisableNextPreviousFlag,
+#endif
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+      switches::kAdSecValue,
+      switches::kDisableMathml,
+      switches::kDisablePdfExtension,
+      switches::kDisableServiceWorker,
+      switches::kDisableNonProxyUDP,
+#endif
+#if BUILDFLAG(ARKWEB_GWP_ASAN)
+      switches::kOhosEnableGwpAsanType,
+#endif
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+      switches::kEnableReportThreadPoolForeg,
+#endif
   };
   renderer_cmd->CopySwitchesFrom(browser_cmd, kSwitchNames);
 

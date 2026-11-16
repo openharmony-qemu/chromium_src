@@ -601,8 +601,26 @@ void GestureDetector::OnShortPressTimeout() {
 }
 
 void GestureDetector::OnLongPressTimeout() {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  AsGestureDetectorExt()->ActivateLongPressKeepDragTimeout(*current_down_event_);
+#else
   ActivateLongPressGesture(*current_down_event_);
+#endif
 }
+
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+void GestureDetector::OnDragLongPressTimeout() {
+  LOG(INFO) << "DragDrop GestureDetector::OnDragLongPressTimeout";
+  listener_->OnDragLongPress(*current_down_event_);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_AI)
+void GestureDetector::OnCreateOverlayTimeout() {
+  LOG(INFO) << "GestureDetector::OnCreateOverlayTimeout";
+  listener_->OnCreateOverlay(*current_down_event_);
+}
+#endif
 
 void GestureDetector::OnTapTimeout() {
   if (base::FeatureList::IsEnabled(kFixDoubleClickNotWorking) &&

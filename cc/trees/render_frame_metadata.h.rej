@@ -1,16 +1,4 @@
 diff a/cc/trees/render_frame_metadata.h b/cc/trees/render_frame_metadata.h	(rejected hunks)
-@@ -5,10 +5,11 @@
- #ifndef CC_TREES_RENDER_FRAME_METADATA_H_
- #define CC_TREES_RENDER_FRAME_METADATA_H_
- 
- #include <optional>
- 
-+#include "arkweb/build/features/features.h"
- #include "build/build_config.h"
- #include "cc/cc_export.h"
- #include "components/viz/common/quads/selection.h"
- #include "components/viz/common/surfaces/local_surface_id.h"
- #include "components/viz/common/vertical_scroll_direction.h"
 @@ -119,10 +127,26 @@ class CC_EXPORT RenderFrameMetadata {
    // navigating to a session history item, identified by this item sequence
    // number.

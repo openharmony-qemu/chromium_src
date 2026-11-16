@@ -154,31 +154,3 @@ diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/tou
      insertion_handle_->SetViewportRect(viewport_rect_);
      response_pending_input_event_ = INPUT_EVENT_TYPE_NONE;
      return true;
-@@ -666,19 +780,27 @@ void TouchSelectionController::DeactivateInsertion() {
- bool TouchSelectionController::ActivateSelectionIfNecessary() {
-   DCHECK_NE(INSERTION_ACTIVE, active_status_);
- 
-   if (!start_selection_handle_) {
-     start_selection_handle_ =
-+#if BUILDFLAG(ARKWEB_MENU)
-+        std::make_unique<TouchHandleExt>(this, start_orientation_, viewport_rect_);
-+#else
-         std::make_unique<TouchHandle>(this, start_orientation_, viewport_rect_);
-+#endif
-   } else {
-     start_selection_handle_->SetEnabled(true);
-     start_selection_handle_->SetViewportRect(viewport_rect_);
-   }
- 
-   if (!end_selection_handle_) {
-     end_selection_handle_ =
-+#if BUILDFLAG(ARKWEB_MENU)
-+        std::make_unique<TouchHandleExt>(this, end_orientation_, viewport_rect_);
-+#else
-         std::make_unique<TouchHandle>(this, end_orientation_, viewport_rect_);
-+#endif
-   } else {
-     end_selection_handle_->SetEnabled(true);
-     end_selection_handle_->SetViewportRect(viewport_rect_);
-   }
- 

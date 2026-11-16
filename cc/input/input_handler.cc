@@ -1675,6 +1675,13 @@ bool InputHandler::IsHandlingTouchSequence() const {
   return is_handling_touch_sequence_;
 }
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+void InputHandler::HandleScrollUpdateForInternalBeginFrame(
+    const viz::BeginFrameArgs& args) {
+  handler_utils_->HandleScrollUpdateForInternalBeginFrame(args);
+}
+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+
 bool InputHandler::IsCurrentScrollMainRepainted() const {
   const ScrollNode* scroll_node = CurrentlyScrollingNode();
   if (scroll_node) {

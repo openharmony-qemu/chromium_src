@@ -23,6 +23,10 @@
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 #include "ui/gfx/geometry/vector2d_conversions.h"
 
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+#include "arkweb/chromium_ext/cc/layer/surface_layer_impl_for_include.cc"
+#endif
+
 namespace cc {
 
 // static

@@ -1,19 +1,4 @@
 diff a/base/allocator/partition_allocator/src/partition_alloc/partition_address_space.h b/base/allocator/partition_allocator/src/partition_alloc/partition_address_space.h	(rejected hunks)
-@@ -32,11 +32,13 @@
- #include "partition_alloc/thread_isolation/thread_isolation.h"
- #endif
- 
- // The feature is not applicable to 32-bit address space.
- #if PA_BUILDFLAG(HAS_64_BIT_POINTERS)
--
-+#if PA_BUILDFLAG(IS_OHOS)
-+bool IsOhosTsanRuntime();
-+#endif
- namespace partition_alloc {
- 
- namespace internal {
- 
- // Utility class to calculate offset within a known pool.
 @@ -364,11 +366,15 @@ class PA_COMPONENT_EXPORT(PARTITION_ALLOC) PartitionAddressSpace {
   private:
    static bool IsIOSTestProcess();

@@ -31,6 +31,7 @@
 #if BUILDFLAG(IS_IOS)
 #include "base/ios/ios_util.h"
 #endif
+#include "arkweb/build/features/features.h"
 
 namespace base::i18n {
 namespace {

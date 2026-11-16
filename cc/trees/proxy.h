@@ -48,6 +48,9 @@ class CC_EXPORT Proxy {
   virtual void ReleaseLayerTreeFrameSink() = 0;
 
   virtual void SetVisible(bool visible) = 0;
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
+  virtual void SetPinchSmoothMode(bool isEnable) = 0;
+#endif
   virtual void SetShouldWarmUp() = 0;
 
   virtual void SetNeedsAnimate(BeginMainFrameReason reason, bool urgent) = 0;

@@ -412,6 +412,13 @@ void BrowserControlsOffsetManager::UpdateBrowserControlsState(
   else
     client_->SetCurrentBrowserControlsShownRatio(final_top_shown_ratio,
                                                  final_bottom_shown_ratio);
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS) && BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SLIDE)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          switches::kEnableNwebExTopControls) &&
+      !animate) {
+    client_->SetupScrollBy();
+  }
+#endif
 }
 
 BrowserControlsState BrowserControlsOffsetManager::PullConstraintForMainThread(

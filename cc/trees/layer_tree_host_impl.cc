@@ -16,6 +16,7 @@
 #include <string_view>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/auto_reset.h"
 #include "base/command_line.h"
 #include "base/containers/adapters.h"
@@ -4455,6 +4456,11 @@ bool LayerTreeHostImpl::InitializeFrameSink(
         resource_provider_.get(), layer_tree_frame_sink_->context_provider(),
         GetTaskRunner(), ResourcePool::kDefaultExpirationDelay,
         settings_.disallow_non_exact_resource_reuse);
+
+#if BUILDFLAG(IS_ARKWEB_EXT)
+    resource_pool_->EnableDeleteUnusedResourcesDelay(
+        settings_.enable_delete_unused_resources_delay);
+#endif
 
     CreateTileManagerResources();
     RecreateTileResources();

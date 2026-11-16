@@ -86,6 +86,10 @@
 #include "ui/gl/gl_angle_util_win.h"
 #endif
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+#include "arkweb/ohos_nweb/src/sysevent/event_reporter.h"
+#endif
 namespace gpu {
 namespace {
 

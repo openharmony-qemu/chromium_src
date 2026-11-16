@@ -201,7 +201,9 @@ bool Thread::StartWithOptions(Options options) {
   // Reset |id_| here to support restarting the thread.
   id_event_.Reset();
   id_ = kInvalidThreadId;
-
+#if BUILDFLAG(IS_ARKWEB)
+  real_id_ = kInvalidThreadId;
+#endif
   SetThreadWasQuitProperly(false);
 
   DCHECK(!(delegate_ && options.message_pump_factory));

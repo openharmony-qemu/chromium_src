@@ -96,9 +96,11 @@ size_t WaitableEvent::WaitMany(base::span<WaitableEvent*> events) {
   const size_t signaled_id = WaitManyImpl(events);
   WaitableEvent* const signaled_event = events[signaled_id];
   if (!signaled_event->only_used_while_idle_) {
+#if !BUILDFLAG(ARKWEB_DFX_TRACING)
     TRACE_EVENT_INSTANT("wakeup.flow,toplevel.flow",
                         "WaitableEvent::WaitMany Complete",
                         perfetto::TerminatingFlow::FromPointer(signaled_event));
+#endif
   }
   return signaled_id;
 }

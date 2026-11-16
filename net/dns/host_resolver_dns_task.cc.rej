@@ -82,29 +82,6 @@ diff a/net/dns/host_resolver_dns_task.cc b/net/dns/host_resolver_dns_task.cc	(re
  
    // Failures other than ERR_NAME_NOT_RESOLVED cannot be merged with other
    // transactions.
-@@ -872,10 +960,22 @@ void HostResolverDnsTask::HandleTransactionResults(
-        it != transaction_results.end();) {
-     result_refs.insert(it->get());
-     saved_results_.insert(std::move(transaction_results.extract(it++).value()));
-   }
- 
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  if (base::FeatureList::IsEnabled(
-+          network::features::kEnableNwebExHttpDnsFallback) &&
-+      utils) {
-+    HostCache::Entry legacy_results(saved_results_, base::Time::Now(),
-+                                    tick_clock_->NowTicks(),
-+                                    HostCache::Entry::SOURCE_DNS);
-+    utils->ArkWebSetNotNeedQueryType(legacy_results.error(),
-+                                     transaction_info.type);
-+  }
-+#endif
-+
-   OnTransactionsFinished(
-       SingleTransactionResults(transaction_info.type, std::move(result_refs)));
- }
- 
- void HostResolverDnsTask::OnTransactionsFinished(
 @@ -1026,18 +1146,28 @@ void HostResolverDnsTask::OnDeferredFailure(bool allow_fallback) {
    results.insert(std::move(deferred_failure_));
  

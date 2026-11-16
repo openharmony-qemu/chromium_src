@@ -53,20 +53,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
  // static
  RenderProcessHost* RenderProcessHostImpl::CreateRenderProcessHost(
      BrowserContext* browser_context,
-@@ -1640,10 +1705,13 @@ RenderProcessHostImpl::RenderProcessHostImpl(
- #endif
-       tracing_track_(
-           perfetto::NamedTrack::FromPointer("RenderProcessHostImpl",
-                                             this,
-                                             GetChildProcessTracingTrack(id_))) {
-+#if BUILDFLAG(IS_ARKWEB)
-+  arkweb_render_process_host_impl_utils_ = std::make_unique<ArkwebRenderProcessHostImplUtils>(this);
-+#endif
-   CHECK(!browser_context->ShutdownStarted());
-   TRACE_EVENT("shutdown", "RenderProcessHostImpl",
-               ChromeTrackEvent::kRenderProcessHost, *this);
-   TRACE_EVENT_BEGIN("shutdown", "Browser.RenderProcessHostImpl", tracing_track_,
-                     ChromeTrackEvent::kRenderProcessHost, *this);
 @@ -4002,21 +4159,24 @@ bool RenderProcessHostImpl::FastShutdownIfPossible(size_t page_count,
    base::UmaHistogramBoolean(
        "BrowserRenderProcessHost.FastShutdownIfPossible.Total", true);

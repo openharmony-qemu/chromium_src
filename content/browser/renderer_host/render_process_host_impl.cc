@@ -1801,6 +1801,9 @@ RenderProcessHostImpl::RenderProcessHostImpl(
                                             this,
                                             GetChildProcessTracingTrack(id_))) {
 
+#if BUILDFLAG(IS_ARKWEB)
+  arkweb_render_process_host_impl_utils_ = std::make_unique<ArkwebRenderProcessHostImplUtils>(this);
+#endif
   CHECK(!browser_context->ShutdownStarted());
   TRACE_EVENT("shutdown", "RenderProcessHostImpl",
               ChromeTrackEvent::kRenderProcessHost, *this);

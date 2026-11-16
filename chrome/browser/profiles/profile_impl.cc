@@ -1334,16 +1334,24 @@ bool ProfileImpl::ShouldRestoreOldSessionCookies() {
   SessionStartupPref startup_pref(SessionStartupPref::GetDefaultStartupType());
   return startup_pref.ShouldRestoreLastSession();
 #else
+#if BUILDFLAG(ARKWEB_PERMISSION)
+  return !IsOffTheRecord();
+#else
   SessionStartupPref startup_pref =
       StartupBrowserCreator::GetSessionStartupPref(
           *base::CommandLine::ForCurrentProcess(), this);
   return ExitTypeService::GetLastSessionExitType(this) == ExitType::kCrashed ||
          startup_pref.ShouldRestoreLastSession();
 #endif
+#endif
 }
 
 bool ProfileImpl::ShouldPersistSessionCookies() const {
+#if BUILDFLAG(ARKWEB_COOKIE)
+  return g_browser_process->profile_manager()->GetPersistSessionCookies();
+#else
   return true;
+#endif
 }
 
 bool ProfileImpl::ShouldClearSessionStorageOnStartup() {

@@ -25,16 +25,3 @@ diff a/chrome/browser/file_select_helper.cc b/chrome/browser/file_select_helper.
                              FileChooserParams::Mode::kUploadFolder);
      listener_.reset();
      EnumerateDirectoryEnd();
-@@ -679,11 +683,11 @@ void FileSelectHelper::RunFileChooserOnUIThread(
-   }
- 
-   gfx::NativeWindow owning_window =
-       platform_util::GetTopLevel(web_contents_->GetNativeView());
- 
--#if BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_FILE_UPLOAD)
-   select_file_dialog_->SetAcceptTypes(params->accept_types);
-   select_file_dialog_->SetUseMediaCapture(params->use_media_capture);
- #endif
- 
-   // Never consider the current scope as hung. The hang watching deadline (if

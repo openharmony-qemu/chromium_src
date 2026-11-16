@@ -4,6 +4,7 @@
 
 #include "third_party/blink/public/common/features.h"
 
+#include "arkweb/build/features/features.h"
 #include "base/command_line.h"
 #include "base/feature.h"
 #include "base/feature_list.h"
@@ -780,6 +781,16 @@ BASE_FEATURE(kGlobalPrivacyControlAlwaysSample,
              base::FEATURE_DISABLED_BY_DEFAULT);
 
 BASE_FEATURE(kGMSCoreEmoji, base::FEATURE_ENABLED_BY_DEFAULT);
+
+#if BUILDFLAG(IS_OHOS)
+BASE_FEATURE(kEnableOcrTextRecognition,
+             "EnableOcrTextRecognition",
+             base::FEATURE_DISABLED_BY_DEFAULT);
+
+bool IsEnableOcrTextRecognition() {
+  return base::FeatureList::IsEnabled(kEnableOcrTextRecognition);
+}
+#endif  // BUILDFLAG(IS_OHOS)
 
 BASE_FEATURE_PARAM(std::string,
                    kHTMLParserYieldEventNameForPause,
@@ -2016,7 +2027,11 @@ BASE_FEATURE(kSendCnameAliasesToSubresourceFilterFromRenderer,
 
 // If enabled, calling setInterval(..., 0) will not clamp to 1ms.
 // Tracking bug: https://crbug.com/402694.
+#if BUILDFLAG(IS_ARKWEB)
+BASE_FEATURE(kSetIntervalWithoutClamp, base::FEATURE_DISABLED_BY_DEFAULT);
+#else
 BASE_FEATURE(kSetIntervalWithoutClamp, base::FEATURE_ENABLED_BY_DEFAULT);
+#endif
 
 BASE_FEATURE(kSetSelectionForAccessibilityHandlingInputEvent,
              base::FEATURE_ENABLED_BY_DEFAULT);

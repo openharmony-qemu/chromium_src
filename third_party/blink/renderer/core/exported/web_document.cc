@@ -345,6 +345,14 @@ WebDistillabilityFeatures WebDocument::DistillabilityFeatures() {
   return DocumentStatisticsCollector::CollectStatistics(*Unwrap<Document>());
 }
 
+#if BUILDFLAG(ARKWEB_READER_MODE)
+WebDistillabilityMatchInfo WebDocument::DistillabilityMatchInfo(
+    const blink::mojom::UrlHostDistillerInfoPtr& distiller_info) {
+  return DocumentRecogniseUtil::DocDistillMatch(*Unwrap<Document>(),
+                                                distiller_info);
+}
+#endif
+
 void WebDocument::SetShowBeforeUnloadDialog(bool show_dialog) {
   if (!IsHTMLDocument()) {
     return;

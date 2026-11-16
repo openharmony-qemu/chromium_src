@@ -142,6 +142,9 @@ void ColorChooserPopupUIController::WriteColorPickerDocument(
   AddProperty("selectedColorAlpha", selected_color.Alpha(), data);
   AddProperty("shouldShowAlpha", client_->ShouldShowAlpha(), data);
   AddProperty("anchorRectInScreen", anchor_rect_in_screen, data);
+#if BUILDFLAG(IS_ARKWEB)
+  PopupUtils::AddAvailRectInWebToData(frame_, data);
+#endif
   AddProperty("zoomFactor", ScaledZoomFactor(), data);
   AddProperty("shouldShowColorSuggestionPicker", false, data);
   AddProperty("isEyeDropperEnabled", ::features::IsEyeDropperEnabled(), data);

@@ -176,6 +176,9 @@ class CORE_EXPORT HTMLFormElement final : public HTMLElement {
   FormData* ConstructEntryList(Element* submitter,
                                const TextEncoding& encoding);
 
+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE) || BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  uint64_t UniqueRendererFormId() const { return unique_renderer_form_id_; }
+#endif
   void InvalidateListedElementsForAutofill();
   void InvalidateListedElements();
   void UseCountPropertyAccess(v8::Local<v8::Name>&,

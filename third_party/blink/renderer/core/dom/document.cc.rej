@@ -1,36 +1,4 @@
 diff a/third_party/blink/renderer/core/dom/document.cc b/third_party/blink/renderer/core/dom/document.cc	(rejected hunks)
-@@ -403,10 +403,16 @@
- #include "third_party/blink/renderer/platform/wtf/text/character_visitor.h"
- #include "third_party/blink/renderer/platform/wtf/text/code_point_iterator.h"
- #include "third_party/blink/renderer/platform/wtf/text/strcat.h"
- #include "third_party/blink/renderer/platform/wtf/text/string_buffer.h"
- #include "third_party/blink/renderer/platform/wtf/text/text_encoding_registry.h"
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/dom/document_for_include.cc"
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/dom/document_utils.h"
-+#endif
-+
- #include "third_party/blink/renderer/platform/wtf/text/utf16.h"
- 
- namespace blink {
- 
- namespace {
-@@ -4974,10 +4986,14 @@ void Document::SetURL(const KURL& url) {
- 
-   TRACE_EVENT_WITH_FLOW1("blink", "Document::SetURL", TRACE_ID_LOCAL(this),
-                          TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT,
-                          "url", new_url.GetString().Utf8());
- 
-+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
-+  MakeGarbageCollected<DocumentUtils>()->SetURLUtils();
-+#endif
-+
-   // Strip the fragment directive from the URL fragment. E.g. "#id:~:text=a"
-   // --> "#id". See https://github.com/WICG/scroll-to-text-fragment.
-   new_url = fragment_directive_->ConsumeFragmentDirective(new_url);
- 
-   url_ = new_url;
 @@ -5139,12 +5150,12 @@ void Document::ProcessBaseElement() {
    }
  
@@ -72,25 +40,3 @@ diff a/third_party/blink/renderer/core/dom/document.cc b/third_party/blink/rende
    }
    if (old_base_target != base_target_) {
      if (auto* document_rules = DocumentSpeculationRules::FromIfExists(*this)) {
-@@ -7981,10 +7993,21 @@ void Document::OnPrepareToStopParsing() {
-   }
-   MaybeExecuteDelayedAsyncScripts(
-       MilestoneForDelayedAsyncScript::kFinishedParsing);
- }
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
-+void Document::SetCustomViewportWidth(float width) {
-+  LOG(INFO) << "[ViewportWidth] SetCustomViewportWidth width is " << width;
-+  custom_viewport_width_ = width;
-+}
-+
-+float Document::GetCustomViewportWidth() const {
-+  return custom_viewport_width_;
-+}
-+#endif
-+
- void Document::FinishedParsing() {
-   TRACE_EVENT_WITH_FLOW0("blink", "Document::FinishedParsing",
-                          TRACE_ID_LOCAL(this),
-                          TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-   DCHECK(!GetScriptableDocumentParser() || !parser_->IsParsing());

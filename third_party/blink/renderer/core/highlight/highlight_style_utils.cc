@@ -201,8 +201,12 @@ Color DefaultBackgroundColor(
           document.GetColorProviderForPainting(color_scheme),
           document.IsInWebAppScope() && document.IsInitialProfile());
     case kPseudoIdTargetText:
+#if BUILDFLAG(ARKWEB_AI)
+      return ArkWebHighlightStyleUtils::GetTargetTextBackgroundColor(document, color_scheme);
+#else
       return Color::FromRGBA32(
           shared_highlighting::kFragmentTextBackgroundColorARGB);
+#endif
     case kPseudoIdSpellingError:
     case kPseudoIdGrammarError:
     case kPseudoIdHighlight:

@@ -27,6 +27,9 @@ class ExecutionContext;
 class Image;
 class KURL;
 class ScopedSystemClipboardSnapshot;
+#if BUILDFLAG(ARKWEB_COPY_OPTION)
+class SystemClipboardUtils;
+#endif  // BUILDFLAG(ARKWEB_COPY_OPTION)
 
 // SystemClipboard:
 // - is an ExecutionContext bounded object.

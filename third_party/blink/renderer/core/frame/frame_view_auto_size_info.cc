@@ -98,7 +98,9 @@ bool FrameViewAutoSizeInfo::AutoSizeIfNeeded(bool should_reset_for_content) {
   }
   measurement_after_reset_pending_ = false;
 
+#if !BUILDFLAG(ARKWEB_NWEB_EX)
   PaintLayerScrollableArea* layout_viewport = frame_view_->LayoutViewport();
+#endif  // defined(ARKWEB_NWEB_EX)
 
   // Do the resizing twice. The first time is basically a rough calculation
   // using the preferred width which may result in a height change during the

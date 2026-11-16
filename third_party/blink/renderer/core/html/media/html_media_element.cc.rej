@@ -73,57 +73,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
    LocalFrame* frame = document.GetFrame();
    if (frame) {
      remote_playback_client_ =
-@@ -492,17 +541,35 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
- 
-   SetHasCustomStyleCallbacks();
-   AddElementToDocumentMap(this, &document);
- 
-   UseCounter::Count(document, WebFeature::kHTMLMediaElement);
-+
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+          switches::kEnableVideoAssistant)) {
-+    video_assistant_enabled_ = true;
-+  }
-+  LOG(INFO) << "video_assistant_enabled_[" << video_assistant_enabled_ << "]";
-+#endif  // ARKWEB_VIDEO_ASSISTANT
-+
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+  html_media_element_utils_.freeze_time_recorder_.SetThreshold(kVideoFreezeTimeThresholdDefault);
-+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
- }
- 
- HTMLMediaElement::~HTMLMediaElement() {
-   DVLOG(1) << "~HTMLMediaElement(" << *this << ")";
- }
- 
- void HTMLMediaElement::Dispose() {
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+  if (is_logger_export_ && !html_media_element_utils_.IsFeedsPage()) {
-+    LOG(INFO) << "OhMedia, Dispose report video experience";
-+    ReportVideoExperienceToBI();
-+  }
-+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
-   // Destroying the player may cause a resource load to be canceled,
-   // which could result in LocalDOMWindow::dispatchWindowLoadEvent() being
-   // called via ResourceFetch::didLoadResource(), then
-   // FrameLoader::checkCompleted(). But it's guaranteed that the load event
-   // doesn't get dispatched during the object destruction.
-@@ -805,10 +892,14 @@ void HTMLMediaElement::ParseAttribute(
-       web_media_player_->SetLatencyHint(latencyHint());
-   } else if (name == html_names::kMutedAttr) {
-     if (params.reason == AttributeModificationReason::kByParser) {
-       muted_ = true;
-     }
-+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
-+  } else if (name == html_names::kTitleAttr) {
-+    SetMediaTitle();
-+#endif  // ARKWEB_MEDIA_AVSESSION
-   } else {
-     HTMLElement::ParseAttribute(params);
-   }
- }
- 
 @@ -912,10 +1005,14 @@ void HTMLMediaElement::ScheduleEvent(Event* event) {
  
  void HTMLMediaElement::LoadTimerFired(TimerBase*) {
@@ -139,23 +88,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
        LoadNextSourceChild();
      else
        LoadInternal();
-@@ -2613,10 +2744,16 @@ bool HTMLMediaElement::IsEncrypted() const {
- 
- bool HTMLMediaElement::seeking() const {
-   return seeking_;
- }
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+void HTMLMediaElement::SetHtmlPlayEnabled(bool enabled) {
-+  is_enabled_HTML_play_ = enabled;
-+}
-+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+
- // https://www.w3.org/TR/html51/semantics-embedded-content.html#earliest-possible-position
- // The earliest possible position is not explicitly exposed in the API; it
- // corresponds to the start time of the first range in the seekable attribute’s
- // TimeRanges object, if any, or the current playback position otherwise.
- double HTMLMediaElement::EarliestPossiblePosition() const {
 @@ -2995,18 +3153,24 @@ void HTMLMediaElement::PlayInternal() {
    }
  
@@ -208,21 +140,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
    // If playback was not paused by the autoplay policy and got unmuted, the
    // element is marked as being allowed to play unmuted.
    if (EffectiveMediaVolume() && PotentiallyPlaying())
-@@ -3625,10 +3806,14 @@ KURL HTMLMediaElement::SelectNextSourceChild(
-     // 4. Let urlRecord be the result of encoding-parsing a URL given
-     // candidate's src attribute's value, relative to candidate's node document
-     // when the src attribute was last changed.
-     media_url = source->GetDocument().CompleteURL(src_value);
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+    media_format_ = GetFormatFromType(source->type().Latin1());
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-+
-     // 5. If urlRecord is failure, then end the synchronous section, and jump
-     // down to the failed with elements step below.
-     if (!IsSafeToLoadURL(media_url, action_if_invalid)) {
-       goto checkAgain;
-     }
 @@ -3994,18 +4197,61 @@ void HTMLMediaElement::UpdatePlayState(
             << ", isPlaying = " << base::ToString(is_playing);
  

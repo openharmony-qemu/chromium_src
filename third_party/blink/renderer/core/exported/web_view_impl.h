@@ -342,6 +342,10 @@ class CORE_EXPORT WebViewImpl final : public WebView,
   void HookBackForwardCacheEviction(bool hook);
   void FlushRestoreCallbacks();
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  bool ApplyCachedViewportMetaEnabled() override;
+#endif
+
   float DefaultMinimumPageScaleFactor() const;
   float DefaultMaximumPageScaleFactor() const;
   float ClampPageScaleFactorToLimits(float) const;
@@ -665,6 +669,9 @@ class CORE_EXPORT WebViewImpl final : public WebView,
   // words, after the frame has painted something.
   void DidFirstVisuallyNonEmptyPaint();
 
+#if BUILDFLAG(ARKWEB_ACTIVE_POLICY)
+  void SetDelayDurationForBackgroundTabFreezing(int64_t millisecond);
+#endif
   // Called once the first contentful paint happens on the main frame.
   void OnFirstContentfulPaint(const base::TimeTicks& presentation_time);
 

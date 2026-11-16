@@ -1934,11 +1934,19 @@ void WebFrameWidgetImpl::DidCompletePageScaleAnimation() {
 void WebFrameWidgetImpl::ScheduleAnimation(cc::BeginMainFrameReason reason,
                                            bool urgent) {
   if (!View()->does_composite()) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    TRACE_EVENT0(
+      "blink", "WebFrameWidgetImpl::ScheduleAnimation non_composited_client_");
+#endif
     non_composited_client_->ScheduleNonCompositedAnimation();
     return;
   }
 
   if (widget_base_->WillBeDestroyed()) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    TRACE_EVENT0(
+      "blink", "WebFrameWidgetImpl::ScheduleAnimation WillBeDestroyed");
+#endif
     return;
   }
 

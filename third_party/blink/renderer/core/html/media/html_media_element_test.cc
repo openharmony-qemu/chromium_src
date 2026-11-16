@@ -3771,4 +3771,8 @@ TEST_P(HTMLMediaElementTest, SourceWasAddedIgnoredWhenNetworkStateNotNoSource) {
   EXPECT_EQ(Media()->getNetworkState(), HTMLMediaElement::kNetworkIdle);
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_media_element_for_include_unittest.cc"
+#endif  // ARKWEB_TEST
+
 }  // namespace blink

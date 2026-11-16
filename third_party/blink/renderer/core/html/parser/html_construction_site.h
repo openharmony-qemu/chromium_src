@@ -212,6 +212,10 @@ class HTMLConstructionSite final {
     bool was_redirecting_before_;
   };
 
+#if BUILDFLAG(ARKWEB_JSPROXY)
+  void RunScriptsAtHeadElementAvailable();
+#endif
+
  private:
   void SetCompatibilityMode(Document::CompatibilityMode);
   void SetCompatibilityModeFromDoctype(const html_names::HTMLTag tag,

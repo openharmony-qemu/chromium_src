@@ -227,6 +227,13 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
       HTMLMediaElement&,
       const WebMediaPlayerSource&,
       WebMediaPlayerClient*) override;
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  std::unique_ptr<WebNativeBridge> CreateWebNativeBridge(
+      NativeLoader&,
+      WebNativeClient*) override;
+
+  float GetDeviceScaleFactor(NativeLoader& native_loader) override;
+#endif
   RemotePlaybackClient* CreateRemotePlaybackClient(HTMLMediaElement&) override;
   void DidChangeScrollOffset(mojom::blink::ScrollType) override;
   void NotifyCurrentHistoryItemChanged() override;

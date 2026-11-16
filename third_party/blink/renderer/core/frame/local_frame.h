@@ -205,6 +205,9 @@ class CORE_EXPORT LocalFrame final
       public BackForwardCacheLoaderHelperImpl::Delegate,
       public Supplementable<LocalFrame> {
  public:
+#if BUILDFLAG(IS_ARKWEB)
+  friend class LocalFrameUtil;
+#endif
   // Returns the LocalFrame instance for the given |frame_token|.
   static LocalFrame* FromFrameToken(const LocalFrameToken& frame_token);
 

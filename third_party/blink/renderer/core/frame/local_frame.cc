@@ -1835,6 +1835,10 @@ void LocalFrame::SetZoomFactors(float layout_zoom_factor,
         To<RemoteFrame>(*child).ZoomFactorChanged(layout_zoom_factor);
       }
     }
+#if BUILDFLAG(ARKWEB_ZOOM)
+  } else {
+    LocalFrameUtil::SetTextZoomFactorsExt(this);
+#endif
   }
 
   if (layout_zoom_changed) {

@@ -93,6 +93,9 @@ UntrustworthyContextMenuParams ContextMenuParamsBuilder::Build(
 
   params.source_type = data.source_type;
 
+#if BUILDFLAG(IS_ARKWEB)
+  blink::ContextMenuParamsBuilderUtils::SetOHOSContextMenuParam(params, data);
+#endif
   return params;
 }
 

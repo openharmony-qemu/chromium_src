@@ -1,19 +1,4 @@
 diff a/third_party/blink/renderer/core/css/element_rule_collector.cc b/third_party/blink/renderer/core/css/element_rule_collector.cc	(rejected hunks)
-@@ -70,10 +70,14 @@
- #include "third_party/blink/renderer/core/inspector/invalidation_set_to_selector_map.h"
- #include "third_party/blink/renderer/core/page/scrolling/fragment_anchor.h"
- #include "third_party/blink/renderer/core/probe/core_probes.h"
- #include "third_party/blink/renderer/core/style/computed_style.h"
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/css/element_rule_collector_for_include.cc"
-+#endif
-+
- namespace blink {
- namespace {
- 
- struct CumulativeRulePerfKey {
-   String selector;
 @@ -908,22 +917,24 @@ DISABLE_CFI_PERF bool ElementRuleCollector::CollectMatchingRulesInternal(
      // would never find any rule buckets matching them anyway),
      // but they may cause reallocation of the vector. For this reason,

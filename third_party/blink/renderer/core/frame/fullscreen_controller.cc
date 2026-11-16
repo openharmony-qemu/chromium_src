@@ -30,6 +30,7 @@
 
 #include "third_party/blink/renderer/core/frame/fullscreen_controller.h"
 
+#include "arkweb/build/features/features.h"
 #include "base/memory/ptr_util.h"
 #include "base/trace_event/trace_event.h"
 #include "third_party/blink/public/mojom/frame/fullscreen.mojom-blink.h"

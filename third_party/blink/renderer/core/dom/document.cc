@@ -428,6 +428,12 @@
 #include "third_party/blink/renderer/platform/wtf/text/strcat.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_buffer.h"
 #include "third_party/blink/renderer/platform/wtf/text/text_encoding_registry.h"
+
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/dom/document_for_include.cc"
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/dom/document_utils.h"
+#endif
+
 #include "third_party/blink/renderer/platform/wtf/text/utf16.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
@@ -5034,6 +5040,10 @@ void Document::SetURL(const KURL& url) {
   TRACE_EVENT("blink", "Document::SetURL", perfetto::Flow::FromPointer(this),
               "url", new_url.GetString().Utf8());
 
+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
+  MakeGarbageCollected<DocumentUtils>()->SetURLUtils();
+#endif
+
   // Strip the fragment directive from the URL fragment. E.g. "#id:~:text=a"
   // --> "#id". See https://github.com/WICG/scroll-to-text-fragment.
   new_url = fragment_directive_->ConsumeFragmentDirective(new_url);
@@ -8085,6 +8095,17 @@ void Document::OnPrepareToStopParsing() {
   MaybeExecuteDelayedAsyncScripts(
       MilestoneForDelayedAsyncScript::kFinishedParsing);
 }
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+void Document::SetCustomViewportWidth(float width) {
+  LOG(INFO) << "[ViewportWidth] SetCustomViewportWidth width is " << width;
+  custom_viewport_width_ = width;
+}
+
+float Document::GetCustomViewportWidth() const {
+  return custom_viewport_width_;
+}
+#endif
 
 void Document::FinishedParsing() {
   TRACE_EVENT("blink", "Document::FinishedParsing",

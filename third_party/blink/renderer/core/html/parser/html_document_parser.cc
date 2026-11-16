@@ -815,6 +815,17 @@ bool HTMLDocumentParser::PumpTokenizer() {
               HTMLParserYieldAndDelayOftenForTestingEnabled()) {
         elapsed_time = chunk_parsing_timer.Elapsed();
         should_yield = elapsed_time >= timed_budget;
+#if BUILDFLAG(IS_OHOS)
+        if (GetOptimizeParserBudgetEnabled()) {
+          should_yield = should_yield || budget <= 0;
+          if (should_yield) {
+            LOG(WARNING) << "OptimizeParserBudget in PumpTokenlizer. current "
+                            "parse tokens: "
+                         << tokens_parsed << ". left token budget: " << budget
+                         << ". elapsed time: " << elapsed_time;
+          }
+        }
+#endif
       } else {
         should_yield = budget <= 0;
       }

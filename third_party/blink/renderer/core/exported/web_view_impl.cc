@@ -1844,6 +1844,10 @@ void WebView::ApplyWebPreferences(const web_pref::WebPreferences& prefs,
       WebURL(KURL(prefs.web_app_custom_manifest_url)));
   settings->SetIsInitialProfile(prefs.is_initial_profile);
 
+#if BUILDFLAG(IS_ARKWEB)
+  ApplyWebPreferencesForInclude(prefs, web_view);
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
   settings->SetAllowCustomScrollbarInMainFrame(false);
 
@@ -2046,11 +2050,13 @@ void WebViewImpl::ThemeChanged() {
   }
 }
 
+#if !BUILDFLAG(IS_ARKWEB)
 void WebViewImpl::EnterFullscreen(LocalFrame& frame,
                                   const FullscreenOptions* options,
                                   FullscreenRequestType request_type) {
   fullscreen_controller_->EnterFullscreen(frame, options, request_type);
 }
+#endif
 
 void WebViewImpl::ExitFullscreen(LocalFrame& frame) {
   fullscreen_controller_->ExitFullscreen(frame);
@@ -3217,6 +3223,12 @@ void WebViewImpl::UpdatePageDefinedViewportConstraints(
       SetInitialPageScaleOverride(-1);
     }
   }
+
+#if BUILDFLAG(ARKWEB_FLING)
+  UpdateFlingVelocityLimit(
+      gfx::Vector2dF(std::abs(description.max_fling_velocity_x),
+                     std::abs(description.max_fling_velocity_y)));
+#endif
 
   Settings& page_settings = GetPage()->GetSettings();
   GetPageScaleConstraintsSet().AdjustForAndroidWebViewQuirks(

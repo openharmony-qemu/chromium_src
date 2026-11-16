@@ -623,6 +623,15 @@ class CORE_EXPORT LocalDOMWindow final : public DOMWindow,
 
   void requestResize(ExceptionState&);
 
+#if BUILDFLAG(IS_ARKWEB)
+  // Non-standard API for business risk intelligent detection
+  ScriptPromise<IDLString> detectSimulatedClickRiskEnhanced(
+      ScriptState* script_state,
+      int32_t algorithm,
+      const Vector<int32_t>& nonce,
+      int32_t version,
+      ExceptionState& exception_state);
+#endif // IS_ARKWEB
  protected:
   // EventTarget overrides.
   void AddedEventListener(const AtomicString& event_type,

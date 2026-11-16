@@ -83,6 +83,10 @@ SystemClipboard::SystemClipboard(ExecutionContext* execution_context)
     }
   }
 #endif  // BUILDFLAG(IS_OZONE)
+
+#if BUILDFLAG(ARKWEB_COPY_OPTION)
+  utils_ = MakeGarbageCollected<SystemClipboardUtils>(this, frame);
+#endif  // BUILDFLAG(ARKWEB_COPY_OPTION)
 }
 
 bool SystemClipboard::IsSelectionMode() const {

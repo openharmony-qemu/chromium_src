@@ -119,6 +119,10 @@ class WebViewImpl;
 class WidgetBase;
 class WidgetEventHandler;
 class ScreenMetricsEmulator;
+#if BUILDFLAG(IS_ARKWEB)
+class WebFrameWidgetImplExt;
+#endif // BUILDFLAG(IS_ARKWEB)
+
 
 template <typename IDLType>
 class ScriptPromiseResolver;

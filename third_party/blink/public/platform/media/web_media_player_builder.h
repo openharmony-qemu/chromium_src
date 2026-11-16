@@ -120,6 +120,9 @@ class BLINK_PLATFORM_EXPORT WebMediaPlayerBuilder {
       std::unique_ptr<media::Demuxer> demuxer_override,
       scoped_refptr<ThreadSafeBrowserInterfaceBrokerProxy> remote_interfaces);
 
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  void SetNewsFeedPageFitted(bool val);
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
  private:
   // These belong to the frame all the players are built for.
   const base::WeakPtr<FrameScheduler> frame_scheduler_;

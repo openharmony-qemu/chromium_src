@@ -508,6 +508,18 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
         document, WebFeature::kMediaPlaybackWhileNotVisiblePermissionPolicy);
   }
   UseCounter::Count(document, WebFeature::kHTMLMediaElement);
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          switches::kEnableVideoAssistant)) {
+    video_assistant_enabled_ = true;
+  }
+  LOG(INFO) << "video_assistant_enabled_[" << video_assistant_enabled_ << "]";
+#endif  // ARKWEB_VIDEO_ASSISTANT
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  html_media_element_utils_.freeze_time_recorder_.SetThreshold(kVideoFreezeTimeThresholdDefault);
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 }
 
 HTMLMediaElement::~HTMLMediaElement() {
@@ -515,6 +527,12 @@ HTMLMediaElement::~HTMLMediaElement() {
 }
 
 void HTMLMediaElement::Dispose() {
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  if (is_logger_export_ && !html_media_element_utils_.IsFeedsPage()) {
+    LOG(INFO) << "OhMedia, Dispose report video experience";
+    ReportVideoExperienceToBI();
+  }
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
   // Destroying the player may cause a resource load to be canceled,
   // which could result in LocalDOMWindow::dispatchWindowLoadEvent() being
   // called via ResourceFetch::didLoadResource(), then
@@ -912,6 +930,10 @@ void HTMLMediaElement::ParseAttribute(
     if (is_lazy(params.old_value) && !is_lazy(params.new_value)) {
       LoadDeferredMediaIfNeeded();
     }
+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+  } else if (name == html_names::kTitleAttr) {
+    SetMediaTitle();
+#endif  // ARKWEB_MEDIA_AVSESSION
   } else {
     HTMLElement::ParseAttribute(params);
   }
@@ -2865,6 +2887,12 @@ void HTMLMediaElement::SetSeeking(bool seeking) {
   PseudoStateChanged(CSSSelector::kPseudoSeeking);
 }
 
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+void HTMLMediaElement::SetHtmlPlayEnabled(bool enabled) {
+  is_enabled_HTML_play_ = enabled;
+}
+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
+
 // https://www.w3.org/TR/html51/semantics-embedded-content.html#earliest-possible-position
 // The earliest possible position is not explicitly exposed in the API; it
 // corresponds to the start time of the first range in the seekable attribute’s
@@ -3991,6 +4019,10 @@ KURL HTMLMediaElement::SelectNextSourceChild(
     // attributes or reallocate the element's attribute buffer.
     media_url = source->GetDocument().CompleteURL(
         source->FastGetAttribute(html_names::kSrcAttr));
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+    media_format_ = GetFormatFromType(source->type().Latin1());
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 
     // 5. If urlRecord is failure, then end the synchronous section, and jump
     // down to the failed with elements step below.

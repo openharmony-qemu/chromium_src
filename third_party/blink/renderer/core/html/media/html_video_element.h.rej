@@ -21,36 +21,6 @@ diff a/third_party/blink/renderer/core/html/media/html_video_element.h b/third_p
    }
    void SetVideoFrameCallbackRequester(VideoFrameCallbackRequester* requester) {
      video_frame_callback_requester_ = requester;
-@@ -225,10 +253,29 @@ class CORE_EXPORT HTMLVideoElement final : public HTMLMediaElement,
-   void RequestEnterPictureInPicture() final;
-   void RequestMediaRemoting() final;
-   void RequestVisibility(
-       HTMLMediaElement::RequestVisibilityCallback request_visibility_cb) final;
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  void RequestEnterFullscreen() final;
-+  void RequestExitFullscreen() final;
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-+
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  void SetPlaybackRate(double playback_rate) final;
-+  void RequestDownloadUrl() final;
-+#endif  // ARKWEB_VIDEO_ASSISTANT
-+
-+#if BUILDFLAG(ARKWEB_PIP)
-+  void OnPictureInPictureStateChanged(
-+      uint32_t state, int32_t width, int32_t height) final;
-+  void PipDown(bool state) final;
-+  void RequestExitPictureInPicture() final;
-+  void NotifyPipResize() final;
-+  void PipRequestPlay() final;
-+#endif
-+
-   void DidMoveToNewDocument(Document& old_document) override;
- 
-   void UpdatePictureInPictureAvailability();
- 
-   void OnIntersectionChangedForLazyLoad(
 @@ -282,11 +329,33 @@ class CORE_EXPORT HTMLVideoElement final : public HTMLMediaElement,
    // Used to fulfill blink::Image requests (CreateImage(),
    // GetSourceImageForCanvas(), etc). Created on demand.

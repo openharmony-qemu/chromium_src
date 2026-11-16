@@ -537,6 +537,16 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kGlobalPrivacyControlAlwaysSample);
 
 BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kGMSCoreEmoji);
 
+#if BUILDFLAG(IS_OHOS)
+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kEnableOcrTextRecognition);
+BLINK_COMMON_EXPORT bool IsEnableOcrTextRecognition();
+#endif  // BUILDFLAG(IS_OHOS)
+
+#if BUILDFLAG(ARKWEB_OHOS_MEM_USAGE_REPORT)
+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kMemUsageReport);
+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE_PARAM(int, kMemUsageReportCount);
+#endif // ARKWEB_OHOS_MEM_USAGE_REPORT
+
 BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE_PARAM(
     std::string,
     kHTMLParserYieldEventNameForPause);
@@ -550,6 +560,11 @@ BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE_PARAM(size_t,
 // Allocator::FreeVectorBacking(). When disabled, the backing store is left to
 // be reclaimed by garbage collection.
 BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kHeapVectorPromptlyFree);
+
+#if BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE(kNotLoadIframe);
+BLINK_COMMON_EXPORT BASE_DECLARE_FEATURE_PARAM(int, kCrashesFrequencyPerUnitTime);
+#endif  // BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
 
 // If enabled, a fix for image loading prioritization based on visibility is
 // applied. See https://crbug.com/1369823.

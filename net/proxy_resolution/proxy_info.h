@@ -204,6 +204,12 @@ class NET_EXPORT ProxyInfo {
   // Whether the proxy result represent a proxy bypass.
   bool did_bypass_proxy_ = false;
 
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  bool used_fallback_proxy_ = false;
+  bool use_fallback_proxy_direct_ = false;
+  bool is_accelerate_proxy_ = false;
+#endif
+
   // How long it took to resolve the proxy.  Times are both null if proxy was
   // determined synchronously without running a PAC.
   base::TimeTicks proxy_resolve_start_time_;

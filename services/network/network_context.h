@@ -838,7 +838,26 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkContext
       const mojom::HostResolverHost& host,
       const net::NetworkAnonymizationKey& network_anonymization_key);
 
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  bool IsDestructing() const;
+#endif // BUILDFLAG(ARKWEB_LOGGER_REPORT)
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+  void LookupServerBasicAuthCredentials(
+      const GURL& url,
+      const net::NetworkAnonymizationKey& network_anonymization_key,
+      LookupServerBasicAuthCredentialsCallback callback) override;
+#endif // ARKWEB_MEDIA
+
+#if BUILDFLAG(ARKWEB_TEST)
+ public:
+#else
  private:
+#endif // ARKWEB_TEST
+#if BUILDFLAG(ARKWEB_CUSTOM_DNS) || BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  friend class ArkWebNetworkContextExt;
+#endif
+
   class NetworkContextHttpAuthPreferences : public net::HttpAuthPreferences {
    public:
     explicit NetworkContextHttpAuthPreferences(NetworkService* network_service);

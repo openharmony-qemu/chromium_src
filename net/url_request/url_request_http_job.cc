@@ -468,6 +468,32 @@ void URLRequestHttpJob::Start() {
 #if BUILDFLAG(ENABLE_REPORTING)
   request_info_.reporting_upload_depth = request_->reporting_upload_depth();
 #endif
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          ::switches::kEnableNwebEx) &&
+      request_->IsRetryingWithFallbackProxy()) {
+    request_info_.retry_with_fallback_proxy = true;
+    did_use_fallback_proxy_ = true;
+    LOG(DEBUG) << "This request will use fallback proxy, url "
+               << url::LogUtils::ConvertUrlWithMask(request_->url().spec());
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  should_set_original_code_ = true;
+#endif
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          switches::kEnableLoggerReport)) {
+    request_info_.usage_scenario_ = request_->usage_scenario();
+  }
+#endif
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  request_info_.allow_preload_record = request_->allow_preload_record();
+  request_info_.main_url = request_->main_url();
+#endif
   request_info_.is_shared_resource = request_->is_shared_resource();
   request_info_.target_network = request_->target_network();
 

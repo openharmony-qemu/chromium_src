@@ -141,9 +141,19 @@ class NET_EXPORT_PRIVATE SSLConnectJob : public ConnectJob,
   scoped_refptr<SSLCertRequestInfo> GetCertRequestInfo() override;
   std::optional<ResolutionDetails> GetResolutionDetails() const override;
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ResolveInfo GetResolveInfo() const override;
+  ConnectionAttempts GetExtraConnectionAttempts() const override;
+  bool SecureDnsFallbackResolved() const override;
+#endif
+
   // Returns the timeout for the SSL handshake. This is the same for all
   // connections regardless of whether or not there is a proxy in use.
   static base::TimeDelta HandshakeTimeoutForTesting();
+
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  void SetConnectTimeout(int timeout_override) override;
+#endif
 
  private:
   enum State {

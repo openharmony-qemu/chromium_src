@@ -140,7 +140,19 @@ class NET_EXPORT_PRIVATE HostResolverDnsTask final {
     }
   }
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  bool secure_fallback() { return secure_fallback_; }
+  bool need_to_sniff_ip_result() { return need_to_sniff_ip_result_; }
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+
   bool https_disabled() const { return https_disabled_; }
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  void MaybeModifyInsecureDnsTaskResolveResults(
+      const std::string& host,
+      Results& transaction_results,
+      std::vector<IPEndPoint>& truncation_results);
+#endif
 
   void StartNextTransaction();
 

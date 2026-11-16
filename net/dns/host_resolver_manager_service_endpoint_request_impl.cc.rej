@@ -33,24 +33,6 @@ diff a/net/dns/host_resolver_manager_service_endpoint_request_impl.cc b/net/dns/
    MaybeClearStaleResults();
  
    const bool is_secure_network_error =
-@@ -343,11 +375,16 @@ int HostResolverManager::ServiceEndpointRequestImpl::DoResolveLocally() {
-   }
- 
-   HostCache::Entry results = manager_->ResolveLocally(
-       only_ipv6_reachable, *job_key_, ip_address, cache_usage,
-       parameters_.secure_dns_policy, parameters_.source, net_log_, host_cache(),
--      &tasks_, &stale_info_);
-+      &tasks_, &stale_info_
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+      ,
-+      dns_status, resolve_info_, secure_dns_fallback_resolved_
-+#endif
-+  );
-   bool is_stale = results.error() == OK && stale_info_.has_value() &&
-                   stale_info_->is_stale();
- 
-   if (is_stale && stale_allowed_while_refreshing) {
-     // When a stale result is found, ResolveLocally() returns the stale result
 @@ -363,21 +400,33 @@ int HostResolverManager::ServiceEndpointRequestImpl::DoResolveLocally() {
      std::optional<HostCache::EntryStaleness> maybe_fresh_info;
      HostCache::Entry maybe_non_stale_results = manager_->ResolveLocally(

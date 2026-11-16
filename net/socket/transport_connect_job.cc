@@ -420,6 +420,13 @@ int TransportConnectJob::DoResolveHostCallbackComplete() {
 int TransportConnectJob::DoTransportConnect() {
   next_state_ = STATE_TRANSPORT_CONNECT_COMPLETE;
 
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+  multi_connect_ip_addresses_.clear();
+  multi_connect_fallback_ip_addresses_.clear();
+  std::vector<IPEndPoint> ipv4_addresses_limit, ipv6_addresses_limit;
+  int ip_addresses_count = 0;
+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+
   const HostResolverEndpointResult& endpoint =
       GetEndpointResultForCurrentSubJobs();
   std::vector<IPEndPoint> ipv4_addresses, ipv6_addresses;
@@ -427,10 +434,16 @@ int TransportConnectJob::DoTransportConnect() {
     switch (ip_endpoint.GetFamily()) {
       case ADDRESS_FAMILY_IPV4:
         ipv4_addresses.push_back(ip_endpoint);
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+        AsArkWebTransportConnectJobExt()->AddIpv4AddressLimit(ip_addresses_count, ipv4_addresses_limit, ip_endpoint);
+#endif
         break;
 
       case ADDRESS_FAMILY_IPV6:
         ipv6_addresses.push_back(ip_endpoint);
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+        AsArkWebTransportConnectJobExt()->AddIpv6AddressLimit(ip_addresses_count, ipv6_addresses_limit, ip_endpoint);
+#endif
         break;
 
       default:
@@ -440,13 +453,23 @@ int TransportConnectJob::DoTransportConnect() {
   }
 
   if (!ipv4_addresses.empty()) {
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+    multi_connect_ip_addresses_ = ipv4_addresses_limit;
+    multi_connect_fallback_ip_addresses_ = std::move(ipv4_addresses_limit);
+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
     ipv4_job_ = std::make_unique<TransportConnectSubJob>(
         std::move(ipv4_addresses), this, SUB_JOB_IPV4);
   }
 
   if (!ipv6_addresses.empty()) {
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+    multi_connect_ip_addresses_ = std::move(ipv6_addresses_limit);
+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
     ipv6_job_ = std::make_unique<TransportConnectSubJob>(
         std::move(ipv6_addresses), this, SUB_JOB_IPV6);
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    ipv6_job_->SetFromPreload(IsFromPreload());
+#endif
     int result = ipv6_job_->Start();
     if (result != ERR_IO_PENDING)
       return HandleSubJobComplete(result, ipv6_job_.get());

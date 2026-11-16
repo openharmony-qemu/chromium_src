@@ -381,7 +381,12 @@ int HostResolverManager::ServiceEndpointRequestImpl::DoResolveLocally() {
   HostCache::Entry results = manager_->ResolveLocally(
       only_ipv6_reachable, *job_key_, ip_address, cache_usage,
       parameters_.secure_dns_policy, parameters_.source, net_log_, host_cache(),
-      &tasks_, &stale_info_);
+      &tasks_, &stale_info_
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+      ,
+      dns_status, resolve_info_, secure_dns_fallback_resolved_
+#endif
+  );
   bool is_stale = stale_info_.has_value() && stale_info_->is_stale();
 
   if (is_stale && stale_allowed_while_refreshing) {

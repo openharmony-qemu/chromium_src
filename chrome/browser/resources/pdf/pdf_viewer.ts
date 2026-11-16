@@ -41,6 +41,7 @@ import type {Attachment, DocumentMetadata, Point} from './constants.js';
 import type {ExtendedKeyEvent} from './constants.js';
 import {AnnotationMode} from './constants.js';
 // </if>
+import {ScreenWidth} from './constants.js';
 import {FittingType, FormFieldFocusType} from './constants.js';
 // <if expr="enable_pdf_save_to_drive">
 import {SaveToDriveBubbleRequestType, SaveToDriveState} from './constants.js';

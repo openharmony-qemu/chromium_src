@@ -456,6 +456,7 @@ void ZoomModeToZoomSettings(zoom::ZoomController::ZoomMode zoom_mode,
   }
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseAction TabsGetFunction::Run() {
   std::optional<tabs::Get::Params> params = tabs::Get::Params::Create(args());
   EXTENSION_FUNCTION_VALIDATE(params);
@@ -530,6 +531,7 @@ ExtensionFunction::ResponseAction TabsGetSelectedFunction::Run() {
           tab->GetContents(), extension(), source_context_type(), browser,
           tab_list->GetActiveIndex()))));
 }
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 
 ExtensionFunction::ResponseAction TabsGetAllInWindowFunction::Run() {
   std::optional<tabs::GetAllInWindow::Params> params =
@@ -1175,6 +1177,7 @@ void TabsCreateFunction::OpenTabInBrowser(BrowserWindowInterface& browser,
   Respond(NoArguments());
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseAction TabsDuplicateFunction::Run() {
   std::optional<tabs::Duplicate::Params> params =
       tabs::Duplicate::Params::Create(args());
@@ -1259,6 +1262,7 @@ ExtensionFunction::ResponseAction TabsDuplicateFunction::Run() {
           new_contents, scrub_tab_behavior, extension(), new_tab_list,
           new_tab_index))));
 }
+#endif // !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 
 ExtensionFunction::ResponseAction TabsHighlightFunction::Run() {
   std::optional<tabs::Highlight::Params> params =

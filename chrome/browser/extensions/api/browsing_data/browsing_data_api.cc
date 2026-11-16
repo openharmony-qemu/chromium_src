@@ -110,6 +110,7 @@ bool IsRemovalPermitted(uint64_t removal_mask, PrefService* prefs) {
 
 }  // namespace
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 bool BrowsingDataSettingsFunction::isDataTypeSelected(
     BrowsingDataType data_type) {
   if (data_type == BrowsingDataType::PASSWORDS) {

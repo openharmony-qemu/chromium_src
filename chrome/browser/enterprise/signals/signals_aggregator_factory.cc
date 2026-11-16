@@ -197,6 +197,7 @@ SignalsAggregatorFactory::BuildServiceInstanceForBrowserContext(
   collectors.push_back(
       std::make_unique<device_signals::AndroidSignalsCollector>(
           browser_policy_manager));
+#elif BUILDFLAG(IS_ARKWEB)
 #else
   collectors.push_back(
       std::make_unique<device_signals::DesktopOsSignalsCollector>(

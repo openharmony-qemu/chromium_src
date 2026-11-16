@@ -1179,18 +1179,17 @@ void WebMediaPlayerImpl::DoSeek(base::TimeDelta time, bool time_updated) {
   //   3) For MSE.
   //      Because the buffers may have changed between seeks, MSE seeks are
   //      never elided.
-  const bool seeking_to_same_paused_time = paused_ &&
-#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
-      !AsWebMediaPlayerImplExt()->IsDmaBufferRecycleEnabled() &&
-#endif
-#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT) || BUILDFLAG(ARKWEB_FULLSCREEN_VIDEO_OVERLAY)
-      paused_time_ == time &&
-      (!client_->IsVideoAssistantEnabled() &&
-       !client_->IsFullscreenVideoOverlayEnabled())
+#if BUILDFLAG(IS_ARKWEB)
+  // Seek elision exemption list. Single source of truth:
+  // WebMediaPlayerImplExt::ShouldBypassSeekElision() (dma-buffer recycle,
+  // video assistant / fullscreen video overlay / PiP sessions).
+  const bool bypass_seek_elision =
+      AsWebMediaPlayerImplExt()->ShouldBypassSeekElision();
+  const bool seeking_to_same_paused_time =
+      paused_ && paused_time_ == time && !bypass_seek_elision;
 #else
-      paused_time_ == time
-#endif // ARKWEB_VIDEO_ASSISTANT || ARKWEB_FULLSCREEN_VIDEO_OVERLAY
-      ;
+  const bool seeking_to_same_paused_time = paused_ && paused_time_ == time;
+#endif
   if ((seeking_to_same_paused_time || seeking_for_zero_duration_loop) &&
       pipeline_controller_->IsStable() &&
       GetDemuxerType() != media::DemuxerType::kChunkDemuxer) {

@@ -719,6 +719,16 @@ ChromeDownloadManagerDelegate::ChromeDownloadManagerDelegate(Profile* profile)
   cef_delegate_ =
       cef::DownloadManagerDelegate::Create(profile_->GetDownloadManager());
 #endif
+
+#if BUILDFLAG(IS_OHOS)
+  // The default path obtained without kDownloadDefault Directory is'/'and does
+  // not have read and write permissions
+  if (download_prefs_->DownloadPath().value() == "/") {
+    base::FilePath path;
+    base::PathService::Get(chrome::DIR_DEFAULT_DOWNLOADS, &path);
+    download_prefs_->SetDownloadPath(path);
+  }
+#endif
 }
 
 ChromeDownloadManagerDelegate::~ChromeDownloadManagerDelegate() {

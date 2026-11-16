@@ -1588,6 +1588,14 @@ void ChromeBrowserMainExtraPartsProfiles::
 
   WebDataServiceFactory::GetInstance();
   webrtc_event_logging::WebRtcEventLogManagerKeyedServiceFactory::GetInstance();
+
+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+  OhHostContentSettingsObserverFactory::GetInstance();
+#endif
+
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+  ohos_predictors::LoadingPredictorFactory::GetInstance();
+#endif
 }
 
 void ChromeBrowserMainExtraPartsProfiles::PreProfileInit() {

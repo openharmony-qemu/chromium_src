@@ -898,6 +898,9 @@ void ChromeContentBrowserClientExtensionsPart::
     GetAdditionalAllowedSchemesForFileSystem(
         std::vector<std::string>* additional_allowed_schemes) {
   additional_allowed_schemes->push_back(kExtensionScheme);
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  additional_allowed_schemes->push_back(kArkwebExtensionScheme);
+#endif
 }
 
 void ChromeContentBrowserClientExtensionsPart::GetURLRequestAutoMountHandlers(

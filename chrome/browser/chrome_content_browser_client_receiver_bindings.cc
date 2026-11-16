@@ -153,6 +153,20 @@
 #include "chrome/browser/ui/search/search_tab_helper.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_PRINT)
+#include "cef/ohos_cef_ext/libcef/browser/printing/ohos_print_manager.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+#include "components/subresource_filter/content/browser/content_subresource_filter_throttle_manager.h"
+#include "libcef/browser/subresource_filter/adblock_content_subresource_filter_web_contents_helper_factory.h"
+#include "arkweb/chromium_ext/components/subresource_filter/content/browser/arkweb_content_subresource_filter_throttle_manager_ext.h"
+#endif  // ARKWEB_ADBLOCK
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+#include "arkweb/chromium_ext/content/browser/media/ohos/ohos_video_experience_reporter.h"
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
 namespace {
 
 #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)

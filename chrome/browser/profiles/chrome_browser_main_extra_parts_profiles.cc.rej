@@ -24,22 +24,3 @@ diff a/chrome/browser/profiles/chrome_browser_main_extra_parts_profiles.cc b/chr
  #if BUILDFLAG(IS_CHROMEOS)
    if (ash::features::IsFloatingSsoAllowed()) {
      ash::floating_sso::FloatingSsoServiceFactory::GetInstance();
-@@ -1450,10 +1463,18 @@ void ChromeBrowserMainExtraPartsProfiles::
-     webapk::WebApkSyncServiceFactory::GetInstance();
-   }
- #endif
-   WebDataServiceFactory::GetInstance();
-   webrtc_event_logging::WebRtcEventLogManagerKeyedServiceFactory::GetInstance();
-+
-+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
-+  OhHostContentSettingsObserverFactory::GetInstance();
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
-+  ohos_predictors::LoadingPredictorFactory::GetInstance();
-+#endif
- }
- 
- void ChromeBrowserMainExtraPartsProfiles::PreProfileInit() {
-   EnsureBrowserContextKeyedServiceFactoriesBuilt();
- }

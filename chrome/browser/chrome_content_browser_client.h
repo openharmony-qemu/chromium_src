@@ -56,6 +56,12 @@
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/public/mojom/on_device_translation/translation_manager.mojom-forward.h"
 #include "third_party/blink/public/mojom/worker/shared_worker_info.mojom.h"
+
+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+#include "chrome/common/renderer_configuration.mojom.h"
+#include "mojo/public/cpp/bindings/associated_remote.h"
+#endif
+
 #include "ui/base/clipboard/clipboard_metadata.h"
 
 class ChromeContentBrowserClientParts;

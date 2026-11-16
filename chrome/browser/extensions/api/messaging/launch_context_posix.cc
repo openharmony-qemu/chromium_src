@@ -20,6 +20,10 @@
 #include "chrome/common/chrome_paths.h"
 #include "net/base/file_stream.h"
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "arkweb/ohos_nweb/src/cef_delegate/nweb_extension_connect_native.h"
+#endif
+
 namespace extensions {
 
 namespace {

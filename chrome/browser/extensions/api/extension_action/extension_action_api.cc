@@ -378,6 +378,17 @@ ExtensionActionSetTitleFunction::RunExtensionAction() {
                                title->length());
   extension_action_->SetTitle(tab_id_, *title);
   NotifyChange();
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  NWebExtensionActionSetTitleDetails details;
+  if (tab_id_ != ExtensionAction::kDefaultTabId) {
+    details.tabId = tab_id_;
+  }
+  details.title = *title;
+  OHOS::NWeb::NWebExtensionActionCefDelegate::GetInstance()->OnSetTitle(
+      extension()->id(), details,
+      OHOS::NWeb::GetExtensionContextType(browser_context()),
+      include_incognito_information());
+#endif
   return RespondNow(NoArguments());
 }
 

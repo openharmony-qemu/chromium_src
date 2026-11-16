@@ -318,7 +318,11 @@ ChromeUpdateClientConfig::GetUnzipperFactory() {
   CHECK_CURRENTLY_ON(content::BrowserThread::UI, base::NotFatalUntil::M161);
   if (!unzip_factory_) {
     unzip_factory_ = base::MakeRefCounted<update_client::UnzipChromiumFactory>(
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+        base::BindRepeating(&unzip::LaunchInProcessUnzipper));
+#else
         base::BindRepeating(&unzip::LaunchUnzipper));
+#endif
   }
   return unzip_factory_;
 }

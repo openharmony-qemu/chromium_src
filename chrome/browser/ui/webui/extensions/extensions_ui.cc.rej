@@ -1,16 +1,4 @@
 diff a/chrome/browser/ui/webui/extensions/extensions_ui.cc b/chrome/browser/ui/webui/extensions/extensions_ui.cc	(rejected hunks)
-@@ -6,10 +6,11 @@
- 
- #include <memory>
- #include <string>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/command_line.h"
- #include "base/functional/bind.h"
- #include "base/metrics/field_trial_params.h"
- #include "base/metrics/histogram_macros.h"
- #include "base/strings/string_util.h"
 @@ -108,51 +117,90 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
        {"search", IDS_EXTENSIONS_SEARCH},
        {"clearSearch", IDS_CLEAR_SEARCH},
@@ -169,19 +157,3 @@ diff a/chrome/browser/ui/webui/extensions/extensions_ui.cc b/chrome/browser/ui/w
         IDS_EXTENSIONS_ITEM_SOURCE_INSTALLED_BY_DEFAULT},
        {"itemSourcePolicy", IDS_EXTENSIONS_ITEM_SOURCE_POLICY},
        {"itemSourceSideloaded", IDS_EXTENSIONS_ITEM_SOURCE_SIDELOADED},
-@@ -543,10 +671,15 @@ ExtensionsUI::ExtensionsUI(content::WebUI* web_ui) : WebUIController(web_ui) {
-   // Need to allow <object> elements so that the <extensionoptions> browser
-   // plugin can be loaded within chrome://extensions.
-   source->OverrideContentSecurityPolicy(
-       network::mojom::CSPDirectiveName::ObjectSrc, "object-src 'self';");
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  // TODO: If chrome:// -> arkweb:// replaced completely, remove it
-+  ArkWebExtensionsWebUIOverrideContentSecurityPolicies(source);
-+#endif
-+
-   content::URLDataSource::Add(
-       profile, std::make_unique<FaviconSource>(
-                    profile, chrome::FaviconUrlFormat::kFavicon2));
- 
-   // Add a handler to provide pluralized strings.

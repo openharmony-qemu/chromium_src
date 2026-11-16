@@ -193,7 +193,11 @@ constexpr char kFakeData[] = R"({
 })";
 
 const char kBaseFileIconUrl[] =
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    "https://***/";
+#else
     "https://drive-thirdparty.googleusercontent.com/32/type/";
+#endif
 }  // namespace
 
 DriveService::~DriveService() = default;

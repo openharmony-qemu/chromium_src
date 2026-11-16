@@ -90,21 +90,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
  using blink::mojom::EffectiveConnectionType;
  using blink::web_pref::WebPreferences;
  using content::BrowserThread;
-@@ -752,10 +777,14 @@ using plugins::ChromeContentBrowserClientPluginsPart;
- 
- #if !BUILDFLAG(IS_ANDROID)
- using web_apps::ChromeContentBrowserClientIsolatedWebAppsPart;
- #endif
- 
-+#if BUILDFLAG(ARKWEB_READER_MODE)
-+#include "components/dom_distiller/content/browser/distillability_driver.h"
-+#endif
-+
- namespace {
- 
- const char kAIManagerUserDataKey[] = "ai_manager";
- 
- #if BUILDFLAG(IS_MAC)
 @@ -989,19 +1025,21 @@ GetRendererConfiguration(content::RenderProcessHost* render_process_host) {
    channel->GetRemoteAssociatedInterface(&renderer_configuration);
    return renderer_configuration;
@@ -270,44 +255,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
    auto* delegate = TabAndroid::FromWebContents(web_contents)
                         ? static_cast<android::TabWebContentsDelegateAndroid*>(
                               web_contents->GetDelegate())
-@@ -4940,25 +5059,37 @@ std::string ChromeContentBrowserClient::GetDefaultDownloadName() {
-   return l10n_util::GetStringUTF8(IDS_DEFAULT_DOWNLOAD_FILENAME);
- }
- 
- base::FilePath ChromeContentBrowserClient::GetShaderDiskCacheDirectory() {
-   base::FilePath user_data_dir;
-+#if BUILDFLAG(ARKWEB_CACHE)
-+  base::PathService::Get(base::DIR_CACHE, &user_data_dir);
-+#else
-   base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir);
-+#endif
-   DCHECK(!user_data_dir.empty());
-   return user_data_dir.Append(FILE_PATH_LITERAL("ShaderCache"));
- }
- 
- base::FilePath ChromeContentBrowserClient::GetGrShaderDiskCacheDirectory() {
-   base::FilePath user_data_dir;
-+#if BUILDFLAG(ARKWEB_CACHE)
-+  base::PathService::Get(base::DIR_CACHE, &user_data_dir);
-+#else
-   base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir);
-+#endif
-   DCHECK(!user_data_dir.empty());
-   return user_data_dir.Append(FILE_PATH_LITERAL("GrShaderCache"));
- }
- 
- base::FilePath ChromeContentBrowserClient::GetGraphiteDawnDiskCacheDirectory() {
-   base::FilePath user_data_dir;
-+#if BUILDFLAG(ARKWEB_CACHE)
-+  base::PathService::Get(base::DIR_CACHE, &user_data_dir);
-+#else
-   base::PathService::Get(chrome::DIR_USER_DATA, &user_data_dir);
-+#endif
-   return user_data_dir.Append(FILE_PATH_LITERAL("GraphiteDawnCache"));
- }
- 
- base::FilePath ChromeContentBrowserClient::GetGPUPersistentCacheDirectory() {
-   base::FilePath user_data_dir;
 @@ -5399,10 +5535,14 @@ void ChromeContentBrowserClient::RemovePresentationObserver(
  }
  
@@ -565,25 +512,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
  base::ScopedClosureRunner
  ChromeContentBrowserClient::MaybeGetScopedPictureInPictureTucker(
      content::WebContents* web_contents) {
-@@ -7264,14 +7540,18 @@ void ChromeContentBrowserClient::OnNetworkServiceDataUseUpdate(
-       base::ByteCount(sent_bytes));
- }
- 
- base::FilePath
- ChromeContentBrowserClient::GetSandboxedStorageServiceDataDirectory() {
-+#if BUILDFLAG(IS_ARKWEB)
-+  return base::FilePath();
-+#else
-   if (!g_browser_process || !g_browser_process->profile_manager()) {
-     return base::FilePath();
-   }
-   return g_browser_process->profile_manager()->user_data_dir();
-+#endif
- }
- 
- bool ChromeContentBrowserClient::ShouldSandboxAudioService() {
-   return IsAudioServiceSandboxEnabled();
- }
 @@ -7606,11 +7893,15 @@ bool ChromeContentBrowserClient::IsClipboardPasteAllowed(
    Profile* profile = Profile::FromBrowserContext(browser_context);
    DCHECK(profile);
@@ -600,24 +528,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
          extensions::ProcessMap::Get(profile), registry, url,
          render_frame_host->GetProcess()->GetDeprecatedID(),
          APIPermissionID::kClipboardRead);
-   }
-@@ -7736,10 +8035,17 @@ void ChromeContentBrowserClient::
- 
- content::ContentBrowserClient::PrivateNetworkRequestPolicyOverride
- ChromeContentBrowserClient::ShouldOverridePrivateNetworkRequestPolicy(
-     content::BrowserContext* browser_context,
-     const url::Origin& origin) {
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  if (net_service::NetHelpers::ShouldAllowInsecurePrivateNetworkRequests()) {
-+    return content::ContentBrowserClient::
-+          PrivateNetworkRequestPolicyOverride::kForceAllow;
-+  }
-+#endif
-+
- #if BUILDFLAG(IS_ANDROID)
-   if (base::android::device_info::is_automotive()) {
-     return content::ContentBrowserClient::PrivateNetworkRequestPolicyOverride::
-         kBlockInsteadOfWarn;
    }
 @@ -8386,11 +8715,15 @@ std::string ChromeContentBrowserClient::GetChildProcessSuffix(int child_flags) {
  #endif  // BUILDFLAG(IS_MAC)

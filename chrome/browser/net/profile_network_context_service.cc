@@ -134,6 +134,10 @@
 #include "net/ssl/client_cert_store_mac.h"
 #endif  // BUILDFLAG(IS_MAC)
 
+#if BUILDFLAG(IS_OHOS)
+#include "net/ssl/client_cert_store_ohos.h"
+#endif  // BUILDFLAG(IS_OHOS)
+
 #if BUILDFLAG(IS_ANDROID)
 #include "net/ssl/client_cert_store_empty.h"
 #endif  // BUILDFLAG(IS_ANDROID)

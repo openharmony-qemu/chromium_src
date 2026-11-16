@@ -189,8 +189,16 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
       // problem, use a simple placeholder for now.
       {"itemInspectViewsExtra", IDS_EXTENSIONS_ITEM_INSPECT_VIEWS_EXTRA},
       {"noActiveViews", IDS_EXTENSIONS_ITEM_NO_ACTIVE_VIEWS},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"itemAllowIncognito", IDS_EXTENSIONS_ITEM_ALLOW_INCOGNITO_V2},
+#else
       {"itemAllowIncognito", IDS_EXTENSIONS_ITEM_ALLOW_INCOGNITO},
+#endif
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"itemAllowUserScripts", IDS_EXTENSIONS_ITEM_ALLOW_USER_SCRIPTS_V2},
+#else
       {"itemAllowUserScripts", IDS_EXTENSIONS_ITEM_ALLOW_USER_SCRIPTS},
+#endif
       {"itemDescriptionLabel", IDS_EXTENSIONS_ITEM_DESCRIPTION},
       {"itemDependencies", IDS_EXTENSIONS_ITEM_DEPENDENCIES},
       {"itemDependentEntry", IDS_EXTENSIONS_DEPENDENT_ENTRY},

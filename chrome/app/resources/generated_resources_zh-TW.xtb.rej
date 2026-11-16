@@ -367,19 +367,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="404493185430269859">預設搜尋引擎</translation>
  <translation id="4044964245574571633">使用 Microsoft OneDrive 儲存空間</translation>
  <translation id="4045196801416070837">裝置音效</translation>
-@@ -4548,11 +4565,11 @@
- <translation id="4065931125325392744">系統可能會在近期內停止支援這項擴充功能</translation>
- <translation id="4066207411788646768">如要查看網路中的可用印表機，請檢查你的連線狀態</translation>
- <translation id="4067839975993712852">將目前的分頁標示為已讀取</translation>
- <translation id="4068776064906523561">已儲存的指紋</translation>
- <translation id="4070132839822635162">不登入</translation>
--<translation id="407173827865827707">點按時</translation>
-+<translation id="407173827865827707">輕觸時</translation>
- <translation id="4072805772816336153">請稍後再試</translation>
- <translation id="4074164314564067597">鍵盤</translation>
- <translation id="407520071244661467">縮放比例</translation>
- <translation id="4077623680826964850">啟動或重新連線至 VM 時逾時。</translation>
- <translation id="4077917118009885966">已封鎖這個網站的廣告</translation>
 @@ -4595,11 +4612,11 @@
  <translation id="4102906002417106771">重新啟動以執行 Powerwash</translation>
  <translation id="4103644672850109428">螢幕閱讀器、放大</translation>
@@ -888,17 +875,3 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="8813698869395535039">無法登入 <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">要求家長核准安裝「<ph name="EXTENSION_NAME" />」</translation>
  <translation id="8813937837706331325">節省量：中</translation>
-@@ -11772,11 +11809,12 @@
- <translation id="9061521313218438086">如果 Chrome 發現你的密碼曾在公開資料侵害事件中外洩，Google 密碼管理工具可能會在你登入時建議變更密碼。</translation>
- <translation id="9061694916020926968">需要登入 Google 帳戶才能使用 Steam for Chromebook (Beta 版)。請登入帳戶，然後再試一次。</translation>
- <translation id="9062468308252555888">14 倍</translation>
- <translation id="9063208415146866933">第 <ph name="ERROR_LINE_START" /> 至第 <ph name="ERROR_LINE_END" /> 行有錯誤</translation>
- <translation id="9064275926664971810">啟用自動填入功能，輕鬆一按即可填妥表單</translation>
--<translation id="9065203028668620118">編輯</translation>
-+<translation id="9064735624474258556">此擴充程式無法讀取和變更網站資訊，也無法在背景執行</translation>
-+<translation id="9065203028668620118">修改</translation>
- <translation id="9066394310994446814">這是根據你使用 Google 服務的活動記錄而顯示的項目。你可以前往 <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> 查看或刪除自己的資料，也可以變更設定。
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         如要瞭解 Google 會收集哪些資料，以及收集這些資料的原因，請前往 <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />。</translation>
- <translation id="9066782832737749352">文字轉語音</translation>

@@ -37,18 +37,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">Avanzado</translation>
  <translation id="1974159333077206889">Mismo audio para todos los altavoces</translation>
  <translation id="1975841812214822307">Quitar...</translation>
-@@ -1654,10 +1657,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="2106439768713835453">Compartir también el audio de la aplicación</translation>
- <translation id="2107359546799360577">Las optimizaciones de JavaScript están inhabilitadas.</translation>
- <translation id="2108204112555497972">Comprobadas hace <ph name="NUM_DAYS_HOURS_MINUTES" /></translation>
- <translation id="2108349519800154983">{COUNT,plural, =1{Número de teléfono}other{# números de teléfono}}</translation>
- <translation id="2109384632594340939">imagen de perfil</translation>
-+<translation id="2101982145804934852">Permitir que esta extensión lea y modifique tus datos en los sitios web que visites:</translation>
- <translation id="2110941575868943054">Con permiso para buscar dispositivos Bluetooth</translation>
- <translation id="211144231511833662">Borrar tipos</translation>
- <translation id="2111670510994270194">Nueva pestaña a la derecha</translation>
- <translation id="2111778868023567359">No volverás a ver grupos de pestañas en esta página</translation>
- <translation id="2112554630428445878">Te damos la bienvenida, <ph name="USERNAME" /></translation>
 @@ -1792,11 +1796,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="2204020417499639567">Correo electrónico rellenado.</translation>
  <translation id="2204034823255629767">Leer y modificar todo lo que escribas</translation>

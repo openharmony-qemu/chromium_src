@@ -6815,6 +6815,9 @@ NavigationRequest* RenderFrameHostImpl::GetSameDocumentNavigationRequest(
 
 void RenderFrameHostImpl::ResetOwnedNavigationRequests(
     NavigationDiscardReason reason) {
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  OnResetOwnedNavigationRequests(reason);
+#endif
   if (lifecycle_state_ == LifecycleStateImpl::kPendingCommit) {
     // Pending commit RenderFrameHosts should never have same document
     // navigation requests yet, as they do not have a real document committed

@@ -139,6 +139,8 @@ class CONTENT_EXPORT VideoCaptureHost
                      const GlobalRenderFrameHostId& render_frame_host_id,
                      VideoCaptureManager::DoneCB done_cb);
 
+  raw_ptr<VideoCaptureHostUtils> implUtils = nullptr;
+
   class RenderFrameHostDelegateImpl;
   std::unique_ptr<RenderFrameHostDelegate> render_frame_host_delegate_;
   uint32_t number_of_active_streams_ = 0;

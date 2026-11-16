@@ -155,12 +155,15 @@ ChildProcess::ChildProcess(base::ThreadType io_thread_type,
 
   CHECK(io_thread_->StartWithOptions(std::move(thread_options)));
   io_thread_runner_ = io_thread_->task_runner();
+  implUtils = new ChildProcessUtils(this);
 }
 
 ChildProcess::ChildProcess(
     scoped_refptr<base::SingleThreadTaskRunner> io_thread_runner)
     : resetter_(&child_process, this, nullptr),
-      io_thread_runner_(std::move(io_thread_runner)) {}
+      io_thread_runner_(std::move(io_thread_runner)) {
+  implUtils = new ChildProcessUtils(this);
+}
 
 ChildProcess::~ChildProcess() {
   DCHECK_EQ(child_process, this);

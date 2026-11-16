@@ -1,28 +1,4 @@
 diff a/components/viz/service/display_embedder/skia_output_surface_impl_on_gpu.cc b/components/viz/service/display_embedder/skia_output_surface_impl_on_gpu.cc	(rejected hunks)
-@@ -463,10 +492,23 @@ void SkiaOutputSurfaceImplOnGpu::FinishPaintCurrentFrame(
-     std::unique_ptr<skgpu::graphite::Recording> graphite_recording,
-     std::vector<raw_ptr<ImageContextImpl, VectorExperimental>> image_contexts,
-     std::vector<gpu::SyncToken> sync_tokens,
-     base::OnceClosure on_finished,
-     base::OnceCallback<void(gfx::GpuFenceHandle)> return_release_fence_cb) {
-+#if BUILDFLAG(ARKWEB_DFX_DUMP)
-+  uint64_t stackId = output_device_ ? output_device_->GetAsyncStackId() : 0;
-+  std::optional<base::ScopedClosureRunner> dfx_pop_submitter_stack_id;
-+  if (stackId) {
-+    LOG(DEBUG) << "SkiaOutputSurfaceImplOnGpu::FinishPaintCurrentFrame::GetAsyncStackId: " << stackId;
-+    OHOS::NWeb::OhosAdapterHelper::GetInstance().GetHiViewDfxAdapterInstance().DfxSetSubmitterStackId(stackId);
-+    dfx_pop_submitter_stack_id.emplace(base::BindOnce(
-+        [](uint64_t id) {
-+          OHOS::NWeb::OhosAdapterHelper::GetInstance().GetHiViewDfxAdapterInstance().DfxPopSubmitterStackId(id);
-+        },
-+        stackId));
-+  }
-+#endif
-   TRACE_EVENT0("viz", "SkiaOutputSurfaceImplOnGpu::FinishPaintCurrentFrame");
-   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
-   DCHECK(!scoped_output_device_paint_);
- 
-   if (context_is_lost_) {
 @@ -2626,13 +2714,44 @@ void SkiaOutputSurfaceImplOnGpu::EnsureBackbuffer() {
  void SkiaOutputSurfaceImplOnGpu::DiscardBackbuffer() {
    // We call GLSurface::SetBackbuffferAllocation in Ensure/Discard backbuffer,

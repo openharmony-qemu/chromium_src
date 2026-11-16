@@ -1,23 +1,4 @@
 diff a/components/viz/service/display/display_unittest.cc b/components/viz/service/display/display_unittest.cc	(rejected hunks)
-@@ -136,10 +143,18 @@ class StubDisplayClient : public DisplayClient {
-       const gfx::CALayerParams& ca_layer_params) override {}
-   void DisplayDidCompleteSwapWithSize(const gfx::Size& pixel_size) override {}
-   void DisplayAddChildWindowToBrowser(
-       gpu::SurfaceHandle child_window) override {}
-   void SetWideColorEnabled(bool enabled) override {}
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
-+  void RestoreRenderFit(const FrameSinkId& frame_sink_id) override {}
-+  void ModifyRenderFit(int32_t fitType, const FrameSinkId& frame_sink_id) override {}
-+#endif // ARKWEB_UNITTESTS
-+
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+  void DisplayDidRealSwapBuffer() override {}
-+#endif
- };
- 
- void CopyCallback(bool* called,
-                   base::OnceClosure finished,
-                   std::unique_ptr<CopyOutputResult> result) {
 @@ -2332,6 +2347,136 @@ TEST_F(UnsupportedRendererDelegatedInkTest,
    mojo::Remote<gfx::mojom::DelegatedInkPointRenderer> ink_renderer_remote;
    display_->InitDelegatedInkPointRendererReceiver(

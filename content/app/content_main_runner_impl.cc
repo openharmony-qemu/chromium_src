@@ -1458,6 +1458,24 @@ int ContentMainRunnerImpl::RunBrowser(MainFunctionParams main_params,
   return RunBrowserProcessMain(std::move(main_params), delegate_);
 }
 
+#if BUILDFLAG(IS_ARKWEB)
+bool ContentMainRunnerImpl::RunRenderRemoteProxy(
+    const base::CommandLine& command_line) {
+  std::string process_type =
+      command_line.GetSwitchValueASCII(switches::kProcessType);
+  if (process_type != switches::kRendererProcess &&
+      process_type != switches::kGpuProcess) {
+    return true;
+  }
+  RenderRemoteProxy::CreateAndRegist(command_line, process_type);
+  bool is_gpu = (process_type == switches::kGpuProcess);
+  if (is_gpu || !RenderRemoteProxy::IsFdsChannelReady()) {
+    return RenderRemoteProxy::WaitForBrowserFd(is_gpu);
+  }
+  return true;
+}
+#endif
+
 void ContentMainRunnerImpl::Shutdown() {
   DCHECK(is_initialized_);
   DCHECK(!is_shutdown_);

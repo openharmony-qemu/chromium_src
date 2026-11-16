@@ -130,7 +130,9 @@ class JsCommunicationHost::JsToBrowserMessagingList
 };
 
 JsCommunicationHost::JsCommunicationHost(content::WebContents* web_contents)
-    : content::WebContentsObserver(web_contents) {}
+    : content::WebContentsObserver(web_contents) {
+      js_communication_host_utils_ = std::make_unique<JsCommunicationHostUtils>(this);
+    }
 
 JsCommunicationHost::~JsCommunicationHost() = default;
 

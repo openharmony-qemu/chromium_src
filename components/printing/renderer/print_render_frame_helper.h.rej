@@ -50,20 +50,3 @@ diff a/components/printing/renderer/print_render_frame_helper.h b/components/pri
  
    // Quits active runloop waiting for Mojo reply. It's called when
    // |print_manager_host_| is disconnected before the replies.
-@@ -636,10 +652,16 @@ class PrintRenderFrameHelper
-     int count_ = 0;
-   };
- 
-   void SetupOnStopLoadingTimeout();
-   void PrintRequestedPagesInternal(bool already_notified_frame);
-+  bool PrintQuitLoop(blink::WebLocalFrame* web_frame);
-+  void ArkWebPrintNode(const blink::WebNode& node);
-+#if BUILDFLAG(ARKWEB_PRINT)
-+  blink::WebLocalFrame* ArkWebUpdateFrame(blink::WebLocalFrame* web_frame);
-+  bool IsExtensionPopupPrint(blink::WebLocalFrame* web_frame);
-+#endif  // BUILDFLAG(ARKWEB_PRINT)
- 
-   ScriptingThrottler scripting_throttler_;
- 
-   bool print_in_progress_ = false;
-   PrintPreviewContext print_preview_context_;

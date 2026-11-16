@@ -24,23 +24,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
    DCHECK(RenderThread::IsMainThread());
    blink_interface_registry_ = std::make_unique<BlinkInterfaceRegistryImpl>(
        registry_.GetWeakPtr(), associated_interfaces_.GetWeakPtr());
-@@ -1972,10 +2013,16 @@ RenderFrameImpl::~RenderFrameImpl() {
-     MainFrameCounter::DecrementCount();
- 
-   tracing::TrackNameRecorder::GetInstance()->RemoveProcessLabel(
-       process_label_id_);
-   agent_scheduling_group_->RemoveFrameRoute(frame_token_);
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
-+  CleanupBlankScreenMonitor();
-+#endif
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  delete implUtils;
-+#endif
- }
- 
- void RenderFrameImpl::Initialize(blink::WebFrame* parent) {
-   initialized_ = true;
-   is_main_frame_ = !parent;
 @@ -2008,10 +2059,13 @@ void RenderFrameImpl::Initialize(blink::WebFrame* parent) {
        std::move(pending_frame_receiver_),
        GetTaskRunner(blink::TaskType::kInternalNavigationAssociated));

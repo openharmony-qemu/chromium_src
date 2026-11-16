@@ -2169,6 +2169,12 @@ RenderFrameImpl::~RenderFrameImpl() {
   tracing::TrackNameRecorder::GetInstance()->RemoveProcessLabel(
       process_label_id_);
   agent_scheduling_group_->RemoveFrameRoute(frame_token_);
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  CleanupBlankScreenMonitor();
+#endif
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  delete implUtils;
+#endif
 }
 
 void RenderFrameImpl::Initialize(blink::WebFrame* parent) {

@@ -1,26 +1,4 @@
 diff a/content/browser/BUILD.gn b/content/browser/BUILD.gn	(rejected hunks)
-@@ -24,10 +31,21 @@ import("//printing/buildflags/buildflags.gni")
- import("//services/device/public/cpp/compute_pressure/buildflags.gni")
- import("//testing/libfuzzer/fuzzer_test.gni")
- import("//third_party/blink/public/public_features.gni")
- import("//tools/ipc_fuzzer/ipc_fuzzer.gni")
- 
-+if (defined(is_arkweb_ext) && is_arkweb_ext) {
-+  import("//arkweb/ohos_nweb_ex/overrides/chromium/content/browser/chromium_content_browser_ext.gni")
-+}
-+
-+if (is_arkweb) {
-+  import("//arkweb/chromium_ext/chromium_ext.gni")
-+  if (defined(arkweb_fido) && arkweb_fido) {
-+    import("//arkweb/chromium_ext/content/browser/webauth/webauth_ext.gni")
-+  }
-+}
-+
- if (is_mac) {
-   import("//content/public/app/mac_helpers.gni")
- }
- if (is_android) {
-   import("//third_party/jni_zero/jni_zero.gni")
 @@ -47,10 +65,14 @@ if (is_android) {
        "//third_party/rust/skrifa/v0_39:lib",
      ]
@@ -36,33 +14,6 @@ diff a/content/browser/BUILD.gn b/content/browser/BUILD.gn	(rejected hunks)
  }
  
  source_set("browser") {
-@@ -67,12 +89,26 @@ source_set("browser") {
-     "//content/test/fuzzer:clipboard_host_mojolpm_fuzzer",
-     "//content/test/fuzzer:cookie_readiness_list_parser_fuzzer",
-     "//content/test/fuzzer:first_party_set_parser_fuzzer_support",
-     "//content/test/fuzzer:indexed_db_fuzzer_support",
-     "//content/test/fuzzer:media_stream_dispatcher_host_mojolpm_fuzzer",
-+    "//arkweb/chromium_ext/ohos_test:clipboard_fuzzer",
-+    "//arkweb/chromium_ext/ohos_test/fuzztest/chromium_ext/content/*",
-+    "//arkweb/chromium_ext/ohos_test/fuzztest/components/password_manager/content/browser:content_password_manager_driver_ext_fuzzer",
-   ]
- 
-+  if (arkweb_unittests) {
-+    visibility += [ "//gpu:gpu_unittests" ]
-+  }
-+
-+  if (arkweb_fuzz_compile_error_fix) {
-+    visibility += [
-+      "//arkweb/chromium_ext/ohos_test/fuzztest/content/browser/renderer_host/arkweb_render_process_host_fuzzer",
-+      "//arkweb/chromium_ext/ohos_test/fuzztest/chromium_ext/third_party/blink/renderer/core/editing/ime/arkweb_input_method_controller_fuzzer",
-+    ]
-+  }
-+
-   if (use_fuzzing_engine && is_android) {
-     visibility += [
-       ":*",
-       "//content/test/fuzzer:*",
-     ]
 @@ -345,10 +381,11 @@ source_set("browser") {
    ]
  

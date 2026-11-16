@@ -10625,7 +10625,8 @@
 <translation id="9062873887761404531">탐색 단축키 삭제</translation>
 <translation id="9063208415146866933"><ph name="ERROR_LINE_START" />행부터 <ph name="ERROR_LINE_END" />행까지에 오류가 있음</translation>
 <translation id="9064275926664971810">클릭 한 번으로 양식을 작성하는 자동 완성 사용</translation>
-<translation id="9065203028668620118">수정</translation>
+<translation id="9064735624474258556">이 확장 프로그램은 사이트 정보를 읽고 수정할 수 없으며 백그라운드에서 실행할 수 없습니다</translation>
+<translation id="9065203028668620118">편집</translation>
 <translation id="9066394310994446814">과거의 Google 서비스 이용 활동을 바탕으로 표시된 항목입니다. <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />에서 데이터를 확인 및 삭제하고 설정을 변경할 수 있습니다.
         <ph name="BREAK" />
         <ph name="BREAK" />

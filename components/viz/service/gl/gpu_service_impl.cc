@@ -9,6 +9,10 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_REPORT_LOSS_FRAME)
+#include "arkweb/chromium_ext/base/ohos/dynamic_frame_loss_monitor.h"
+#endif
 #include "base/allocator/partition_alloc_support.h"
 #include "base/android/android_info.h"
 #include "base/command_line.h"

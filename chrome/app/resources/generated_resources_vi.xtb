@@ -10629,7 +10629,8 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
 <translation id="9062873887761404531">Xoá lối tắt điều hướng</translation>
 <translation id="9063208415146866933">Lỗi từ dòng <ph name="ERROR_LINE_START" /> đến <ph name="ERROR_LINE_END" /></translation>
 <translation id="9064275926664971810">Bật Tự động điền để điền các biểu mẫu chỉ bằng một lần nhấp</translation>
-<translation id="9065203028668620118">Chỉnh sửa</translation>
+<translation id="9064735624474258556">Tiện ích mở rộng này không thể đọc và sửa đổi thông tin trang web hoặc chạy dưới nền</translation>
+<translation id="9065203028668620118">Sửa</translation>
 <translation id="9066394310994446814">Mục này hiển thị dựa trên hoạt động mà bạn thực hiện trước đây trên các dịch vụ của Google. Bạn có thể xem hoặc xóa dữ liệu này và thay đổi chế độ cài đặt tại <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
         <ph name="BREAK" />
         <ph name="BREAK" />

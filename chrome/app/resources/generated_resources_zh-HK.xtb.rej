@@ -849,17 +849,3 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="8813698869395535039">無法登入 <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">要求家長核准安裝「<ph name="EXTENSION_NAME" />」</translation>
  <translation id="8813937837706331325">節省中量記憶體</translation>
-@@ -11781,11 +11818,12 @@
- <translation id="9061521313218438086">如果 Chrome 發現你的密碼在公開資料外洩事件中外洩，「Google 密碼管理工具」可能會在你登入時提議為你更改密碼。</translation>
- <translation id="9061694916020926968">您需要登入 Google 帳戶，才能使用 Chromebook 版 Steam (Beta 版本)。請登入帳戶，然後再試一次。</translation>
- <translation id="9062468308252555888">14 倍</translation>
- <translation id="9063208415146866933">第<ph name="ERROR_LINE_START" />至第<ph name="ERROR_LINE_END" />行有錯</translation>
- <translation id="9064275926664971810">啟用「自動填入」功能，輕鬆一按即可填妥表格</translation>
--<translation id="9065203028668620118">編輯</translation>
-+<translation id="9064735624474258556">此擴展程式無法讀取和更改網站資訊，也無法在背景運行</translation>
-+<translation id="9065203028668620118">修改</translation>
- <translation id="9066394310994446814">系統根據您以前使用 Google 服務的活動顯示這個項目。您可以前往 <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> 查看和刪除資料以及變更設定。
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         如要進一步瞭解 Google 收集的資料和收集原因，請瀏覽 <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />。</translation>
- <translation id="9066782832737749352">文字轉語音</translation>

@@ -4108,7 +4108,7 @@
 <translation id="4067839975993712852">將目前的分頁標示為已讀取</translation>
 <translation id="4068776064906523561">已儲存的指紋</translation>
 <translation id="4070132839822635162">不登入</translation>
-<translation id="407173827865827707">點按時</translation>
+<translation id="407173827865827707">輕觸時</translation>
 <translation id="4072805772816336153">請稍後再試</translation>
 <translation id="4074164314564067597">鍵盤</translation>
 <translation id="407520071244661467">縮放比例</translation>
@@ -10605,7 +10605,8 @@
 <translation id="9062873887761404531">清除導覽快速鍵</translation>
 <translation id="9063208415146866933">第 <ph name="ERROR_LINE_START" /> 至第 <ph name="ERROR_LINE_END" /> 行有錯誤</translation>
 <translation id="9064275926664971810">啟用自動填入功能，輕鬆一按即可填妥表單</translation>
-<translation id="9065203028668620118">編輯</translation>
+<translation id="9064735624474258556">此擴充程式無法讀取和變更網站資訊，也無法在背景執行</translation>
+<translation id="9065203028668620118">修改</translation>
 <translation id="9066394310994446814">這是根據你使用 Google 服務的活動記錄而顯示的項目。你可以前往 <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> 查看或刪除自己的資料，也可以變更設定。
         <ph name="BREAK" />
         <ph name="BREAK" />

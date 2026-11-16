@@ -633,17 +633,3 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039"><ph name="USERNAME" /> သို့ လက်မှတ်ထိုးဝင်၍ မရပါ</translation>
  <translation id="8813872945700551674">"<ph name="EXTENSION_NAME" />" အတွက် မိဘ အတည်ပြုချက် ရယူပါ</translation>
  <translation id="8813937837706331325">အလယ်အလတ် ချွေတာမှုများ</translation>
-@@ -11793,11 +11816,12 @@
- <translation id="9061521313218438086">Chrome သည် သင်၏စကားဝှက်တစ်ခုခုကို အများမြင်ဒေတာကျိုးပေါက်မှုတွင် တွေ့ရှိပါက သင်လက်မှတ်ထိုးဝင်ထားလျှင် Google Password Manager က စကားဝှက်ပြောင်းရန် အကြံပြုနိုင်သည်။</translation>
- <translation id="9061694916020926968">‘Chromebook အတွက် Steam’ (စမ်းသပ်) ကို သုံးရန်အတွက် Google Account တစ်ခုသို့ လက်မှတ်ထိုးဝင်ရမည်။ လက်မှတ်ထိုးဝင်ပြီး ထပ်စမ်းကြည့်ပါ။</translation>
- <translation id="9062468308252555888">၁၄ ဆ</translation>
- <translation id="9063208415146866933">စာကြောင်း <ph name="ERROR_LINE_START" /> မှ <ph name="ERROR_LINE_END" /> အထိ အမှားအယွင်း ရှိနေသည်</translation>
- <translation id="9064275926664971810">ဖောင်များကို တစ်ချက်နှိပ်ရုံဖြင့် ဖြည့်စွက်နိုင်ရန် အလိုအလျောက်ဖြည့်စွက်ခြင်းကို ဖွင့်ပါ</translation>
--<translation id="9065203028668620118">ပြင်ဆင်ရန်</translation>
-+<translation id="9064735624474258556">ဤ Extension သည် ဝက်ဘ်ဆိုက်၏ အချက်အလက်များကို ဖတ်၍ ပြင်ဆင်ခြင်း သို့မဟုတ် နောက်ခံတွင် လုပ်ဆောင်ခြင်းတို့ကို မပြုလုပ်နိုင်ပါ</translation>
-+<translation id="9065203028668620118">တည်းဖြတ်ရန်</translation>
- <translation id="9066394310994446814">Google ဝန်ဆောင်မှုများကို အသုံးပြုထားသော သင်၏ ယခင်ကလုပ်ဆောင်ချက်အပေါ် အခြေခံပြီး ဤအရာကို မြင်ရခြင်းဖြစ်ပါသည်။ သင်၏ဒေတာများကို ကြည့်ခြင်း၊ ဖျက်ခြင်းနှင့် ဆက်တင်များပြင်ခြင်းတို့ကို <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> တွင် ပြုလုပ်နိုင်သည်။
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Google စုဆောင်းသည့် ဒေတာများအကြောင်းနှင့် မည်သည့်အတွက် စုဆောင်းကြောင်း <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" /> တွင် လေ့လာပါ။</translation>
- <translation id="9066782832737749352">စာ-မှ-စကား</translation>

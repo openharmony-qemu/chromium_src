@@ -115,7 +115,12 @@ class TaskTracker {
   TaskTracker(const TaskTracker&) = delete;
   TaskTracker& operator=(const TaskTracker&) = delete;
 
+  TaskTrackerUtils* utils() {
+    return tracker_utils_.get();
+  }
+
  private:
+  friend class TaskTrackerUtils;
   void OnArticleDistillationUpdated(
       const ArticleDistillationUpdate& article_update);
 

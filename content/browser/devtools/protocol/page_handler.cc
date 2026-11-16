@@ -88,6 +88,10 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "content/browser/renderer_host/compositor_impl_android.h"
 #endif
+#if BUILDFLAG(ARKWEB_AUTOLAYOUT)
+#include "arkweb/chromium_ext/content/browser/web_contents/web_contents_impl_ext.h"
+#endif
+#include "arkweb/build/features/features.h"
 
 namespace content {
 namespace protocol {

@@ -25,16 +25,3 @@ diff a/content/browser/renderer_host/media/video_capture_host.h b/content/browse
    FRIEND_TEST_ALL_PREFIXES(VideoCaptureTest, IncrementMatchesDecrementCalls);
  
    // VideoCaptureControllerEventHandler implementation.
-@@ -134,10 +141,12 @@ class CONTENT_EXPORT VideoCaptureHost
-   void ConnectClient(const base::UnguessableToken session_id,
-                      const media::VideoCaptureParams& params,
-                      VideoCaptureControllerID controller_id,
-                      VideoCaptureManager::DoneCB done_cb);
- 
-+  raw_ptr<VideoCaptureHostUtils> implUtils = nullptr;
-+
-   class RenderFrameHostDelegateImpl;
-   std::unique_ptr<RenderFrameHostDelegate> render_frame_host_delegate_;
-   uint32_t number_of_active_streams_ = 0;
- 
-   const raw_ptr<MediaStreamManager> media_stream_manager_;

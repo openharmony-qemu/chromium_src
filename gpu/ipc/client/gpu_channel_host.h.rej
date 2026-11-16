@@ -33,18 +33,3 @@ diff a/gpu/ipc/client/gpu_channel_host.h b/gpu/ipc/client/gpu_channel_host.h	(re
        const gpu::GPUInfo& gpu_info,
        const gpu::GpuFeatureInfo& gpu_feature_info,
        const gpu::SharedImageCapabilities& shared_image_capabilities,
-@@ -171,10 +175,14 @@ class GPU_IPC_CLIENT_EXPORT GpuChannelHost
-   [[nodiscard]] bool AddObserverIfNotAlreadyLost(GpuChannelLostObserver* obs);
- 
-   // Calls ConnectionTracker::RemoveObserver() directly.
-   void RemoveObserver(GpuChannelLostObserver* obs);
- 
-+  GpuChannelHostUtils* gpu_channel_host_utils() {
-+    return gpu_channel_host_utils_.get();
-+  }
-+
-  protected:
-   friend class base::RefCountedThreadSafe<GpuChannelHost>;
-   virtual ~GpuChannelHost();
- 
-   // Clears its SharedAssociatedRemote.

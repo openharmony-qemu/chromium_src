@@ -27,11 +27,14 @@
 
 namespace web_cache {
 
+class WebCacheManagerUtils;
+
 // Note: memory usage uses uint64_t because potentially the browser could be
 // 32 bit and the renderers 64 bits.
 class WebCacheManager : public content::RenderProcessHostCreationObserver,
                         public content::RenderProcessHostObserver {
  public:
+  friend class WebCacheManagerUtils;
   // Gets the singleton WebCacheManager object.  The first time this method
   // is called, a WebCacheManager object is constructed and returned.
   // Subsequent calls will return the same object.

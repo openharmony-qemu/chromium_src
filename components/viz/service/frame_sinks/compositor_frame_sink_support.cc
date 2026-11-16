@@ -436,6 +436,14 @@ void CompositorFrameSinkSupport::OnSurfacePresented(
     base::TimeTicks draw_start_timestamp,
     const gfx::SwapTimings& swap_timings,
     const gfx::PresentationFeedback& feedback) {
+#if BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SLIDE)
+  if (g_firstScrollingFrame == frame_token) {
+    TRACE_EVENT1("viz", "CompositorFrameSinkSupport::OnSurfacePresented",
+      "sliding response end frame", frame_token);
+    LOG(DEBUG) << "CompositorFrameSinkSupport::OnSurfacePresented "
+      "sliding response end";
+  }
+#endif
   DidPresentCompositorFrame(frame_token, draw_start_timestamp, swap_timings,
                             feedback);
 }
@@ -754,7 +762,41 @@ bool CompositorFrameSinkSupport::DidNotProduceFrame(const BeginFrameAck& ack) {
     frame_sink_manager_->DidFinishFrame(frame_sink_id_, last_begin_frame_args_);
   }
   return true;
+
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  if (ack.preferred_frame_interval &&
+      frame_sink_type_ == mojom::CompositorFrameSinkType::kLayerTree) {
+    preferred_frame_interval_ = *ack.preferred_frame_interval;
+    ApplyPreferredFrameRate();
+  }
+#endif
 }
+
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+void CompositorFrameSinkSupport::ApplyPreferredFrameRate() {
+  if ((last_known_frame_interval_ - preferred_frame_interval_).magnitude() >
+      base::Milliseconds(2) && !is_root()) {
+    last_known_frame_interval_ = preferred_frame_interval_;
+    // Only throttle simple cadences.
+    ThrottleBeginFrame(preferred_frame_interval_,
+                       /*simple_cadence_only=*/true);
+  }
+}
+
+void CompositorFrameSinkSupport::InitializeCompositorFrameSinkType(
+    mojom::CompositorFrameSinkType type) {
+  if (frame_sink_type_ != mojom::CompositorFrameSinkType::kUnspecified ||
+      type == mojom::CompositorFrameSinkType::kUnspecified) {
+    return;
+  }
+  frame_sink_type_ = type;
+
+  if (frame_sink_manager_->frame_counter()) {
+    frame_sink_manager_->frame_counter()->SetFrameSinkType(frame_sink_id_,
+                                                           frame_sink_type_);
+  }
+}
+#endif
 
 void CompositorFrameSinkSupport::SubmitCompositorFrame(
     const LocalSurfaceId& local_surface_id,

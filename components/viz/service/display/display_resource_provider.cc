@@ -122,6 +122,16 @@ bool DisplayResourceProvider::IsBackedBySurfaceView(ResourceId id) const {
 }
 #endif
 
+#if BUILDFLAG(ARKWEB_AI_HDR)
+bool DisplayResourceProvider::IsAiHdrActive(ResourceId id) const {
+  const ChildResource* resource = GetResource(id);
+  if (!resource) {
+    return false;
+  }
+  return resource->transferable.is_ai_hdr_active;
+}
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 bool DisplayResourceProvider::DoesResourceWantPromotionHint(
     ResourceId id) const {

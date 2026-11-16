@@ -1252,6 +1252,11 @@ void Display::DidReceiveSwapBuffersAck(gpu::SwapBuffersCompleteParams params,
         data->set_display_trace_id(params.swap_trace_id);
       });
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
+                    std::to_string(params.swap_trace_id), "step", "SwapBufferAck");
+#endif
+
   // Buffers being recreated require full damage. The frame is expected to be sent again.
   if (params.swap_response.result ==
       gfx::SwapResult::SWAP_NAK_RECREATE_BUFFERS) {

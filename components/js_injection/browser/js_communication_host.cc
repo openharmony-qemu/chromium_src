@@ -279,6 +279,9 @@ void JsCommunicationHost::RenderFrameCreated(
   base::ElapsedTimer timer;
   NotifyFrameForWebMessageListener(render_frame_host);
   NotifyFrameForAllPersistentJavaScripts(render_frame_host);
+#if BUILDFLAG(ARKWEB_JS_ON_DOCUMENT_END)
+  js_communication_host_utils_->NotifyFrameForAllDocumentEndsJavaScripts(render_frame_host);
+#endif
   base::UmaHistogramTimes("Android.WebView.JsInjection.RenderFrameCreatedTime",
                           timer.Elapsed());
 }

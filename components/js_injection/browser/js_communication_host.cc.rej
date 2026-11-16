@@ -12,17 +12,3 @@ diff a/components/js_injection/browser/js_communication_host.cc b/components/js_
             origin_matcher::OriginMatcher allowed_origin_rules,
             std::unique_ptr<WebMessageHostFactory> factory)
        : name(std::move(name)),
-@@ -254,10 +254,13 @@ JsCommunicationHost::GetWebMessageHostFactories() {
- void JsCommunicationHost::RenderFrameCreated(
-     content::RenderFrameHost* render_frame_host) {
-   base::ElapsedTimer timer;
-   NotifyFrameForWebMessageListener(render_frame_host);
-   NotifyFrameForAllDocumentStartJavaScripts(render_frame_host);
-+#if BUILDFLAG(ARKWEB_JS_ON_DOCUMENT_END)
-+  js_communication_host_utils_->NotifyFrameForAllDocumentEndsJavaScripts(render_frame_host);
-+#endif
-   base::UmaHistogramTimes("Android.WebView.JsInjection.RenderFrameCreatedTime",
-                           timer.Elapsed());
- }
- 
- void JsCommunicationHost::RenderFrameDeleted(

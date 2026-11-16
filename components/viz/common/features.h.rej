@@ -1,20 +1,4 @@
 diff a/components/viz/common/features.h b/components/viz/common/features.h	(rejected hunks)
-@@ -15,11 +15,14 @@
- 
- // See the following for guidance on adding new viz feature flags:
- // https://cs.chromium.org/chromium/src/components/viz/README.md#runtime-features
- 
- namespace features {
--
-+#if BUILDFLAG(IS_ARKWEB)
-+VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kExtremeThrottle);
-+VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE_PARAM(double, kExtremeThrottleFrameRate);
-+#endif
- #if BUILDFLAG(IS_ANDROID)
- VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kAndroidAnimatedProgressBarInViz);
- VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kAndroidBcivBottomControls);
- VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kAndroidBrowserControlsInViz);
- VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kAndroidDumpForBadCompositedUiState);
 @@ -195,8 +201,16 @@ VIZ_COMMON_EXPORT bool ShouldUseAdpfForSoc(std::string_view soc_allowlist,
                                             std::string_view soc);
  #endif  // BUILDFLAG(IS_ANDROID)

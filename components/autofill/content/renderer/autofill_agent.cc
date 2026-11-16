@@ -1448,6 +1448,21 @@ void AutofillAgent::ApplyFieldAction(
             DCHECK(value.empty());
             content_editable.SelectText(/*select_all=*/true);
             break;
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+          case mojom::FieldActionType::kNotSmartReplaceSelection:
+            content_editable.PasteText(
+                WebString::FromUTF16(value),
+                /*replace_all=*/false,
+                /*should_smart_replace=*/false);
+            break;
+          case mojom::FieldActionType::kManualReplaceSelection:
+            content_editable.PasteText(
+                WebString::FromUTF16(value),
+                /*replace_all=*/false,
+                /*should_smart_replace=*/false,
+                /*suppress_paste_event=*/true);
+            break;
+#endif
         }
     }
   }
@@ -1708,6 +1723,14 @@ void AutofillAgent::ShowSuggestions(
                     "isn't a secure context.";
     return;
   }
+
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  const WebInputElement input_element = element.DynamicTo<WebInputElement>();
+  if (password_autofill_agent_->AsPasswordAutofillAgentExt()->IsPasswordAutofill(input_element)) {
+    LOG(INFO) << "[Autofill] Is password autofill, skip form fill.";
+    return;
+  }
+#endif
 
   std::optional<form_util::FormAndField> form_and_field =
       form_util::FindFormAndFieldForFormControlElement(

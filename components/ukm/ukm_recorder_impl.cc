@@ -84,6 +84,9 @@ bool IsAllowlistedSourceId(SourceId source_id) {
 bool HasSupportedScheme(const GURL& url) {
   return url.SchemeIsHTTPOrHTTPS() || url.SchemeIs(url::kAboutScheme) ||
          url.SchemeIs(kChromeUIScheme) || url.SchemeIs(kExtensionScheme) ||
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+         url.SchemeIs(kArkwebExtensionScheme) ||
+#endif
          url.SchemeIs(kAppScheme) || url.SchemeIs(kIsolatedAppScheme);
 }
 

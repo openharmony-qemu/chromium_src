@@ -112,6 +112,24 @@ class NoStatePrefetchManager : public content::RenderProcessHostObserver,
       const url::Origin& initiator_origin,
       const gfx::Size& size);
 
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+  std::unique_ptr<NoStatePrefetchHandle> StartOhPrefetchingFromOmnibox(
+      const GURL& url,
+      content::SessionStorageNamespace* session_storage_namespace,
+      const gfx::Size& size,
+      content::PreloadingAttempt* attempt,
+      const std::string& extra_headers);
+  void SetMinTimeBetweenPrefetchesMs(int time) {
+    if (time >= kMinTimeBetweenPrefetchesMs) {
+      min_time_between_prefetches_ = kMinTimeBetweenPrefetchesMs;
+      return;
+    }
+    min_time_between_prefetches_ = time <= 0 ? 0 : time;
+  }
+  void SetIgnoreCacheControlNoStore(bool flag) {
+    ignore_cache_control_no_store_ = flag;
+  }
+#endif  // ARKWEB_NO_STATE_PREFETCH
   // Cancels all active prerenders.
   void CancelAllPrerenders();
 

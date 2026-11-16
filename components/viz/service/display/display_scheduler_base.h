@@ -48,6 +48,12 @@ class VIZ_SERVICE_EXPORT DisplaySchedulerClient {
   virtual void DidFinishFrame(const BeginFrameId& frame_id,
                               DisplaySchedulerDrawResult result) = 0;
   virtual int GetCurrentAllocatedBuffers() const;
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+  virtual void ReenableSwapCheck(const SurfaceId& surface_id, int width, int height) = 0;
+#endif // ARKWEB_MAXIMIZE_RESIZE
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  virtual void SetClientId(const uint32_t client_id) {}
+#endif
 };
 
 class VIZ_SERVICE_EXPORT DisplaySchedulerBase

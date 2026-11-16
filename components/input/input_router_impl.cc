@@ -190,6 +190,9 @@ void InputRouterImpl::SendGestureEvent(
       touch_action_filter_.FilterGestureEvent(&gesture_event.event);
   if (result == FilterGestureEventResult::kDelayed) {
     TRACE_EVENT_INSTANT("input", "DeferredForTouchAction");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    { OHOS_TRACE_EVENT0("input", "DeferredForTouchAction"); }
+#endif
     gesture_event_queue_.QueueDeferredEvents(gesture_event, dispatch_callback);
     return;
   }
@@ -204,6 +207,9 @@ void InputRouterImpl::SendGestureEventWithoutQueueing(
   DCHECK_NE(existing_result, FilterGestureEventResult::kDelayed);
   if (existing_result == FilterGestureEventResult::kFiltered) {
     TRACE_EVENT_INSTANT("input", "FilteredForTouchAction");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    { OHOS_TRACE_EVENT0("input", "FilteredForTouchAction"); }
+#endif
     // See the comment in `FilterAndSendWebInputEvent` about the order of the
     // callbacks here.
     std::move(dispatch_callback)
@@ -254,6 +260,9 @@ void InputRouterImpl::SendGestureEventWithoutQueueing(
   if (!gesture_event_queue_.DebounceOrForwardEvent(gesture_event,
                                                    dispatch_callback)) {
     TRACE_EVENT_INSTANT("input", "FilteredForDebounce");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    { OHOS_TRACE_EVENT0("input", "FilteredForDebounce"); }
+#endif
     // Notify about input event before running the ack below.
     std::move(client_->GetDispatchToRendererCallback())
         .Run(gesture_event.event, DispatchToRendererResult::kNotDispatched);

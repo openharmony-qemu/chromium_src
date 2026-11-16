@@ -48,17 +48,3 @@ diff a/components/viz/service/display/direct_renderer.h b/components/viz/service
        bool skip_root_render_pass_allocation);
    void DrawFrame(AggregatedRenderPassList* render_passes_in_draw_order,
                   float device_scale_factor,
-@@ -143,10 +204,13 @@ class VIZ_SERVICE_EXPORT DirectRenderer {
-         nullptr;
-     raw_ptr<const AggregatedRenderPass> root_render_pass = nullptr;
-     raw_ptr<const AggregatedRenderPass> current_render_pass = nullptr;
- 
-     gfx::Rect root_damage_rect;
-+#if BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
-+    gfx::Rect damage_rect;
-+#endif
-     std::vector<gfx::Rect> root_content_bounds;
-     gfx::Size device_viewport_size;
-     gfx::DisplayColorSpaces display_color_spaces;
- 
-     gfx::AxisTransform2d target_to_device_transform;

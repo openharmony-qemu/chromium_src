@@ -1,16 +1,4 @@
 diff a/components/viz/service/main/viz_compositor_thread_runner_impl.cc b/components/viz/service/main/viz_compositor_thread_runner_impl.cc	(rejected hunks)
-@@ -4,10 +4,11 @@
- 
- #include "components/viz/service/main/viz_compositor_thread_runner_impl.h"
- 
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/command_line.h"
- #include "base/feature_list.h"
- #include "base/features.h"
- #include "base/functional/bind.h"
- #include "base/message_loop/message_pump_type.h"
 @@ -147,18 +154,22 @@ VizCompositorThreadRunnerImpl::VizCompositorThreadRunnerImpl() {
    thread_ = CreateAndStartCompositorThread(
        scenario_priority_boost_.has_value() ? &scenario_priority_boost_.value()

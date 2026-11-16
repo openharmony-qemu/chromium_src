@@ -162,6 +162,9 @@ class PageNodeImpl
   // Accessors.
   FrameNodeImpl* opener_frame_node() const;
   FrameNodeImpl* embedder_frame_node() const;
+#if BUILDFLAG(ARKWEB_PERFORMANCE_PERSISTENT_TASK)
+  bool is_media_playing() const;
+#endif
   FrameNodeImpl* primary_main_frame_node() const;
   NodeSetView<FrameNodeImpl*> main_frame_nodes() const;
 
@@ -240,12 +243,19 @@ class PageNodeImpl
     SetHasFreezingOriginTrialOptOut(has_freezing_origin_trial_opt_out);
   }
 
+#if BUILDFLAG(ARKWEB_BGTASK)
+  void SetBrowserForeground();
+  void SetBrowserBackground();
+#endif
  private:
   friend class PageNodeImplDescriber;
 
   // Partial PageNode implementation:
   const FrameNode* GetOpenerFrameNode() const override;
   const FrameNode* GetEmbedderFrameNode() const override;
+#if BUILDFLAG(ARKWEB_PERFORMANCE_PERSISTENT_TASK)
+  bool IsMediaPlaying() const override;
+#endif
   const FrameNode* GetPrimaryMainFrameNode() const override;
   NodeSetView<const FrameNode*> GetMainFrameNodes() const override;
 

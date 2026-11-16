@@ -18,48 +18,6 @@ diff a/components/input/input_router_impl.cc b/components/input/input_router_imp
      std::move(dispatch_callback)
          .Run(original_gesture_event.event,
               DispatchToRendererResult::kNotDispatched);
-@@ -171,10 +183,13 @@ void InputRouterImpl::SendGestureEvent(
-   FilterGestureEventResult result =
-       touch_action_filter_.FilterGestureEvent(&gesture_event.event);
-   if (result == FilterGestureEventResult::kDelayed) {
-     TRACE_EVENT_INSTANT0("input", "DeferredForTouchAction",
-                          TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    { OHOS_TRACE_EVENT0("input", "DeferredForTouchAction"); }
-+#endif
-     gesture_event_queue_.QueueDeferredEvents(gesture_event, dispatch_callback);
-     return;
-   }
-   SendGestureEventWithoutQueueing(gesture_event, result, dispatch_callback);
- }
-@@ -186,10 +201,13 @@ void InputRouterImpl::SendGestureEventWithoutQueueing(
-   TRACE_EVENT0("input", "InputRouterImpl::SendGestureEventWithoutQueueing");
-   DCHECK_NE(existing_result, FilterGestureEventResult::kDelayed);
-   if (existing_result == FilterGestureEventResult::kFiltered) {
-     TRACE_EVENT_INSTANT0("input", "FilteredForTouchAction",
-                          TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    { OHOS_TRACE_EVENT0("input", "FilteredForTouchAction"); }
-+#endif
-     // See the comment in `FilterAndSendWebInputEvent` about the order of the
-     // callbacks here.
-     std::move(dispatch_callback)
-         .Run(gesture_event.event, DispatchToRendererResult::kNotDispatched);
-     disposition_handler_->OnGestureEventAck(
-@@ -237,10 +255,13 @@ void InputRouterImpl::SendGestureEventWithoutQueueing(
- 
-   if (!gesture_event_queue_.DebounceOrForwardEvent(gesture_event,
-                                                    dispatch_callback)) {
-     TRACE_EVENT_INSTANT0("input", "FilteredForDebounce",
-                          TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    { OHOS_TRACE_EVENT0("input", "FilteredForDebounce"); }
-+#endif
-     // Notify about input event before running the ack below.
-     std::move(client_->GetDispatchToRendererCallback())
-         .Run(gesture_event.event, DispatchToRendererResult::kNotDispatched);
-     disposition_handler_->OnGestureEventAck(
-         gesture_event, blink::mojom::InputEventResultSource::kBrowser,
 @@ -627,29 +648,42 @@ void InputRouterImpl::FilterAndSendWebInputEvent(
    // We need to run DispatchToRendererCallback before the event ack callback,
    // since running the event ack callback before this might result in

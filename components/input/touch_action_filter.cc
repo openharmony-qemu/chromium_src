@@ -101,6 +101,9 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
       // case as well but we should investigate not filtering the TapDown.
       if (!gesture_sequence_in_progress_) {
         TRACE_EVENT_INSTANT("input", "No Sequence at GSB!");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+        { OHOS_TRACE_EVENT0("input", "No Sequence at GSB"); }
+#endif
         gesture_sequence_in_progress_ = true;
         if (allowed_touch_action_.has_value()) {
           active_touch_action_ = allowed_touch_action_;

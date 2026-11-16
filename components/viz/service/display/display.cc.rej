@@ -179,22 +179,6 @@ diff a/components/viz/service/display/display.cc b/components/viz/service/displa
  
      if (have_damage && !size_matches)
        aggregator_->SetFullDamageForSurface(current_surface_id_);
-@@ -1306,10 +1428,15 @@ void Display::DidReceiveSwapBuffersAck(
-         data->set_step(perfetto::protos::pbzero::ChromeGraphicsPipeline::
-                            StepName::STEP_SWAP_BUFFERS_ACK);
-         data->set_display_trace_id(params.swap_trace_id);
-       });
- 
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
-+                    std::to_string(params.swap_trace_id), "step", "SwapBufferAck");
-+#endif
-+
-   // Both cases require full damage. That is, if buffers are recreated or
-   // non-simple overlays failed, a frame is expected to be sent again.
-   if (params.swap_response.result ==
-           gfx::SwapResult::SWAP_NAK_RECREATE_BUFFERS ||
-       params.swap_response.result ==
 @@ -1407,15 +1534,39 @@ void Display::DidReceiveCALayerParams(
  void Display::DidSwapWithSize(const gfx::Size& pixel_size) {
    if (client_)

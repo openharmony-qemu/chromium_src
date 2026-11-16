@@ -38,20 +38,6 @@ diff a/components/input/touch_action_filter.cc b/components/input/touch_action_f
        (active_touch_action_.has_value()
             ? cc::TouchActionToString(active_touch_action_.value())
             : "n/a"));
-@@ -100,10 +125,13 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
-       // around this by resetting the compositor allowed touch action in this
-       // case as well but we should investigate not filtering the TapDown.
-       if (!gesture_sequence_in_progress_) {
-         TRACE_EVENT_INSTANT0("input", "No Sequence at GSB!",
-                              TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+        { OHOS_TRACE_EVENT0("input", "No Sequence at GSB"); }
-+#endif
-         gesture_sequence_in_progress_ = true;
-         if (allowed_touch_action_.has_value()) {
-           active_touch_action_ = allowed_touch_action_;
-           touch_action = allowed_touch_action_.value();
-         } else {
 @@ -121,19 +149,25 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
        } else if (active_touch_action_.has_value()) {
          res = FilterGestureEventResult::kFiltered;

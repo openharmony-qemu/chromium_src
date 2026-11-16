@@ -22,7 +22,9 @@ namespace {
 namespace proto = url_pattern_index::proto;
 namespace testing = url_pattern_index::testing;
 using url_pattern_index::UrlPattern;
-
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+using url_pattern_index::CssPattern;
+#endif
 template <typename T>
 bool IsEqual(const T& lhs, const T& rhs) {
   return lhs.SerializeAsString() == rhs.SerializeAsString();

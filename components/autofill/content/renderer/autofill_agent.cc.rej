@@ -193,51 +193,6 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
              break;
            }
            case mojom::FieldActionType::kSelectAll:
-@@ -1238,10 +1326,25 @@ void AutofillAgent::ApplyFieldAction(
-         switch (action_type) {
-           case mojom::FieldActionType::kSelectAll:
-             DCHECK(value.empty());
-             content_editable.SelectText(/*select_all=*/true);
-             break;
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+          case mojom::FieldActionType::kNotSmartReplaceSelection:
-+            content_editable.PasteText(
-+                WebString::FromUTF16(value),
-+                /*replace_all=*/false,
-+                /*should_smart_replace=*/false);
-+            break;
-+          case mojom::FieldActionType::kManualReplaceSelection:
-+            content_editable.PasteText(
-+                WebString::FromUTF16(value),
-+                /*replace_all=*/false,
-+                /*should_smart_replace=*/false,
-+                /*suppress_paste_event=*/true);
-+            break;
-+#endif
-           case mojom::FieldActionType::kReplaceAll:
-             [[fallthrough]];
-           case mojom::FieldActionType::kReplaceSelection:
-             content_editable.PasteText(
-                 WebString::FromUTF16(value),
-@@ -1418,10 +1527,18 @@ void AutofillAgent::ShowSuggestions(
-     LOG(WARNING) << "Autofill suggestions are disabled because the document "
-                     "isn't a secure context.";
-     return;
-   }
- 
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+  const WebInputElement input_element = element.DynamicTo<WebInputElement>();
-+  if (password_autofill_agent_->AsPasswordAutofillAgentExt()->IsPasswordAutofill(input_element)) {
-+    LOG(INFO) << "[Autofill] Is password autofill, skip form fill.";
-+    return;
-+  }
-+#endif
-+
-   std::optional<FormAndField> form_and_field =
-       form_util::FindFormAndFieldForFormControlElement(
-           element, field_data_manager(),
-           GetCallTimerState(kQueryAutofillSuggestions), button_titles_cache(),
-           form_cache);
 @@ -1436,11 +1553,15 @@ void AutofillAgent::ShowSuggestions(
  
    is_popup_possibly_visible_ = true;

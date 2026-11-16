@@ -90,6 +90,10 @@ __attribute__((visibility("default"), used)) int CrashpadHandlerMain(
               allocation_recorder::crash_handler::StreamDataSourceFactory>()));
 #endif
 
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+  LOG(INFO) << "crashpad::HandlerMain start";
+#endif
+
   return crashpad::HandlerMain(argc, argv, &user_stream_data_sources
 #if BUILDFLAG(IS_MAC)
                                ,

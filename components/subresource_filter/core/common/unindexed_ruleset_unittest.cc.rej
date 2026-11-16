@@ -1,19 +1,4 @@
 diff a/components/subresource_filter/core/common/unindexed_ruleset_unittest.cc b/components/subresource_filter/core/common/unindexed_ruleset_unittest.cc	(rejected hunks)
-@@ -20,11 +20,13 @@ namespace subresource_filter {
- 
- namespace {
- namespace proto = url_pattern_index::proto;
- namespace testing = url_pattern_index::testing;
- using url_pattern_index::UrlPattern;
--
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+using url_pattern_index::CssPattern;
-+#endif
- bool IsEqual(const proto::UrlRule& lhs, const proto::UrlRule& rhs) {
-   return lhs.SerializeAsString() == rhs.SerializeAsString();
- }
- 
- // The helper class used for building UnindexedRulesets.
 @@ -87,12 +89,39 @@ class UnindexedRulesetTestBuilder {
    }
  

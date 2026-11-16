@@ -492,6 +492,42 @@ class CORE_EXPORT HTMLMediaElement
 
   // media::RemotePlaybackClientWrapper overrides:
   std::string GetActivePresentationId() override;
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  bool IsVideoAssistantEnabled() override;
+  void OnLayerBoundsChange(const gfx::Rect& bounds) override;
+  void OnPageVisibilityChanged() override;
+
+  bool IsCustomMediaPlayerEnabled() const override;
+  void OnSupportVideoSurfaceChanged(
+      bool support, std::string decoder_name) override;
+  void SetRenderVideoView(bool render_video_view) override;
+#endif  // ARKWEB_VIDEO_ASSISTANT
+#if BUILDFLAG(ARKWEB_FULLSCREEN_VIDEO_OVERLAY)
+  bool IsFullscreenVideoOverlayEnabled() const override;
+#endif  // ARKWEB_FULLSCREEN_VIDEO_OVERLAY
+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
+  void OnDmaBufferSeekTo(base::TimeDelta dmabuf_pause_time) override;
+  void RecycleDmaBuffer();
+  void ResumeDmaBuffer();
+#endif  // ARKWEB_MEDIA_DMABUF
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  bool IsMediaResumeFromBFCachePage() const override;
+#endif  // BUILDFLAG(ARKWEB_BFCACHE)
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  void OnMediaCastEnter();
+  void HandleStopMediaCast();
+  void PullUpCastBackGround(const String& device_name) override;
+  void UpdateUiPlayState(bool is_playing) override;
+  void UpdateUiPlayPosition(int64_t position) override;
+  void MediaCastStopped() override;
+  void GetMediaCastCurrentTime(GetMediaCastCurrentTimeCallback callback) override;
+  bool EnableMediaCastByUrlProtocol();
+  void MediaCastStopByNavigation() override;
+  void NotifyRemoteExitFullScreen() override;
+  void NotifyCastControlShow(bool is_show) override;
+  bool MediaCastBottonShow() { return cast_botton_show_; }
+#endif // BUILDFLAG(ARKWEB_MEDIA_CAST)
 
   // Returns the execution context for player creation. This will be the
   // execution context of the opener document if available, otherwise the

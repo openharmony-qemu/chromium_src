@@ -107,7 +107,12 @@
 #include "third_party/blink/renderer/platform/widget/frame_widget.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
 #include "ui/gfx/geometry/quad_f.h"
-
+#if BUILDFLAG(ARKWEB_MENU)
+#include "third_party/blink/public/web/web_local_frame.h"
+#include "third_party/blink/renderer/core/exported/web_settings_impl.h"
+#include "third_party/blink/renderer/core/exported/web_view_impl.h"
+#include "third_party/blink/renderer/core/frame/local_frame_client.h"
+#endif
 #define EDIT_DEBUG 0
 
 namespace blink {

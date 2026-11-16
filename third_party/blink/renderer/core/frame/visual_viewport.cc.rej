@@ -1,19 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/visual_viewport.cc b/third_party/blink/renderer/core/frame/visual_viewport.cc	(rejected hunks)
-@@ -412,11 +425,13 @@ void VisualViewport::SetSize(const gfx::Size& size) {
-     DCHECK(scrollbar_layer_vertical_);
-     UpdateScrollbarLayer(kHorizontalScrollbar);
-     UpdateScrollbarLayer(kVerticalScrollbar);
-     LocalMainFrame().View()->SetVisualViewportOrOverlayNeedsRepaint();
-   }
--
-+#if BUILDFLAG(ARKWEB_SCROLLBAR)
-+  arkweb_utils_->TriggerUpdateAfterLayoutForNonOverlayScrollbar();
-+#endif  // ARKWEB_SCROLLBAR
-   EnqueueResizeEvent();
- }
- 
- void VisualViewport::Reset() {
-   SetScaleAndLocation(1, is_pinch_gesture_active_, gfx::PointF());
 @@ -718,20 +749,31 @@ void VisualViewport::UpdateScrollbarLayer(ScrollbarOrientation orientation) {
              : cc::ScrollbarOrientation::kVertical;
      scrollbar_layer = cc::SolidColorScrollbarLayer::Create(

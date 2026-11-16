@@ -557,7 +557,9 @@ void VisualViewport::SetSize(const gfx::Size& size,
     UpdateScrollbarLayer(kVerticalScrollbar);
     LocalMainFrame().View()->SetVisualViewportOrOverlayNeedsRepaint();
   }
-
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  arkweb_utils_->TriggerUpdateAfterLayoutForNonOverlayScrollbar();
+#endif  // ARKWEB_SCROLLBAR
   if (!should_suppress_resize_event) {
     EnqueueResizeEvent();
   }

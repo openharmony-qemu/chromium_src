@@ -520,7 +520,16 @@ DownloadItemImpl::DownloadItemImpl(DownloadItemImplDelegate* delegate,
       ,
       allow_auto_open_after_completion_(info.allow_auto_open_after_completion)
 #endif  // BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+      ,
+      request_method_(info.method)
+#endif
 {
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+  SetUserData(kRequestMethod,
+              std::make_unique<ArkWebDownloadItemImplExt::RequestMethodData>(
+                  info.method));
+#endif
   request_info_.fetched_via_service_worker = info.fetched_via_service_worker;
   delegate_->Attach();
   Init(true /* actively downloading */, TYPE_ACTIVE_DOWNLOAD);

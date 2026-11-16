@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "base/bits.h"
+#include "arkweb/build/features/features.h"
 #include "base/files/file_util.h"
 #include "base/format_macros.h"
 #include "base/i18n/file_util_icu.h"

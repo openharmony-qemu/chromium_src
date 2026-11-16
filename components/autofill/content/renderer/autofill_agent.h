@@ -319,6 +319,10 @@ class AutofillAgent : public content::RenderFrameObserver,
   void DidCreateDocumentElement() override;
   void DidDispatchDOMContentLoadedEvent() override;
   void DidChangeScrollOffset(blink::mojom::ScrollType) override;
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  void OnMainFrameViewportRectangleChanged(
+      const gfx::Rect& main_frame_viewport_rect) override;
+#endif
   void AccessibilityModeChanged(const ui::AXMode& mode) override;
   void OnDestruct() override;
 
@@ -370,6 +374,9 @@ class AutofillAgent : public content::RenderFrameObserver,
       const blink::WebNode& node) override;
   void DidReceiveLeftPointerDownBeforeDispatch(
       const blink::WebNode& target_node) override;
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  void PreSuppressKeyboardIfNeed(const blink::WebNode& node) override;
+#endif
   void SelectFieldOptionsChanged(
       const blink::WebFormControlElement& element) override;
   void SelectControlSelectionChanged(

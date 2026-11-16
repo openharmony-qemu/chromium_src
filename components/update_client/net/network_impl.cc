@@ -215,6 +215,11 @@ base::OnceClosure NetworkFetcherImpl::DownloadToFile(
   } else {
     resource_request->site_for_cookies = net::SiteForCookies::FromUrl(url);
   }
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  SetUserAgent(resource_request.get());
+#endif
+
   // The loader is owned by this fetcher so the download can be cancelled by
   // destroying it. The completion callback is kept here so that it can be run
   // after a cancellation, since a destroyed loader never runs it.

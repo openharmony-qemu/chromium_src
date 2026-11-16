@@ -21,17 +21,3 @@ diff a/components/crash/core/app/crashpad_handler_main.cc b/components/crash/cor
  #endif
  
  #if BUILDFLAG(ENABLE_GWP_ASAN)
-@@ -49,9 +54,13 @@ __attribute__((visibility("default"), used)) int CrashpadHandlerMain(
-                                    AllocationRecorderHolder>(),
-           base::MakeRefCounted<
-               allocation_recorder::crash_handler::StreamDataSourceFactory>()));
- #endif
- 
-+#if BUILDFLAG(ARKWEB_CRASHPAD)
-+  LOG(INFO) << "crashpad::HandlerMain start";
-+#endif
-+
-   return crashpad::HandlerMain(argc, argv, &user_stream_data_sources);
- }
- 
- }  // extern "C"

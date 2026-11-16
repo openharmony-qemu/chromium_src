@@ -1250,10 +1250,19 @@ void SkiaRenderer::SwapBuffers(SwapFrameData swap_frame_data) {
   output_frame.choreographer_vsync_id = swap_frame_data.choreographer_vsync_id;
   output_frame.size = viewport_size_for_swap_buffers();
   output_frame.data = std::move(swap_frame_data.frame_data);
+#if BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
+#if BUILDFLAG(ARKWEB_VULKAN)
+  UPDATE_SWAP_BUFFER_RECT_FOR_VULKAN(rect, swap_buffer_rect_);
+#else
+  swap_buffer_rect_.Intersect(gfx::Rect(surface_size_for_swap_buffers()));
+#endif
+      output_frame.sub_buffer_rect = swap_buffer_rect_;
+#else
   if (use_partial_swap_) {
     swap_buffer_rect_.Intersect(gfx::Rect(surface_size_for_swap_buffers()));
     output_frame.sub_buffer_rect = swap_buffer_rect_;
   }
+#endif
   if (delegated_ink_handler_ && !UsingSkiaForDelegatedInk()) {
     output_frame.delegated_ink_metadata =
         delegated_ink_handler_->TakeMetadata();

@@ -1642,6 +1642,9 @@ void PasswordManager::OnPasswordFormsRendered(
 }
 
 void PasswordManager::OnLoginSuccessful() {
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  LOG(INFO) << "[Autofill] Login Successful.";
+#endif
   // This method may be triggered even if `OnNonPasswordLoginDetected` was
   // triggered for the same submission. Currently there is an experiment
   // PreventPasswordManagerOnFederatedLogin running, which prevents

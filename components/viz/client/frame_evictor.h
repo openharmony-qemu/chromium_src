@@ -80,12 +80,19 @@ class VIZ_CLIENT_EXPORT FrameEvictor : public FrameEvictionManagerClient {
   void SetEvictOnHide(bool evict_on_hide) { evict_on_hide_ = evict_on_hide; }
 
   // Returns an ordered collection of `SurfaceIds` that should be evicted.
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  std::vector<SurfaceId> CollectSurfaceIdsForEviction(bool isProcessMemoryPressure = false) const;
+#else
   std::vector<SurfaceId> CollectSurfaceIdsForEviction() const;
+#endif
 
  private:
   // FrameEvictionManagerClient implementation.
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  void EvictCurrentFrame(bool isProcessMemoryPressure = false) override;
+#else
   void EvictCurrentFrame() override;
-
+#endif
   raw_ptr<FrameEvictorClient> client_;
   bool has_surface_ = false;
   bool visible_ = false;

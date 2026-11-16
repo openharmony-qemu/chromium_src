@@ -159,6 +159,9 @@ class VIZ_SERVICE_EXPORT DirectRenderer {
     raw_ptr<const AggregatedRenderPass> current_render_pass = nullptr;
 
     gfx::Rect root_damage_rect;
+#if BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
+    gfx::Rect damage_rect;
+#endif
     gfx::Size device_viewport_size;
     gfx::DisplayColorSpaces display_color_spaces;
 

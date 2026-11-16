@@ -861,7 +861,8 @@ PasswordsPrivateDelegateImpl::GetPasswordCheckStatus() {
 
 void PasswordsPrivateDelegateImpl::SwitchBiometricAuthBeforeFillingState(
     AuthenticationCallback authentication_callback) {
-#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || \
+    BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_OHOS)
   AuthResultCallback callback =
       base::BindOnce(&ChangeBiometricAuthenticationBeforeFillingSetting, prefs_,
                      std::move(authentication_callback));

@@ -154,7 +154,8 @@ extern const base::FeatureParam<std::string> kRemoteActorOAuthClientId;
 COMPONENT_EXPORT(CHROME_FEATURES)
 bool RemoteActorCredentialSharingEnabled();
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+    BUILDFLAG(IS_OHOS)
 COMPONENT_EXPORT(CHROME_FEATURES) BASE_DECLARE_FEATURE(kChromeAppsDeprecation);
 #endif
 

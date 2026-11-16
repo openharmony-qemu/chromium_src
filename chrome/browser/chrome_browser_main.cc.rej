@@ -1,30 +1,4 @@
 diff a/chrome/browser/chrome_browser_main.cc b/chrome/browser/chrome_browser_main.cc	(rejected hunks)
-@@ -463,11 +469,11 @@ OSStatus KeychainCallback(SecKeychainEvent keychain_event,
-                           SecKeychainCallbackInfo* info, void* context) {
-   return noErr;
- }
- #endif
- 
--#if BUILDFLAG(ENABLE_PROCESS_SINGLETON)
-+#if BUILDFLAG(ENABLE_PROCESS_SINGLETON) || BUILDFLAG(ARKWEB_TEST)
- void ProcessSingletonNotificationCallbackImpl(
-     base::CommandLine command_line,
-     const base::FilePath& current_directory) {
-   // Drop the request if the browser process is already shutting down.
-   if (!g_browser_process || g_browser_process->IsShuttingDown() ||
-@@ -785,11 +791,11 @@ std::unique_ptr<content::BrowserMainParts> ChromeBrowserMainParts::Create(
- 
-   main_parts->AddParts(
-       std::make_unique<
-           enterprise_util::ChromeBrowserMainExtraPartsEnterprise>());
- 
--#if !BUILDFLAG(IS_ANDROID)
-+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
-   main_parts->AddParts(
-       std::make_unique<headless::ChromeBrowserMainExtraPartsHeadless>());
- #endif
- 
-   // Always add ChromeBrowserMainExtraPartsGpu last to make sure
 @@ -1224,17 +1244,19 @@ int ChromeBrowserMainParts::PreCreateThreadsImpl() {
  #endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_CHROMEOS)
  #endif  // !BUILDFLAG(ENABLE_CEF)

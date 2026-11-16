@@ -1051,7 +1051,7 @@ void ChromeBrowserMainExtraPartsProfiles::
   finds::FindsServiceFactory::GetInstance();
 #endif  // BUILDFLAG(IS_ANDROID)
   first_party_sets::FirstPartySetsPolicyServiceFactory::GetInstance();
-#if !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_ANDROID)
+#if !BUILDFLAG(IS_CHROMEOS) && !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
   FirstRunServiceFactory::GetInstance();
 #endif
 #if BUILDFLAG(IS_CHROMEOS)

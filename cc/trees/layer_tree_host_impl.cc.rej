@@ -238,22 +238,6 @@ diff a/cc/trees/layer_tree_host_impl.cc b/cc/trees/layer_tree_host_impl.cc	(reje
    if (should_finish && layer_tree_frame_sink_->context_provider()) {
      // TODO(kylechar): Exactly where this finish call is still required is not
      // obvious. Attempts have been made to remove it which caused problems, eg.
-@@ -4723,10 +4860,15 @@ bool LayerTreeHostImpl::InitializeFrameSink(
-   const viz::LocalSurfaceId& local_surface_id = GetCurrentLocalSurfaceId();
-   if (local_surface_id.is_valid() && !settings().trees_in_viz_in_viz_process) {
-     AllocateLocalSurfaceId();
-   }
- 
-+  if (need_layer_tree_frame_sink_) {
-+    OnSetBypassVsyncCondition(condition_);
-+    need_layer_tree_frame_sink_ = false;
-+  }
-+
-   return true;
- }
- 
- void LayerTreeHostImpl::SetBeginFrameSource(viz::BeginFrameSource* source) {
-   client_->SetBeginFrameSource(source);
 @@ -4986,10 +5128,27 @@ void LayerTreeHostImpl::DidScrollContent(ElementId element_id,
      // won't be recorded.
      SetNeedsRedraw(/*animation_only=*/false, /*skip_if_inside_draw=*/false);

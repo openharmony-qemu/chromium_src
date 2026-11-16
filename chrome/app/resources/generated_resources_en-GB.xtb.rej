@@ -59,18 +59,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="2081816110395725788">Idle power on battery</translation>
  <translation id="2082187087049518845">Group Tab</translation>
  <translation id="2082510809738716738">Pick a theme colour</translation>
-@@ -1664,10 +1672,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="2106439768713835453">Also share application audio</translation>
- <translation id="2107359546799360577">JavaScript optimisations are disabled.</translation>
- <translation id="2108204112555497972">Checked <ph name="NUM_DAYS_HOURS_MINUTES" /> ago</translation>
- <translation id="2108349519800154983">{COUNT,plural, =1{Phone number}other{# phone numbers}}</translation>
- <translation id="2109384632594340939">profile picture</translation>
-+<translation id="2101982145804934852">Allow this extension to read and modify your data on websites you visit:</translation>
- <translation id="2110941575868943054">Allowed to look for Bluetooth devices</translation>
- <translation id="211144231511833662">Clear types</translation>
- <translation id="2111670510994270194">New tab to the right</translation>
- <translation id="2111778868023567359">You won't see tab groups on this page again</translation>
- <translation id="2112554630428445878">Welcome, <ph name="USERNAME" /></translation>
 @@ -1821,10 +1830,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="2219081237089444028">Set a <ph name="DEVICE_TYPE" /> password to make it easier to sign in</translation>
  <translation id="2220529011494928058">Report an issue</translation>

@@ -126,29 +126,3 @@ diff a/net/BUILD.gn b/net/BUILD.gn	(rejected hunks)
        "extras/sqlite/sqlite_persistent_cookie_store_unittest.cc",
        "extras/sqlite/sqlite_persistent_shared_dictionary_store_unittest.cc",
        "log/trace_net_log_observer_unittest.cc",
-@@ -3549,10 +3664,25 @@ target(_test_target_type, "net_unittests") {
-       sources += [ "disk_cache/sql/sql_persistent_store_queries_unittest.cc" ]
-       data_deps += [ "//third_party/sqlite:sqlite_dev_shell" ]
-     }
-   }
- 
-+  if (is_ohos && !arkweb_test) {
-+    deps += [
-+      "//content/public/common:static_switches",
-+    ]
-+  }
-+
-+  if (arkweb_test) {
-+    sources += [
-+      "//arkweb/chromium_ext/net/dns/arkweb_host_resolver_manager_job_ext_unittest.cc",
-+      "//arkweb/chromium_ext/net/http/http_cache_transaction_for_include_unittest.cc",
-+      "//arkweb/chromium_ext/net/http/http_cache_transaction_utils_unittest.cc",
-+      "//arkweb/chromium_ext/net/http/http_proxy_connect_job_for_include_unittest.cc",
-+    ]
-+  }
-+
-   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
-   # enable the diagnostic by removing this line.
-   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
- }
- 

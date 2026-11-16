@@ -1444,6 +1444,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="2108204112555497972">Comprobadas hace <ph name="NUM_DAYS_HOURS_MINUTES" /></translation>
 <translation id="2108349519800154983">{COUNT,plural, =1{Número de teléfono}other{# números de teléfono}}</translation>
 <translation id="2109384632594340939">imagen de perfil</translation>
+<translation id="2101982145804934852">Permitir que esta extensión lea y modifique tus datos en los sitios web que visites:</translation>
 <translation id="2110941575868943054">Con permiso para buscar dispositivos Bluetooth</translation>
 <translation id="211144231511833662">Borrar tipos</translation>
 <translation id="2111670510994270194">Nueva pestaña a la derecha</translation>

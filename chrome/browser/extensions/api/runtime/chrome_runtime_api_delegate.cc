@@ -65,6 +65,11 @@
 #include "chrome/browser/devtools/devtools_window.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_NWEB_EX)
+#include "extensions/common/manifest_handlers/options_page_info.h"
+#include "ohos_nweb_ex/core/arkweb/nweb_extension_manager_delegate_impl.h"
+#endif
+
 namespace {
 
 using extensions::Extension;

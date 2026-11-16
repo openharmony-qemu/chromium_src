@@ -56,6 +56,8 @@ class LayerTreeHostCommon;
 class LayerTreeImpl;
 class MicroBenchmark;
 class PictureLayer;
+class LayerExt;
+class LayerUtils;
 class PropertyTrees;
 
 struct CommitState;

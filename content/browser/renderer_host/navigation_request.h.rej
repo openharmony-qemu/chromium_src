@@ -51,56 +51,6 @@ diff a/content/browser/renderer_host/navigation_request.h b/content/browser/rend
    enum NavigationState {
      // Initial state.
      NOT_STARTED = 0,
-@@ -365,12 +384,21 @@ class CONTENT_EXPORT NavigationRequest
-   // for eligible COOP header values, this function also verifies other
-   // criteria, such as whether this feature is enabled on the device (e.g.,
-   // above memory threshold) or whether the site is already isolated.
-   bool ShouldRequestSiteIsolationForCOOP();
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
-+  void SetCustomViewportWidth(int32_t width) override;
-+#endif
-+
-   // NavigationHandle implementation:
-   int64_t GetNavigationId() const override;
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  // Get extra headers for this navigation.
-+  const std::string& GetExtraHeaders() const override;
-+  std::string GetCompleteHeaders() const override;
-+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
-   ukm::SourceId GetNextPageUkmSourceId() override;
-   const GURL& GetURL() override;
-   SiteInstanceImpl* GetStartingSiteInstance() override;
-   SiteInstanceImpl* GetSourceSiteInstance() override;
-   bool IsInMainFrame() const override;
-@@ -508,15 +536,27 @@ class CONTENT_EXPORT NavigationRequest
-   // End of mojom::NavigationRendererCancellationListener implementation.
- 
-   void RegisterCommitDeferringConditionForTesting(
-       std::unique_ptr<CommitDeferringCondition> condition);
- 
-+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
-+  bool NeedsReloadWithFallbackProxy() override;
-+  ErrorPageReloadReason  GetCurrentReloadReason() override;
-+  int GetOriginalNetErrorCode() override;
-+  bool HasBeenReloadedForThisReason(ErrorPageReloadReason  reason) override;
-+#endif      
-+
-   // Used by tests that want to control the timing of cookie access
-   // notifications.
-   void SetCookieAccessObserversForTesting(
-       std::unique_ptr<CookieAccessObservers> cookie_access_observers);
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  bool IsAutoReload() override;
-+  void OnReportNewNavigationInfo(const std::string& page_trace_id) override;
-+#endif
-+
-   // Called on the UI thread by the Navigator to start the navigation.
-   // The NavigationRequest can be deleted while BeginNavigation() is called.
-   void BeginNavigation();
- 
-   const blink::mojom::CommonNavigationParams& common_params() const {
 @@ -1729,10 +1788,13 @@ class CONTENT_EXPORT NavigationRequest
        std::optional<base::SafeRef<RenderFrameHostImpl>>
            rfh_restored_from_back_forward_cache,

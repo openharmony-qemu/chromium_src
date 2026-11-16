@@ -707,6 +707,12 @@ void AutofillAgent::FocusedElementChanged(
                   new_focused_element == GetDocument().FocusedElement()
               ? SynchronousFormCache(*extracted_form)
               : SynchronousFormCache());
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+      if (focused_node_was_last_clicked) {
+        AsAutofillAgentExt()->SetIsNeedToCreatedPopup(true);
+        AsAutofillAgentExt()->SetCreatedPopupTime(base::TimeTicks::Now());
+      }
+#endif
     }
   };
 

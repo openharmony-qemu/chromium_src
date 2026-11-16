@@ -10618,7 +10618,8 @@
 <translation id="9062873887761404531">清除導覽快速鍵</translation>
 <translation id="9063208415146866933">第<ph name="ERROR_LINE_START" />至第<ph name="ERROR_LINE_END" />行有錯</translation>
 <translation id="9064275926664971810">啟用「自動填入」功能，輕鬆一按即可填妥表格</translation>
-<translation id="9065203028668620118">編輯</translation>
+<translation id="9064735624474258556">此擴展程式無法讀取和更改網站資訊，也無法在背景運行</translation>
+<translation id="9065203028668620118">修改</translation>
 <translation id="9066394310994446814">系統根據您以前使用 Google 服務的活動顯示這個項目。您可以前往 <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> 查看和刪除資料以及變更設定。
         <ph name="BREAK" />
         <ph name="BREAK" />

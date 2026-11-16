@@ -4481,6 +4481,11 @@ bool LayerTreeHostImpl::InitializeFrameSink(
     AllocateLocalSurfaceId();
   }
 
+  if (need_layer_tree_frame_sink_) {
+    OnSetBypassVsyncCondition(condition_);
+    need_layer_tree_frame_sink_ = false;
+  }
+
   return true;
 }
 

@@ -1025,6 +1025,14 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
   }
 
   bool should_swap = !disable_swap_until_resize_ && should_draw && size_matches;
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE) && !defined(COMPONENT_BUILD) // FIXME
+  should_swap = display_utils_->ShouldDisableSwap(should_swap);
+#endif  // ARKWEB_MAXIMIZE_RESIZE
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  if (IsEvictUnlockFrameEnabled()) {
+    should_swap = !disable_draw_and_swap_on_next_frame_ && should_swap;
+  }
+#endif
   if (should_swap) {
     PresentationGroupTiming& presentation_group_timing =
         pending_presentation_group_timings_.emplace_back();

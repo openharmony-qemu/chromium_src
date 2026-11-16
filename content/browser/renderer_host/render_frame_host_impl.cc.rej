@@ -199,20 +199,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
    // DidCommitNavigationInternal() and the end of this function. Avoid adding
    // code below unless absolutely needed specifically for page activation.
  
-@@ -6393,10 +6492,13 @@ NavigationRequest* RenderFrameHostImpl::GetSameDocumentNavigationRequest(
-              : request->second.get();
- }
- 
- void RenderFrameHostImpl::ResetOwnedNavigationRequests(
-     NavigationDiscardReason reason) {
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+  OnResetOwnedNavigationRequests(reason);
-+#endif
-   if (lifecycle_state_ == LifecycleStateImpl::kPendingCommit) {
-     // Pending commit RenderFrameHosts should never have same document
-     // navigation requests yet, as they do not have a real document committed
-     // yet.
-     DCHECK(same_document_navigation_requests_.empty());
 @@ -8920,11 +9038,15 @@ void RenderFrameHostImpl::EnterFullscreen(
    }
  

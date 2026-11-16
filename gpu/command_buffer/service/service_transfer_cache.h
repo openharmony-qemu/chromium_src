@@ -46,6 +46,10 @@ namespace gpu {
 class GPU_GLES2_EXPORT ServiceTransferCache
     : public base::trace_event::MemoryDumpProvider {
  public:
+  friend class ServiceTransferCacheExt;
+  virtual raw_ptr<ServiceTransferCacheExt> AsServiceTransferCacheExt() {
+    return nullptr;
+  }
   struct GPU_GLES2_EXPORT EntryKey {
     EntryKey(int decoder_id,
              cc::TransferCacheEntryType entry_type,

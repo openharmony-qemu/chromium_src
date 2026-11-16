@@ -438,17 +438,3 @@ diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039"><ph name="USERNAME" />에 로그인할 수 없음</translation>
  <translation id="8813872945700551674">부모님에게 ‘<ph name="EXTENSION_NAME" />’ 승인을 요청하세요</translation>
  <translation id="8813937837706331325">메모리 다소 절약</translation>
-@@ -11800,11 +11823,12 @@ https://support.google.com/chromebook/?p=sm</translation>
- <translation id="9061521313218438086">공개 정보 유출로 인해 노출된 비밀번호를 Chrome에서 발견하는 경우, Google 비밀번호 관리자는 사용자가 로그인 시 비밀번호를 변경할 수 있도록 제안합니다.</translation>
- <translation id="9061694916020926968">Chromebook용 Steam(베타)을 사용하려면 Google 계정에 로그인해야 합니다. 로그인한 후 다시 시도해 보세요.</translation>
- <translation id="9062468308252555888">14배</translation>
- <translation id="9063208415146866933"><ph name="ERROR_LINE_START" />행부터 <ph name="ERROR_LINE_END" />행까지에 오류가 있음</translation>
- <translation id="9064275926664971810">클릭 한 번으로 양식을 작성하는 자동 완성 사용</translation>
--<translation id="9065203028668620118">수정</translation>
-+<translation id="9064735624474258556">이 확장 프로그램은 사이트 정보를 읽고 수정할 수 없으며 백그라운드에서 실행할 수 없습니다</translation>
-+<translation id="9065203028668620118">편집</translation>
- <translation id="9066394310994446814">과거의 Google 서비스 이용 활동을 바탕으로 표시된 항목입니다. <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />에서 데이터를 확인 및 삭제하고 설정을 변경할 수 있습니다.
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Google에서 수집하는 데이터와 수집 목적을 자세히 알아보려면 <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />을 참고하세요.</translation>
- <translation id="9066782832737749352">텍스트 음성 변환</translation>

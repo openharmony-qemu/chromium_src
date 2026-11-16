@@ -1,21 +1,4 @@
 diff a/chrome/browser/extensions/extension_install_prompt.cc b/chrome/browser/extensions/extension_install_prompt.cc	(rejected hunks)
-@@ -45,10 +45,16 @@
- #include "ui/base/resource/resource_scale_factor.h"
- #include "ui/base/ui_base_types.h"
- #include "ui/gfx/image/image_skia.h"
- #include "ui/gfx/image/image_skia_rep.h"
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+#include "arkweb/chromium_ext/chrome/browser/extensions/extension_install_prompt_ext.h"
-+#include "arkweb/chromium_ext/chrome/browser/ui/extensions/installation_error_infobar_delegate_ohos.h"
-+#include "arkweb/chromium_ext/extensions/browser/custom_handler.h"
-+#endif // BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+
- static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
- 
- using extensions::Extension;
- using extensions::Manifest;
- using extensions::PermissionMessage;
 @@ -77,10 +83,11 @@ SkBitmap GetDefaultIconBitmapForMaxScaleFactor(bool is_app) {
  
  ExtensionInstallPrompt::PromptType

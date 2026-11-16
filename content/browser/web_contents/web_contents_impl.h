@@ -240,11 +240,21 @@ class CONTENT_EXPORT WebContentsImpl
       public base::trace_event::TraceSessionObserver {
  public:
   class FriendWrapper;
+  friend class WebContentsImplExt;
+  friend class WebContentsImplUtils;
 
   WebContentsImpl(const WebContentsImpl&) = delete;
   WebContentsImpl& operator=(const WebContentsImpl&) = delete;
 
   ~WebContentsImpl() override;
+
+  virtual content::WebContentsImplExt* AsWebContentsImplExt() {
+    return nullptr;
+  }
+
+  virtual base::WeakPtr<content::WebContentsImplExt> AsWebContentsImplExtWeakThis() {
+    return nullptr;
+  }
 
   static std::unique_ptr<WebContentsImpl> CreateWithOpener(
       const WebContents::CreateParams& params,
@@ -322,7 +332,14 @@ class CONTENT_EXPORT WebContentsImpl
 
   // Called on screen information changes; |is_multi_screen_changed| is true iff
   // the plurality of connected screens changed (e.g. 1 screen <-> 2 screens).
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  void OnScreensChange(bool is_multi_screen_changed, int screen_count);
+  void DiscardCompositingResources();
+  bool IsWebContentsFocused() const;
+  bool IsSingleScreen() const;
+#else
   void OnScreensChange(bool is_multi_screen_changed);
+#endif
 
   void OnScreenOrientationChange();
 
@@ -721,7 +738,18 @@ class CONTENT_EXPORT WebContentsImpl
   const blink::web_pref::WebPreferences& GetOrCreateWebPreferences() override;
   void NotifyPreferencesChanged() override;
   void SetWebPreferences(const blink::web_pref::WebPreferences& prefs) override;
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  // 作用：CDP脚本执行禁用状态管理；合理性：ArkWeb的PageBroadcast不工作，需在
+  // WebContentsImpl中持久化CDP JS禁用状态以跨导航传播；必要性：删除后JS禁用无法跨导航
+  void SetCdpScriptExecutionDisabled(bool disabled);
+  bool IsCdpScriptExecutionDisabled() const;
+  void UpdateWebPreferencesAfterNavigation(NavigationHandle* navigation_handle);
+#endif  // BUILDFLAG(ARKWEB_DEVTOOLS)
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  void OnWebPreferencesChanged(int32_t usage_scenario_type = 99) override;
+#else
   void OnWebPreferencesChanged() override;
+#endif
 
   void AboutToBeDiscarded(WebContents* new_contents) override;
   void NotifyWasDiscarded() override;
@@ -730,6 +758,12 @@ class CONTENT_EXPORT WebContentsImpl
       int max_dimension_dips) override;
 
   void SetOverscrollNavigationEnabled(bool enabled) override;
+
+#if BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
+  void NotifyFrameGoneReason(base::TerminationStatus status, int exit_code) override;
+
+  bool GetIframeLoadingFlag() override;
+#endif  // ARKWEB_NOT_LOAD_IFRAME
 
   // RenderFrameHostDelegate ---------------------------------------------------
   void OnDidBlockNavigation(

@@ -50,6 +50,7 @@ class MockInputHandler;
 class ScrollbarController;
 class ScrollElasticityHelper;
 class Viewport;
+class InputHandlerUtils;
 
 enum class PointerResultType { kUnhandled = 0, kScrollbarScroll };
 
@@ -954,6 +955,8 @@ class CC_EXPORT InputHandler : public InputDelegateForCompositor {
   base::flat_set<ElementId> pending_scrollend_containers_;
 
   base::TimeTicks last_scroll_begin_time_;
+
+  std::unique_ptr<InputHandlerUtils> handler_utils_;
 
   // https://drafts.csswg.org/css-scroll-snap-1/#scroll-types.
   ScrollSourceType last_latched_scroll_source_type_ = ScrollSourceType::kNone;

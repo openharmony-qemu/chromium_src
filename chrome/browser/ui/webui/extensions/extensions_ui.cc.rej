@@ -90,27 +90,6 @@ diff a/chrome/browser/ui/webui/extensions/extensions_ui.cc b/chrome/browser/ui/w
        {"hostPermissionsSubHeading",
         IDS_EXTENSIONS_HOST_PERMISSIONS_SUB_HEADING},
        {"hostAccessAskOnEveryVisit",
-@@ -172,12 +220,20 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
-       // a plural string instead. Unfortunately, this is non-trivial since we
-       // don't expose that capability to JS yet. Since we don't know it's a
-       // problem, use a simple placeholder for now.
-       {"itemInspectViewsExtra", IDS_EXTENSIONS_ITEM_INSPECT_VIEWS_EXTRA},
-       {"noActiveViews", IDS_EXTENSIONS_ITEM_NO_ACTIVE_VIEWS},
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+      {"itemAllowIncognito", IDS_EXTENSIONS_ITEM_ALLOW_INCOGNITO_V2},
-+#else
-       {"itemAllowIncognito", IDS_EXTENSIONS_ITEM_ALLOW_INCOGNITO},
-+#endif
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+      {"itemAllowUserScripts", IDS_EXTENSIONS_ITEM_ALLOW_USER_SCRIPTS_V2},
-+#else
-       {"itemAllowUserScripts", IDS_EXTENSIONS_ITEM_ALLOW_USER_SCRIPTS},
-+#endif
-       {"itemDescriptionLabel", IDS_EXTENSIONS_ITEM_DESCRIPTION},
-       {"itemDependencies", IDS_EXTENSIONS_ITEM_DEPENDENCIES},
-       {"itemDependentEntry", IDS_EXTENSIONS_DEPENDENT_ENTRY},
-       {"itemDetails", IDS_EXTENSIONS_ITEM_DETAILS},
-       {"itemDetailsBackButtonAriaLabel",
 @@ -212,32 +268,45 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
        {"activityLogCollapseAll", IDS_EXTENSIONS_ACTIVITY_LOG_COLLAPSE_ALL},
        {"activityLogExportHistory", IDS_EXTENSIONS_ACTIVITY_LOG_EXPORT_HISTORY},

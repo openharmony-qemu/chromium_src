@@ -388,8 +388,17 @@ class CONTENT_EXPORT NavigationRequest
   // above memory threshold) or whether the site is already isolated.
   bool ShouldRequestSiteIsolationForCOOP();
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  void SetCustomViewportWidth(int32_t width) override;
+#endif
+
   // NavigationHandle implementation:
   int64_t GetNavigationId() const override;
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  // Get extra headers for this navigation.
+  const std::string& GetExtraHeaders() const override;
+  std::string GetCompleteHeaders() const override;
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
   ukm::SourceId GetNextPageUkmSourceId() override;
   const GURL& GetURL() override;
   SiteInstanceImpl* GetStartingSiteInstance() override;
@@ -562,10 +571,22 @@ class CONTENT_EXPORT NavigationRequest
   void RegisterCommitDeferringConditionForTesting(
       std::unique_ptr<CommitDeferringCondition> condition);
 
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  bool NeedsReloadWithFallbackProxy() override;
+  ErrorPageReloadReason  GetCurrentReloadReason() override;
+  int GetOriginalNetErrorCode() override;
+  bool HasBeenReloadedForThisReason(ErrorPageReloadReason  reason) override;
+#endif      
+
   // Used by tests that want to control the timing of cookie access
   // notifications.
   void SetCookieAccessObserversForTesting(
       std::unique_ptr<CookieAccessObservers> cookie_access_observers);
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  bool IsAutoReload() override;
+  void OnReportNewNavigationInfo(const std::string& page_trace_id) override;
+#endif
 
   // Called on the UI thread by the Navigator to start the navigation.
   // The NavigationRequest can be deleted while BeginNavigation() is called.

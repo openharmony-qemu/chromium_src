@@ -418,19 +418,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="8139440916039659819">カーソル アクセラレーション</translation>
  <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />、<ph name="SECOND_DEVICE" /></translation>
  <translation id="8140108728130537923">お使いの<ph name="BEGIN_LINK" />ブラウザは <ph name="BROWSER_DOMAIN" /><ph name="END_LINK" /> によって、<ph name="BEGIN_LINK" />プロフィールは <ph name="PROFILE_DOMAIN" /> によって管理<ph name="END_LINK" />されています</translation>
-@@ -11227,11 +11248,11 @@
- <translation id="8709368517685334931">以前の色は Chrome ウェブストアから入手できます</translation>
- <translation id="8710414664106871428">ファンタジー</translation>
- <translation id="8710550057342691420">類似のタブを整理</translation>
- <translation id="8711402221661888347">ピクルス</translation>
- <translation id="8711538096655725662">アクセスしたすべてのサイトで自動的に実行します</translation>
--<translation id="8712637175834984815">理解しました</translation>
-+<translation id="8712637175834984815">OK</translation>
- <translation id="8713110120305151436">クイック設定にユーザー補助オプションを表示する</translation>
- <translation id="8713570323158206935"><ph name="BEGIN_LINK1" />システム情報<ph name="END_LINK1" />を送信する</translation>
- <translation id="8713761545374852805">レビュー、メール、ソーシャル メディアの投稿、エッセイなどを書く際にサポートを利用できます</translation>
- <translation id="871445143952086903">商品を比較すると、その商品のタブのタイトルと URL が Google に送信されます</translation>
- <translation id="8714731224866194981">スマートフォンの写真とアプリを表示しますメッセージの通知にすばやく返信します。</translation>
 @@ -11245,10 +11266,11 @@
  <translation id="8719665168401479425">顔の動きで操作する</translation>
  <translation id="8720200012906404956">モバイル ネットワークを検出しています。<ph name="BEGIN_LINK" />詳細<ph name="END_LINK" /></translation>

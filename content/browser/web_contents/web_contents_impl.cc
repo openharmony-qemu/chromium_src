@@ -821,7 +821,7 @@ std::unique_ptr<WebContents> WebContents::CreateWithSessionStorage(
     const SessionStorageNamespaceHandleMap& session_storage_namespace_map) {
   OPTIONAL_TRACE_EVENT0("content", "WebContents::CreateWithSessionStorage");
   std::unique_ptr<WebContentsImpl> new_contents(
-      new WebContentsImpl(params.browser_context));
+      new WebContentsImplExt(params.browser_context));
   RenderFrameHostImpl* opener_rfh = FindOpenerRFH(params);
   FrameTreeNode* opener = nullptr;
   if (opener_rfh) {

@@ -187,6 +187,9 @@ void DisplayScheduler::OnDisplayDamaged(SurfaceId surface_id,
   base::AutoReset<bool> auto_reset(&inside_surface_damaged_, true);
 
   needs_draw_ = true;
+#if !defined(COMPONENT_BUILD) // FIXME
+  display_scheduler_utils_->OnDisplayDamaged(surface_id);
+#endif
   MaybeStartObservingBeginFrames();
   UpdateHasPendingSurfaces();
 

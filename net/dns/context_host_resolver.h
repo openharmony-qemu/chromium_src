@@ -96,6 +96,22 @@ class NET_EXPORT ContextHostResolver : public HostResolver {
     return resolve_context_.get();
   }
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  void GetLocalAddress(IPEndPoint* address) override;
+  bool CanUseSecureDnsFallback() const override;
+  bool IsDomainInWhitelist(const std::string& domain) const override;
+  bool IsIframeFallbackEnabled() const override;
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  std::string GetDnsServersString() override;
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK_ON_DNS_HIJACKING)
+  bool NeedRetryDnsOnDnsHijack(const GURL& url,
+                               const std::string& errorcode) const override;
+#endif
+
  private:
   std::unique_ptr<ResolveHostRequest> CreateRequestInternal(
       HostResolver::Host host,

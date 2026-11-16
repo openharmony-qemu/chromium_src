@@ -32,21 +32,3 @@ diff a/media/audio/audio_manager_base.h b/media/audio/audio_manager_base.h	(reje
    virtual void GetAudioInputDeviceNames(AudioDeviceNames* device_names);
  
    // Appends a list of available output devices to |device_names|,
-@@ -208,10 +238,17 @@ class MEDIA_EXPORT AudioManagerBase : public AudioManager {
-   // Proxy for creating AudioLog objects.
-   const raw_ptr<AudioLogFactory, DanglingUntriaged> audio_log_factory_;
- 
-   // Debug recording manager.
-   std::unique_ptr<AudioDebugRecordingManager> debug_recording_manager_;
-+
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
-+  absl::flat_hash_map<raw_ptr<AudioOutputStream, CtnExperimental>, AudioParameters>
-+      stream_parameters_map_ GUARDED_BY(stream_parameters_map_lock_);
-+  std::map<int, std::set<raw_ptr<AudioInputStream, CtnExperimental>>> nweb_input_streams_map_;
-+  base::Lock stream_parameters_map_lock_;
-+#endif // ARKWEB_MEDIA_CAPTURE
- };
- 
- }  // namespace media
- 
- #endif  // MEDIA_AUDIO_AUDIO_MANAGER_BASE_H_

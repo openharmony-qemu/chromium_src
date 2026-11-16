@@ -1455,6 +1455,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="2108204112555497972">Checked <ph name="NUM_DAYS_HOURS_MINUTES" /> ago</translation>
 <translation id="2108349519800154983">{COUNT,plural, =1{Phone number}other{# phone numbers}}</translation>
 <translation id="2109384632594340939">profile picture</translation>
+<translation id="2101982145804934852">Allow this extension to read and modify your data on websites you visit:</translation>
 <translation id="2110941575868943054">Allowed to look for Bluetooth devices</translation>
 <translation id="211144231511833662">Clear types</translation>
 <translation id="2111670510994270194">New tab to the right</translation>

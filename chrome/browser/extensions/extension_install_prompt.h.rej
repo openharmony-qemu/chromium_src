@@ -47,18 +47,3 @@ diff a/chrome/browser/extensions/extension_install_prompt.h b/chrome/browser/ext
      bool has_webstore_data_;
  
      base::ObserverList<Observer> observers_;
-@@ -248,11 +263,13 @@ class ExtensionInstallPrompt {
-       std::unique_ptr<ExtensionInstallPrompt::Prompt>)>;
- 
-   // Callback to show the default extension install dialog.
-   // The implementations of this function are platform-specific.
-   static ShowDialogCallback GetDefaultShowDialogCallback();
--
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  static ShowDialogCallback GetOhosShowDialogCallback();
-+#endif
-   // Returns the appropriate prompt type for the given `extension`.
-   // TODO(devlin): This method is yucky - callers probably only care about one
-   // prompt type. We just need to comb through and figure out what it is.
-   static PromptType GetReEnablePromptTypeForExtension(
-       content::BrowserContext* context,

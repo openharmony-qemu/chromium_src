@@ -13,26 +13,3 @@ diff a/extensions/browser/extension_prefs.cc b/extensions/browser/extension_pref
    registry->RegisterBooleanPref(
        UserScriptManager::kUserScriptsToggleMigratedPref.name,
        /*default_value=*/false);
-@@ -2341,10 +2367,22 @@ void ExtensionPrefs::PopulateExtensionInfoPrefs(
-     int install_flags,
-     const std::string& install_parameter,
-     base::Value::Dict ruleset_install_prefs,
-     prefs::DictionaryValueUpdate* extension_dict,
-     base::Value::List& removed_prefs) {
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  base::Value::List to_write;
-+  for (int value : disable_reasons) {
-+    to_write.Append(value);
-+  }
-+
-+  if (!to_write.empty()) {
-+    LOG_FEEDBACK(INFO) << "disable reasons is " << to_write.DebugString()
-+                       << ",id is " << extension->id();
-+  }
-+#endif
-+
-   extension_dict->Set(kPrefDisableReasons,
-                       base::Value(IntegerSetToList(disable_reasons)));
-   extension_dict->SetInteger(kPrefLocation,
-                              static_cast<int>(extension->location()));
-   extension_dict->SetInteger(kPrefCreationFlags, extension->creation_flags());

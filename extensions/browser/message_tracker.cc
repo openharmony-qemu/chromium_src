@@ -6,6 +6,7 @@
 
 #include <map>
 
+#include "arkweb/build/features/features.h"
 #include "base/functional/callback_helpers.h"
 #include "base/memory/singleton.h"
 #include "base/memory/weak_ptr.h"

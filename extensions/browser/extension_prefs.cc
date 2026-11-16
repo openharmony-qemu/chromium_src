@@ -2372,6 +2372,18 @@ void ExtensionPrefs::PopulateExtensionInfoPrefs(
     base::DictValue ruleset_install_prefs,
     prefs::DictionaryValueUpdate* extension_dict,
     base::ListValue& removed_prefs) {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  base::Value::List to_write;
+  for (int value : disable_reasons) {
+    to_write.Append(value);
+  }
+
+  if (!to_write.empty()) {
+    LOG_FEEDBACK(INFO) << "disable reasons is " << to_write.DebugString()
+                       << ",id is " << extension->id();
+  }
+#endif
+
   extension_dict->Set(kPrefDisableReasons,
                       base::Value(IntegerSetToList(disable_reasons)));
   extension_dict->SetInteger(kPrefLocation,

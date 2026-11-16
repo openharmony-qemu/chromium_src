@@ -561,6 +561,9 @@ class ChromeFileSystemAccessPermissionContextTest : public testing::Test {
       base::test::TaskEnvironment::TimeSource::MOCK_TIME};
   base::ScopedTempDir temp_dir_;
   base::ScopedTempDir profile_dir_;
+#if BUILDFLAG(IS_OHOS)
+  std::unique_ptr<base::ScopedPathOverride> temp_override_;
+#endif
   content::RenderViewHostTestEnabler render_view_host_test_enabler_;
   std::unique_ptr<TestingProfile> profile_;
   std::unique_ptr<WebContents> web_contents_;

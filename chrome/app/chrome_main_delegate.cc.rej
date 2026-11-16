@@ -187,20 +187,3 @@ diff a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc	(
    MaybePatchGdiGetFontData();
  #endif
  }
-@@ -1504,14 +1531,16 @@ void ChromeMainDelegate::SandboxInitialized(const std::string& process_type) {
-   // `kPersistentHistogramsFeature` and `kPersistentHistogramsStorage` will
-   // not be used. Persist histograms to a memory-mapped file.
-   if (process_type.empty() && !headless::IsHeadlessMode()) {
-     base::FilePath metrics_dir;
-     if (base::PathService::Get(chrome::DIR_USER_DATA, &metrics_dir)) {
-+#if !BUILDFLAG(ARKWEB_CRASHPAD)      
-       InstantiatePersistentHistograms(
-           metrics_dir,
-           /*persistent_histograms_enabled=*/true,
-           /*storage=*/kPersistentHistogramStorageMappedFile);
-+#endif          
-     } else {
-       DUMP_WILL_BE_NOTREACHED();
-     }
-   }
- }

@@ -39,21 +39,6 @@ diff a/pdf/pdfium/pdfium_engine.cc b/pdf/pdfium/pdfium_engine.cc	(rejected hunks
    next_page_to_search_ = -1;
    last_page_to_search_ = -1;
    last_character_index_to_search_ = -1;
-@@ -2746,10 +2829,14 @@ void PDFiumEngine::SelectAll() {
-   for (const auto& page : pages_) {
-     if (page->GetCharCount()) {
-       selection_.push_back(PDFiumRange::AllTextOnPage(page.get()));
-     }
-   }
-+#if BUILDFLAG(ARKWEB_PDF)
-+  is_finding_result_ = false;
-+  range_moved_ = false;
-+#endif  // BUILDFLAG(ARKWEB_PDF)
- 
-   if (caret_ && IsSelecting()) {
-     caret_->SetVisible(false);
-   }
- }
 @@ -2831,10 +2925,11 @@ base::Value::Dict PDFiumEngine::TraverseBookmarks(FPDF_BOOKMARK bookmark,
          /*check_expected_size=*/true);
      if (!uri.empty() && base::IsStringUTF8AllowingNoncharacters(uri)) {

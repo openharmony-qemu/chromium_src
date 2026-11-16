@@ -699,6 +699,10 @@ class ProfileManager : public Profile::Delegate {
   // Controls whether to initialize some services. Only disabled for testing.
   bool do_final_services_init_ = true;
 
+#if BUILDFLAG(ARKWEB_COOKIE)
+  bool persist_session_cookies_ = false;
+#endif
+
   bool defer_async_loading_ = true;
   std::vector<base::OnceClosure> deferred_asynchronous_loads_;
 

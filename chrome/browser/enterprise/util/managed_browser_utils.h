@@ -20,6 +20,10 @@
 #include "ui/gfx/image/image.h"
 #include "url/gurl.h"
 
+#if BUILDFLAG(IS_OHOS)
+#include "base/values.h"
+#endif  // BUILDFLAG(IS_OHOS)
+
 class AccountInfo;
 struct CoreAccountId;
 class GURL;

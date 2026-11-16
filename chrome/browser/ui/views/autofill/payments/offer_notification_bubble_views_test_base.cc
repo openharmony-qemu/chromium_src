@@ -38,7 +38,11 @@ constexpr char kDefaultTestValuePropText[] = "5% off on shoes. Up to $50.";
 constexpr char kDefaultTestSeeDetailsText[] = "See details";
 constexpr char kDefaultTestUsageInstructionsText[] =
     "Click the promo code field at checkout to autofill it.";
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+constexpr char kDefaultTestDetailsUrlString[] = "https://***";
+#else
 constexpr char kDefaultTestDetailsUrlString[] = "https://pay.google.com";
+#endif
 constexpr char kDefaultTestOfferShortTitle[] = "5% off";
 constexpr int64_t kCreditCardInstrumentId = 0x4444;
 }  // namespace

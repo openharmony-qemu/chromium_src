@@ -526,6 +526,10 @@ void MediaGalleriesPreferences::OnStorageMonitorInit(
   initialized_ = true;
 
   StorageMonitor* monitor = StorageMonitor::GetInstance();
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (!monitor)
+    return;
+#endif
   CHECK(monitor->IsInitialized(), base::NotFatalUntil::M161);
 
   InitFromPrefs();

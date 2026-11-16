@@ -1,20 +1,4 @@
 diff a/chrome/browser/ui/browser.h b/chrome/browser/ui/browser.h	(rejected hunks)
-@@ -386,10 +386,15 @@ class Browser : public TabStripModelObserver,
-   Browser(const Browser&) = delete;
-   Browser& operator=(const Browser&) = delete;
- 
-   ~Browser() override;
- 
-+#if BUILDFLAG(IS_OHOS)
-+  void NewWindowTask(std::string url);
-+  void NewWindow(std::string url);
-+#endif
-+
-   // Set overrides for the initial window bounds and maximized state.
-   void set_override_bounds(const gfx::Rect& bounds) {
-     override_bounds_ = bounds;
-   }
-   ui::mojom::WindowShowState initial_show_state() const {
 @@ -719,11 +724,15 @@ class Browser : public TabStripModelObserver,
    // Overridden from content::WebContentsDelegate:
    void ActivateContents(content::WebContents* contents) override;

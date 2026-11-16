@@ -12,28 +12,6 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.h b/third
  // helps prevent raw strings from being scattered throughout the source, and
  // can provide a convenient way to remember to update the histograms.xml file
  // when changes or additions are made.
-@@ -126,10 +132,21 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
-       public media::Pipeline::Client,
-       public media::MediaObserverClient,
-       public media::DemuxerManager::Client,
-       public WebSurfaceLayerBridgeObserver {
-  public:
-+  friend class WebMediaPlayerImplExt;
-+  friend class WebMediaPlayerImplUtils;
-+
-+  virtual blink::WebMediaPlayerImplExt* AsWebMediaPlayerImplExt() {
-+    return nullptr;
-+  }
-+  virtual base::WeakPtr<WebMediaPlayerImplExt> WebMediaPlayerImplExtWeakThis() {
-+    return nullptr;
-+  }
-+  std::unique_ptr<WebMediaPlayerImplUtils> webMediaPlayerImplUtils_;
-+
-   // Constructs a WebMediaPlayer implementation using Chromium's media stack.
-   // |delegate| and |renderer_factory_selector| must not be null.
-   WebMediaPlayerImpl(
-       WebLocalFrame* frame,
-       MediaPlayerClient* client,
 @@ -274,12 +291,21 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
        WebFullscreenVideoStatus fullscreen_video_status) override;
    void OnHasNativeControlsChanged(bool) override;

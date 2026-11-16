@@ -11,36 +11,6 @@ diff a/third_party/blink/renderer/core/BUILD.gn b/third_party/blink/renderer/cor
  import("//third_party/blink/renderer/core/sanitizer/build.gni")
  import("//third_party/blink/renderer/core/scheduler/build.gni")
  import(
-@@ -88,18 +89,29 @@ import("//third_party/blink/renderer/core/view_transition/build.gni")
- import("//third_party/blink/renderer/core/workers/build.gni")
- import("//third_party/blink/renderer/core/xml/build.gni")
- import("//third_party/blink/renderer/core/xmlhttprequest/build.gni")
- import("//third_party/blink/renderer/platform/platform_generated.gni")
- import("//third_party/protobuf/proto_library.gni")
-+import("//arkweb/build/features/features.gni")
- 
- if (is_ios) {
-   import("//build/config/ios/bundle_data_from_filelist.gni")
- }
- 
-+if (is_arkweb) {
-+  import("//arkweb/chromium_ext/chromium_ext.gni")
-+}
-+
-+if (defined(is_arkweb_ext) && is_arkweb_ext) {
-+  import("//arkweb/ohos_nweb_ex/build/features/features.gni")
-+}
-+
- visibility = [
-   "//third_party/blink/public/*",
-   "//third_party/blink/renderer/*",
-+  "//arkweb/chromium_ext/ohos_test/fuzztest/third_party/blink/renderer/core/*",
-+  "//arkweb/chromium_ext/ohos_test/fuzztest/chromium_ext/third_party/blink/renderer/core/*",
- ]
- 
- rel_blink_core_gen_dir = rebase_path(blink_core_output_dir, root_build_dir)
- 
- # arguments for code that builds as part of core.
 @@ -358,15 +374,36 @@ component("core") {
    sources += rebase_path(blink_core_sources_xml, "", "xml")
    sources +=

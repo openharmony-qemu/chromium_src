@@ -995,6 +995,14 @@ void HostResolverManager::Job::OnDnsTaskComplete(
   }
 
   base::TimeDelta duration = tick_clock_->NowTicks() - start_time;
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  if (base::FeatureList::IsEnabled(
+          network::features::kEnableNwebExHttpDnsFallback) &&
+      AsArkWebHostResolverManagerJobExt()) {
+    AsArkWebHostResolverManagerJobExt()->ReportDnsFallBackTaskResult(
+        legacy_results, duration);
+  }
+#endif
   if (legacy_results.error() != OK) {
     OnDnsTaskFailure(dns_task_->AsWeakPtr(), duration, allow_fallback,
                      legacy_results, attempt_mode);
@@ -1407,7 +1415,13 @@ void HostResolverManager::Job::CompleteRequests(
     }
     req->OnJobCompleted(
         key_, results.error(),
-        /*is_secure_network_error=*/secure && results.error() != OK);
+        /*is_secure_network_error=*/secure && results.error() != OK
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+        ,
+        dns_status_, finished_tasks_, truncation_results,
+        secure_dns_fallback_resolved_
+#endif
+    );
 
     // Check if the resolver was destroyed as a result of running the
     // callback. If it was, we could continue, but we choose to bail.

@@ -2074,6 +2074,12 @@ void URLLoader::CancelRequest() {
 }
 
 void URLLoader::NotifyCompleted(int error_code) {
+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
+  if (url_request_->isolation_info().request_type() ==
+                        net::IsolationInfo::RequestType::kMainFrame) {
+    ReportMainResourceMetrics(url_request_.get(), error_code);
+  }
+#endif // BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
   // Ensure sending the final upload progress message here, since
   // OnResponseCompleted can be called without OnResponseStarted on cancellation
   // or error cases.

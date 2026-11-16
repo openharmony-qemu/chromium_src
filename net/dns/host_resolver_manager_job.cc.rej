@@ -99,25 +99,6 @@ diff a/net/dns/host_resolver_manager_job.cc b/net/dns/host_resolver_manager_job.
    HostCache::Entry legacy_results(results, base::Time::Now(),
                                    tick_clock_->NowTicks(),
                                    HostCache::Entry::SOURCE_DNS);
-@@ -791,10 +877,18 @@ void HostResolverManager::Job::OnDnsTaskComplete(
-       legacy_results.ip_endpoints().empty()) {
-     legacy_results.set_error(ERR_NAME_NOT_RESOLVED);
-   }
- 
-   base::TimeDelta duration = tick_clock_->NowTicks() - start_time;
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  if (base::FeatureList::IsEnabled(
-+          network::features::kEnableNwebExHttpDnsFallback) &&
-+      AsArkWebHostResolverManagerJobExt()) {
-+    AsArkWebHostResolverManagerJobExt()->ReportDnsFallBackTaskResult(
-+        legacy_results, duration);
-+  }
-+#endif
-   if (legacy_results.error() != OK) {
-     OnDnsTaskFailure(dns_task_->AsWeakPtr(), duration, allow_fallback,
-                      legacy_results, secure);
-     return;
-   }
 @@ -823,11 +917,16 @@ void HostResolverManager::Job::OnDnsTaskComplete(
                                secure ? TaskType::SECURE_DNS : TaskType::DNS);
      return;
@@ -154,25 +135,6 @@ diff a/net/dns/host_resolver_manager_job.cc b/net/dns/host_resolver_manager_job.
    // This job must be removed from resolver's |jobs_| now to make room for a
    // new job with the same key in case one of the OnComplete callbacks decides
    // to spawn one. Consequently, if the job was owned by |jobs_|, the job
-@@ -1112,11 +1216,17 @@ void HostResolverManager::Job::CompleteRequests(
-       req->set_results(
-           results.CopyWithDefaultPort(req->request_host().GetPort()));
-     }
-     req->OnJobCompleted(
-         key_, results.error(),
--        /*is_secure_network_error=*/secure && results.error() != OK);
-+        /*is_secure_network_error=*/secure && results.error() != OK
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+        ,
-+        dns_status_, finished_tasks_, truncation_results,
-+        secure_dns_fallback_resolved_
-+#endif
-+    );
- 
-     // Check if the resolver was destroyed as a result of running the
-     // callback. If it was, we could continue, but we choose to bail.
-     if (!resolver_.get()) {
-       return;
 @@ -1125,11 +1235,17 @@ void HostResolverManager::Job::CompleteRequests(
  
    while (!service_endpoint_requests_.empty()) {

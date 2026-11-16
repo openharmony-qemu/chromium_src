@@ -46,8 +46,11 @@ bool VerifyBuildIsTimely() {
 }  // namespace
 
 int main(int argc, char** argv) {
-  if (!VerifyBuildIsTimely())
+#if !BUILDFLAG(ARKWEB_TEST) && !BUILDFLAG(IS_OHOS)
+  if (!VerifyBuildIsTimely()) {
     return 1;
+  }
+#endif  // !ARKWEB_TEST && !IS_OHOS
 
   NetTestSuite test_suite(argc, argv);
 

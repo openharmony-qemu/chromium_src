@@ -30,9 +30,21 @@
 #include "net/socket/connection_attempts.h"
 #include "net/url_request/url_request_job.h"
 
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+#if BUILDFLAG(ENABLE_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/overrides/net/proxy_resolution/fallback_proxy_utils.h"
+#endif
+#include "arkweb/chromium_ext/net/proxy_resolution/fallback_proxy_config.h"
+#include "net/base/proxy_delegate.h"
+#endif
+
 #if BUILDFLAG(ENABLE_DEVICE_BOUND_SESSIONS)
 #include "net/device_bound_sessions/session_service.h"
 #endif  // BUILDFLAG(ENABLE_DEVICE_BOUND_SESSIONS)
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+#include "arkweb/chromium_ext/net/base/request_attempt.h"
+#endif
 
 namespace net {
 

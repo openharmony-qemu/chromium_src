@@ -12,29 +12,6 @@ diff a/services/network/network_context.cc b/services/network/network_context.cc
  #include "base/build_time.h"
  #include "base/callback_list.h"
  #include "base/check.h"
-@@ -201,10 +203,22 @@
- 
- #if BUILDFLAG(IS_ANDROID)
- #include "base/android/application_status_listener.h"
- #endif  // BUILDFLAG(IS_ANDROID)
- 
-+#if BUILDFLAG(ARKWEB_MEDIA)
-+#include "arkweb/chromium_ext/services/network/network_context_for_include.cc"
-+#endif // ARKWEB_MEDIA
-+
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+#include "arkweb/chromium_ext/services/network/prp_preload/include/page_res_parallel_preload_mgr.h"
-+#endif // BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+
-+#if BUILDFLAG(ARKWEB_ENCRYPT)
-+#include "arkweb/chromium_ext/components/cookie_config/ohos_cookie_store_util.h"
-+#endif
-+
- namespace network {
- 
- namespace {
- 
- net::CertVerifier* g_cert_verifier_for_testing = nullptr;
 @@ -1367,10 +1394,13 @@ void NetworkContext::ClearHttpCache(base::Time start_time,
    // |this| and guarantees it won't call its callback if deleted.
    http_cache_data_removers_.push_back(HttpCacheDataRemover::CreateAndStart(

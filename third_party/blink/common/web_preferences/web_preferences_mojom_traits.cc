@@ -53,6 +53,7 @@ bool StructTraits<blink::mojom::WebPreferencesDataView,
 #if BUILDFLAG(IS_ANDROID)
       || !data.ReadDefaultVideoPosterUrl(&out->default_video_poster_url)
 #endif
+      || WebPreferenceMojomBoolExt(data, out)
   )
     return false;
 

@@ -44,12 +44,15 @@ enum class DragHandlingResult {
 
 // This class takes care of dispatching all mouse events and keeps track of
 // positions and states of mouse.
-class CORE_EXPORT MouseEventManager final
+class CORE_EXPORT MouseEventManager
     : public GarbageCollected<MouseEventManager> {
+  friend class MouseEventManagerExt;
  public:
   MouseEventManager(LocalFrame&, ScrollManager&);
   MouseEventManager(const MouseEventManager&) = delete;
   MouseEventManager& operator=(const MouseEventManager&) = delete;
+  virtual MouseEventManagerExt* AsMouseEventManagerExt() { return nullptr; }
+  virtual const MouseEventManagerExt* AsMouseEventManagerExt() const { return nullptr; }
   void Trace(Visitor*) const;
 
   // Returns the DOM event that was dispatched plus the result of dispatch.

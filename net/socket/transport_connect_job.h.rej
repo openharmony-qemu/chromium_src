@@ -102,30 +102,3 @@ diff a/net/socket/transport_connect_job.h b/net/socket/transport_connect_job.h	(
      STATE_RESOLVE_HOST,
      STATE_RESOLVE_HOST_COMPLETE,
      STATE_RESOLVE_HOST_CALLBACK_COMPLETE,
-@@ -231,10 +277,26 @@ class NET_EXPORT_PRIVATE TransportConnectJob : public ConnectJob {
-   base::OneShotTimer fallback_timer_;
- 
-   ResolveErrorInfo resolve_error_info_;
-   ConnectionAttempts connection_attempts_;
- 
-+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
-+  base::RepeatingTimer multi_connect_timer_;
-+  base::RepeatingTimer multi_connect_fallback_timer_;
-+  std::vector<IPEndPoint> multi_connect_ip_addresses_;
-+  std::vector<IPEndPoint> multi_connect_fallback_ip_addresses_;
-+  std::vector<std::unique_ptr<TransportConnectSubJob>> multi_connect_jobs_;
-+  std::vector<std::unique_ptr<TransportConnectSubJob>>
-+      multi_connect_fallback_jobs_;
-+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
-+
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  ResolveInfo resolve_info_;
-+  ConnectionAttempts extra_connection_attempts_;
-+  bool secure_dns_fallback_resolved_ = false;
-+#endif
-+
-   base::WeakPtrFactory<TransportConnectJob> weak_ptr_factory_{this};
- };
- 
- }  // namespace net
- 

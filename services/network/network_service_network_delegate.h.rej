@@ -1,20 +1,4 @@
 diff a/services/network/network_service_network_delegate.h b/services/network/network_service_network_delegate.h	(rejected hunks)
-@@ -42,10 +47,15 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkServiceNetworkDelegate
-   NetworkServiceNetworkDelegate& operator=(
-       const NetworkServiceNetworkDelegate&) = delete;
- 
-   ~NetworkServiceNetworkDelegate() override;
- 
-+  virtual NetworkServiceNetworkDelegateExt*
-+  AsNetworkServiceNetworkDelegateExt() {
-+    return nullptr;
-+  }
-+
-   void set_enable_referrers(bool enable_referrers) {
-     enable_referrers_ = enable_referrers;
-   }
- 
-  private:
 @@ -121,14 +132,19 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkServiceNetworkDelegate
                               const GURL& effective_url);
  

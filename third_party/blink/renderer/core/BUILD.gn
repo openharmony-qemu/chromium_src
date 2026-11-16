@@ -464,6 +464,24 @@ component("core") {
     deps += [ "//printing:metafile" ]
   }
 
+  if (enable_arkweb) {
+    deps += [ "//arkweb//build/features" ]
+  }
+
+  if (enable_arkweb) {
+    public_deps += [ "//arkweb/build/features" ]
+  }
+
+  if (enable_arkweb && defined(arkweb_media_capabilities_enhance) && arkweb_media_capabilities_enhance) {
+    public_deps += [
+      "//arkweb/chromium_ext/third_party/blink/public/mojom/media:mojom_blink"
+    ]
+  }
+
+  if (is_arkweb_ext && enable_arkweb) {
+    deps += [ "//arkweb/ohos_nweb_ex/build/features"]
+  }
+
   allow_circular_includes_from = [
     ":core_generated",
     ":core_hot",

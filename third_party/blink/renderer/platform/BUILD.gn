@@ -1688,6 +1688,7 @@ component("platform") {
     "weborigin/sandboxed_opaque_security_origin_creator.h",
     "weborigin/scheme_registry.cc",
     "weborigin/scheme_registry.h",
+    "//arkweb/chromium_ext/third_party/blink/renderer/platform/weborigin/scheme_registry_utils.h",
     "weborigin/security_origin.cc",
     "weborigin/security_origin.h",
     "weborigin/security_policy.cc",

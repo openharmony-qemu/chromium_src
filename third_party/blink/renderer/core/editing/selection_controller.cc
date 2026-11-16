@@ -1156,7 +1156,12 @@ bool SelectionController::HandleDoubleClick(
     return true;
   }
   if (!SelectClosestWordFromMouseEvent(&event.Event(),
-                                       event.GetHitTestResult()))
+                                       event.GetHitTestResult()
+#if BUILDFLAG(ARKWEB_AI)
+                                       ,
+                                       true
+#endif
+                                       ))
     return true;
   if (!Selection().IsHandleVisible())
     return true;

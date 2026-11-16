@@ -14,16 +14,3 @@ diff a/tools/typescript/definitions/developer_private.d.ts b/tools/typescript/de
        export interface ExtensionInfo {
          blocklistText?: string;
          safetyCheckText?: SafetyCheckStrings;
-@@ -490,10 +511,12 @@ declare global {
-       export function getUserAndExtensionSitesByEtld(): Promise<SiteGroup[]>;
-       export function getMatchingExtensionsForSite(site: string):
-           Promise<MatchingExtensionInfo[]>;
-       export function updateSiteAccess(
-           site: string, updates: ExtensionSiteAccessUpdate[]): Promise<void>;
-+      // ifdef ARKWEB_ARKWEB_EXTENSIONS
-+      export function openUrl(url: string, type: number): void;
-       export function dismissSafetyHubExtensionsMenuNotification(): void;
-       export function dismissMv2DeprecationPanel(): void;
-       export function dismissMv2DeprecationNoticeForExtension(
-           extensionId: string): Promise<void>;
-       export function uploadExtensionToAccount(extensionId: string):

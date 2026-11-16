@@ -45,6 +45,11 @@
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 #include "ui/gfx/geometry/rect.h"
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || \
+    BUILDFLAG(ARKWEB_MEDIA_NETWORK_TRAFFIC_PROMPT)
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/graphics/compositing/paint_artifact_compositor_for_include.cc"
+#endif
+
 namespace blink {
 
 // cc property trees make use of a sequence number to identify when tree
@@ -1288,7 +1293,16 @@ void PaintArtifactCompositor::Update(
         property_tree_manager.EnsureCompositorScrollAndTransformNode(
             ScrollTranslationStateForLayer(pending_layer));
 
+  #if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || \
+    BUILDFLAG(ARKWEB_MEDIA_NETWORK_TRAFFIC_PROMPT) || \
+    BUILDFLAG(ARKWEB_SAME_LAYER)
+    UpdateExt(layer, pending_layer, layer_list_builder,
+              layer_list_builder_for_video,
+              layer_list_builder_for_infinity,
+              layer_list_builder_for_overlay);
+#else
     layer_list_builder.Add(&layer);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER || ARKWEB_MEDIA_NETWORK_TRAFFIC_PROMPT
     if (pending_layer.HasText()) {
       layers_having_text.insert(layer.id());
     }

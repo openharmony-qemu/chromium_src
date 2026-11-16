@@ -25,6 +25,9 @@
  */
 
 #include "third_party/blink/renderer/modules/media_controls/media_controls_impl.h"
+#if BUILDFLAG(ARKWEB_MEDIA)
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/media_controls/media_controls_impl_utils.h"
+#endif  // BUILDFLAG(ARKWEB_MEDIA)
 
 #include <array>
 

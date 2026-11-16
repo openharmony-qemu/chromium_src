@@ -659,12 +659,28 @@ ScriptEvaluationResult V8ScriptRunner::CompileAndRunScript(
             can_use_crowdsourced_compile_hints,
             v8_compile_hints::GetMagicCommentMode(execution_context));
 
+#if BUILDFLAG(ARKWEB_V8_COMPILE)
+    String arkWebCompile = classic_script->GetArkWebCompile();
+    if (arkWebCompile) {
+      if (compile_options != v8::ScriptCompiler::CompileOptions::kNoCompileOptions) {
+        LOG(INFO) << "arkWebCompile no need to set " << arkWebCompile << " in V8.";
+      } else if (arkWebCompile != "eager") {
+        LOG(INFO) << "arkWebCompile failed to set " << arkWebCompile << " in V8.";
+      } else {
+        LOG(INFO) << "arkWebCompile success to set " << arkWebCompile << " in V8.";
+        compile_options = v8::ScriptCompiler::CompileOptions::kEagerCompile;
+      }
+    }
+#endif
     v8::ScriptOrigin origin = classic_script->CreateScriptOrigin(isolate);
     v8::MaybeLocal<v8::Value> maybe_result;
     if (V8ScriptRunner::CompileScript(script_state, *classic_script, origin,
                                       compile_options, no_cache_reason,
                                       can_use_crowdsourced_compile_hints)
             .ToLocal(&script)) {
+#if BUILDFLAG(IS_ARKWEB) && !defined(COMPONENT_BUILD) // FIXME
+    soc_perf::SocPerUtil::StartBoost();
+#endif
       DEVTOOLS_TIMELINE_TRACE_EVENT_WITH_CATEGORIES(
           TRACE_DISABLED_BY_DEFAULT("devtools.target-rundown"),
           "ScriptCompiled", inspector_target_rundown_event::Data,

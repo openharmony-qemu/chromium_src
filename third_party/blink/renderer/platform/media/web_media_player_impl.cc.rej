@@ -1,23 +1,4 @@
 diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/third_party/blink/renderer/platform/media/web_media_player_impl.cc	(rejected hunks)
-@@ -601,10 +609,18 @@ WebMediaPlayerImpl::WebMediaPlayerImpl(
- #if BUILDFLAG(IS_ANDROID)
-   renderer_factory_selector_->SetRemotePlayStateChangeCB(
-       base::BindPostTaskToCurrentDefault(blink::BindRepeating(
-           &WebMediaPlayerImpl::OnRemotePlayStateChange, weak_this_)));
- #endif  // defined (IS_ANDROID)
-+#if BUILDFLAG(ARKWEB_MEDIA)
-+  if (base::ohos::IsPcMode() && is_background_suspend_enabled_) {
-+    LOG(INFO) << "OhMedia, WebMediaPlayerImpl is PcMode, background_suspend shoule be false";
-+    is_background_suspend_enabled_ = false;
-+  }
-+#endif // defined (ARKWEB_MEDIA)
-+
-+  webMediaPlayerImplUtils_ = std::make_unique<WebMediaPlayerImplUtils>(this);
- }
- 
- WebMediaPlayerImpl::~WebMediaPlayerImpl() {
-   DVLOG(1) << __func__;
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
 @@ -942,10 +981,20 @@ void WebMediaPlayerImpl::DoLoad(LoadType load_type,
        media_log_.get(), buffered_data_source_host_.get(),
        blink::BindRepeating(&WebMediaPlayerImpl::NotifyDownloading, weak_this_));

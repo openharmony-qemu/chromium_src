@@ -1,24 +1,4 @@
 diff a/content/browser/media/media_web_contents_observer.cc b/content/browser/media/media_web_contents_observer.cc	(rejected hunks)
-@@ -565,11 +597,18 @@ void MediaWebContentsObserver::MediaPlayerObserverHostImpl::
-     NotifyAudioStreamMonitorIfNeeded() {
-   PlayerInfo* player_info = GetPlayerInfo();
-   if (!player_info)
-     return;
- 
--  bool should_add_client = player_info->IsAudible() && !uses_audio_service_;
-+  // Register as an audible client if the player is audible and bypasses the
-+  // standard audio service (currently only for `MediaFoundationRenderer`).
-+  // This requires explicit browser-side authorization to prevent spoofing.
-+  bool should_add_client =
-+      player_info->IsAudible() && !uses_audio_service_ &&
-+      AudibilityBypassAuthorization::IsAuthorized(
-+          RenderFrameHost::FromID(media_player_id_.frame_routing_id));
-+
-   auto* audio_stream_monitor =
-       media_web_contents_observer_->web_contents_impl()->audio_stream_monitor();
- 
-   if (should_add_client && !audio_client_registration_) {
-     audio_client_registration_ =
 @@ -805,6 +851,23 @@ MediaWebContentsObserver::GetWeakPtrForFrame(
        render_frame_host,
        std::make_unique<base::WeakPtrFactory<MediaWebContentsObserver>>(this)));

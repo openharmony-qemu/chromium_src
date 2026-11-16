@@ -386,21 +386,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
  void RenderFrameHostImpl::MaybeSendFencedFrameAutomaticReportingBeacon(
      NavigationRequest& navigation_request,
      blink::mojom::AutomaticBeaconType event_type) {
-@@ -11201,10 +11367,14 @@ void RenderFrameHostImpl::BeginNavigation(
-   if (!VerifyBeginNavigationCommonParams(*this, &*validated_common_params,
-                                          begin_params->initiator_frame_token)) {
-     return;
-   }
- 
-+  if (!VerifyNavigationHeaders(GetProcess(), begin_params->headers)) {
-+    return;
-+  }
-+
-   // BeginNavigation() should only be triggered when the navigation is
-   // initiated by a document in the same process.
-   int initiator_process_id = GetProcess()->GetDeprecatedID();
-   if (!VerifyNavigationInitiator(this, begin_params->initiator_frame_token,
-                                  initiator_process_id)) {
 @@ -11308,10 +11478,11 @@ void RenderFrameHostImpl::BeginNavigation(
  
    if (waiting_for_init_) {

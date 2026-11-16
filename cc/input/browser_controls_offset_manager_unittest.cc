@@ -160,7 +160,9 @@ class MockBrowserControlsOffsetManagerClient
   }
 
   float DeviceScaleFactor() const override { return 1.0f; }
-
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  void SetupScrollBy() override {}
+#endif // ARKWEB_UNITTESTS
  private:
   FakeImplTaskRunnerProvider task_runner_provider_;
   TestTaskGraphRunner task_graph_runner_;

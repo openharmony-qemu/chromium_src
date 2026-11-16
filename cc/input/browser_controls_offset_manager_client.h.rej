@@ -14,17 +14,3 @@ diff a/cc/input/browser_controls_offset_manager_client.h b/cc/input/browser_cont
  }
  
  namespace cc {
-@@ -24,10 +28,13 @@ class CC_EXPORT BrowserControlsOffsetManagerClient {
-   virtual gfx::PointF ViewportScrollOffset() const = 0;
-   virtual void DidChangeBrowserControlsPosition() = 0;
-   virtual bool OnlyExpandTopControlsAtPageTop() const = 0;
-   virtual bool HaveRootScrollNode() const = 0;
-   virtual void SetNeedsCommit() = 0;
-+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS) && BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SLIDE)
-+  virtual void SetupScrollBy() = 0;
-+#endif
- 
-  protected:
-   virtual ~BrowserControlsOffsetManagerClient() {}
- };
- 

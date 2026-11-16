@@ -88,6 +88,9 @@ class RenderFrameMetadataObserver;
 class RenderingStatsInstrumentation;
 class TaskGraphRunner;
 class UIResourceManager;
+#if BUILDFLAG(IS_ARKWEB)
+class LayerTreeHostExt;
+#endif
 
 struct CommitState;
 struct CompositorCommitData;

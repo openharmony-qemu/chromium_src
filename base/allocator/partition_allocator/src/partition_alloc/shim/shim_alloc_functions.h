@@ -276,7 +276,9 @@ PA_ALWAYS_INLINE void* ShimMemalign(size_t alignment,
     ptr = chain_head->alloc_aligned_function(alignment, size, alloc_token,
                                              context);
   }
-
+#if PA_BUILDFLAG(IS_OHOS)
+  OhosRestrace(RES_VMA_ARKWEB, ptr, size, TAG_RES_VMA_ARKWEB, true);
+#endif
   return ptr;
 }
 

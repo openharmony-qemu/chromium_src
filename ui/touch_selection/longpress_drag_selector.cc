@@ -36,6 +36,9 @@ bool LongPressDragSelector::WillHandleTouchEvent(const MotionEvent& event) {
     case MotionEvent::Action::UP:
     case MotionEvent::Action::CANCEL:
       SetState(SelectionState::kInactive);
+#if BUILDFLAG(ARKWEB_MENU)
+      client_->UpdateSelectionChanged(*this);
+#endif
       return false;
 
     case MotionEvent::Action::MOVE:

@@ -13,17 +13,3 @@ diff a/ui/touch_selection/longpress_drag_selector.cc b/ui/touch_selection/longpr
  LongPressDragSelector::~LongPressDragSelector() {
  }
  
-@@ -35,10 +38,13 @@ bool LongPressDragSelector::WillHandleTouchEvent(const MotionEvent& event) {
-       return false;
- 
-     case MotionEvent::Action::UP:
-     case MotionEvent::Action::CANCEL:
-       SetState(INACTIVE);
-+#if BUILDFLAG(ARKWEB_MENU)
-+      client_->UpdateSelectionChanged(*this);
-+#endif
-       return false;
- 
-     case MotionEvent::Action::MOVE:
-       break;
- 

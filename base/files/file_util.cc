@@ -11,6 +11,7 @@
 #include "base/containers/fixed_flat_set.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_split.h"
+#include "arkweb/build/features/features.h"
 #include "base/task/sequenced_task_runner.h"
 #include "build/build_config.h"
 

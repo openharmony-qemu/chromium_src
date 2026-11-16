@@ -1824,6 +1824,11 @@ void LayerTreeHost::UnregisterLayer(Layer* layer) {
   DCHECK(IsMainThread());
   DCHECK(LayerById(layer->id()));
   DCHECK(!in_paint_layer_contents_);
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  if (auto* ext = AsLayerTreeHostExt()) {
+    ext->CleanupVisibilityForRemovedLayer(layer);
+  }
+#endif
   pending_commit_state()->layer_ids_that_should_push_properties.erase(
       layer->id());
   thread_unsafe_commit_state().layer_id_map.erase(layer->id());

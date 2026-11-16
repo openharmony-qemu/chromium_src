@@ -238,6 +238,13 @@ FeatureInfo::FeatureInfo(
   InitializeBasicState(base::CommandLine::InitializedForCurrentProcess()
                            ? base::CommandLine::ForCurrentProcess()
                            : nullptr);
+
+#if BUILDFLAG(ARKWEB_WEBGL)
+  if (base::FeatureList::IsEnabled(features::kPreferDrawToCopy)) {
+    workarounds_.prefer_draw_to_copy = true;
+  }
+  LOG(DEBUG) << "workaround prefer_draw_to_copy property: " << workarounds_.prefer_draw_to_copy;
+#endif
 }
 
 void FeatureInfo::InitializeBasicState(const base::CommandLine* command_line) {

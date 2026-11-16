@@ -31,36 +31,6 @@ diff a/cc/scheduler/scheduler.cc b/cc/scheduler/scheduler.cc	(rejected hunks)
          last_activate_origin_frame_args_.frame_id);
    }
    state_machine_.DidSubmitCompositorFrame();
-@@ -309,10 +319,15 @@ void Scheduler::StartOrStopBeginFrames() {
-       SchedulerStateMachine::BeginImplFrameState::IDLE) {
-     return;
-   }
- 
-   bool needs_begin_frames = state_machine_.ShouldSubscribeToBeginFrames();
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  TRACE_EVENT2("cc,benchmark", "Scheduler::StartOrStopBeginFrames", "needs_begin_frames",
-+               needs_begin_frames, "BeginImplFrameState",
-+               state_machine_.begin_impl_frame_state());
-+#endif
-   if (needs_begin_frames == observing_begin_frame_source_) {
-     return;
-   }
- 
-   if (needs_begin_frames) {
-@@ -339,10 +354,13 @@ void Scheduler::StartOrStopBeginFrames() {
- 
- void Scheduler::CancelPendingBeginFrameTask() {
-   if (pending_begin_frame_args_.IsValid()) {
-     TRACE_EVENT_INSTANT0("cc", "Scheduler::BeginFrameDropped",
-                          TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    TRACE_EVENT0("cc,benchmark", "CancelPendingBeginFrameTask BeginFrameDropped");
-+#endif
-     SendDidNotProduceFrame(pending_begin_frame_args_,
-                            FrameSkippedReason::kNoDamage);
-     // Make pending begin frame invalid so that we don't accidentally use it.
-     pending_begin_frame_args_ = viz::BeginFrameArgs();
-   }
 @@ -384,10 +402,14 @@ void Scheduler::OnBeginFrameSourcePausedChanged(bool paused) {
  // If the scheduler is busy, we queue the BeginFrame to be handled later as
  // a BeginRetroFrame.
@@ -76,22 +46,6 @@ diff a/cc/scheduler/scheduler.cc b/cc/scheduler/scheduler.cc	(rejected hunks)
    // theory the interval should always be bigger than zero but the value is
    // provided by APIs outside our control.
    if (args.interval != last_frame_interval_ && args.interval.is_positive()) {
-@@ -434,10 +456,15 @@ bool Scheduler::OnBeginFrameDerivedImpl(const viz::BeginFrameArgs& args) {
-     // frame calls, but we only want to process the last one. Saving the args,
-     // and posting a task achieves that.
-     if (pending_begin_frame_args_.IsValid()) {
-       TRACE_EVENT_INSTANT0("cc", "Scheduler::BeginFrameDropped",
-                            TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+      auto valid_time = pending_begin_frame_args_.interval - base::TimeDelta();
-+      TRACE_EVENT1("cc,benchmark", "BeginFrameDropped kRecoverLatency", "valid",
-+                   valid_time.InMicroseconds());
-+#endif
-       SendDidNotProduceFrame(pending_begin_frame_args_,
-                              FrameSkippedReason::kRecoverLatency);
-     }
-     pending_begin_frame_args_ = args;
-     // ProcessScheduledActions() will post the previous frame's deadline if it
 @@ -590,13 +630,17 @@ void Scheduler::BeginImplFrameWithDeadline(const viz::BeginFrameArgs& args) {
    } else {
      main_thread_response_expected_soon =

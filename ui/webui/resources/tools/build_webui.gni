@@ -253,12 +253,27 @@ template("build_webui") {
       if (defined(invoker.in_folder)) {
         in_folder = invoker.in_folder
       }
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      if (arkweb_arkweb_extensions) {
+        if (invoker.grd_prefix == "extensions") {
+          in_folder = scheme_replaced_dir
+        }
+      }
+#endif
       out_folder = preprocess_dir
       if (enable_source_maps) {
         out_folder = "${preprocess_dir}/_tmp"
         enable_removal_comments = enable_source_maps
       }
       in_files = all_ts_files
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      if (arkweb_arkweb_extensions) {
+        if (invoker.grd_prefix == "extensions") {
+          deps = [ ":replace_scheme_in_resources_files" ]
+        }
+      }
+#endif
     }
   }
 
@@ -307,6 +322,13 @@ template("build_webui") {
       if (defined(invoker.in_folder)) {
         in_folder = invoker.in_folder
       }
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      if (arkweb_arkweb_extensions) {
+        if (invoker.grd_prefix == "extensions") {
+          in_folder = scheme_replaced_dir
+        }
+      }
+#endif
       out_folder = preprocess_dir
 
       in_files = []
@@ -317,6 +339,14 @@ template("build_webui") {
       if (defined(invoker.css_files)) {
         in_files += invoker.css_files
       }
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      if (arkweb_arkweb_extensions) {
+        if (invoker.grd_prefix == "extensions") {
+          deps = [ ":replace_scheme_in_resources_files" ]
+        }
+      }
+#endif
     }
   }
 

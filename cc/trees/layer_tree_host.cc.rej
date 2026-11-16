@@ -15,19 +15,3 @@ diff a/cc/trees/layer_tree_host.cc b/cc/trees/layer_tree_host.cc	(rejected hunks
    return layer_tree_host;
  }
  
-@@ -1725,10 +1733,15 @@ void LayerTreeHost::RegisterLayer(Layer* layer) {
- 
- void LayerTreeHost::UnregisterLayer(Layer* layer) {
-   DCHECK(IsMainThread());
-   DCHECK(LayerById(layer->id()));
-   DCHECK(!in_paint_layer_contents_);
-+#if BUILDFLAG(ARKWEB_SAME_LAYER)
-+  if (auto* ext = AsLayerTreeHostExt()) {
-+    ext->CleanupVisibilityForRemovedLayer(layer);
-+  }
-+#endif
-   pending_commit_state()->layers_that_should_push_properties.erase(layer);
-   layer_id_map_.erase(layer->id());
- }
- 
- Layer* LayerTreeHost::LayerById(int id) {

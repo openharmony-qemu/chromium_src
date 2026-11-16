@@ -1599,6 +1599,10 @@ DrawResult LayerTreeHostImpl::PrepareToDraw(FrameData* frame,
 
   TRACE_EVENT1("cc", "LayerTreeHostImpl::PrepareToDraw", "SourceFrameNumber",
                active_tree_->source_frame_number());
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
+                    std::to_string(CurrentBeginFrameArgs().trace_id), "step", "GenerateRenderPass");
+#endif
   if (input_delegate_) {
     input_delegate_->WillDraw();
   }
@@ -2979,6 +2983,12 @@ viz::CompositorFrame LayerTreeHostImpl::GenerateCompositorFrame(
   TRACE_EVENT_INSTANT("cc", "Scroll Delta This Frame", "x",
                       scroll_accumulated_this_frame_.x(), "y",
                       scroll_accumulated_this_frame_.y());
+
+#if BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SLIDE)
+  g_frameIsScrolling = scroll_accumulated_this_frame_.x() != 0 ||
+                       scroll_accumulated_this_frame_.y() != 0;
+#endif
+
   scroll_accumulated_this_frame_ = gfx::Vector2dF();
 
   bool is_new_trace;

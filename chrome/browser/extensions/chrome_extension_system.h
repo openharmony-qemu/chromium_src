@@ -84,6 +84,9 @@ class ChromeExtensionSystem : public ExtensionSystem {
   void PerformActionBasedOnOmahaAttributes(
       const std::string& extension_id,
       const base::DictValue& attributes) override;
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    ExtensionRegistryInfoManager* GetExtensionRegistryInfoManager() override;
+#endif
 
  private:
   friend class ChromeExtensionSystemSharedFactory;

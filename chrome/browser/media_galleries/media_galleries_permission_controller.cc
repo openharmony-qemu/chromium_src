@@ -81,6 +81,10 @@ MediaGalleriesPermissionController::MediaGalleriesPermissionController(
 }
 
 void MediaGalleriesPermissionController::OnPreferencesInitialized() {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (!StorageMonitor::GetInstance())
+    return;
+#endif
   CHECK(StorageMonitor::GetInstance(), base::NotFatalUntil::M161);
   StorageMonitor::GetInstance()->AddObserver(this);
 

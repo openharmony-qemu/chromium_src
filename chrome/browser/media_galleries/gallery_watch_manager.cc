@@ -204,6 +204,10 @@ GalleryWatchManager::~GalleryWatchManager() {
   weak_factory_.InvalidateWeakPtrs();
 
   if (storage_monitor_observed_) {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    if (!storage_monitor::StorageMonitor::GetInstance())
+      return;
+#endif
     CHECK(storage_monitor::StorageMonitor::GetInstance(),
           base::NotFatalUntil::M161);
     storage_monitor::StorageMonitor::GetInstance()->RemoveObserver(this);

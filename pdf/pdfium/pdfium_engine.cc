@@ -3256,6 +3256,10 @@ void PDFiumEngine::SelectAll() {
       selection_.push_back(PDFiumRange::AllTextOnPage(page));
     }
   });
+#if BUILDFLAG(ARKWEB_PDF)
+  is_finding_result_ = false;
+  range_moved_ = false;
+#endif  // BUILDFLAG(ARKWEB_PDF)
 
   if (caret_ && IsSelecting()) {
     caret_->SetVisible(false);

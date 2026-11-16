@@ -684,6 +684,9 @@ class PdfViewWebPlugin final : public PDFiumEngineClient,
   void HandleSetTwoUpViewMessage(const base::DictValue& message);
   void HandleStopScrollingMessage(const base::DictValue& message);
   void HandleViewportMessage(const base::DictValue& message);
+#if BUILDFLAG(ARKWEB_PDF)
+  void HandleClickBookmarkMessage(const base::Value::Dict& message);
+#endif  // BUILDFLAG(ARKWEB_PDF)
 
   void SaveToBuffer(pdf::mojom::SaveRequestType request_type,
                     const std::string& token);

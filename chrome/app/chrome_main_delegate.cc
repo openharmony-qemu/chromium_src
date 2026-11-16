@@ -1808,10 +1808,12 @@ void ChromeMainDelegate::SandboxInitialized(const std::string& process_type) {
           EnrollClient();
 #endif
 
+#if !BUILDFLAG(ARKWEB_CRASHPAD)      
       InstantiatePersistentHistograms(
           metrics_dir,
           /*persistent_histograms_enabled=*/true,
           /*storage=*/kPersistentHistogramStorageMappedFile);
+#endif          
     } else {
       DUMP_WILL_BE_NOTREACHED();
     }

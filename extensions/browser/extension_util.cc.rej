@@ -1,19 +1,4 @@
 diff a/extensions/browser/extension_util.cc b/extensions/browser/extension_util.cc	(rejected hunks)
-@@ -51,10 +51,14 @@
- 
- #if BUILDFLAG(IS_CHROMEOS)
- #include "base/system/sys_info.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+#include "arkweb/chromium_ext/extensions/browser/extension_util_ext.cc"
-+#endif
-+
- namespace extensions {
- namespace util {
- 
- namespace {
- 
 @@ -374,11 +382,15 @@ ExtensionId GetExtensionIdForSiteInstance(
    }
  

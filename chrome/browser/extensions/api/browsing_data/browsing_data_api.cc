@@ -256,6 +256,9 @@ ExtensionFunction::ResponseAction BrowsingDataRemoverFunction::Run() {
   EXTENSION_FUNCTION_VALIDATE(args().size() >= 1);
   EXTENSION_FUNCTION_VALIDATE(args()[0].is_dict());
   const base::DictValue& options = args()[0].GetDict();
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  options_ = options.Clone();
+#endif
 
   EXTENSION_FUNCTION_VALIDATE(ParseOriginTypeMask(options, &origin_type_mask_));
 

@@ -115,6 +115,11 @@ class Browser : public TabStripModelObserver,
 
   ~Browser() override;
 
+#if BUILDFLAG(IS_OHOS)
+  void NewWindowTask(std::string url);
+  void NewWindow(std::string url);
+#endif
+
   // Interface implementations ////////////////////////////////////////////////
 
   // Overridden from TabStripModelObserver:

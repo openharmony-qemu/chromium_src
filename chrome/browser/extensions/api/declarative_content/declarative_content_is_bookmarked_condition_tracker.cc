@@ -160,10 +160,22 @@ DeclarativeContentIsBookmarkedConditionTracker::
   if (bookmark_model) {
     scoped_bookmarks_observation_.Observe(bookmark_model);
   }
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  DeclarativeContentIsBookmarkedConditionDelegate::GetInstance().AddObserver(
+      context, this);
+#endif
 }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+DeclarativeContentIsBookmarkedConditionTracker::
+    ~DeclarativeContentIsBookmarkedConditionTracker() {
+  DeclarativeContentIsBookmarkedConditionDelegate::GetInstance().RemoveObserver(
+      this);
+}
+#else
 DeclarativeContentIsBookmarkedConditionTracker::
     ~DeclarativeContentIsBookmarkedConditionTracker() = default;
+#endif
 
 std::string DeclarativeContentIsBookmarkedConditionTracker::
 GetPredicateApiAttributeName() const {

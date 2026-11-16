@@ -6596,6 +6596,12 @@ void ChromeContentBrowserClient::
       extensions::kExtensionScheme,
       extensions::CreateExtensionWorkerMainResourceURLLoaderFactory(
           browser_context, request_initiator));
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  factories->emplace(
+      extensions::kArkwebExtensionScheme,
+      extensions::CreateExtensionWorkerMainResourceURLLoaderFactory(
+          browser_context));
+#endif
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)
 }
 
@@ -6865,6 +6871,12 @@ void ChromeContentBrowserClient::AddChromeSchemeFactories(
     allowed_webui_hosts.emplace_back(chrome::kChromeUIAppIconHost);
   }
   if (!allowed_webui_hosts.empty()) {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    factories->emplace(content::kArkWebUIScheme,
+                       content::CreateWebUIURLLoaderFactory(
+                           frame_host, content::kArkWebUIScheme,
+                           allowed_webui_hosts));
+#endif
     factories->emplace(
         content::kChromeUIScheme,
         content::CreateWebUIURLLoaderFactoryWithoutOriginLock(

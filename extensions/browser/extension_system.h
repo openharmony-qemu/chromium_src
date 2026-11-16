@@ -129,6 +129,10 @@ class ExtensionSystem : public KeyedService {
   virtual void PerformActionBasedOnOmahaAttributes(
       const ExtensionId& extension_id,
       const base::DictValue& attributes) = 0;
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  virtual ExtensionRegistryInfoManager* GetExtensionRegistryInfoManager() {return nullptr;}
+#endif
 };
 
 }  // namespace extensions

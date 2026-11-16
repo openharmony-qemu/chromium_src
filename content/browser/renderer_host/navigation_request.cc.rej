@@ -1,18 +1,4 @@
 diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/renderer_host/navigation_request.cc	(rejected hunks)
-@@ -374,11 +382,12 @@ void AddAdditionalRequestHeaders(
-     BrowserContext* browser_context,
-     const std::string& method,
-     const std::string& user_agent_override,
-     const std::optional<url::Origin>& initiator_origin,
-     blink::mojom::Referrer* referrer,
--    FrameTreeNode* frame_tree_node) {
-+    FrameTreeNode* frame_tree_node,
-+    bool is_browser_initiated) {
-   if (!url.SchemeIsHTTPOrHTTPS())
-     return;
- 
-   bool is_reload = NavigationTypeUtils::IsReload(navigation_type);
-   RenderViewHostImpl* render_view_host =
 @@ -402,16 +411,48 @@ void AddAdditionalRequestHeaders(
      *referrer =
          blink::mojom::Referrer(GURL(), network::mojom::ReferrerPolicy::kNever);

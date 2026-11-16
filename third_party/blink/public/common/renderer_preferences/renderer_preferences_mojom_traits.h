@@ -307,6 +307,32 @@ struct BLINK_COMMON_EXPORT
 
   static bool Read(blink::mojom::RendererPreferencesDataView,
                    ::blink::RendererPreferences* out);
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  static const bool& is_global_adblock_enabled(
+      const ::blink::RendererPreferences& data) {
+    return data.is_global_adblock_enabled;
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_READER_MODE)
+  static const bool& is_reader_mode_enabled(
+      const ::blink::RendererPreferences& data) {
+    return data.is_reader_mode_enabled;
+  }
+
+  static const bool& is_custom_reader_mode_enabled(
+      const ::blink::RendererPreferences& data) {
+    return data.is_custom_reader_mode_enabled;
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  static const bool& blank_screen_monitor_enabled(
+      const ::blink::RendererPreferences& data) {
+    return data.blank_screen_monitor_enabled;
+  }
+#endif
 };
 
 }  // namespace mojo

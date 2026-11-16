@@ -58,6 +58,12 @@ AudioInputStreamBroker::AudioInputStreamBroker(
       deleter_(std::move(deleter)),
       processing_config_(std::move(processing_config)),
       renderer_factory_client_(std::move(renderer_factory_client)) {
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+  media::AudioParameters preParams = params;
+  preParams.set_render_process_id(render_process_id);
+  preParams.set_render_frame_id(render_frame_id);
+  params_ = preParams;
+#endif // BUILDFLAG(ARKWEB_MEDIA_POLICY)
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M160);
   CHECK(renderer_factory_client_, base::NotFatalUntil::M160);
   CHECK(deleter_, base::NotFatalUntil::M160);

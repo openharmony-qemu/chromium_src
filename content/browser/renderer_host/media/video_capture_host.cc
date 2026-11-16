@@ -6,6 +6,10 @@
 
 #include <memory>
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/content/browser/renderer_host/media/video_capture_host_utils.h"
+#endif
+
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
 #include "base/token.h"

@@ -2216,6 +2216,9 @@ void RenderFrameImpl::Initialize(blink::WebFrame* parent) {
   agent_scheduling_group_->AddFrameRoute(
       frame_token_, this,
       GetTaskRunner(blink::TaskType::kInternalNavigationAssociated));
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  implUtils->ReportRenderInitBlock();
+#endif
 }
 
 void RenderFrameImpl::GetInterface(
@@ -4385,6 +4388,9 @@ void RenderFrameImpl::DidCommitDocumentReplacementNavigation(
   for (auto& observer : observers_) {
     observer.DidCreateNewDocument();
   }
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  ResetBlankScreenMonitorForNavigation();
+#endif
   auto navigation_state = NavigationState::CreateForSynchronousCommit();
   ui::PageTransition transition =
       GetTransitionType(document_loader, navigation_state.get(), IsMainFrame(),
@@ -5163,6 +5169,10 @@ void RenderFrameImpl::DidCreateScriptContext(v8::Local<v8::Context> context,
   for (auto& observer : observers_) {
     observer.DidCreateScriptContext(context, world_id);
   }
+
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  DidCreateScriptContextForBlankScreen(context, world_id);
+#endif
 }
 
 void RenderFrameImpl::WillReleaseScriptContext(v8::Local<v8::Context> context,

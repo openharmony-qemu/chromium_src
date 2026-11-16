@@ -433,22 +433,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
        return CanCommitStatus::CAN_COMMIT_ORIGIN_AND_URL;
      }
  
-@@ -12607,10 +12797,15 @@ void RenderFrameHostImpl::CommitNavigation(
-       non_network_factories.emplace(url::kContentScheme,
-                                     ContentURLLoaderFactory::Create());
-     }
- #endif
- 
-+#if BUILDFLAG(ARKWEB_RECOURCE_SCHEME)
-+    CommitNavigationExt(effective_scheme, non_network_factories,
-+                        browser_context);
-+#endif
-+
-     auto* partition = GetStoragePartition();
-     non_network_factories.emplace(
-         url::kFileSystemScheme,
-         CreateFileSystemURLLoaderFactory(
-             GetProcess()->GetDeprecatedID(), GetFrameTreeNodeId(),
 @@ -13620,12 +13815,33 @@ RenderFrameHostImpl* RenderFrameHostImpl::GetOutermostMainFrame() {
    return current;
  }

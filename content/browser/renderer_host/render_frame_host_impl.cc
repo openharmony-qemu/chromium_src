@@ -13087,6 +13087,11 @@ void RenderFrameHostImpl::CommitNavigation(
     }
 #endif
 
+#if BUILDFLAG(ARKWEB_RECOURCE_SCHEME)
+    CommitNavigationExt(effective_scheme, non_network_factories,
+                        browser_context);
+#endif
+
     // Only non-PDF documents can load filesystem: subresources.  PDF
     // documents may commit an origin, but their processes are not allowed to
     // access stored data for it.

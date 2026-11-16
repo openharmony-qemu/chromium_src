@@ -42,32 +42,6 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
  WebContentsImpl::~WebContentsImpl() {
    TRACE_EVENT0("content", "WebContentsImpl::~WebContentsImpl");
    WebContentsOfBrowserContext::Detach(*this);
-@@ -3146,17 +3248,24 @@ Visibility WebContentsImpl::GetVisibility() {
- bool WebContentsImpl::NeedToFireBeforeUnloadOrUnloadEvents() {
-   if (!notify_disconnection_) {
-     return false;
-   }
- 
-+#if BUILDFLAG(ARKWEB_DISATCH_BEFORE_UNLOAD)
-+  // The return value of NeedToFireBeforeUnloadOrUnloadEvents will not be saved
-+  // after receiving a ClosePage ACK.
-+  if (GetPrimaryMainFrame() && GetPrimaryMainFrame()->IsJsDialogShowOrBeforeUnloadTimedOut()) {
-+    return false;
-+  }
-+#else
-   // Don't fire if the main frame indicates that beforeunload and unload have
-   // already executed (e.g., after receiving a ClosePage ACK) or should be
-   // ignored.
-   if (GetPrimaryMainFrame()->IsPageReadyToBeClosed()) {
-     return false;
-   }
--
-+#endif // ARKWEB_DISATCH_BEFORE_UNLOAD
-   // Check whether any frame in the frame tree needs to run beforeunload or
-   // unload-time event handlers.
-   for (FrameTreeNode* node : primary_frame_tree_.Nodes()) {
-     RenderFrameHostImpl* rfh = node->current_frame_host();
- 
 @@ -3707,15 +3821,24 @@ const blink::web_pref::WebPreferences WebContentsImpl::ComputeWebPreferences(
    prefers_reduced_transparency_ = theme->prefers_reduced_transparency();
    inverted_colors_ = theme->inverted_colors();
@@ -224,21 +198,6 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
                               navigation_handle);
    base::TimeDelta elapsed = duration.Elapsed();
    base::UmaHistogramTimes("WebContentsObserver.DidStartNavigation", elapsed);
-@@ -7330,10 +7611,14 @@ void WebContentsImpl::DidStartNavigation(NavigationHandle* navigation_handle) {
-     // trigger this.
-     should_focus_location_bar_by_default_ =
-         GetController().IsInitialNavigation() &&
-         !navigation_handle->IsRendererInitiated() &&
-         navigation_handle->GetURL() == url::kAboutBlankURL;
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
-+    AsWebContentsImplExt()->DetectBlankScreen(
-+        navigation_handle->GetURL().spec());
-+#endif
-   }
- }
- 
- void WebContentsImpl::DidRedirectNavigation(
-     NavigationHandle* navigation_handle) {
 @@ -7362,10 +7647,19 @@ void WebContentsImpl::ReadyToCommitNavigation(
      NavigationHandle* navigation_handle) {
    TRACE_EVENT1("navigation", "WebContentsImpl::ReadyToCommitNavigation",

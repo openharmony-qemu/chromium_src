@@ -1003,6 +1003,9 @@ class CONTENT_EXPORT NavigationHandle : public base::SupportsUserData {
   // Returns true if the next redirect should bypass redirect checks, and resets
   // the flag to false.
   virtual bool ConsumeBypassRedirectChecksForNextRedirect() = 0;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  virtual void SetCustomViewportWidth(int32_t width) = 0;
+#endif
 };
 
 }  // namespace content

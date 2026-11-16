@@ -947,7 +947,7 @@ class CONTENT_EXPORT MediaStreamManager
 
   base::WeakPtrFactory<MediaStreamManager> weak_ptr_factory_{this};
 };
-
 }  // namespace content
+#include "arkweb/chromium_ext/content/browser/renderer_host/media/media_stream_manager_ext.h"
 
 #endif  // CONTENT_BROWSER_RENDERER_HOST_MEDIA_MEDIA_STREAM_MANAGER_H_

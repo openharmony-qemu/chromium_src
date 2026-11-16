@@ -295,6 +295,9 @@ class CONTENT_EXPORT VideoPictureInPictureWindowControllerImpl
 
   // Whether the current Picture-in-Picture session is in immersive mode.
   bool is_immersive_ = false;
+#if BUILDFLAG(ARKWEB_PIP)
+  MediaPlayerId pip_media_player_id_{GlobalRenderFrameHostId{0, 0}, 0};
+#endif
 
   // Callback to notify the observers about the video PiP window creation event.
   base::OnceClosure on_window_created_notify_observers_callback_;

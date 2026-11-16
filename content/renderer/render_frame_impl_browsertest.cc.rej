@@ -13,12 +13,3 @@ diff a/content/renderer/render_frame_impl_browsertest.cc b/content/renderer/rend
    bool visible_;
    gfx::Rect last_intersection_rect_;
    gfx::Rect last_viewport_rect_;
-@@ -1528,5 +1531,8 @@ TEST_F(RenderFrameImplMojoJsDeathTest,
-                           "Check failed: \\*mojo_js_allowed_");
- }
- #endif  //  BUILDFLAG(PROTECTED_MEMORY_ENABLED)
- 
- }  // namespace content
-+#if BUILDFLAG(ARKWEB_TEST)
-+#include "arkweb/chromium_ext/content/renderer/ark_web_render_frame_impl_unittest.cc"
-+#endif

@@ -7603,6 +7603,10 @@ void NavigationRequest::CommitNavigation() {
         std::move(subresource_loader_params_.prefetched_signed_exchanges);
   }
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  nav_request_utils_->SetAdblockEnabledStatus(commit_params.get());
+#endif
+
   // Before sending the commit parameters to the renderer process, sanitize
   // the redirect URLs to avoid leaking potentially sensitive data into
   // processes which are cross-site. There is no dependency on the
@@ -9081,7 +9085,11 @@ void NavigationRequest::RecordDownloadUseCountersPrePolicyCheck() {
         base::StringPrintf(
             "Navigating a cross-origin opener to a download (%s) is "
             "deprecated, see "
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+            "https://x.x.x",
+#else
             "https://www.chromestatus.com/feature/5742188281462784.",
+#endif
             common_params_->url.DeprecatedGetOriginAsURL().spec().c_str()));
     GetContentClient()->browser()->LogWebFeatureForCurrentPage(
         rfh, blink::mojom::WebFeature::kOpenerNavigationDownloadCrossOrigin);

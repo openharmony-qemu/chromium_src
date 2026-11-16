@@ -380,6 +380,10 @@ class WebContents : public PageNavigator, public base::SupportsUserData {
     net::handles::NetworkHandle target_network =
         net::handles::kInvalidNetworkHandle;
 
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_SHARE)
+    std::string shared_render_process_token;
+#endif
+
     // See PrivilegedParams. Unset for ordinary WebContents.
     std::optional<PrivilegedParams> privileged_params;
   };

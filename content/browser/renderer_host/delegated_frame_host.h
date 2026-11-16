@@ -57,6 +57,14 @@ class CONTENT_EXPORT DelegatedFrameHostClient {
   virtual void InvalidateLocalSurfaceIdOnEviction() = 0;
   virtual viz::FrameEvictorClient::EvictIds CollectSurfaceIdsForEviction() = 0;
   virtual bool ShouldShowStaleContentOnEviction() = 0;
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+  virtual void RestoreRenderFit() {}
+#endif  // ARKWEB_MAXIMIZE_RESIZE
+
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  virtual void ModifyRenderFit(int32_t fitType) {}
+#endif  // ARKWEB_ROTATE_RESIZE
+
   virtual cc::DeadlinePolicy GetResizeDeadlinePolicy() const;
 };
 

@@ -366,6 +366,10 @@ void TextInputManager::UpdateTextInputState(
   if (edit_context_bounds_changed && active_view_ == view) {
     NotifySelectionBoundsChanged(view);
   }
+
+#if BUILDFLAG(ARKWEB_MENU)
+  imp_utils_->ArkWebUpdateSelectionMap(view, text_input_state);
+#endif
 }
 
 #if BUILDFLAG(IS_WIN)

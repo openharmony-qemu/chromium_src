@@ -102,6 +102,13 @@ void IdleManagerImpl::AddMonitor(
 }
 
 bool IdleManagerImpl::HasPermission() {
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  // When DevTools has set an idle override, bypass the permission check
+  // so that the override can take effect without requiring user grant.
+  if (state_override_) {
+    return true;
+  }
+#endif  // BUILDFLAG(ARKWEB_DEVTOOLS)
   // Opaque origins cannot be granted or hold IDLE_DETECTION permissions.
   // Furthermore, if any ancestor frame in the tree has an opaque origin,
   // subframes must not be granted access because the embedding origin

@@ -439,37 +439,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    SendDeferredConsoleMessages();
  }
  
-@@ -6839,10 +7128,14 @@ void NavigationRequest::CommitNavigation() {
-   if (!subresource_loader_params_.prefetched_signed_exchanges.empty()) {
-     commit_params->prefetched_signed_exchanges =
-         std::move(subresource_loader_params_.prefetched_signed_exchanges);
-   }
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  nav_request_utils_->SetAdblockEnabledStatus(commit_params.get());
-+#endif
-+
-   // TODO(https://crbug.com/40095391): Convert to CHECK if it proves to be
-   // consistently upheld condition.
-   DUMP_WILL_BE_CHECK(commit_params->redirect_response.size() ==
-                      commit_params->redirect_infos.size());
-   // Before sending the commit parameters to the renderer process, sanitize
-@@ -7822,11 +8130,15 @@ void NavigationRequest::RecordDownloadUseCountersPrePolicyCheck() {
-     rfh->AddMessageToConsole(
-         blink::mojom::ConsoleMessageLevel::kError,
-         base::StringPrintf(
-             "Navigating a cross-origin opener to a download (%s) is "
-             "deprecated, see "
-+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
-+            "https://x.x.x",
-+#else
-             "https://www.chromestatus.com/feature/5742188281462784.",
-+#endif
-             common_params_->url.spec().c_str()));
-     GetContentClient()->browser()->LogWebFeatureForCurrentPage(
-         rfh, blink::mojom::WebFeature::kOpenerNavigationDownloadCrossOrigin);
-   }
- 
 @@ -7927,10 +8239,13 @@ void NavigationRequest::OnWillRedirectRequestProcessed(
      // Notify the delegate that a redirect was encountered and will be followed.
      if (GetDelegate()) {

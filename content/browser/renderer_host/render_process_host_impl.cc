@@ -1902,8 +1902,13 @@ void RenderProcessHostImpl::SetForGuestsOnlyForTesting() {
 }
 
 RenderProcessHostImpl::~RenderProcessHostImpl() {
+#if BUILDFLAG(IS_ARKWEB) || BUILDFLAG(ARKWEB_DFX_TRACING)
+  TRACE_EVENT("shutdown", "~RenderFrameHostImpl()",
+              "kRenderProcessHost", "RenderProcessHostImpl");
+#else
   TRACE_EVENT("shutdown", "~RenderProcessHostImpl",
               ChromeTrackEvent::kRenderProcessHost, *this);
+#endif
   CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M152);
 #ifndef NDEBUG
   DCHECK(is_self_deleted_)
@@ -5053,6 +5058,10 @@ bool RenderProcessHostImpl::IsSuitableHost(
     RenderProcessHost* host,
     const IsolationContext& isolation_context,
     const SiteInfo& site_info) {
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  if (base::ohos::IsWearableDevice())
+    return true;
+#endif
   TRACE_EVENT("navigation", "RenderProcessHostImpl::IsSuitableHost",
               ChromeTrackEvent::kRenderProcessHost, *host);
   BrowserContext* browser_context = isolation_context.browser_context();

@@ -1567,3 +1567,6 @@ TEST_F(RenderFrameImplMojoJsDeathTest,
 #endif  //  BUILDFLAG(PROTECTED_MEMORY_ENABLED)
 
 }  // namespace content
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/content/renderer/ark_web_render_frame_impl_unittest.cc"
+#endif

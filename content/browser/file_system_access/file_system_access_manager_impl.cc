@@ -938,6 +938,22 @@ void FileSystemAccessManagerImpl::SetDefaultPathAndShowPicker(
       std::move(title), std::move(default_directory),
       std::move(suggested_name_path));
 
+#if BUILDFLAG(ARKWEB_FILE_UPLOAD)
+  if (!options->start_in_options.is_null()) {
+      if (options->start_in_options->is_well_known_directory()) {
+        auto start_in = options->start_in_options->get_well_known_directory();
+        std::u16string directory = u"";
+        auto it = wellKnownDirectoryConverter.find(start_in);
+        if (it != wellKnownDirectoryConverter.end()) {
+            directory = it->second;
+        }
+        file_system_chooser_options.set_start_in(directory);
+      } else if (options->start_in_options->is_directory_token()) {
+        file_system_chooser_options.set_start_in(default_directory.AsUTF16Unsafe());
+      }
+  }
+#endif
+
   if (!auto_file_picker_results_for_test_.empty()) {
     DidChooseEntries(
         context, file_system_chooser_options, options->starting_directory_id,

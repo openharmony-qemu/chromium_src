@@ -79,24 +79,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
                ChromeTrackEvent::kRenderProcessHost, *this);
    TRACE_EVENT_BEGIN("shutdown", "Browser.RenderProcessHostImpl", tracing_track_,
                      ChromeTrackEvent::kRenderProcessHost, *this);
-@@ -1741,12 +1809,17 @@ void RenderProcessHostImpl::SetBadMojoMessageCallbackForTesting(
- void RenderProcessHostImpl::SetForGuestsOnlyForTesting() {
-   flags_ |= RenderProcessFlags::kForGuestsOnly;
- }
- 
- RenderProcessHostImpl::~RenderProcessHostImpl() {
-+#if BUILDFLAG(IS_ARKWEB) || BUILDFLAG(ARKWEB_DFX_TRACING)
-+  TRACE_EVENT("shutdown", "~RenderFrameHostImpl()",
-+              "kRenderProcessHost", "RenderProcessHostImpl");
-+#else
-   TRACE_EVENT("shutdown", "~RenderProcessHostImpl",
-               ChromeTrackEvent::kRenderProcessHost, *this);
-+#endif
-   DCHECK_CURRENTLY_ON(BrowserThread::UI);
- #ifndef NDEBUG
-   DCHECK(is_self_deleted_)
-       << "RenderProcessHostImpl is destroyed by something other than itself";
- #endif
 @@ -1776,16 +1849,23 @@ RenderProcessHostImpl::~RenderProcessHostImpl() {
  
    base::UmaHistogramCounts1000(
@@ -311,21 +293,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
  void RenderProcessHostImpl::OnChannelError() {
    ChildProcessTerminationInfo info =
        GetChildTerminationInfo(true /* already_dead */);
-@@ -4691,10 +4901,14 @@ RenderProcessHost::FilterURLResult RenderProcessHostImpl::FilterURL(
- // static
- bool RenderProcessHostImpl::IsSuitableHost(
-     RenderProcessHost* host,
-     const IsolationContext& isolation_context,
-     const SiteInfo& site_info) {
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+  if (base::ohos::IsWearableDevice())
-+    return true;
-+#endif
-   BrowserContext* browser_context = isolation_context.browser_context();
-   DCHECK(browser_context);
-   if (run_renderer_in_process()) {
-     DCHECK_EQ(host->GetBrowserContext(), browser_context)
-         << " Single-process mode does not support multiple browser contexts.";
 @@ -5212,15 +5444,29 @@ RenderProcessHost* RenderProcessHostImpl::GetProcessHostForSiteInstance(
  
      // Pass a null StoragePartition. Tests with TestBrowserContext using a

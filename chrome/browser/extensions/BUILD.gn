@@ -1148,6 +1148,12 @@ source_set("extensions") {
       "//url",
     ]
 
+    if (arkweb_arkweb_extensions) {
+      deps += [
+        "//components/services/unzip:in_process",
+      ]
+    }
+
     if (!is_chromeos) {
       sources += [
         "api/enterprise_reporting_private/chrome_desktop_report_request_helper.cc",
@@ -1208,11 +1214,22 @@ source_set("extensions") {
         "propsys.lib",
       ]
     } else if (use_aura && !is_chromeos) {
+    if (is_arkweb) {
+      import("//arkweb/chromium_ext/chromium_ext.gni")
+      sources += arkweb_chrome_browser_extensions_system_display_sources
+    } else {
       sources += [
         "system_display/display_info_provider_aura.cc",
         "system_display/display_info_provider_aura.h",
       ]
     }
+  }
+
+  if (is_ohos) {
+    sources += [
+      "//arkweb/chromium_ext/chrome/browser/extensions/api/image_writer_private/removable_storage_provider_ohos.cc",
+    ]
+  }
 
     if (is_android) {
       deps += [ "//chrome/browser/extensions/api/messaging/android:java" ]
@@ -1255,6 +1272,17 @@ source_set("extensions") {
         "//components/enterprise/buildflags",
         "//components/enterprise/data_controls/core/browser",
       ]
+    }
+
+    if (arkweb_arkweb_extensions) {
+      sources += arkweb_ui_views_extension_sources
+    }
+
+    if (arkweb_arkweb_extensions) {
+      import("//arkweb/chromium_ext/chrome/browser/extensions/api/declarative_content/arkweb_extension_declarative_content_ext.gni")
+      sources += arkweb_extensions_declarative_content_ext.sources
+      sources -= arkweb_extensions_declarative_content_ext.sources_del
+      deps += arkweb_extensions_declarative_content_ext.deps
     }
 
     if (!is_android && !is_chromeos) {

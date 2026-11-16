@@ -11,17 +11,3 @@ diff a/media/mojo/clients/BUILD.gn b/media/mojo/clients/BUILD.gn	(rejected hunks
    ]
  
    if (is_android) {
-@@ -179,9 +189,13 @@ source_set("unit_tests") {
-       "//content/renderer",
-       "//media",
-     ]
-   }
- 
-+  if (enable_arkweb) {
-+    deps += [ "//arkweb/build/features" ]
-+  }
-+
-   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
-   # enable the diagnostic by removing this line.
-   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
- }

@@ -77,6 +77,9 @@ fuzzer_test("mojo_parse_message_proto_fuzzer") {
   if (is_android) {
     deps += [ "//base/test:test_support" ]
   }
+  if (arkweb_fuzz_compile_error_fix) {
+    deps += [ "//content/public/common:static_switches" ]
+  }
   seed_corpus = "//mojo/public/tools/fuzzers/mojo_parse_message_proto_corpus"
 }
 

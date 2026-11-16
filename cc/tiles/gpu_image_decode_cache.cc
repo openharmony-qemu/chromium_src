@@ -10,6 +10,11 @@
 #include <limits>
 #include <string>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_CLIPPED_IMAGE_SCALING) || BUILDFLAG(ARKWEB_GPU_IMAGE_PERSISTENT_CACHE_LIMIT)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#include "third_party/ohos_ndk/includes/ohos_adapter/ohos_adapter_helper.h"
+#endif
 #include "base/command_line.h"
 #include "base/containers/span.h"
 #include "base/debug/alias.h"

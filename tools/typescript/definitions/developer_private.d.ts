@@ -221,6 +221,10 @@ declare global {
       export interface Permissions {
         simplePermissions: chrome.developerPrivate.Permission[];
         runtimeHostPermissions?: RuntimeHostPermissions;
+        // #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+        optionalSimplePermissions?:
+            chrome.developerPrivate.OptionalPermission[];
+        // #endif
       }
 
       export interface ExtensionInfo {

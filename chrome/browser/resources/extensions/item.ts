@@ -59,6 +59,9 @@ export interface ItemDelegate {
       reason: chrome.developerPrivate.SafetyCheckWarningReason): void;
   setShowAccessRequestsInToolbar(id: string, showRequests: boolean): void;
   setItemPinnedToToolbar(id: string, pinnedToToolbar: boolean): void;
+  // #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  setItemOptionalPermission(id: string, name: string, enabled: boolean): void;
+  // #endif
   uploadItemToAccount(id: string): Promise<boolean>;
   setProfileExtensionsPinnedByDefault(extensionsPinnedByDefault: boolean): void;
 

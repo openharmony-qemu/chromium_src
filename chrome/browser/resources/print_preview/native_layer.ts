@@ -205,6 +205,14 @@ export class NativeLayerImpl implements NativeLayer {
     chrome.send('managePrinters');
   }
 
+  // <if expr="is_ohos">
+  systemPrint() {
+    chrome.send('systemPrint');
+    chrome.send('closePrintPreviewDialog');
+    chrome.send('dialogClose');
+  }
+  // </if>
+
   doPrint(printTicket: string) {
     return sendWithPromise<string|undefined>('doPrint', printTicket);
   }

@@ -855,7 +855,7 @@ void FileSelectHelper::RunFileChooserOnUIThread(
       native_view ? platform_util::GetTopLevel(native_view)
                   : gfx::NativeWindow();
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_FILE_UPLOAD)
   select_file_dialog_->SetAcceptTypes(params->accept_types);
   select_file_dialog_->SetUseMediaCapture(params->use_media_capture);
 #endif

@@ -2144,6 +2144,15 @@ Color LocalFrameView::DocumentBackgroundColor() {
 
   Color doc_bg =
       background_source->ResolveColor(GetCSSPropertyBackgroundColor());
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  if (background_source->StyleRef().NightModeEnabled() &&
+      !background_source->StyleRef().NightColorScheme()) {
+    doc_bg = NightModeInverter::GetInverter().InvertElementColor(
+        doc_bg, NightModeInverter::ElementRole::kBackground);
+    return blend_with_base ? result.Blend(doc_bg) : doc_bg;
+  }
+#endif
+
   if (background_source->Style().ColorSchemeForced()) {
     // TODO(https://crbug.com/1351544): The DarkModeFilter operate on SkColor4f,
     // and DocumentBackgroundColor should return an SkColor4f.

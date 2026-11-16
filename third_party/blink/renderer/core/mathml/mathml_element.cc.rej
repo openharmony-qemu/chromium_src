@@ -24,20 +24,3 @@ diff a/third_party/blink/renderer/core/mathml/mathml_element.cc b/third_party/bl
  
  MathMLElement::MathMLElement(const QualifiedName& tagName,
                               Document& document,
-@@ -117,10 +132,16 @@ void MathMLElement::CollectStyleForPresentationAttribute(
-     Element::CollectStyleForPresentationAttribute(name, value, style);
-   }
- }
- 
- void MathMLElement::ParseAttribute(const AttributeModificationParams& param) {
-+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
-+  if (Cssutils::IsMathFormulaDisabledMode()) {
-+    Element::ParseAttribute(param);
-+    return;
-+  }
-+#endif
-   const AtomicString& event_name =
-       HTMLElement::EventNameForAttributeName(param.name);
-   if (!event_name.IsNull()) {
-     SetAttributeEventListener(
-         event_name, JSEventHandlerForContentAttribute::Create(

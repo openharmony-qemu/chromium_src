@@ -40,6 +40,10 @@ enum : unsigned {
   // Used to suppress painting of PII and other sensitive content, allowing
   // the result to be used in WebGL, WebGPU and 2D Canvas.
   kReadBackAllowedRendering = 1 << 6,
+
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  kGlobalPaintDragSelection = 1 << 7,
+#endif
 };
 }  // namespace PaintFlag
 

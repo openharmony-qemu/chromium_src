@@ -208,6 +208,17 @@ class CORE_EXPORT HTMLVideoElement final
     return visibility_tracker_.Get();
   }
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  MediaRemotingInterstitial& GetMediaRemotingInterstitial() { return *remoting_interstitial_; }
+  void UpdateUiPlayState(bool is_playing) final;
+  void UpdateUiPlayPosition(int64_t position) final;
+  void UpdateRemotePlayState(bool is_playing);
+  void UpdateRemotePlayPosition(int64_t position);
+  void NotifyRemoteInterstitial(MediaControlsSizingClass sizing_class);
+  void UpdateRemoteFullScreenCss();
+  MediaControlsSizingClass GetMediaControlsSizingClass() { return sizing_class_;}
+#endif // BUILDFLAG(ARKWEB_MEDIA_CAST)
+
   // HTMLMediaElement overrides.
   void OnCdmAttached(const media::CdmConfig& cdm_config) final;
 

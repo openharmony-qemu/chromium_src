@@ -20,32 +20,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
  #include "base/memory/ptr_util.h"
  #include "base/metrics/histogram_functions.h"
  #include "base/strings/to_string.h"
-@@ -135,18 +150,25 @@
- // Default to not logging status of official time because it adds a fair amount
- // of overhead and logging.
- #define LOG_OFFICIAL_TIME_STATUS 0
- #endif
- 
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_media_element_for_include.cc"
-+
- namespace blink {
- 
- using WeakMediaElementSet = GCedHeapHashSet<WeakMember<HTMLMediaElement>>;
- using DocumentElementSetMap =
-     HeapHashMap<WeakMember<Document>, Member<WeakMediaElementSet>>;
- 
- namespace {
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+const base::TimeDelta kVideoFreezeTimeThresholdDefault =
-+    base::Milliseconds(100);
-+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
-+
- // When enabled, CSS media queries are supported in <source> elements.
- BASE_FEATURE(kVideoSourceMediaQuerySupport, base::FEATURE_ENABLED_BY_DEFAULT);
- 
- // This enum is used to record histograms. Do not reorder.
- enum class MediaControlsShow {
 @@ -477,13 +514,25 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
        audio_source_node_(nullptr),
        speech_synthesis_(nullptr),
@@ -73,46 +47,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
    LocalFrame* frame = document.GetFrame();
    if (frame) {
      remote_playback_client_ =
-@@ -912,10 +1005,14 @@ void HTMLMediaElement::ScheduleEvent(Event* event) {
- 
- void HTMLMediaElement::LoadTimerFired(TimerBase*) {
-   if (pending_action_flags_ & kLoadTextTrackResource)
-     HonorUserPreferencesForAutomaticTextTrackSelection();
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  media_format_ = "";
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-+
-   if (pending_action_flags_ & kLoadMediaResource) {
-     if (load_state_ == kLoadingFromSourceElement)
-       LoadNextSourceChild();
-     else
-       LoadInternal();
-@@ -2995,18 +3153,24 @@ void HTMLMediaElement::PlayInternal() {
-   }
- 
-   can_autoplay_ = false;
- 
-   OnPlay();
-+#if BUILDFLAG(ARKWEB_PIP)
-+  OnPictureInPictureStateChanged(content::PIP_STATE_PLAY, 0, 0);
-+#endif
- 
-   SetIgnorePreloadNone();
-   UpdatePlayState();
- }
- 
- void HTMLMediaElement::pause() {
-   DVLOG(2) << "pause(" << *this << ")";
- 
-+#if BUILDFLAG(ARKWEB_MEDIA)
-+  LOG(WARNING) << "OhMedia::pause(hash" << std::hex << base::FastHash(base::byte_span_from_ref(this)) << ")";
-+#endif // ARKWEB_MEDIA
-   // When updating pause, be sure to update PauseToLetDescriptionFinish().
-   autoplay_policy_->StopAutoplayMutedWhenVisible();
-   PauseInternal(WebMediaPlayer::PauseReason::kPauseCalled);
- }
- 
 @@ -3200,15 +3371,25 @@ void HTMLMediaElement::setMuted(bool muted) {
    if (muted_ == muted)
      return;
@@ -202,33 +136,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
  
        // These steps should not be necessary, but if `play()` is called before
        // a source change, we may get into a state where `paused_ == false` and
-@@ -4025,13 +4271,26 @@ void HTMLMediaElement::UpdatePlayState(
-       if (web_media_player_ && ready_state_ >= kHaveMetadata) {
-         if (pause_reason == WebMediaPlayer::PauseReason::kFrameHidden) {
-           RecordMediaPlaybackInterruptionType(
-               MediaPlaybackInterruptionType::kFrameHiddenWhilePlaying);
-         }
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+        if (played_by_custom_mp_) {
-+          web_media_player_->PauseWithReason(
-+              media::ActionReason::kCustomRenderer);
-+        } else {
-+          web_media_player_->Pause(pause_reason.value());
-+        }
-+#else
-         web_media_player_->Pause(pause_reason.value());
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-       }
- 
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+      html_media_element_utils_.UpdatePlayStateOverlay(HTMLMediaElementUtils::PlayState::kPause);
-+#endif
-+
-       if ((pause_reason ==
-            WebMediaPlayer::PauseReason::kLetAudioDescriptionFinish) &&
-           is_playing && ::features::IsTextBasedAudioDescriptionEnabled()) {
-         SpeechSynthesis()->Pause();
-       }
 @@ -4564,10 +4857,11 @@ void HTMLMediaElement::Trace(Visitor* visitor) const {
    visitor->Trace(media_player_host_remote_);
    visitor->Trace(media_player_observer_remote_set_);

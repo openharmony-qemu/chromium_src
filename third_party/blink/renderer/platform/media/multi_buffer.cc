@@ -234,9 +234,20 @@ void MultiBuffer::AddReader(const BlockId& pos, Reader* reader
   }
   if (!provider) {
     DCHECK(!writer_index_.contains(pos));
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+    writer_index_[pos] =
+        CreateWriter(pos, is_client_audio_element_, preload_size, request_size,
+                     byte_rate, id);
+#else
     writer_index_[pos] = CreateWriter(pos, is_client_audio_element_);
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
     provider = writer_index_[pos].get();
   }
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  if (!provider) {
+    LOG_FEEDBACK(INFO) << "VLO AddReader error: provider=null";
+  }
+#endif
   provider->SetDeferred(false);
 }
 

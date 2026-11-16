@@ -138,6 +138,12 @@ void MathMLElement::CollectStyleForPresentationAttribute(
 }
 
 void MathMLElement::ParseAttribute(const AttributeModificationParams& param) {
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+  if (Cssutils::IsMathFormulaDisabledMode()) {
+    Element::ParseAttribute(param);
+    return;
+  }
+#endif
   // MathMLElement, HTMLElement and SVGElement handle "nonce" the same way.
   if (param.name == html_names::kNonceAttr) {
     if (param.new_value != g_empty_atom) {

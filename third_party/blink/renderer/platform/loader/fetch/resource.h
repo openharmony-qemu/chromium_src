@@ -686,6 +686,10 @@ class PLATFORM_EXPORT Resource : public GarbageCollected<Resource>,
 
   WebScopedVirtualTimePauser virtual_time_pauser_;
 
+#if BUILDFLAG(ARKWEB_INJECT_OFFLINE_RESOURCE)
+  SelfKeepAlive<Resource> self_keep_alive_;
+#endif
+
   MemoryConsumerRegistration memory_consumer_registration_;
 };
 

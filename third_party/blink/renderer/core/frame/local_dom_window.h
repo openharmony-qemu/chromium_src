@@ -288,7 +288,9 @@ class CORE_EXPORT LocalDOMWindow final : public DOMWindow,
   BarProp* toolbar();
   Navigator* navigator();
   Navigator* clientInformation() { return navigator(); }
-
+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_AREA)
+  ArkWeb* arkWeb();
+#endif // ARKWEB_SCROLLBAR_AVOID_AREA
   bool offscreenBuffering() const;
   bool alwaysOnTop() const;
 

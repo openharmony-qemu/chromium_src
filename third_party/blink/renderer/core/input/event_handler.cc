@@ -2222,6 +2222,9 @@ WebInputEventResult EventHandler::SendContextMenuEvent(
     hit_type |= HitTestRequest::kReadOnly;
   }
   HitTestRequest request(hit_type);
+#if BUILDFLAG(ARKWEB_EXT_FREE_COPY)
+  SendContextMenuEventExt(event, request);
+#endif
   Document& document = *frame_->GetDocument();
   MouseEventWithHitTestResults mev =
       document.PerformMouseEventHitTest(request, position_in_contents, event);

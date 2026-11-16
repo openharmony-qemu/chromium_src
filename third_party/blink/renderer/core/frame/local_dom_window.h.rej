@@ -16,18 +16,3 @@ diff a/third_party/blink/renderer/core/frame/local_dom_window.h b/third_party/bl
  }
  
  enum PageTransitionEventPersistence {
-@@ -322,11 +328,13 @@ class CORE_EXPORT LocalDOMWindow final : public DOMWindow,
-   BarProp* scrollbars();
-   BarProp* statusbar();
-   BarProp* toolbar();
-   Navigator* navigator();
-   Navigator* clientInformation() { return navigator(); }
--
-+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_AREA)
-+  ArkWeb* arkWeb();
-+#endif // ARKWEB_SCROLLBAR_AVOID_AREA
-   bool offscreenBuffering() const;
- 
-   int outerHeight() const;
-   int outerWidth() const;
-   int innerHeight() const;

@@ -32,6 +32,10 @@
 #include <memory>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/callback_list.h"
 #include "base/gtest_prod_util.h"
 #include "base/memory/raw_ptr.h"
@@ -1109,7 +1113,14 @@ class CORE_EXPORT LocalFrame final
 #if BUILDFLAG(IS_ANDROID)
   void PerformFullContentSpellCheck();
 #endif  // BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ARKWEB_PDF)
+  bool IsPDF();
+#endif
+
  private:
+#if BUILDFLAG(ARKWEB_TEST)
+  friend class LocalFrameUtilTest;
+#endif
   friend class FrameNavigationDisabler;
   // LocalFrameMojoHandler is a part of LocalFrame.
   friend class LocalFrameMojoHandler;

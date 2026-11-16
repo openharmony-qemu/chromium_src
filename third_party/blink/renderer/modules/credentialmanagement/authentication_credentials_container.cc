@@ -2104,6 +2104,12 @@ AuthenticationCredentialsContainer::create(
   RecordWebAuthnCspMetric(context, mojo_options->relying_party->id, "Create");
 
   LogResidentKeyRequirement(options->publicKey());
+#if BUILDFLAG(ARKWEB_FIDO)
+    using PublicKeyCredentialMediationRequirement =
+        blink::mojom::blink::PublicKeyCredentialMediationRequirement;
+    mojo_options->mediation =
+        PublicKeyCredentialMediationRequirement::OPTIONAL;
+#endif  // BUILDFLAG(ARKWEB_FIDO)
 
   auto* authenticator =
       CredentialManagerProxy::From(script_state)->Authenticator();

@@ -95,6 +95,11 @@ void MathMLTokenElement::ChildrenChanged(
 
 LayoutObject* MathMLTokenElement::CreateLayoutObject(
     const ComputedStyle& style) {
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+  if (Cssutils::IsMathFormulaDisabledMode()) {
+    return MathMLElement::CreateLayoutObject(style);
+  }
+#endif
   return style.IsDisplayMath()
              ? MakeGarbageCollected<LayoutMathMLBlockFlow>(this)
              : MathMLElement::CreateLayoutObject(style);

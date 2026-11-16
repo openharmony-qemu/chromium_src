@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/callback_list.h"
+#include "arkweb/build/features/features.h"
 #include "base/containers/span.h"
 #include "base/functional/callback.h"
 #include "base/i18n/rtl.h"

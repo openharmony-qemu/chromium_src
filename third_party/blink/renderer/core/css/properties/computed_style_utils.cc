@@ -4355,10 +4355,18 @@ CSSValueList* ComputedStyleUtils::ValueForGapDecorationRuleShorthand(
       }
 
       for (wtf_size_t j = 0; j < rules_count; ++j) {
+#if BUILDFLAG(IS_ARKWEB)
+        // revert pr 6576943
+        CSSValueList* gap_rule = CSSValueList::CreateSpaceSeparated();
+        gap_rule->Append(width_repeat_value->Values().Item(j));
+        gap_rule->Append(style_repeat_value->Values().Item(j));
+        gap_rule->Append(color_repeat_value->Values().Item(j));
+#else
         CSSValueList* gap_rule =
             GetValueListForGapRule(width_repeat_value->Values().Item(j),
                                    style_repeat_value->Values().Item(j),
                                    color_repeat_value->Values().Item(j));
+#endif
         repeated_gap_rules->Append(*gap_rule);
       }
 

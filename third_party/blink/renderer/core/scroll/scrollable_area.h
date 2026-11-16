@@ -83,6 +83,9 @@ class ScrollAnchor;
 class ScrollAnimatorBase;
 struct SerializedAnchor;
 class ScrollMarkerGroupPseudoElement;
+#if BUILDFLAG(IS_ARKWEB)
+  class ScrollableAreaUtils;
+#endif
 class TextOverflowPostLayoutSnapshot;
 
 enum IncludeScrollbarsInRect {

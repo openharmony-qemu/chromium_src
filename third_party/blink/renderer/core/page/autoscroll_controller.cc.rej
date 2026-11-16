@@ -1,20 +1,4 @@
 diff a/third_party/blink/renderer/core/page/autoscroll_controller.cc b/third_party/blink/renderer/core/page/autoscroll_controller.cc	(rejected hunks)
-@@ -266,11 +302,14 @@ bool CanScrollDirection(LayoutBox* layout_box,
-     can_scroll =
-         can_scroll || (orientation == ScrollOrientation::kHorizontalScroll
-                            ? maximum_scroll_offset.x() > 0
-                            : maximum_scroll_offset.y() > 0);
-   }
--
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  LOG(DEBUG) << "AutoscrollController::CanScrollDirection can_scroll:"
-+             << can_scroll;
-+#endif
-   return can_scroll;
- }
- 
- void AutoscrollController::HandleMouseMoveForMiddleClickAutoscroll(
-     LocalFrame* frame,
 @@ -476,13 +524,24 @@ void AutoscrollController::Animate() {
        offset;
    switch (autoscroll_type_) {

@@ -31,23 +31,6 @@ diff a/third_party/blink/renderer/core/loader/frame_loader.cc b/third_party/blin
  static void FillStaticResponseIfNeeded(WebNavigationParams* params,
                                         LocalFrame* frame) {
    if (params->is_static_data)
-@@ -1209,10 +1268,16 @@ void FrameLoader::CommitNavigation(
-     // For an XSLT document, set SentDidFinishLoad now to prevent the
-     // DocumentLoader from reporting an error when detaching the pre-XSLT
-     // document.
-     if (commit_reason == CommitReason::kXSLT && document_loader_)
-       document_loader_->SetSentDidFinishLoad();
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+    LOG_FEEDBACK(INFO) << "Frame loader CommitNavigation, url: "
-+                       << url::LogUtils::ConvertUrlWithMask(
-+                              navigation_params->url.GetString().Utf8());
-+#endif
-+
-     if (!DetachDocument()) {
-       DCHECK(!is_provisional);
-       return;
-     }
- 
 @@ -881,11 +920,27 @@ void FrameLoader::StartNavigation(FrameLoadRequest& request,
    // Do not navigate to an invalid "javascript:" scheme URL under the standard
    // compliant non special scheme url parsing.

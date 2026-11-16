@@ -66,8 +66,11 @@
 #error This file should not be used by MacOS.
 #endif
 
-namespace blink {
+#if BUILDFLAG(ARKWEB_THEME_FONT)
+constexpr SkFourByteTag kWghtTag = SkSetFourByteTag('w', 'g', 'h', 't');
+#endif
 
+namespace blink {
 AtomicString ToAtomicString(const SkString& str) {
   return AtomicString::FromUtf8(base::as_string_view(str));
 }

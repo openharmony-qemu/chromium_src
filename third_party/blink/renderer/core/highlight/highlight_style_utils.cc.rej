@@ -1,23 +1,4 @@
 diff a/third_party/blink/renderer/core/highlight/highlight_style_utils.cc b/third_party/blink/renderer/core/highlight/highlight_style_utils.cc	(rejected hunks)
-@@ -24,15 +24,17 @@
- #include "third_party/blink/renderer/core/paint/paint_info.h"
- #include "third_party/blink/renderer/core/paint/text_paint_style.h"
- #include "third_party/blink/renderer/core/style/computed_style.h"
- #include "third_party/blink/renderer/platform/graphics/color.h"
- #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/hilight/arkweb_highlight_style_utils.h"
-+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
- 
- namespace blink {
- 
- namespace {
--
- bool NodeIsReplaced(Node* node) {
-   return node && node->GetLayoutObject() &&
-          node->GetLayoutObject()->IsLayoutReplaced();
- }
- 
 @@ -128,10 +130,15 @@ Color ForcedColor(const ComputedStyle& originating_style,
  std::optional<Color> DefaultForegroundColor(
      const Document& document,

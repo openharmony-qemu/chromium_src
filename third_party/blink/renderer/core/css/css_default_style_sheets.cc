@@ -32,6 +32,7 @@
 
 #include "base/command_line.h"
 #include "third_party/blink/public/common/switches.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/public/resources/grit/blink_resources.h"
 #include "third_party/blink/renderer/core/css/media_query_evaluator.h"
 #include "third_party/blink/renderer/core/css/parser/css_parser.h"

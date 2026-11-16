@@ -457,6 +457,12 @@ void MultipleFieldsTemporalInputTypeView::HandleFocusInEvent(
 }
 
 void MultipleFieldsTemporalInputTypeView::ForwardEvent(Event& event) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (event.type() == event_type_names::kDOMFocusOut) {
+    Blur();
+    return;
+  }
+#endif
   if (DateTimeEditElement* edit = GetDateTimeEditElement())
     edit->DefaultEventHandler(event);
 }

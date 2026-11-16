@@ -72,7 +72,10 @@ class PLATFORM_EXPORT VideoFrameSubmitter
   void SetForceBeginFrames(bool force_begin_frames) override;
   void SetForceSubmit(bool) override;
   std::optional<base::TimeTicks> GetExpectedDisplayTime() const override;
-
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  void SetHasNativeLayer(bool has_native_layer) override;
+  void SetDeviceScaleFactor(float device_scale_factor) override;
+#endif
   // viz::ContextLostObserver implementation.
   void OnContextLost() override;
 

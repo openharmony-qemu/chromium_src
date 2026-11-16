@@ -280,6 +280,13 @@ void FrameCaret::SetVisibleIfActive(bool visible) {
   if (!frame_->View())
     return;
 
+#if BUILDFLAG(ARKWEB_MENU)
+  LocalFrameView *frame_view = frame_->View();
+  if (frame_caret_utils_->GetTouchHandleStateFromWeb(frame_view)) {
+    visible = false;
+  }
+#endif  // BUILDFLAG(ARKWEB_MENU)
+
   effect_->Update(
       *effect_->Parent(),
       CaretEffectNodeState(visible, effect_->LocalTransformSpace()));

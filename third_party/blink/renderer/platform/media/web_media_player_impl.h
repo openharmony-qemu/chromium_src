@@ -305,8 +305,17 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
   void OnDisplayTypeChanged(WebMediaPlayer::DisplayType display_type) override;
 
   // WebMediaPlayerDelegate::Observer implementation.
+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
   void OnPageHidden() override;
+#else
+  void OnPageHidden(bool storing_in_bfcache) override;
+#endif
+
+#if !BUILDFLAG(ARKWEB_BFCACHE)
   void OnPageShown() override;
+#else
+  void OnPageShown(bool restoring_in_bfcache) override;
+#endif // BUILDFLAG(ARKWEB_BFCACHE)
   void OnIdleTimeout() override;
 
   void OnFrameHidden() override;

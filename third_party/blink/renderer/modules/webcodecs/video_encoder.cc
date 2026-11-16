@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <string>
 
+#include "arkweb/build/features/features.h"
 #include "base/format_macros.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"

@@ -1,41 +1,4 @@
 diff a/third_party/blink/renderer/bindings/core/v8/v8_script_runner.cc b/third_party/blink/renderer/bindings/core/v8/v8_script_runner.cc	(rejected hunks)
-@@ -332,15 +337,35 @@ v8::MaybeLocal<v8::Script> V8ScriptRunner::CompileScript(
-                      file_name.Utf8());
-   ExecutionContext* execution_context = ExecutionContext::From(script_state);
-   probe::V8Compile probe(execution_context, file_name,
-                          script_start_position.line_.ZeroBasedInt(),
-                          script_start_position.column_.ZeroBasedInt());
--
-+#if BUILDFLAG(ARKWEB_ENABLE_COMPILE_TRACE)
-+  TRACE_EVENT_BEGIN2(kTraceEventCategoryGroup, "v8.compile location",
-+                     "lineNumber", script_start_position.line_.OneBasedInt(),
-+                     "columnNumber",
-+                     script_start_position.column_.OneBasedInt());
-+  TRACE_EVENT_END0(kTraceEventCategoryGroup, "v8.compile location");
-+#endif
-   if (!*TRACE_EVENT_API_GET_CATEGORY_GROUP_ENABLED(kTraceEventCategoryGroup)) {
-+#if BUILDFLAG(IS_ARKWEB)
-+    v8::MaybeLocal<v8::Script> script =  CompileScriptInternal(isolate, script_state, classic_script, origin,
-+        compile_options, no_cache_reason, can_use_crowdsourced_compile_hints, nullptr);
-+    TRACE_EVENT_END1(
-+        kTraceEventCategoryGroup, "v8.compile", "data",
-+        [&](perfetto::TracedValue context) {
-+          inspector_compile_script_event::Data(
-+              std::move(context), file_name, script_start_position, std::nullopt,
-+              compile_options == v8::ScriptCompiler::kEagerCompile,
-+              classic_script.Streamer(), classic_script.NotStreamingReason());
-+        });
-+    return script;
-+#else
-     return CompileScriptInternal(isolate, script_state, classic_script, origin,
-                                  compile_options, no_cache_reason,
-                                  can_use_crowdsourced_compile_hints, nullptr);
-+#endif
-   }
- 
-   std::optional<inspector_compile_script_event::V8ConsumeCacheResult>
-       cache_result;
-   v8::MaybeLocal<v8::Script> script = CompileScriptInternal(
 @@ -841,17 +882,37 @@ v8::MaybeLocal<v8::Value> V8ScriptRunner::CallFunction(
           BindingSecurity::ShouldAllowAccessTo(
               ToLocalDOMWindow(function->GetCreationContextChecked()), window));

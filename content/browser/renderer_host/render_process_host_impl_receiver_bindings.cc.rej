@@ -1,27 +1,4 @@
 diff a/content/browser/renderer_host/render_process_host_impl_receiver_bindings.cc b/content/browser/renderer_host/render_process_host_impl_receiver_bindings.cc	(rejected hunks)
-@@ -129,10 +154,22 @@ void RenderProcessHostImpl::RegisterMojoInterfaces() {
-             std::make_unique<RenderMessageFilter>(rph_id, helper.get()),
-             std::move(receiver));
-       },
-       GetDeprecatedID(), widget_helper_));
- 
-+#if BUILDFLAG(ARKWEB_RENDER_REMOVE_BINDER)
-+  arkweb_render_process_host_impl_utils_->AddHostUIThreadInterface(registry.get());
-+#endif  // BUILDFLAG(ARKWEB_RENDER_REMOVE_BINDER)
-+#if BUILDFLAG(ARKWEB_CRASHPAD)
-+  arkweb_render_process_host_impl_utils_->AddDFXToUIThreadInterface(registry.get());
-+#endif
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+  registry->AddInterface(
-+      base::BindRepeating(&device::BusinessRiskIntelligentDetectionHostImpl::Create));
-+#endif
-+
-   AddUIThreadInterface(
-       registry.get(),
-       base::BindRepeating(
-           [](ChildProcessId rph_id,
-              mojo::PendingReceiver<mojom::BrowserMemoryConsumerRegistry>
 @@ -212,15 +249,20 @@ void RenderProcessHostImpl::RegisterMojoInterfaces() {
  #endif
    registry->AddInterface(

@@ -25,23 +25,6 @@ diff a/content/browser/network_sandbox.cc b/content/browser/network_sandbox.cc	(
    params->win_permissions_set = true;
  #endif
  #endif  // BUILDFLAG(IS_WIN)
-@@ -382,10 +385,16 @@ SandboxGrantResult MaybeGrantSandboxAccessToNetworkContextData(
-       if (!MaybeGrantAccessToDataPath(
-               sandbox_params, &*params->file_paths->http_cache_directory)) {
-         PLOG(ERROR) << "Failed to grant sandbox access to cache directory "
-                     << params->file_paths->http_cache_directory->path();
-       }
-+#if BUILDFLAG(ARKWEB_PRECOMPILE)
-+      if (params->file_paths->shared_dictionary_directory) {
-+        oh_code_cache::ResponseCache::InitCacheDirectory(
-+            params->file_paths->shared_dictionary_directory->path());
-+      }
-+#endif
-     }
- 
-     // This is only used if disk caching is enabled.
-     if (params->file_paths->no_vary_search_directory) {
-       SCOPED_UMA_HISTOGRAM_TIMER(
 @@ -607,15 +616,23 @@ void GrantSandboxAccessOnThreadPool(
  #if DCHECK_IS_ON()
    sandbox_params.sandbox_enabled =

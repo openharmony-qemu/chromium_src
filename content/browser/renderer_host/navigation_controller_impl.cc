@@ -113,6 +113,9 @@
 #include "services/network/public/mojom/link_header.mojom.h"
 #include "services/network/public/mojom/url_response_head.mojom-shared.h"
 #include "skia/ext/platform_canvas.h"
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+#include "third_party/abseil-cpp/absl/types/optional.h"
+#endif
 #include "third_party/blink/public/common/blob/blob_utils.h"
 #include "third_party/blink/public/common/chrome_debug_urls.h"
 #include "third_party/blink/public/common/history/session_history_constants.h"
@@ -1854,6 +1857,9 @@ base::WeakPtr<NavigationHandle> NavigationControllerImpl::LoadURL(
   params.referrer = referrer;
   params.transition_type = transition;
   params.extra_headers = extra_headers;
+#if BUILDFLAG(IS_ARKWEB)
+  params.override_user_agent = NavigationController::UA_OVERRIDE_TRUE;
+#endif
   return LoadURLWithParams(params);
 }
 

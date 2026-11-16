@@ -1,23 +1,4 @@
 diff a/content/browser/gpu/gpu_process_host.cc b/content/browser/gpu/gpu_process_host.cc	(rejected hunks)
-@@ -129,10 +135,18 @@
- #if BUILDFLAG(IS_MAC)
- #include "content/browser/gpu/browser_child_process_backgrounded_bridge.h"
- #include "content/browser/gpu/ca_transaction_gpu_coordinator.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_OOP_GPU_PROCESS)
-+#include "content/browser/renderer_host/render_process_host_impl.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
-+#include "third_party/ohos_ndk/includes/ohos_adapter/res_sched_client_adapter.h"
-+#endif
-+
- namespace content {
- 
- base::subtle::Atomic32 GpuProcessHost::gpu_crash_count_ = 0;
- bool GpuProcessHost::crashed_before_ = false;
- int GpuProcessHost::recent_crash_count_ = 0;
 @@ -258,10 +272,16 @@ static const char* const kSwitchNames[] = {
  #if BUILDFLAG(IS_WIN)
      switches::kDisableHighResTimer,

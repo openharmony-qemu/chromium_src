@@ -183,6 +183,21 @@
 #include "ui/aura/window_tree_host.h"
 #endif
 
+#if BUILDFLAG(IS_OHOS)
+#include "arkweb/chromium_ext/third_party/blink/public/mojom/page/text_recognize_result.mojom.h"
+#include "third_party/blink/renderer/platform/wtf/vector.h"
+#include "third_party/skia/include/core/SkBitmap.h"
+#include "third_party/skia/include/core/SkImage.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+#include "base/ohos/sys_info_utils_ext.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+#include "arkweb/chromium_ext/content/browser/renderer_host/render_widget_host_impl_log.h"
+#endif
+
 using blink::DragOperationsMask;
 using blink::WebGestureEvent;
 using blink::WebInputEvent;

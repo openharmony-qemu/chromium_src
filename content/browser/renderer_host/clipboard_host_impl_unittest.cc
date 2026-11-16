@@ -401,6 +401,17 @@ class ClipboardHostImplWriteTest : public RenderViewHostTestHarness {
     EXPECT_EQ(source_endpoint.browser_context(), rfh().GetBrowserContext());
   }
 
+#if BUILDFLAG(ARKWEB_TEST)
+  void OnClipboardDataGuard(bool status,
+                            ClipboardHostImpl::OnClipboardDataGuardCallback callback) {
+    clipboard_host_impl()->OnClipboardDataGuard(status, std::move(callback));
+  }
+
+  void HandlePasswordVault(ClipboardHostImpl::HandlePasswordVaultCallback callback) {
+    clipboard_host_impl()->HandlePasswordVault(std::move(callback));
+  }
+#endif
+
  private:
   mojo::Remote<blink::mojom::ClipboardHost> remote_;
   std::unique_ptr<ClipboardHostImpl> fake_clipboard_host_impl_;

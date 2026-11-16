@@ -687,22 +687,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
  
    perfetto::TracedDictionary dict = std::move(ctx).AddDebugAnnotations();
    dict.Add("url", common_params_->url);
-@@ -9119,11 +9471,15 @@ void NavigationRequest::RestartCommitTimeout() {
- void NavigationRequest::OnCommitTimeout() {
-   DCHECK_EQ(READY_TO_COMMIT, state_);
-   render_process_blocked_state_changed_subscription_ = {};
- 
-   GetRenderFrameHost()->GetRenderWidgetHost()->RendererIsUnresponsive(
-+#if !BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
-       RenderWidgetHostImpl::RendererIsUnresponsiveReason::
-+#else
-+      RendererIsUnresponsiveReason::
-+#endif
-           kNavigationRequestCommitTimeout,
-       base::BindRepeating(&NavigationRequest::RestartCommitTimeout,
-                           weak_factory_.GetWeakPtr()));
- }
- 
 @@ -9370,10 +9726,29 @@ bool NavigationRequest::HasPrefetchedAlternativeSubresourceSignedExchange() {
  
  int64_t NavigationRequest::GetNavigationId() const {

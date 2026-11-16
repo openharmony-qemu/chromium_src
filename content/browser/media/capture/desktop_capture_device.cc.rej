@@ -61,33 +61,3 @@ diff a/content/browser/media/capture/desktop_capture_device.cc b/content/browser
  DesktopCaptureDevice::Client* ScopedWebrtcDebugLogging::g_client_ = nullptr;
  }  // namespace
  
-@@ -278,10 +297,13 @@ class DesktopCaptureDevice::Core : public webrtc::DesktopCapturer::Callback {
-       const base::TickClock* tick_clock);
- 
-   base::WeakPtr<Core> GetWeakPtr() { return weak_factory_.GetWeakPtr(); }
- 
-  private:
-+#if BUILDFLAG(ARKWEB_WEBRTC)
-+  void OnFrameCaptureStart() override;
-+#endif
-   // webrtc::DesktopCapturer::Callback interface.
-   // A side-effect of this method is to schedule the next frame.
-   void OnCaptureResult(
-     webrtc::DesktopCapturer::Result result,
-     std::unique_ptr<webrtc::DesktopFrame> frame) override;
-@@ -477,13 +499,15 @@ void DesktopCaptureDevice::Core::AllocateAndStart(
-   DCHECK(!wake_lock_);
-   RequestWakeLock();
- 
-   desktop_capturer_->Start(this);
-   // Assume it will be always started successfully for now.
-+#if !BUILDFLAG(ARKWEB_WEBRTC)
-   client_->OnStarted();
- 
-   CaptureFrame(/*is_refresh_frame=*/false);
-+#endif
- }
- 
- void DesktopCaptureDevice::Core::RequestRefreshFrame() {
-   DCHECK(task_runner_->BelongsToCurrentThread());
-   TRACE_EVENT0("webrtc", __func__);

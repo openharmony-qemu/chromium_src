@@ -315,6 +315,9 @@ class DesktopCaptureDevice::Core : public webrtc::DesktopCapturer::Callback {
 #endif
 
  private:
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  void OnFrameCaptureStart() override;
+#endif
   // webrtc::DesktopCapturer::Callback interface.
   // A side-effect of this method is to schedule the next frame.
   void OnCaptureResult(
@@ -538,9 +541,11 @@ void DesktopCaptureDevice::Core::AllocateAndStart(
 
   desktop_capturer_->Start(this);
   // Assume it will be always started successfully for now.
+#if !BUILDFLAG(ARKWEB_WEBRTC)
   client_->OnStarted();
 
   CaptureFrame(/*is_refresh_frame=*/false);
+#endif
 }
 
 void DesktopCaptureDevice::Core::RequestRefreshFrame() {

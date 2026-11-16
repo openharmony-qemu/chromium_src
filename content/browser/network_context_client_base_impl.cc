@@ -23,6 +23,10 @@
 #include "services/network/public/cpp/features.h"
 #include "services/network/public/mojom/trust_tokens.mojom.h"
 
+#if BUILDFLAG(ARKWEB_FILE_UPLOAD)
+#include "arkweb/chromium_ext/base/datashare_uri_utils.h"
+#endif
+
 namespace content {
 
 namespace {

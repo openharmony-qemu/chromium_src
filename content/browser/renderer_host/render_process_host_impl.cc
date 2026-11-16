@@ -1777,6 +1777,9 @@ RenderProcessHostImpl::RenderProcessHostImpl(
                 is_spare_renderer,
                 ChildProcessImportance::NORMAL
 #else
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+                base::TimeTicks::Now(),
+#endif
                 std::nullopt
 #endif
                 ),
@@ -5178,6 +5181,12 @@ bool RenderProcessHostImpl::IsSuitableHost(
       return false;
     }
 
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+    if (url_is_for_web_ui) {
+      return host->special_render_numbers_[RenderType::kWebUI] > 0;
+    }
+#endif
+
     if (process_lock.IsLockedToSite()) {
       // If this process is locked to a site, it cannot be reused for a
       // destination that doesn't require a dedicated process, even for the
@@ -6160,6 +6169,9 @@ void RenderProcessHostImpl::UpdateProcessPriority() {
       spare_renderer_priority_status_ == SpareRendererPriorityStatus::kSpare,
       GetEffectiveImportance()
 #else
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+      base::TimeTicks::Now(),
+#endif
       priority_override_
 #endif
   );

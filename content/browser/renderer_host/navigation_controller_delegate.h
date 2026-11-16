@@ -29,6 +29,10 @@ struct EntryChangedDetails;
 struct LoadCommittedDetails;
 struct PrunedDetails;
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+class WebContents;
+#endif
+
 // Interface for objects embedding a NavigationController to provide the
 // functionality NavigationController needs.
 class NavigationControllerDelegate {

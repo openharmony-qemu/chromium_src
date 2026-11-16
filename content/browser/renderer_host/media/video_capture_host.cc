@@ -313,6 +313,10 @@ void VideoCaptureHost::Start(
   auto& observer_in_map = device_id_to_observer_map_[device_id];
   observer_in_map.Bind(std::move(observer));
 
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  implUtils->ReportStartScreenCapture();
+#endif
+
   const VideoCaptureControllerID controller_id(device_id);
   if (controllers_.find(controller_id) != controllers_.end()) {
     observer_in_map->OnStateChanged(media::mojom::VideoCaptureResult::NewState(

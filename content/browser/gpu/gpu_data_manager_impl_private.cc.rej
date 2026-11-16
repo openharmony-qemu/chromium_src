@@ -58,17 +58,3 @@ diff a/content/browser/gpu/gpu_data_manager_impl_private.cc b/content/browser/gp
      fallback_modes_.clear();
      fallback_modes_.push_back(gpu::GpuMode::DISPLAY_COMPOSITOR);
  #endif  // BUILDFLAG(IS_CAST_AUDIO_ONLY)
-@@ -1388,10 +1415,13 @@ void GpuDataManagerImplPrivate::UpdateGpuPreferences(
-         gpu::gles2::ParseGrContextType(&command_line_with_graphite_disabled);
-   }
- }
- 
- void GpuDataManagerImplPrivate::DisableHardwareAcceleration() {
-+#if BUILDFLAG(IS_OHOS)
-+  SetVulkanIcdAddress();
-+#endif
-   hardware_disabled_explicitly_ = true;
-   while (HardwareAccelerationEnabled())
-     FallBackToNextGpuMode();
- }
- 

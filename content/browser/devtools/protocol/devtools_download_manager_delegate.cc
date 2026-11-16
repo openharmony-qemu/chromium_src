@@ -25,6 +25,15 @@ namespace protocol {
 const char kDevToolsDownloadManagerDelegateName[] =
     "devtools_download_manager_delegate";
 
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+const char kArkWebAllowAndNameKey[] = "arkweb_allow_and_name";
+
+class ArkWebAllowAndNameData : public base::SupportsUserData::Data {
+ public:
+  ~ArkWebAllowAndNameData() override = default;
+};
+#endif
+
 DevToolsDownloadManagerDelegate::DevToolsDownloadManagerDelegate(
     content::BrowserContext* browser_context) {
   download_manager_ = browser_context->GetDownloadManager();

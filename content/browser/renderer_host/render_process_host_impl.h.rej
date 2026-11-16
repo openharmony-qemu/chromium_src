@@ -42,23 +42,3 @@ diff a/content/browser/renderer_host/render_process_host_impl.h b/content/browse
  #endif
  
  #if BUILDFLAG(ALLOW_OOP_VIDEO_DECODER)
-@@ -1021,10 +1058,19 @@ class CONTENT_EXPORT RenderProcessHostImpl
-     void BindHostReceiver(mojo::GenericPendingReceiver receiver) override;
-     static void BindHostReceiverOnUIThread(
-         base::WeakPtr<RenderProcessHostImpl> weak_host,
-         mojo::GenericPendingReceiver receiver);
- 
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
-+    void ReportKeyThread(int32_t status, int32_t process_id, int32_t thread_id, int32_t role) override;
-+    void ReportKeyThreadIds(int32_t status, int32_t process_id,
-+    const std::vector<int32_t>& thread_ids, int32_t role) override;
-+
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    void ReportHisyevent(int64_t block_time, const std::string& mode) override;
-+#endif
-+#endif
-     const ChildProcessId render_process_id_;
-     const base::WeakPtr<RenderProcessHostImpl> weak_host_;
-     std::unique_ptr<service_manager::BinderRegistry> binders_;
-     mojo::Receiver<mojom::ChildProcessHost> receiver_{this};
- 

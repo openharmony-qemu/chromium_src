@@ -224,36 +224,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    // the comemnt on RunCommitDeferringConditions() for details.
    //
    // The prerendered page can be destroyed while the conditions are running.
-@@ -2776,16 +2887,28 @@ void NavigationRequest::OnFencedFrameURLMappingComplete(
- 
-   BeginNavigationImpl();  // DO NOT ADD CODE after this, because it might have
-                           // destroyed `this`.
- }
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/content/browser/renderer_host/navigation_request_for_include.cc"
-+#endif
-+
- void NavigationRequest::BeginNavigationImpl() {
-   TRACE_EVENT("navigation", "NavigationRequest::BeginNavigationImpl",
-               perfetto::Flow::FromPointer(this));
-   base::ElapsedTimer timer;
-   SetState(WILL_START_NAVIGATION);
--#if BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
-+  if (frame_tree_node_->IsMainFrame()) {
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+    StartNavigationExt();
-+#endif
-+  }
-+#endif
-+
-+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_NETWORK_LOAD)
-   base::WeakPtr<NavigationRequest> this_ptr(weak_factory_.GetWeakPtr());
-   bool should_override_url_loading = false;
- 
-   if (!GetContentClient()->browser()->ShouldOverrideUrlLoading(
-           frame_tree_node_->frame_tree_node_id(),
 @@ -5429,10 +5658,28 @@ NavigationRequest::ComputeErrorPageProcess() {
    // By policy we can isolate all error pages from both the current and
    // destination processes.
@@ -352,20 +322,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    SendDeferredConsoleMessages();
  }
  
-@@ -7927,10 +8239,13 @@ void NavigationRequest::OnWillRedirectRequestProcessed(
-     // Notify the delegate that a redirect was encountered and will be followed.
-     if (GetDelegate()) {
- #if DCHECK_IS_ON()
-       DCHECK(is_safe_to_delete_);
-       base::AutoReset<bool> resetter(&is_safe_to_delete_, false);
-+#endif
-+#if BUILDFLAG(ARKWEB_EXT_UA)
-+      base::AutoReset<bool> resetter2(&ua_change_requires_reload_, false);
- #endif
-       GetDelegate()->DidRedirectNavigation(this);
-     }
-   } else {
-     SetState(CANCELING);
 @@ -8584,10 +8918,14 @@ void NavigationRequest::UpdatePrivateNetworkRequestPolicy() {
  
    if (policy_override ==

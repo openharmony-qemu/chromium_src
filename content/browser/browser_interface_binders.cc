@@ -1229,7 +1229,8 @@ void PopulateBinderMapWithContext(
       &BindRenderFrameHostImpl<
           &RenderFrameHostImpl::BindMediaInterfaceFactoryReceiver>);
 
-#if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || \
+    BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_ENABLE_CDM)
   map->Add<media::mojom::KeySystemSupport>(
       &BindRenderFrameHostImpl<
           &RenderFrameHostImpl::BindKeySystemSupportReceiver>);

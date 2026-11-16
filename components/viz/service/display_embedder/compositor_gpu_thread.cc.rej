@@ -14,17 +14,3 @@ diff a/components/viz/service/display_embedder/compositor_gpu_thread.cc b/compon
  namespace viz {
  
  // static
-@@ -260,10 +266,13 @@ void CompositorGpuThread::Init() {
-   memory_pressure_listener_registration_ =
-       std::make_unique<base::AsyncMemoryPressureListenerRegistration>(
-           FROM_HERE, base::MemoryPressureListenerTag::kCompositorGpuThread,
-           this),
-   init_succeeded_ = true;
-+#if BUILDFLAG(IS_ARKWEB) && !defined(COMPONENT_BUILD)
-+  gpu_hang_ = gpu::GpuHangAdapter::CreateGpuHangAdapterForCompositorGpu();
-+#endif
- }
- 
- void CompositorGpuThread::CleanUp() {
-   // Destroying |memory_pressure_listener_| here to ensure its destroyed on the
-   // same thread on which it was created on.

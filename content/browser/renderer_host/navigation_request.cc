@@ -2912,12 +2912,24 @@ void NavigationRequest::OnFencedFrameURLMappingComplete(
                           // destroyed `this`.
 }
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/content/browser/renderer_host/navigation_request_for_include.cc"
+#endif
+
 void NavigationRequest::BeginNavigationImpl() {
   TRACE_EVENT("navigation", "NavigationRequest::BeginNavigationImpl",
               perfetto::Flow::FromPointer(this));
   base::ElapsedTimer timer;
   SetState(WILL_START_NAVIGATION);
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
+  if (frame_tree_node_->IsMainFrame()) {
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    StartNavigationExt();
+#endif
+  }
+#endif
+
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_NETWORK_LOAD)
   base::WeakPtr<NavigationRequest> this_ptr(weak_factory_.GetWeakPtr());
   bool should_override_url_loading = false;
 
@@ -9238,6 +9250,9 @@ void NavigationRequest::OnWillRedirectRequestProcessed(
 #else
       CHECK(is_safe_to_delete_);
       base::AutoReset<bool> resetter(&is_safe_to_delete_, false);
+#endif
+#if BUILDFLAG(ARKWEB_EXT_UA)
+      base::AutoReset<bool> resetter2(&ua_change_requires_reload_, false);
 #endif
       GetDelegate()->DidRedirectNavigation(this);
 #if BUILDFLAG(IS_ANDROID)

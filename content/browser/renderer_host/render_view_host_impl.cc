@@ -622,6 +622,11 @@ bool RenderViewHostImpl::CreateRenderView(
   params->blink_page_broadcast =
       page_broadcast_.BindNewEndpointAndPassReceiver();
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && !defined(COMPONENT_BUILD)
+  params->is_offscreen =
+      extensions::GetViewType(WebContents::FromRenderFrameHost(main_rfh)) ==
+      extensions::mojom::ViewType::kOffscreenDocument;
+#endif
   params->history_index =
       frame_tree()->controller().GetLastCommittedEntryIndex();
   params->history_length = frame_tree()->controller().GetEntryCount();

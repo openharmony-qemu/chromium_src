@@ -401,6 +401,27 @@ class NET_EXPORT_PRIVATE URLRequestHttpJob : public URLRequestJob {
 
   base::RepeatingCallback<bool()> is_shared_dictionary_read_allowed_callback_;
 
+#if BUILDFLAG(ARKWEB_EX_HTTP_DNS_FALLBACK) \
+  || BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  int original_net_error_ = 0;
+  bool is_retrying_secure_dns_only_{false};
+#endif
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  RetryState state_ = RetryState::INIT;
+#endif
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  bool wait_for_sb_threat_type_ = false;
+  bool did_use_fallback_proxy_ = false;
+#endif
+
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  size_t restarted_ = 0;
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK_ON_DNS_HIJACKING)
+  bool is_retry_dns_on_dns_hijacking_ = false;
+#endif
+
   // The number of times this request was deferred due to a Device Bound
   // Session.
   size_t device_bound_session_deferral_count_ = 0;

@@ -64,24 +64,6 @@ diff a/net/dns/host_resolver_dns_task.cc b/net/dns/host_resolver_dns_task.cc	(re
        DCHECK((transaction_info.error_behavior ==
                    TransactionErrorBehavior::kFatalOrEmpty &&
                !fatal_error) ||
-@@ -833,11 +895,16 @@ void HostResolverDnsTask::HandleTransactionResults(
-   if (transaction_info.type == DnsQueryType::HTTPS &&
-       ShouldTriggerHttpToHttpsUpgrade(transaction_results)) {
-     // Disallow fallback. Otherwise DNS could be reattempted without HTTPS
-     // queries, and that would hide this error instead of triggering upgrade.
-     OnFailure(ERR_DNS_NAME_HTTPS_ONLY, /*allow_fallback=*/false,
--              &transaction_results);
-+              &transaction_results
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+              ,
-+              transaction_info.type
-+#endif
-+    );
-     return;
-   }
- 
-   // Failures other than ERR_NAME_NOT_RESOLVED cannot be merged with other
-   // transactions.
 @@ -1026,18 +1146,28 @@ void HostResolverDnsTask::OnDeferredFailure(bool allow_fallback) {
    results.insert(std::move(deferred_failure_));
  

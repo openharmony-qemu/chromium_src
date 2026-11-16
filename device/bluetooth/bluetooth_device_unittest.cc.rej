@@ -1,17 +1,4 @@
 diff a/device/bluetooth/bluetooth_device_unittest.cc b/device/bluetooth/bluetooth_device_unittest.cc	(rejected hunks)
-@@ -35,10 +35,12 @@
- #include "device/bluetooth/test/bluetooth_test_cast.h"
- #elif BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX)
- #include "device/bluetooth/test/bluetooth_test_bluez.h"
- #elif BUILDFLAG(IS_FUCHSIA)
- #include "device/bluetooth/test/bluetooth_test_fuchsia.h"
-+#elif BUILDFLAG(IS_OHOS)
-+#include "arkweb/chromium_ext/device/bluetooth/test/bluetooth_test_ohos.h"
- #endif
- 
- namespace device {
- 
- 
 @@ -530,10 +532,13 @@ TEST_F(BluetoothTest, LowEnergyDeviceProperties) {
      GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
    }

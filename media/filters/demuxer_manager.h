@@ -8,6 +8,7 @@
 #include <optional>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/functional/callback.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
@@ -64,6 +65,9 @@ class MEDIA_EXPORT DemuxerManager {
     // Used for controlling the client when a demuxer swap happens.
     virtual void StopForDemuxerReset() = 0;
     virtual void RestartForHls() = 0;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+    virtual void RestartForPrimitive() = 0;
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
 
 #if BUILDFLAG(ENABLE_HLS_DEMUXER)
     virtual base::SequenceBound<HlsDataSourceProvider>

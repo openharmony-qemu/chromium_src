@@ -10,6 +10,7 @@
 #include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
 #include "ui/gfx/geometry/size.h"
+#include "arkweb/build/features/features.h"
 
 namespace {
 

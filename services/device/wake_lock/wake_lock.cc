@@ -153,6 +153,10 @@ void WakeLock::CreateWakeLock() {
 #if BUILDFLAG(IS_ANDROID)
   InitAndroidWakeLock();
 #endif
+
+#if BUILDFLAG(ARKWEB_SCREEN_LOCK)
+  wake_lock_.get()->InitDisplaySleepBlocker(context_id_);
+#endif
 }
 
 void WakeLock::RemoveWakeLock() {

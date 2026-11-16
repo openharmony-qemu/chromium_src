@@ -106,6 +106,27 @@ void AudioDeviceThread::ThreadMain() {
   base::PlatformThread::SetName(thread_name_);
   callback_->InitializeOnAudioThread();
 
+#if BUILDFLAG(IS_ARKWEB)
+#if BUILDFLAG(ARKWEB_RENDER_REMOVE_BINDER) && !defined(COMPONENT_BUILD)
+  if (base::CommandLine::ForCurrentProcess()) {
+    auto type = base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
+        switches::kProcessType);
+    if (type == switches::kRendererProcess) {
+      blink::ResSchedReportClient report_client(base::GetCurrentRealPid());
+      report_client.SendAudioData(0, base::GetCurrentRealPid(), base::PlatformThread::CurrentRealId().raw());
+    } else {
+      OHOS::NWeb::ResSchedClientAdapter::ReportAudioData(
+          OHOS::NWeb::ResSchedStatusAdapter::AUDIO_STATUS_START,
+          base::GetCurrentRealPid(), base::PlatformThread::CurrentRealId().raw());
+    }
+  }
+#else
+  OHOS::NWeb::ResSchedClientAdapter::ReportAudioData(
+      OHOS::NWeb::ResSchedStatusAdapter::AUDIO_STATUS_START,
+      base::GetCurrentRealPid(), base::PlatformThread::CurrentRealId().raw());
+#endif  // defined(ARKWEB_RENDER_REMOVE_BINDER)
+#endif
+
   uint32_t buffer_index = 0;
   while (true) {
     if (in_shutdown_.load()) {

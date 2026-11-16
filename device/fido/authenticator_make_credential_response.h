@@ -19,6 +19,10 @@
 #include "device/fido/public/fido_constants.h"
 #include "device/fido/public/fido_transport_protocol.h"
 
+#if BUILDFLAG(ARKWEB_FIDO)
+#include "device/fido/authenticator_credential_response_extra_common.h"
+#endif // BUILDFLAG(ARKWEB_FIDO)
+
 namespace device {
 
 // Attestation object which includes attestation format, authentication

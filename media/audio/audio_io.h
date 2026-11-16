@@ -203,6 +203,14 @@ class MEDIA_EXPORT AudioInputStream {
     kFailedDeviceRemoved,
   };
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  enum class AudioCaptureState {
+    NONE,
+    PAUSE,
+    ACTIVE,
+  };
+#endif
+
   // Open the stream and prepares it for recording. Call Start() to actually
   // begin recording.
   virtual OpenOutcome Open() = 0;

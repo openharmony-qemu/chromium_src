@@ -114,7 +114,12 @@ std::string AudioDecoderConfig::AsHumanReadableString() const {
     << ", target_output_channel_layout: "
     << ChannelLayoutToString(target_output_channel_layout().channel_layout())
     << ", target_output_sample_format: "
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+    << SampleFormatToString(target_output_sample_format())
+    << ", has aac extra data: " << base::ToString(!aac_extra_data().empty());
+#else
     << SampleFormatToString(target_output_sample_format());
+#endif
   return s.str();
 }
 

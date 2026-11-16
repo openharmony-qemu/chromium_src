@@ -12,18 +12,3 @@ diff a/media/base/decoder.cc b/media/base/decoder.cc	(rejected hunks)
  namespace media {
  
  Decoder::Decoder() = default;
-@@ -54,10 +54,14 @@ std::string GetDecoderName(VideoDecoderType type) {
-       return "Testing or Mock Video decoder";
-     case VideoDecoderType::kOutOfProcess:
-       return "OOPVideoDecoder";
-     case VideoDecoderType::kVideoToolbox:
-       return "VideoToolboxVideoDecoder";
-+#if BUILDFLAG(ARKWEB_MEDIA_CODEC)
-+    case VideoDecoderType::kOHOS:
-+      return "OHOSVideoDecoder";
-+#endif
-   }
- }
- 
- std::string GetDecoderName(AudioDecoderType type) {
-   switch (type) {

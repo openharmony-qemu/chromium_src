@@ -559,6 +559,10 @@ class MEDIA_EXPORT ChunkDemuxer : public Demuxer {
   const base::RepeatingClosure progress_cb_;
   EncryptedMediaInitDataCB encrypted_media_init_data_cb_;
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  scoped_refptr<MediaReportInfo> media_info_;
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
   // MediaLog for reporting messages and properties to debug content and engine.
   const std::unique_ptr<MediaLog> media_log_;
 

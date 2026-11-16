@@ -2029,4 +2029,8 @@ TEST_F(VideoRendererImplTest, LongFrameDurationEndedEvent) {
   Destroy();
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/media/renderers/video_renderer_impl_for_include_unittest.cc"
+#endif // ARKWEB_TEST
+
 }  // namespace media

@@ -16,6 +16,7 @@
 #include "media/gpu/buildflags.h"
 #include "media/media_buildflags.h"
 #include "ui/gl/angle_implementation.h"
+#include "arkweb/build/features/features.h"
 
 namespace gpu {
 class GpuDriverBugWorkarounds;

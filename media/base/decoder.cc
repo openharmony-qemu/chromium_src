@@ -59,6 +59,10 @@ const char* GetDecoderName(VideoDecoderType type) {
       return "OOPVideoDecoder";
     case VideoDecoderType::kVideoToolbox:
       return "VideoToolboxVideoDecoder";
+#if BUILDFLAG(ARKWEB_MEDIA_CODEC)
+    case VideoDecoderType::kOHOS:
+      return "OHOSVideoDecoder";
+#endif
   }
 }
 

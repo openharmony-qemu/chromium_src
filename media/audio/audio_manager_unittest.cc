@@ -464,6 +464,17 @@ class TestAudioManager : public FakeAudioManager {
     return std::string();
   }
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+ protected:
+  AudioParameters GetPreferredOutputStreamParameters(
+      const std::string& output_device_id,
+      const AudioParameters& input_params) override {}
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  AudioParameters GetPreferredInputStreamParameters(
+      const std::string& input_device_id) override {}
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
+#endif
+
  private:
   bool GetAudioInputDeviceNames(AudioDeviceNames* device_names) override {
     DCHECK(device_names->empty());

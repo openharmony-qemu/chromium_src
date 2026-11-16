@@ -1,29 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources/generated_resources_pt-PT.xtb	(rejected hunks)
-@@ -6,11 +6,11 @@
- <translation id="1002085272681738789">Separador novamente ativo</translation>
- <translation id="1003088604756913841">Abrir link numa nova janela da aplicação <ph name="APP" /></translation>
- <translation id="100323615638474026">Dispositivo USB (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
- <translation id="1003355351496161312">Navegação segura do Google</translation>
- <translation id="1003917207516838287">Histórico de transferências recentes</translation>
--<translation id="1004218526896219317">Acesso a sites</translation>
-+<translation id="1004218526896219317">Acesso das páginas</translation>
- <translation id="1005230401424685968">AAAA</translation>
- <translation id="1005274289863221750">Usar o seu microfone e a câmara</translation>
- <translation id="1005333234656240382">Ativar a depuração do adb?</translation>
- <translation id="1005671386794704751">Rosa</translation>
- <translation id="1005919400326853998">Ver detalhes do certificado <ph name="CERT_NAME" /> numa nova caixa de diálogo</translation>
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">Damos-lhe as boas-vindas ao seu dispositivo <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">Criar código QR para este link</translation>
- <translation id="1061904396131502319">Está quase na altura de fazer uma pausa</translation>
- <translation id="10619348099955377">Copiar nome a apresentar</translation>
- <translation id="1062407476771304334">Substituir</translation>
-+<translation id="106417762508322279">Permissões opcionais</translation>
- <translation id="1064236804542808595">Restaurar atalhos da organização</translation>
- <translation id="1065369186007547872">O Chrome considera que não quer receber notificações deste site. Por isso, os pedidos são ocultados para reduzir as interrupções.</translation>
- <translation id="1066964438793906105">Analisar quanto à existência de software malicioso</translation>
- <translation id="1067661089446014701">Para maior segurança, pode encriptar as palavras-passe no seu dispositivo antes de serem guardadas na sua Conta Google</translation>
- <translation id="1067922213147265141">Outros serviços Google</translation>
 @@ -261,10 +262,11 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
  <translation id="1168704243733734901">Tema de IA recente <ph name="INDEX" /> de <ph name="SUBJECT" />, no estilo <ph name="STYLE" />, com o estado de espírito <ph name="MOOD" />.</translation>
  <translation id="1168799042879144934">Perguntar ao Google acerca da página anterior</translation>
@@ -62,18 +37,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="1201402288615127009">Seguinte</translation>
  <translation id="1202116106683864634">Quer mesmo eliminar esta chave de acesso?</translation>
  <translation id="1202596434010270079">A aplicação Quiosque foi atualizada. Remova a pen USB.</translation>
-@@ -685,10 +687,11 @@ As autorizações que já concedeu às apps podem aplicar-se a esta conta. Pode
- <translation id="146219525117638703">Estado ONC</translation>
- <translation id="146220085323579959">Internet desligada. Verifique a ligação à internet e tente novamente.</translation>
- <translation id="1462480037563370607">Adicionar sites manualmente</translation>
- <translation id="1462850958694534228">Analise a atualização do ícone</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" /> foi bloqueado pela Proteção avançada.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Esta extensão poderá deixar de ser suportada em breve}other{Estas extensões poderão deixar de ser suportadas em breve}}</translation>
- <translation id="1464044141348608623">Não permitir que os sites saibam quando está a utilizar ativamente o dispositivo</translation>
- <translation id="1464047267926346987">Armazene as suas palavras-passe, marcadores e muito mais</translation>
- <translation id="1464258312790801189">As suas contas</translation>
- <translation id="1464597059227482327">Se estiver a partilhar com um Chromebook que não está nos seus contactos, certifique-se de que o Chromebook tem a opção "Visibilidade na proximidade" ativada. Para ativar a "Visibilidade na proximidade", selecione o canto inferior direito e, de seguida, ative a opção "Visibilidade próxima". <ph name="LINK_BEGIN" />Saiba mais<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Para ver as preferências do dispositivo, aceda às Definições.</translation>
 @@ -1256,11 +1259,11 @@ As autorizações que já concedeu às apps podem aplicar-se a esta conta. Pode
  <translation id="1833059747301212935">Aceda facilmente a documentos recentes e eventos de calendário futuros</translation>
  <translation id="183445248400150852">Os sites usam esta funcionalidade para substituir a entrada do teclado, como em jogos ou apps de ambiente de trabalho remoto</translation>
@@ -87,31 +50,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="1841616161104323629">Registo do dispositivo em falta.</translation>
  <translation id="1841705068325380214">A extensão <ph name="EXTENSION_NAME" /> está desativada</translation>
  <translation id="184183613002882946">Não, manter 1 interruptor</translation>
-@@ -1645,10 +1648,11 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
- <translation id="2096716221239095980">Eliminar todos os dados</translation>
- <translation id="2097950021134740304">Cancelar esquecimento da subscrição</translation>
- <translation id="2098805196501063469">Rever palavras-passe restantes</translation>
- <translation id="2099883893520019102">Últimos 15 min</translation>
- <translation id="2101225219012730419">Versão:</translation>
-+<translation id="2101982145804934852">Permitir que esta extensão leia e modifique os dados nas páginas de Internet que visita:</translation>
- <translation id="2102396546234652240">Não permitir que os sites utilizem o microfone</translation>
- <translation id="2102495993840063010">Apps Android</translation>
- <translation id="2104166991923847969">Desativar a zona Wi-Fi automaticamente</translation>
- <translation id="2105809836724866556"><ph name="MODULE_TITLE" /> oculto</translation>
- <translation id="2106439768713835453">Partilhar também o áudio da aplicação</translation>
-@@ -1765,11 +1769,11 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
- <translation id="2184272387334793084">Inicie sessão para ter os seus marcadores, palavras-passe e muito mais em todos os seus dispositivos</translation>
- <translation id="2184515124301515068">Permitir que o Chrome escolha quando os sites podem reproduzir som (recomendado)</translation>
- <translation id="2186206192313702726">Google Lens</translation>
- <translation id="2186711480981247270">Página partilhada a partir de outro dispositivo</translation>
- <translation id="2187675480456493911">Sincronizada com outros dispositivos na sua conta. As definições modificadas por outros utilizadores não serão sincronizadas. <ph name="LINK_BEGIN" />Saiba mais<ph name="LINK_END" /></translation>
--<translation id="2187906491731510095">Extensões atualizadas.</translation>
-+<translation id="2187906491731510095">Extensões atualizadas</translation>
- <translation id="2188881192257509750">Abrir <ph name="APPLICATION" /></translation>
- <translation id="2188919919468240749">Eliminar o grupo de separadores?</translation>
- <translation id="2190069059097339078">Obtenção de credenciais de Wi-Fi</translation>
- <translation id="2190355936436201913">(vazio)</translation>
- <translation id="2190967441465539539">Não é possível aceder à câmara nem ao microfone</translation>
 @@ -1811,10 +1815,11 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
  <translation id="2219081237089444028">Defina uma palavra-passe do dispositivo <ph name="DEVICE_TYPE" /> para facilitar o início de sessão</translation>
  <translation id="2220529011494928058">Comunicar um problema</translation>
@@ -193,19 +131,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="3282210178675490297">A partilhar um separador com <ph name="APP_NAME" />…</translation>
  <translation id="328265255303378234">Não é possível retomar a sessão</translation>
  <translation id="3283148363895519428">Siga as instruções no telemóvel para continuar a configuração. Confirme que o telemóvel está próximo e o Bluetooth está ativado.</translation>
-@@ -3431,11 +3437,11 @@ Quer pará-lo?</translation>
- <translation id="333863344734218290">Envia-lhe avisos sobre sites públicos e privados inseguros</translation>
- <translation id="3340620525920140773">Transferência concluída: <ph name="FILE_NAME" />.</translation>
- <translation id="3340978935015468852">definições</translation>
- <translation id="3341091511696469129">O Chrome pode criar e traduzir legendas para os idiomas apresentados aqui</translation>
- <translation id="3341699307020049241">PIN incorreto. Tem mais <ph name="RETRIES" /> tentativas.</translation>
--<translation id="3341703758641437857">Permitir acesso a URLs de ficheiro</translation>
-+<translation id="3341703758641437857">Permitir o acesso aos URL de ficheiros</translation>
- <translation id="334171495789408663">Token copiado</translation>
- <translation id="3342361181740736773">A extensão "<ph name="TRIGGERING_EXTENSION_NAME" />" quer remover esta extensão.</translation>
- <translation id="334252345105450327">Tira uma captura de ecrã</translation>
- <translation id="3342676858348302881">Os atalhos são organizados pela sua organização</translation>
- <translation id="3345886924813989455">Não encontrado um browser suportado</translation>
 @@ -3689,10 +3695,11 @@ Quer pará-lo?</translation>
  <translation id="3513019849832307207">Aderir e abrir</translation>
  <translation id="3513563267917474897">Controlador de deslize da tonalidade de <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
@@ -337,31 +262,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="4565377596337484307">Ocultar palavra-passe</translation>
  <translation id="4565917129334815774">Armazenar registos do sistema</translation>
  <translation id="4566170377336116390">Se quiser mudar depois da inscrição, tem de fazer uma reposição de fábrica (Powerwash) do dispositivo.</translation>
-@@ -5317,11 +5329,11 @@ Quer pará-lo?</translation>
- <translation id="4613144866899789710">A cancelar a instalação do Linux…</translation>
- <translation id="4613271546271159013">Uma extensão alterou a página que é apresentada quando abre um novo separador.</translation>
- <translation id="461613135510474570">Frase</translation>
- <translation id="461661862154729886">Fonte de energia</translation>
- <translation id="4617001782309103936">Muito curto</translation>
--<translation id="4617270414136722281">Opções de extensão</translation>
-+<translation id="4617270414136722281">Opções das extensões</translation>
- <translation id="4617880081511131945">Não é possível estabelecer ligação</translation>
- <translation id="4619564267100705184">Validar identidade</translation>
- <translation id="4619615317237390068">Separadores de outros dispositivos</translation>
- <translation id="4620757807254334872">rato</translation>
- <translation id="4620809267248568679">Esta definição é gerida por uma extensão.</translation>
-@@ -5957,10 +5969,11 @@ Use Ctrl + Alt + Diminuir o brilho para diminuir o zoom.</translation>
- <translation id="5067399438976153555">Sempre ativado</translation>
- <translation id="5067867186035333991">Perguntar se <ph name="HOST" /> quer aceder ao seu microfone</translation>
- <translation id="5068553687099139861">mostrar palavras-passe</translation>
- <translation id="506886127401228110">Ativar apps Web isoladas</translation>
- <translation id="5068919226082848014">Piza</translation>
-+<translation id="5068995096404904646">Sem conteúdo</translation>
- <translation id="5070630163913211970">O separador atual é partilhado com o Gemini quando inicia um novo chat. <ph name="LINK_BEGIN" />Saiba mais sobre a IA e a privacidade<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">Voltar às transferências recentes</translation>
- <translation id="5071892329440114717">Mostrar detalhes de proteção padrão</translation>
- <translation id="5072500507106264618">Apenas os serviços do sistema podem usar a sua localização</translation>
- <translation id="5072836811783999860">Mostrar marcadores geridos</translation>
 @@ -6216,11 +6229,11 @@ Use Ctrl + Alt + Diminuir o brilho para diminuir o zoom.</translation>
  <translation id="5240931875940563122">Iniciar sessão com telemóvel Android</translation>
  <translation id="5241689948221696942">Para alguns produtos, as tabelas de comparação resumem as críticas de toda a Web</translation>
@@ -563,27 +463,3 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="8724859055372736596">Mo&amp;strar numa Pasta</translation>
  <translation id="8725066075913043281">Tentar novamente</translation>
  <translation id="8725178340343806893">Favoritos/Marcadores</translation>
-@@ -11470,10 +11492,11 @@ Pode incluir informações sobre o software instalado, os ficheiros, o navegador
- <translation id="8859662783913000679">Conta parental</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} conta}other{{COUNT} contas}}</translation>
- <translation id="8861568709166518036">Use os botões no ecrã para navegar para a página inicial, voltar atrás e alternar entre apps. Ativa-se automaticamente se o ChromeVox ou os cliques automáticos estiverem ativados.</translation>
- <translation id="8862171793076850931">A autorização para transmitir foi rejeitada. Abra um artigo do Centro de Ajuda num novo separador para saber mais.</translation>
- <translation id="8863753581171631212">Abrir link numa nova janela da aplicação <ph name="APP" /></translation>
-+<translation id="8863852141506257401">Desativado · Desativado pela lista de bloqueio</translation>
- <translation id="8864055848767439877">A partilhar <ph name="TAB_NAME" /> com o <ph name="APP_NAME" />…</translation>
- <translation id="8864104359314908853">A sua palavra-passe foi guardada</translation>
- <translation id="8864458770072227512">O email <ph name="EMAIL" /> foi removido deste dispositivo.</translation>
- <translation id="8865112428068029930">Está a utilizar um computador partilhado? Experimente abrir uma janela de navegação anónima.</translation>
- <translation id="8867102760244540173">Pesquisar separadores…</translation>
-@@ -11788,10 +11811,11 @@ Pode incluir informações sobre o software instalado, os ficheiros, o navegador
- <translation id="9061521313218438086">Se o Chrome encontrar uma das suas palavras-passe numa violação de dados pública, o Gestor de Palavras-passe da Google pode oferecer-se para a alterar por si se tiver sessão iniciada.</translation>
- <translation id="9061694916020926968">Tem de ter sessão iniciada numa Conta Google para usar o Steam para Chromebook (beta). Inicie sessão e tente novamente.</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933">Erro da linha <ph name="ERROR_LINE_START" /> até <ph name="ERROR_LINE_END" />.</translation>
- <translation id="9064275926664971810">Ativar a funcionalidade de Preenchimento Automático para preencher formulários Web com um único clique</translation>
-+<translation id="9064735624474258556">Esta extensão não pode ler nem modificar as informações da página nem ser executada em segundo plano</translation>
- <translation id="9065203028668620118">Editar</translation>
- <translation id="9066394310994446814">Está a ver este item com base na sua atividade anterior de utilização dos serviços Google. Pode ver os seus dados, eliminá-los e alterar as suas definições em <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Saiba mais sobre os dados que a Google recolhe e por que motivo em <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />.</translation>

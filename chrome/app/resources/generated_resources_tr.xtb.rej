@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/generated_resources_tr.xtb	(rejected hunks)
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397"><ph name="DEVICE_TYPE" /> cihazınıza hoş geldiniz</translation>
- <translation id="1061373870045429865">Bu bağlantı için QR kodu oluştur</translation>
- <translation id="1061904396131502319">Mola verme zamanı yaklaştı</translation>
- <translation id="10619348099955377">Görünen adı kopyala</translation>
- <translation id="1062407476771304334">Değiştir</translation>
-+<translation id="106417762508322279">İsteğe bağlı izinler</translation>
- <translation id="1064236804542808595">Kuruluş kısayollarını geri yükle</translation>
- <translation id="1065369186007547872">Chrome, bu siteden bildirim almak istemediğinizi düşünüyor. Bu nedenle, dikkatinizi dağıtmamak için istekler gizleniyor.</translation>
- <translation id="1066964438793906105">Kötü amaçlı yazılım taraması yapın</translation>
- <translation id="1067661089446014701">Ek güvenlik için, Google Hesabınıza kaydedilmeden önce şifrelerinizi cihazınızda şifreleyebilirsiniz</translation>
- <translation id="1067922213147265141">Diğer Google hizmetleri</translation>
 @@ -261,10 +262,11 @@
  <translation id="1168704243733734901"><ph name="STYLE" /> stilini ve <ph name="MOOD" /> ruh halini içeren son <ph name="SUBJECT" /> yapay zeka temasından <ph name="INDEX" />.</translation>
  <translation id="1168799042879144934">Google'a önceki sayfa hakkında soru sor</translation>
@@ -23,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="1173036203040243666">Bu sekme bir Bluetooth Cihazına bağlı</translation>
  <translation id="1173332155861271669">Passpoint sağlayıcısı ile ilgili ayrıntılar</translation>
  <translation id="1173894706177603556">Yeniden adlandır</translation>
-@@ -685,10 +687,11 @@ Uygulamalara vermiş olduğunuz izinler bu hesap için geçerli olabilir. Androi
- <translation id="146219525117638703">ONC Durumu</translation>
- <translation id="146220085323579959">İnternet bağlantısı kesildi. Lütfen İnternet bağlantınızı kontrol edin ve tekrar deneyin.</translation>
- <translation id="1462480037563370607">Siteleri manuel olarak ekleyin</translation>
- <translation id="1462850958694534228">Simge güncellemesini inceleyin</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" />, Gelişmiş Koruma tarafından engellendi.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Bu uzantı yakında desteklenmeyebilir}other{Bu uzantılar yakında desteklenmeyebilir}}</translation>
- <translation id="1464044141348608623">Cihazımı etkin olarak kullandığımda sitelerin bilmesine izin verme</translation>
- <translation id="1464047267926346987">Şifreleriniz, yer işaretleriniz ve diğer öğelerinizi saklayın</translation>
- <translation id="1464258312790801189">Hesaplarınız</translation>
- <translation id="1464597059227482327">Kişi listenizde yer almayan bir Chromebook ile paylaşımda bulunuyorsanız Chromebook'ta "Yakındakiler görünürlüğü"nün etkinleştirildiğinden emin olun. "Yakındakiler görünürlüğü"nü etkinleştirmek için sağ alt köşeyi ve ardından "Yakındakiler görünürlüğü"nü etkinleştirmeyi seçin. <ph name="LINK_BEGIN" />Daha fazla bilgi<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Cihaz tercihleri için Ayarlar'a gidin.</translation>
 @@ -1448,11 +1451,11 @@ Uygulamalara vermiş olduğunuz izinler bu hesap için geçerli olabilir. Androi
  <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
  <translation id="1969550816138571473">Hazırlanıyor</translation>
@@ -48,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">Gelişmiş</translation>
  <translation id="1974159333077206889">Tüm hoparlörlerden aynı ses</translation>
  <translation id="1975841812214822307">Kaldır...</translation>
-@@ -1644,10 +1647,11 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y
- <translation id="2096716221239095980">Tüm verileri sil</translation>
- <translation id="2097950021134740304">Aboneliği unutmayı iptal et</translation>
- <translation id="2098805196501063469">Kalan şifreleri kontrol et</translation>
- <translation id="2099883893520019102">Son 15 dk.</translation>
- <translation id="2101225219012730419">Sürüm:</translation>
-+<translation id="2101982145804934852">Bu uzantının ziyaret ettiğim web sitelerindeki tüm verilerimi okuması ve değiştirmesine izin ver:</translation>
- <translation id="2102396546234652240">Sitelerin mikrofonumu kullanmasına izin verme</translation>
- <translation id="2102495993840063010">Android uygulamaları</translation>
- <translation id="2104166991923847969">Hotspot'u otomatik olarak kapat</translation>
- <translation id="2105809836724866556">Gösterilmiyor: <ph name="MODULE_TITLE" /></translation>
- <translation id="2106439768713835453">Uygulama sesini de paylaş</translation>
 @@ -1810,10 +1814,11 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y
  <translation id="2219081237089444028">Oturum açmayı kolaylaştırmak için <ph name="DEVICE_TYPE" /> şifresi ayarlayın</translation>
  <translation id="2220529011494928058">Sorun bildir</translation>
@@ -85,19 +49,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="2920346489891435227">Bağlantıyı sağ görünümde aç</translation>
  <translation id="2920852127376356161">Protokolleri işlemesine izin verilmeyenler</translation>
  <translation id="2921081876747860777">Yerel verilerinizi korumak için lütfen bir şifre oluşturun.</translation>
-@@ -3087,11 +3092,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="3082493846131340396">uzantılar</translation>
- <translation id="308268297242056490">URI</translation>
- <translation id="3083193146044397360">Güvenliğinizi korumak için geçici olarak engellendi</translation>
- <translation id="3083899879156272923">Fareyi ekranın ortasında tutarak ekranı taşı</translation>
- <translation id="3084121729444215602"><ph name="EXTENSION_NAME" />, yöneticiniz tarafından sabitlendi</translation>
--<translation id="3084548735795614657">Yükleme hedefi</translation>
-+<translation id="3084548735795614657">Yüklemek için bırakın</translation>
- <translation id="3084771660770137092">Ya Chrome'da bellek kalmadı ya da web sayfasına ait işlem başka bir nedenden dolayı sonlandırıldı. Devam etmek için yeniden yükleyin veya başka bir sayfaya gidin.</translation>
- <translation id="3085412380278336437">Site, kameranızı kullanabilir</translation>
- <translation id="3088052000289932193">Sitede MIDI işlevi kullanılıyor</translation>
- <translation id="3088128611727407543">Uygulama profili hazırlanıyor...</translation>
- <translation id="3088325635286126843">&amp;Yeniden adlandır…</translation>
 @@ -3153,11 +3158,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="3130863904455712965">Geçmiş ve daha fazlası</translation>
  <translation id="313205617302240621">Şifrenizi mi unuttunuz?</translation>
@@ -208,31 +159,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Şifreyi gizle</translation>
  <translation id="4565917129334815774">Sistem günlüklerini depola</translation>
  <translation id="4566170377336116390">Kaydolduktan sonra geçiş yapmak isterseniz cihazınızı fabrika ayarlarına sıfırlamanız (powerwash) gerekir.</translation>
-@@ -5909,11 +5921,11 @@ Uzaklaştırmak için Ctrl + Alt + Parlaklığı Azalt tuşlarını kullanın.</
- <translation id="5035846135112863536"><ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> ile ilgili daha fazla bilgi edinmek için aşağıda "Diğer ayrıntılar"ı seçin.</translation>
- <translation id="5037676449506322593">Tümünü Seç</translation>
- <translation id="5038621320029329200">Güvenilen Sertifikalar</translation>
- <translation id="5038818366306248416">Daha önce <ph name="ORIGIN" /> adresinde uzantılara izin vermemeyi seçtiniz</translation>
- <translation id="5039071832298038564">Cihaz ağ bilgileri</translation>
--<translation id="5039804452771397117">İzin ver</translation>
-+<translation id="5039804452771397117">İzin veriyorum</translation>
- <translation id="5040262127954254034">Gizlilik</translation>
- <translation id="5040823038948176460">Ek içerik ayarları</translation>
- <translation id="5041509233170835229">Chrome Uygulaması</translation>
- <translation id="504194357571315770">İşlem Gerekli</translation>
- <translation id="5043440033854483429">Ad; harf, sayı ve kısa çizgi (-) içerebilir ve 1 ile 15 karakter arasında olmalıdır.</translation>
-@@ -5952,10 +5964,11 @@ Uzaklaştırmak için Ctrl + Alt + Parlaklığı Azalt tuşlarını kullanın.</
- <translation id="5067399438976153555">Her zaman açık</translation>
- <translation id="5067867186035333991"><ph name="HOST" /> sitesi mikrofonuma erişmek isterse sor</translation>
- <translation id="5068553687099139861">şifreleri göstermek</translation>
- <translation id="506886127401228110">Yalıtılmış web uygulamalarını etkinleştir</translation>
- <translation id="5068919226082848014">Pizza</translation>
-+<translation id="5068995096404904646">İçerik yok</translation>
- <translation id="5070630163913211970">Yeni bir sohbet başlattığınızda geçerli sekme Gemini ile paylaşılır. <ph name="LINK_BEGIN" />Yapay zeka ve gizlilik hakkında daha fazla bilgi edinin<ph name="LINK_END" />.</translation>
- <translation id="5071295820492622726">Son indirilenlere geri dönün</translation>
- <translation id="5071892329440114717">Standart koruma ayrıntılarını göster</translation>
- <translation id="5072500507106264618">Konumunuzu yalnızca sisteme ait hizmetler kullanabilir</translation>
- <translation id="5072836811783999860">Yönetilen yer işaretlerini göster</translation>
 @@ -6211,11 +6224,11 @@ Uzaklaştırmak için Ctrl + Alt + Parlaklığı Azalt tuşlarını kullanın.</
  <translation id="5240931875940563122">Android telefonla oturum açın</translation>
  <translation id="5241689948221696942">Bazı ürünler için karşılaştırma tablolarında web'deki yorumlar özetlenir</translation>
@@ -369,27 +295,3 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="8724859055372736596">Klasörde &amp;Göster</translation>
  <translation id="8725066075913043281">Yeniden dene</translation>
  <translation id="8725178340343806893">Sık Kullanılanlar/Yer İşaretleri</translation>
-@@ -11463,10 +11485,11 @@ Yüklü yazılımlar, dosyalar, tarayıcınız, cihazın işletim sistemi ve IP
- <translation id="8859662783913000679">Ebeveyn hesabı</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} hesap}other{{COUNT} hesap}}</translation>
- <translation id="8861568709166518036">Ana sayfaya ya da geriye gitmek ve uygulamalar arasında geçiş yapmak için ekrandaki düğmeleri kullanın. ChromeVox veya otomatik tıklamalar açıksa bu ayar otomatik olarak etkinleştirilir.</translation>
- <translation id="8862171793076850931">Yayınlama izni reddedildi. Daha fazla bilgi edinmek için Yardım Merkezi makalesini yeni bir sekmede açın.</translation>
- <translation id="8863753581171631212">Bağlantıyı yeni <ph name="APP" /> uygulamasında aç</translation>
-+<translation id="8863852141506257401">Kapalı · Engellenenler listesi tarafından devre dışı bırakıldı</translation>
- <translation id="8864055848767439877"><ph name="TAB_NAME" />, <ph name="APP_NAME" /> ile paylaşılıyor</translation>
- <translation id="8864104359314908853">Şifreniz kaydedildi</translation>
- <translation id="8864458770072227512"><ph name="EMAIL" /> bu cihazdan kaldırıldı</translation>
- <translation id="8865112428068029930">Paylaşılan bir bilgisayar mı kullanıyorsunuz? Gizli pencere açmayı deneyin.</translation>
- <translation id="8867102760244540173">Sekme Ara...</translation>
-@@ -11781,10 +11804,11 @@ Yüklü yazılımlar, dosyalar, tarayıcınız, cihazın işletim sistemi ve IP
- <translation id="9061521313218438086">Chrome, şifrelerinizden birinin herkese açık veri ihlalinde yer aldığını tespit ederse ve oturumunuz açıksa Google Şifre Yöneticisi şifrenizi sizin için değiştirmeyi önerebilir.</translation>
- <translation id="9061694916020926968">Chromebook için Steam'i (Beta) kullanmak istiyorsanız bir Google Hesabı'nda oturum açmış olmanız gerekir. Oturum açıp tekrar deneyin.</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933"><ph name="ERROR_LINE_START" />. ila <ph name="ERROR_LINE_END" />. satır arasında hata</translation>
- <translation id="9064275926664971810">Formları tek bir tıklamayla doldurmak için Otomatik Doldur özelliğini etkinleştirir</translation>
-+<translation id="9064735624474258556">Bu uzantı site bilgilerini okuyamaz ve değiştiremez veya arka planda çalışamaz</translation>
- <translation id="9065203028668620118">Düzenle</translation>
- <translation id="9066394310994446814">Bunu, daha önce Google hizmetlerini kullandığınız için görüyorsunuz. Verilerinizi <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" /> adresinde görebilir, silebilir ve değiştirebilirsiniz.
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Google'ın hangi verileri neden topladığıyla ilgili bilgi edinmek için <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" /> sayfasına bakın.</translation>

@@ -1,29 +1,4 @@
 diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/generated_resources_th.xtb	(rejected hunks)
-@@ -6,11 +6,11 @@
- <translation id="1002085272681738789">แท็บกลับมาทำงานอีกครั้ง</translation>
- <translation id="1003088604756913841">เปิดลิงก์ในหน้าต่าง <ph name="APP" /> ใหม่</translation>
- <translation id="100323615638474026">อุปกรณ์ USB (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
- <translation id="1003355351496161312">Google Safe Browsing</translation>
- <translation id="1003917207516838287">ประวัติการดาวน์โหลดล่าสุด</translation>
--<translation id="1004218526896219317">สิทธิ์เข้าถึงเว็บไซต์</translation>
-+<translation id="1004218526896219317">การเข้าถึงเว็บไซต์</translation>
- <translation id="1005230401424685968">ปปปป</translation>
- <translation id="1005274289863221750">ใช้ไมโครโฟนและกล้องถ่ายรูปของคุณ</translation>
- <translation id="1005333234656240382">เปิดใช้การแก้ไขข้อบกพร่อง ADB ใช่ไหม</translation>
- <translation id="1005671386794704751">ชมพูโรส</translation>
- <translation id="1005919400326853998">ดูรายละเอียดใบรับรองสำหรับ <ph name="CERT_NAME" /> ในกล่องโต้ตอบใหม่</translation>
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">ยินดีต้อนรับสู่ <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">สร้างคิวอาร์โค้ดสำหรับลิงก์นี้</translation>
- <translation id="1061904396131502319">เกือบถึงเวลาพักแล้ว</translation>
- <translation id="10619348099955377">คัดลอกชื่อที่แสดง</translation>
- <translation id="1062407476771304334">แทนที่</translation>
-+<translation id="106417762508322279">การอนุญาตเพิ่มเติม</translation>
- <translation id="1064236804542808595">คืนค่าทางลัดขององค์กร</translation>
- <translation id="1065369186007547872">Chrome คิดว่าคุณไม่ต้องการรับการแจ้งเตือนจากเว็บไซต์นี้ ระบบจึงซ่อนคำขอเพื่อลดสิ่งรบกวน</translation>
- <translation id="1066964438793906105">สแกนหามัลแวร์</translation>
- <translation id="1067661089446014701">คุณสามารถเข้ารหัสให้กับรหัสผ่านในอุปกรณ์ก่อนบันทึกลงในบัญชี Google เพื่อเพิ่มความปลอดภัย</translation>
- <translation id="1067922213147265141">บริการอื่นๆ ของ Google</translation>
 @@ -261,10 +262,11 @@
  <translation id="1168704243733734901">ธีม AI ล่าสุด <ph name="INDEX" /> ของ <ph name="SUBJECT" /> ในรูปแบบ <ph name="STYLE" /> ที่มีอารมณ์ <ph name="MOOD" /></translation>
  <translation id="1168799042879144934">ถาม Google เกี่ยวกับหน้าก่อนหน้า</translation>
@@ -49,43 +24,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">แคสต์หน้าจอไม่ได้</translation>
  <translation id="1185924365081634987">คุณสามารถลอง<ph name="GUEST_SIGNIN_LINK_START" />เรียกดูในฐานะผู้เยี่ยมชม<ph name="GUEST_SIGNIN_LINK_END" /> เพื่อแก้ไขข้อผิดพลาดของเครือข่าย</translation>
  <translation id="1187214683155615962">การแจ้งเตือนปัญหาด้านประสิทธิภาพ</translation>
-@@ -685,10 +687,11 @@
- <translation id="146219525117638703">ONC State</translation>
- <translation id="146220085323579959">อินเทอร์เน็ตถูกตัดการเชื่อมต่อ โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตและลองอีกครั้ง</translation>
- <translation id="1462480037563370607">เพิ่มเว็บไซต์ด้วยตนเอง</translation>
- <translation id="1462850958694534228">ตรวจสอบการอัปเดตไอคอน</translation>
- <translation id="1463112138205428654"><ph name="FILE_NAME" /> ถูกบล็อกโดยการปกป้องขั้นสูง</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{ส่วนขยายนี้อาจไม่ได้รับการรองรับในเร็ว ๆ นี้}other{อาจไม่รองรับส่วนขยายเหล่านี้ในเร็ว ๆ นี้}}</translation>
- <translation id="1464044141348608623">ไม่อนุญาตให้เว็บไซต์ทราบเวลาที่คุณใช้งานอุปกรณ์อยู่</translation>
- <translation id="1464047267926346987">จัดเก็บรหัสผ่าน บุ๊กมาร์ก และอื่นๆ</translation>
- <translation id="1464258312790801189">บัญชีของคุณ</translation>
- <translation id="1464597059227482327">หากจะแชร์กับ Chromebook ที่ไม่ได้อยู่ในรายชื่อติดต่อของคุณ ให้ตรวจสอบว่า Chromebook เปิด "การมองเห็นใกล้เคียง" อยู่ หากต้องการเปิด "การมองเห็นใกล้เคียง" ให้เลือกมุมขวาล่าง แล้วเลือกเพื่อเปิด "การมองเห็นใกล้เคียง" <ph name="LINK_BEGIN" />ดูข้อมูลเพิ่มเติม<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">ไปที่การตั้งค่าเพื่อตั้งค่ากำหนดของอุปกรณ์</translation>
-@@ -1391,11 +1394,11 @@
- <translation id="1926339101652878330">การตั้งค่านี้ควบคุมโดยนโยบายองค์กร โปรดสอบถามข้อมูลเพิ่มเติมจากผู้ดูแลระบบ</translation>
- <translation id="1926887872692564784">เคอร์เซอร์</translation>
- <translation id="1927632033341042996">นิ้วที่ <ph name="NEW_FINGER_NUMBER" /></translation>
- <translation id="192817607445937251">PIN ของการล็อกหน้าจอ</translation>
- <translation id="192858925209436740">เชื่อมต่อ OneDrive กับแอป Files เพื่อจัดการเอกสารที่จัดเก็บไว้จาก Chromebook คุณจะต้องลงชื่อเข้าใช้ด้วยบัญชี Microsoft</translation>
--<translation id="1928696683969751773">อัปเดต</translation>
-+<translation id="1928696683969751773">การอัปเดต</translation>
- <translation id="1929343511231420085">พอร์ตอนุกรมใดก็ตาม</translation>
- <translation id="1929546189971853037">อ่านประวัติการเข้าชมบนอุปกรณ์ที่คุณลงชื่อเข้าใช้ทุกเครื่อง</translation>
- <translation id="1929774028758671973">รายชื่อติดต่อจะแชร์กับคุณได้เมื่ออยู่ใกล้เคียง โดยระบบจะขอให้คุณอนุมัติคำขอเหล่านี้ คุณไม่จำเป็นต้องอนุมัติการแชร์ระหว่างอุปกรณ์ที่ลงชื่อเข้าใช้ <ph name="USER_EMAIL" /></translation>
- <translation id="1931152874660185993">ไม่มีคอมโพเนนต์ที่ได้รับการติดตั้ง</translation>
- <translation id="1931410639376954712">กำลังติดตั้ง <ph name="DEVICE_OS" /></translation>
-@@ -1645,10 +1648,11 @@
- <translation id="2096716221239095980">ลบข้อมูลทั้งหมด</translation>
- <translation id="2097950021134740304">ยกเลิกการไม่จำการสมัครใช้บริการ</translation>
- <translation id="2098805196501063469">ตรวจสอบรหัสผ่านที่เหลือ</translation>
- <translation id="2099883893520019102">15 นาทีที่ผ่านมา</translation>
- <translation id="2101225219012730419">รุ่น:</translation>
-+<translation id="2101982145804934852">อนุญาตให้ส่วนขยายนี้อ่านและแก้ไขข้อมูลของคุณบนเว็บไซต์ที่คุณเข้าชม:</translation>
- <translation id="2102396546234652240">ไม่อนุญาตให้เว็บไซต์ใช้ไมโครโฟนของคุณ</translation>
- <translation id="2102495993840063010">แอป Android</translation>
- <translation id="2104166991923847969">ปิดฮอตสปอตโดยอัตโนมัติ</translation>
- <translation id="2105809836724866556">ซ่อน<ph name="MODULE_TITLE" />แล้ว</translation>
- <translation id="2106439768713835453">แชร์เสียงของแอปพลิเคชันด้วย</translation>
 @@ -1811,10 +1815,11 @@
  <translation id="2219081237089444028">ตั้งรหัสผ่าน <ph name="DEVICE_TYPE" /> เพื่อให้ลงชื่อเข้าใช้ได้ง่ายขึ้น</translation>
  <translation id="2220529011494928058">รายงานปัญหา</translation>
@@ -306,18 +244,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">ซ่อนรหัสผ่าน</translation>
  <translation id="4565917129334815774">จัดเก็บบันทึกระบบ</translation>
  <translation id="4566170377336116390">หากต้องการเปลี่ยนหลังจากลงทะเบียน คุณจะต้องรีเซ็ตอุปกรณ์เป็นค่าเริ่มต้น (Powerwash)</translation>
-@@ -5953,10 +5965,11 @@
- <translation id="5067399438976153555">เปิดเสมอ</translation>
- <translation id="5067867186035333991">ถามว่า <ph name="HOST" /> ต้องการเข้าถึงไมโครโฟนของคุณไหม</translation>
- <translation id="5068553687099139861">แสดงรหัสผ่าน</translation>
- <translation id="506886127401228110">เปิด Isolated Web App</translation>
- <translation id="5068919226082848014">พิซซ่า</translation>
-+<translation id="5068995096404904646">ไม่มีข้อมูลใด ๆ</translation>
- <translation id="5070630163913211970">ระบบจะแชร์แท็บปัจจุบันกับ Gemini เมื่อคุณเริ่มแชทใหม่ <ph name="LINK_BEGIN" />ดูข้อมูลเพิ่มเติมเกี่ยวกับ AI และความเป็นส่วนตัว<ph name="LINK_END" /></translation>
- <translation id="5071295820492622726">กลับไปที่การดาวน์โหลดล่าสุด</translation>
- <translation id="5071892329440114717">แสดงรายละเอียดการปกป้องแบบมาตรฐาน</translation>
- <translation id="5072500507106264618">มีเพียงบริการของระบบเท่านั้นที่ใช้ตำแหน่งของคุณได้</translation>
- <translation id="5072836811783999860">แสดงบุ๊กมาร์กที่มีการจัดการ</translation>
 @@ -6629,10 +6642,11 @@
  <translation id="5529554942700688235">ข้อมูลสรุปการประหยัดหน่วยความจำ เพิ่มพื้นที่ว่าง <ph name="MEMORY_VALUE" /> แล้ว</translation>
  <translation id="5530977410273748884">หากต้องการบันทึกรหัสผ่านลงในเครื่องมือจัดการรหัสผ่านบน Google ให้คลิกคีย์</translation>
@@ -481,19 +407,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="8139440916039659819">การเร่งความเร็วของเคอร์เซอร์</translation>
  <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
  <translation id="8140108728130537923"><ph name="BEGIN_LINK" />เบราว์เซอร์ได้รับการจัดการ<ph name="END_LINK" />โดย <ph name="BROWSER_DOMAIN" /> และ<ph name="BEGIN_LINK" />โปรไฟล์ของคุณได้รับการจัดการ<ph name="END_LINK" />โดย <ph name="PROFILE_DOMAIN" /></translation>
-@@ -11237,11 +11258,11 @@
- <translation id="8709368517685334931">คุณค้นหาสีที่เก่ากว่าได้ใน Chrome เว็บสโตร์</translation>
- <translation id="8710414664106871428">แฟนตาซี</translation>
- <translation id="8710550057342691420">จัดระเบียบแท็บที่คล้ายกัน</translation>
- <translation id="8711402221661888347">พิกเคิลส์</translation>
- <translation id="8711538096655725662">เรียกใช้โดยอัตโนมัติในทุกเว็บไซต์ที่คุณเข้าชม</translation>
--<translation id="8712637175834984815">รับทราบ</translation>
-+<translation id="8712637175834984815">เข้าใจแล้ว</translation>
- <translation id="8713110120305151436">แสดงตัวเลือกการช่วยเหลือพิเศษในการตั้งค่าด่วน</translation>
- <translation id="8713570323158206935">ส่ง<ph name="BEGIN_LINK1" />ข้อมูลระบบ<ph name="END_LINK1" /></translation>
- <translation id="8713761545374852805">คุณสามารถรับความช่วยเหลือเกี่ยวกับรีวิว อีเมล โพสต์บนโซเชียลมีเดีย เรียงความ และอื่นๆ</translation>
- <translation id="871445143952086903">เมื่อคุณเปรียบเทียบผลิตภัณฑ์ ระบบจะส่งชื่อแท็บและ URL ของผลิตภัณฑ์ไปยัง Google</translation>
- <translation id="8714731224866194981">ดูรูปภาพและแอปของโทรศัพท์ ตอบกลับการแจ้งเตือนการรับส่งข้อความอย่างรวดเร็ว</translation>
 @@ -11255,10 +11276,11 @@
  <translation id="8719665168401479425">ใช้การแสดงสีหน้าเพื่อดำเนินการต่างๆ</translation>
  <translation id="8720200012906404956">กำลังมองหาเครือข่ายมือถือ <ph name="BEGIN_LINK" />ดูข้อมูลเพิ่มเติม<ph name="END_LINK" /></translation>
@@ -519,27 +432,3 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="8813698869395535039">ไม่สามารถลงชื่อเข้าใช้ <ph name="USERNAME" /></translation>
  <translation id="8813872945700551674">ต้องขอให้ผู้ปกครองอนุมัติ "<ph name="EXTENSION_NAME" />"</translation>
  <translation id="8813937837706331325">ประหยัดหน่วยความจำได้ปานกลาง</translation>
-@@ -11460,10 +11482,11 @@
- <translation id="8859662783913000679">บัญชีผู้ปกครอง</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} บัญชี}other{{COUNT} บัญชี}}</translation>
- <translation id="8861568709166518036">ใช้ปุ่มในหน้าจอเพื่อไปยังส่วนต่างๆ ของหน้าจอหลัก ย้อนกลับ และสลับแอป เปิดโดยอัตโนมัติหาก ChromeVox หรือการคลิกอัตโนมัติเปิดอยู่</translation>
- <translation id="8862171793076850931">สิทธิ์ในการแคสต์ถูกปฏิเสธ โปรดเปิดบทความในศูนย์ช่วยเหลือในแท็บใหม่เพื่อดูข้อมูลเพิ่มเติม</translation>
- <translation id="8863753581171631212">เปิดลิงก์ใน <ph name="APP" /> ใหม่</translation>
-+<translation id="8863852141506257401">ปิด · ปิดใช้งานโดยรายการที่ปิดกั้น</translation>
- <translation id="8864055848767439877">กำลังแชร์ <ph name="TAB_NAME" /> กับ <ph name="APP_NAME" /></translation>
- <translation id="8864104359314908853">บันทึกรหัสผ่านของคุณแล้ว</translation>
- <translation id="8864458770072227512">นำ <ph name="EMAIL" /> ออกจากอุปกรณ์นี้แล้ว</translation>
- <translation id="8865112428068029930">หากมีการใช้คอมพิวเตอร์ร่วมกัน ให้ลองเปิดหน้าต่างที่ไม่ระบุตัวตน</translation>
- <translation id="8867102760244540173">ค้นหาแท็บ...</translation>
-@@ -11778,10 +11801,11 @@
- <translation id="9061521313218438086">หาก Chrome พบรหัสผ่านของคุณในการละเมิดข้อมูลสาธารณะ เครื่องมือจัดการรหัสผ่านบน Google จะเสนอให้คุณเปลี่ยนรหัสผ่าน หากลงชื่อเข้าใช้</translation>
- <translation id="9061694916020926968">คุณต้องลงชื่อเข้าใช้บัญชี Google เพื่อใช้ Steam สําหรับ Chromebook (เบต้า) ลงชื่อเข้าใช้แล้วลองอีกครั้ง</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933">เกิดข้อผิดพลาดในบรรทัดที่ <ph name="ERROR_LINE_START" /> ถึง <ph name="ERROR_LINE_END" /></translation>
- <translation id="9064275926664971810">เปิดใช้การป้อนอัตโนมัติเพื่อกรอกฟอร์มด้วยการคลิกเพียงครั้งเดียว</translation>
-+<translation id="9064735624474258556">ส่วนขยายนี้ไม่สามารถอ่านและแก้ไขข้อมูลไซต์หรือทำงานในพื้นหลังได้</translation>
- <translation id="9065203028668620118">แก้ไข</translation>
- <translation id="9066394310994446814">คุณเห็นรายการนี้เนื่องจากระบบอิงตามกิจกรรมที่คุณทำก่อนหน้านี้ขณะใช้บริการของ Google คุณดูหรือลบข้อมูลดังกล่าวและเปลี่ยนการตั้งค่าได้ที่ <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         อ่านเกี่ยวกับข้อมูลที่ Google เก็บรวบรวมและเหตุผลได้ที่ <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" /></translation>

@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/generated_resources_ru.xtb	(rejected hunks)
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">Добро пожаловать в мир <ph name="DEVICE_TYPE" />!</translation>
- <translation id="1061373870045429865">Создать QR-код для этой ссылки</translation>
- <translation id="1061904396131502319">Скоро перерыв</translation>
- <translation id="10619348099955377">Скопировать отображаемое название</translation>
- <translation id="1062407476771304334">Заменить</translation>
-+<translation id="106417762508322279">Опциональные права</translation>
- <translation id="1064236804542808595">Восстановить ярлыки организации</translation>
- <translation id="1065369186007547872">Похоже, вы не хотите получать уведомления от этого сайта, поэтому Chrome скрывает запросы, чтобы не беспокоить вас.</translation>
- <translation id="1066964438793906105">Сканирование на наличие вредоносного ПО</translation>
- <translation id="1067661089446014701">Чтобы повысить безопасность, вы можете включить шифрование паролей на устройстве до их сохранения в вашем аккаунте Google</translation>
- <translation id="1067922213147265141">Другие сервисы Google</translation>
 @@ -261,10 +262,11 @@
  <translation id="1168704243733734901">Недавняя тема, созданная искусственным интеллектом: <ph name="INDEX" />. Объект: <ph name="SUBJECT" />. Стиль: <ph name="STYLE" />. Настроение: <ph name="MOOD" />.</translation>
  <translation id="1168799042879144934">Спросить Google о предыдущей странице</translation>
@@ -23,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="1173036203040243666">Эта вкладка подключена к устройству Bluetooth</translation>
  <translation id="1173332155861271669">Сведения о поставщиках Passpoint</translation>
  <translation id="1173894706177603556">Переименовать</translation>
-@@ -688,10 +690,11 @@
- <translation id="146219525117638703">Статус ONC</translation>
- <translation id="146220085323579959">Проверьте подключение к Интернету и повторите попытку.</translation>
- <translation id="1462480037563370607">Добавить сайты вручную</translation>
- <translation id="1462850958694534228">Проверьте новый значок</translation>
- <translation id="1463112138205428654">Файл "<ph name="FILE_NAME" />" заблокирован Дополнительной защитой.</translation>
-+<translation id="1463485635176816071">{NUM_EXTENSIONS,plural, =1{Возможно, это расширение скоро перестанет поддерживаться}other{Возможно, эти расширения скоро перестанут поддерживаться}}</translation>
- <translation id="1464044141348608623">Запретить сайтам доступ к информации об использовании устройства</translation>
- <translation id="1464047267926346987">Сохраняйте пароли, закладки и другие данные.</translation>
- <translation id="1464258312790801189">Аккаунты</translation>
- <translation id="1464597059227482327">Чтобы обмениваться данными с устройством Chromebook, которого нет в ваших контактах, включите на нем параметр "Широкий доступ". Нажмите на правый нижний угол экрана, чтобы перейти к нужным настройкам. <ph name="LINK_BEGIN" />Подробнее…<ph name="LINK_END" /></translation>
- <translation id="1464781208867302907">Чтобы изменить параметры устройства, откройте приложение "Настройки".</translation>
 @@ -1258,11 +1261,11 @@
  <translation id="1833059747301212935">Быстро находите предстоящие мероприятия из календаря и недавние документы.</translation>
  <translation id="183445248400150852">Вы можете разрешить или запретить сайтам переопределять клавиши, например в играх и приложениях на удаленном рабочем столе.</translation>
@@ -48,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="1841616161104323629">Устройство не зарегистрировано.</translation>
  <translation id="1841705068325380214">Расширение "<ph name="EXTENSION_NAME" />" отключено</translation>
  <translation id="184183613002882946">Нет, оставить один</translation>
-@@ -1647,10 +1650,11 @@
- <translation id="2096716221239095980">Удалить все данные</translation>
- <translation id="2097950021134740304">Не удалять подписку</translation>
- <translation id="2098805196501063469">Проверить</translation>
- <translation id="2099883893520019102">Последние 15 мин.</translation>
- <translation id="2101225219012730419">Версия:</translation>
-+<translation id="2101982145804934852">Это расширение сможет читать и изменять ваши данные на посещаемых вами веб-сайтах:</translation>
- <translation id="2102396546234652240">Запретить сайтам доступ к микрофону</translation>
- <translation id="2102495993840063010">Приложения для Android</translation>
- <translation id="2104166991923847969">Автоматически отключать точку доступа</translation>
- <translation id="2105809836724866556"><ph name="MODULE_TITLE" /> скрыты.</translation>
- <translation id="2106439768713835453">Также передавать аудио из приложения</translation>
 @@ -1794,11 +1798,11 @@
  <translation id="2204020417499639567">Адрес электронной почты указан.</translation>
  <translation id="2204034823255629767">Просмотр и изменение вводимого текста</translation>
@@ -111,19 +75,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="2871813825302180988">Аккаунт уже используется на этом мобильном устройстве.</translation>
  <translation id="287205682142673348">Переадресация портов</translation>
  <translation id="287286579981869940">Добавить сеть <ph name="PROVIDER_NAME" />...</translation>
-@@ -3091,11 +3096,11 @@
- <translation id="3082493846131340396">расширения</translation>
- <translation id="308268297242056490">URI</translation>
- <translation id="3083193146044397360">Временно заблокировано в целях безопасности</translation>
- <translation id="3083899879156272923">Перемещать экран, оставляя курсор в центре</translation>
- <translation id="3084121729444215602">Расширение "<ph name="EXTENSION_NAME" />" закреплено администратором</translation>
--<translation id="3084548735795614657">Чтобы установить расширение, перетащите его</translation>
-+<translation id="3084548735795614657">Отпустите, чтобы установить</translation>
- <translation id="3084771660770137092">Выполнение процесса этой веб-страницы было прекращено. Это может быть вызвано тем, что Chrome не хватает памяти, или иными причинами. Чтобы продолжить, обновите страницу или перейдите на другой URL.</translation>
- <translation id="3085412380278336437">Сайт может использовать камеру</translation>
- <translation id="3088052000289932193">Сайт использует MIDI-устройство</translation>
- <translation id="3088128611727407543">Подготовка профиля…</translation>
- <translation id="3088325635286126843">&amp;Переименовать</translation>
 @@ -3157,11 +3162,11 @@
  <translation id="3130863904455712965">История и другие данные</translation>
  <translation id="313205617302240621">Забыли пароль?</translation>
@@ -149,19 +100,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Демонстрация вкладки здесь: <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">Невозможно возобновить сеанс</translation>
  <translation id="3283148363895519428">Чтобы продолжить настройку, следуйте инструкциям на экране телефона. Убедитесь, что устройство находится рядом и функция Bluetooth включена.</translation>
-@@ -3432,11 +3438,11 @@
- <translation id="333863344734218290">Предупреждать о незащищенных общедоступных и частных сайтах</translation>
- <translation id="3340620525920140773">Скачивание файла <ph name="FILE_NAME" /> завершено</translation>
- <translation id="3340978935015468852">настройки</translation>
- <translation id="3341091511696469129">Chrome может создавать и переводить субтитры на указанных здесь языках</translation>
- <translation id="3341699307020049241">Неверный PIN-код. Осталось попыток: <ph name="RETRIES" />.</translation>
--<translation id="3341703758641437857">Разрешить открывать локальные файлы по ссылкам</translation>
-+<translation id="3341703758641437857">Разрешить доступ к URL-адресам файлов</translation>
- <translation id="334171495789408663">Токен скопирован.</translation>
- <translation id="3342361181740736773">Программа "<ph name="TRIGGERING_EXTENSION_NAME" />" пытается удалить это расширение.</translation>
- <translation id="334252345105450327">Сделай скриншот</translation>
- <translation id="3342676858348302881">Ярлыки, выбранные вашей организацией</translation>
- <translation id="3345886924813989455">Поддерживаемые браузеры не найдены</translation>
 @@ -3690,10 +3696,11 @@
  <translation id="3513019849832307207">Присоединиться и открыть</translation>
  <translation id="3513563267917474897">Ползунок для выбора оттенка. Минимальное значение: <ph name="MIN_VALUE" />. Максимальное значение: <ph name="MAX_VALUE" />.</translation>
@@ -285,19 +223,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Скрыть пароль</translation>
  <translation id="4565917129334815774">Сохранить системные журналы</translation>
  <translation id="4566170377336116390">Чтобы сменить режим после регистрации, необходимо сбросить устройство до заводских настроек (Powerwash).</translation>
-@@ -5318,11 +5330,11 @@
- <translation id="4613144866899789710">Отмена установки Linux…</translation>
- <translation id="4613271546271159013">Одно из расширений изменило страницу, которая открывается в новой вкладке.</translation>
- <translation id="461613135510474570">Предложение.</translation>
- <translation id="461661862154729886">Источник электропитания</translation>
- <translation id="4617001782309103936">Слишком короткий</translation>
--<translation id="4617270414136722281">Параметры расширений</translation>
-+<translation id="4617270414136722281">Возможности расширения</translation>
- <translation id="4617880081511131945">Не удается подключиться</translation>
- <translation id="4619564267100705184">Подтвердить личность</translation>
- <translation id="4619615317237390068">Вкладки с других устройств</translation>
- <translation id="4620757807254334872">мышь</translation>
- <translation id="4620809267248568679">Этот параметр определяется расширением.</translation>
 @@ -5902,11 +5914,11 @@
  <translation id="5024992827689317672">Данные удалены.</translation>
  <translation id="5026492829171796515">Чтобы добавить аккаунт Google, войдите в него</translation>
@@ -311,18 +236,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="503155457707535043">Скачивание приложений</translation>
  <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Адреса}=1{{SELECTED_ITEMS} адрес}one{{SELECTED_ITEMS} адрес}few{{SELECTED_ITEMS} адреса}many{{SELECTED_ITEMS} адресов}other{{SELECTED_ITEMS} адреса}}</translation>
  <translation id="5032430150487044192">Не удалось создать QR-код.</translation>
-@@ -5957,10 +5969,11 @@
- <translation id="5067399438976153555">Всегда</translation>
- <translation id="5067867186035333991">Запрашивать разрешение на доступ к микрофону для сайта <ph name="HOST" /></translation>
- <translation id="5068553687099139861">показать пароли</translation>
- <translation id="506886127401228110">Включить изолированные веб-приложения</translation>
- <translation id="5068919226082848014">Пицца</translation>
-+<translation id="5068995096404904646">Ничего нет</translation>
- <translation id="5070630163913211970">Когда вы начинаете новый чат, у Gemini появляется доступ к открытой вкладке. Подробнее <ph name="LINK_BEGIN" />об ИИ и конфиденциальности<ph name="LINK_END" />…</translation>
- <translation id="5071295820492622726">Вернуться к последним скачанным файлам</translation>
- <translation id="5071892329440114717">Открыть описание стандартной защиты</translation>
- <translation id="5072500507106264618">Только системные службы могут получить доступ к данным о местоположении вашего устройства</translation>
- <translation id="5072836811783999860">Показать управляемые закладки</translation>
 @@ -6216,11 +6229,11 @@
  <translation id="5240931875940563122">Войти с помощью телефона Android</translation>
  <translation id="5241689948221696942">Для некоторых товаров есть сравнительные таблицы, в которых собраны отзывы из интернета.</translation>
@@ -563,27 +476,3 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="8724859055372736596">Показать в папке</translation>
  <translation id="8725066075913043281">Повторить попытку</translation>
  <translation id="8725178340343806893">Избранное/Закладки</translation>
-@@ -11477,10 +11499,11 @@
- <translation id="8859662783913000679">Аккаунт родителя</translation>
- <translation id="8860973272057162405">{COUNT,plural, =1{{COUNT} аккаунт}one{{COUNT} аккаунт}few{{COUNT} аккаунта}many{{COUNT} аккаунтов}other{{COUNT} аккаунта}}</translation>
- <translation id="8861568709166518036">Показывать кнопки для перехода на главный экран, возврата и переключения между приложениями. Включается автоматически, если активирована программа ChromeVox или функция автоматического нажатия.</translation>
- <translation id="8862171793076850931">Разрешение на трансляцию не получено. Открыть статью Справочного центра в новой вкладке.</translation>
- <translation id="8863753581171631212">Открыть ссылку в новом окне приложения "<ph name="APP" />"</translation>
-+<translation id="8863852141506257401">Выключено · Добавлено в черный список</translation>
- <translation id="8864055848767439877">Демонстрация вкладки <ph name="TAB_NAME" /> здесь: <ph name="APP_NAME" /></translation>
- <translation id="8864104359314908853">Пароль сохранен</translation>
- <translation id="8864458770072227512">Аккаунт <ph name="EMAIL" /> удален с устройства.</translation>
- <translation id="8865112428068029930">Компьютером пользуются несколько человек? Откройте окно в режиме инкогнито.</translation>
- <translation id="8867102760244540173">Поиск по вкладкам…</translation>
-@@ -11795,10 +11818,11 @@
- <translation id="9061521313218438086">Если Chrome обнаружит, что один из ваших паролей оказался в общем доступе из-за утечки данных, Google Менеджер паролей может предложить изменить его. Для этого нужно войти в аккаунт.</translation>
- <translation id="9061694916020926968">Чтобы использовать Steam для Chromebook (бета), нужно войти в аккаунт Google. Сделайте это и повторите попытку.</translation>
- <translation id="9062468308252555888">14x</translation>
- <translation id="9063208415146866933">Ошибка в строках <ph name="ERROR_LINE_START" />–<ph name="ERROR_LINE_END" /></translation>
- <translation id="9064275926664971810">Включить автозаполнение для быстрого добавления данных в веб-формы</translation>
-+<translation id="9064735624474258556">Это расширение не может читать и изменять данные веб-сайта или работать в фоновом режиме</translation>
- <translation id="9065203028668620118">Изменить</translation>
- <translation id="9066394310994446814">Этот контент предложен с учетом ваших предыдущих действий в сервисах Google. Вы можете посмотреть записи в истории, удалить их и изменить настройки отслеживания действий на странице <ph name="BEGIN_LINK1" />myactivity.google.com<ph name="END_LINK1" />.
-         <ph name="BREAK" />
-         <ph name="BREAK" />
-         Узнать о том, какие данные собирает Google и как их использует, можно на странице <ph name="BEGIN_LINK2" />policies.google.com<ph name="END_LINK2" />.</translation>

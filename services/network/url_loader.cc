@@ -1263,6 +1263,9 @@ void URLLoader::OnResponseStarted(net::URLRequest* url_request, int net_error) {
     return;
   }
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  url_loader_utils_->UpdatePreconnectInfo();
+#endif
   ContinueOnResponseStarted();
 }
 

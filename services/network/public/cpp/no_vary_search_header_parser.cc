@@ -24,7 +24,11 @@ const char kNoVarySearchSpecProposalUrl[] =
     "https://wicg.github.io/nav-speculation/no-vary-search.html";
 
 const char kRFC8941DictionaryDefinitionUrl[] =
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    "https://x.x.x";
+#else
     "https://www.rfc-editor.org/rfc/rfc8941.html#name-dictionaries";
+#endif
 
 NoVarySearchParseError MapNoVarySearchError(ParseErrorEnum error) {
   switch (error) {

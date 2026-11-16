@@ -28,24 +28,6 @@ diff a/net/socket/transport_client_socket_pool.cc b/net/socket/transport_client_
      RemoveGroup(group_id);
  
    return rv;
-@@ -556,11 +579,16 @@ bool TransportClientSocketPool::AssignIdleSocketToRequest(
-     // HttpNetworkTransaction retrying on some errors.
-     ClientSocketHandle::SocketReuseType reuse_type =
-         socket->WasEverUsed()
-             ? StreamSocketHandle::SocketReuseType::kReusedIdle
-             : StreamSocketHandle::SocketReuseType::kUnusedIdle;
--
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+    if (socket && request.handle()) {
-+      request.handle()->SetExtraConnectionAttempts(
-+          socket->GetExtraConnectionAttempts());
-+    }
-+#endif
-     HandOutSocket(std::move(socket), reuse_type,
-                   LoadTimingInfo::ConnectTiming(), request.handle(), idle_time,
-                   group, request.net_log());
-     return true;
-   }
 @@ -823,18 +851,26 @@ TransportClientSocketPool::TransportClientSocketPool(
        unused_idle_socket_timeout_(unused_idle_socket_timeout),
        used_idle_socket_timeout_(used_idle_socket_timeout),

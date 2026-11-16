@@ -124,20 +124,3 @@ diff a/net/dns/host_resolver_manager.cc b/net/dns/host_resolver_manager.cc	(reje
  
    if (!cache)
      return std::nullopt;
-@@ -1345,10 +1416,16 @@ void HostResolverManager::PushDnsTasks(bool system_task_allowed,
-   // The system resolver can be used as a fallback for a non-existent or
-   // failing DnsTask if allowed by the request parameters.
-   if (system_task_allowed &&
-       (no_dns_or_secure_tasks || allow_fallback_to_systemtask_))
-     out_tasks->push_back(TaskType::SYSTEM);
-+
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  if (dns_client_->CanUseSecureDnsFallbackTransactions(resolve_context)) {
-+    out_tasks->push_back(TaskType::SECURE_DNS_FALLBACK);
-+  }
-+#endif
- }
- 
- void HostResolverManager::CreateTaskSequence(
-     const JobKey& job_key,
-     ResolveHostParameters::CacheUsage cache_usage,

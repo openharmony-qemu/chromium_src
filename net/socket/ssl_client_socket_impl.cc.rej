@@ -1,20 +1,4 @@
 diff a/net/socket/ssl_client_socket_impl.cc b/net/socket/ssl_client_socket_impl.cc	(rejected hunks)
-@@ -81,10 +85,15 @@ const int kSSLClientSocketNoPendingResult = 1;
- const int kCertVerifyPending = 1;
- 
- // Default size of the internal BoringSSL buffers.
- const int kDefaultOpenSSLBufferSize = 17 * 1024;
- 
-+#if BUILDFLAG(ARKWEB_SSL_AUTH_ALGO)
-+constexpr uint16_t kDefaultSSLVersionMinWarn = SSL_PROTOCOL_VERSION_TLS1_2;
-+constexpr uint16_t k3DESCipher = 0x000a;
-+#endif
-+
- base::Value::Dict NetLogPrivateKeyOperationParams(uint16_t algorithm,
-                                                   SSLPrivateKey* key) {
-   return base::Value::Dict()
-       .Set("algorithm",
-            SSL_get_signature_algorithm_name(algorithm, 0 /* exclude curve */))
 @@ -761,27 +782,34 @@ int SSLClientSocketImpl::Init() {
      }
    }

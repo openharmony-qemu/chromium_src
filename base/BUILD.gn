@@ -42,6 +42,8 @@ import("//build/util/process_version.gni")
 import("//build_overrides/build.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("//testing/test.gni")
+import("//arkweb/ohos_nweb/src/nweb_sysevent.gni")
+import("//arkweb/build/features/features.gni")
 import("//third_party/protobuf/proto_library.gni")
 import("//tools/metrics/generate_allowlist_from_histograms_file.gni")
 
@@ -3284,6 +3286,11 @@ static_library("base_static") {
 
   public_deps = [ ":compiler_specific" ]
   deps = [ ":fuzzing_buildflags" ]
+  if (defined(is_arkweb) && is_arkweb) {
+    deps += [
+      "//arkweb/build/features:features",
+    ]
+  }
 
   if (is_win) {
     sources += [

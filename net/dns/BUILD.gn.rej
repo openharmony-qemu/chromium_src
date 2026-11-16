@@ -1,21 +1,4 @@
 diff a/net/dns/BUILD.gn b/net/dns/BUILD.gn	(rejected hunks)
-@@ -492,10 +516,16 @@ source_set("tests") {
-     "//net:test_support",
-     "//testing/gmock",
-     "//testing/gtest",
-   ]
- 
-+  if (is_ohos) {
-+    deps += [
-+      "//third_party:huawei_securec",
-+    ]
-+  }
-+
-   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
-   # enable the diagnostic by removing this line.
-   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
- }
- 
 @@ -563,24 +593,25 @@ fuzzer_test("net_dns_host_cache_fuzzer") {
    sources = [ "host_cache_fuzzer.cc" ]
    deps = [

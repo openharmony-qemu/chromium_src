@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//arkweb/build/features/features.gni")
 import("//third_party/blink/renderer/modules/modules.gni")
 import("//third_party/blink/renderer/platform/blink_fuzzer_test.gni")
 
@@ -63,6 +64,10 @@ blink_modules_sources("canvas") {
   ]
   allow_circular_includes_from =
       [ "//third_party/blink/renderer/modules/webcodecs" ]
+
+  if (arkweb_canvas_commit) {
+    deps += [ "//arkweb/build/features" ]
+  }
 }
 
 blink_fuzzer_test("canvas_fuzzer") {

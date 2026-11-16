@@ -25,6 +25,13 @@ source_set("messaging") {
     "native_message_port.h",
   ]
 
+  if (defined(arkweb_arkweb_extensions) && arkweb_arkweb_extensions) {
+    sources += [
+      "//arkweb/chromium_ext/extensions/browser/api/messaging/browser_message_port.cc",
+      "//arkweb/chromium_ext/extensions/browser/api/messaging/browser_message_port.h",
+    ]
+  }
+
   public_deps = [
     ":native_messaging",
     "//base",

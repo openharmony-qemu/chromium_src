@@ -85,7 +85,7 @@ source_set("impl") {
     deps += [ "//chrome/browser/win/isolated_browser:isolated_browser_support" ]
   }
 
-  if (is_mac || is_linux) {
+  if (is_mac || is_linux || arkweb_asan) {
     sources += [ "alternative_browser_driver_posix.cc" ]
   }
 }

@@ -5,6 +5,7 @@
 import("//build/config/ui.gni")
 import("//components/viz/viz.gni")
 import("//testing/test.gni")
+import("//arkweb/build/features/features.gni")
 
 if (is_ios && skia_use_dawn) {
   bundle_data("unit_tests_filter_bundle_data") {

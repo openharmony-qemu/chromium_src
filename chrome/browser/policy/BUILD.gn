@@ -10,6 +10,7 @@ import("//content/browser/devtools/features.gni")
 import("//extensions/buildflags/buildflags.gni")
 import("//pdf/features.gni")
 import("//printing/buildflags/buildflags.gni")
+import("//arkweb/build/features/features.gni")
 
 assert(!is_fuchsia, "Fuchsia shouldn't use anything in //chrome")
 
@@ -484,6 +485,10 @@ source_set("policy_specific_browser_tests") {
   }
   if (is_chromeos) {
     deps += [ "//chrome/browser/ui/ash/login" ]
+  }
+
+  if (arkweb_test) {
+    sources -= [ "test/autoplay_policy_browsertest.cc" ]
   }
 }
 

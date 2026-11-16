@@ -2,11 +2,19 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import("//arkweb/build/features/features.gni")
+if (is_arkweb_ext) {
+  import("//arkweb/ohos_nweb_ex/build/features/features.gni")
+}
 import("//build/config/dcheck_always_on.gni")
 import("//components/vrp_flags/features.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
 import("//net/features.gni")
 import("//services/network/public/cpp/features.gni")
+
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
 
 # These interfaces are put in their own target to avoid a circular dependency,
 # which comes from the fact that proxy_resolver service uses these interfaces,
@@ -2070,6 +2078,11 @@ mojom("mojom") {
 
   if (enable_disk_cache_sql_backend) {
     enabled_features += [ "enable_disk_cache_sql_backend" ]
+  }
+
+  if (arkweb_ssl_auth_algo) { 
+    # enable arkweb_ssl_auth_algo to add tlsv1 and tlsv1.1 
+    enabled_features += [ "arkweb_ssl_auth_algo" ] 
   }
 
   # Typemaps which apply to both Blink and non-Blink bindings.

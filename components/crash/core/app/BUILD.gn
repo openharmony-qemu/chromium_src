@@ -177,7 +177,7 @@ static_library("app") {
     deps += [ ":shared_memory_user_stream_args" ]
   }
 
-  if (is_android || is_linux || is_chromeos) {
+  if (is_android || is_linux || is_chromeos || is_ohos) {
     deps += [
       "//base:base_static",
       "//components/crash/core/common",
@@ -185,7 +185,7 @@ static_library("app") {
     ]
   }
 
-  if (is_castos) {
+  if (is_castos || is_ohos) {
     deps += [ "//third_party/breakpad:client" ]
   }
 
@@ -411,6 +411,13 @@ source_set("unit_tests") {
     }
   }
 
+  if (defined(arkweb_crashpad) && arkweb_crashpad) {
+    sources += arkweb_components_crashpad_ohos_unittest
+    deps += [
+      "//third_party/crashpad/crashpad/util",
+    ]
+    defines = [ "CRASH_IMPLEMENTATION" ]
+  }
   if (is_win) {
     sources += [
       "fallback_crash_handler_launcher_win_unittest.cc",

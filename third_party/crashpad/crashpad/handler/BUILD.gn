@@ -14,7 +14,10 @@
 
 import("//cef/libcef/features/features.gni")
 import("../build/crashpad_buildconfig.gni")
-
+import("//arkweb/build/features/features.gni")
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
 static_library("common") {
   sources = [
     "crash_report_upload_rate_limit.cc",

@@ -48,61 +48,6 @@ diff a/third_party/blink/renderer/core/BUILD.gn b/third_party/blink/renderer/cor
      ":core_generated",
      ":core_hot",
      "//cc",
-@@ -475,18 +530,34 @@ component("core") {
-     frameworks = [
-       "AppKit.framework",
-       "Carbon.framework",
-     ]
-   }
-+
-+  if (arkweb_javascript_bridge) {
-+    deps += [ "//arkweb/build/features" ]
-+  }
-+
-+  if (is_ohos) {
-+    deps += [
-+       "//ohos_glue:ohos_adapter_glue_source",
-+       "//components/translate/core/language_detection",
-+       "//base:base_static",
-+    ]
-+  }
- }
- 
- # Certain sources should be compiled with heavy optimization enabled.
- # Define them in 'foo/build.gni' as blink_core_hot_sources_foo, and include it
- # here.
- blink_core_sources("core_hot") {
-   sources = []
-   sources += rebase_path(blink_core_hot_sources_dom, "", "dom")
-+  if (is_arkweb) {
-+    import("//arkweb/chromium_ext/chromium_ext.gni")
-+    sources += arkweb_third_party_blink_renderer_core_dom_document_sources
-+  }
-   sources += rebase_path(blink_core_hot_sources_html, "", "html")
-   sources += rebase_path(blink_core_hot_sources_layout, "", "layout")
-   sources += rebase_path(blink_core_hot_sources_css, "", "css")
- 
-   defines = []
-@@ -1738,10 +1848,19 @@ source_set("unit_test_support") {
-   data = [
-     "//third_party/blink/renderer/platform/testing/data/third_party/Roboto/roboto-regular.woff2",
-     "//third_party/blink/renderer/platform/testing/data/third_party/Noto/NotoNaskhArabic-regular.woff2",
-     "//third_party/blink/web_tests/external/wpt/fonts/mplus-1p-regular.woff",
-   ]
-+
-+  if (enable_arkweb) {
-+    deps += [ "//arkweb/build/features" ]
-+  }
-+
-+  if (arkweb_unittests) {
-+    import("//arkweb/chromium_ext/chromium_ext.gni")
-+    sources += arkweb_third_party_blink_renderer_core_unittests_sources
-+  }
- }
- 
- source_set("fuzztest_utils") {
-   testonly = true
- 
 @@ -1782,11 +1901,12 @@ source_set("fuzztest_utils") {
  # Fuzzer for blink::StyleSheetContents
  fuzzer_test("stylesheet_contents_fuzzer") {

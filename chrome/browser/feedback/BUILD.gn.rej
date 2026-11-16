@@ -11,20 +11,3 @@ diff a/chrome/browser/feedback/BUILD.gn b/chrome/browser/feedback/BUILD.gn	(reje
  
  source_set("feedback_enum") {
    sources = [ "public/feedback_source.h" ]
-@@ -124,10 +124,16 @@ source_set("feedback_impl") {
-       "//extensions/browser/api/power",
-       "//net",
-       "//services/cert_verifier:lib",
-     ]
-   }
-+  if (is_ohos) {
-+    sources -= [
-+      "system_logs/log_sources/chrome_root_store_log_source.cc",
-+      "system_logs/log_sources/chrome_root_store_log_source.h",
-+    ]
-+  }
-   if (is_chromeos) {
-     deps += [
-       "//ash",
-       "//ash/constants",
-       "//ash/webui/os_feedback_ui:url_constants",

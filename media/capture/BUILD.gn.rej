@@ -1,19 +1,4 @@
 diff a/media/capture/BUILD.gn b/media/capture/BUILD.gn	(rejected hunks)
-@@ -6,10 +6,14 @@ import("//build/config/apple/mobile_config.gni")
- import("//build/config/ui.gni")
- import("//media/media_options.gni")
- import("//testing/test.gni")
- import("//third_party/webrtc/webrtc.gni")
- 
-+if(is_arkweb) {
-+  import("//arkweb/build/features/features.gni")
-+}
-+
- group("capture") {
-   public_deps = [
-     ":capture_lib",
-     "//media/capture/mojom:image_capture",
-     "//media/capture/mojom:image_capture_types",
 @@ -380,10 +384,31 @@ component("capture_lib") {
        "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
        "//third_party/libyuv",

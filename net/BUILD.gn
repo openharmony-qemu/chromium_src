@@ -1681,7 +1681,7 @@ component("net") {
     sources += [ "disk_cache/blockfile/mapped_file_posix.cc" ]
   }
 
-  if (is_android || is_chromeos || is_linux) {
+  if (is_android || is_chromeos || is_linux || is_arkweb) {
     sources += [
       "base/network_change_notifier_passive.cc",
       "base/network_change_notifier_passive.h",
@@ -1731,7 +1731,7 @@ component("net") {
     sources += [ "cert/test_root_certs_builtin.cc" ]
   }
 
-  if (chrome_root_store_supported) {
+  if (chrome_root_store_supported || arkweb_test) {
     sources += [
       "cert/internal/trust_store_chrome.cc",
       "cert/internal/trust_store_chrome.h",

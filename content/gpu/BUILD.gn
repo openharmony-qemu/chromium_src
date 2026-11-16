@@ -86,6 +86,10 @@ target(link_target_type, "gpu_sources") {
     "//ui/gl/init",
   ]
 
+  if (arkweb_oop_gpu_process) {
+    deps += [ "//arkweb/build/features" ]
+  }
+
   if (!is_chromeos || !is_chrome_branded) {
     deps += [
       "//services/shape_detection:lib",

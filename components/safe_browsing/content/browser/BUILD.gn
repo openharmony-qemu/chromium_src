@@ -4,6 +4,10 @@
 
 import("//components/safe_browsing/buildflags.gni")
 
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
+
 # NOTE: This target is separated from :browser as
 # //components/safe_browsing/content/browser/web_ui, which :browser depends on,
 # depends on this.

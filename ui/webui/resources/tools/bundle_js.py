@@ -296,7 +296,10 @@ def main(argv):
   args.out_folder = os.path.normpath(args.out_folder)
   scheme_end_index = args.host.find('://')
   if scheme_end_index == -1:
-    args.host_url = 'chrome://%s/' % args.host
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    args.host_url = 'arkweb://%s/' % args.host
+    # #else args.host_url = 'chrome://%s/' % args.host
+#endif
   else:
     args.host_url = args.host
 

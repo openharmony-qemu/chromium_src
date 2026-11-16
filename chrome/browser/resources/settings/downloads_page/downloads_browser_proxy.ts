@@ -36,7 +36,7 @@ export class DownloadsBrowserProxyImpl implements DownloadsBrowserProxy {
     chrome.send('resetAutoOpenFileTypes');
   }
 
-  // <if expr="is_chromeos">
+  // <if expr="is_chromeos  or is_ohos">
   getDownloadLocationText(path: string) {
     return sendWithPromise<string>('getDownloadLocationText', path);
   }

@@ -35,7 +35,9 @@
     "channel": "stable",
     "contexts": ["webui"],
     "matches": [
-      "chrome://extensions/*"
+      "chrome://extensions/*",
+      // ARKWEB_ARKWEB_EXTENSIONS
+      "arkweb://extensions/*"      
     ]
   }],
   "contextualTasksPrivate": {
@@ -516,7 +518,11 @@
     "internal": true,
     "channel": "stable",
     "contexts": ["webui"],
-    "matches": ["chrome://extensions/*"]
+    "matches": [
+      "chrome://extensions/*",
+      // ARKWEB_ARKWEB_EXTENSIONS
+      "arkweb://extensions/*"
+    ]
   },
   // This is not a real API, only here for documentation purposes.
   // See http://crbug.com/41038651 for background.

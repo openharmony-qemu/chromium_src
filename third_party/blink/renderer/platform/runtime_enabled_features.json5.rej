@@ -1,21 +1,4 @@
 diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5	(rejected hunks)
-@@ -1290,10 +1290,16 @@
-     {
-       // The AccentColor And AccentColorText CSS system color keywords
-       name: "CSSAccentColorKeyword",
-       status: "experimental",
-     },
-+    {
-+      // ArkWeb revert pr https://chromium-review.googlesource.com/c/chromium/src/+/6710263 and change status to test.
-+      // Enables alignment properties for block and inline out-of-flow elements.
-+      name: "CSSAlignBlockAndInlineOutOfFlows",
-+      status: "test",
-+    },
-     {
-       // Allows using counter() and counters() in alt text (after / in content property).
-       name: "CSSAltCounter",
-       status: "stable",
-     },
 @@ -2033,15 +2039,16 @@
        name: "DocumentPatching",
        status: {
@@ -47,22 +30,6 @@ diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/thir
      // Insert a blockquote before a outer block after creating the blockquote
      // when indenting a node whose outer block is a blockquote. See
      // https://crbug.com/327665597
-     {
-@@ -3124,10 +3132,15 @@
-       status: "stable",
-     },
-     {
-       name: "LayoutIgnoreMarginsForSticky",
-     },
-+    {
-+      // ArkWeb revert pr https://chromium-review.googlesource.com/c/chromium/src/+/6509722 and change status to test.
-+      name: "LayoutJustifySelfForBlocks",
-+      status: "test",
-+    },
-     {
-       name: "LayoutImageEmptyNaturalSizeBeforeSizeAvailable",
-       status: "stable",
-     },
      {
 @@ -3503,15 +3521,15 @@
        name: "NetInfoConstantType",
@@ -97,19 +64,6 @@ diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/thir
        name: "OriginAPI",
        status: "experimental",
      },
-@@ -3802,10 +3822,12 @@
-     },
-     {
-       name: "PartialCompletionNotAllowedInMoveParagraphs",
-       status: "stable",
-     },
-+    // Changed ArkWeb from stable to experimental instead of following the community change, 
-+    // to resolve the issue where the link is not marked as visited.
-     {
-       name: "PartitionVisitedLinkDatabaseWithSelfLinks",
-       status: {"iOS": "", "default": "stable"},
-     },
-     // This is to add an option to enable the Reveal button on password inputs while waiting ::reveal gets standardized.
 @@ -4677,10 +4706,15 @@
        name: "SendBeaconThrowForBlobWithNonSimpleType",
        public: true,

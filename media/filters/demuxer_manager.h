@@ -110,7 +110,7 @@ class MEDIA_EXPORT DemuxerManager {
   void OnPipelineError(PipelineStatus error);
   void SetLoadedUrl(GURL url);
   const GURL& LoadedUrl() const;
-#if BUILDFLAG(ENABLE_HLS_DEMUXER)
+#if BUILDFLAG(ENABLE_HLS_DEMUXER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
   PipelineStatus SelectHlsFallbackMechanism(bool cryptographic_url);
 #endif  // BUILDFLAG(ENABLE_HLS_DEMUXER)
   void DisallowFallback();

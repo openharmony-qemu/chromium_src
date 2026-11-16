@@ -480,6 +480,15 @@ AudioInputStream* AudioManagerBase::MakeAudioInputStream(
     params.set_format(AudioParameters::AUDIO_FAKE);
   }
 
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+      if (input_params.render_process_id() != params.render_process_id()) {
+        params.set_render_process_id(input_params.render_process_id());
+      }
+      if (input_params.render_frame_id() != params.render_frame_id()) {
+        params.set_render_frame_id(input_params.render_frame_id());
+      }
+#endif // defined(OHOS_MEDIA_POLICY)
+
   SendLogMessage(
       log_callback,
       base::StrCat({__func__, "({device_id=", device_id, "}, {params=[",

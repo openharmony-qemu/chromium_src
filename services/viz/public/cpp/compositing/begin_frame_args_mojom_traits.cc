@@ -6,6 +6,9 @@
 
 #include "base/notreached.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+#include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
+#endif
 
 namespace mojo {
 
@@ -75,6 +78,14 @@ StructTraits<viz::mojom::BeginFrameArgsDataView, viz::BeginFrameArgs>::Read(
   out->trace_id = data.trace_id();
   out->on_critical_path = data.on_critical_path();
   out->animate_only = data.animate_only();
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  out->internal_frame = data.internal_frame();
+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
+  if (!data.ReadDrawRect(&out->draw_rect)) {
+    return false;
+  }
+#endif
   return base::ok();
 }
 
@@ -90,6 +101,17 @@ StructTraits<viz::mojom::BeginFrameAckDataView, viz::BeginFrameAck>::Read(
   out->frame_id.sequence_number = data.sequence_number();
   out->trace_id = data.trace_id();
   out->has_damage = data.has_damage();
+
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  if (!data.ReadPreferredFrameInterval(&out->preferred_frame_interval)) {
+    return false;
+  }
+  // Preferred_frame_interval must be nullopt or non-negative.
+  if (out->preferred_frame_interval &&
+      out->preferred_frame_interval->is_negative()) {
+    return false;
+  }
+#endif
   return base::ok();
 }
 

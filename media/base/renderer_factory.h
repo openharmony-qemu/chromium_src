@@ -13,7 +13,9 @@
 #include "media/base/overlay_info.h"
 #include "media/base/renderer.h"
 #include "ui/gfx/color_space.h"
-
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+#include "arkweb/chromium_ext/media/base/media_player_url_params.h"
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
 namespace base {
 class SequencedTaskRunner;
 class TaskRunner;

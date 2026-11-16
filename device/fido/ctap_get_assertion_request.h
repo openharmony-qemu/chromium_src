@@ -135,6 +135,10 @@ struct COMPONENT_EXPORT(DEVICE_FIDO) CtapGetAssertionRequest {
   // in getAssertion requests.
   bool large_blob_extension_read = false;
   std::optional<LargeBlob> large_blob_extension_write;
+
+#if BUILDFLAG(ARKWEB_FIDO)
+  std::optional<CtapGetAssertionRequestExtra> extra;
+#endif // BUILDFLAG(ARKWEB_FIDO)
   std::optional<std::string> cross_device_fallback_url;
 };
 

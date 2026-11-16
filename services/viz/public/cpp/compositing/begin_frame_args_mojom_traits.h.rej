@@ -24,21 +24,3 @@ diff a/services/viz/public/cpp/compositing/begin_frame_args_mojom_traits.h b/ser
  template <>
  struct StructTraits<viz::mojom::BeginFrameAckDataView, viz::BeginFrameAck> {
    static uint64_t sequence_number(const viz::BeginFrameAck& ack) {
-@@ -101,10 +113,17 @@ struct StructTraits<viz::mojom::BeginFrameAckDataView, viz::BeginFrameAck> {
- 
-   static bool has_damage(const viz::BeginFrameAck& ack) {
-     return ack.has_damage;
-   }
- 
-+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+  static std::optional<base::TimeDelta> preferred_frame_interval(
-+      const viz::BeginFrameAck& ack) {
-+    return ack.preferred_frame_interval;
-+  }
-+#endif
-+
-   static bool Read(viz::mojom::BeginFrameAckDataView data,
-                    viz::BeginFrameAck* out);
- };
- 
- }  // namespace mojo

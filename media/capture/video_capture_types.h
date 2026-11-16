@@ -388,6 +388,12 @@ struct CAPTURE_EXPORT VideoCaptureParams {
   // streamed out of the device. Used for capture prevention, e.g. for protected
   // content or by enterprise policy.
   bool is_secure = false;
+
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+  bool is_picker_show = false;
+
+  int nweb_id = 0;
+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
 };
 
 CAPTURE_EXPORT std::ostream& operator<<(

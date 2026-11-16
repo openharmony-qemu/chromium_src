@@ -41,26 +41,6 @@ diff a/media/audio/audio_manager_base.cc b/media/audio/audio_manager_base.cc	(re
    }
    LogMakeAudioOutputStreamResult(
        stream ? MakeAudioStreamResult::kNoError
-@@ -303,10 +316,19 @@ AudioInputStream* AudioManagerBase::MakeAudioInputStream(
-   if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-           switches::kDisableAudioInput)) {
-     params.set_format(AudioParameters::AUDIO_FAKE);
-   }
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+      if (input_params.render_process_id() != params.render_process_id()) {
-+        params.set_render_process_id(input_params.render_process_id());
-+      }
-+      if (input_params.render_frame_id() != params.render_frame_id()) {
-+        params.set_render_frame_id(input_params.render_frame_id());
-+      }
-+#endif // defined(OHOS_MEDIA_POLICY)
-+
-   SendLogMessage(log_callback, "%s({device_id=%s}, {params=[%s]})", __func__,
-                  device_id.c_str(), params.AsHumanReadableString().c_str());
- 
-   if (!params.IsValid() || (params.channels() > kMaxInputChannels) ||
-       device_id.empty()) {
 @@ -694,6 +739,14 @@ AudioDebugRecordingManager* AudioManagerBase::GetAudioDebugRecordingManager() {
  void AudioManagerBase::SetAecDumpRecordingManager(
      base::WeakPtr<AecdumpRecordingManager>) {

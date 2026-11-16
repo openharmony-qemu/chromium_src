@@ -14,18 +14,3 @@ diff a/device/fido/ctap_get_assertion_request.h b/device/fido/ctap_get_assertion
  }
  
  namespace device {
-@@ -156,10 +160,14 @@ struct COMPONENT_EXPORT(DEVICE_FIDO) CtapGetAssertionRequest {
-   // These fields indicate that a large-blob operation should be performed
-   // using the largeBlob extension that includes largeBlob data directly
-   // in getAssertion requests.
-   bool large_blob_extension_read = false;
-   std::optional<LargeBlob> large_blob_extension_write;
-+
-+#if BUILDFLAG(ARKWEB_FIDO)
-+  std::optional<CtapGetAssertionRequestExtra> extra;
-+#endif // BUILDFLAG(ARKWEB_FIDO)
- };
- 
- struct CtapGetNextAssertionRequest {};
- 
- // Serializes GetAssertion request parameter into CBOR encoded map with

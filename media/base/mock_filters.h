@@ -582,6 +582,20 @@ class MockRenderer : public Renderer {
   MOCK_METHOD2(OnSelectedAudioTracksChanged,
                void(std::vector<raw_ptr<DemuxerStream>>, base::OnceClosure));
   RendererType GetRendererType() override { return renderer_type_; }
+#if BUILDFLAG(ARKWEB_PIP)
+  MOCK_METHOD1(PipEnable, void(bool));
+#endif
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  MOCK_METHOD1(SetPreciseSeekTarget, void(int64_t target_timestamp));
+#endif // ARKWEB_VIDEO_ASSISTANT
+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
+  MOCK_METHOD0(RecycleDmaBuffer, void());
+  MOCK_METHOD0(ResumeDmaBuffer, void());
+#endif  // ARKWEB_MEDIA_DMABUF
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  MOCK_METHOD(void, SetMediaPlayerState, (bool, int), (override));
+  MOCK_METHOD(void, SetPlaybackRateWithReason, (double, ActionReason), (override));
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 
   base::WeakPtr<MockRenderer> AsWeakPtr() {
     return weak_ptr_factory_.GetWeakPtr();

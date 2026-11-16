@@ -312,7 +312,9 @@ class MEDIA_EXPORT DecoderBuffer
 
   // Note: When adding new members, you might need to modify
   // `CopyMetadataClearBufferFrom` and `MatchesMetadataForTesting` as well.
-
+#if BUILDFLAG(IS_ARKWEB)
+  size_t size_;
+#endif
   // Presentation time of the frame.
   base::TimeDelta timestamp_;
 

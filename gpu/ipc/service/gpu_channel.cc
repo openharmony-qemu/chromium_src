@@ -731,12 +731,17 @@ GpuChannel::GpuChannel(
           std::move(io_task_runner))) {
   DCHECK(gpu_channel_manager_);
   DCHECK(client_id_);
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  heif_decoder_ = std::make_unique<HeifDecoderService>();
+#endif
 }
 
 GpuChannel::~GpuChannel() {
   // Clear stubs first because of dependencies.
   stubs_.clear();
-
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  heif_decoder_.reset();
+#endif
 #if BUILDFLAG(IS_WIN)
   // Release any references to this channel held by DCOMPTexture.
   for (auto& dcomp_texture : dcomp_textures_) {

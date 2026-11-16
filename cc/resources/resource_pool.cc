@@ -741,7 +741,13 @@ void ResourcePool::EvictResourcesNotUsedSince(base::TimeTicks time_limit) {
     // delays in freeing expired resources.
     if (unused_resources_.back()->last_usage() > time_limit)
       return;
-
+#if BUILDFLAG(IS_ARKWEB_EXT)
+    if (delete_unused_resources_delay_enabled_ &&
+        unused_resources_.size() <= kUnusedResourcesToKeep &&
+        unused_resources_.back()->last_usage() + kDefaultMaxExpirationDelay > time_limit) {
+      return;
+    }
+#endif
     PoolResource* resource = unused_resources_.back().get();
     DecrementSizeCount(unused_resources_by_size_, resource->size());
     DCHECK_GE(unused_memory_usage_bytes_, resource->memory_usage());

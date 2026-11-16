@@ -191,6 +191,9 @@ void AsyncLayerTreeFrameSink::SubmitCompositorFrame(
   DCHECK(frame.metadata.begin_frame_ack.has_damage);
   DCHECK(frame.metadata.begin_frame_ack.frame_id.IsSequenceValid());
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  async_layer_tree_frame_sink_utils_->SubmitCompositorFrameDfxDumpTrace(frame.metadata.begin_frame_ack.trace_id);
+#endif
   if (auto_needs_begin_frame_ && !needs_begin_frames_ &&
       !manual_begin_frame_) {
     UpdateNeedsBeginFramesInternal(/*needs_begin_frames=*/true);

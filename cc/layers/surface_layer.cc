@@ -14,8 +14,11 @@
 #include "cc/trees/layer_tree_host.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
-namespace cc {
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || BUILDFLAG(ARKWEB_VIDEO_ASSISTANT) || BUILDFLAG(ARKWEB_SAME_LAYER)
+#include "arkweb/chromium_ext/cc/layer/surface_layer_for_include.cc"
+#endif
 
+namespace cc {
 scoped_refptr<SurfaceLayer> SurfaceLayer::Create() {
   return base::WrapRefCounted(new SurfaceLayer());
 }

@@ -141,9 +141,18 @@ class ScopedAllowBlockingForProfile;
 class ProfileLoadTracker;
 class ScopedAllowBlockingForMediaFoundation;
 #endif
+#if BUILDFLAG(ARKWEB_COOKIE)
+class CefCookieManagerImplExt;
+#endif // BUILDFLAG(ARKWEB_COOKIE)
 class StartupTabProviderImpl;
 class WebEngineBrowserMainParts;
 struct StartupProfilePathInfo;
+#if BUILDFLAG(ARKWEB_MSGPORT)
+class ArkWebBrowserHostExtImpl;
+#endif
+#if BUILDFLAG(ARKWEB_API_INIT_WEB_ENGINE)
+class ScopedAllowBlockingForNwebInit;
+#endif
 
 namespace base {
 class Environment;

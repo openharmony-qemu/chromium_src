@@ -70,20 +70,6 @@ diff a/cc/mojo_embedder/async_layer_tree_frame_sink.cc b/cc/mojo_embedder/async_
  }
  
  void AsyncLayerTreeFrameSink::SetLocalSurfaceId(
-@@ -197,10 +223,13 @@ void AsyncLayerTreeFrameSink::SubmitCompositorFrame(
-   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
-   DCHECK(compositor_frame_sink_ptr_);
-   DCHECK(frame.metadata.begin_frame_ack.has_damage);
-   DCHECK(frame.metadata.begin_frame_ack.frame_id.IsSequenceValid());
- 
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  async_layer_tree_frame_sink_utils_->SubmitCompositorFrameDfxDumpTrace(frame.metadata.begin_frame_ack.trace_id);
-+#endif
-   // TODO(crbug.com/411268742): there're test failures if we update
-   // needs_begin_frames_ when
-   // num_did_not_produce_frame_before_internal_begin_frame_source_ is set.
-   if (auto_needs_begin_frame_ && !needs_begin_frames_ &&
-       !num_did_not_produce_frame_before_internal_begin_frame_source_ &&
 @@ -596,7 +649,28 @@ void AsyncLayerTreeFrameSink::SetTimeSourceOfInternalBeginFrameForTesting(
    internal_begin_frame_source_ =
        std::make_unique<viz::DelayBasedBeginFrameSource>(

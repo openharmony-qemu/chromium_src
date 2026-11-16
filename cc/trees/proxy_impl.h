@@ -133,6 +133,16 @@ class CC_EXPORT ProxyImpl : public LayerTreeHostImplDelegate,
       const {
     return smoothness_priority_expiration_notifier_;
   }
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  void OnLayerRectUpdate(int id, const gfx::Rect& rect) override;
+
+  void OnLayerRectVisibilityChange(int id, bool visibility) override;
+#endif
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  void OnLayerBoundsUpdate(int id, const gfx::Rect& bounds) override;
+#endif // ARKWEB_VIDEO_ASSISTANT
+
   void SetPauseRenderingUntilVisibilityChangeTimerForTesting(
       std::unique_ptr<base::OneShotTimer> timer) {
     pause_rendering_until_visibility_change_timer_ = std::move(timer);

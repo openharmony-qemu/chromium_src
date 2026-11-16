@@ -32,6 +32,9 @@ class CC_EXPORT BrowserControlsOffsetManagerClient {
       BeginMainFrameReason reason = BeginMainFrameReason::kOther) = 0;
   virtual base::TimeDelta CurrentFrameInterval() const = 0;
   virtual float DeviceScaleFactor() const = 0;
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS) && BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SLIDE)
+  virtual void SetupScrollBy() = 0;
+#endif
 
  protected:
   virtual ~BrowserControlsOffsetManagerClient() {}

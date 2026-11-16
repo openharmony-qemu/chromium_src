@@ -95,6 +95,13 @@ ClientSocketPool* ClientSocketPoolManagerImpl::GetSocketPool(
         pool_type_ == HttpNetworkSession::SocketPoolType::kWebSocket,
         &common_connect_job_params_, cleanup_on_ip_address_change_);
   }
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  new_pool->utils->SetConnectTimeout(timeout_override_);
+#endif
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  new_pool->utils->SetConnectJobWithSecureDnsOnlyTimeout(
+      connect_job_with_secure_dns_timeout_);
+#endif
 
   std::pair<SocketPoolMap::iterator, bool> ret =
       socket_pools_.emplace(proxy_chain, std::move(new_pool));

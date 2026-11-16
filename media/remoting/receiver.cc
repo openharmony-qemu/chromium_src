@@ -177,6 +177,10 @@ void Receiver::ShouldInitializeRenderer() {
   DCHECK(renderer_);
   DCHECK(demuxer_);
   renderer_->Initialize(demuxer_, this,
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+                        RequestSurfaceCB(),
+                        VideoDecoderChangedCB(),
+#endif // ARKWEB_VIDEO_ASSISTANT
                         base::BindOnce(&Receiver::OnRendererInitialized,
                                        weak_factory_.GetWeakPtr()));
 }

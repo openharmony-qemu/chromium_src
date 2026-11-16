@@ -71,22 +71,6 @@ diff a/net/socket/transport_connect_job.cc b/net/socket/transport_connect_job.cc
  }
  
  TransportConnectJob::EndpointResultOverride::EndpointResultOverride(
-@@ -254,10 +287,15 @@ int TransportConnectJob::DoResolveHost() {
-   next_state_ = STATE_RESOLVE_HOST_COMPLETE;
- 
-   HostResolver::ResolveHostParameters parameters;
-   parameters.initial_priority = priority();
-   parameters.secure_dns_policy = params_->secure_dns_policy();
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  if (host_resolver()->CanUseSecureDnsFallback()) {
-+    parameters.only_use_secure_fallback = params_->secure_dns_only();
-+  }
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-   if (std::holds_alternative<url::SchemeHostPort>(params_->destination())) {
-     request_ = host_resolver()->CreateRequest(
-         std::get<url::SchemeHostPort>(params_->destination()),
-         params_->network_anonymization_key(), net_log(), parameters);
-   } else {
 @@ -367,37 +416,60 @@ int TransportConnectJob::DoResolveHostCallbackComplete() {
  }
  
@@ -148,32 +132,3 @@ diff a/net/socket/transport_connect_job.cc b/net/socket/transport_connect_job.cc
        return HandleSubJobComplete(result, ipv6_job_.get());
      if (ipv4_job_) {
        // This use of base::Unretained is safe because |fallback_timer_| is
-@@ -405,18 +477,28 @@ int TransportConnectJob::DoTransportConnect() {
-       fallback_timer_.Start(
-           FROM_HERE, kIPv6FallbackTime,
-           base::BindOnce(&TransportConnectJob::StartIPv4JobAsync,
-                          base::Unretained(this)));
-     }
-+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
-+    // websocket和老版本保持一致
-+    AsArkWebTransportConnectJobExt()->WillDoMultiConnect();
-+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
-     return ERR_IO_PENDING;
-   }
- 
-   DCHECK(!ipv6_job_);
-   DCHECK(ipv4_job_);
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  ipv4_job_->SetFromPreload(IsFromPreload());
-+#endif
-   int result = ipv4_job_->Start();
-   if (result != ERR_IO_PENDING)
-     return HandleSubJobComplete(result, ipv4_job_.get());
-+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
-+  AsArkWebTransportConnectJobExt()->WillDoMultiConnect();
-+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
-   return ERR_IO_PENDING;
- }
- 
- int TransportConnectJob::DoTransportConnectComplete(int result) {
-   // Make sure nothing else calls back into this object.

@@ -112,35 +112,6 @@ diff a/net/socket/transport_client_socket_pool.cc b/net/socket/transport_client_
  void TransportClientSocketPool::OnSSLConfigChanged(
      SSLClientContext::SSLConfigChangeType change_type) {
    const char* message = nullptr;
-@@ -1008,11 +1056,28 @@ TransportClientSocketPool::Group* TransportClientSocketPool::GetOrCreateGroup(
-   return group;
- }
- 
- void TransportClientSocketPool::RemoveGroup(const GroupId& group_id) {
-   auto it = group_map_.find(group_id);
-+
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+          switches::kEnableNwebExHttpDnsFallback)) {
-+    if (it == group_map_.end()) {
-+      LOG(ERROR) << "the group of this group_id is empty";
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+      LOG_FEEDBACK(ERROR) << "the group of this group_id is empty";
-+#endif
-+
-+      return;
-+    }
-+  } else {
-+  CHECK(it != group_map_.end());
-+  }
-+#else
-   CHECK(it != group_map_.end());
-+#endif
- 
-   RemoveGroup(it);
- }
- 
- TransportClientSocketPool::GroupMap::iterator
 @@ -1402,16 +1472,28 @@ void TransportClientSocketPool::OnConnectJobComplete(Group* group,
    // The case where there's no request is handled above.
    DCHECK(request);

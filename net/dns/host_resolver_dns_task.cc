@@ -391,6 +391,11 @@ DnsQueryTypeSet HostResolverDnsTask::MaybeDisableAdditionalQueries(
         !client_->CanQueryAdditionalTypesViaInsecureDns(ech_mode_)) {
       https_disabled_ = true;
       types.Remove(DnsQueryType::HTTPS);
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+    } else if (resolve_context_->IsHttpsDnsFallbackEnabled() &&
+               !client_->CanQueryAdditionalTypesViaInsecureDns()) {
+      types.Remove(DnsQueryType::HTTPS);
+#endif
     } else {
       DCHECK(!httpssvc_metrics_);
       httpssvc_metrics_.emplace(secure());

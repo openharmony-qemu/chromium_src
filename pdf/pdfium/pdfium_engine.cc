@@ -16,6 +16,7 @@
 #include <string>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/auto_reset.h"
 #include "base/check_op.h"
 #include "base/compiler_specific.h"
@@ -139,6 +140,13 @@
 
 #if BUILDFLAG(IS_WIN)
 #include "pdf/pdfium/pdfium_font_win.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_PDF)
+#include "base/logging.h"
+#include "arkweb/chromium_ext/pdf/pdfium/pdfium_engine_for_include.cc"
+#include "third_party/ohos_ndk/includes/ohos_adapter/ohos_adapter_helper.h"
+#include "base/trace_event/trace_event.h"
 #endif
 
 using printing::ConvertUnit;
@@ -467,7 +475,18 @@ constexpr base::TimeDelta kMaxProgressivePaintTime = base::Milliseconds(300);
 // process.
 constexpr base::TimeDelta kMaxInitialProgressivePaintTime =
     base::Milliseconds(250);
-
+#if BUILDFLAG(ARKWEB_PDF)
+constexpr char PDF_LONG_PRESS_EVENT[] = "PDF_LONG_PRESS_EVENT";
+constexpr char LONG_PRESSED[] = "LONG_PRESSED";
+constexpr char PDF_ENCRYPTED_DOCUMENT[] = "PDF_ENCRYPTED_DOCUMENT";
+constexpr char DOCUMENT_ENCRYPTED[] = "DOCUMENT_ENCRYPTED";
+constexpr char PDF_FIRST_PAINT_TIME[] = "PDF_FIRST_PAINT_TIME";
+constexpr char FIRST_PAINT_TIME[] = "FIRST_PAINT_TIME";
+constexpr char PDF_PAINT_VISIBLE_PAGES_TAME[] = "PDF_PAINT_VISIBLE_PAGES_TAME";
+constexpr char PAINT_VISIBLE_PAGES_TAME[] = "PAINT_VISIBLE_PAGES_TAME";
+// Frame rate is considered below 30fps if rendering time exceeds this threshold.
+constexpr int64_t RENDER_TIME_30FPS_THRESHOLD = 33333;
+#endif
 FontMappingMode g_font_mapping_mode = FontMappingMode::kNoMapping;
 
 FPDF_TEXT_DIRECTION ToPDFiumTextDirection(base::i18n::TextDirection direction) {

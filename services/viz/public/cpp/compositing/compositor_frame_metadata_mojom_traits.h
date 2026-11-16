@@ -28,6 +28,7 @@
 #include "ui/gfx/mojom/delegated_ink_metadata_mojom_traits.h"
 #include "ui/gfx/mojom/display_color_spaces_mojom_traits.h"
 #include "ui/gfx/mojom/overlay_transform_mojom_traits.h"
+#include "arkweb/build/features/features.h"
 
 namespace mojo {
 

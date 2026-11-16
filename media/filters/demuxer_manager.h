@@ -174,6 +174,9 @@ class MEDIA_EXPORT DemuxerManager {
   void OnChunkDemuxerOpened();
   void OnProgress();
   void RestartClientForHLS();
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  void RestartClientForPrimitive();
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
   void FreeResourcesAfterMediaThreadWait(base::OnceClosure cb);
 
   void DemuxerRequestsSeek(base::TimeDelta time);

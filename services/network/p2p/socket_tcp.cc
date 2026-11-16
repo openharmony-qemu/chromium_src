@@ -29,6 +29,7 @@
 #include "services/network/public/cpp/p2p_param_traits.h"
 #include "third_party/webrtc/rtc_base/time_utils.h"
 #include "url/gurl.h"
+#include "arkweb/build/features/features.h"
 
 namespace network {
 namespace {

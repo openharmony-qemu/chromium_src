@@ -27,18 +27,3 @@ diff a/media/base/decoder.cc b/media/base/decoder.cc	(rejected hunks)
  
  std::string GetDecoderName(AudioDecoderType type) {
    switch (type) {
-@@ -79,10 +83,14 @@ std::string GetDecoderName(AudioDecoderType type) {
-       return "Testing or Mock Audio decoder";
-     case AudioDecoderType::kAudioToolbox:
-       return "AudioToolboxAudioDecoder";
-     case AudioDecoderType::kMediaFoundation:
-       return "MediaFoundationAudioDecoder";
-+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
-+    case AudioDecoderType::kOhos:
-+      return "OHOSAudioDecoder";
-+#endif
-     case AudioDecoderType::kSymphonia:
-       return "SymphoniaAudioDecoder";
-   }
- }
- 

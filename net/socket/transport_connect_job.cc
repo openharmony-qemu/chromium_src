@@ -304,6 +304,11 @@ int TransportConnectJob::DoResolveHost() {
   HostResolver::ResolveHostParameters parameters;
   parameters.initial_priority = priority();
   parameters.secure_dns_policy = params_->secure_dns_policy();
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  if (host_resolver()->CanUseSecureDnsFallback()) {
+    parameters.only_use_secure_fallback = params_->secure_dns_only();
+  }
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
   if (std::holds_alternative<url::SchemeHostPort>(params_->destination())) {
     request_ = host_resolver()->CreateRequest(
         std::get<url::SchemeHostPort>(params_->destination()),
@@ -452,14 +457,24 @@ int TransportConnectJob::DoTransportConnect() {
           base::BindOnce(&TransportConnectJob::StartIPv4JobAsync,
                          base::Unretained(this)));
     }
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+    // websocket和老版本保持一致
+    AsArkWebTransportConnectJobExt()->WillDoMultiConnect();
+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
     return ERR_IO_PENDING;
   }
 
   DCHECK(!ipv6_job_);
   DCHECK(ipv4_job_);
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  ipv4_job_->SetFromPreload(IsFromPreload());
+#endif
   int result = ipv4_job_->Start();
   if (result != ERR_IO_PENDING)
     return HandleSubJobComplete(result, ipv4_job_.get());
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+  AsArkWebTransportConnectJobExt()->WillDoMultiConnect();
+#endif  // BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
   return ERR_IO_PENDING;
 }
 

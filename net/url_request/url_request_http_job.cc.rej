@@ -92,20 +92,3 @@ diff a/net/url_request/url_request_http_job.cc b/net/url_request/url_request_htt
    CookieStore* cookie_store = request()->context()->cookie_store();
    const CookieAccessDelegate* delegate =
        cookie_store ? cookie_store->cookie_access_delegate() : nullptr;
-@@ -1912,11 +2233,16 @@ void URLRequestHttpJob::RecordTimer() {
-                                   to_start);
-   }
- }
- 
- void URLRequestHttpJob::ResetTimer() {
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  // Allowing ResetTimer to be reset repeatedly when HTTPDNS retry occurs.
-+  if (state_ == RetryState::INIT && !request_creation_time_.is_null()) {
-+#else
-   if (!request_creation_time_.is_null()) {
-+#endif
-     NOTREACHED() << "The timer was reset before it was recorded.";
-   }
-   request_creation_time_ = base::Time::Now();
- }
- 

@@ -1,16 +1,4 @@
 diff a/services/audio/output_controller.cc b/services/audio/output_controller.cc	(rejected hunks)
-@@ -26,10 +26,11 @@
- #include "build/build_config.h"
- #include "media/base/audio_timestamp_helper.h"
- #include "media/base/media_switches.h"
- #include "media/media_buildflags.h"
- #include "services/audio/device_listener_output_stream.h"
-+#include "base/hash/hash.h"
- 
- namespace audio {
- 
- namespace {
- 
 @@ -499,13 +500,19 @@ int OutputController::OnMoreData(base::TimeDelta delay,
  void OutputController::SendLogMessage(const char* format, ...) {
    if (!handler_)

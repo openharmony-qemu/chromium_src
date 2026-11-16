@@ -169,6 +169,10 @@ void VideoRendererImpl::Initialize(
     DemuxerStream* stream,
     CdmContext* cdm_context,
     RendererClient* client,
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+    RequestSurfaceCB request_surface_cb,
+    VideoDecoderChangedCB decoder_changed_cb,
+#endif // ARKWEB_VIDEO_ASSISTANT
     const TimeSource::WallClockTimeCB& wall_clock_time_cb,
     PipelineStatusCallback init_cb) {
   DCHECK(task_runner_->RunsTasksInCurrentSequence());

@@ -11,20 +11,6 @@ diff a/services/network/public/cpp/url_request_mojom_traits.cc b/services/networ
  #include "base/notreached.h"
  #include "base/time/time.h"
  #include "mojo/public/cpp/base/file_mojom_traits.h"
-@@ -179,10 +186,13 @@ bool StructTraits<
-   out->load_flags = data.load_flags();
-   out->resource_type = data.resource_type();
-   out->priority_incremental = data.priority_incremental();
-   out->originated_from_service_worker = data.originated_from_service_worker();
-   out->skip_service_worker = data.skip_service_worker();
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+  out->corb_detachable = data.corb_detachable();
-+#endif
-   out->destination = data.destination();
-   out->keepalive = data.keepalive();
-   out->browsing_topics = data.browsing_topics();
-   out->ad_auction_headers = data.ad_auction_headers();
-   out->shared_storage_writable_eligible =
 @@ -201,16 +211,37 @@ bool StructTraits<
    out->is_favicon = data.is_favicon();
    out->original_destination = data.original_destination();

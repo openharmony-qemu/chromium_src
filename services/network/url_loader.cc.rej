@@ -181,39 +181,6 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
        auth_info, url_request->response_headers(),
        auth_challenge_responder_receiver_.BindNewPipeAndPassRemote());
  
-@@ -1110,10 +1211,14 @@ void URLLoader::OnSSLCertificateError(net::URLRequest* request,
-     OnSSLCertificateErrorResponse(ssl_info, net_error);
-     return;
-   }
-   url_loader_network_observer_->OnSSLCertificateError(
-       url_request_->url(), net_error, ssl_info, fatal,
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+      request->original_url(),
-+      request->referrer(),
-+#endif
-       base::BindOnce(&URLLoader::OnSSLCertificateErrorResponse,
-                      weak_ptr_factory_.GetWeakPtr(), ssl_info));
- }
- 
- void URLLoader::ProcessInboundSharedStorageInterceptorOnResponseStarted() {
-@@ -1125,10 +1230,17 @@ void URLLoader::ProcessInboundSharedStorageInterceptorOnResponseStarted() {
-   }
- }
- 
- void URLLoader::OnResponseStarted(net::URLRequest* url_request, int net_error) {
-   DCHECK(url_request == url_request_.get());
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  if (url_loader_utils_->prpp_loader_.get() && (net_error == ohos_prp_preload::PRPP_ERROR) &&
-+      !has_received_response_) {
-+    url_loader_utils_->CleanupAndRollback();
-+    return;
-+  }
-+#endif
-   has_received_response_ = true;
- 
-   if (keepalive_) {
-     base::UmaHistogramEnumeration(
-         "FetchKeepAlive.Requests2.Network",
 @@ -1166,10 +1278,13 @@ void URLLoader::OnResponseStarted(net::URLRequest* url_request, int net_error) {
                         weak_ptr_factory_.GetWeakPtr()));
      // |this| may have been deleted.

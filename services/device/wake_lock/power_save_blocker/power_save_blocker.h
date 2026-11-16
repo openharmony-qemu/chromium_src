@@ -56,10 +56,17 @@ class PowerSaveBlocker {
   void InitWithoutContext();
 #endif
 
+#if BUILDFLAG(ARKWEB_SCREEN_LOCK)
+  void InitDisplaySleepBlocker(const int32_t id);
+#endif
+
  private:
   class Delegate;
 
   base::SequenceBound<Delegate> delegate_;
+#if BUILDFLAG(ARKWEB_SCREEN_LOCK)
+  int32_t id_;
+#endif //BUILDFLAG(ARKWEB_SCREEN_LOCK)
 };
 
 }  // namespace device

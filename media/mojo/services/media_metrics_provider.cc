@@ -31,6 +31,10 @@
 #include "media/mojo/services/playback_events_recorder.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+#include "arkweb/ohos_nweb/src/sysevent/event_reporter.h"
+#endif
+
 namespace media {
 
 namespace {

@@ -25,6 +25,9 @@
 #include "media/base/video_decoder.h"
 #include "media/base/video_frame.h"
 #include "media/filters/decrypting_demuxer_stream.h"
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/media/filters/decoder_stream_for_include.cc"
+#endif
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 
 namespace media {
@@ -139,8 +142,14 @@ DecoderStream<StreamType>::~DecoderStream() {
   DCHECK(task_runner_->RunsTasksInCurrentSequence());
 
   if (init_cb_) {
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+    task_runner_->PostTask(FROM_HERE,
+                           base::BindOnce(std::move(init_cb_),
+                                          false, false, "No Decoder"));
+#else
     task_runner_->PostTask(FROM_HERE,
                            base::BindOnce(std::move(init_cb_), false));
+#endif // ARKWEB_VIDEO_ASSISTANT
   }
   if (read_cb_) {
     read_cb_ = base::BindPostTaskToCurrentDefault(std::move(read_cb_));

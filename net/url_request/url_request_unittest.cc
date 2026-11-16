@@ -50,6 +50,15 @@
 #include "build/build_config.h"
 #include "build/buildflag.h"
 #include "crypto/hash.h"
+#include "net/http/http_transaction.h"
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#define private public
+#include "net/url_request/url_request.h"
+#include "net/url_request/url_request_context.h"
+#undef private
+#else
+#include "net/url_request/url_request.h"
+#endif
 #include "net/base/chunked_upload_data_stream.h"
 #include "net/base/cronet_buildflags.h"
 #include "net/base/elements_upload_data_stream.h"

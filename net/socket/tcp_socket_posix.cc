@@ -46,6 +46,11 @@
 #include "net/socket/socket_tag.h"
 #include "net/traffic_annotation/network_traffic_annotation.h"
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_CWND)
+#include "third_party/ohos_ndk/includes/ohos_adapter/ohos_adapter_helper.h"
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 #include "net/android/network_library.h"
 #endif  // BUILDFLAG(IS_ANDROID)

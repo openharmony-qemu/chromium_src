@@ -14,18 +14,3 @@ diff a/media/remoting/receiver.cc b/media/remoting/receiver.cc	(rejected hunks)
    init_cb_ = std::move(init_cb);
    ShouldInitializeRenderer();
  }
-@@ -163,10 +167,14 @@ void Receiver::ShouldInitializeRenderer() {
- 
-   DCHECK(main_task_runner_->RunsTasksInCurrentSequence());
-   DCHECK(renderer_);
-   DCHECK(demuxer_);
-   renderer_->Initialize(demuxer_, this,
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+                        RequestSurfaceCB(),
-+                        VideoDecoderChangedCB(),
-+#endif // ARKWEB_VIDEO_ASSISTANT
-                         base::BindOnce(&Receiver::OnRendererInitialized,
-                                        weak_factory_.GetWeakPtr()));
- }
- 
- void Receiver::OnRendererInitialized(PipelineStatus status) {

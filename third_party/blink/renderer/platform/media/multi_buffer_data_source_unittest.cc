@@ -2310,4 +2310,8 @@ TEST_F(MultiBufferDataSourceTest, Http_RedirectToCachedUrlWithStopPreloading) {
   Stop();
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/media/multi_buffer_data_source_for_include_unittest.cc"
+#endif  // ARKWEB_TEST
+
 }  // namespace blink

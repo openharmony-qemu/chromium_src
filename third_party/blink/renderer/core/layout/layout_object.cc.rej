@@ -13,34 +13,3 @@ diff a/third_party/blink/renderer/core/layout/layout_object.cc b/third_party/bli
  #endif
  };
  
-@@ -5243,10 +5252,30 @@ void LayoutObject::InvalidateSubtreePositionTry(bool mark_style_dirty) {
-        child = child->NextSibling()) {
-     child->InvalidateSubtreePositionTry(mark_style_dirty);
-   }
- }
- 
-+#if BUILDFLAG(ARKWEB_MENU)
-+bool LayoutObject::VisibleToHitTestRequest(
-+    const HitTestRequest& request) const {
-+  return imp_utils_->ArkWebVisibleToHitTestRequest(request);
-+}
-+
-+void LayoutObject::SetPositionMode(bool mode) {
-+  if (!imp_utils_) {
-+    return;
-+  }
-+  imp_utils_->get_position_mode_ = mode;
-+}
-+
-+bool LayoutObject::IsGetPostionForSelection() const {
-+  if (!imp_utils_) {
-+    return false;
-+  }
-+  return imp_utils_->get_position_mode_;
-+}
-+#endif
- }  // namespace blink
- 
- #if DCHECK_IS_ON()
- 
- void ShowTree(const blink::LayoutObject* object) {

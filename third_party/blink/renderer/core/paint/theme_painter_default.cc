@@ -685,6 +685,9 @@ bool ThemePainterDefault::PaintSliderTrack(const Element& element,
   }
   WebThemeEngine::ExtraParams extra_params(slider);
   mojom::blink::ColorScheme color_scheme = style.UsedColorScheme();
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  color_scheme = GetColorScheme(style);
+#endif
 
   // This is used for `kPartSliderTrack`, which gets drawn adjacent to
   // `accent_color`. In order to guarantee contrast between `kPartSliderTrack`

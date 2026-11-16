@@ -367,6 +367,10 @@ void ResourceMultiBufferDataProvider::DidReceiveResponse(
   // This is vital for security!
   destination_url_data->set_is_cors_cross_origin(is_cors_cross_origin);
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  destination_url_data->SetMediaWebURLErrorCB(
+      url_data_->GetMediaWebURLErrorCB());
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
   // Only used for metrics.
   {
     WebString access_control =

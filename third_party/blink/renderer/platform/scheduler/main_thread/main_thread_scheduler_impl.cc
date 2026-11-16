@@ -3118,5 +3118,7 @@ void MainThreadSchedulerImpl::MaybeSetBusyLoop() {
   message_pump->SetBusyLoop(kBusyLoopTime.Get() * busy_loop_scale_factor);
 }
 
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/scheduler/main_thread/main_thread_scheduler_impl_for_include.cc"
+
 }  // namespace scheduler
 }  // namespace blink

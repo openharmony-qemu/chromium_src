@@ -198,7 +198,9 @@ class PLATFORM_EXPORT ImageDecoder {
       AlphaOption alpha_option,
       HighBitDepthDecodingOption high_bit_depth_decoding_option,
       ColorBehavior color_behavior,
+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
       cc::AuxImage aux_image,
+#endif
       size_t platform_max_decoded_bytes,
       const gfx::Size& desired_size = gfx::Size(),
       AnimationOption animation_option = AnimationOption::kUnspecified);

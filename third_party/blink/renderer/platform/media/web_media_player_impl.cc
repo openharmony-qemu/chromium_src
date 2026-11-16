@@ -1038,6 +1038,16 @@ void WebMediaPlayerImpl::DoLoad(LoadType load_type,
 
   auto* mb_data_source = data_source.get();
   demuxer_manager_->SetDataSource(std::move(data_source));
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  mb_data_source->SetMediaWebURLErrorCB(
+      blink::BindRepeating(&WebMediaPlayerImplExt::OnWebURLError, WebMediaPlayerImplExtWeakThis()));
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  mb_data_source->SetVLOParams(
+      client_->hbsMediaPreloadTime(), client_->hbsMediaMaxCacheTime(),
+      client_->hbsMediaMinCacheTime(), client_->hbsMediaBitrate(),
+      client_->hbsMediaMoovSize(), client_->videoId());
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
 
   mb_data_source->SetTaintedCallback(blink::BindRepeating(
       &WebMediaPlayerImpl::OnDataSourceTainted, weak_this_));
@@ -1115,7 +1125,11 @@ void WebMediaPlayerImpl::Pause(PauseReason pause_reason) {
     allow_background_video_playback_ = false;
   }
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  webMediaPlayerImplUtils_->PauseExt();
+#else
   pipeline_controller_->SetPlaybackRate(0.0);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 
   // For states <= kReadyStateHaveMetadata, we may not have a renderer yet.
   if (highest_ready_state_ > WebMediaPlayer::kReadyStateHaveMetadata)

@@ -2248,6 +2248,16 @@ RTCDataChannel* RTCPeerConnection::createDataChannel(
     return nullptr;
   }
 
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+  bool isAdvancedSecurityMode = OHOS::NWeb::NWebAdvancedSecurityHelper::Inst().
+        IsSecFeatureEnabled(OHOS::NWeb::NWebAdvancedSecurityHelper::Feature::ENABLE_RTCDATACHANNEL);
+  if (isAdvancedSecurityMode) {
+    exception_state.ThrowTypeError(
+        "RTCDataChannel can't be used on advancedSecurityMode!");
+    return nullptr;
+  }
+#endif
+
   webrtc::DataChannelInit init;
   init.ordered = data_channel_dict->ordered();
   ExecutionContext* context = ExecutionContext::From(script_state);

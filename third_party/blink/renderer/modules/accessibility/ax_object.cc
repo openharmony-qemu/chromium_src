@@ -173,6 +173,12 @@
 #include "third_party/blink/renderer/modules/accessibility/ax_debug_utils.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+#include "third_party/blink/renderer/core/editing/editor.h"
+#include "third_party/blink/renderer/core/events/input_event.h"
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/accessibility/ax_object_for_include.cc"
+#endif  // BUILDFLAG(ARKWEB_ACCESSIBILITY)
+
 namespace blink {
 
 using mojom::blink::FormControlType;
@@ -8090,6 +8096,12 @@ bool AXObject::OnNativeClickAction() {
   if (IsTextField()) {
     OnNativeFocusAction();
   }
+
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+  if (RoleValue() == ax::mojom::blink::Role::kVideo) {
+    OnNativeFocusAction();
+  }
+#endif
 
   Element* element = GetClosestElement();
 

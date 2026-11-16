@@ -1,18 +1,4 @@
 diff a/third_party/blink/renderer/core/paint/timing/image_paint_timing_detector.h b/third_party/blink/renderer/core/paint/timing/image_paint_timing_detector.h	(rejected hunks)
-@@ -18,10 +18,13 @@
- #include "third_party/blink/renderer/core/core_export.h"
- #include "third_party/blink/renderer/core/loader/resource/image_resource_content.h"
- #include "third_party/blink/renderer/core/paint/timing/media_record_id.h"
- #include "third_party/blink/renderer/core/paint/timing/paint_timing_callback_manager.h"
- #include "third_party/blink/renderer/core/paint/timing/paint_timing_record.h"
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
-+#include "third_party/blink/renderer/core/paint/timing/paint_timing_detector.h"
-+#endif
- #include "third_party/blink/renderer/core/timing/performance_entry.h"
- #include "third_party/blink/renderer/platform/allow_discouraged_type.h"
- #include "third_party/blink/renderer/platform/graphics/dom_node_id.h"
- #include "third_party/blink/renderer/platform/heap/collection_support/heap_deque.h"
- #include "third_party/blink/renderer/platform/heap/collection_support/heap_hash_set.h"
 @@ -53,15 +59,27 @@ static constexpr double kMinimumEntropyForLCP = 0.05;
  // Node, LayoutObject, etc.
  class CORE_EXPORT ImageRecordsManager {

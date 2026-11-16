@@ -29,6 +29,9 @@
  */
 
 #include "third_party/blink/renderer/platform/mediastream/media_stream_web_audio_source.h"
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/mediastream/media_stream_web_audio_source_for_include.cc"
+#endif // ARKWEB_MEDIA_CAPTURE
 
 #include <cstddef>
 #include <cstdint>

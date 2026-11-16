@@ -174,6 +174,29 @@ const FontPlatformData* FontCache::CreateFontPlatformDataForCharacter(
       MatchFamilyStyleCharacter(family_name, font_description.SkiaFontStyle(),
                                 locales.data(), locales.size(), c);
 
+#if BUILDFLAG(ARKWEB_CSS_FONT)
+  if (!typeface) {
+    return nullptr;
+  }
+  
+  FontVariantKey key = {typeface->uniqueID(), font_description.SkiaFontStyle().weight()};
+  sk_sp<SkTypeface> result;
+  {
+    base::AutoLock auto_lock(GetCacheLock());
+    TypefaceCache& typefaceCache = GetTypefaceCache();
+    auto it = typefaceCache.find(key);
+    if (it != typefaceCache.end()) {
+      result = it->value;
+    }
+  }
+  if (!result) {
+    result = ApplyWeightToVariableTypeface(typeface, font_description);
+    base::AutoLock auto_lock(GetCacheLock());
+    GetTypefaceCache().insert(key, result);
+  }
+  typeface = result;
+#endif
+
   return CreateFontPlatformDataForTypeface(std::move(typeface),
                                            font_description);
 }

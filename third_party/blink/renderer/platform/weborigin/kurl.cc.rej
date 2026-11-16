@@ -11,22 +11,6 @@ diff a/third_party/blink/renderer/platform/weborigin/kurl.cc b/third_party/blink
  #include "base/numerics/checked_math.h"
  #include "base/numerics/safe_conversions.h"
  #include "base/strings/string_view_util.h"
-@@ -166,11 +167,15 @@ String KURL::StrippedForUseAsHref() const {
- bool KURL::IsLocalFile() const {
-   // Including feed here might be a bad idea since drag and drop uses this check
-   // and including feed would allow feeds to potentially let someone's blog
-   // read the contents of the clipboard on a drag, even without a drop.
-   // Likewise with using the FrameLoader::shouldTreatURLAsLocal() function.
-+#if BUILDFLAG(ARKWEB_RECOURCE_SCHEME)
-+  return ProtocolIs(url::kFileScheme) || ProtocolIs(url::kResourcesScheme);
-+#else
-   return ProtocolIs(url::kFileScheme);
-+#endif
- }
- 
- bool ProtocolIsJavaScript(const String& url) {
-   return ProtocolIs(url, url::kJavaScriptScheme);
- }
 @@ -933,10 +952,20 @@ void KURL::Init(const KURL& base,
    }
  

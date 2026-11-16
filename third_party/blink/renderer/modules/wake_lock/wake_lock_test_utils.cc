@@ -261,6 +261,15 @@ void MockPermissionService::RequestPermission(
       nullptr));
 }
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+void MockPermissionService::RequestPermissionSync(
+    PermissionDescriptorPtr permission,
+    bool user_gesture,
+    RequestPermissionCallback callback) {
+  RequestPermission(std::move(permission), user_gesture, std::move(callback));
+}
+#endif  // ARKWEB_CLIPBOARD
+
 void MockPermissionService::RequestPermissions(
     Vector<PermissionDescriptorPtr> permissions,
     mojom::blink::PermissionService::RequestPermissionsCallback) {

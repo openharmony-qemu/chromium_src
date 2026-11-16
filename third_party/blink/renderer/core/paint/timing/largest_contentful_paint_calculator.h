@@ -180,6 +180,10 @@ class CORE_EXPORT LargestContentfulPaintCalculator final
 
   void Trace(Visitor* visitor) const;
 
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  void SetForBlankless();
+#endif
+
  private:
   bool UpdateMetricsIfLargestImagePaintChanged();
   bool UpdateMetricsIfLargestTextPaintChanged();

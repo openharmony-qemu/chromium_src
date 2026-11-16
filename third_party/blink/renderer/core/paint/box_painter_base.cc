@@ -307,6 +307,11 @@ void BoxPainterBase::PaintNormalBoxShadow(
       continue;
     }
 
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+    Color inverted_shadow_color =
+        NightModeInverter::GetInverter().InvertElementColor(
+            style, shadow_color, NightModeInverter::ElementRole::kBackground);
+#endif
     gfx::RectF fill_rect = border.Rect();
     fill_rect.Outset(shadow.Spread());
     if (fill_rect.IsEmpty()) {

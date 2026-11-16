@@ -317,4 +317,8 @@ TEST_F(UrlIndexTest, SecurityOriginIsolation) {
                                     UrlData::kNormal, opaque2));
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/media/url_index_ext_unittest.cc"
+#endif  // ARKWEB_TEST
+
 }  // namespace blink

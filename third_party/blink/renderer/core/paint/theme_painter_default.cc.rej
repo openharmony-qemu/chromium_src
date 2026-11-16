@@ -13,20 +13,6 @@ diff a/third_party/blink/renderer/core/paint/theme_painter_default.cc b/third_pa
  
    WebThemeEngineHelper::GetNativeThemeEngine()->Paint(
        paint_info.context.Canvas(), WebThemeEngine::kPartTextField,
-@@ -617,10 +649,13 @@ bool ThemePainterDefault::PaintSliderTrack(const Element& element,
-                        input_box->BorderTop().ToInt();
-     }
-   }
-   WebThemeEngine::ExtraParams extra_params(slider);
-   mojom::blink::ColorScheme color_scheme = style.UsedColorScheme();
-+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
-+  color_scheme = GetColorScheme(style);
-+#endif
- 
-   // This is used for `kPartSliderTrack`, which gets drawn adjacent to
-   // `accent_color`. In order to guarantee contrast between `kPartSliderTrack`
-   // and `accent_color`, we choose the `color_scheme` here based on the two
-   // possible color values for `kPartSliderTrack`.
 @@ -667,10 +702,13 @@ bool ThemePainterDefault::PaintSliderThumb(const Element& element,
    std::optional<SkColor> accent_color =
        GetAccentColor(*slider_element->HostInput()->EnsureComputedStyle(),

@@ -1,20 +1,4 @@
 diff a/third_party/blink/renderer/core/paint/box_painter_base.cc b/third_party/blink/renderer/core/paint/box_painter_base.cc	(rejected hunks)
-@@ -290,10 +294,15 @@ void BoxPainterBase::PaintNormalBoxShadow(
-                   context.GetDarkModeFilter()->InvertColorIfNeeded(
-                       resolved_shadow_color.toSkColor4f(),
-                       DarkModeFilter::ElementRole::kBackground))
-             : resolved_shadow_color;
- 
-+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
-+    Color inverted_shadow_color =
-+        NightModeInverter::GetInverter().InvertElementColor(
-+            style, shadow_color, NightModeInverter::ElementRole::kBackground);
-+#endif
-     gfx::RectF fill_rect = border.Rect();
-     fill_rect.Outset(shadow.Spread());
-     if (fill_rect.IsEmpty()) {
-       continue;
-     }
 @@ -326,11 +335,16 @@ void BoxPainterBase::PaintNormalBoxShadow(
      }
  

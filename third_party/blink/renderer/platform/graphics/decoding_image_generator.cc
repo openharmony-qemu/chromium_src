@@ -29,6 +29,7 @@
 #include <memory>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/heap_array.h"
 #include "skia/ext/skcolorspace_ext.h"
 #include "third_party/blink/public/platform/platform.h"

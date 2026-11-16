@@ -186,6 +186,14 @@ class CORE_EXPORT ScrollableArea : public GarbageCollectedMixin {
   void SnapAfterScrollbarScrolling(ScrollbarOrientation, cc::ScrollSourceType);
   virtual void UpdateFocusDataForSnapAreas() {}
 
+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_AREA)
+  virtual double GetScrollbarAvoidAreaTop() const { return 0.0f; }
+  virtual double GetScrollbarAvoidAreaBottom() const { return 0.0f; }
+#endif // ARKWEB_SCROLLBAR_AVOID_AREA
+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_CORNER)
+  virtual bool HasScrollbarAvoidCorner() const { return false; }
+#endif  // ARKWEB_SCROLLBAR_AVOID_CORNER
+
   // SnapAtCurrentPosition(), SnapForEndPosition(), SnapForDirection(), and
   // SnapForDisplacement() return true if snapping was performed, and false
   // otherwise. Note that this does not necessarily mean that any scrolling was
@@ -635,6 +643,11 @@ class CORE_EXPORT ScrollableArea : public GarbageCollectedMixin {
   TextOverflowPostLayoutSnapshot* GetTextOverflowPostLayoutSnapshot() const {
     return text_overflow_snapshot_.Get();
   }
+
+#if BUILDFLAG(IS_ARKWEB)
+  friend class ScrollableAreaUtils;
+  ScrollableAreaUtils* GetUtils() { return scrollable_area_utils_.Get(); }
+#endif
 
  protected:
   virtual bool SetScrollOffsetInternal(

@@ -73,6 +73,10 @@
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
 
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+#include "ohos_nweb/src/nweb_advanced_security.h"
+#endif
+
 namespace blink {
 
 BASE_FEATURE(kEnumerateDevicesRequestAudioCapabilities,

@@ -330,6 +330,9 @@ class CORE_EXPORT ScriptResource final : public TextResource {
 
   // Stores the source text. Should be used only for non-Wasm resources.
   ParkableString source_text_;
+#if BUILDFLAG(IS_ARKWEB)
+  Member<ScriptResourceUtils> resourceUtils;
+#endif
 
   // This isolate will be null if this ScriptResource is not created on the main
   // thread. The isolate is not stored because non-main thread Isolates are

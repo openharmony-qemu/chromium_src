@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <tuple>
 
+#include "arkweb/build/features/features.h"
 #include "base/base_switches.h"
 #include "base/byte_size.h"
 #include "base/command_line.h"
@@ -39,6 +40,8 @@
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/device_info.h"
 #endif
+
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/widget/compositing/layer_tree_settings_utils.h"
 
 namespace blink {
 

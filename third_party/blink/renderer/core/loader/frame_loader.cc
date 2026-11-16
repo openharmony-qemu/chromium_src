@@ -243,6 +243,10 @@ FrameLoader::FrameLoader(LocalFrame* frame)
   TRACE_EVENT_INSTANT("loading", "FrameLoader:created",
                       perfetto::Flow::FromPointer(this, "FrameLoader"));
   TakeObjectSnapshot();
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  InitFrameLoader();
+#endif
 }
 
 FrameLoader::~FrameLoader() {

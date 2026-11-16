@@ -839,6 +839,12 @@ void InputController::DoCreate(
   mute_state_subscription_ = audio_manager->AddInputMuteStateChangeCallback(
       base::BindRepeating(&InputController::OnMuteStateChanged, weak_this_));
   is_muted_ = stream_->IsMuted();
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  LOG(DEBUG) << "InputController::DoCreate, SetPauseStateChangedCallback";
+  stream_->SetPauseStateChangedCallback(base::BindPostTask(
+      task_runner_,
+      base::BindRepeating(&InputController::OnStreamPaused, weak_this_)));
+#endif // ARKWEB_MEDIA_CAPTURE
   event_handler_->OnCreated(is_muted_);
   // Fall back to polling when the platform does not support mute state change
   // notifications.

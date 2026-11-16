@@ -293,6 +293,29 @@ class NET_EXPORT_PRIVATE ConnectJob {
 
   const NetLogWithSource& net_log() const { return net_log_; }
 
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  virtual void SetConnectTimeout(int timeout_override) = 0;
+#endif
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  virtual void SetFromPreload(bool from_preload) {
+    from_preload_ = from_preload;
+  }
+
+  bool IsFromPreload() const {
+    return from_preload_;
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  virtual ResolveInfo GetResolveInfo() const { return {}; }
+  virtual bool SecureDnsFallbackResolved() const { return false; }
+  void SetResolveInfoToSocket(const ResolveInfo& resolve_info);
+  virtual ConnectionAttempts GetExtraConnectionAttempts() const;
+  void SetExtraConnectionAttemptsToSocket(
+      const ConnectionAttempts& extra_connection_attempts);
+#endif
+
  protected:
   const SocketTag& socket_tag() const { return socket_tag_; }
   ClientSocketFactory* client_socket_factory() {

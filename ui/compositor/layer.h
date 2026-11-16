@@ -524,6 +524,10 @@ class COMPOSITOR_EXPORT Layer : public LayerAnimationDelegate,
   // while attached to the main layer before the main layer is deleted.
   const Layer* layer_mask_back_link() const { return layer_mask_back_link_; }
 
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  void SetTopControlsHeight(float height) { top_controls_height_ = height; }
+#endif
+
   base::WeakPtr<Layer> AsWeakPtr();
 
  protected:

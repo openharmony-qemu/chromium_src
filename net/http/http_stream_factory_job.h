@@ -527,8 +527,17 @@ class HttpStreamFactory::Job
   // The time when this job started waiting for other job(s).
   std::optional<base::TimeTicks> wait_start_time_;
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  bool from_preload_ = false;
+#endif
+
   // Keeps track of the connection management config.
   std::optional<ConnectionManagementConfig> management_config_;
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ResolveInfo resolve_info_;
+  bool secure_dns_fallback_resolved_ = false;
+#endif
 
   base::WeakPtrFactory<Job> ptr_factory_{this};
 };

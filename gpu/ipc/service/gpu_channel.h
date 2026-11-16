@@ -36,6 +36,10 @@
 #include "ui/gfx/native_ui_types.h"
 #include "ui/gl/gl_share_group.h"
 #include "ui/gl/gpu_preference.h"
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+#include "arkweb/chromium_ext/gpu/ipc/service/heif_decoder_service.h"
+#endif
 
 namespace gpu {
 class DCOMPTexture;

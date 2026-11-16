@@ -80,6 +80,16 @@ class NET_EXPORT DnsClient {
   // probe runners should not be created.
   virtual bool CanUseSecureDnsTransactions() const = 0;
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  virtual bool CanUseSecureDnsFallbackTransactions(
+      ResolveContext* context) const = 0;
+  virtual void GetLocalAddress(IPEndPoint* address) = 0;
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  virtual std::string GetDnsServersString() { return std::string(); }
+#endif
+
   // Returns true if the DnsClient is able and allowed to make insecure DNS
   // transactions. If false, insecure transactions should not be created.
   // TODO(crbug.com/448975408): Remove `ech_mode` (here and in other places)

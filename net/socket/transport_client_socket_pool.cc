@@ -593,7 +593,12 @@ bool TransportClientSocketPool::AssignIdleSocketToRequest(
         socket->WasEverUsed()
             ? StreamSocketHandle::SocketReuseType::kReusedIdle
             : StreamSocketHandle::SocketReuseType::kUnusedIdle;
-
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+    if (socket && request.handle()) {
+      request.handle()->SetExtraConnectionAttempts(
+          socket->GetExtraConnectionAttempts());
+    }
+#endif
     // Passing std::nullopt for resolution details. This behavior is slightly
     // different from SPDY/QUIC, where reused streams will continue to report
     // the resolution_details of the underlying session. Since preserving

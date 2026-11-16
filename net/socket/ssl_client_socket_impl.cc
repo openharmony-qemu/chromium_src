@@ -91,6 +91,11 @@ const int kCertVerifyPending = 1;
 // Default size of the internal BoringSSL buffers.
 const int kDefaultOpenSSLBufferSize = 17 * 1024;
 
+#if BUILDFLAG(ARKWEB_SSL_AUTH_ALGO)
+constexpr uint16_t kDefaultSSLVersionMinWarn = SSL_PROTOCOL_VERSION_TLS1_2;
+constexpr uint16_t k3DESCipher = 0x000a;
+#endif
+
 base::DictValue NetLogPrivateKeyOperationParams(uint16_t algorithm,
                                                 SSLPrivateKey* key) {
   return base::DictValue()

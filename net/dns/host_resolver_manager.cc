@@ -1439,6 +1439,12 @@ void HostResolverManager::PushDnsTasks(const DnsClient& dns_client,
       (no_builtin_tasks || allow_fallback_to_systemtask)) {
     out_tasks->push_back(TaskType::SYSTEM);
   }
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  if (dns_client_->CanUseSecureDnsFallbackTransactions(resolve_context)) {
+    out_tasks->push_back(TaskType::SECURE_DNS_FALLBACK);
+  }
+#endif
 }
 
 void HostResolverManager::CreateTaskSequence(

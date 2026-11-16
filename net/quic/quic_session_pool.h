@@ -1064,6 +1064,10 @@ class NET_EXPORT_PRIVATE QuicSessionPool
 
   std::optional<base::TimeDelta> time_delay_for_waiting_job_for_testing_;
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  std::optional<ResolveInfo> resolve_info_;
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
   // Registers a task to run `OnPreFreeze` when the Android process is about to
   // be frozen.

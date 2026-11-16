@@ -248,6 +248,13 @@ class NET_EXPORT_PRIVATE HttpTransaction {
   // byte of the response body has been read, as the connection is no longer in
   // use at that point.
   virtual void CloseConnectionOnDestruction() = 0;
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  virtual void SetUpdateResRequestInfoCallback(
+    HttpTransaction::UpdateResRequestInfoCallback callback) { }
+  virtual void SetPreloadInfo(
+    const std::shared_ptr<ohos_prp_preload::PRRequestInfo>& preload_info) { }
+#endif
 };
 
 }  // namespace net

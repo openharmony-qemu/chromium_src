@@ -5,6 +5,7 @@
 #include "services/network/public/cpp/url_loader_completion_status.h"
 
 #include "base/byte_size.h"
+#include "arkweb/build/features/features.h"
 #include "base/trace_event/trace_event.h"
 #include "net/base/net_errors.h"
 

@@ -181,20 +181,6 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
        auth_info, url_request->response_headers(),
        auth_challenge_responder_receiver_.BindNewPipeAndPassRemote());
  
-@@ -1166,10 +1278,13 @@ void URLLoader::OnResponseStarted(net::URLRequest* url_request, int net_error) {
-                        weak_ptr_factory_.GetWeakPtr()));
-     // |this| may have been deleted.
-     return;
-   }
- 
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  url_loader_utils_->UpdatePreconnectInfo();
-+#endif
-   ProcessInboundSharedStorageInterceptorOnResponseStarted();
- }
- 
- void URLLoader::OnDoneFinalizingTrustTokenOperation(net::Error error) {
-   if (error != net::OK) {
 @@ -1284,17 +1416,38 @@ void URLLoader::ContinueOnResponseStarted() {
    // Response Blocking / ORB).
    if (factory_params_->is_orb_enabled) {

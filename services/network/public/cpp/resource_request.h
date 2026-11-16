@@ -296,7 +296,33 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE) ResourceRequest {
   bool is_ad_tagged = false;
   bool client_side_content_decoding_enabled = false;
   std::optional<base::UnguessableToken> prefetch_token;
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  bool allow_preload_record = false;
+  GURL main_url;
+  bool is_preflight = false;
+#endif
+
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+  bool is_sync_mode = false;
+#endif
+#if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
+  bool is_download_request = false;
+  bool is_triggered_by_download = false;
+#endif  //  ARKWEB_EX_DOWNLOAD
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  int32_t usage_scenario_ = 99;
+#endif
   net::SocketTag socket_tag;
+
+#if BUILDFLAG(ARKWEB_COOKIE)
+  bool disable_web_security = false;
+#endif
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  bool retry_with_fallback_proxy = false;
+  int original_error_code = net::OK;
+#endif
 
   // Whether this request is allowed to belong to a device bound session. This
   // includes registering a new session, accepting challenges, or deferring the

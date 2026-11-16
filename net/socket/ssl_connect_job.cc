@@ -37,6 +37,10 @@
 #include "third_party/boringssl/src/include/openssl/pool.h"
 #include "third_party/boringssl/src/include/openssl/ssl.h"
 
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+#include "arkweb/chromium_ext/net/socket/ssl_connect_job_for_include.cc"
+#endif
+
 namespace net {
 
 namespace {
@@ -44,6 +48,9 @@ namespace {
 // Timeout for the SSL handshake portion of the connect.
 constexpr base::TimeDelta kSSLHandshakeTimeout(base::Seconds(30));
 
+#if BUILDFLAG(ARKWEB_SSL_AUTH_ALGO)
+constexpr uint16_t k3DESCipher = 0x000a;
+#endif
 bool IsEchEnabled(SSLClientContext* ssl_client_context,
                   const HostPortPair& host_and_port) {
   return ssl_client_context &&
@@ -394,6 +401,10 @@ int SSLConnectJob::DoSSLConnect() {
   ssl_config.ignore_certificate_errors =
       *common_connect_job_params()->ignore_certificate_errors;
   ssl_config.network_anonymization_key = params_->network_anonymization_key();
+
+#if BUILDFLAG(ARKWEB_SSL_AUTH_ALGO)
+  ssl_config.disable_sha1_server_signatures = disable_legacy_crypto_with_fallback_;
+#endif
 
   if (is_connected_via_stale_dns_) {
     // If we are connecting via stale DNS, we must disable early data.

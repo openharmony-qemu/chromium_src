@@ -20,6 +20,14 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/trace_event/memory_dump_manager.h"
 #include "build/build_config.h"
+#include "arkweb/build/features/features.h"
+
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/components/viz/client/frame_eviction_manager_ext.h"
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+#include "components/viz/common/viz_utils.h"
+#include "third_party/ohos_ndk/includes/ohos_adapter/ohos_adapter_helper.h"
+#endif
 #include "components/viz/common/features.h"
 
 namespace viz {

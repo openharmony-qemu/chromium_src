@@ -125,27 +125,6 @@ diff a/components/viz/service/display/display.cc b/components/viz/service/displa
          draw_occlusion_timer.Elapsed().InMicroseconds());
  
      DBG_LOG("renderer.ptr", "renderer = %p%s", this,
-@@ -1238,10 +1346,20 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
-                              pending_swaps_);
- 
-     RecordFrameTypes(has_interactive_frame, has_animated_frame);
- 
-     renderer_->SwapBuffers(std::move(swap_frame_data));
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+    if (IsEvictUnlockFrameEnabled() && client_) {
-+      client_->DisplayDidRealSwapBuffer();
-+    }
-+#endif
-+#if BUILDFLAG(ARKWEB_CLEAN_BUFFERS_WHEN_INVISIBLE)
-+    if (display_utils_) {
-+      display_utils_->ReallocatedFrameBuffersIfNeed();
-+    }
-+#endif
-   } else {
-     TRACE_EVENT_INSTANT0("viz", "Swap skipped.", TRACE_EVENT_SCOPE_THREAD);
- 
-     if (have_damage && !size_matches)
-       aggregator_->SetFullDamageForSurface(current_surface_id_);
 @@ -1407,15 +1534,39 @@ void Display::DidReceiveCALayerParams(
  void Display::DidSwapWithSize(const gfx::Size& pixel_size) {
    if (client_)

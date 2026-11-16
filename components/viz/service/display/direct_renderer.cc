@@ -106,8 +106,36 @@ DirectRenderer::DirectRenderer(const RendererSettings* settings,
 DirectRenderer::~DirectRenderer() = default;
 
 void DirectRenderer::Initialize() {
+#if BUILDFLAG(ARKWEB_VULKAN_INC_PRESENT)
+  TRACE_EVENT2("viz", "DirectRenderer::Initialize",
+               "partial_swap_enabled", settings_->partial_swap_enabled,
+               "CanPartialSwap()", CanPartialSwap());
+#endif
   use_partial_swap_ = settings_->partial_swap_enabled && CanPartialSwap();
   initialized_ = true;
+#if BUILDFLAG(ARKWEB_VULKAN_INC_PRESENT)
+  if (!features::IsUsingVulkan()) {
+    return;
+  }
+  incPresentValue_ = OHOS::NWeb::OhosAdapterHelper::GetInstance()
+                     .GetSystemPropertiesInstance()
+                     .GetIntParameter("web.gpu.incpresent",
+                                      static_cast<int32_t>(VulkanIncPresent::kDisable));
+  switch (incPresentValue_) {
+    case static_cast<int32_t>(VulkanIncPresent::kDefault):
+      break;
+    case static_cast<int32_t>(VulkanIncPresent::kEnable):
+      use_partial_swap_ = true;
+      break;
+    case static_cast<int32_t>(VulkanIncPresent::kDisable):
+      use_partial_swap_ = false;
+      break;
+    default:
+      break;
+  }
+  init_partial_swap_ = use_partial_swap_;
+  LOG(INFO) << "DirectRenderer Initialize, use_partial_swap_: " << use_partial_swap_;
+#endif
 }
 
 int DirectRenderer::GetCurrentAllocatedBuffers() const {

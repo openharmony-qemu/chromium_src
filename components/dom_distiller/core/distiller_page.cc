@@ -30,9 +30,15 @@
 #include "ui/base/resource/resource_bundle.h"
 #include "url/gurl.h"
 
+#include "arkweb/chromium_ext/components/dom_distiller/core/distiller_page_ohos.h"
+
 namespace dom_distiller {
 
 namespace {
+
+#if BUILDFLAG(ARKWEB_READER_MODE)
+const char* kResultKey = "result";
+#endif
 
 #if BUILDFLAG(IS_ANDROID)
 constexpr int kDefaultMinContentLength = 100;

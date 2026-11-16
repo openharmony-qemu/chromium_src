@@ -13,6 +13,8 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/services/network/network_service_network_delegate_ext.h"
 #include "base/barrier_closure.h"
 #include "base/build_time.h"
 #include "base/byte_size.h"
@@ -1572,6 +1574,9 @@ void NetworkContext::ComputeHttpCacheSize(
       url_request_context_, start_time, end_time,
       base::BindOnce(&NetworkContext::OnHttpCacheSizeComputed,
                      base::Unretained(this), std::move(callback))));
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  ohos_prp_preload::PRParallelPreloadMgr::GetInstance().RemoveCache(start_time, end_time);
+#endif
 }
 
 net::HttpCache* NetworkContext::GetHttpCache() {

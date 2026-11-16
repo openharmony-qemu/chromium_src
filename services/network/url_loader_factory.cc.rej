@@ -1,20 +1,4 @@
 diff a/services/network/url_loader_factory.cc b/services/network/url_loader_factory.cc	(rejected hunks)
-@@ -368,10 +370,15 @@ void URLLoaderFactory::CreateLoaderAndStartWithSyncClient(
-     accept_ch_frame_observer = std::move(
-         const_cast<mojo::PendingRemote<mojom::AcceptCHFrameObserver>&>(
-             resource_request.trusted_params->accept_ch_frame_observer));
-   }
- 
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  std::shared_ptr<ohos_prp_preload::PRPPRequestLoader> prpp_loader;
-+  std::shared_ptr<ohos_prp_preload::PRRequestInfo> preload_info;
-+  factoryUtils_->PreloadRequestInit(resource_request, prpp_loader,  preload_info);
-+#endif
-   auto loader = std::make_unique<URLLoader>(
-       *this,
-       base::BindOnce(&cors::CorsURLLoaderFactory::DestroyURLLoader,
-                      base::Unretained(cors_url_loader_factory_)),
-       std::move(receiver), options, resource_request, std::move(client),
 @@ -383,14 +390,22 @@ void URLLoaderFactory::CreateLoaderAndStartWithSyncClient(
        std::move(shared_dictionary_checker), std::move(cookie_observer),
        std::move(trust_token_observer), std::move(url_loader_network_observer),

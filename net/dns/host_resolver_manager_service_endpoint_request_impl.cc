@@ -6,6 +6,9 @@
 
 #include <sstream>
 
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/containers/to_vector.h"
 #include "base/feature_list.h"
 #include "base/memory/safe_ref.h"

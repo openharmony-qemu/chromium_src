@@ -1819,5 +1819,8 @@ TEST_F(ResolveContextTest, GetEchMode) {
             EchMode::kDisabled);
 }
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/net/dns/resolve_context_for_include_unittest.cc"
+#endif  // ARKWEB_UNITTESTS
 }  // namespace
 }  // namespace net

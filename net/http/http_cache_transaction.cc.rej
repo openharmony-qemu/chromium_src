@@ -1,19 +1,4 @@
 diff a/net/http/http_cache_transaction.cc b/net/http/http_cache_transaction.cc	(rejected hunks)
-@@ -1658,10 +1712,14 @@ int HttpCache::Transaction::DoCacheReadResponseComplete(int result) {
-                                     result);
-   EndDiskCacheAccessTimeCount(DiskCacheAccessType::kRead);
- 
-   // Record the time immediately before the cached response is parsed.
-   read_headers_since_ = TimeTicks::Now();
-+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
-+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
-+               "responseStart", read_headers_since_);
-+#endif
- 
-   if (result != read_buf_->size() ||
-       !HttpCache::ParseResponseInfo(read_buf_->span(), &response_,
-                                     &truncated_)) {
-     return OnCacheReadError(result, true);
 @@ -4048,13 +4159,21 @@ void HttpCache::Transaction::SaveNetworkTransactionInfo(
  
    const auto connection_attempts = transaction.GetConnectionAttempts();

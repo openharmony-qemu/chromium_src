@@ -63,6 +63,11 @@ NetworkAnonymizationKey NetworkAnonymizationKey::CreateEmptyWithPartition(
       /*nonce=*/std::nullopt, network_isolation_partition);
 }
 
+#if BUILDFLAG(ARKWEB_CUSTOM_DNS)
+NetworkAnonymizationKey::NetworkAnonymizationKey(bool should_check_top_frame_site)
+    : data_(Data::GetEmptyData()) {}
+#endif
+
 NetworkAnonymizationKey::NetworkAnonymizationKey(
     const NetworkAnonymizationKey& network_anonymization_key) = default;
 

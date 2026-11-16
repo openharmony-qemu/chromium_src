@@ -1,18 +1,4 @@
 diff a/net/dns/resolve_context.h b/net/dns/resolve_context.h	(rejected hunks)
-@@ -22,10 +22,13 @@
- #include "net/base/isolation_info.h"
- #include "net/base/net_export.h"
- #include "net/base/network_handle.h"
- #include "net/dns/dns_config.h"
- #include "net/dns/public/secure_dns_mode.h"
-+#if BUILDFLAG(ENABLE_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- 
- namespace net {
- 
- class ClassicDnsServerIterator;
- class DnsSession;
 @@ -228,10 +231,52 @@ class NET_EXPORT_PRIVATE ResolveContext : public base::CheckedObserver {
  
    base::WeakPtr<ResolveContext> GetWeakPtr() {

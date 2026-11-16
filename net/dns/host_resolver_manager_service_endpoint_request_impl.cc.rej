@@ -1,18 +1,4 @@
 diff a/net/dns/host_resolver_manager_service_endpoint_request_impl.cc b/net/dns/host_resolver_manager_service_endpoint_request_impl.cc	(rejected hunks)
-@@ -4,10 +4,13 @@
- 
- #include "net/dns/host_resolver_manager_service_endpoint_request_impl.h"
- 
- #include <sstream>
- 
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/containers/to_vector.h"
- #include "base/memory/safe_ref.h"
- #include "base/no_destructor.h"
- #include "base/notreached.h"
- #include "base/types/optional_util.h"
 @@ -203,15 +214,32 @@ void HostResolverManager::ServiceEndpointRequestImpl::AssignJob(
    job_ = job;
  }

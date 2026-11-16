@@ -176,6 +176,14 @@ FileStream::Context::OpenResult FileStream::Context::OpenFileImpl(
   open_flags |= base::File::FLAG_WIN_SHARE_DELETE;
 #endif
   base::File file(path, open_flags);
+#if BUILDFLAG(IS_OHOS) && BUILDFLAG(ARKWEB_FILE_UPLOAD)
+  if (path.IsDataShareUri()) {
+    file = base::OpenDatashareUriForRead(path);
+  } else {
+    open_flags |= base::File::FLAG_WIN_SHARE_DELETE;
+    file.Initialize(path, open_flags);
+  }
+#endif  // BUILDFLAG(IS_OHOS) && BUILDFLAG(ARKWEB_FILE_UPLOAD)
   if (!file.IsValid()) {
 #if BUILDFLAG(IS_ANDROID)
     if (path.IsContentUri() || path.IsVirtualDocumentPath()) {

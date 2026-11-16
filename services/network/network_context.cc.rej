@@ -1,31 +1,4 @@
 diff a/services/network/network_context.cc b/services/network/network_context.cc	(rejected hunks)
-@@ -10,10 +10,12 @@
- #include <string>
- #include <tuple>
- #include <utility>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
-+#include "arkweb/chromium_ext/services/network/network_service_network_delegate_ext.h"
- #include "base/barrier_closure.h"
- #include "base/base64.h"
- #include "base/build_time.h"
- #include "base/callback_list.h"
- #include "base/check.h"
-@@ -1367,10 +1394,13 @@ void NetworkContext::ClearHttpCache(base::Time start_time,
-   // |this| and guarantees it won't call its callback if deleted.
-   http_cache_data_removers_.push_back(HttpCacheDataRemover::CreateAndStart(
-       url_request_context_, std::move(filter), start_time, end_time,
-       base::BindOnce(&NetworkContext::OnHttpCacheCleared,
-                      base::Unretained(this), std::move(callback))));
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  ohos_prp_preload::PRParallelPreloadMgr::GetInstance().RemoveCache(start_time, end_time);
-+#endif
- }
- 
- void NetworkContext::ComputeHttpCacheSize(
-     base::Time start_time,
-     base::Time end_time,
 @@ -3156,11 +3186,15 @@ NetworkContext::MakeSessionCleanupCookieStore() const {
    if (params_->enable_encrypted_cookies) {
      if (params_->cookie_encryption_provider) {

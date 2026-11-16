@@ -28,6 +28,7 @@
 #include "services/network/throttling/throttling_p2p_network_interceptor.h"
 #include "third_party/perfetto/include/perfetto/tracing/track.h"
 #include "third_party/webrtc/rtc_base/time_utils.h"
+#include "arkweb/build/features/features.h"
 
 namespace {
 

@@ -49,6 +49,12 @@ namespace net {
 
 namespace {
 
+#if BUILDFLAG(ARKWEB_NETWORK_PROXY_AUTH_RETRY)
+BASE_FEATURE(kEnableNetworkProxyAuthRetryFeature,
+             "EnableNetworkProxyAuthRetryFeature",
+             base::FEATURE_ENABLED_BY_DEFAULT);
+#endif
+
 // Callback for TYPE_URL_REQUEST_FILTERS_SET net-internals event.
 base::DictValue SourceStreamSetParams(SourceStream* source_stream) {
   base::DictValue event_params;
@@ -436,6 +442,16 @@ bool URLRequestJob::CanSetCookie(
     CookieInclusionStatus* inclusion_status) const {
   return request_->CanSetCookie(cookie, options, inclusion_status);
 }
+
+#if BUILDFLAG(ARKWEB_NETWORK_PROXY_AUTH_RETRY)
+void URLRequestJob::NotifyNetworkServiceAuthRequired(std::unique_ptr<AuthChallengeInfo> auth_info) {
+  NotifyAuthRequiredForRequest(std::move(auth_info));
+}
+
+void URLRequestJob::NotifyAuthRequiredForRequest(std::unique_ptr<AuthChallengeInfo> auth_info) {
+  request_->NotifyAuthRequired(std::move(auth_info));
+}
+#endif
 
 void URLRequestJob::NotifyHeadersComplete() {
   if (has_handled_response_)

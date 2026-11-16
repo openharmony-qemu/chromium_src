@@ -101,6 +101,7 @@
 #include "services/network/public/mojom/system_dns_resolution.mojom-forward.h"
 #include "services/network/restricted_cookie_manager.h"
 #include "services/network/url_loader.h"
+#include "arkweb/chromium_ext/services/network/arkweb_network_service_ext.h"
 
 #if BUILDFLAG(IS_ANDROID) && defined(ARCH_CPU_ARMEL)
 #include "third_party/boringssl/src/include/openssl/cpu.h"
@@ -697,6 +698,9 @@ void NetworkService::StartNetLog(base::File file,
                                  net::NetLogFileFormat file_format,
                                  base::DictValue constants,
                                  std::optional<base::TimeDelta> duration) {
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  LOG_FEEDBACK(INFO) << "NetworkService::StartNetLog";
+#endif
   if (max_total_size == net::FileNetLogObserver::kNoLimit) {
     StartNetLogUnbounded(std::move(file), capture_mode, file_format,
                          std::move(constants));

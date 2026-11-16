@@ -55,6 +55,10 @@ namespace extensions {
 void ZoomModeToZoomSettings(zoom::ZoomController::ZoomMode zoom_mode,
                             api::tabs::ZoomSettings* zoom_settings);
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "cef/ohos_cef_ext/libcef/browser/extensions/api/tabs/tabs_api_for_include_file.cc"
+#endif // ARKWEB_ARKWEB_EXTENSIONS
+
 // Tabs
 class TabsGetFunction : public ExtensionFunction {
   ~TabsGetFunction() override = default;

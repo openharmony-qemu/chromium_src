@@ -25,21 +25,3 @@ diff a/components/no_state_prefetch/browser/no_state_prefetch_manager.cc b/compo
  #include "base/task/single_thread_task_runner.h"
  #include "base/time/default_tick_clock.h"
  #include "base/time/time.h"
-@@ -512,11 +515,16 @@ NoStatePrefetchManager::StartPrefetchingWithPreconnectFallback(
-     const GURL& url_arg,
-     const content::Referrer& referrer,
-     const std::optional<url::Origin>& initiator_origin,
-     const gfx::Rect& bounds,
-     SessionStorageNamespace* session_storage_namespace,
--    base::WeakPtr<content::PreloadingAttempt> attempt) {
-+    base::WeakPtr<content::PreloadingAttempt> attempt
-+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
-+    ,
-+    const std::string& extra_headers
-+#endif  // ARKWEB_NO_STATE_PREFETCH
-+) {
-   DCHECK_CURRENTLY_ON(BrowserThread::UI);
- 
-   base::CommandLine* command_line = base::CommandLine::ForCurrentProcess();
-   if (command_line && command_line->HasSwitch(switches::kSingleProcess)) {
-     SkipNoStatePrefetchContentsAndMaybePreconnect(url_arg, origin,

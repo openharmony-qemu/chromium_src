@@ -15,21 +15,6 @@ diff a/chrome/browser/extensions/api/tabs/tabs_api.h b/chrome/browser/extensions
  #endif
  
  static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
-@@ -170,10 +175,14 @@ int MoveTabToWindow(ExtensionFunction* function,
- 
- // Converts a ZoomMode to its ZoomSettings representation.
- void ZoomModeToZoomSettings(zoom::ZoomController::ZoomMode zoom_mode,
-                             api::tabs::ZoomSettings* zoom_settings);
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+#include "cef/ohos_cef_ext/libcef/browser/extensions/api/tabs/tabs_api_for_include_file.cc"
-+#endif // ARKWEB_ARKWEB_EXTENSIONS
-+
- // Windows
- class WindowsGetFunction : public ExtensionFunction {
-   ~WindowsGetFunction() override = default;
-   ResponseAction Run() override;
-   DECLARE_EXTENSION_FUNCTION("windows.get", WINDOWS_GET)
 @@ -191,10 +200,11 @@ class WindowsGetLastFocusedFunction : public ExtensionFunction {
  class WindowsGetAllFunction : public ExtensionFunction {
    ~WindowsGetAllFunction() override = default;

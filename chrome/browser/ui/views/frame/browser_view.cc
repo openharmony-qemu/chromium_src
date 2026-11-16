@@ -424,6 +424,10 @@
 #include "cef/libcef/browser/chrome/browser_util.h"
 #endif
 
+#if BUILDFLAG(IS_OHOS)
+#include "ui/base/layout.h"
+#endif
+
 using base::UserMetricsAction;
 using content::WebContents;
 using input::NativeWebKeyboardEvent;

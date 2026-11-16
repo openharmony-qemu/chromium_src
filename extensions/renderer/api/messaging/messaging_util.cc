@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <string>
 
+#include "arkweb/build/features/features.h"
 #include "base/check.h"
 #include "base/containers/span.h"
 #include "base/feature_list.h"

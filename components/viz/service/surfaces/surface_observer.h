@@ -10,6 +10,7 @@
 #include "base/observer_list_types.h"
 #include "components/viz/service/viz_service_export.h"
 #include "ui/latency/latency_info.h"
+#include "arkweb/build/features/features.h"
 
 namespace viz {
 

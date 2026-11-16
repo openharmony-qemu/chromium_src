@@ -172,7 +172,11 @@ CookieControlsController::Status CookieControlsController::GetStatus() {
 
   const GURL& url = site_url_;
   if (url.SchemeIs(content::kChromeUIScheme) ||
-      url.SchemeIs(kExtensionScheme)) {
+      url.SchemeIs(kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || url.SchemeIs(kArkwebExtensionScheme)
+#endif
+      ) {
     return {CookieControlsState::kHidden,
             CookieControlsEnforcement::kNoEnforcement, base::Time()};
   }

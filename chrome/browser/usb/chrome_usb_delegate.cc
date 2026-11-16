@@ -187,7 +187,11 @@ void ChromeUsbDelegate::AdjustProtectedInterfaceClasses(
     std::vector<uint8_t>& classes) {
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   // We only adjust interfaces for extensions here.
-  if (origin.scheme() != extensions::kExtensionScheme) {
+  if (origin.scheme() != extensions::kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      && origin.scheme() != extensions::kArkwebExtensionScheme
+#endif
+    ) {
     return;
   }
   // Don't enforce protected interface classes for Chrome Apps since the
@@ -403,7 +407,11 @@ bool ChromeUsbDelegate::IsServiceWorkerAllowedForOrigin(
     const url::Origin& origin) {
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   // WebUSB is only available on extension service workers for now.
-  if (origin.scheme() == extensions::kExtensionScheme) {
+  if (origin.scheme() == extensions::kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || origin.scheme() == extensions::kArkwebExtensionScheme
+#endif
+    ) {
     return true;
   }
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)

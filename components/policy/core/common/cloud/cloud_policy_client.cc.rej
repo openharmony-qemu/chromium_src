@@ -1,16 +1,4 @@
 diff a/components/policy/core/common/cloud/cloud_policy_client.cc b/components/policy/core/common/cloud/cloud_policy_client.cc	(rejected hunks)
-@@ -6,10 +6,11 @@
- 
- #include <string>
- #include <utility>
- #include <variant>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/check.h"
- #include "base/containers/contains.h"
- #include "base/feature_list.h"
- #include "base/functional/bind.h"
- #include "base/functional/callback_helpers.h"
 @@ -1113,10 +1114,14 @@ void CloudPolicyClient::UploadSecurityEvent(
  void CloudPolicyClient::UploadSecurityEventReport(bool include_device_info,
                                                    base::Value::Dict report,

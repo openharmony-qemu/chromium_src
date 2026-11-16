@@ -349,7 +349,12 @@ class NoStatePrefetchManager : public content::RenderProcessHostObserver,
       const std::optional<url::Origin>& initiator_origin,
       const gfx::Rect& bounds,
       content::SessionStorageNamespaceHandle* session_storage_namespace,
-      base::WeakPtr<content::PreloadingAttempt> attempt = nullptr);
+      base::WeakPtr<content::PreloadingAttempt> attempt = nullptr
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+      ,
+      const std::string& extra_headers = std::string()
+#endif  // ARKWEB_NO_STATE_PREFETCH
+  );
 
   void StartSchedulingPeriodicCleanups();
   void StopSchedulingPeriodicCleanups();

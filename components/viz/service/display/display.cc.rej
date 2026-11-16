@@ -1,16 +1,4 @@
 diff a/components/viz/service/display/display.cc b/components/viz/service/display/display.cc	(rejected hunks)
-@@ -14,10 +14,11 @@
- #include <optional>
- #include <string>
- #include <utility>
- #include <variant>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/check.h"
- #include "base/containers/contains.h"
- #include "base/containers/flat_set.h"
- #include "base/debug/dump_without_crashing.h"
- #include "base/metrics/histogram_macros.h"
 @@ -429,32 +451,53 @@ void Display::SetVisible(bool visible) {
      renderer_->SetVisible(visible);
    if (scheduler_)
@@ -67,27 +55,6 @@ diff a/components/viz/service/display/display.cc b/components/viz/service/displa
  }
  
  void Display::SetOutputSurfaceClipRect(const gfx::Rect& clip_rect) {
-@@ -490,10 +533,20 @@ void Display::DisableSwapUntilResize(
-   // There are no pending swaps for current size so immediately run callback.
-   if (no_pending_swaps_callback)
-     std::move(no_pending_swaps_callback).Run();
- }
- 
-+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
-+void Display::ReenableSwapCheck(const SurfaceId& surface_id,
-+                                int width,
-+                                int height) {
-+#if !defined(COMPONENT_BUILD) // FIXME
-+  display_utils_->ReenableSwapCheck(surface_id, width, height);
-+#endif
-+}
-+#endif // ARKWEB_MAXIMIZE_RESIZE
-+
- void Display::SetColorMatrix(const SkM44& matrix) {
-   if (output_surface_)
-     output_surface_->set_color_matrix(matrix);
- 
-   // Force a redraw.
 @@ -1039,46 +1100,69 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
    if (features::ShouldLogFrameQuadInfo()) {
      MaybeLogQuadsProperties(last_render_pass,

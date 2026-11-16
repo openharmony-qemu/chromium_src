@@ -1883,6 +1883,9 @@ NavigationControllerImpl::LoadURLWithParamsForResult(
   TRACE_EVENT1("browser,navigation",
                "NavigationControllerImpl::LoadURLWithParamsForResult", "url",
                params.url.possibly_invalid_spec());
+#if BUILDFLAG(ARKWEB_NETWORK_DFX) && !defined(COMPONENT_BUILD) //FIXME
+  OhPageLoadMetricsObserver::OnNavigationStart();
+#endif
 
   if (IsDebugURL(params.url)) {
     // Browser-debug URLs won't go through NavigationThrottles so we have to

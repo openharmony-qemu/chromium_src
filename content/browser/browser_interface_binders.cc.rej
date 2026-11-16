@@ -34,20 +34,6 @@ diff a/content/browser/browser_interface_binders.cc b/content/browser/browser_in
  }  // namespace blink
  
  namespace content {
-@@ -849,11 +885,12 @@ void PopulateFrameBinders(RenderFrameHostImpl* host, mojo::BinderMap* map) {
- 
-   map->Add<media::mojom::InterfaceFactory>(base::BindRepeating(
-       &RenderFrameHostImpl::BindMediaInterfaceFactoryReceiver,
-       base::Unretained(host)));
- 
--#if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || \
-+    BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_ENABLE_CDM)
-   map->Add<media::mojom::KeySystemSupport>(
-       base::BindRepeating(&RenderFrameHostImpl::BindKeySystemSupportReceiver,
-                           base::Unretained(host)));
- #endif
- 
 @@ -969,16 +1006,34 @@ void PopulateFrameBinders(RenderFrameHostImpl* host, mojo::BinderMap* map) {
  
    map->Add<blink::mojom::NonAssociatedLocalFrameHost>(

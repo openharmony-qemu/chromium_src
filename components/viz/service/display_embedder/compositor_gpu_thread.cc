@@ -252,6 +252,9 @@ void CompositorGpuThread::Init() {
   }
 
   init_succeeded_ = true;
+#if BUILDFLAG(IS_ARKWEB) && !defined(COMPONENT_BUILD)
+  gpu_hang_ = gpu::GpuHangAdapter::CreateGpuHangAdapterForCompositorGpu();
+#endif
 }
 
 void CompositorGpuThread::CleanUp() {

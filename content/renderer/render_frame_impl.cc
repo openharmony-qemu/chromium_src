@@ -1079,7 +1079,7 @@ void FillMiscNavigationParams(
   navigation_params->script_injection_policy =
       commit_params.script_injection_policy;
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   // Only android webview uses this.
   navigation_params->grant_load_local_resources =
       commit_params.can_load_local_resources;

@@ -1437,10 +1437,34 @@ void Display::DidSwapWithSize(const gfx::Size& pixel_size) {
     client_->DisplayDidCompleteSwapWithSize(pixel_size);
 }
 
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE) && !defined(COMPONENT_BUILD)
+void Display::DidSwapWithRotate(const gfx::Size& pixel_size) {
+  bool rotateFlag = false;
+  if ((oldWidth_ < pixel_size.width() && oldHeight_ > pixel_size.height()) ||
+      (oldWidth_ > pixel_size.width() && oldHeight_ < pixel_size.height())) {
+    LOG(DEBUG) << "DidSwapWithRotate old size info, oldWidth_: "
+               << oldWidth_ << ", oldHeight_: " << oldHeight_;
+    LOG(DEBUG) << "DidSwapWithRotate pixel size info, width: "
+               << pixel_size.width() << ", height: " << pixel_size.height();
+    rotateFlag = true;
+  }
+  oldWidth_ = pixel_size.width();
+  oldHeight_ = pixel_size.height();
+  if (client_ && rotateFlag) {
+    LOG(INFO) << "DidSwapWithRotate done, ModifyRenderFit";
+    display_utils_->ModifyRenderFit(RENDER_FIT_TYPE);
+  }
+}
+#endif  // ARKWEB_ROTATE_RESIZE
+
 void Display::DidReceivePresentationFeedback(
     const gfx::PresentationFeedback& feedback) {
   if (renderer_)
     renderer_->BuffersPresented();
+
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE) && !defined(COMPONENT_BUILD) // FIXME
+  display_utils_->RestoreRenderFit();
+#endif  // ARKWEB_MAXIMIZE_RESIZE
 
   if (pending_presentation_group_timings_.empty()) {
     DLOG(ERROR) << "Received unexpected PresentationFeedback";

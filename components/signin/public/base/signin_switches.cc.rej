@@ -1,26 +1,4 @@
 diff a/components/signin/public/base/signin_switches.cc b/components/signin/public/base/signin_switches.cc	(rejected hunks)
-@@ -133,19 +133,19 @@ BASE_FEATURE(kChromeIdentitySurveySwitchProfileFromProfileMenu,
-              base::FEATURE_ENABLED_BY_DEFAULT);
- BASE_FEATURE(kChromeIdentitySurveySwitchProfileFromProfilePicker,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
- 
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
- BASE_FEATURE(kChromeIdentitySurveyLaunchWithDelay,
-              base::FEATURE_ENABLED_BY_DEFAULT);
- BASE_FEATURE_PARAM(base::TimeDelta,
-                    kChromeIdentitySurveyLaunchWithDelayDuration,
-                    &kChromeIdentitySurveyLaunchWithDelay,
-                    "launch_delay_duration",
-                    base::Milliseconds(3000));
--#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
- 
- #if BUILDFLAG(IS_IOS)
- BASE_FEATURE(kEnableASWebAuthenticationSession,
-              base::FEATURE_ENABLED_BY_DEFAULT);
- #endif
 @@ -354,20 +354,20 @@ BASE_FEATURE_PARAM(base::TimeDelta,
                     &kOfferMigrationToDiceUsers,
                     "offer_migration_to_dice_users_min_time_between_dialogs",

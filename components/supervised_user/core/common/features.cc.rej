@@ -27,16 +27,3 @@ diff a/components/supervised_user/core/common/features.cc b/components/supervise
               "PacpWidgetSupportsUrlPayload",
               base::FEATURE_ENABLED_BY_DEFAULT);
  
-@@ -87,11 +87,11 @@ bool IsLocalWebApprovalsEnabled() {
- 
- bool IsLocalWebApprovalsEnabledForSubframes() {
-   return base::FeatureList::IsEnabled(kAllowSubframeLocalWebApprovals);
- }
- 
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
- BASE_FEATURE(kEnableSupervisedUserVersionSignOutDialog,
-              base::FEATURE_ENABLED_BY_DEFAULT);
- #endif
- 
- #if BUILDFLAG(IS_ANDROID)

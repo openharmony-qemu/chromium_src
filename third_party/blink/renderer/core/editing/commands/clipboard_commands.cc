@@ -60,6 +60,10 @@
 #include "third_party/blink/renderer/platform/loader/fetch/resource_fetcher.h"
 #include "third_party/blink/renderer/platform/loader/fetch/resource_request.h"
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+#include "base/trace_event/trace_event.h"
+#endif
+
 namespace blink {
 
 namespace {

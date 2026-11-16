@@ -234,6 +234,9 @@ class VIZ_SERVICE_EXPORT SkiaOutputDevice {
         gfx::SwapCompletionResult result,
         const std::optional<gfx::Rect>& damage_area,
         std::vector<gpu::Mailbox> released_overlays,
+#if BUILDFLAG(ARKWEB_SWAP_BUFFER_TRACE)
+        const gpu::Mailbox& primary_plane_mailbox,
+#endif
         int64_t swap_trace_id);
     void CallFeedback();
 

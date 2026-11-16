@@ -29,6 +29,7 @@
 
 #include "third_party/blink/renderer/core/editing/selection_controller.h"
 
+#include "arkweb/build/features/features.h"
 #include "base/auto_reset.h"
 #include "base/trace_event/trace_event.h"
 #include "third_party/blink/public/platform/web_input_event_result.h"
@@ -66,6 +67,10 @@
 #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 #include "ui/base/mojom/menu_source_type.mojom-blink.h"
 #include "ui/gfx/geometry/point_conversions.h"
+
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/editing/selection_controller_header_for_include.cc"
+#endif
 
 namespace blink {
 
@@ -1236,6 +1241,9 @@ bool SelectionController::HandleMousePressEvent(
   }
   mouse_down_was_single_click_on_caret_ = false;
   mouse_down_was_single_click_in_selection_ = false;
+#if BUILDFLAG(ARKWEB_MENU)
+  mouse_click_down_allows_ = !event.Event().FromTouch();
+#endif
   if (!Selection().IsAvailable()) {
     // "gesture-tap-frame-removed.html" reaches here.
     mouse_down_allows_multi_click_ = !event.Event().FromTouch();

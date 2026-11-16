@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/web_frame_widget_impl.h b/third_party/blink/renderer/core/frame/web_frame_widget_impl.h	(rejected hunks)
-@@ -86,10 +86,11 @@
- #include "third_party/blink/renderer/platform/wtf/casting.h"
- #include "ui/base/dragdrop/mojom/drag_drop_types.mojom-shared.h"
- #include "ui/base/mojom/menu_source_type.mojom-blink-forward.h"
- #include "ui/base/mojom/window_show_state.mojom-blink-forward.h"
- #include "ui/gfx/ca_layer_result.h"
-+#include "arkweb/build/features/features.h"
- 
- namespace gfx {
- class Point;
- class PointF;
- }  // namespace gfx
 @@ -105,10 +106,14 @@ class WebLocalFrameImpl;
  class WebPlugin;
  class WebViewImpl;
@@ -41,20 +29,6 @@ diff a/third_party/blink/renderer/core/frame/web_frame_widget_impl.h b/third_par
    void Close(DetachReason detach_reason);
  
    // Returns the WebFrame that this widget is attached to. It will be a local
-@@ -755,10 +763,13 @@ class CORE_EXPORT WebFrameWidgetImpl
-   void RequestViewportScreenshot(const base::UnguessableToken& token);
- 
-   // Request a new `viz::LocalSurfaceId` on the compositor thread.
-   void RequestNewLocalSurfaceId();
- 
-+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
-+  void ReSendLanguage() override;
-+#endif // ARKWEB_COMPOSITE_RENDER
-   void OnDevToolsSessionConnectionChanged(bool attached);
- 
-   void OnFirstContentfulPaint(const base::TimeTicks& first_paint_time) override;
- 
-  protected:
 @@ -1296,6 +1310,9 @@ class CORE_EXPORT WebFrameWidgetImpl
    bool throttling_frame_rate_ = false;
  };

@@ -158,6 +158,13 @@ void SystemClipboard::WritePlainText(const String& plain_text,
 
   if (!clipboard_.is_bound())
     return;
+
+#if BUILDFLAG(ARKWEB_COPY_OPTION)
+  if (!utils_->IsCopyAllowed()) {
+    LOG(ERROR) << "WritePlainText failed, copy option mode is 'NONE'";
+    return;
+  }
+#endif  // BUILDFLAG(ARKWEB_COPY_OPTION)
   // TODO(https://crbug.com/106449): add support for smart replace, which is
   // currently under-specified.
   String text = plain_text;

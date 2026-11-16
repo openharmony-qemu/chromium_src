@@ -213,6 +213,24 @@ bool StructTraits<blink::mojom::WebPreferencesDataView,
       data.dynamic_safe_area_insets_enabled();
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_SCROLLBAR_AVOID_CORNER)
+  out->border_radius_top_left = data.border_radius_top_left();
+  out->border_radius_top_right = data.border_radius_top_right();
+  out->border_radius_bottom_left = data.border_radius_bottom_left();
+  out->border_radius_bottom_right = data.border_radius_bottom_right();
+#endif  // ARKWEB_SCROLLBAR_AVOID_CORNER
+
+#if BUILDFLAG(ARKWEB_MENU)
+  out->touch_handle_exist = data.touch_handle_exist();
+  out->viewport_scale = data.viewport_scale();
+#endif  // BUILDFLAG(ARKWEB_MENU)
+
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  out->scrollbar_layout_policy =
+      data.scrollbar_layout_policy();
+  out->is_system_rtl_enabled = data.is_system_rtl_enabled();
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
   out->disable_webauthn = data.disable_webauthn();
 #endif  // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)

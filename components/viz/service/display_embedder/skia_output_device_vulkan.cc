@@ -43,8 +43,9 @@
 #include "ui/gl/android/scoped_java_surface.h"
 #endif
 
-namespace viz {
+#include "arkweb/chromium_ext/components/viz/service/display_embedder/skia_output_device_vulkan_utils.h"
 
+namespace viz {
 // static
 std::unique_ptr<SkiaOutputDeviceVulkan> SkiaOutputDeviceVulkan::Create(
     gpu::VulkanContextProvider* context_provider,

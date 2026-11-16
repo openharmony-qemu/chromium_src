@@ -205,6 +205,13 @@ void CaretDisplayItemClient::UpdateStyleAndLayoutIfNeeded(
     return;
   }
 
+#if BUILDFLAG(ARKWEB_MENU)
+  if (caret_display_item_client_utils_ &&
+      caret_display_item_client_utils_->IsViewportScale(new_layout_block)) {
+    needs_paint_invalidation_ = true;
+  }
+#endif
+
   const PhysicalBoxFragment* const new_box_fragment =
       rect_and_block.box_fragment;
   if (new_box_fragment != box_fragment_) {

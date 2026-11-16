@@ -13,18 +13,3 @@ diff a/third_party/blink/renderer/core/html/forms/html_form_element.h b/third_pa
                                const v8::PropertyCallbackInfo<v8::Value>&);
  
   private:
-@@ -224,11 +227,13 @@ class CORE_EXPORT HTMLFormElement final : public HTMLElement {
-   // Do not access listed_elements_for_autofill_ directly. Use
-   // AllContainedFormElementsForAutofill() instead.
-   ListedElement::List listed_elements_for_autofill_;
-   // Do not access image_elements_ directly. Use ImageElements() instead.
-   HeapVector<Member<HTMLImageElement>> image_elements_;
--
-+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE)
-+  uint64_t unique_renderer_form_id_;
-+#endif
-   base::OnceClosure cancel_last_submission_;
- 
-   bool is_submitting_ = false;
-   bool in_user_js_submit_event_ = false;
-   bool is_constructing_entry_list_ = false;

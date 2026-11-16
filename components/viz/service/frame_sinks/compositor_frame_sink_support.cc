@@ -894,6 +894,10 @@ SubmitResult CompositorFrameSinkSupport::MaybeSubmitCompositorFrame(
     if (latency.latency_components().size() > 0) {
       latency.AddLatencyNumberWithTimestamp(
           ui::DISPLAY_COMPOSITOR_RECEIVED_FRAME_COMPONENT, now_time);
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
+                        std::to_string(latency.trace_id()), "step", "DISPLAY_COMPOSITOR_RECEIVED_FRAME_COMPONENT");
+#endif
     }
   }
 

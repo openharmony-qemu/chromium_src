@@ -305,7 +305,11 @@ class CORE_EXPORT FrameSelection final
   void ShowTreeForThis() const;
 #endif
 
+#if BUILDFLAG(ARKWEB_FOCUS)
+  void SetFocusedNodeIfNeeded(bool = false);
+#else
   void SetFocusedNodeIfNeeded();
+#endif
   void NotifyTextControlOfSelectionChange(SetSelectionBy);
 
   String SelectedHtmlForClipboard() const;

@@ -13,19 +13,3 @@ diff a/third_party/blink/renderer/core/html/forms/color_chooser_popup_ui_control
    AddProperty("isEyeDropperEnabled", ::features::IsEyeDropperEnabled(), data);
  #if BUILDFLAG(IS_MAC)
    AddProperty("isBorderTransparent", true, data);
-@@ -240,11 +254,15 @@ void ColorChooserPopupUIController::OpenPopup() {
-   DCHECK(!popup_);
-   popup_ = chrome_client_->OpenPagePopup(this);
- }
- 
- void ColorChooserPopupUIController::CancelPopup() {
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+  if (!popup_ || eye_dropper_chooser_)
-+#else
-   if (!popup_)
-+#endif
-     return;
-   chrome_client_->ClosePagePopup(popup_);
- }
- 
- PagePopupController* ColorChooserPopupUIController::CreatePagePopupController(

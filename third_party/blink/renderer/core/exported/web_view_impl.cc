@@ -495,6 +495,10 @@ void UpdateUseOverlayScrollbar(bool use_overlay_scrollbar) {
 
 }  // namespace
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/exported/web_view_impl_for_include.cc"
+#endif
+
 // WebView ----------------------------------------------------------------
 
 WebView* WebView::Create(
@@ -2000,6 +2004,13 @@ void WebView::ApplyWebPreferences(const web_pref::WebPreferences& prefs,
     RuntimeEnabledFeatures::SetStrictMimeTypesForWorkersEnabled(false);
   }
 
+#if BUILDFLAG(IS_ARKWEB)
+  void ApplyOhosWebPreferences(const web_pref::WebPreferences& prefs,
+                               WebView* web_view, WebSettings* settings,
+                               WebViewImpl* web_view_impl);
+  ApplyOhosWebPreferences(prefs, web_view, settings, web_view_impl);
+#endif
+
   RuntimeEnabledFeatures::SetPaymentRequestEnabled(
       prefs.payment_request_enabled);
 
@@ -2502,6 +2513,9 @@ void WebViewImpl::UpdateInspectorDeviceScaleFactorOverride() {
   } else {
     page_->SetInspectorDeviceScaleFactorOverride(1.0f);
   }
+#if BUILDFLAG(ARKWEB_ZOOM)
+  UpdateStyleAndLayoutTreeForInclude(page_.Get());
+#endif  // BUILDFLAG(ARKWEB_ZOOM)
 }
 
 float WebViewImpl::PageScaleFactor() const {

@@ -200,6 +200,9 @@ class CORE_EXPORT InputMethodController final
   FrameSelection& Selection() const;
 
   String ComposingText() const;
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  Member<ArkwebInputMethodControllerUtils> arkweb_input_method_controller_utils_;
+#endif
   void SelectComposition() const;
 
   EphemeralRange EphemeralRangeForOffsets(const PlainTextRange&) const;

@@ -693,6 +693,9 @@ void LocalFrameClientImpl::BeginNavigation(
       base::OptionalFromPtr(initiator_frame_token);
   navigation_info->initiator_navigation_state_keep_alive_handle =
       std::move(initiator_navigation_state_keep_alive_handle);
+#if BUILDFLAG(ARKWEB_EXT_RECEIVE_RESPONSE)
+  navigation_info->is_triggered_by_js = is_triggered_by_js;
+#endif
   LocalFrame* origin_frame =
       origin_window ? origin_window->GetFrame() : nullptr;
   if (origin_frame) {

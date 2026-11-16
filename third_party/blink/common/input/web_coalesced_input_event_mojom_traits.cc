@@ -9,6 +9,9 @@
 
 #include "base/strings/string_util.h"
 #include "base/time/time.h"
+#if BUILDFLAG(ARKWEB_FIT_CONTENT)
+#include "build/build_config.h"
+#endif
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "third_party/blink/public/common/input/web_gesture_event.h"
 #include "third_party/blink/public/common/input/web_keyboard_event.h"

@@ -1,40 +1,4 @@
 diff a/components/viz/service/frame_sinks/frame_sink_manager_impl.cc b/components/viz/service/frame_sinks/frame_sink_manager_impl.cc	(rejected hunks)
-@@ -1,20 +1,23 @@
- // Copyright 2014 The Chromium Authors
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
- #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
-+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/frame_sink_manager_impl_utils.h"
- 
- #include <stddef.h>
- #include <stdint.h>
- 
- #include <algorithm>
- #include <string>
- #include <string_view>
- #include <utility>
- #include <variant>
- 
-+#include "arkweb/build/features/features.h"
-+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/root_compositor_frame_sink_impl_ext.h"
- #include "base/check.h"
- #include "base/check_op.h"
- #include "base/containers/contains.h"
- #include "base/containers/map_util.h"
- #include "base/containers/queue.h"
-@@ -42,10 +45,11 @@
- #include "components/viz/service/frame_sinks/video_capture/frame_sink_video_capturer_impl.h"
- #include "components/viz/service/input/input_manager.h"
- #include "components/viz/service/surfaces/pending_copy_output_request.h"
- #include "components/viz/service/surfaces/surface.h"
- #include "services/viz/privileged/mojom/compositing/frame_sink_manager.mojom.h"
-+#include "arkweb/build/features/features.h"
- #include "third_party/abseil-cpp/absl/functional/overload.h"
- 
- namespace viz {
- 
- FrameSinkManagerImpl::InitParams::InitParams(
 @@ -94,10 +98,11 @@ FrameSinkManagerImpl::FrameSinkManagerImpl(const InitParams& params)
        log_capture_pipeline_in_webrtc_(params.log_capture_pipeline_in_webrtc),
        debug_settings_(params.debug_renderer_settings),

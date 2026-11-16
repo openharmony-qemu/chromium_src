@@ -14,22 +14,6 @@ diff a/third_party/blink/renderer/core/css/element_rule_collector.cc b/third_par
  
  struct CumulativeRulePerfKey {
    String selector;
-@@ -698,10 +702,15 @@ bool ElementRuleCollector::CollectMatchingRulesForListInternal(
-         }
-       }
-     }
- 
-     matched++;
-+
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+    DidMatchCssRuleForInclude(rule_data, context_, result_);
-+#endif
-+
-     if (perf_trace_enabled) {
-       selector_statistics_collector.SetDidMatch();
-     }
-     unsigned layer_order = layer_seeker.SeekLayerOrder(rule_data.GetPosition());
-     DidMatchRule(&rule_data, layer_order, container_query, result.proximity,
 @@ -908,22 +917,24 @@ DISABLE_CFI_PERF bool ElementRuleCollector::CollectMatchingRulesInternal(
      // would never find any rule buckets matching them anyway),
      // but they may cause reallocation of the vector. For this reason,

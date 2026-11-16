@@ -1,19 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/local_frame_client_impl.h b/third_party/blink/renderer/core/frame/local_frame_client_impl.h	(rejected hunks)
-@@ -32,10 +32,14 @@
- #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_LOCAL_FRAME_CLIENT_IMPL_H_
- #define THIRD_PARTY_BLINK_RENDERER_CORE_FRAME_LOCAL_FRAME_CLIENT_IMPL_H_
- 
- #include <memory>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/memory/scoped_refptr.h"
- #include "base/time/time.h"
- #include "base/unguessable_token.h"
- #include "mojo/public/cpp/bindings/pending_remote.h"
- #include "mojo/public/cpp/bindings/receiver_set.h"
 @@ -146,11 +163,16 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
        const LocalFrameToken* initiator_frame_token,
        SourceLocation* source_location,

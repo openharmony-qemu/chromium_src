@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/frame_sink_manager_impl_utils.h"
 
 #include <stddef.h>
 #include <stdint.h>
@@ -13,6 +14,8 @@
 #include <utility>
 #include <variant>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/root_compositor_frame_sink_impl_ext.h"
 #include "base/check.h"
 #include "base/check_op.h"
 #include "base/command_line.h"
@@ -46,6 +49,7 @@
 #include "components/viz/service/surfaces/pending_copy_output_request.h"
 #include "components/viz/service/surfaces/surface.h"
 #include "services/viz/privileged/mojom/compositing/frame_sink_manager.mojom.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/abseil-cpp/absl/functional/overload.h"
 
 #if BUILDFLAG(IS_MAC)

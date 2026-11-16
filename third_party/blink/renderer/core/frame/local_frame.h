@@ -104,6 +104,10 @@
 #include "ui/gfx/geometry/transform.h"
 #include "ui/gfx/image/image_skia.h"
 
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/media/video_url_loader_manager.h"
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
 namespace base {
 class SingleThreadTaskRunner;
 }

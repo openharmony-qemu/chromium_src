@@ -268,6 +268,11 @@ void HTMLObjectElement::RemovedFrom(ContainerNode& insertion_point) {
 
 void HTMLObjectElement::ChildrenChanged(const ChildrenChange& change) {
   HTMLPlugInElement::ChildrenChanged(change);
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  if (IsNativeType()) {
+    HandleParamAlterations(change);
+  }
+#endif
   if (isConnected() && !UseFallbackContent()) {
     SetNeedsPluginUpdate(true);
     ReattachOnPluginChangeIfNeeded(/*require_layout=*/true);

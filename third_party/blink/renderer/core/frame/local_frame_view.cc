@@ -3711,6 +3711,10 @@ void LocalFrameView::UpdateStyleAndLayout() {
         (new_visual_viewport_size != visual_viewport_size);
     SetNeedsUpdateGeometries();
     PerformPostLayoutTasks(visual_viewport_size_changed);
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    utils_->PerformLayoutOnPreload(GetFrame().GetDocument());
+#endif
     GetFrame().GetDocument()->LayoutUpdated();
   }
   UpdateGeometriesIfNeeded();

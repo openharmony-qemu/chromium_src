@@ -290,7 +290,11 @@ void ColorChooserPopupUIController::OpenPopup() {
 }
 
 void ColorChooserPopupUIController::CancelPopup() {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (!popup_ || eye_dropper_chooser_)
+#else
   if (!popup_)
+#endif
     return;
   chrome_client_->ClosePagePopup(popup_);
 }

@@ -59,6 +59,9 @@
 #include "third_party/blink/renderer/platform/text/date_time_format.h"
 #include "third_party/blink/renderer/platform/text/platform_locale.h"
 #include "ui/base/ui_base_features.h"
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+#include "arkweb/build/features/features.h"
+#endif
 
 namespace blink {
 

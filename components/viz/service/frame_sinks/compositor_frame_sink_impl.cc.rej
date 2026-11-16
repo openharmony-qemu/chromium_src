@@ -1,19 +1,4 @@
 diff a/components/viz/service/frame_sinks/compositor_frame_sink_impl.cc b/components/viz/service/frame_sinks/compositor_frame_sink_impl.cc	(rejected hunks)
-@@ -18,10 +19,14 @@
- #include "components/viz/service/frame_sinks/frame_sink_bundle_impl.h"
- #include "components/viz/service/frame_sinks/frame_sink_manager_impl.h"
- #include "services/viz/public/mojom/compositing/layer_context.mojom.h"
- #include "ui/gfx/overlay_transform.h"
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/compositor_frame_sink_impl_utils.h"
-+#endif
-+
- namespace viz {
- 
- namespace {
- 
- // Helper class which implements the CompositorFrameSinkClient interface so it
 @@ -151,15 +159,24 @@ void CompositorFrameSinkImpl::SetParams(
    if (params->no_compositor_frame_acks) {
      support_->SetNoCompositorFrameAcks();

@@ -97,6 +97,7 @@
 #include "ui/base/mojom/menu_source_type.mojom-blink-forward.h"
 #include "ui/base/mojom/window_show_state.mojom-blink-forward.h"
 #include "ui/gfx/ca_layer_result.h"
+#include "arkweb/build/features/features.h"
 
 namespace gfx {
 class Point;
@@ -840,6 +841,9 @@ class CORE_EXPORT WebFrameWidgetImpl
   // Request a new `viz::LocalSurfaceId` on the compositor thread.
   void RequestNewLocalSurfaceId();
 
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+  void ReSendLanguage() override;
+#endif // ARKWEB_COMPOSITE_RENDER
   void OnDevToolsSessionConnectionChanged(bool attached);
 
 

@@ -1987,6 +1987,20 @@ bool NavigationControllerImpl::RendererDidNavigate(
     NavigationRequest* navigation_request) {
   DCHECK(navigation_request);
 
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  NavigationEntry* last_entry = GetLastCommittedEntry();
+  std::vector<GURL> previous_redirect_chain;
+  base::flat_map<GURL, ohos_safe_browsing::OhosSbBlockingPageInfo> previous_blocking_page_info_cache;
+  bool previous_is_js_redirect = false;
+  if (last_entry) {
+    ohos_safe_browsing::NavigationEntrySafeBrowsingData* last_entry_safe_browsing_data =
+        ohos_safe_browsing::NavigationEntrySafeBrowsingData::GetOrCreate(last_entry);
+    previous_redirect_chain = last_entry_safe_browsing_data->GetRedirectChain();
+    previous_blocking_page_info_cache = last_entry_safe_browsing_data->GetSbBlockingPageInfoCache();
+    previous_is_js_redirect = last_entry_safe_browsing_data->is_js_redirect();
+  }
+#endif // ARKWEB_SAFEBROWSING
+
   // Create a scoped object that will ensure at most one NavigationStateChanged
   // notification is sent (if any) at the end of RendererDidNavigate. This
   // avoids redundant notifications (which can be expensive) without risking a
@@ -5085,9 +5099,17 @@ NavigationControllerImpl::CreateNavigationRequestFromLoadParams(
   navigation_request->set_force_new_browsing_instance(
       params.force_new_browsing_instance);
   navigation_request->set_force_new_compositor(params.force_new_compositor);
+
   if (params.force_no_https_upgrade) {
     navigation_request->set_force_no_https_upgrade();
   }
+
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+  if (params.https_upgrades_policy != content::HttpsUpgradesPolicy::NONE) {
+    navigation_request->set_https_upgrades_policy(params.https_upgrades_policy);
+  }
+#endif
+
   navigation_request->set_remove_extra_headers_on_cross_origin_redirect(
       params.remove_extra_headers_on_cross_origin_redirect);
   return navigation_request;

@@ -87,26 +87,6 @@ diff a/base/allocator/partition_allocator/src/partition_alloc/shim/shim_alloc_fu
  
  PA_ALWAYS_INLINE void* ShimRealloc(void* address, size_t size, void* context) {
    const allocator_shim::AllocatorDispatch* const chain_head =
-@@ -186,11 +229,18 @@ PA_ALWAYS_INLINE void* ShimRealloc(void* address, size_t size, void* context) {
-   while (!ptr && size != 0 &&
-          allocator_shim::internal::g_call_new_handler_on_malloc_failure &&
-          allocator_shim::internal::CallNewHandler(size)) [[unlikely]] {
-     ptr = chain_head->realloc_function(address, size, context);
-   }
--
-+#if PA_BUILDFLAG(IS_OHOS)
-+  if (ptr != nullptr) {
-+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
-+    OhosRestrace(RES_VMA_ARKWEB, ptr, size, TAG_RES_VMA_ARKWEB, true);
-+  } else if (address != nullptr && size == 0) {
-+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
-+  }
-+#endif
-   return ptr;
- }
- 
- PA_ALWAYS_INLINE void* ShimMemalign(size_t alignment,
-                                     size_t size,
 @@ -309,11 +384,13 @@ PA_ALWAYS_INLINE void* ShimAlignedMalloc(size_t size,
    while (!ptr &&
           allocator_shim::internal::g_call_new_handler_on_malloc_failure &&
@@ -122,32 +102,3 @@ diff a/base/allocator/partition_allocator/src/partition_alloc/shim/shim_alloc_fu
  
  PA_ALWAYS_INLINE void* ShimAlignedRealloc(void* address,
                                            size_t size,
-@@ -330,17 +407,27 @@ PA_ALWAYS_INLINE void* ShimAlignedRealloc(void* address,
-          allocator_shim::internal::g_call_new_handler_on_malloc_failure &&
-          allocator_shim::internal::CallNewHandler(size)) [[unlikely]] {
-     ptr =
-         chain_head->aligned_realloc_function(address, size, alignment, context);
-   }
--
-+#if PA_BUILDFLAG(IS_OHOS)
-+  if (ptr != nullptr) {
-+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
-+    OhosRestrace(RES_VMA_ARKWEB, ptr, size, TAG_RES_VMA_ARKWEB, true);
-+  } else if (address != nullptr && size == 0) {
-+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
-+  }
-+#endif
-   return ptr;
- }
- 
- PA_ALWAYS_INLINE void ShimAlignedFree(void* address, void* context) {
-   const allocator_shim::AllocatorDispatch* const chain_head =
-       allocator_shim::internal::GetChainHead();
-+#if PA_BUILDFLAG(IS_OHOS)
-+  OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
-+#endif
-   return chain_head->aligned_free_function(address, context);
- }
- 
- #undef PA_ALWAYS_INLINE
- 

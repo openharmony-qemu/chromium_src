@@ -256,7 +256,14 @@ PA_ALWAYS_INLINE void* ShimRealloc(void* address,
          allocator_shim::internal::CallNewHandler(size)) [[unlikely]] {
     ptr = chain_head->realloc_function(address, size, alloc_token, context);
   }
-
+#if PA_BUILDFLAG(IS_OHOS)
+  if (ptr != nullptr) {
+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
+    OhosRestrace(RES_VMA_ARKWEB, ptr, size, TAG_RES_VMA_ARKWEB, true);
+  } else if (address != nullptr && size == 0) {
+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
+  }
+#endif
   return ptr;
 }
 
@@ -443,13 +450,23 @@ PA_ALWAYS_INLINE void* ShimAlignedRealloc(
     ptr = chain_head->aligned_realloc_function(address, size, alignment,
                                                alloc_token, context);
   }
-
+#if PA_BUILDFLAG(IS_OHOS)
+  if (ptr != nullptr) {
+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
+    OhosRestrace(RES_VMA_ARKWEB, ptr, size, TAG_RES_VMA_ARKWEB, true);
+  } else if (address != nullptr && size == 0) {
+    OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
+  }
+#endif
   return ptr;
 }
 
 PA_ALWAYS_INLINE void ShimAlignedFree(void* address, void* context) {
   const allocator_shim::AllocatorDispatch* const chain_head =
       allocator_shim::internal::GetChainHead();
+#if PA_BUILDFLAG(IS_OHOS)
+  OhosRestrace(RES_VMA_ARKWEB, address, 0, TAG_RES_VMA_ARKWEB, false);
+#endif
   return chain_head->aligned_free_function(address, context);
 }
 

@@ -1,17 +1,4 @@
 diff a/cc/mojo_embedder/async_layer_tree_frame_sink.cc b/cc/mojo_embedder/async_layer_tree_frame_sink.cc	(rejected hunks)
-@@ -5,10 +5,12 @@
- #include "cc/mojo_embedder/async_layer_tree_frame_sink.h"
- 
- #include <utility>
- #include <variant>
- 
-+#include "arkweb/build/features/features.h"
-+#include "arkweb/chromium_ext/base/process/process_handle_posix_ex.h"
- #include "base/functional/bind.h"
- #include "base/metrics/histogram.h"
- #include "base/metrics/histogram_functions.h"
- #include "base/metrics/histogram_macros.h"
- #include "base/task/common/task_annotator.h"
 @@ -89,10 +91,11 @@ AsyncLayerTreeFrameSink::AsyncLayerTreeFrameSink(
            params->use_begin_frame_presentation_feedback),
        num_did_not_produce_frame_before_internal_begin_frame_source_(
@@ -70,32 +57,3 @@ diff a/cc/mojo_embedder/async_layer_tree_frame_sink.cc b/cc/mojo_embedder/async_
  }
  
  void AsyncLayerTreeFrameSink::SetLocalSurfaceId(
-@@ -596,7 +649,28 @@ void AsyncLayerTreeFrameSink::SetTimeSourceOfInternalBeginFrameForTesting(
-   internal_begin_frame_source_ =
-       std::make_unique<viz::DelayBasedBeginFrameSource>(
-           std::move(source), viz::BeginFrameSource::kNotRestartableId);
- }
- 
-+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
-+void AsyncLayerTreeFrameSink::OnSetBypassVsyncCondition(int32_t condition) {
-+  DCHECK(compositor_frame_sink_ptr_);
-+  compositor_frame_sink_ptr_->OnSetBypassVsyncCondition(condition);
-+}
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+void AsyncLayerTreeFrameSink::UpdateThrottleMode(bool is_enable) {
-+  DCHECK(compositor_frame_sink_ptr_);
-+  compositor_frame_sink_ptr_->UpdateThrottleMode(is_enable);
-+}
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
-+void AsyncLayerTreeFrameSink::InitSoftwareCompositorRender(
-+    SoftwareCompositorRegistryOhos* registry) {
-+  async_layer_tree_frame_sink_utils_->InitSoftComRenderArkWebSoftCom(registry);
-+}
-+#endif
-+
- }  // namespace mojo_embedder
- }  // namespace cc

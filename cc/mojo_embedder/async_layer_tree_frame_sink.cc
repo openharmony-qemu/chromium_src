@@ -7,6 +7,8 @@
 #include <utility>
 #include <variant>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/base/process/process_handle_posix_ex.h"
 #include "base/functional/bind.h"
 #include "base/logging.h"
 #include "base/metrics/histogram.h"
@@ -508,6 +510,27 @@ void AsyncLayerTreeFrameSink::UpdateNeedsBeginFramesInternal(
 }
 
 
+
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+void AsyncLayerTreeFrameSink::OnSetBypassVsyncCondition(int32_t condition) {
+  DCHECK(compositor_frame_sink_ptr_);
+  compositor_frame_sink_ptr_->OnSetBypassVsyncCondition(condition);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+void AsyncLayerTreeFrameSink::UpdateThrottleMode(bool is_enable) {
+  DCHECK(compositor_frame_sink_ptr_);
+  compositor_frame_sink_ptr_->UpdateThrottleMode(is_enable);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+void AsyncLayerTreeFrameSink::InitSoftwareCompositorRender(
+    SoftwareCompositorRegistryOhos* registry) {
+  async_layer_tree_frame_sink_utils_->InitSoftComRenderArkWebSoftCom(registry);
+}
+#endif
 
 }  // namespace mojo_embedder
 }  // namespace cc

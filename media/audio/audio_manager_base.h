@@ -23,7 +23,12 @@
 #include "media/audio/audio_manager.h"
 #include "media/audio/audio_output_dispatcher.h"
 #include "media/media_buildflags.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/abseil-cpp/absl/container/flat_hash_set.h"
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+#include "third_party/abseil-cpp/absl/container/flat_hash_map.h"
+#include "base/synchronization/lock.h"
+#endif // ARKWEB_MEDIA_CAPTURE
 
 namespace media {
 

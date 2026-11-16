@@ -284,6 +284,11 @@ class NET_EXPORT HostResolver {
     // std::nullopt if the resolution is not completed or failed.
     virtual std::optional<ResolutionDetails> GetResolutionDetails() const = 0;
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+    virtual ResolveInfo GetResolveInfo() const { return {}; }
+    virtual bool SecureDnsFallbackResolved() const = 0;
+#endif
+
     // TODO(crbug.com/403373872): Remove this method once we identify the cause
     // of the bug.
     // Returns a string representation of the state of the request.

@@ -96,6 +96,12 @@ void VideoFrameMetadata::MergeMetadataFrom(
 
 void VideoFrameMetadata::ClearTextureFrameMetadata() {
   read_lock_fences_enabled = false;
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  render_video_view = false;
+#endif
+#if BUILDFLAG(ARKWEB_AI_HDR)
+  is_ai_hdr_active = false;
+#endif
 }
 
 }  // namespace media

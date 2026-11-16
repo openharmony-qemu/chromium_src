@@ -151,7 +151,13 @@ class MEDIA_EXPORT DemuxerManager {
   bool IsStreaming() const;
   bool IsLiveContent() const;
   bool IsManifestDemuxerURL() const;
-
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  const std::string GetMimeType() const;
+  int32_t GetByteRate() const;
+  int64_t GetFileSize() const;
+  const std::vector<std::string> GetAudioCodecs() const;
+  const std::vector<std::string> GetVideoCodecs() const;
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
  private:
   // Demuxer creation and helper methods
   std::unique_ptr<Demuxer> CreateChunkDemuxer();

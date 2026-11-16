@@ -31,12 +31,19 @@
 #include "media/audio/fake_audio_output_stream.h"
 #include "media/base/device_enumeration_outcome.h"
 #include "media/base/media_switches.h"
-
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+#include "arkweb/chromium_ext/media/audio/audio_manager_base_for_include.cc"
+#endif // ARKWEB_MEDIA_CAPTURE
 namespace media {
 
 namespace {
 
+#if BUILDFLAG(IS_OHOS)
+const int kStreamCloseDelaySeconds = 100000;
+#else
 const int kStreamCloseDelaySeconds = 5;
+#endif
 
 // Default maximum number of output streams that can be open simultaneously
 // for all platforms.
@@ -439,6 +446,12 @@ AudioOutputStream* AudioManagerBase::MakeAudioOutputStream(
 
   if (stream) {
     ++num_output_streams_;
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+	  {
+	    base::AutoLock lock(stream_parameters_map_lock_);
+	    stream_parameters_map_[stream] = params;
+	  }
+#endif // ARKWEB_MEDIA_CAPTURE
     SendLogMessage(
         log_callback,
         base::StrCat({__func__, " => (number of streams=",

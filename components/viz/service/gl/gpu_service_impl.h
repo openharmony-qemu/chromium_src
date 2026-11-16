@@ -400,6 +400,52 @@ class VIZ_SERVICE_EXPORT GpuServiceImpl
   using PriorityChangedCallback =
       base::RepeatingCallback<void(base::Process::Priority /*priority*/)>;
   void SetPriorityChangedCallback(PriorityChangedCallback);
+#if BUILDFLAG(ARKWEB_SLIDE_LTPO)
+  void SetVisible(int32_t nweb_id, bool visible) override;
+  void SetHasTouchPoint(bool has_touch_point) override;
+  void ReportSlidingFrameRate(int32_t frame_rate) override;
+  void SetLTPOStrategy(int32_t strategy) override;
+#endif
+#if BUILDFLAG(ARKWEB_INVISIBLE_RENDER_THROTTLE)
+  void SetWebComponentVisible(int32_t nweb_id, bool visible) override;
+  void InitInvisibleThrottle(int32_t strategy, int32_t timeout, int32_t ratio) override;
+#endif
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  void DumpGpuInfo(DumpGpuInfoCallback callback) override;
+#endif
+
+#if BUILDFLAG(ARKWEB_REPORT_LOSS_FRAME)
+  void StartMonitor(int32_t nweb_id) override;
+  void StopMonitor() override;
+  void ReportDynamicFrameLoss(
+      const OHOS::NWeb::HiAppeventAdapter::DynamicFrameDropInfo& info);
+  void InitFrameLossMonitor();
+#endif
+
+#if BUILDFLAG(ARKWEB_D_VSYNC)
+  void SetIsFling(bool is_fling_enabled) override;
+#endif
+
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  void SendBlanklessSnapshotInfo(mojom::BlanklessSendInfoPtr infoPtr,
+                                 mojo::ScopedSharedBufferHandle buffer,
+                                 mojom::BlanklessBitmapMetadataPtr metadata);
+
+  void ClearBlanklessSnapshotInfo(uint64_t blankless_key);
+  void OnFrameSnapshotCopyOutputResult(std::unique_ptr<CopyOutputResult> result);
+#endif
+
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE) || BUILDFLAG(ARKWEB_SAFEBROWSING)
+  base::WeakPtr<GpuServiceImpl> GetWeakPtr() const;
+#endif
+
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  void OnAdfFrameSnapshotCopyOutputResult(std::unique_ptr<CopyOutputResult> result);
+  void SendAntiFraudSnapshotInfo(mojo::ScopedSharedBufferHandle buffer,
+                                 mojom::SbBitmapMetadataPtr metadata);
+  bool TakeIsAllowSnapshot();
+  void RequestSnapshotOnce() override;
+#endif
 
  private:
   void InitializeWithHostInternal(

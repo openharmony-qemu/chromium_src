@@ -611,6 +611,11 @@ class VIZ_SERVICE_EXPORT SkiaRenderer
   // Single-entry reuse pool for scanout backings.
   std::optional<RenderPassBacking> scanout_backing_for_reuse_;
 
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+  bool is_partial_damage_ = false;
+  gfx::Rect skia_last_damage_rect_;
+#endif
+
 #if BUILDFLAG(ENABLE_VULKAN) && BUILDFLAG(IS_CHROMEOS) && \
     BUILDFLAG(USE_V4L2_CODEC)
   bool is_protected_pool_idle_ = true;
@@ -619,6 +624,11 @@ class VIZ_SERVICE_EXPORT SkiaRenderer
   gpu::Mailbox GetProtectedSharedImage(bool is_10bit);
   void MaybeFreeProtectedPool();
 #endif
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  bool is_delegated_enabled_ = false;
+#endif
+
 };
 
 }  // namespace viz

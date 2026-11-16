@@ -334,6 +334,46 @@ target(link_target_type, "renderer") {
     "//v8",
   ]
 
+  if (is_arkweb) {
+    include_dirs = ohos_src_includes
+    public_deps += [ "//cef/ohos_cef_ext/libcef/common/mojom:mojom_javascript_bridge" ]
+    deps += [
+      "//ohos_glue:ohos_adapter_glue_source",
+      "//arkweb/chromium_ext/gpu/ipc/common:ohos_nweb_native_window_tracker",
+      "//base:base_static",
+    ]
+
+    if (arkweb_crashpad) {
+      deps += [
+        "//arkweb/chromium_ext/content/browser/dfx:memory_monitor_render",
+        "//arkweb/chromium_ext/content/browser/dfx:appfreeze_monitor",
+      ]
+    }
+
+    if (arkweb_report_sys_event) {
+      deps += [ "//arkweb/chromium_ext/content/browser/dfx:dfx_event_sender" ]
+    }
+
+    if (arkweb_jsheap_dump) {
+      deps += [ "//arkweb/chromium_ext/v8/heap_dump:dfx_jsheapdump_render" ]
+    }
+
+    if (arkweb_v8_oom_monitor) {
+      deps += [ "//arkweb/chromium_ext/v8/dfx/oom_mojom:dfx_v8oom_render" ]
+    }
+
+    if (arkweb_blank_screen_monitor) {
+      deps += [ "//arkweb/chromium_ext/components/blank_screen:blank_screen_monitor" ]
+    }
+
+    sources += arkweb_content_renderer_sources
+    sources += arkweb_content_render_sources
+
+    sources += [
+      "renderer_main_platform_delegate_linux.cc",
+    ]
+  }
+
   if (is_android) {
     deps += [
       # Used by Android WebView only.

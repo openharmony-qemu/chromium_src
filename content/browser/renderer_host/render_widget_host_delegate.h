@@ -64,7 +64,9 @@ class TextInputManager;
 class VisibleTimeRequestTrigger;
 class WebContents;
 enum class KeyboardEventProcessingResult;
-
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+enum class RendererIsUnresponsiveReason;
+#endif
 //
 // RenderWidgetHostDelegate
 //

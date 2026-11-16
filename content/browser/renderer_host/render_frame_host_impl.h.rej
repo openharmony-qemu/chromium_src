@@ -11,23 +11,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.h b/content/browser/
  #include "base/containers/unique_ptr_adapters.h"
  #include "base/files/file_path.h"
  #include "base/functional/callback.h"
-@@ -2467,10 +2515,16 @@ class CONTENT_EXPORT RenderFrameHostImpl
-   void SetVirtualKeyboardMode(ui::mojom::VirtualKeyboardMode mode) override;
-   void VisibilityChanged(blink::mojom::FrameVisibility) override;
-   void DidChangeThemeColor(std::optional<SkColor> theme_color) override;
-   void DidChangeBackgroundColor(const SkColor4f& background_color,
-                                 bool color_adjust) override;
-+#if BUILDFLAG(ARKWEB_EXT_FREE_COPY)
-+  void NotifyContextMenuWillShow() override;
-+#endif
-+#if BUILDFLAG(ARKWEB_GET_SCROLL_OFFSET)
-+  void OnOverScrollOffsetChanged(float offset_x, float offset_y) override;
-+#endif
-   void DidFailLoadWithError(const GURL& url, int32_t error_code) override;
-   void DidFocusFrame() override;
-   void DidCallFocus() override;
-   void EnforceInsecureRequestPolicy(
-       blink::mojom::InsecureRequestPolicy policy) override;
 @@ -2532,10 +2586,15 @@ class CONTENT_EXPORT RenderFrameHostImpl
    void MaybeStartOutermostMainFrameNavigation(
        const std::vector<GURL>& urls) override;

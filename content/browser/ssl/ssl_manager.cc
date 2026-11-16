@@ -65,6 +65,12 @@ void OnAllowCertificate(SSLErrorHandler* handler,
                         bool record_decision,
                         CertificateRequestResultType decision) {
   CHECK(handler->ssl_info().is_valid(), base::NotFatalUntil::M160);
+#if BUILDFLAG(IS_ARKWEB_EXT)
+  bool ssl_cert_valid = handler->ssl_info().is_valid();
+  if (!ssl_cert_valid) {
+    ReportArkwebSslCertErrorInfo(handler->request_url().GetHost());
+  }
+#endif
   switch (decision) {
     case CERTIFICATE_REQUEST_RESULT_TYPE_CONTINUE:
       // Note that we should not call SetMaxSecurityStyle here, because

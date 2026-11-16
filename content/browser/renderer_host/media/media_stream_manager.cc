@@ -3642,6 +3642,10 @@ void MediaStreamManager::Aborted(
     }
   }
 
+
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+  AsMediaStreamManagerExt()->SendScreenCaptureState(capture_session_id.ToString(), SCREEN_CAPTURE_ABORTED);
+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
   StopDevice(stream_type, capture_session_id);
 }
 

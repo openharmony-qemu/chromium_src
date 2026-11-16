@@ -24,20 +24,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
    DCHECK(RenderThread::IsMainThread());
    blink_interface_registry_ = std::make_unique<BlinkInterfaceRegistryImpl>(
        registry_.GetWeakPtr(), associated_interfaces_.GetWeakPtr());
-@@ -2008,10 +2059,13 @@ void RenderFrameImpl::Initialize(blink::WebFrame* parent) {
-       std::move(pending_frame_receiver_),
-       GetTaskRunner(blink::TaskType::kInternalNavigationAssociated));
-   agent_scheduling_group_->AddFrameRoute(
-       frame_token_,
-       this, GetTaskRunner(blink::TaskType::kInternalNavigationAssociated));
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  implUtils->ReportRenderInitBlock();
-+#endif
- }
- 
- void RenderFrameImpl::GetInterface(
-     const std::string& interface_name,
-     mojo::ScopedMessagePipeHandle interface_pipe) {
 @@ -2689,10 +2776,20 @@ void RenderFrameImpl::CommitNavigation(
        std::move(commit_params->view_transition_state);
    navigation_params->navigation_timings
@@ -78,20 +64,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  #endif
  
      GURL url;
-@@ -4017,10 +4211,13 @@ void RenderFrameImpl::DidCommitDocumentReplacementNavigation(
-     observer.DidStartNavigation(document_loader->GetUrl(), std::nullopt);
-   for (auto& observer : observers_)
-     observer.ReadyToCommitNavigation(document_loader);
-   for (auto& observer : observers_)
-     observer.DidCreateNewDocument();
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
-+  ResetBlankScreenMonitorForNavigation();
-+#endif
-   auto navigation_state = NavigationState::CreateForSynchronousCommit();
-   ui::PageTransition transition =
-       GetTransitionType(document_loader, navigation_state.get(), IsMainFrame(),
-                         GetWebView()->IsFencedFrameRoot());
-   NotifyObserversOfNavigationCommit(transition);
 @@ -4104,10 +4301,22 @@ void RenderFrameImpl::DidDispatchDOMContentLoadedEvent() {
                 "RenderFrameImpl::DidDispatchDOMContentLoadedEvent",
                 "frame_token", frame_token_);
@@ -169,21 +141,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
        mojo_js_interface_broker_.is_valid()) {
      // MojoJS interface broker can be enabled on subframes, and will limit the
      // interfaces JavaScript can request to those provided in the broker.
-@@ -4710,10 +4943,14 @@ void RenderFrameImpl::DidCreateScriptContext(v8::Local<v8::Context> context,
-         context, std::move(mojo_js_interface_broker_));
-   }
- 
-   for (auto& observer : observers_)
-     observer.DidCreateScriptContext(context, world_id);
-+
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
-+  DidCreateScriptContextForBlankScreen(context, world_id);
-+#endif
- }
- 
- void RenderFrameImpl::WillReleaseScriptContext(v8::Local<v8::Context> context,
-                                                int world_id) {
-   for (auto& observer : observers_)
 @@ -4899,10 +5142,13 @@ RenderFrameImpl::MakeDidCommitProvisionalLoadParams(
    // one if this navigation is committing without the browser process asking for
    // it.

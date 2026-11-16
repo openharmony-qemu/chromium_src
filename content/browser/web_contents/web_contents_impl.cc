@@ -3456,13 +3456,20 @@ bool WebContentsImpl::NeedToFirePageCloseEvents(
     return false;
   }
 
+#if BUILDFLAG(ARKWEB_DISATCH_BEFORE_UNLOAD)
+  // The return value of NeedToFireBeforeUnloadOrUnloadEvents will not be saved
+  // after receiving a ClosePage ACK.
+  if (GetPrimaryMainFrame() && GetPrimaryMainFrame()->IsJsDialogShowOrBeforeUnloadTimedOut()) {
+    return false;
+  }
+#else
   // Don't fire if the main frame indicates that beforeunload and unload have
   // already executed (e.g., after receiving a ClosePage ACK) or should be
   // ignored.
   if (GetPrimaryMainFrame()->IsPageReadyToBeClosed()) {
     return false;
   }
-
+#endif // ARKWEB_DISATCH_BEFORE_UNLOAD
   for (FrameTreeNode* node : primary_frame_tree_.Nodes()) {
     RenderFrameHostImpl* rfh = node->current_frame_host();
 
@@ -8335,6 +8342,10 @@ void WebContentsImpl::DidStartNavigation(NavigationHandle* navigation_handle) {
     should_focus_location_bar_by_default_ =
         GetController().IsInitialNavigation() && !is_renderer_initiated &&
         url == url::kAboutBlankURL;
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+    AsWebContentsImplExt()->DetectBlankScreen(
+        navigation_handle->GetURL().spec());
+#endif
   }
 }
 

@@ -392,7 +392,14 @@ void RenderProcessHostImpl::IOThreadHostImpl::BindHostReceiver(
       return;
     }
   }
-
+#if BUILDFLAG(ARKWEB_CSS_FONT)
+  if (auto font_data_receiver =
+          receiver.As<font_data_service::mojom::FontDataService>()) {
+    font_data_service::FontDataServiceImpl::ConnectToFontService(
+        std::move(font_data_receiver));
+    return;
+  }
+#endif
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
   if (features::IsFontDataServiceEnabled()) {
     if (auto font_data_receiver =

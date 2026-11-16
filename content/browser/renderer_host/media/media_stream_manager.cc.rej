@@ -33,18 +33,3 @@ diff a/content/browser/renderer_host/media/media_stream_manager.cc b/content/bro
    // the UI thread to fetch a pointer to the MSM. In particular on Android,
    // it can be problematic to post to a UI thread from arbitrary worker
    // threads since attaching to the VM is required and we may have to access
-@@ -3552,10 +3585,14 @@ void MediaStreamManager::Aborted(
-     const base::UnguessableToken& capture_session_id) {
-   DCHECK_CURRENTLY_ON(BrowserThread::IO);
-   SendLogMessage(base::StringPrintf(
-       "Aborted({stream_type=%s}, {session_id=%s})",
-       StreamTypeToString(stream_type), capture_session_id.ToString().c_str()));
-+
-+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
-+  AsMediaStreamManagerExt()->SendScreenCaptureState(capture_session_id.ToString(), SCREEN_CAPTURE_ABORTED);
-+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
-   StopDevice(stream_type, capture_session_id);
- }
- 
- void MediaStreamManager::UseFakeUIFactoryForTests(
-     base::RepeatingCallback<std::unique_ptr<FakeMediaStreamUIProxy>(void)>

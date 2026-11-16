@@ -610,6 +610,9 @@ void VideoCaptureController::OnBufferRetired(int buffer_id) {
 
 void VideoCaptureController::OnError(media::VideoCaptureError error) {
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M152);
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  EmitLogMessage(__func__, 1);
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
   state_ = State::kError;
   PerformForClientsWithOpenSession(base::BindRepeating(&CallOnError, error));
 }

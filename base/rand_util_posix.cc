@@ -68,9 +68,18 @@ class URandomFd {
 
 #endif  // !BUILDFLAG(IS_APPLE)
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
 
 bool KernelSupportsGetRandom() {
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+  if (base::SysInfo::OperatingSystemName() != "Linux") {
+    return true;
+  }
+  if (base::SysInfo::KernelVersionNumber::Current() <
+        base::SysInfo::KernelVersionNumber(3, 17)) {
+    LOG(WARNING) << "linux kernel version is too olf, don't support getrandom syscall";
+  }
+#endif
   return base::SysInfo::KernelVersionNumber::Current() >=
          base::SysInfo::KernelVersionNumber(3, 17);
 }
@@ -135,7 +144,8 @@ void RandBytesInternal(span<uint8_t> output, bool avoid_allocation) {
 #elif BUILDFLAG(IS_APPLE)
   CHECK(CCRandomGenerateBytes(output.data(), output.size()) == kCCSuccess);
 #else
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#if (BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
+     BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB))
   // On Android it is mandatory to check that the kernel _version_ has the
   // support for a syscall before calling. The same check is made on Linux and
   // ChromeOS to avoid making a syscall that predictably returns ENOSYS.

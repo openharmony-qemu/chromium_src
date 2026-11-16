@@ -1,17 +1,4 @@
 diff a/sandbox/policy/sandbox_type.cc b/sandbox/policy/sandbox_type.cc	(rejected hunks)
-@@ -32,11 +32,11 @@ constexpr char kAudioSandbox[] = "audio";
- constexpr char kServiceSandbox[] = "service";
- constexpr char kServiceSandboxWithJit[] = "service_with_jit";
- constexpr char kSpeechRecognitionSandbox[] = "speech_recognition";
- 
- #if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
--    BUILDFLAG(IS_WIN)
-+    BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
- constexpr char kPrintBackendSandbox[] = "print_backend";
- constexpr char kScreenAISandbox[] = "screen_ai";
- #endif
- 
- #if BUILDFLAG(IS_WIN)
 @@ -133,11 +133,11 @@ void SetCommandLineFlagsForSandboxType(base::CommandLine* command_line,
      case Sandbox::kPdfConversion:
      case Sandbox::kIconReader:

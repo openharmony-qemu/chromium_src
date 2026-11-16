@@ -143,7 +143,11 @@ void WakeLock::CreateWakeLock() {
   DCHECK(!wake_lock_);
 
   wake_lock_ = std::make_unique<PowerSaveBlocker>(type_, reason_, *description_,
-                                                  main_task_runner_);
+                                                  main_task_runner_
+                                                  #if BUILDFLAG(ARKWEB_SCREEN_LOCK)
+                                                  , context_id_
+                                                  #endif //BUILDFLAG(ARKWEB_SCREEN_LOCK)
+                                                  );
   observer_->OnWakeLockActivated(type_);
 
 #if BUILDFLAG(IS_ANDROID)

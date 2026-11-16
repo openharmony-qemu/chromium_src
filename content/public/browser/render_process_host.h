@@ -137,10 +137,19 @@ namespace mojom {
 class Renderer;
 }  // namespace mojom
 
+#if BUILDFLAG(IS_ARKWEB)
+enum class RenderProcessMode {
+    SINGLE_MODE = 0,
+    MULTIPLE_MODE = 1,
+    DEFAULT_MODE = 2,
+};
+#endif
+
 // Interface that represents the browser side of the browser <-> renderer
 // communication channel. There will generally be one RenderProcessHost per
 // renderer process.
 class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
+                                         public RenderProcessHostOhos,
                                          public base::SupportsUserData {
   // Do not remove this macro!
   // The macro is maintained by the memory safety team.

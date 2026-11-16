@@ -47,26 +47,6 @@ diff a/net/BUILD.gn b/net/BUILD.gn	(rejected hunks)
  # list above) will instead use a remote server.
  use_remote_test_server =
      !enable_python_utils && (enable_websockets || (is_cronet_build && !is_ios))
-@@ -1183,10 +1195,19 @@ component("net") {
-     "//components/network_time/time_tracker",
-     "//components/unexportable_keys",
-     "//net/http:transport_security_state_generated_files",
-     "//third_party/simdutf",
-   ]
-+  if (defined(is_arkweb) && is_arkweb) {
-+    deps += [
-+      "//base:base_static",
-+    ]
-+  }
-+
-+  if (defined(arkweb_nweb_ex) && arkweb_nweb_ex) {
-+    sources += chromium_net_ext_gn_sources
-+  }
- 
-   public_deps = [
-     ":disk_cache_buildflags",
-     ":net_export_header",
-     ":net_features",
 @@ -1514,11 +1573,11 @@ component("net") {
      } else {
        sources += [ "disk_cache/blockfile/mapped_file_posix.cc" ]

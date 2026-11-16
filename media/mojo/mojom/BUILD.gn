@@ -4,6 +4,12 @@
 
 import("//media/media_options.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
+import("//arkweb/build/features/features.gni")
+
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+  enabled_features = [ "is_arkweb" ]
+}
 
 mojom("mojom") {
   generate_blink = true

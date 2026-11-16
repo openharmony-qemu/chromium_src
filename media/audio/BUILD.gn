@@ -387,6 +387,10 @@ source_set("audio") {
       "//third_party/fuchsia-sdk/sdk/pkg/sys_cpp",
     ]
   }
+
+  if (enable_arkweb) {
+    deps += [ "//arkweb/build/features" ]
+  }
 }
 
 if (use_cras) {

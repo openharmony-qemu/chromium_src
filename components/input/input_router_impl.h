@@ -61,6 +61,11 @@ class COMPONENT_EXPORT(INPUT) InputRouterImpl
   SANITIZED_OBJECT();
 
  public:
+  friend class ArkwebInputRouterImplUtils;
+  friend class ArkwebInputRouterImplExt;
+  virtual ArkwebInputRouterImplExt* AsArkwebInputRouterImplExt() {
+    return nullptr;
+  }
   InputRouterImpl(InputRouterClient* client,
                   InputDispositionHandler* disposition_handler,
                   FlingControllerSchedulerClient* fling_scheduler_client,

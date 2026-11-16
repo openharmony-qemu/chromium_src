@@ -1098,6 +1098,10 @@ PDFiumEngine::~PDFiumEngine() {
   // Clear all the containers that can prevent unloading.
   find_results_.clear();
   selection_.clear();
+#if BUILDFLAG(ARKWEB_PDF)
+  is_finding_result_ = false;
+  range_moved_ = false;
+#endif  // BUILDFLAG(ARKWEB_PDF)
 #if BUILDFLAG(ENABLE_PDF_INK2)
   ink_stroke_data_.clear();
   ink_text_data_.clear();

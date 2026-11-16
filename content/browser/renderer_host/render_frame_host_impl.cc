@@ -12812,7 +12812,12 @@ void RenderFrameHostImpl::CommitNavigation(
         subresource_overrides,
     blink::mojom::ServiceWorkerContainerInfoForClientPtr container_info,
     const std::optional<blink::DocumentToken>& document_token,
-    const base::UnguessableToken& devtools_navigation_token) {
+    const base::UnguessableToken& devtools_navigation_token
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    ,
+    uint64_t addr_web_handle
+#endif
+    ) {
   TRACE_EVENT2("navigation", "RenderFrameHostImpl::CommitNavigation",
                "navigation_request", navigation_request, "url",
                common_params->url);
@@ -17399,6 +17404,10 @@ void RenderFrameHostImpl::SendCommitNavigation(
     const blink::DocumentToken& document_token,
     const base::UnguessableToken& devtools_navigation_token) {
   TRACE_EVENT0("navigation", "RenderFrameHostImpl::SendCommitNavigation");
+#if BUILDFLAG(ARKWEB_DFX_TRACING) && !defined(COMPONENT_BUILD)
+  int64_t start_time = RenderFrameImplUtils::GetCurrentTimestampMS();
+  GetMojomFrameInRenderer()->SendCommitNavigationTime(start_time);
+#endif
   UpdateOrDisableCompositorMetricRecorder();
 
   base::ElapsedTimer timer;

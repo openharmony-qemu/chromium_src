@@ -96,6 +96,10 @@ class NetLogProxySink;
 class NetworkContext;
 class NetworkService;
 class SCTAuditingCache;
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) \
+    || BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK) || BUILDFLAG(ARKWEB_CUSTOM_DNS) || defined(COMPONENT_BUILD) // FIXME
+class ArkWebNetworkServiceExt;
+#endif
 
 class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkService
     : public mojom::NetworkService,
@@ -433,6 +437,10 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkService
 #endif
 
  private:
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) \
+    || BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK) || BUILDFLAG(ARKWEB_CUSTOM_DNS) || defined(COMPONENT_BUILD) // FIXME
+  friend class ArkWebNetworkServiceExt;
+#endif
   class DelayedDohProbeActivator;
 
   void InitMockNetworkChangeNotifierForTesting();

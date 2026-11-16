@@ -7,6 +7,10 @@ module network.mojom;
 import "mojo/public/mojom/base/time.mojom";
 
 enum SSLVersion {
+  [EnableIf=arkweb_ssl_auth_algo]
+  kTLS1,
+  [EnableIf=arkweb_ssl_auth_algo]
+  kTLS11,
   kTLS12,
   kTLS13,
 };

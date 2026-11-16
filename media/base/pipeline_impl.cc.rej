@@ -36,21 +36,6 @@ diff a/media/base/pipeline_impl.cc b/media/base/pipeline_impl.cc	(rejected hunks
    DCHECK(state_ == State::kCreated || state_ == State::kStopped)
        << "Received start in unexpected state: " << GetStateString(state_);
    DCHECK(!demuxer_);
-@@ -473,10 +523,14 @@ void PipelineImpl::RendererWrapper::Resume(
- 
-   default_renderer_ = std::move(default_renderer);
-   renderer_ended_ = false;
-   base::TimeDelta start_timestamp =
-       std::max(timestamp, demuxer_->GetStartTime());
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  request_surface_cb_ = std::move(request_surface_cb);
-+  decoder_changed_cb_ = std::move(decoder_changed_cb);
-+#endif // ARKWEB_VIDEO_ASSISTANT
- 
-   // Queue the asynchronous actions required to start playback.
-   SerialRunner::Queue fns;
- 
-   fns.Push(base::BindOnce(&Demuxer::Seek, base::Unretained(demuxer_),
 @@ -1051,10 +1105,18 @@ void PipelineImpl::RendererWrapper::CompleteSeek(base::TimeDelta seek_time,
    {
      base::AutoLock auto_lock(shared_state_lock_);

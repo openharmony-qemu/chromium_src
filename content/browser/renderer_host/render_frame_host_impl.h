@@ -525,9 +525,29 @@ class CONTENT_EXPORT RenderFrameHostImpl
                                JavaScriptResultCallback callback) override;
   void ExecuteJavaScript(const std::u16string& javascript,
                          JavaScriptResultCallback callback) override;
+#if BUILDFLAG(IS_ARKWEB)
+  void ExecuteJavaScriptExt(const int fd,
+                            const uint64_t scriptLength,
+                            JavaScriptResultCallback callback) override;
+#endif
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+  void SendAccessibilityEvent(int64_t accessibilityId,
+                              int32_t eventType,
+                              const std::string& argument);
+#endif
+
+#if BUILDFLAG(ARKWEB_FLING)
+  void UpdateFlingVelocityLimit(const gfx::Vector2dF& velocity) override;
+#endif
+
   void ExecuteJavaScriptInIsolatedWorld(const std::u16string& javascript,
                                         JavaScriptResultCallback callback,
                                         int32_t world_id) override;
+  bool GetWorldId(const std::string& worldName, int32_t* worldId);
+  void ExecuteJavaScriptInFrames(const std::u16string& javascript,
+                                 bool recursive,
+                                 const std::string& worldName,
+                                 JavaScriptResultCallback callback) override;
   void ExecuteJavaScriptForTests(const std::u16string& javascript,
                                  JavaScriptResultCallback callback,
                                  int32_t world_id) override;

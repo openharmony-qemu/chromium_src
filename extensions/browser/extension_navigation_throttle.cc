@@ -75,7 +75,11 @@ bool ShouldBlockNavigationToPlatformAppResource(
     if (navigation_handle.IsPdf()) {
       const url::Origin& initiator_origin =
           navigation_handle.GetInitiatorOrigin().value();
-      CHECK_EQ(initiator_origin.scheme(), kExtensionScheme);
+      CHECK(initiator_origin.scheme() == kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+            || initiator_origin.scheme() == kArkwebExtensionScheme
+#endif
+      );
       CHECK_EQ(initiator_origin.host(), extension_misc::kPdfExtensionId);
       return false;
     }

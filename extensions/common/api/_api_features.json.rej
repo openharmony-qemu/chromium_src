@@ -55,19 +55,6 @@ diff a/extensions/common/api/_api_features.json b/extensions/common/api/_api_fea
        // enabled by //chrome.
        "internal": true,
        "channel": "stable",
-@@ -498,11 +504,11 @@
-   },
-   "mimeHandlerPrivate": {
-     "dependencies": ["manifest:mime_types_handler"],
-     "contexts": ["privileged_extension"],
-     // "desktop_android" is not supported.
--    "platforms": ["chromeos", "linux", "mac", "win"]
-+    "platforms": ["chromeos", "linux", "mac", "win", "ohos"]
-   },
-   "mojoPrivate": {
-     "contexts": ["privileged_extension"],
-     "dependencies": ["behavior:imprivata_in_session_extension"],
-     "extension_types": ["extension"],
 @@ -713,10 +719,14 @@
    }],
    "runtime.sendNativeMessage": {

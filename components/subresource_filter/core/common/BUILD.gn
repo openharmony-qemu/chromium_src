@@ -64,6 +64,10 @@ static_library("common") {
   ]
 
   configs += [ "//build/config/compiler:wexit_time_destructors" ]
+
+  if (arkweb_adblock) {
+    sources += arkweb_document_subresource_filter_sources
+  }
 }
 
 static_library("test_support") {

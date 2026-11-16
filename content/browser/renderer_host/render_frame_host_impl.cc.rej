@@ -481,24 +481,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
        return CanCommitStatus::CAN_COMMIT_ORIGIN_AND_URL;
      }
  
-@@ -12372,11 +12552,16 @@ void RenderFrameHostImpl::CommitNavigation(
-     blink::mojom::ControllerServiceWorkerInfoPtr controller,
-     std::optional<std::vector<blink::mojom::TransferrableURLLoaderPtr>>
-         subresource_overrides,
-     blink::mojom::ServiceWorkerContainerInfoForClientPtr container_info,
-     const std::optional<blink::DocumentToken>& document_token,
--    const base::UnguessableToken& devtools_navigation_token) {
-+    const base::UnguessableToken& devtools_navigation_token
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+    ,
-+    uint64_t addr_web_handle
-+#endif
-+    ) {
-   TRACE_EVENT2("navigation", "RenderFrameHostImpl::CommitNavigation",
-                "navigation_request", navigation_request, "url",
-                common_params->url);
-   DCHECK(!blink::IsRendererDebugURL(common_params->url));
-   DCHECK(navigation_request);
 @@ -12392,10 +12577,15 @@ void RenderFrameHostImpl::CommitNavigation(
    DCHECK((response_head && url_loader_client_endpoints) ||
           IsDocumentLoadedWithoutUrlLoaderClient(
@@ -609,21 +591,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
    // commit has occurred.
    while (!deferred_shared_storage_header_callbacks_.empty()) {
      std::move(deferred_shared_storage_header_callbacks_.front())
-@@ -16446,10 +16681,14 @@ void RenderFrameHostImpl::SendCommitNavigation(
-     const std::optional<network::ParsedPermissionsPolicy>& permissions_policy,
-     blink::mojom::PolicyContainerPtr policy_container,
-     const blink::DocumentToken& document_token,
-     const base::UnguessableToken& devtools_navigation_token) {
-   TRACE_EVENT0("navigation", "RenderFrameHostImpl::SendCommitNavigation");
-+#if BUILDFLAG(ARKWEB_DFX_TRACING) && !defined(COMPONENT_BUILD)
-+  int64_t start_time = RenderFrameImplUtils::GetCurrentTimestampMS();
-+  GetMojomFrameInRenderer()->SendCommitNavigationTime(start_time);
-+#endif
-   UpdateOrDisableCompositorMetricRecorder();
- 
-   base::ElapsedTimer timer;
-   DCHECK_EQ(net::OK, navigation_request->GetNetErrorCode());
-   IncreaseCommitNavigationCounter();
 @@ -16635,20 +16874,31 @@ void RenderFrameHostImpl::SendCommitFailedNavigation(
          GetSiteInstance()->browsing_instance_token();
    }

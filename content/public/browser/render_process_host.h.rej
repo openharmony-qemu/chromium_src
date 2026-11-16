@@ -1,28 +1,4 @@
 diff a/content/public/browser/render_process_host.h b/content/public/browser/render_process_host.h	(rejected hunks)
-@@ -122,14 +132,23 @@ enum class ChildProcessImportance;
- 
- namespace mojom {
- class Renderer;
- }  // namespace mojom
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+enum class RenderProcessMode {
-+    SINGLE_MODE = 0,
-+    MULTIPLE_MODE = 1,
-+    DEFAULT_MODE = 2,
-+};
-+#endif
-+
- // Interface that represents the browser side of the browser <-> renderer
- // communication channel. There will generally be one RenderProcessHost per
- // renderer process.
- class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
-+                                         public RenderProcessHostOhos,
-                                          public base::SupportsUserData {
-   // Do not remove this macro!
-   // The macro is maintained by the memory safety team.
-   ADVANCED_MEMORY_SAFETY_CHECKS();
- 
 @@ -788,10 +818,18 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
    // provided by the renderer periodically. On other platforms this value is
    // read from the OS but is cached for a short duration so we don't incur

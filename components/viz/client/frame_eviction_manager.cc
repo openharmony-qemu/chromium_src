@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 #include "components/viz/client/frame_eviction_manager.h"
+#include "arkweb/build/features/features.h"
+#include "base/logging.h"
 
 #include <algorithm>
 

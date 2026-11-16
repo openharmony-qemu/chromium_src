@@ -382,7 +382,11 @@ void ExtensionFrameHelper::ReadyToCommitNavigation(
   // be resumed when it happens. It doesn't apply to sandboxed pages.
   if (view_type_ == mojom::ViewType::kAppWindow &&
       web_frame->IsOutermostMainFrame() && !has_started_first_navigation_ &&
-      GURL(document_loader->GetUrl()).SchemeIs(kExtensionScheme) &&
+      (GURL(document_loader->GetUrl()).SchemeIs(kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+       || GURL(document_loader->GetUrl()).SchemeIs(kArkwebExtensionScheme)
+#endif
+           ) &&
       !ScriptContext::IsSandboxedPage(document_loader->GetUrl())) {
     document_loader->BlockParser();
   }

@@ -1,21 +1,4 @@
 diff a/media/mojo/mojom/BUILD.gn b/media/mojo/mojom/BUILD.gn	(rejected hunks)
-@@ -2,10 +2,16 @@
- # Use of this source code is governed by a BSD-style license that can be
- # found in the LICENSE file.
- 
- import("//media/media_options.gni")
- import("//mojo/public/tools/bindings/mojom.gni")
-+import("//arkweb/build/features/features.gni")
-+
-+if (is_arkweb) {
-+  import("//arkweb/chromium_ext/chromium_ext.gni")
-+  enabled_features = [ "is_arkweb" ]
-+}
- 
- mojom("mojom") {
-   generate_java = true
- 
-   # TODO(crbug.com/40499115): Conditionally add source files in this list when we
 @@ -114,18 +128,68 @@ mojom("mojom") {
      # remove this dependency.
      public_deps += [ "//sandbox/mac/mojom" ]

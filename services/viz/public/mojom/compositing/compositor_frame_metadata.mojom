@@ -33,6 +33,9 @@ struct SurfaceIdAndDeadline {
 // compositor in the GPU process.
 struct CompositorFrameMetadata {
   float device_scale_factor;
+  [EnableIf=arkweb_same_layer]
+  float stretch_content_none_device_scale_factor;
+  
   gfx.mojom.PointF root_scroll_offset;
   float page_scale_factor;
   // Requested scale for retained surface root render-pass backings, matching

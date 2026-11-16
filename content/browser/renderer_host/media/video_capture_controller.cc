@@ -410,6 +410,14 @@ void VideoCaptureController::StopSession(
 
   if (client) {
     client->session_closed = true;
+    client->opened = false;
+#if BUILDFLAG(ARKWEB_WEBRTC)
+    if (!client->event_handler) {
+      LOG(ERROR) << "client->event_handler is null.";
+      return;
+    }
+    client->event_handler->OnCameraCaptureStateChanged(CameraCaptureState::NONE);
+#endif    
     client->event_handler->OnEnded(client->controller_id);
   }
 }

@@ -1272,6 +1272,15 @@ component("net") {
     "//third_party/rust/sfv/v0_15/wrapper",
     "//third_party/simdutf",
   ]
+  if (defined(is_arkweb) && is_arkweb) {
+    deps += [
+      "//base:base_static",
+    ]
+  }
+
+  if (defined(arkweb_nweb_ex) && arkweb_nweb_ex) {
+    sources += chromium_net_ext_gn_sources
+  }
 
   public_deps = [
     ":chrome_root_store_types",

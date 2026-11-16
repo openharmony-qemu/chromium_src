@@ -12,16 +12,3 @@ diff a/extensions/browser/api/messaging/message_service.cc b/extensions/browser/
  const char kProhibitedByPoliciesError[] =
      "Access to the native messaging host was disabled by the system "
      "administrator.";
-@@ -674,11 +702,11 @@ void MessageService::OpenChannelToNativeAppImpl(
-           std::move(port), std::move(port_host));
-   if (!opener_port->IsValidPort())
-     return;
- 
- #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
--    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
-+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
-   bool has_permission = extension->permissions_data()->HasAPIPermission(
-       mojom::APIPermissionID::kNativeMessaging);
-   if (!has_permission) {
-     opener_port->DispatchOnDisconnect(kMissingPermissionError);
-     return;

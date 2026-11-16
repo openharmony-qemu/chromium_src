@@ -172,6 +172,12 @@ mojom("generic_sensor") {
   ]
 
   public_deps = [ "//mojo/public/mojom/base" ]
+
+  enabled_features = []
+  if (is_arkweb) {
+    enabled_features += [ "is_arkweb" ]
+    enabled_features += [ "arkweb_sensor" ]
+  }
 }
 
 mojom("usb") {

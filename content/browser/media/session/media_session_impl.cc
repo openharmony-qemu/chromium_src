@@ -38,6 +38,7 @@
 #include "media/base/media_switches.h"
 #include "media/base/picture_in_picture_events_info.h"
 #include "mojo/public/cpp/bindings/callback_helpers.h"
+#include "ohos_nweb/src/sysevent/event_reporter.h"
 #include "services/media_session/public/cpp/media_image_manager.h"
 #include "services/media_session/public/mojom/audio_focus.mojom.h"
 #include "services/metrics/public/cpp/ukm_builders.h"
@@ -829,6 +830,9 @@ void MediaSessionImpl::Stop(SuspendType suspend_type) {
   // confident it won't be triggered.
   DCHECK(audio_focus_state_ == State::SUSPENDED);
   normal_players_.clear();
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+  players_mute_state_.clear();
+#endif
 
   AbandonSystemAudioFocusIfNeeded();
   RebuildAndNotifyMediaPositionChanged();

@@ -12,6 +12,7 @@ if (is_mac) {
 import("//services/on_device_model/on_device_model.gni")
 import("//third_party/dawn/scripts/dawn_features.gni")
 import("//ui/gl/features.gni")
+import("//arkweb/build/features/features.gni")
 
 declare_args() {
   subpixel_font_rendering_disabled = false

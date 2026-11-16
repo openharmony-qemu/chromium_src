@@ -12,21 +12,6 @@ diff a/pdf/pdfium/pdfium_engine.cc b/pdf/pdfium/pdfium_engine.cc	(rejected hunks
                                  base::TimeTicks::Now() - engine_creation_time_);
    }
  #if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
-@@ -637,10 +658,14 @@ PDFiumEngine::~PDFiumEngine() {
- #endif
- 
-   // Clear all the containers that can prevent unloading.
-   find_results_.clear();
-   selection_.clear();
-+#if BUILDFLAG(ARKWEB_PDF)
-+  is_finding_result_ = false;
-+  range_moved_ = false;
-+#endif  // BUILDFLAG(ARKWEB_PDF)
- #if BUILDFLAG(ENABLE_PDF_INK2)
-   ink_stroke_data_.clear();
-   stroked_pages_unload_preventers_.clear();
- #endif
- 
 @@ -832,10 +876,11 @@ void PDFiumEngine::PostPaint() {
                  [](const ProgressivePaint& entry) { return !entry.painted(); });
  }

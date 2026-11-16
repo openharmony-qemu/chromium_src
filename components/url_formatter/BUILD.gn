@@ -65,6 +65,9 @@ static_library("url_formatter") {
     "url_formatter.cc",
     "url_formatter.h",
   ]
+  if (is_arkweb) {
+    sources += arkweb_components_url_formatter_contexts_sources
+  }
 
   deps = [
     ":idn_spoof_checker_impl",

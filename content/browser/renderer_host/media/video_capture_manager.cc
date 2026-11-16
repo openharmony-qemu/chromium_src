@@ -287,8 +287,12 @@ void VideoCaptureManager::QueueStartDevice(
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M158);
   device_start_request_queue_.push_back(
       CaptureDeviceStartRequest(std::move(controller), session_id, params));
-  if (device_start_request_queue_.size() == 1)
+  if (device_start_request_queue_.size() == 1) {
+#if BUILDFLAG(ARKWEB_WEBRTC)
+    EmitLogMessage("VideoCaptureManager::QueueStartDevice", 1);
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
     ProcessDeviceStartRequestQueue();
+  }
 }
 
 void VideoCaptureManager::DoStopDevice(VideoCaptureController* controller) {

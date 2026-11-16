@@ -462,6 +462,19 @@ BASE_FEATURE(kUseSrcOverForFirstQuadInTransparentPass,
 BASE_FEATURE(kBufferQueue, base::FEATURE_DISABLED_BY_DEFAULT);
 #endif
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+// Evict unlock frame
+BASE_FEATURE(kEvictUnlockFrame,
+             "EvictUnlockFrame",
+             base::FEATURE_ENABLED_BY_DEFAULT);
+#endif // BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+BASE_FEATURE(kDelegatedCompositingOhos,
+             "kDelegatedCompositingOhos",
+             base::FEATURE_ENABLED_BY_DEFAULT);
+#endif  // BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+
 int DrawQuadSplitLimit() {
   constexpr int kDefaultDrawQuadSplitLimit = 5;
   constexpr int kMinDrawQuadSplitLimit = 1;
@@ -607,4 +620,15 @@ bool UsePerDependencyDeadlines() {
   return base::FeatureList::IsEnabled(kPerDependencyDeadlines);
 }
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+bool IsEvictUnlockFrameEnabled() {
+  return base::FeatureList::IsEnabled(features::kEvictUnlockFrame);
+}
+#endif // BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+bool IsDelegatedCompositingFeatureEnabledOhos() {
+  return base::FeatureList::IsEnabled(kDelegatedCompositingOhos);
+}
+#endif  // BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
 }  // namespace features

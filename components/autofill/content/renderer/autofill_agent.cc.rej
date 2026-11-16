@@ -1,18 +1,4 @@
 diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autofill/content/renderer/autofill_agent.cc	(rejected hunks)
-@@ -499,10 +500,13 @@ void AutofillAgent::DidCreateDocumentElement() {
- 
- void AutofillAgent::Reset() {
-   // Navigation to a new page or a page refresh.
-   last_queried_element_ = {};
-   form_cache_.Reset();
-+#if BUILDFLAG(ARKWEB_AUTOFILL)
-+  AsAutofillAgentExt()->ResetPositionRequestState();
-+#endif
-   is_dom_content_loaded_ = false;
-   select_option_change_batch_timer_.clear();
-   datalist_option_change_batch_timer_.Stop();
-   process_forms_after_dynamic_change_timer_.Stop();
-   process_forms_form_extraction_timer_.Stop();
 @@ -524,10 +528,14 @@ void AutofillAgent::DidDispatchDOMContentLoadedEvent() {
        SynchronousFormCache(form_cache_.extracted_forms()));
  }
@@ -54,24 +40,6 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
        form_util::GetFormControlByRendererId(element_id);
    if (element != last_queried_element_.GetField() || !element ||
        config_.focus_requires_scroll || !is_popup_possibly_visible_ ||
-@@ -578,11 +600,17 @@ CallTimerState AutofillAgent::GetCallTimerState(
- 
- void AutofillAgent::FocusedElementChanged(
-     const WebElement& new_focused_element) {
-   ObserveCaret(new_focused_element);
- 
-+#if BUILDFLAG(ARKWEB_AUTOFILL)
-+  AsAutofillAgentExt()->OnAutofillFocusedElementChanged(new_focused_element);
-+#endif
-   HidePopup();
-+#if BUILDFLAG(ARKWEB_AUTOFILL)
-+  AsAutofillAgentExt()->SetIsNeedToCreatedPopup(false);
-+#endif
- 
-   // This behavior was introduced for to fix http://crbug.com/1105254. It's
-   // unclear if this is still needed.
-   auto handle_focus_change = [&](base::optional_ref<FormData> extracted_form =
-                                      std::nullopt) {
 @@ -878,14 +923,19 @@ void AutofillAgent::OnTextFieldValueChanged(
                                     IsPasswordRequestManuallyTriggered(false),
                                     password_request.value())) {
@@ -197,23 +165,3 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
    }
  }
  
-@@ -1767,10 +1896,19 @@ void AutofillAgent::DidReceiveLeftMouseDownOrGestureTapInNode(
-   DCHECK(node);
-   WebElement contenteditable;
-   const bool is_focused =
-       node.Focused() || ((contenteditable = node.RootEditableElement()) &&
-                          contenteditable.Focused());
-+
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+  AsAutofillAgentExt()->OhFormControlElementClicked();
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_AUTOFILL)
-+  AsAutofillAgentExt()->OhAutoFillEditableElementClicked(node);
-+#endif
-+
- #if defined(ANDROID)
-   if (base::FeatureList::IsEnabled(
-           features::kAutofillAndroidKeyboardAccessoryDynamicPositioning)) {
-     last_left_mouse_down_or_gesture_tap_in_node_caused_focus_ = is_focused;
-   } else {

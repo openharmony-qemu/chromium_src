@@ -552,6 +552,9 @@ void AutofillAgent::Reset() {
   // Navigation to a new page or a page refresh.
   last_queried_element_id_ = {};
   form_cache_.Reset();
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  AsAutofillAgentExt()->ResetPositionRequestState();
+#endif
   is_dom_content_loaded_ = false;
   select_option_change_batch_timer_.clear();
   datalist_option_change_batch_timer_.Stop();
@@ -657,7 +660,13 @@ void AutofillAgent::FocusedElementChanged(
   inactivity_timer_.Stop();
   ObserveCaret(new_focused_element);
 
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  AsAutofillAgentExt()->OnAutofillFocusedElementChanged(new_focused_element);
+#endif
   HidePopup();
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  AsAutofillAgentExt()->SetIsNeedToCreatedPopup(false);
+#endif
 
   if (content::RenderFrame* render_frame = unsafe_render_frame()) {
     if (WebLocalFrame& frame = *render_frame->GetWebFrame();
@@ -2177,6 +2186,15 @@ void AutofillAgent::DidReceiveLeftMouseDownOrGestureTapInNode(
   const bool is_focused =
       node.Focused() || ((contenteditable = node.RootEditableElement()) &&
                          contenteditable.Focused());
+
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  AsAutofillAgentExt()->OhFormControlElementClicked();
+#endif
+
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  AsAutofillAgentExt()->OhAutoFillEditableElementClicked(node);
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
   if (base::FeatureList::IsEnabled(
           features::kAutofillAndroidKeyboardAccessoryDynamicPositioning)) {

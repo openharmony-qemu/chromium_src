@@ -238,6 +238,14 @@ VIZ_COMMON_EXPORT bool ShouldUseAdpfForSoc(std::string_view soc_allowlist,
 VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kPerDependencyDeadlines);
 VIZ_COMMON_EXPORT bool UsePerDependencyDeadlines();
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+VIZ_COMMON_EXPORT bool IsEvictUnlockFrameEnabled();
+#endif
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kDelegatedCompositingOhos);
+VIZ_COMMON_EXPORT bool IsDelegatedCompositingFeatureEnabledOhos();
+#endif
 }  // namespace features
 
 #endif  // COMPONENTS_VIZ_COMMON_FEATURES_H_

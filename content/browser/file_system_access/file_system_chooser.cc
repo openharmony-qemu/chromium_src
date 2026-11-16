@@ -104,6 +104,9 @@ void LogFileChooserCancelledByWindowResize(WebContents* web_contents,
 }
 #endif  // !BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_FILE_UPLOAD)
+using AcceptFileType = ui::SelectFileDialog::FileTypeInfo::AcceptFileType;
+#endif
 // Similar to base::FilePath::FinalExtension, but operates with the
 // understanding that the StringType passed in is an extension, not a path.
 // Returns the last extension without a leading ".".

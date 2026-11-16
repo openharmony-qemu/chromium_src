@@ -142,6 +142,11 @@ class InitiatorNavigationState;
 class JavaScriptDialogManager;
 class RenderFrameHost;
 class RenderViewHostDelegateView;
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+// Forward declaration for ArkWeb extension tab update properties
+struct NWebExtensionTabUpdateProperties;
+#endif
 class RenderWidgetHost;
 class SessionStorageNamespaceHandle;
 class SiteInstance;

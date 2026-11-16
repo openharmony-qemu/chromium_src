@@ -1,20 +1,4 @@
 diff a/content/public/browser/web_contents_delegate.h b/content/public/browser/web_contents_delegate.h	(rejected hunks)
-@@ -109,10 +135,15 @@ class ColorChooser;
- class EyeDropperListener;
- class FileSelectListener;
- class JavaScriptDialogManager;
- class RenderFrameHost;
- class RenderViewHostDelegateView;
-+
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+// Forward declaration for ArkWeb extension tab update properties
-+struct NWebExtensionTabUpdateProperties;
-+#endif
- class RenderWidgetHost;
- class SessionStorageNamespace;
- class SiteInstance;
- class WebContents;
- class WebContentsView;
 @@ -929,10 +1010,14 @@ class CONTENT_EXPORT WebContentsDelegate {
  
    // If this returns non-null, overrides the behavior of

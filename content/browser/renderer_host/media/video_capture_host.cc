@@ -622,4 +622,11 @@ void VideoCaptureHost::ConnectClient(
       is_allowed_on_lock_screen, std::move(done_cb));
 }
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+void VideoCaptureHost::OnCameraCaptureStateChanged(CameraCaptureState new_state) {
+  if (implUtils) {
+    implUtils->OnCameraCaptureStateChanged(new_state);
+  }
+}
+#endif
 }  // namespace content

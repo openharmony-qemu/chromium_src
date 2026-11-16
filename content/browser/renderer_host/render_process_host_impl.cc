@@ -4447,6 +4447,10 @@ void RenderProcessHostImpl::OnAssociatedInterfaceRequest(
 
 void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
   channel_connected_ = true;
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  ArkwebRenderProcessHostImplExt* implExt = static_cast<ArkwebRenderProcessHostImplExt*>(this);
+  implExt->CancelChannelConnectedCheckTask(implExt);
+#endif
 
 #if BUILDFLAG(IS_MAC)
   ChildProcessTaskPortProvider::GetInstance()->OnChildProcessLaunched(
@@ -5101,6 +5105,9 @@ bool RenderProcessHostImpl::IsSuitableHost(
 
   ProcessLock process_lock = host->GetProcessLock();
 
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  if (ArkwebRenderProcessHostImplUtils::IsSuitableHostForArkweb(host, site_info)) return true;
+#endif  // ARKWEB_RENDER_PROCESS_MODE
   // Check whether the given host and the intended site_info will be using the
   // same StoragePartition, since a RenderProcessHost can only support a
   // single StoragePartition.  This is relevant for packaged apps.
@@ -5853,8 +5860,20 @@ void RenderProcessHostImpl::ProcessDied(
   // while we are dying.
   CHECK(!deleting_soon_, base::NotFatalUntil::M152);
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+  base::ProcessId process_id = GetProcess().IsValid() ? GetProcess().Pid() : base::kNullProcessHandle;
+  OHOS::NWeb::ResSchedClientAdapter::ReportKeyThread(
+      OHOS::NWeb::ResSchedStatusAdapter::THREAD_DESTROYED, process_id,
+      process_id, OHOS::NWeb::ResSchedRoleAdapter::IMPORTANT_DISPLAY);
+#endif
   child_process_launcher_.reset();
   is_dead_ = true;
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_SHARE)
+  RenderProcessHost* host = GetAllHosts().Lookup(GetID());
+  if (host) {
+    ArkwebRenderProcessHostImplUtils::RemoveFromSharedRenderProcessMap(host);
+  }
+#endif
   // Make sure no IPCs or mojo calls from the old process get dispatched after
   // it has died.
   ResetIPC();

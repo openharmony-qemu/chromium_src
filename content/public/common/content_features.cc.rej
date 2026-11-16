@@ -37,17 +37,3 @@ diff a/content/public/common/content_features.cc b/content/public/common/content
    return base::FeatureList::IsEnabled(
               features::kRunVideoCaptureServiceInBrowserProcess)
               ? VideoCaptureServiceConfiguration::kEnabledForBrowserProcess
-@@ -1436,6 +1454,13 @@ bool IsPushSubscriptionChangeEventEnabled() {
-              features::kPushSubscriptionChangeEventOnInvalidation) ||
-          base::FeatureList::IsEnabled(
-              features::kPushSubscriptionChangeEventOnResubscribe);
- }
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+// Flag to control whether headers include extra header
-+BASE_FEATURE(kExtraHeaderOptEnable,
-+             "ExtraHeaderOptEnable",
-+             base::FEATURE_ENABLED_BY_DEFAULT);
-+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+
- }  // namespace features

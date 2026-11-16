@@ -39,6 +39,7 @@
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 #include "ui/gfx/native_ui_types.h"
+#include "arkweb/build/features/features.h"
 
 #if BUILDFLAG(IS_MAC)
 #include "third_party/blink/public/mojom/webshare/webshare.mojom.h"
@@ -54,6 +55,9 @@ class RenderWidgetHost;
 class RenderWidgetHostViewChildFrameTest;
 class TouchSelectionControllerClientChildFrame;
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+class RenderWidgetHostViewChildFrameExt;
+#endif
 // RenderWidgetHostViewChildFrame implements the view for a RenderWidgetHost
 // associated with content being rendered in a separate process from
 // content that is embedding it. This is not a platform-specific class; rather,

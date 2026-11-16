@@ -2030,6 +2030,17 @@ NavigationRequest::NavigationRequest(
     // we are sure this isn't hit.
     DCHECK(!RequiresInitiatorBasedSourceSiteInstance() ||
            source_site_instance_);
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+    if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+            ::switches::kEnableNwebEx)) {
+      current_reload_reason_ = entry->GetCurrentReloadReason();
+      reload_reason_list_ = entry->GetReloadReasonList();
+      if (current_reload_reason_ >= ErrorPageReloadReason ::FALLBACK_PROXY) {
+        original_error_code_ = entry->GetErrorCode();
+      }
+    }
+#endif
   }
 
   // Let the NTP override the navigation params and pretend that this is a
@@ -2939,6 +2950,10 @@ void NavigationRequest::BeginNavigationImpl() {
     // this point on to make any JNI calls.
     return;
   }
+
+#if BUILDFLAG(ARKWEB_READER_MODE)
+  nav_request_utils_->BeginNavigationImpl(should_override_url_loading);
+#endif
 
   if (should_override_url_loading) {
     // Don't create a NavigationHandle here to simulate what happened with the
@@ -4004,8 +4019,19 @@ void NavigationRequest::OnRequestRedirected(
     commit_params_->navigation_timing->redirect_start =
         commit_params_->navigation_timing->fetch_start;
   }
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+               "redirectStart", commit_params_->navigation_timing->redirect_start);
+#endif
+
   commit_params_->navigation_timing->redirect_end = base::TimeTicks::Now();
   commit_params_->navigation_timing->fetch_start = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+               "redirectEnd", commit_params_->navigation_timing->redirect_end);
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+               "fetchStart", commit_params_->navigation_timing->fetch_start);
+#endif
 
   commit_params_->redirect_params.emplace_back(
       blink::mojom::NavigationRedirectParams::New(redirect_info,
@@ -4053,6 +4079,15 @@ void NavigationRequest::OnRequestRedirected(
   common_params_->referrer->url = GURL(redirect_info.new_referrer);
   common_params_->referrer = Referrer::SanitizeForRequest(
       common_params_->url, *common_params_->referrer);
+
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          ::switches::kEnableNwebEx)) {
+    current_reload_reason_ = ErrorPageReloadReason ::INVALID;
+    reload_reason_list_.clear();
+    original_error_code_ = net::OK;
+  }
+#endif
 
   // On redirects, the initial referrer is no longer correct, so it must
   // be updated.  (A parallel process updates the outgoing referrer in the
@@ -5122,6 +5157,12 @@ void NavigationRequest::OnResponseStarted(
   if (is_mhtml_archive) {
     is_mhtml_or_subframe_ = true;
   }
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  if (!is_download_ && nav_request_utils_) {
+    nav_request_utils_->PopulateNavigationInfo(response_head_->status);
+  }
+#endif
 
   if (CheckCSPEmbeddedEnforcement() ==
       CSPEmbeddedEnforcementResult::BLOCK_RESPONSE) {
@@ -9388,6 +9429,25 @@ void NavigationRequest::WillStartRequest() {
   EnterChildTraceEvent("WillStartRequest", this);
   CHECK_EQ(state_, WILL_START_REQUEST);
   will_start_request_time_ = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
+  if(!IsInMainFrame()) {
+    RenderFrameHostImpl* rfh = frame_tree_node_->current_frame_host();
+    bool flag = false;
+    if (rfh) {
+      WebContentsImpl* web_contents = static_cast<WebContentsImpl*>(
+        WebContents::FromRenderFrameHost(rfh));
+      if (web_contents) {
+        LOG(INFO) << "start GetIframeLoadingFlag iframe";
+        flag = web_contents->GetIframeLoadingFlag();
+      }
+    }
+    if (flag) {
+      LOG(INFO) << "stop load iframe";
+      OnWillProcessResponseChecksComplete(NavigationThrottle::CANCEL);
+      return;
+    }
+  }
+#endif  // ARKWEB_NOT_LOAD_IFRAME
 
   if (IsSelfReferentialURL()) {
     SetState(CANCELING);

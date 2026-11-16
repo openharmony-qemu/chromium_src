@@ -1679,7 +1679,17 @@ void NavigationURLLoaderImpl::OnReceiveRedirect(
                          loader_holder_.state() == LoaderHolder::State::kNone);
       // TODO(crbug.com/40118809): Make sure ResetWithReason() is called
       // on the original `url_loader_`.
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+      network::URLLoaderCompletionStatus status =
+          network::URLLoaderCompletionStatus(error);
+      if (head && head->status.has_value() &&
+          head->status->navigation_info.has_value()) {
+        status.navigation_info = head->status->navigation_info.value();
+      }
+      OnComplete(status);
+#else
       OnComplete(network::URLLoaderCompletionStatus(error));
+#endif
     }
     return;
   }
@@ -2490,6 +2500,14 @@ void NavigationURLLoaderImpl::FollowRedirect(
   // `resource_request()` during redirect.
   loader_holder_.SetHeadersUpdateParamsOnRedirect(
       std::move(headers_update_params));
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          ::switches::kEnableNwebEx)) {
+    resource_request_->retry_with_fallback_proxy = false;
+    resource_request_->original_error_code = net::OK;
+  }
+#endif
 
   Restart();
 }

@@ -245,28 +245,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    CHECK(!common_params_->initiator_base_url ||
          !common_params_->initiator_base_url->is_empty());
    DCHECK(!blink::IsRendererDebugURL(common_params_->url));
-@@ -1952,10 +2041,21 @@ NavigationRequest::NavigationRequest(
-     // TODO(acolwell): Move this below so it can be enforced on all paths.
-     // This requires auditing same-document and other navigations that don't
-     // have |from_begin_navigation_| or |entry| set.
-     DCHECK(!RequiresInitiatorBasedSourceSiteInstance() ||
-            source_site_instance_);
-+
-+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
-+    if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+            ::switches::kEnableNwebEx)) {
-+      current_reload_reason_ = entry->GetCurrentReloadReason();
-+      reload_reason_list_ = entry->GetReloadReasonList();
-+      if (current_reload_reason_ >= ErrorPageReloadReason ::FALLBACK_PROXY) {
-+        original_error_code_ = entry->GetErrorCode();
-+      }
-+    }
-+#endif
-   }
- 
-   // Let the NTP override the navigation params and pretend that this is a
-   // browser-initiated, bookmark-like navigation.
-   // TODO(crbug.com/40702467): determine why some link navigations on chrome://
 @@ -2585,12 +2690,18 @@ bool NavigationRequest::MaybeStartPrerenderingActivationChecks() {
    // Find an available prerendered page for this request. If it's found, this
    // request may activate it instead of loading a page via network.
@@ -316,82 +294,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
  
    if (!GetContentClient()->browser()->ShouldOverrideUrlLoading(
            frame_tree_node_->frame_tree_node_id(),
-@@ -2816,10 +2939,14 @@ void NavigationRequest::BeginNavigationImpl() {
-   // |ShouldOverrideUrlLoading| is called.
-   // See https://crbug.com/770157.
-   if (!this_ptr)
-     return;
- 
-+#if BUILDFLAG(ARKWEB_READER_MODE)
-+  nav_request_utils_->BeginNavigationImpl(should_override_url_loading);
-+#endif
-+
-   if (should_override_url_loading) {
-     // Don't create a NavigationHandle here to simulate what happened with the
-     // old navigation code path (i.e. doesn't fire onPageFinished notification
-     // for aborted loads).
-     auto completion_status =
-@@ -3670,12 +3801,23 @@ void NavigationRequest::OnRequestRedirected(
-   // Mark time for the Navigation Timing API.
-   if (commit_params_->navigation_timing->redirect_start.is_null()) {
-     commit_params_->navigation_timing->redirect_start =
-         commit_params_->navigation_timing->fetch_start;
-   }
-+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
-+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
-+               "redirectStart", commit_params_->navigation_timing->redirect_start);
-+#endif
-+
-   commit_params_->navigation_timing->redirect_end = base::TimeTicks::Now();
-   commit_params_->navigation_timing->fetch_start = base::TimeTicks::Now();
-+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
-+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
-+               "redirectEnd", commit_params_->navigation_timing->redirect_end);
-+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
-+               "fetchStart", commit_params_->navigation_timing->fetch_start);
-+#endif
- 
-   commit_params_->redirect_response.push_back(response_head_.Clone());
-   commit_params_->redirect_infos.push_back(redirect_info);
- 
-   // TODO(rakina): This should use `GetTentativeOriginAtRequestTime()` instead
-@@ -3705,10 +3847,19 @@ void NavigationRequest::OnRequestRedirected(
-   common_params_->method = redirect_info.new_method;
-   common_params_->referrer->url = GURL(redirect_info.new_referrer);
-   common_params_->referrer = Referrer::SanitizeForRequest(
-       common_params_->url, *common_params_->referrer);
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+          ::switches::kEnableNwebEx)) {
-+    current_reload_reason_ = ErrorPageReloadReason ::INVALID;
-+    reload_reason_list_.clear();
-+    original_error_code_ = net::OK;
-+  }
-+#endif
-+
-   // On redirects, the initial referrer is no longer correct, so it must
-   // be updated.  (A parallel process updates the outgoing referrer in the
-   // network stack.)
-   commit_params_->redirect_infos.back().new_referrer =
-       common_params_->referrer->url.spec();
-@@ -4562,10 +4723,16 @@ void NavigationRequest::OnResponseStarted(
- 
-   const bool is_mhtml_archive = IsMhtmlMimeType(response_head_->mime_type);
-   if (is_mhtml_archive)
-     is_mhtml_or_subframe_ = true;
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  if (!is_download_ && nav_request_utils_) {
-+    nav_request_utils_->PopulateNavigationInfo(response_head_->status);
-+  }
-+#endif
-+
-   if (CheckCSPEmbeddedEnforcement() ==
-       CSPEmbeddedEnforcementResult::BLOCK_RESPONSE) {
-     OnRequestFailedInternal(
-         network::URLLoaderCompletionStatus(net::ERR_BLOCKED_BY_CSP),
-         true /* skip_throttles */, std::nullopt /* error_page_content*/,
 @@ -5257,19 +5439,46 @@ void NavigationRequest::OnRequestFailedInternal(
    // net_error is a certificate error.
    EnterChildTraceEvent("OnRequestFailed", this, "error", status.error_code);
@@ -582,36 +484,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
      }
    } else {
      SetState(CANCELING);
-@@ -8143,10 +8458,29 @@ void NavigationRequest::WillStartRequest() {
-   TRACE_EVENT("navigation", "NavigationRequest::WillStartRequest",
-               perfetto::Flow::FromPointer(this));
-   EnterChildTraceEvent("WillStartRequest", this);
-   DCHECK_EQ(state_, WILL_START_REQUEST);
-   will_start_request_time_ = base::TimeTicks::Now();
-+#if BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
-+  if(!IsInMainFrame()) {
-+    RenderFrameHostImpl* rfh = frame_tree_node_->current_frame_host();
-+    bool flag = false;
-+    if (rfh) {
-+      WebContentsImpl* web_contents = static_cast<WebContentsImpl*>(
-+        WebContents::FromRenderFrameHost(rfh));
-+      if (web_contents) {
-+        LOG(INFO) << "start GetIframeLoadingFlag iframe";
-+        flag = web_contents->GetIframeLoadingFlag();
-+      }
-+    }
-+    if (flag) {
-+      LOG(INFO) << "stop load iframe";
-+      OnWillProcessResponseChecksComplete(NavigationThrottle::CANCEL);
-+      return;
-+    }
-+  }
-+#endif  // ARKWEB_NOT_LOAD_IFRAME
- 
-   if (IsSelfReferentialURL()) {
-     SetState(CANCELING);
-     DVLOG(1) << "Cancelling self-referential request for " << GetURL();
-     if (complete_callback_for_testing_ &&
 @@ -8584,10 +8918,14 @@ void NavigationRequest::UpdatePrivateNetworkRequestPolicy() {
  
    if (policy_override ==

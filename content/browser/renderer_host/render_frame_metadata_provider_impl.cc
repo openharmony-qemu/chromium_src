@@ -13,6 +13,9 @@
 #include "cc/base/features.h"
 #endif
 #include "content/browser/renderer_host/frame_token_message_queue.h"
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
 
 namespace content {
 

@@ -736,6 +736,9 @@ void MediaWebContentsObserver::OnMediaPlayerObserverDisconnected(
   CHECK(media_player_observer_hosts_.contains(player_id),
         base::NotFatalUntil::M160);
   media_player_observer_hosts_.erase(player_id);
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  web_contents_impl()->AsWebContentsImplExt()->OnVideoDestroyed(player_id);
+#endif  // ARKWEB_VIDEO_ASSISTANT
 }
 
 device::mojom::WakeLock* MediaWebContentsObserver::GetAudioWakeLock() {

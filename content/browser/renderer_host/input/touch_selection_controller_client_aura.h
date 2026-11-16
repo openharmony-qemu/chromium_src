@@ -93,7 +93,11 @@ class CONTENT_EXPORT TouchSelectionControllerClientAura
 
   bool IsQuickMenuAvailable(bool can_paste) const;
   void ShowQuickMenu();
+#if BUILDFLAG(ARKWEB_PDF)
+  void UpdateQuickMenu() override;
+#else
   void UpdateQuickMenu();
+#endif  // BUILDFLAG(ARKWEB_PDF)
   void ShowMagnifier();
   void HideMagnifier();
 

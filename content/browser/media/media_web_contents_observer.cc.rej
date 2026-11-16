@@ -19,20 +19,6 @@ diff a/content/browser/media/media_web_contents_observer.cc b/content/browser/me
  
    if (should_add_client && !audio_client_registration_) {
      audio_client_registration_ =
-@@ -680,10 +719,13 @@ MediaWebContentsObserver::GetMediaPlayerRemote(const MediaPlayerId& player_id) {
- 
- void MediaWebContentsObserver::OnMediaPlayerObserverDisconnected(
-     const MediaPlayerId& player_id) {
-   DCHECK(media_player_observer_hosts_.contains(player_id));
-   media_player_observer_hosts_.erase(player_id);
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  web_contents_impl()->AsWebContentsImplExt()->OnVideoDestroyed(player_id);
-+#endif  // ARKWEB_VIDEO_ASSISTANT
- }
- 
- device::mojom::WakeLock* MediaWebContentsObserver::GetAudioWakeLock() {
-   // Here is a lazy binding, and will not reconnect after connection error.
-   if (!audio_wake_lock_) {
 @@ -805,6 +851,23 @@ MediaWebContentsObserver::GetWeakPtrForFrame(
        render_frame_host,
        std::make_unique<base::WeakPtrFactory<MediaWebContentsObserver>>(this)));

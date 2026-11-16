@@ -4278,6 +4278,12 @@ bool RenderFrameHostImpl::AccessibilityIsRootFrame() const {
   return true;
 }
 
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+RenderFrameHostImpl* RenderFrameHostImpl::AccessibilityRenderFrameHost() {
+  return this;
+}
+#endif
+
 WebContentsAccessibility*
 RenderFrameHostImpl::AccessibilityGetWebContentsAccessibility() {
   CHECK(AccessibilityIsRootFrame());
@@ -10158,6 +10164,12 @@ void RenderFrameHostImpl::ShowContextMenu(
     validated_params.y = root_point.y();
   }
 
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  if (GetView()) {
+    validated_params.y += GetView()->GetTopControlsOffset();
+  }
+#endif
+
   if (validated_params.selection_start_offset < 0) {
     bad_message::ReceivedBadMessage(
         GetProcess(), bad_message::RFH_NEGATIVE_SELECTION_START_OFFSET);
@@ -12854,6 +12866,11 @@ void RenderFrameHostImpl::CommitNavigation(
         IsDocumentLoadedWithoutUrlLoaderClient(
             navigation_request, common_params->url, is_same_document,
             is_mhtml_subframe));
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  OnCommitNavigation(common_params->url, is_same_document,
+                     devtools_navigation_token);
+#endif
 
   // All children of MHTML documents must be MHTML documents.
   // As a defensive measure, crash the browser if something went wrong.

@@ -74,6 +74,12 @@ class CONTENT_EXPORT WebContentsSensorProviderProxy final
     return !virtual_sensor_types_for_devtools_.empty();
   }
 
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  // Returns true if a virtual sensor override of |type| has been created
+  // for DevTools for this WebContents.
+  bool HasVirtualSensorOverrideForDevTools(device::mojom::SensorType type) const;
+#endif  // BUILDFLAG(ARKWEB_DEVTOOLS)
+
  private:
   friend class ScopedVirtualSensorForDevTools;
 

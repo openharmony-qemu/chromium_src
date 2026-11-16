@@ -125,23 +125,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
        GetBackForwardCache().GetTaskRunner());
  
    back_forward_cache_eviction_timer_.Start(
-@@ -3988,10 +4050,16 @@ bool RenderFrameHostImpl::AccessibilityIsRootFrame() const {
-   // does not escape guest views. Therefore, we must check for any kind of
-   // parent document or embedder.
-   return !GetParentOrOuterDocumentOrEmbedderExcludingProspectiveOwners();
- }
- 
-+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
-+RenderFrameHostImpl* RenderFrameHostImpl::AccessibilityRenderFrameHost() {
-+  return this;
-+}
-+#endif
-+
- WebContentsAccessibility*
- RenderFrameHostImpl::AccessibilityGetWebContentsAccessibility() {
-   DCHECK(AccessibilityIsRootFrame());
-   auto* view = static_cast<RenderWidgetHostViewBase*>(GetView());
-   if (!view) {
 @@ -4206,10 +4274,21 @@ void RenderFrameHostImpl::RenderProcessGone(
  
    ++renderer_exit_count_;
@@ -234,23 +217,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
    // Typically, this will be sent as part of the call on the |delegate_| above
    // when resizing the native windows, but sometimes fullscreen can be entered
    // without causing a resize, so we need to ensure that the resize message is
-@@ -9361,10 +9489,16 @@ void RenderFrameHostImpl::ShowContextMenu(
-       static_cast<RenderWidgetHostViewBase*>(GetView())
-           ->TransformPointToRootCoordSpace(original_point);
-   validated_params.x = transformed_point.x();
-   validated_params.y = transformed_point.y();
- 
-+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
-+  if (GetView()) {
-+    validated_params.y += GetView()->GetTopControlsOffset();
-+  }
-+#endif
-+
-   if (validated_params.selection_start_offset < 0) {
-     bad_message::ReceivedBadMessage(
-         GetProcess(), bad_message::RFH_NEGATIVE_SELECTION_START_OFFSET);
-     return;
-   }
 @@ -9641,28 +9775,29 @@ void RenderFrameHostImpl::OpenURL(blink::mojom::OpenURLParamsPtr params) {
      // whether the renderer says we should replace the current entry, i.e.
      // make sure there are no situations where we should actually replace the
@@ -467,22 +433,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
        return CanCommitStatus::CAN_COMMIT_ORIGIN_AND_URL;
      }
  
-@@ -12392,10 +12577,15 @@ void RenderFrameHostImpl::CommitNavigation(
-   DCHECK((response_head && url_loader_client_endpoints) ||
-          IsDocumentLoadedWithoutUrlLoaderClient(
-              navigation_request, common_params->url, is_same_document,
-              is_mhtml_subframe));
- 
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+  OnCommitNavigation(common_params->url, is_same_document,
-+                     devtools_navigation_token);
-+#endif
-+
-   // All children of MHTML documents must be MHTML documents.
-   // As a defensive measure, crash the browser if something went wrong.
-   if (!is_main_frame()) {
-     RenderFrameHostImpl* root = GetMainFrame();
-     if (root->is_mhtml_document_) {
 @@ -12607,10 +12797,15 @@ void RenderFrameHostImpl::CommitNavigation(
        non_network_factories.emplace(url::kContentScheme,
                                      ContentURLLoaderFactory::Create());

@@ -4,6 +4,7 @@
 
 #include "content/browser/child_process_launcher_helper.h"
 
+#include "arkweb/chromium_ext/content/browser/arkweb_child_process_launcher_helper_utils.h"
 #include "base/command_line.h"
 #include "base/path_service.h"
 #include "base/posix/global_descriptors.h"

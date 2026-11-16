@@ -1,19 +1,4 @@
 diff a/content/browser/media/url_provision_fetcher.cc b/content/browser/media/url_provision_fetcher.cc	(rejected hunks)
-@@ -17,10 +17,14 @@
- #include "services/network/public/cpp/simple_url_loader.h"
- #include "services/network/public/mojom/url_response_head.mojom.h"
- 
- namespace content {
- 
-+#if BUILDFLAG(ARKWEB_ENABLE_WISEPLAY)
-+constexpr base::TimeDelta kRequestTimeoutSeconds = base::Seconds(30);
-+#endif
-+
- // Implementation of URLProvisionFetcher.
- 
- URLProvisionFetcher::URLProvisionFetcher(
-     scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory)
-     : url_loader_factory_(std::move(url_loader_factory)) {
 @@ -103,12 +107,65 @@ void URLProvisionFetcher::Retrieve(
        url_loader_factory_.get(),
        base::BindOnce(&URLProvisionFetcher::OnSimpleLoaderComplete,

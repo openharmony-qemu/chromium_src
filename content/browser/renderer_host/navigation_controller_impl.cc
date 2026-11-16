@@ -4580,6 +4580,10 @@ NavigationControllerImpl::NavigateWithoutEntry(
     return base::unexpected(request.error());
   }
 
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+  request->load_ignore_cache_params = params.load_ignore_cache_params;
+#endif
+
 #if DCHECK_IS_ON()
   // Safety check that NavigationRequest and NavigationEntry match.
   ValidateRequestMatchesEntry(request.value().get(), pending_entry_);

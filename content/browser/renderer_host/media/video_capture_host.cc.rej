@@ -100,17 +100,3 @@ diff a/content/browser/renderer_host/media/video_capture_host.cc b/content/brows
    auto it = device_id_to_observer_map_.find(device_id);
    if (it != device_id_to_observer_map_.end()) {
      it->second->OnStateChanged(media::mojom::VideoCaptureResult::NewState(
-@@ -582,6 +612,13 @@ void VideoCaptureHost::ConnectClient(const base::UnguessableToken session_id,
-   media_stream_manager_->video_capture_manager()->ConnectClient(
-       session_id, params, controller_id, this, std::move(origin),
-       std::move(done_cb));
- }
- 
-+#if BUILDFLAG(ARKWEB_WEBRTC)
-+void VideoCaptureHost::OnCameraCaptureStateChanged(CameraCaptureState new_state) {
-+  if (implUtils) {
-+    implUtils->OnCameraCaptureStateChanged(new_state);
-+  }
-+}
-+#endif
- }  // namespace content

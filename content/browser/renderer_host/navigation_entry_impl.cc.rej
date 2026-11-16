@@ -25,20 +25,3 @@ diff a/content/browser/renderer_host/navigation_entry_impl.cc b/content/browser/
            false /* is_browser_initiated */, false /*has_ua_visual_transition*/,
            ukm::kInvalidSourceId /* document_ukm_source_id */, frame_policy,
            std::vector<std::string>() /* force_enabled_origin_trials */,
-@@ -1057,10 +1074,16 @@ NavigationEntryImpl::ConstructCommitNavigationParams(
-           net::StorageAccessApiStatus::kNone,
-           /*browsing_context_group_info=*/std::nullopt,
-           /*lcpp_hint=*/nullptr, blink::CreateDefaultRendererContentSettings(),
-           /*visited_link_salt=*/std::nullopt,
-           /*local_surface_id=*/std::nullopt,
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+          false, /* site_adblock_enabled */
-+#endif
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
-+          0, /* ustom_viewport_width */
-+#endif
-           /*initial_permission_statuses=*/std::nullopt,
-           /*should_skip_screenshot*/ false,
-           /*force_new_document_sequence_number=*/false,
-           /*navigation_metrics_token=*/base::UnguessableToken::Create(),
-           /*commit_target_frame_token=*/std::nullopt);

@@ -451,6 +451,10 @@ CONTENT_EXPORT BASE_DECLARE_FEATURE(kSonomaAccessibilityActivationRefinements);
 CONTENT_EXPORT BASE_DECLARE_FEATURE(kWebauthnDisabledOnAuto);
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+CONTENT_EXPORT BASE_DECLARE_FEATURE(kEnableNetworkPreload);
+#endif  // BUILDFLAG(ARKWEB_PRP_PRELOAD)
+
 CONTENT_EXPORT BASE_DECLARE_FEATURE(kIOThreadInteractiveThreadType);
 
 // Number of days to "store" IPH guardrails for navigation captured app launches
@@ -492,6 +496,10 @@ CONTENT_EXPORT bool IsPushSubscriptionChangeEventEnabled();
 #if BUILDFLAG(IS_ANDROID)
 CONTENT_EXPORT bool IsFluidResizeEnabled();
 #endif
+
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+CONTENT_EXPORT BASE_DECLARE_FEATURE(kExtraHeaderOptEnable);
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
 
 }  // namespace features
 

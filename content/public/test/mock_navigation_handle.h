@@ -315,6 +315,9 @@ class MockNavigationHandle : public NavigationHandle {
   MOCK_METHOD(void, SetBypassRedirectChecksForNextRedirect, (bool));
   MOCK_METHOD(bool, ConsumeBypassRedirectChecksForNextRedirect, ());
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  MOCK_METHOD(void, SetCustomViewportWidth, (int32_t));
+#endif
 #if BUILDFLAG(IS_ANDROID)
   MOCK_METHOD(const base::android::JavaRef<jobject>&,
               GetJavaNavigationHandle,
@@ -448,6 +451,11 @@ class MockNavigationHandle : public NavigationHandle {
   void set_script_injector_host(std::string script_injector_host) {
     script_injector_host_ = std::move(script_injector_host);
   }
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  bool IsAutoReload() override {}
+  void OnReportNewNavigationInfo(const std::string& page_trace_id) override {}
+#endif
 
  private:
   const RenderFrameHost* GetConstParentFrameOrOuterDocument() const {

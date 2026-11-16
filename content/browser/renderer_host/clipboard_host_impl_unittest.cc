@@ -2577,4 +2577,8 @@ TEST_F(ClipboardHostImplServiceWorkerTest, WritesAsWorkerAndCannotRead) {
   EXPECT_TRUE(text.empty());
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/content/browser/renderer_host/clipboard_host_impl_for_include_unittest.cc"
+#endif
+
 }  // namespace content

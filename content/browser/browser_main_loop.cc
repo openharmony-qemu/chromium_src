@@ -1658,6 +1658,12 @@ void BrowserMainLoop::InitializeMojo() {
 
   startup_tracing_controller_->StartIfNeeded();
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  // Start browser-side consumer session to enable service-side
+  // periodic incremental-state clears for the HiTrace interceptor.
+  base::hitrace::StartHiTraceConsumerSession();
+#endif  // BUILDFLAG(ARKWEB_DFX_TRACING)
+
 #if BUILDFLAG(MOJO_RANDOM_DELAYS_ENABLED)
   mojo::BeginRandomMojoDelays();
 #endif

@@ -230,6 +230,13 @@ class CONTENT_EXPORT RenderProcessHostImpl
 #endif  // BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
       public base::MemoryPressureListener {
  public:
+#if BUILDFLAG(IS_ARKWEB)
+  friend class ArkwebRenderProcessHostImplUtils;
+  friend class ArkwebRenderProcessHostImplExt;
+  virtual ArkwebRenderProcessHostImplExt* AsArkwebRenderProcessHostImplExt() {
+    return nullptr;
+  }
+#endif
   // Special depth used when there are no RenderProcessHostPriorityClients.
   static const unsigned int kMaxFrameDepthForPriority;
 

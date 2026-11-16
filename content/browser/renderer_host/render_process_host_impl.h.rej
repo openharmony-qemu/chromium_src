@@ -11,24 +11,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.h b/content/browse
  #include "base/functional/callback_forward.h"
  #include "base/gtest_prod_util.h"
  #include "base/memory/raw_ptr.h"
-@@ -204,10 +222,17 @@ class CONTENT_EXPORT RenderProcessHostImpl
-     ,
-       public media::mojom::VideoDecoderTracker
- #endif  // BUILDFLAG(ALLOW_OOP_VIDEO_DECODER)
- {
-  public:
-+#if BUILDFLAG(IS_ARKWEB)
-+  friend class ArkwebRenderProcessHostImplUtils;
-+  friend class ArkwebRenderProcessHostImplExt;
-+  virtual ArkwebRenderProcessHostImplExt* AsArkwebRenderProcessHostImplExt() {
-+    return nullptr;
-+  }
-+#endif
-   // Special depth used when there are no RenderProcessHostPriorityClients.
-   static const unsigned int kMaxFrameDepthForPriority;
- 
-   // Exposed as a public constant to share with other entities that need to
-   // accommodate frame/process shutdown delays.
 @@ -877,11 +904,11 @@ class CONTENT_EXPORT RenderProcessHostImpl
    void BindP2PSocketManager(
        net::NetworkAnonymizationKey isolation_key,

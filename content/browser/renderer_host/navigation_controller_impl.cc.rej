@@ -65,21 +65,6 @@ diff a/content/browser/renderer_host/navigation_controller_impl.cc b/content/bro
            node, params, override_user_agent, should_replace_current_entry,
            params.has_user_gesture, network::mojom::SourceLocation::New(),
            reload_type, pending_entry_, pending_entry_->GetFrameEntry(node),
-@@ -4073,10 +4275,14 @@ base::WeakPtr<NavigationHandle> NavigationControllerImpl::NavigateWithoutEntry(
-   if (!request) {
-     DiscardPendingEntry(false);
-     return nullptr;
-   }
- 
-+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
-+  request->load_ignore_cache_params = params.load_ignore_cache_params;
-+#endif
-+
- #if DCHECK_IS_ON()
-   // Safety check that NavigationRequest and NavigationEntry match.
-   ValidateRequestMatchesEntry(request.get(), pending_entry_);
- #endif
- 
 @@ -4380,11 +4606,19 @@ NavigationControllerImpl::CreateNavigationRequestFromLoadParams(
            params.started_from_context_menu, has_user_gesture,
            false /* has_text_fragment_token */,

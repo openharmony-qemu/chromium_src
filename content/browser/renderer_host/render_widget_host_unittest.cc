@@ -293,6 +293,21 @@ class TestView : public TestRenderWidgetHostView {
     return std::move(copy_from_surface_callbacks_);
   }
 
+  #if BUILDFLAG(ARKWEB_TEST)
+  bool IsTouchSequencePotentiallyActiveOnViz() override {
+    return false;
+  };
+
+  void RequestInputBackForDragAndDrop(
+      blink::mojom::DragDataPtr drag_data,
+      const url::Origin& source_origin,
+      blink::DragOperationsMask drag_operations_mask,
+      SkBitmap bitmap,
+      gfx::Vector2d cursor_offset_in_dip,
+      gfx::Rect drag_obj_rect_in_dip,
+      blink::mojom::DragEventSourceInfoPtr event_info) override {}  
+  #endif
+
  protected:
   WebMouseWheelEvent unhandled_wheel_event_;
   int unhandled_wheel_event_count_;

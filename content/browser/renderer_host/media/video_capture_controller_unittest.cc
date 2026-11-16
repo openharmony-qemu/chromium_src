@@ -1127,5 +1127,9 @@ TEST_F(VideoCaptureControllerTest, ReturnBufferTwiceFails) {
                                          media::VideoCaptureFeedback()));
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/content/browser/renderer_host/media/video_capture_controller_for_include_unittest.cc"
+#endif // ARKWEB_TEST
+
 }  // namespace
 }  // namespace content

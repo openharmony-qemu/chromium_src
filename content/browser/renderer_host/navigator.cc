@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "content/browser/renderer_host/navigator.h"
+#include "arkweb/chromium_ext/content/browser/renderer_host/navigator_utils.h"
 
 #include <tuple>
 #include <utility>

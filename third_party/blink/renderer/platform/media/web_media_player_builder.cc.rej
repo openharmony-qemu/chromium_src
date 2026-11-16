@@ -41,19 +41,3 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_builder.cc b/t
        std::move(video_frame_compositor), std::move(media_log), player_id,
        std::move(defer_load_cb), std::move(audio_renderer_sink),
        std::move(media_task_runner), std::move(worker_task_runner),
-@@ -117,6 +124,15 @@ std::unique_ptr<WebMediaPlayer> WebMediaPlayerBuilder::Build(
-       is_background_video_playback_enabled,
-       is_background_video_track_optimization_supported,
-       std::move(demuxer_override), std::move(remote_interfaces));
- }
- 
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+void WebMediaPlayerBuilder::SetNewsFeedPageFitted(bool val) {
-+  LOG(INFO) << "VideoOpt: SetNewsFeedPageFitted:" << val;
-+  if (url_index_) {
-+    url_index_->SetNewsFeedPageFitted(val);
-+  }
-+}
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-+
- }  // namespace blink

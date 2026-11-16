@@ -162,6 +162,11 @@ class PLATFORM_EXPORT MediaStreamAudioSource
   size_t NumTracks() const override;
   Vector<MediaStreamAudioTrack*> GetTracks() const;
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  // Sets paused state and notifies it to all registered tracks.
+  void SetPausedState(bool is_paused);
+#endif // ARKWEB_MEDIA_CAPTURE
+
  protected:
   // Returns true if the source has already been started and has not yet been
   // stopped. Otherwise, attempts to start the source and returns true if

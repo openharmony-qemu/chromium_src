@@ -22,6 +22,10 @@
 #include "third_party/blink/renderer/platform/web_test_support.h"
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 
+#if BUILDFLAG(ARKWEB_SENSOR)
+#include "base/logging.h"
+#endif
+
 namespace blink {
 
 namespace {

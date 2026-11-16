@@ -296,6 +296,11 @@ class PLATFORM_EXPORT ResourceFetcher
     return preconnect_records_;
   }
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  void UpdateAllowPreloadRecord(bool allow) { allow_preload_record_ = allow; }
+  void SetMainUrl(const KURL& url) { main_url_ = url; }
+#endif
+
   MHTMLArchive* Archive() const { return archive_.Get(); }
 
   // Set the deferring state of each loader owned by this ResourceFetcher. This

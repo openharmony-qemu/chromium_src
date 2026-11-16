@@ -881,6 +881,10 @@ bool ContextMenuController::ShowContextMenu(
                                   selected_frame, data);
   }
 
+#if BUILDFLAG(IS_ARKWEB)
+  AsContextMenuControllerExt()->HandleArkWebContextMenu(data, frame, result, selected_frame, source_type);
+#endif
+
   data.selection_rect = ComputeSelectionRect(selected_frame);
   data.source_type = source_type;
 

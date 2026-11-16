@@ -177,9 +177,26 @@ void MediaControlTimelineElement::DefaultEventHandler(Event& event) {
     double position =
         max(0.0, fmin(1.0, touch->clientX() / TrackWidth() * ZoomFactor()));
     SetPosition(position * MediaElement().duration());
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  } else if ((event.type() != event_type_names::kInput) &&
+             (!is_end_scrubbing_event || !is_used_custom_video_player)) {
+#else
   } else if (event.type() != event_type_names::kInput) {
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
     return;
   }
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  if (is_end_scrubbing_event) {
+    if (is_used_custom_video_player) {
+      if (MediaElement().seekable()->Contain(seek_time_)) {
+        MediaElement().setCurrentTime(seek_time_);
+      }
+      seek_time_ = -1.0;
+    }
+    return;
+  }
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 
   double time = StringToDouble(Value()).value_or(0);
   double duration = MediaElement().duration();

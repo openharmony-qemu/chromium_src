@@ -82,6 +82,10 @@ class MODULES_EXPORT MediaStreamAudioSourceNode final
   // https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/media/capture/README.md#logs
   void SendLogMessage(const String& function_name, const String& message);
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  void OnSourcePausedChanged(bool is_paused);
+#endif // ARKWEB_MEDIA_CAPTURE
+
   Member<MediaStreamTrack> audio_track_;
   Member<MediaStream> media_stream_;
 };

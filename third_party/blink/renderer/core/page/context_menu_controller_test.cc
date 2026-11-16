@@ -2586,4 +2586,11 @@ TEST_F(ContextMenuControllerTest, ImageReplacement) {
             image_element->ReplacementFrameToken());
 }
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/page/context_menu_controller_ext_unittest.cc"
+#define private public
+#include "third_party/blink/renderer/core/layout/hit_test_result.h"
+#undef private
+#endif
+
 }  // namespace blink

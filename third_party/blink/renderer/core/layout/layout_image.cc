@@ -114,6 +114,15 @@ void LayoutImage::StyleDidChange(
   LayoutReplaced::StyleDidChange(diff, old_style, new_style,
                                  style_change_context);
 
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  auto* html_plugin_element = DynamicTo<HTMLPlugInElement>(GetNode());
+  if (html_plugin_element && html_plugin_element->IsNativeType()
+      && html_plugin_element->Utils()->CheckIntrinsicSizeEnable()) {
+    LayoutReplaced::NaturalSizeChanged();
+    LOG(DEBUG) << "LayoutImage::StyleDidChange set intrinsic size: " << ComputeNaturalSizingInfo().size.ToString().Utf8();
+  }
+#endif  // BUILDFLAG(ARKWEB_SAME_LAYER)
+
   RespectImageOrientationEnum old_orientation =
       old_style ? old_style->ImageOrientation()
                 : ComputedStyleInitialValues::InitialImageOrientation();

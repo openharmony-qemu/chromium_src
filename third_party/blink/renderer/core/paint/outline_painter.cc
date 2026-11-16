@@ -887,6 +887,10 @@ void PaintFocusRing(GraphicsContext& context,
                     const PhysicalRect& border_rect) {
   Color inner_color = FocusRingInnerColor(style);
 
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  inner_color = NightModeInverter::GetInverter().InvertElementColor(
+      style, inner_color, NightModeInverter::ElementRole::kBorder);
+#endif
   const float outer_ring_width = FocusRingOuterStrokeWidth(style);
   const float inner_ring_width = FocusRingInnerStrokeWidth(style);
   const int offset = FocusRingOffset(style, info);

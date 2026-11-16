@@ -1427,17 +1427,25 @@ bool PaintLayerScrollableArea::HasHorizontalOverflow() const {
   // converse problem seems to happen much less frequently in practice, so we
   // bias the logic towards preventing unwanted horizontal scrollbars, which
   // are more common and annoying.
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  LayoutUnit client_width = utils_->ScaleWidth();
+#else
   LayoutUnit client_width = LayoutContentRect(kIncludeScrollbars).Width() -
                             VerticalScrollbarWidth(kIgnoreOverlayScrollbarSize);
+#endif
   if (NeedsRelayout() && !HadVerticalScrollbarBeforeRelayout())
     client_width += VerticalScrollbarWidth();
   return ScrollWidth().Round() > client_width.Round();
 }
 
 bool PaintLayerScrollableArea::HasVerticalOverflow() const {
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  LayoutUnit client_height = utils_->ScaleHeight();
+#else
   LayoutUnit client_height =
       LayoutContentRect(kIncludeScrollbars).Height() -
       HorizontalScrollbarHeight(kIgnoreOverlayScrollbarSize);
+#endif
   return ScrollHeight().Round() > client_height.Round();
 }
 

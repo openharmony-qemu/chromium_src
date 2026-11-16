@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/platform/image-decoders/image_decoder_fuzzer_utils.cc b/third_party/blink/renderer/platform/image-decoders/image_decoder_fuzzer_utils.cc	(rejected hunks)
-@@ -2,10 +2,11 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
- #include "third_party/blink/renderer/platform/image-decoders/image_decoder_fuzzer_utils.h"
- 
-+#include "arkweb/chromium_ext/blink/renderer/platform/image_decoders/heif/heif_image_decoder.h"
- #include "third_party/blink/renderer/platform/graphics/color_behavior.h"
- #include "third_party/blink/renderer/platform/image-decoders/avif/crabbyavif_image_decoder.h"
- #include "third_party/blink/renderer/platform/image-decoders/bmp/bmp_image_decoder.h"
- #include "third_party/blink/renderer/platform/image-decoders/image_decoder.h"
- #include "third_party/blink/renderer/platform/image-decoders/jpeg/jpeg_image_decoder.h"
 @@ -60,25 +61,43 @@ std::unique_ptr<ImageDecoder> CreateImageDecoder(DecoderType decoder_type,
        return std::make_unique<BMPImageDecoder>(
            GetAlphaOption(fdp), GetColorBehavior(fdp),

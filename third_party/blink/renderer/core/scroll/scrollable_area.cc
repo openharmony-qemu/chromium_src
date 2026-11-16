@@ -325,6 +325,14 @@ bool ScrollableArea::SetScrollOffsetInternal(
   // ScrollType::kCompositor, and we currently have no way to isolate those
   // calls!
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (!scrollable_area_utils_->GetScrollable()) {
+    std::move(run_scroll_complete_callbacks)
+        .Run(ScrollableArea::ScrollCompletionMode::kFinished);
+    return false;
+  }
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+
   // If this was not a targeted scroll, the associated scroll-marker-group
   // should stop pinning its selected scroll-marker.
   if (!targeted_scroll) {

@@ -209,6 +209,9 @@ class PLATFORM_EXPORT MediaPlayerClient : public WebMediaPlayerClient,
   // Called when a ContentDecryptionModule is attached.
   virtual void OnCdmAttached(const media::CdmConfig& cdm_config) {}
 
+#if BUILDFLAG(ARKWEB_PIP)
+  virtual void UpdatePictureInPictureSurface() = 0;
+#endif
  protected:
   ~MediaPlayerClient() override = default;
 };

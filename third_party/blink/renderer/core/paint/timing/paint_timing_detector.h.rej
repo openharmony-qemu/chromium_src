@@ -38,22 +38,6 @@ diff a/third_party/blink/renderer/core/paint/timing/paint_timing_detector.h b/th
    // paint, otherwise false. When this method is called we do not know the
    // largest status for certain, because we need to wait for presentation.
    // Hence the "maybe" return value.
-@@ -138,10 +160,15 @@ class CORE_EXPORT PaintTimingDetector
-   // opacity layer.
-   void ReportIgnoredContent();
- 
-   std::optional<PaintTimingVisualizer>& Visualizer() { return visualizer_; }
- 
-+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT) || BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
-+  FirstScreenCalculator* GetFirstScreenCalculator() {
-+    return paint_timing_detector_utils_.GetFirstScreenCalculator();
-+  }
-+#endif
-  private:
-   FRIEND_TEST_ALL_PREFIXES(ImagePaintTimingDetectorTest,
-                            LargestImagePaint_Detached_Frame);
- 
-   // Method called to stop recording the Largest Contentful Paint.
 @@ -170,10 +197,14 @@ class CORE_EXPORT PaintTimingDetector
  
    std::optional<PaintTimingVisualizer> visualizer_;

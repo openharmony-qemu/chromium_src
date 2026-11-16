@@ -126,6 +126,11 @@ class CORE_EXPORT PaintTimingDetector
 
   PaintTimingVisualizer* Visualizer() { return visualizer_.get(); }
 
+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT) || BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+  FirstScreenCalculator* GetFirstScreenCalculator() {
+    return paint_timing_detector_utils_.GetFirstScreenCalculator();
+  }
+#endif
  private:
   FRIEND_TEST_ALL_PREFIXES(ImagePaintTimingDetectorTest,
                            LargestImagePaint_Detached_Frame);

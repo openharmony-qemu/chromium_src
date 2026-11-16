@@ -5740,6 +5740,26 @@ bool LayoutObject::IsInCanvasSubtree() const {
   return Parent() && Parent()->IsCanvasOrInCanvasSubtree();
 }
 
+#if BUILDFLAG(ARKWEB_MENU)
+bool LayoutObject::VisibleToHitTestRequest(
+    const HitTestRequest& request) const {
+  return imp_utils_->ArkWebVisibleToHitTestRequest(request);
+}
+
+void LayoutObject::SetPositionMode(bool mode) {
+  if (!imp_utils_) {
+    return;
+  }
+  imp_utils_->get_position_mode_ = mode;
+}
+
+bool LayoutObject::IsGetPostionForSelection() const {
+  if (!imp_utils_) {
+    return false;
+  }
+  return imp_utils_->get_position_mode_;
+}
+#endif
 }  // namespace blink
 
 #if DCHECK_IS_ON()

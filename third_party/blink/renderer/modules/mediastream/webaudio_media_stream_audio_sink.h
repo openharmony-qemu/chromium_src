@@ -70,6 +70,9 @@ class MODULES_EXPORT WebAudioMediaStreamAudioSink
   void SetClient(WebAudioSourceProviderClient* client) override;
   void ProvideInput(base::span<const base::span<float>> audio_data,
                     int number_of_frames) override;
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  void OnSourcePausedChanged(bool is_paused) override;
+#endif // ARKWEB_MEDIA_CAPTURE
 
  private:
   FRIEND_TEST_ALL_PREFIXES(WebAudioMediaStreamAudioSinkFifoTest, VerifyFifo);

@@ -1,25 +1,4 @@
 diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/third_party/blink/renderer/platform/media/web_media_player_impl.cc	(rejected hunks)
-@@ -942,10 +981,20 @@ void WebMediaPlayerImpl::DoLoad(LoadType load_type,
-       media_log_.get(), buffered_data_source_host_.get(),
-       blink::BindRepeating(&WebMediaPlayerImpl::NotifyDownloading, weak_this_));
- 
-   auto* mb_data_source = data_source.get();
-   demuxer_manager_->SetDataSource(std::move(data_source));
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+  mb_data_source->SetMediaWebURLErrorCB(
-+      blink::BindRepeating(&WebMediaPlayerImplExt::OnWebURLError, WebMediaPlayerImplExtWeakThis()));
-+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+  mb_data_source->SetVLOParams(
-+      client_->hbsMediaPreloadTime(), client_->hbsMediaMaxCacheTime(),
-+      client_->hbsMediaMinCacheTime(), client_->hbsMediaBitrate(),
-+      client_->hbsMediaMoovSize(), client_->videoId());
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
- 
-   mb_data_source->OnRedirect(blink::BindRepeating(
-       &WebMediaPlayerImpl::OnDataSourceRedirected, weak_this_));
-   mb_data_source->SetPreload(preload_);
-   mb_data_source->SetIsClientAudioElement(client_->IsAudioElement());
 @@ -954,19 +1003,23 @@ void WebMediaPlayerImpl::DoLoad(LoadType load_type,
  }
  
@@ -44,22 +23,6 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/thir
  
    if (observer_)
      observer_->OnPlaying();
- 
-@@ -1010,11 +1063,15 @@ void WebMediaPlayerImpl::Pause(PauseReason pause_reason) {
- 
-   // User initiated pause locks background videos.
-   if (frame_->HasTransientUserActivation())
-     video_locked_when_paused_when_hidden_ = true;
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  webMediaPlayerImplUtils_->PauseExt();
-+#else
-   pipeline_controller_->SetPlaybackRate(0.0);
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
- 
-   // For states <= kReadyStateHaveMetadata, we may not have a renderer yet.
-   if (highest_ready_state_ > WebMediaPlayer::kReadyStateHaveMetadata)
-     paused_time_ = pipeline_controller_->GetMediaTime();
  
 @@ -1047,11 +1105,17 @@ void WebMediaPlayerImpl::OnFrozen() {
      observer_->OnFrozen();

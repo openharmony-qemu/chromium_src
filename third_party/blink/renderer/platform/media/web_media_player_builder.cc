@@ -126,4 +126,13 @@ std::unique_ptr<WebMediaPlayer> WebMediaPlayerBuilder::Build(
       std::move(demuxer_override), std::move(remote_interfaces));
 }
 
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+void WebMediaPlayerBuilder::SetNewsFeedPageFitted(bool val) {
+  LOG(INFO) << "VideoOpt: SetNewsFeedPageFitted:" << val;
+  if (url_index_) {
+    url_index_->SetNewsFeedPageFitted(val);
+  }
+}
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
 }  // namespace blink

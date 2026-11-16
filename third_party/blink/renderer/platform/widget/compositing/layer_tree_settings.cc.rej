@@ -1,29 +1,4 @@
 diff a/third_party/blink/renderer/platform/widget/compositing/layer_tree_settings.cc b/third_party/blink/renderer/platform/widget/compositing/layer_tree_settings.cc	(rejected hunks)
-@@ -5,10 +5,11 @@
- #include "third_party/blink/renderer/platform/widget/compositing/layer_tree_settings.h"
- 
- #include <algorithm>
- #include <tuple>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/base_switches.h"
- #include "base/command_line.h"
- #include "base/logging.h"
- #include "base/metrics/field_trial_params.h"
- #include "base/strings/string_number_conversions.h"
-@@ -31,10 +32,12 @@
- #include "ui/base/ui_base_switches.h"
- #include "ui/native_theme/features/native_theme_features.h"
- #include "ui/native_theme/native_theme.h"
- #include "ui/native_theme/overlay_scrollbar_constants.h"
- 
-+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/widget/compositing/layer_tree_settings_utils.h"
-+
- namespace blink {
- 
- namespace {
- 
- // When enabled, scrollbar fade animations' delay and duration are scaled
 @@ -163,11 +166,11 @@ cc::ManagedMemoryPolicy GetGpuMemoryPolicy(
        actual.bytes_limit_when_visible *= 1024 * 1024;
      }

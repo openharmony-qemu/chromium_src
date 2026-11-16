@@ -60,6 +60,10 @@ namespace blink {
 constexpr wtf_size_t HarfBuzzRunGlyphData::kMaxCharacterIndex;
 constexpr wtf_size_t HarfBuzzRunGlyphData::kMaxGlyphs;
 
+#if BUILDFLAG(IS_OHOS)
+static constexpr double SEGMENTATION_THREDHOLD = 0.6;
+#endif
+
 struct SameSizeAsHarfBuzzRunGlyphData {
   uint32_t glyph : 16;
   uint32_t char_index_and_bit_field : 16;

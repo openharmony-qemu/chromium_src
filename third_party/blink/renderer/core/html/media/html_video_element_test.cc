@@ -899,4 +899,8 @@ TEST_P(HTMLVideoElementTest, AdVideoHDRUseCounter_NonHDR) {
   EXPECT_FALSE(GetDocument().IsUseCounted(WebFeature::kAdVideoHDR));
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_video_element_ext_unittest.cc"
+#endif //ARKWEB_TEST
+
 }  // namespace blink

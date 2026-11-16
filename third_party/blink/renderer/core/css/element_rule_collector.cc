@@ -73,6 +73,10 @@
 #include "third_party/blink/renderer/core/style/computed_style.h"
 #include "third_party/blink/renderer/platform/runtime_enabled_features.h"
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/css/element_rule_collector_for_include.cc"
+#endif
+
 namespace blink {
 namespace {
 

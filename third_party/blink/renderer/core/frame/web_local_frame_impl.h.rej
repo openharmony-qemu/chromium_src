@@ -11,18 +11,3 @@ diff a/third_party/blink/renderer/core/frame/web_local_frame_impl.h b/third_part
  #include "base/task/single_thread_task_runner.h"
  #include "base/types/pass_key.h"
  #include "build/build_config.h"
-@@ -314,10 +318,14 @@ class CORE_EXPORT WebLocalFrameImpl final
-       const base::Location&,
-       base::OnceCallback<void(base::TimeTicks deadline)>) override;
-   WebInputMethodController* GetInputMethodController() override;
-   std::unique_ptr<WebAssociatedURLLoader> CreateAssociatedURLLoader(
-       const WebAssociatedURLLoaderOptions&) override;
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+  std::unique_ptr<WebAssociatedURLLoader> CreateVideoURLLoader(
-+      const WebAssociatedURLLoaderOptions&) override;
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-   void DeprecatedStopLoading() override;
-   void RequestNetworkIdleCallback(base::OnceClosure callback) override;
-   gfx::PointF GetScrollOffset() const override;
-   bool SetScrollOffset(const gfx::PointF&) override;
-   gfx::Size DocumentSize() const override;

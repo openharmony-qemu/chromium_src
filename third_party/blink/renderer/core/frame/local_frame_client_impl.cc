@@ -1325,4 +1325,19 @@ bool LocalFrameClientImpl::IsForInitialWebUI() const {
   return web_frame_->Client() && web_frame_->Client()->IsForInitialWebUI();
 }
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+void LocalFrameClientImpl::DispatchDidSubresourceFiltered() {
+  impl_utils_->DispatchDidSubresourceFiltered();
+}
+
+bool LocalFrameClientImpl::GetGlobalAdblockEnabled() {
+  return impl_utils_->GetGlobalAdblockEnabled();
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+void LocalFrameClientImpl::NotifyLcpForBlankless() {
+  impl_utils_->NotifyLcpForBlankless();
+}
+#endif
 }  // namespace blink

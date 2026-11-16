@@ -631,6 +631,13 @@ void ClipboardCommands::Paste(LocalFrame& frame, EditorCommandSource source) {
   const absl::uint128 paste_sequence_number =
       system_clipboard->SequenceNumber();
 
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  if (frame.GetSystemClipboard()->HandlePasswordVault()) {
+    LOG(INFO) << "skip this paste operation.";
+    return;
+  }
+#endif
+
   if (!DispatchPasteEvent(frame, PasteMode::kAllMimeTypes, source))
     return;
   // A 'paste' event handler may destroy target frame.

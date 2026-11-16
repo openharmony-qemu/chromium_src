@@ -16,24 +16,6 @@ diff a/third_party/blink/renderer/core/frame/local_frame_client_impl.h b/third_p
    void DidStopLoading() override;
    bool NavigateBackForward(
        int offset,
-@@ -200,10 +222,17 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
-                                        bool load_manually) override;
-   std::unique_ptr<WebMediaPlayer> CreateWebMediaPlayer(
-       HTMLMediaElement&,
-       const WebMediaPlayerSource&,
-       WebMediaPlayerClient*) override;
-+#if BUILDFLAG(ARKWEB_SAME_LAYER)
-+  std::unique_ptr<WebNativeBridge> CreateWebNativeBridge(
-+      NativeLoader&,
-+      WebNativeClient*) override;
-+
-+  float GetDeviceScaleFactor(NativeLoader& native_loader) override;
-+#endif
-   RemotePlaybackClient* CreateRemotePlaybackClient(HTMLMediaElement&) override;
-   void DidChangeScrollOffset() override;
-   void NotifyCurrentHistoryItemChanged() override;
-   void DidUpdateCurrentHistoryItem() override;
- 
 @@ -293,19 +322,28 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
        mojo::PendingAssociatedReceiver<mojom::blink::DevToolsAgent> receiver)
        override;

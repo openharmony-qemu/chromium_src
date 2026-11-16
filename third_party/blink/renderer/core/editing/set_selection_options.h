@@ -42,6 +42,14 @@ class CORE_EXPORT SetSelectionOptions final {
     return should_notify_selection_controller_of_unchanged_selection_;
   }
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  bool IsSelectAll() const { return is_select_all_; }
+#endif  // ARKWEB_CLIPBOARD
+
+#if BUILDFLAG(ARKWEB_FOCUS)
+  bool IsSkipFocusCheck() const { return is_skip_focus_check_; }
+#endif
+
  private:
   CursorAlignOnScroll cursor_align_on_scroll_ = CursorAlignOnScroll::kIfNeeded;
   bool do_not_clear_strategy_ = false;
@@ -79,6 +87,13 @@ class CORE_EXPORT SetSelectionOptions::Builder final {
   Builder& SetShouldShrinkNextTap(bool);
   Builder& SetIsDirectional(bool);
   Builder& SetShouldNotifySelectionControllerOfUnchangedSelection(bool);
+
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  Builder& SetIsSelectAll(bool);
+#endif  // ARKWEB_CLIPBOARD
+#if BUILDFLAG(ARKWEB_FOCUS)
+  Builder& SetSkipFocusCheck(bool);
+#endif
 
  private:
   SetSelectionOptions data_;

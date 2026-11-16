@@ -2639,4 +2639,8 @@ TEST_F(DocumentTest, CreateElementFastPath) {
   }
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/dom/document_for_include_unittest.cc"
+#endif  // ARKWEB_TEST
+
 }  // namespace blink

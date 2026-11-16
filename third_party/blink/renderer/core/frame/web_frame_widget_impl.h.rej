@@ -1,19 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/web_frame_widget_impl.h b/third_party/blink/renderer/core/frame/web_frame_widget_impl.h	(rejected hunks)
-@@ -105,10 +106,14 @@ class WebLocalFrameImpl;
- class WebPlugin;
- class WebViewImpl;
- class WidgetBase;
- class WidgetEventHandler;
- class ScreenMetricsEmulator;
-+#if BUILDFLAG(IS_ARKWEB)
-+class WebFrameWidgetImplExt;
-+#endif // BUILDFLAG(IS_ARKWEB)
-+
- 
- // Implements WebFrameWidget for both main frames and child local root frame
- // (OOPIF).
- class CORE_EXPORT WebFrameWidgetImpl
-     : public GarbageCollected<WebFrameWidgetImpl>,
 @@ -156,10 +161,14 @@ class CORE_EXPORT WebFrameWidgetImpl
        bool is_for_nested_main_frame,
        bool is_for_scalable_page);

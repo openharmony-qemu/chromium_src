@@ -98,6 +98,13 @@
 #include "third_party/blink/renderer/platform/wtf/text/string_utf8_adaptor.h"
 #include "ui/gfx/geometry/size.h"
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_video_element_ext.cc"
+#endif
+#if BUILDFLAG(ARKWEB_PIP)
+#include "content/browser/media/media_web_contents_observer.h"
+#endif
+
 namespace blink {
 
 namespace {
@@ -389,6 +396,9 @@ void HTMLVideoElement::ParseAttribute(
     // it. Only create an ImageLoader if a non-empty URL is seen.
     if (image_loader_ || !poster_image_url.IsEmpty()) {
       UpdatePosterImage();
+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+      video_poster_ = FastGetAttribute(html_names::kPosterAttr).GetString();
+#endif  // ARKWEB_MEDIA_AVSESSION
     }
     // Notify the player when the poster image URL changes.
     if (auto* wmp = GetWebMediaPlayer()) {
@@ -871,6 +881,13 @@ void HTMLVideoElement::DidEnterFullscreen() {
     }
     wmp->OnDisplayTypeChanged(GetDisplayType());
   }
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  FullscreenChanged(true);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  html_media_element_utils_.EnterFullScreenOverlay();
+#endif
 }
 
 void HTMLVideoElement::DidExitFullscreen() {

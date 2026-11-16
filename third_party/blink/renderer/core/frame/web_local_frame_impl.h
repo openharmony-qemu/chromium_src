@@ -326,6 +326,10 @@ class CORE_EXPORT WebLocalFrameImpl final
   WebInputMethodController* GetInputMethodController() override;
   std::unique_ptr<WebAssociatedURLLoader> CreateAssociatedURLLoader(
       const WebAssociatedURLLoaderOptions&) override;
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  std::unique_ptr<WebAssociatedURLLoader> CreateVideoURLLoader(
+      const WebAssociatedURLLoaderOptions&) override;
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
   void DeprecatedStopLoading() override;
   [[nodiscard]] base::CallbackListSubscription RequestNetworkIdleCallback(
       base::OnceClosure callback) override;

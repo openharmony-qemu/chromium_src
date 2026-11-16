@@ -66,6 +66,14 @@
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"
 #include "third_party/blink/renderer/platform/wtf/vector.h"
 #include "third_party/webrtc_overrides/low_precision_timer.h"
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_media_element_utils.h"
+#if BUILDFLAG(ARKWEB_MEDIA_MEMORY_PRESSURE)
+#include "base/memory/memory_pressure_listener.h"
+#endif
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+#include "third_party/blink/renderer/platform/mojo/heap_mojo_remote.h"
+#include "arkweb/chromium_ext/third_party/blink/public/mojom/media/video_experience_reporter.mojom-blink.h"
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 
 namespace gfx {
 class Size;
@@ -601,6 +609,10 @@ class CORE_EXPORT HTMLMediaElement
   // Updates the `MediaVideoVisibilityTracker` state whenever the media play
   // state is updated. This is typically handled during `UpdatePlayState`.
   virtual void UpdateVideoVisibilityTracker() {}
+#if BUILDFLAG(ARKWEB_PIP)
+  virtual void OnPictureInPictureStateChanged(
+      uint32_t state, int32_t width, int32_t height) {}
+#endif
 
   void SetShowPosterFlag(bool value);
 

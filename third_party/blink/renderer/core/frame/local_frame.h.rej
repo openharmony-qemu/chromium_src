@@ -28,20 +28,6 @@ diff a/third_party/blink/renderer/core/frame/local_frame.h b/third_party/blink/r
  class RemoteObjectGatewayFactoryImpl;
  class RemoteObjectGatewayImpl;
  class TextSuggestionBackendImpl;
-@@ -195,10 +206,13 @@ enum class BackForwardCacheAware;
- class CORE_EXPORT LocalFrame final
-     : public Frame,
-       public FrameScheduler::Delegate,
-       public BackForwardCacheLoaderHelperImpl::Delegate {
-  public:
-+#if BUILDFLAG(IS_ARKWEB)
-+  friend class LocalFrameUtil;
-+#endif
-   // Returns the LocalFrame instance for the given |frame_token|.
-   static LocalFrame* FromFrameToken(const LocalFrameToken& frame_token);
- 
-   // For a description of |inheriting_agent_factory| go see the comment on the
-   // Frame constructor.
 @@ -1022,11 +1113,18 @@ class CORE_EXPORT LocalFrame final
        ForwardDeclaredMember<DevToolsFrontendImpl, InspectorFrontendClient>
            dev_tools_frontend_impl) {

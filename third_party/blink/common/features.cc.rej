@@ -1,16 +1,4 @@
 diff a/third_party/blink/common/features.cc b/third_party/blink/common/features.cc	(rejected hunks)
-@@ -2,10 +2,11 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
- #include "third_party/blink/public/common/features.h"
- 
-+#include "arkweb/build/features/features.h"
- #include "base/command_line.h"
- #include "base/feature_list.h"
- #include "base/features.h"
- #include "base/time/time.h"
- #include "build/android_buildflags.h"
 @@ -639,11 +640,15 @@ BASE_FEATURE_ENUM_PARAM(
      &enable_lazy_load_image_for_invisible_page_types);
  
@@ -27,27 +15,6 @@ diff a/third_party/blink/common/features.cc b/third_party/blink/common/features.
               base::FEATURE_DISABLED_BY_DEFAULT);
  
  BASE_FEATURE(kExpandCompositedCullRect, base::FEATURE_ENABLED_BY_DEFAULT);
-@@ -946,10 +951,20 @@ BASE_FEATURE(kGMSCoreEmoji, base::FEATURE_ENABLED_BY_DEFAULT);
- 
- // If enabled, then display audio track permission failures are ignored.
- BASE_FEATURE(kGetDisplayMediaIgnoreAudioPermissionFailures,
-              base::FEATURE_ENABLED_BY_DEFAULT);
- 
-+#if BUILDFLAG(IS_OHOS)
-+BASE_FEATURE(kEnableOcrTextRecognition,
-+             "EnableOcrTextRecognition",
-+             base::FEATURE_DISABLED_BY_DEFAULT);
-+
-+bool IsEnableOcrTextRecognition() {
-+  return base::FeatureList::IsEnabled(kEnableOcrTextRecognition);
-+}
-+#endif  // BUILDFLAG(IS_OHOS)
-+
- BASE_FEATURE_PARAM(std::string,
-                    kHTMLParserYieldEventNameForPause,
-                    &kHTMLParserYieldByUserTiming,
-                    "pause_event_name",
-                    "");
 @@ -972,10 +987,21 @@ BASE_FEATURE(kIgnoreInputWhileHidden,
               // breaks them. Disabling until the root cause can be identified.
               base::FEATURE_DISABLED_BY_DEFAULT);
@@ -83,19 +50,3 @@ diff a/third_party/blink/common/features.cc b/third_party/blink/common/features.
               base::FEATURE_ENABLED_BY_DEFAULT
  #endif
  );
-@@ -2152,11 +2178,15 @@ BASE_FEATURE(kSecPurposePrefetchHeaderRelPrefetch,
- BASE_FEATURE(kSendCnameAliasesToSubresourceFilterFromRenderer,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- 
- // If enabled, calling setInterval(..., 0) will not clamp to 1ms.
- // Tracking bug: https://crbug.com/402694.
-+#if BUILDFLAG(IS_ARKWEB)
-+BASE_FEATURE(kSetIntervalWithoutClamp, base::FEATURE_DISABLED_BY_DEFAULT);
-+#else
- BASE_FEATURE(kSetIntervalWithoutClamp, base::FEATURE_ENABLED_BY_DEFAULT);
-+#endif
- 
- BASE_FEATURE(kSharedStorageWorkletSharedBackingThreadImplementation,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- 
- BASE_FEATURE(kSharedStorageCreateWorkletCustomDataOrigin,

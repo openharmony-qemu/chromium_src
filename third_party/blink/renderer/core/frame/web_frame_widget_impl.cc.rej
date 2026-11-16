@@ -1,28 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/web_frame_widget_impl.cc b/third_party/blink/renderer/core/frame/web_frame_widget_impl.cc	(rejected hunks)
-@@ -1763,15 +1782,23 @@ void WebFrameWidgetImpl::DidCompletePageScaleAnimation() {
-     std::move(page_scale_animation_for_testing_callback_).Run();
- }
- 
- void WebFrameWidgetImpl::ScheduleAnimation(bool urgent) {
-   if (!View()->does_composite()) {
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    TRACE_EVENT0(
-+      "blink", "WebFrameWidgetImpl::ScheduleAnimation non_composited_client_");
-+#endif
-     non_composited_client_->ScheduleNonCompositedAnimation();
-     return;
-   }
- 
-   if (widget_base_->WillBeDestroyed()) {
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    TRACE_EVENT0(
-+      "blink", "WebFrameWidgetImpl::ScheduleAnimation WillBeDestroyed");
-+#endif
-     return;
-   }
- 
-   widget_base_->LayerTreeHost()->SetNeedsAnimate(urgent);
- }
 @@ -3928,11 +3968,24 @@ bool WebFrameWidgetImpl::SetComposition(
      int selection_start,
      int selection_end) {

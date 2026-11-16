@@ -125,6 +125,10 @@ HTMLFormElement::HTMLFormElement(Document& document)
       is_in_reset_function_(false),
       is_connected_nested_form_(false),
       rel_list_(MakeGarbageCollected<RelList>(this)) {
+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE)
+  static uint64_t next_unique_renderer_form_id = 1;
+  unique_renderer_form_id_ = next_unique_renderer_form_id++;
+#endif
   UseCounter::Count(document, WebFeature::kFormElement);
 }
 
@@ -1078,6 +1082,11 @@ void HTMLFormElement::ScheduleFormSubmission(const Event* event,
 
   cancel_last_submission_ =
       target_frame->ScheduleFormSubmission(scheduler, form_submission);
+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE)
+  if (auto* rc = GetDocument().GetResourceCoordinator()) {
+    rc->coordinator_utils_->OnFormEditingStateChanged(UniqueRendererFormId(), true);
+  }
+#endif
 }
 
 FormData* HTMLFormElement::ConstructEntryList(Element* submitter,

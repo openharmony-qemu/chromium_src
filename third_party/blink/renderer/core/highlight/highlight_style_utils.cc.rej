@@ -53,23 +53,6 @@ diff a/third_party/blink/renderer/core/highlight/highlight_style_utils.cc b/thir
      case kPseudoIdHighlight:
        return std::nullopt;
      default:
-@@ -179,12 +190,16 @@ Color DefaultBackgroundColor(
-           search_text_is_active_match == SearchTextIsActiveMatch::kYes,
-           document.InForcedColorsMode(), color_scheme,
-           document.GetColorProviderForPainting(color_scheme),
-           document.IsInWebAppScope());
-     case kPseudoIdTargetText:
-+#if BUILDFLAG(ARKWEB_AI)
-+      return ArkWebHighlightStyleUtils::GetTargetTextBackgroundColor(document, color_scheme);
-+#else
-       return Color::FromRGBA32(
-           shared_highlighting::kFragmentTextBackgroundColorARGB);
-+#endif
-     case kPseudoIdSpellingError:
-     case kPseudoIdGrammarError:
-     case kPseudoIdHighlight:
-       return Color::kTransparent;
-     default:
 @@ -422,20 +452,26 @@ HighlightStyleUtils::HighlightPaintingStyle(
      if (maybe_color) {
        highlight_style.current_color = maybe_color.value();

@@ -14,17 +14,3 @@ diff a/third_party/blink/renderer/core/fragment_directive/text_fragment_anchor.c
        same_document_navigation_type !=
            mojom::blink::SameDocumentNavigationType::kFragment)
      return false;
-@@ -224,10 +236,13 @@ TextFragmentAnchor::TextFragmentAnchor(
-       metrics_(MakeGarbageCollected<TextFragmentAnchorMetrics>(
-           frame_->GetDocument())) {
-   TRACE_EVENT("blink", "TextFragmentAnchor::TextFragmentAnchor");
-   DCHECK(!text_directives.empty());
-   DCHECK(frame_->View());
-+#if BUILDFLAG(ARKWEB_AI)
-+  utils_ = MakeGarbageCollected<TextFragmentAnchorUtils>(frame, should_scroll, this);
-+#endif
- 
-   metrics_->DidCreateAnchor(text_directives.size());
- 
-   AnnotationAgentContainerImpl* annotation_container =
-       AnnotationAgentContainerImpl::CreateIfNeeded(*frame_->GetDocument());

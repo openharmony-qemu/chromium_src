@@ -256,6 +256,9 @@ TextFragmentAnchor::TextFragmentAnchor(
   TRACE_EVENT("blink", "TextFragmentAnchor::TextFragmentAnchor");
   DCHECK(!text_directives.empty());
   DCHECK(frame_->View());
+#if BUILDFLAG(ARKWEB_AI)
+  utils_ = MakeGarbageCollected<TextFragmentAnchorUtils>(frame, should_scroll, this);
+#endif
 
   // We count all directives, including kScrollOnly (silent) directives used by
   // internal features like Send Tab To Self, so we can track their success

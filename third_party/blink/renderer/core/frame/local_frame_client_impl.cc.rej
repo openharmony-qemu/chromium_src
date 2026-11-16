@@ -17,25 +17,3 @@ diff a/third_party/blink/renderer/core/frame/local_frame_client_impl.cc b/third_
    }
  
    // |initiator_frame_token| and |initiator_navigation_state_keep_alive_handle|
-@@ -1267,6 +1304,21 @@ void LocalFrameClientImpl::BindDevToolsAgent(
- 
- bool LocalFrameClientImpl::IsDomStorageDisabled() const {
-   return web_frame_->Client()->IsDomStorageDisabled();
- }
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+void LocalFrameClientImpl::DispatchDidSubresourceFiltered() {
-+  impl_utils_->DispatchDidSubresourceFiltered();
-+}
-+
-+bool LocalFrameClientImpl::GetGlobalAdblockEnabled() {
-+  return impl_utils_->GetGlobalAdblockEnabled();
-+}
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+void LocalFrameClientImpl::NotifyLcpForBlankless() {
-+  impl_utils_->NotifyLcpForBlankless();
-+}
-+#endif
- }  // namespace blink

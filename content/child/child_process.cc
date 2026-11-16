@@ -131,7 +131,7 @@ ChildProcess::ChildProcess(base::ThreadType io_thread_type,
   base::Thread::Options thread_options(base::MessagePumpType::IO, 0);
   thread_options.thread_type = io_thread_type;
 // TODO(crbug.com/40226692): Figure out whether IS_ANDROID can be lifted here.
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || (BUILDFLAG(ARKWEB_FLING) && BUILDFLAG(ARKWEB_SCROLL_PERFORMANCE))
   // TODO(reveman): Remove this in favor of setting it explicitly for each type
   // of process.
   thread_options.thread_type = base::ThreadType::kPresentation;

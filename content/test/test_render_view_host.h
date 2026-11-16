@@ -96,7 +96,7 @@ class TestRenderWidgetHostView : public RenderWidgetHostViewBase,
   uint64_t GetNSViewId() const override;
 #endif  // BUILDFLAG(IS_MAC)
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
   bool IsTouchSequencePotentiallyActiveOnViz() override;
 
   void RequestInputBackForDragAndDrop(

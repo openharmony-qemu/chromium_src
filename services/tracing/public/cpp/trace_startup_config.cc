@@ -155,7 +155,7 @@ perfetto::TraceConfig TraceStartupConfig::GetDefaultBackgroundStartupConfig() {
     source_config->set_target_buffer(1);
   }
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
   config.add_data_sources()->mutable_config()->set_name(
       kSamplerProfilerSourceName);
 #endif

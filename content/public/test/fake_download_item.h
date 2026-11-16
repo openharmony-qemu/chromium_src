@@ -179,6 +179,13 @@ class FakeDownloadItem : public download::DownloadItem {
       download::DownloadItem::InsecureDownloadStatus insecure_download_status);
   void SetFetchRequestMode(::network::mojom::RequestMode fetch_request_mode);
 
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+  void ReadDownloadData(
+      const std::string& guid,
+      const int32_t read_size,
+      base::OnceCallback<void(const std::vector<uint8_t>&)> callback) {}
+#endif  //  ARKWEB_EXT_DOWNLOAD
+
  private:
   base::ObserverList<Observer> observers_;
   uint32_t id_ = 0;

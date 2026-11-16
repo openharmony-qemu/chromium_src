@@ -35,6 +35,10 @@ constexpr size_t kMaxProvisionResponseSize = 64 * 1024;
 
 }  // namespace
 
+#if BUILDFLAG(ARKWEB_ENABLE_WISEPLAY)
+constexpr base::TimeDelta kRequestTimeoutSeconds = base::Seconds(30);
+#endif
+
 // Implementation of URLProvisionFetcher.
 
 URLProvisionFetcher::URLProvisionFetcher(

@@ -287,6 +287,12 @@ static const char* const kSwitchNames[] = {
     switches::kDisableHighResTimer,
     switches::kRaiseTimerFrequency,
 #endif  // BUILDFLAG(IS_WIN)
+#if BUILDFLAG(ARKWEB_OOP_GPU_PROCESS)
+    switches::kOhosEnableDrDc,
+#endif
+#if BUILDFLAG(ARKWEB_VULKAN)
+    switches::kOhosEnableVulkan,
+#endif
     switches::kBackgroundThreadPoolFieldTrial,
     switches::kEnableANGLEFeatures,
     switches::kDelegatedInkRenderer,
@@ -998,6 +1004,12 @@ bool GpuProcessHost::Init() {
 #endif
     options.thread_type = base::ThreadType::kPresentation;
     in_process_gpu_thread_->StartWithOptions(std::move(options));
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+    OHOS::NWeb::ResSchedClientAdapter::ReportKeyThread(
+        OHOS::NWeb::ResSchedStatusAdapter::THREAD_CREATED,
+        base::GetCurrentRealPid(), in_process_gpu_thread_->GetThreadRealId().raw(),
+        OHOS::NWeb::ResSchedRoleAdapter::IMPORTANT_DISPLAY);
+#endif
   } else if (!LaunchGpuProcess()) {
     return false;
   }

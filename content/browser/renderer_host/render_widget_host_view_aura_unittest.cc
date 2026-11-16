@@ -157,6 +157,10 @@
 #include "ui/ozone/public/ozone_platform.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/content/browser/renderer_host/render_widget_host_impl_ext.h"
+#endif
+
 using testing::_;
 using testing::Return;
 

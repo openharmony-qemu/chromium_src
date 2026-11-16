@@ -308,6 +308,9 @@ void BrowserChildProcessHostImpl::LaunchWithoutExtraCommandLineSwitches(
       switches::kLogBestEffortTasks,
       switches::kPartitionAllocSchedulerLoopQuarantine,
       switches::kPerfettoDisableInterning,
+#if BUILDFLAG(IS_OHOS)
+      switches::kBundleInstallationDir,
+#endif
   };
   cmd_line->CopySwitchesFrom(browser_command_line, kForwardSwitches);
 

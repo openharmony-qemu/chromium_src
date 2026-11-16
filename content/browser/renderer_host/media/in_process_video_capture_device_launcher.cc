@@ -36,6 +36,7 @@
 #include "media/capture/video/video_frame_receiver_on_task_runner.h"
 #include "media/webrtc/webrtc_features.h"
 #include "third_party/blink/public/common/mediastream/media_stream_request.h"
+#include "arkweb/build/features/features.h"
 
 #if BUILDFLAG(ENABLE_SCREEN_CAPTURE)
 #include "content/browser/media/capture/desktop_capture_device_uma_types.h"
@@ -250,6 +251,9 @@ void InProcessVideoCaptureDeviceLauncher::LaunchDeviceAsync(
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M158);
   CHECK(state_ == State::READY_TO_LAUNCH, base::NotFatalUntil::M158);
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  LOG(INFO) << "InProcessVideoCaptureDeviceLauncher::LaunchDeviceAsync";
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
   if (receiver_on_io_thread) {
     std::ostringstream string_stream;
     string_stream

@@ -366,5 +366,8 @@ class CONTENT_EXPORT TextInputManager {
   base::WeakPtrFactory<TextInputManager> weak_ptr_factory_{this};
 };
 }
+#if BUILDFLAG(ARKWEB_MENU)
+#include "arkweb/chromium_ext/content/browser/renderer_host/text_input_manager_utils.h"
+#endif
 
 #endif  // CONTENT_BROWSER_RENDERER_HOST_TEXT_INPUT_MANAGER_H__

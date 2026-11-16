@@ -28,22 +28,3 @@ diff a/content/browser/renderer_host/agent_scheduling_group_host.cc b/content/br
  void AgentSchedulingGroupHost::OnAssociatedInterfaceRequest(
      const std::string& interface_name,
      mojo::ScopedInterfaceEndpointHandle handle) {
-@@ -328,10 +334,18 @@ void AgentSchedulingGroupHost::DidUnloadRenderFrame(
-           process_->GetDeprecatedID(), frame_token)) {
-     frame_host->OnUnloadACK();
-   }
- }
- 
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+void AgentSchedulingGroupHost::ReportCreateView(int32_t process_id) {
-+  if (implUtils) {
-+    implUtils->ReportCreateView(process_id);
-+  }
-+}
-+#endif
-+
- void AgentSchedulingGroupHost::ResetIPC() {
-   DCHECK_EQ(state_, LifecycleState::kRenderProcessExited);
-   receiver_.reset();
-   mojo_remote_.reset();
-   remote_route_provider_.reset();

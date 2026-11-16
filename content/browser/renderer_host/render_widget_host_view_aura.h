@@ -135,6 +135,9 @@ class CONTENT_EXPORT RenderWidgetHostViewAura
   void Hide() override;
   bool IsShowing() override;
   void WasOccluded() override;
+#if BUILDFLAG(ARKWEB_OCCLUDED_OPT)
+  bool GetScrollable() override { return true; }
+#endif
   gfx::Rect GetViewBounds() override;
   gfx::Rect GetViewBoundsWithoutTransform() override;
   bool IsPointerLocked() override;
@@ -523,6 +526,18 @@ class CONTENT_EXPORT RenderWidgetHostViewAura
 
   virtual bool ShouldSkipCursorUpdate() const;
   void CleanUpHostObservers() override;
+
+#if BUILDFLAG(IS_OHOS)
+  bool IsTouchSequencePotentiallyActiveOnViz() override;
+  void RequestInputBackForDragAndDrop(
+      blink::mojom::DragDataPtr drag_data,
+      const url::Origin& source_origin,
+      blink::DragOperationsMask drag_operations_mask,
+      SkBitmap bitmap,
+      gfx::Vector2d cursor_offset_in_dip,
+      gfx::Rect drag_obj_rect_in_dip,
+      blink::mojom::DragEventSourceInfoPtr event_info) override;
+#endif
 
  private:
   friend class DelegatedFrameHostClientAura;

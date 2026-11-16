@@ -245,21 +245,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
    }
  
    FastShutdown();
-@@ -4095,10 +4258,14 @@ void RenderProcessHostImpl::OnAssociatedInterfaceRequest(
-   }
- }
- 
- void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
-   channel_connected_ = true;
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+  ArkwebRenderProcessHostImplExt* implExt = static_cast<ArkwebRenderProcessHostImplExt*>(this);
-+  implExt->CancelChannelConnectedCheckTask(implExt);
-+#endif
- 
-   // Propagate the pseudonymization salt to all the child processes.
-   //
-   // Doing this as the first step in this method helps to minimize scenarios
-   // where child process runs code that depends on the pseudonymization salt
 @@ -4117,25 +4284,65 @@ void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
  
    if (IsReady()) {
@@ -341,20 +326,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
    if (run_renderer_in_process()) {
      DCHECK_EQ(host->GetBrowserContext(), browser_context)
          << " Single-process mode does not support multiple browser contexts.";
-@@ -4724,10 +4938,13 @@ bool RenderProcessHostImpl::IsSuitableHost(
- 
-   // PDF and non-PDF content cannot share processes.
-   if (host->IsPdf() != site_info.is_pdf())
-     return false;
- 
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+  if (ArkwebRenderProcessHostImplUtils::IsSuitableHostForArkweb(host, site_info)) return true;
-+#endif  // ARKWEB_RENDER_PROCESS_MODE
-   // Check whether the given host and the intended site_info will be using the
-   // same StoragePartition, since a RenderProcessHost can only support a
-   // single StoragePartition.  This is relevant for packaged apps.
-   StoragePartition* dest_partition = browser_context->GetStoragePartition(
-       site_info.storage_partition_config());
 @@ -5212,15 +5444,29 @@ RenderProcessHost* RenderProcessHostImpl::GetProcessHostForSiteInstance(
  
      // Pass a null StoragePartition. Tests with TestBrowserContext using a
@@ -385,31 +356,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
    // It is important to call PrepareForFutureRequests *after* potentially
    // creating a process a few statements earlier - doing this avoids violating
    // the process limit.
-@@ -5372,12 +5622,24 @@ void RenderProcessHostImpl::ProcessDied(
- 
-   // It should not be possible for a process death notification to come in
-   // while we are dying.
-   DCHECK(!deleting_soon_);
- 
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
-+  base::ProcessId process_id = GetProcess().IsValid() ? GetProcess().Pid() : base::kNullProcessHandle;
-+  OHOS::NWeb::ResSchedClientAdapter::ReportKeyThread(
-+      OHOS::NWeb::ResSchedStatusAdapter::THREAD_DESTROYED, process_id,
-+      process_id, OHOS::NWeb::ResSchedRoleAdapter::IMPORTANT_DISPLAY);
-+#endif
-   child_process_launcher_.reset();
-   is_dead_ = true;
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_SHARE)
-+  RenderProcessHost* host = GetAllHosts().Lookup(GetID());
-+  if (host) {
-+    ArkwebRenderProcessHostImplUtils::RemoveFromSharedRenderProcessMap(host);
-+  }
-+#endif
-   // Make sure no IPCs or mojo calls from the old process get dispatched after
-   // it has died.
-   ResetIPC();
- 
-   // Make sure we can call update the setting for the renderer process
 @@ -5781,17 +6050,22 @@ void RenderProcessHostImpl::OnProcessLaunched() {
    // especially don't want to send the OnRenderProcessHostCreated notification,
    // since some clients might expect a RenderProcessHostDestroyed() afterwards

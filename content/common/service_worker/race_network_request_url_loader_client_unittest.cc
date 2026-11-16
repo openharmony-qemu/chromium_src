@@ -247,6 +247,11 @@ class URLLoaderClientForFetchHandler : public network::mojom::URLLoaderClient,
                         base::OnceCallback<void()> callback) override {}
   void OnTransferSizeUpdated(int32_t transfer_size_diff) override {}
   void OnComplete(const network::URLLoaderCompletionStatus& status) override {}
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  void OnTransferDataWithSharedMemory(
+      ::base::ReadOnlySharedMemoryRegion region,
+      uint64_t buffer_size) override {}
+#endif
 
   void SetOnReceiveResponseCallback(base::OnceClosure callback) {
     on_receive_response_callback_ = std::move(callback);

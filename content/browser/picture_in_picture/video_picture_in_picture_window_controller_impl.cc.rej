@@ -1,19 +1,4 @@
 diff a/content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.cc b/content/browser/picture_in_picture/video_picture_in_picture_window_controller_impl.cc	(rejected hunks)
-@@ -18,10 +18,14 @@
- #include "content/public/browser/web_contents.h"
- #include "content/public/browser/web_contents_delegate.h"  // for PictureInPictureResult
- #include "content/public/browser/web_contents_observer.h"
- #include "content/public/common/content_client.h"
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/content/browser/picture_in_picture/video_pip_for_include.cc"
-+#endif
-+
- namespace content {
- 
- // static
- VideoPictureInPictureWindowController*
- PictureInPictureWindowController::GetOrCreateVideoPictureInPictureController(
 @@ -282,10 +290,17 @@ PictureInPictureResult VideoPictureInPictureWindowControllerImpl::StartSession(
      bool show_play_pause_button,
      mojo::PendingRemote<blink::mojom::PictureInPictureSessionObserver> observer,

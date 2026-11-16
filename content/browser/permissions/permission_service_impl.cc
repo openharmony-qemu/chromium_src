@@ -540,6 +540,14 @@ void PermissionServiceImpl::RequestPermissionsInternal(
             context_->render_frame_host(), std::move(request_description),
             base::BindOnce(&PermissionServiceImpl::OnRequestPermissionsResponse,
                            weak_factory_.GetWeakPtr(), pending_request_id));
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  } else if (!permissions_policy_verification) {
+    PermissionControllerImpl::FromBrowserContext(browser_context)
+        ->RequestPermissionsSkipPermissionsPolicy(
+            context_->render_frame_host(), std::move(request_description),
+            base::BindOnce(&PermissionServiceImpl::OnRequestPermissionsResponse,
+                          weak_factory_.GetWeakPtr(), pending_request_id));
+#endif  // BUILDFLAG(ARKWEB_CLIPBOARD)
   } else {
     int pending_request_id =
         CreatePendingRequest(permissions, std::move(callback));

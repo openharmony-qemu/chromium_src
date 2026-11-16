@@ -90,6 +90,10 @@ void ServiceVideoCaptureDeviceLauncher::LaunchDeviceAsync(
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   CHECK(state_ == State::READY_TO_LAUNCH, base::NotFatalUntil::M158);
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  LOG(INFO) << "ServiceVideoCaptureDeviceLauncher::LaunchDeviceAsync";
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
+
   auto scoped_trace = ScopedCaptureTrace::CreateIfEnabled(
       "ServiceVideoCaptureDeviceLauncher::LaunchDeviceAsync");
 

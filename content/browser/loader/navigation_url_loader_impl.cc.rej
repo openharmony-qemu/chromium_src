@@ -35,28 +35,6 @@ diff a/content/browser/loader/navigation_url_loader_impl.cc b/content/browser/lo
  
    // TODO(crbug.com/382291442): Remove feature guarding once launched.
    if (base::FeatureList::IsEnabled(
-@@ -1614,11 +1658,21 @@ void NavigationURLLoaderImpl::OnReceiveRedirect(
-       // TODO(https://crbug.com/434182226): Turn this to `CHECK()`.
-       DUMP_WILL_BE_CHECK_EQ(loader_holder_.state(),
-                             LoaderHolder::State::kLoadingViaReceiver);
-       // TODO(crbug.com/40118809): Make sure ResetWithReason() is called
-       // on the original `url_loader_`.
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+      network::URLLoaderCompletionStatus status =
-+          network::URLLoaderCompletionStatus(error);
-+      if (head && head->status.has_value() &&
-+          head->status->navigation_info.has_value()) {
-+        status.navigation_info = head->status->navigation_info.value();
-+      }
-+      OnComplete(status);
-+#else
-       OnComplete(network::URLLoaderCompletionStatus(error));
-+#endif
-     }
-     return;
-   }
- 
-   // Store the redirect_info for later use in FollowRedirect where we give
 @@ -1967,14 +2021,30 @@ std::vector<std::unique_ptr<blink::URLLoaderThrottle>>
  NavigationURLLoaderImpl::CreateURLLoaderThrottles() {
    TRACE_EVENT_WITH_FLOW0("navigation",
@@ -89,22 +67,3 @@ diff a/content/browser/loader/navigation_url_loader_impl.cc b/content/browser/lo
    return throttles;
  }
  
-@@ -2385,10 +2459,18 @@ void NavigationURLLoaderImpl::FollowRedirect(
-   // `resource_request_` during redirect.
-   loader_holder_.SetModifiedHeadersOnRedirect(
-       std::move(removed_headers), std::move(modified_headers),
-       std::move(modified_cors_exempt_headers));
- 
-+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
-+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+          ::switches::kEnableNwebEx)) {
-+    resource_request_->retry_with_fallback_proxy = false;
-+    resource_request_->original_error_code = net::OK;
-+  }
-+#endif
-+
-   Restart();
- }
- 
- bool NavigationURLLoaderImpl::SetNavigationTimeout(base::TimeDelta timeout) {
-   // If the timer has already been started, don't change it.

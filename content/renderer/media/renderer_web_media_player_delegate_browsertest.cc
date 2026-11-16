@@ -39,8 +39,13 @@ class MockWebMediaPlayerDelegateObserver
   ~MockWebMediaPlayerDelegateObserver() = default;
 
   // WebMediaPlayerDelegate::Observer implementation.
+#if BUILDFLAG(ARKWEB_TEST)
+  MOCK_METHOD(void, OnPageHidden, (bool storing_in_bfcache), (override));
+  MOCK_METHOD(void, OnPageShown, (bool restoring_in_bfcache), (override));
+#else
   MOCK_METHOD0(OnPageHidden, void());
   MOCK_METHOD0(OnPageShown, void());
+#endif
   MOCK_METHOD0(OnFrameHidden, void());
   MOCK_METHOD0(OnFrameShown, void());
   MOCK_METHOD0(OnIdleTimeout, void());

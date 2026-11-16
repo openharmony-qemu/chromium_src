@@ -1,16 +1,4 @@
 diff a/content/browser/network_sandbox.cc b/content/browser/network_sandbox.cc	(rejected hunks)
-@@ -17,10 +17,11 @@
- #include "content/public/browser/browser_thread.h"
- #include "content/public/browser/content_browser_client.h"
- #include "content/public/browser/network_service_util.h"
- #include "content/public/common/content_client.h"
- #include "sql/database.h"
-+#include "arkweb/build/features/features.h"
- 
- #if BUILDFLAG(IS_WIN)
- #include <windows.h>
- 
- #include "base/win/security_util.h"
 @@ -351,11 +352,13 @@ void CreateAndGrantAccessLoggingError(
  // 10. Delete all the original files (if they exist) from
  // `unsandboxed_data_path`.

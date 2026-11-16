@@ -277,6 +277,15 @@ void ChildProcessHostImpl::BindHostReceivers(
   }
 }
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+void ChildProcessHostImpl::ReportKeyThread(
+  int32_t status, int32_t process_id, int32_t thread_id, int32_t role) {}
+
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+void ChildProcessHostImpl::ReportHisyevent(int64_t block_time, const std::string& mode) {}
+#endif
+#endif
+
 void ChildProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
   // We ignore the `peer_pid` argument, which ultimately comes over IPC from the
   // remote process, in favor of the PID already known by the browser after

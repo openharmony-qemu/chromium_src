@@ -2826,4 +2826,8 @@ TEST_F(MediaStreamManagerTest, Aborted_VideoSessionAbortedStopsAudio) {
   EXPECT_EQ(media_stream_manager_->GetDevicesOpenedByRequest(label).size(), 0u);
 }
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/content/browser/renderer_host/media/media_stream_manager_ext_unittest.cc"
+#endif // ARKWEB_TEST
+
 }  // namespace content

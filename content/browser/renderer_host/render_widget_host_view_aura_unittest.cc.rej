@@ -1,19 +1,4 @@
 diff a/content/browser/renderer_host/render_widget_host_view_aura_unittest.cc b/content/browser/renderer_host/render_widget_host_view_aura_unittest.cc	(rejected hunks)
-@@ -145,10 +145,14 @@
- 
- #if BUILDFLAG(IS_OZONE)
- #include "ui/ozone/public/ozone_platform.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
-+#include "arkweb/chromium_ext/content/browser/renderer_host/render_widget_host_impl_ext.h"
-+#endif
-+
- using testing::_;
- 
- using blink::WebGestureEvent;
- using blink::WebInputEvent;
- using blink::WebMouseEvent;
 @@ -3277,12 +3304,17 @@ TEST_F(RenderWidgetHostViewAuraTest, DiscardDelegatedFrames) {
        FrameEvictionManager::GetInstance()->GetMaxNumberOfSavedFrames();
    ASSERT_LE(2u, max_renderer_frames);

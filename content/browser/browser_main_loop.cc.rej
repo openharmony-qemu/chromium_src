@@ -24,20 +24,3 @@ diff a/content/browser/browser_main_loop.cc b/content/browser/browser_main_loop.
  #endif
    // No memory monitor on other platforms...
  
-@@ -1549,10 +1580,16 @@ void BrowserMainLoop::InitializeMojo() {
-   // need to start tracing for all other tracing agents, which require threads.
-   // We can only do this after starting the main message loop to avoid calling
-   // MessagePumpForUI::ScheduleWork() before MessagePumpForUI::Start().
-   StartupTracingController::GetInstance().StartIfNeeded();
- 
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  // Start browser-side consumer session to enable service-side
-+  // periodic incremental-state clears for the HiTrace interceptor.
-+  base::hitrace::StartHiTraceConsumerSession();
-+#endif  // BUILDFLAG(ARKWEB_DFX_TRACING)
-+
- #if BUILDFLAG(MOJO_RANDOM_DELAYS_ENABLED)
-   mojo::BeginRandomMojoDelays();
- #endif
- }
- 

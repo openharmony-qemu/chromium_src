@@ -478,6 +478,18 @@ void BindTextSuggestionHostForFrame(
 }
 #endif
 
+#if BUILDFLAG(ARKWEB_CSS_INPUT_TIME)
+void BindDateTimeChooserForFrame(
+    RenderFrameHost* host,
+    mojo::PendingReceiver<blink::mojom::DateTimeChooser> receiver) {
+  auto* date_time_chooser = DateTimeChooserOHOS::FromWebContents(
+      WebContents::FromRenderFrameHost(host));
+  if (date_time_chooser) {
+    date_time_chooser->OnDateTimeChooserReceiver(std::move(receiver));
+  }
+}
+#endif  // ARKWEB_CSS_INPUT_TIME
+
 // Get the service worker's worker process ID and post a task to bind the
 // receiver on a USER_VISIBLE task runner.
 // This is necessary because:

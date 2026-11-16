@@ -319,6 +319,14 @@ void AgentSchedulingGroupHost::DidUnloadRenderFrame(
   }
 }
 
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+void AgentSchedulingGroupHost::ReportCreateView(int32_t process_id) {
+  if (implUtils) {
+    implUtils->ReportCreateView(process_id);
+  }
+}
+#endif
+
 void AgentSchedulingGroupHost::ResetIPC() {
   CHECK_EQ(state_, LifecycleState::kRenderProcessExited,
            base::NotFatalUntil::M153);

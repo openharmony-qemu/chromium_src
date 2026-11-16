@@ -24,6 +24,10 @@
 #include "content/public/common/content_client.h"
 #include "media/base/media_switches.h"
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/content/browser/picture_in_picture/video_pip_for_include.cc"
+#endif
+
 namespace content {
 
 // static

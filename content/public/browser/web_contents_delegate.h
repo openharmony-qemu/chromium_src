@@ -1072,6 +1072,10 @@ class CONTENT_EXPORT WebContentsDelegate {
       const ImmersiveOptions& default_options,
       base::OnceCallback<void(ImmersivePlaybackConfirmationResult)> callback);
 
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  virtual void OnSafeBrowsingCheckDetail(int code, int policy, int threat) {};
+#endif
+
  protected:
   virtual ~WebContentsDelegate();
 

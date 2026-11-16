@@ -24,23 +24,6 @@ diff a/cc/trees/layer_tree_host_impl.cc b/cc/trees/layer_tree_host_impl.cc	(reje
  namespace {
  
  // In BuildHitTestData we iterate all layers to find all layers that overlap
-@@ -526,11 +541,15 @@ LayerTreeHostImpl::LayerTreeHostImpl(
-       has_input_resetter_(
-           GetTaskRunner(),
-           base::BindRepeating(&LayerTreeHostImpl::ResetHasInputForFrameInterval,
-                               base::Unretained(this)),
-           kHasInputResetDelay),
--      contains_srgb_cache_(kContainsSrgbCacheSize) {
-+      contains_srgb_cache_(kContainsSrgbCacheSize)
-+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+      , frame_rate_estimator_(GetTaskRunner())
-+#endif
-+       {
-   CHECK(!(settings.scrollbar_flash_once_after_scroll_update &&
-           settings.scrollbar_flash_after_any_scroll_update))
-       << "Only one of "
-       << "scrollbar_flash_once_after_scroll_update "
-       << "or "
 @@ -1273,10 +1296,13 @@ void LayerTreeHostImpl::DidScrollForMetrics() {
  
  void LayerTreeHostImpl::NotifyInputEvent(bool is_fling) {
@@ -137,29 +120,6 @@ diff a/cc/trees/layer_tree_host_impl.cc b/cc/trees/layer_tree_host_impl.cc	(reje
    // Don't compute transition directives in TreesInViz mode because
    // the requests will be sent over to viz to compute them.
    // If we call TakeViewTransitionRequests() here, it will clear the requests
-@@ -3428,12 +3513,22 @@ viz::CompositorFrame LayerTreeHostImpl::GenerateCompositorFrame(
-     ApplyFirstScrollTracking(metadata.latency_info.front(),
-                              metadata.frame_token);
-     for (auto& latency : metadata.latency_info) {
-       latency.AddLatencyNumberWithTimestamp(
-           ui::INPUT_EVENT_LATENCY_RENDERER_SWAP_COMPONENT, draw_time);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
-+                        std::to_string(latency.trace_id()), "step", "INPUT_EVENT_LATENCY_RENDERER_SWAP_COMPONENT");
-+#endif
-+    }
-     }
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  for (auto& latency : metadata.latency_info) {
-+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
-+                        std::to_string(latency.trace_id()), "step", "STEP_SWAP_BUFFERS");
-   }
-+#endif
- 
-   // Collect all resource ids in the render passes into a single array.
-   std::vector<viz::ResourceId> resources;
-   for (const auto& render_pass : frame->render_passes) {
-     for (auto* quad : render_pass->quad_list) {
 @@ -4609,10 +4739,12 @@ void LayerTreeHostImpl::ReleaseLayerTreeFrameSink() {
        features::kSkipFinishDuringReleaseLayerTreeFrameSink);
  #if BUILDFLAG(IS_WIN)

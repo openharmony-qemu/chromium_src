@@ -16,16 +16,3 @@ diff a/services/network/network_context.cc b/services/network/network_context.cc
        // See https://crbug.com/449652881
        NOTREACHED();
  #endif
-@@ -3665,6 +3699,12 @@ base::WeakPtr<DevtoolsDurableMessage> NetworkContext::MaybeCreateDurableMessage(
- 
-   return collector_it->second->CreateDurableMessage(
-       devtools_request_id.value());
- }
- 
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+bool NetworkContext::IsDestructing() const {
-+  return is_destructing_;
-+}
-+#endif // BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+
- }  // namespace network

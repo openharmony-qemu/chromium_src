@@ -54,7 +54,13 @@ class SSLManager {
       NavigationOrDocumentHandle* navigation_or_document,
       net::Error net_error,
       const net::SSLInfo& ssl_info,
-      bool fatal);
+      bool fatal
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+      ,
+      const GURL& origin_url,
+      const std::string& referrer
+#endif
+      );
 
   // Construct an SSLManager for the specified tab.
   explicit SSLManager(NavigationControllerImpl* controller);

@@ -26,18 +26,3 @@ diff a/content/browser/renderer_host/render_widget_host_impl.h b/content/browser
  
    // Returns all RenderWidgetHosts including swapped out ones for
    // internal use. The public interface
-@@ -1245,10 +1265,14 @@ class CONTENT_EXPORT RenderWidgetHostImpl
-   // has a view and is the owner for the FrameSinkId assigned to it.
-   void MaybeDispatchBufferedFrameSinkRequest();
- 
-   raw_ptr<FrameTree> frame_tree_;
- 
-+#if BUILDFLAG(ARKWEB_MENU_HANDLE)
-+  bool is_orientation_changed_= false;
-+#endif // ARKWEB_MENU_HANDLE
-+
-   // RenderWidgetHost are either:
-   // - Owned by RenderViewHostImpl.
-   // - Owned by RenderFrameHost, for local root iframes.
-   // - Self owned. Lifetime is managed from the renderer process, via Mojo IPC;
-   //   This is used to implement:

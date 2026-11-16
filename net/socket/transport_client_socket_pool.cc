@@ -867,7 +867,12 @@ TransportClientSocketPool::TransportClientSocketPool(
           connect_backup_jobs_enabled &&
           base::FeatureList::IsEnabled(
               net::features::kPermitTcpSocketPoolConnectBackupJobs)),
-      ssl_client_context_(ssl_client_context) {
+      ssl_client_context_(ssl_client_context)
+#if BUILDFLAG(ARKWEB_NETWORK_SERVICE)
+      ,
+      arkweb_used_idle_socket_timeout_(used_idle_socket_timeout)
+#endif
+{
   DCHECK_LE(max_sockets_per_group, socket_soft_cap);
 
   if (cleanup_on_ip_address_change_)
@@ -875,6 +880,9 @@ TransportClientSocketPool::TransportClientSocketPool(
 
   if (ssl_client_context_)
     ssl_client_context_->AddObserver(this);
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  utils->SetConnectTimeout(0);
+#endif
 }
 
 void TransportClientSocketPool::OnSSLConfigChanged(

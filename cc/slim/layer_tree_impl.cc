@@ -9,6 +9,7 @@
 #include <ranges>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/auto_reset.h"
 #include "base/logging.h"
 #include "base/metrics/histogram.h"

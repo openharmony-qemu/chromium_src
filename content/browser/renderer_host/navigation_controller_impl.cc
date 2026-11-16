@@ -4933,7 +4933,15 @@ NavigationControllerImpl::CreateNavigationRequestFromLoadParams(
           false /* has_text_fragment_token */, should_check_main_world_csp,
           std::vector<int>(), params.href_translate,
           false /* is_history_navigation_in_new_child_frame */,
-          params.input_start, network::mojom::RequestDestination::kEmpty);
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+          params.input_start, network::mojom::RequestDestination::kEmpty, ""
+#else
+          params.input_start, network::mojom::RequestDestination::kEmpty
+#endif
+#if BUILDFLAG(ARKWEB_ERROR_PAGE)
+          , false
+#endif
+          );
 
   // It is safe to convert GURL to an Origin and back in the code below because
   // we only want to discard the rest of the URL (e.g., path and params). The

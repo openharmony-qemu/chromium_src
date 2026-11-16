@@ -22,6 +22,7 @@
 #include "third_party/skia/include/gpu/ganesh/GrTypes.h"
 #include "third_party/skia/include/private/SkGainmapInfo.h"
 #include "ui/gfx/color_space.h"
+#include "arkweb/build/features/features.h"
 
 class GrDirectContext;
 class SkColorSpace;

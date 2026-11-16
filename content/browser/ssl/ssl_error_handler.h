@@ -49,7 +49,13 @@ class SSLErrorHandler {
                   const GURL& url,
                   net::Error net_error,
                   const net::SSLInfo& ssl_info,
-                  bool fatal);
+                  bool fatal
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+                  ,
+                  const GURL& origin_url,
+                  const std::string& referrer
+#endif
+                  );
 
   SSLErrorHandler(const SSLErrorHandler&) = delete;
   SSLErrorHandler& operator=(const SSLErrorHandler&) = delete;

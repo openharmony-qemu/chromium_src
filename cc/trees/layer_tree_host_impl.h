@@ -85,6 +85,10 @@
 #include "ui/gfx/geometry/vector2d_f.h"
 #include "ui/latency/latency_info.h"
 
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+#include "arkweb/chromium_ext/cc/trees/frame_rate_estimator_ohos.h"
+#endif
+
 namespace gfx {
 class PointF;
 }

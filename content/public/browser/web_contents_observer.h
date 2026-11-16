@@ -1066,6 +1066,11 @@ class CONTENT_EXPORT WebContentsObserver : public base::CheckedObserver {
   // Called when WebContents received a request to vibrate the page.
   virtual void VibrationRequested() {}
 
+#if BUILDFLAG(ARKWEB_ACTIVITY_STATE)
+  // Called when form editing state changed
+  virtual void OnFormEditingStateChanged(bool state, uint64_t form_id) {}
+#endif
+
   // Called when a first contentful paint happened in the primary main frame.
   // `presentation_time` is the renderer-side presentation timestamp of the
   // paint.

@@ -1,16 +1,4 @@
 diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc	(rejected hunks)
-@@ -15,10 +15,11 @@
- #include <memory>
- #include <set>
- #include <utility>
- #include <vector>
- 
-+#include "arkweb/chromium_ext/content/browser/renderer_host/arkweb_render_process_host_impl_utils.h"
- #include "base/base_switches.h"
- #include "base/clang_profiling_buildflags.h"
- #include "base/command_line.h"
- #include "base/containers/adapters.h"
- #include "base/containers/contains.h"
 @@ -282,17 +285,35 @@
  
  #if BUILDFLAG(CLANG_PROFILING_INSIDE_SANDBOX)
@@ -79,30 +67,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
                ChromeTrackEvent::kRenderProcessHost, *this);
    TRACE_EVENT_BEGIN("shutdown", "Browser.RenderProcessHostImpl", tracing_track_,
                      ChromeTrackEvent::kRenderProcessHost, *this);
-@@ -1776,16 +1849,23 @@ RenderProcessHostImpl::~RenderProcessHostImpl() {
- 
-   base::UmaHistogramCounts1000(
-       "BrowserRenderProcessHost.MaxOutermostMainFrames",
-       max_outermost_main_frames_);
- 
-+#if BUILDFLAG(IS_ARKWEB) || BUILDFLAG(ARKWEB_DFX_TRACING)
-+  TRACE_EVENT_END("shutdown", tracing_track_,
-+                  "kRenderProcessHost", "RenderProcessHostImpl");
-+  TRACE_EVENT_END("shutdown", tracing_track_,
-+                  "kRenderProcessHost", "RenderProcessHostImpl");
-+#else
-   // "Cleanup in progress"
-   TRACE_EVENT_END("shutdown", tracing_track_,
-                   ChromeTrackEvent::kRenderProcessHost, *this);
-   // "Browser.RenderProcessHostImpl"
-   TRACE_EVENT_END("shutdown", tracing_track_,
-                   ChromeTrackEvent::kRenderProcessHost, *this);
-+#endif
- }
- 
- bool RenderProcessHostImpl::Init() {
-   // calling Init() more than once does nothing, this makes it more convenient
-   // for the view host which may not be sure in some cases
 @@ -3014,10 +3108,32 @@ ProcessLock RenderProcessHostImpl::GetProcessLock() const {
    return ChildProcessSecurityPolicyImpl::GetInstance()->GetProcessLock(
        GetDeprecatedID());

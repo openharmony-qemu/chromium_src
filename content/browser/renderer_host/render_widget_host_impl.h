@@ -1384,6 +1384,10 @@ class CONTENT_EXPORT RenderWidgetHostImpl
 
   raw_ptr<FrameTree> frame_tree_;
 
+#if BUILDFLAG(ARKWEB_MENU_HANDLE)
+  bool is_orientation_changed_= false;
+#endif // ARKWEB_MENU_HANDLE
+
   // RenderWidgetHost are either:
   // - Owned by RenderViewHostImpl.
   // - Owned by RenderFrameHost, for local root iframes.

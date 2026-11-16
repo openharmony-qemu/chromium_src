@@ -11,6 +11,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/span.h"
 #include "base/files/scoped_file.h"
 #include "base/linux_util.h"

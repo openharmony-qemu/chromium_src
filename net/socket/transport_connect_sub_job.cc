@@ -21,6 +21,11 @@
 #include "net/socket/socket_performance_watcher_factory.h"
 #include "net/socket/websocket_stream_socket.h"
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+#include "arkweb/chromium_ext/content/public/common/content_switches_ext.h"
+#include "base/command_line.h"
+#endif
+
 namespace net {
 
 TransportConnectSubJob::TransportConnectSubJob(
@@ -124,6 +129,10 @@ int TransportConnectSubJob::DoTransportConnect() {
         std::move(transport_socket_),
         parent_job_->params_->network_anonymization_key());
   }
+
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  transport_socket_->SetFromPreload(IsFromPreload());
+#endif
 
   // This use of base::Unretained() is safe because transport_socket_ is
   // destroyed in the destructor.

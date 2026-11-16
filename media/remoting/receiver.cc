@@ -89,6 +89,10 @@ Receiver::~Receiver() {
 // RPC_R_INITIALIZE, which means Receiver::OnRpcInitialize() is called.
 void Receiver::Initialize(MediaResource* media_resource,
                           RendererClient* client,
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+                          RequestSurfaceCB request_surface_cb,
+                          VideoDecoderChangedCB decoder_changed_cb,
+#endif // ARKWEB_VIDEO_ASSISTANT
                           PipelineStatusCallback init_cb) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(media_sequence_checker_);
   demuxer_ = media_resource;

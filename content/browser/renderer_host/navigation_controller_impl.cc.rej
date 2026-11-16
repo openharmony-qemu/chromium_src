@@ -65,27 +65,6 @@ diff a/content/browser/renderer_host/navigation_controller_impl.cc b/content/bro
            node, params, override_user_agent, should_replace_current_entry,
            params.has_user_gesture, network::mojom::SourceLocation::New(),
            reload_type, pending_entry_, pending_entry_->GetFrameEntry(node),
-@@ -4380,11 +4606,19 @@ NavigationControllerImpl::CreateNavigationRequestFromLoadParams(
-           params.started_from_context_menu, has_user_gesture,
-           false /* has_text_fragment_token */,
-           network::mojom::CSPDisposition::CHECK, std::vector<int>(),
-           params.href_translate,
-           false /* is_history_navigation_in_new_child_frame */,
--          params.input_start, network::mojom::RequestDestination::kEmpty);
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+          params.input_start, network::mojom::RequestDestination::kEmpty, ""
-+#else
-+          params.input_start, network::mojom::RequestDestination::kEmpty
-+#endif
-+#if BUILDFLAG(ARKWEB_ERROR_PAGE)
-+          , false
-+#endif
-+          );
- 
-   blink::mojom::CommitNavigationParamsPtr commit_params =
-       blink::mojom::CommitNavigationParams::New(
-           url::Origin(),
-           // The correct storage key will be computed before committing the
 @@ -4440,16 +4674,22 @@ NavigationControllerImpl::CreateNavigationRequestFromLoadParams(
            net::StorageAccessApiStatus::kNone,
            /*browsing_context_group_info=*/std::nullopt,

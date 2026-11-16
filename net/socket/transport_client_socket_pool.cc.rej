@@ -28,34 +28,6 @@ diff a/net/socket/transport_client_socket_pool.cc b/net/socket/transport_client_
      RemoveGroup(group_id);
  
    return rv;
-@@ -823,18 +851,26 @@ TransportClientSocketPool::TransportClientSocketPool(
-       unused_idle_socket_timeout_(unused_idle_socket_timeout),
-       used_idle_socket_timeout_(used_idle_socket_timeout),
-       cleanup_on_ip_address_change_(cleanup_on_ip_address_change),
-       connect_backup_jobs_enabled_(connect_backup_jobs_enabled &&
-                                    g_connect_backup_jobs_enabled),
--      ssl_client_context_(ssl_client_context) {
-+      ssl_client_context_(ssl_client_context)
-+#if BUILDFLAG(ARKWEB_NETWORK_SERVICE)
-+      ,
-+      arkweb_used_idle_socket_timeout_(used_idle_socket_timeout)
-+#endif
-+{
-   DCHECK_LE(max_sockets_per_group, socket_soft_cap);
- 
-   if (cleanup_on_ip_address_change_)
-     NetworkChangeNotifier::AddIPAddressObserver(this);
- 
-   if (ssl_client_context_)
-     ssl_client_context_->AddObserver(this);
-+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
-+  utils->SetConnectTimeout(0);
-+#endif
- }
- 
- void TransportClientSocketPool::OnSSLConfigChanged(
-     SSLClientContext::SSLConfigChangeType change_type) {
-   const char* message = nullptr;
 @@ -1402,16 +1472,28 @@ void TransportClientSocketPool::OnConnectJobComplete(Group* group,
    // The case where there's no request is handled above.
    DCHECK(request);

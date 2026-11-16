@@ -24,6 +24,10 @@
 #include "device/fido/public/public_key_credential_descriptor.h"
 #include "third_party/blink/public/mojom/webauthn/authenticator.mojom-shared.h"
 
+#if BUILDFLAG(ARKWEB_FIDO)
+#include "device/fido/ctap_get_assertion_request_extra.h"
+#endif // BUILDFLAG(ARKWEB_FIDO)
+
 namespace cbor {
 class Value;
 }

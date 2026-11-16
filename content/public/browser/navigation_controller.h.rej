@@ -1,19 +1,4 @@
 diff a/content/public/browser/navigation_controller.h b/content/public/browser/navigation_controller.h	(rejected hunks)
-@@ -10,10 +10,14 @@
- #include <memory>
- #include <optional>
- #include <string>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/time/time.h"
- #include "build/build_config.h"
- #include "content/common/content_export.h"
- #include "content/public/browser/child_process_host.h"
- #include "content/public/browser/global_request_id.h"
 @@ -340,10 +373,15 @@ class NavigationController {
      // True if the navigation should not be upgraded to HTTPS. This should only
      // be set in very specific circumstances like navigations to captive portal

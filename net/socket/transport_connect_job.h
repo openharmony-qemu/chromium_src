@@ -62,7 +62,12 @@ class NET_EXPORT_PRIVATE TransportSocketParams
                         SecureDnsPolicy secure_dns_policy,
                         handles::NetworkHandle target_network,
                         OnHostResolutionCallback host_resolution_callback,
-                        base::flat_set<std::string> supported_alpns);
+                        base::flat_set<std::string> supported_alpns
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+                        ,
+                        bool secure_dns_only = false
+#endif
+  );
 
   TransportSocketParams(const TransportSocketParams&) = delete;
   TransportSocketParams& operator=(const TransportSocketParams&) = delete;

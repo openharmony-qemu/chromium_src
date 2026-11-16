@@ -9,6 +9,7 @@
 #include <optional>
 #include <string>
 
+#include "arkweb/build/features/features.h"
 #include "base/android/android_info.h"
 #include "base/base_paths.h"
 #include "base/command_line.h"

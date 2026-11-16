@@ -32,6 +32,8 @@
 #include "ui/gfx/android/android_surface_control_compat.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#include "arkweb/chromium_ext/gpu/config/gpu_finch_features_ext.h"
+
 namespace features {
 namespace {
 

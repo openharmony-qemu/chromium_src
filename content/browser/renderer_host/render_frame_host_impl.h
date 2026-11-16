@@ -3207,6 +3207,43 @@ class CONTENT_EXPORT RenderFrameHostImpl
   bool IsStorageAccessRestricted() override;
 
   void SimulateDiscardShutdownKeepAliveTimeoutForTesting();
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+  void OnDetectedBlankScreen(const std::string& url,
+                             int32_t blankScreenReason,
+                             int32_t detectedContentfulNodesCount) override;
+  void DetectBlankScreen(const std::string& url);
+  void SetBlankScreenDetectionConfig(
+      bool enable,
+      const std::vector<double>& detectionTiming,
+      const std::vector<int32_t>& detectionMethods,
+      int32_t contentfulNodesCountThreshold);
+#endif
+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT)
+  void OnFirstScreenPaint(const std::string& url,
+                          int64_t navigation_start_time,
+                          int64_t first_screen_paintTime) override;
+#endif
+#if BUILDFLAG(ARKWEB_ERROR_PAGE)
+  void CommitFailedNavigation(
+    mojom::NavigationClient* navigation_client,
+    NavigationRequest* navigation_request,
+    blink::mojom::CommonNavigationParamsPtr common_params,
+    blink::mojom::CommitNavigationParamsPtr commit_params,
+    bool has_stale_copy_in_cache,
+    int error_code,
+    int extended_error_code,
+    const net::ResolveErrorInfo& resolve_error_info,
+    const std::optional<std::string>& error_page_content,
+    std::unique_ptr<blink::PendingURLLoaderFactoryBundle> subresource_loaders,
+    const blink::DocumentToken& document_token,
+    const base::UnguessableToken& devtools_navigation_token,
+    blink::mojom::PolicyContainerPtr policy_container,
+    mojom::AlternativeErrorPageOverrideInfoPtr alternative_error_page_info,
+    mojom::NavigationClient::CommitFailedNavigationCallback callback);
+#endif
+#if BUILDFLAG(ARKWEB_PDF)
+  void SetIsPDF(bool is_pdf);
+#endif
 
   // Returns true if no frame ancestors of a sandboxed context are cross-site
   // with `frame_origin` (or its precursor if opaque).
@@ -3339,6 +3376,13 @@ class CONTENT_EXPORT RenderFrameHostImpl
   friend class TestRenderViewHost;
   friend class TextInputTestLocalFrame;
   friend class WebContentsSplitCacheBrowserTest;
+
+#if BUILDFLAG(ARKWEB_TEST)
+  friend class RenderFrameHostImplForIncludeTest;
+#endif
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  bool is_useragent_different_from_navigating_frame = false;
+#endif  // BUILDFLAG(ARKWEB_USERAGENT)
 
   FRIEND_TEST_ALL_PREFIXES(NavigatorTest, TwoNavigationsRacingCommit);
   FRIEND_TEST_ALL_PREFIXES(RenderFrameHostImplBeforeUnloadBrowserTest,

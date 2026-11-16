@@ -27,7 +27,12 @@ MockHttpStreamRequestDelegate::~MockHttpStreamRequestDelegate() = default;
 
 void MockHttpStreamRequestDelegate::OnStreamReady(
     const ProxyInfo& used_proxy_info,
-    std::unique_ptr<HttpStream> stream) {
+    std::unique_ptr<HttpStream> stream
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+    ,
+    ResolveInfo resolve_info
+#endif
+    ) {
   CHECK(!IsDone());
   CHECK(!is_websocket_);
 

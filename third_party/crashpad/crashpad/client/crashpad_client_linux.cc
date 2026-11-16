@@ -770,6 +770,11 @@ bool CrashpadClient::StartHandlerForClient(
 
   argv.push_back(FormatArgumentInt("initial-client-fd", socket));
 
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+
+  CrashpadClientUtils::AddCrashpadArguments(argv, g_happen_time);
+#endif  // BUILDFLAG(ARKWEB_CRASHPAD)
+
   return SpawnSubprocess(argv, nullptr, {socket}, true, nullptr);
 }
 

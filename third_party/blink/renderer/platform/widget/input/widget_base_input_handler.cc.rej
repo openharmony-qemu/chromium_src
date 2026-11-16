@@ -1,19 +1,4 @@
 diff a/third_party/blink/renderer/platform/widget/input/widget_base_input_handler.cc b/third_party/blink/renderer/platform/widget/input/widget_base_input_handler.cc	(rejected hunks)
-@@ -424,10 +467,14 @@ void WidgetBaseInputHandler::HandleInputEvent(
-       if (callback) {
-         std::move(callback).Run(GetAckResult(processed), swap_latency_info,
-                                 std::move(handling_state.event_overscroll()),
-                                 std::move(handling_state.touch_action()));
-       }
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+      LOG(INFO) << "Input handler destroyed when:"
-+                << InputEventOhos::GetWebEventName(input_event);
-+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
-       return;
-     }
-   }
- 
-   // Handling |input_event| is finished and further down, we might start
 @@ -485,18 +532,26 @@ void WidgetBaseInputHandler::HandleInputEvent(
                              std::move(handling_state.touch_action()));
    } else {

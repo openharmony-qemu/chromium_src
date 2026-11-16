@@ -12,21 +12,6 @@ diff a/third_party/blink/renderer/platform/widget/compositing/layer_tree_setting
      actual.bytes_limit_when_visible = 96 * 1024 * 1024;
    } else {
      actual.bytes_limit_when_visible = 256 * 1024 * 1024;
-@@ -203,10 +206,14 @@ cc::ManagedMemoryPolicy GetGpuMemoryPolicy(
-     mb_limit_when_visible = default_memory_mb;
-   }
- 
-   actual.bytes_limit_when_visible = mb_limit_when_visible * 1024 * 1024;
- #endif
-+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
-+  SetMaxVisibleBytes(actual);
-+#endif
-+
-   return actual;
- }
- 
- // static
- cc::LayerTreeSettings GenerateLayerTreeSettings(
 @@ -232,11 +239,11 @@ cc::LayerTreeSettings GenerateLayerTreeSettings(
    // Checkerimaging is not supported for synchronous single-threaded mode, which
    // is what the renderer uses if its not threaded.

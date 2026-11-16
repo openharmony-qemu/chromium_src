@@ -1350,7 +1350,9 @@ InputHandlerProxy::HandleGestureScrollUpdate(
               -gesture_event.data.scroll_update.delta_y);
   const float provided_delta_x = gesture_event.data.scroll_update.delta_x;
   const float provided_delta_y = gesture_event.data.scroll_update.delta_y;
-
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  proxy_utils_->ResetNeedFlushScrollUpdateGesture();
+#endif
   if (scroll_sequence_ignored_) {
     TRACE_EVENT_INSTANT("input", "Scroll Sequence Ignored");
     return DROP_EVENT;

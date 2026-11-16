@@ -227,6 +227,10 @@ class PLATFORM_EXPORT MediaStreamAudioSource
 
   void LogMessage(const std::string& message);
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  void SetPausedStateOnTaskRunner(bool is_paused);
+#endif // ARKWEB_MEDIA_CAPTURE
+
   void SetErrorCode(media::AudioCapturerSource::ErrorCode code);
 
   // The portion of StopSourceOnError processing carried out on the main thread.

@@ -321,6 +321,10 @@ void WidgetBaseInputHandler::HandleInputEvent(
                                 std::move(handling_state.event_overscroll()),
                                 std::move(handling_state.touch_action()));
       }
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+      LOG(INFO) << "Input handler destroyed when:"
+                << InputEventOhos::GetWebEventName(input_event);
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
       return true;
     }
     return false;

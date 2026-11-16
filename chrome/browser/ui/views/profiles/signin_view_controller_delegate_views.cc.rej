@@ -15,29 +15,3 @@ diff a/chrome/browser/ui/views/profiles/signin_view_controller_delegate_views.cc
  
  const int kModalDialogWidth = 448;
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-@@ -163,11 +163,11 @@ SigninViewControllerDelegateViews::CreateHistorySyncOptInWebView(
-   web_view->SetProperty(views::kElementIdentifierKey,
-                         SigninViewController::kHistorySyncOptinViewId);
-   web_ui->Initialize(browser, should_close_modal_dialog, std::move(callback));
-   return web_view;
- }
--#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN)
-+#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
- 
- // static
- std::unique_ptr<views::WebView>
- SigninViewControllerDelegateViews::CreateSigninErrorWebView(Browser* browser) {
-   return CreateDialogWebView(browser, GURL(chrome::kChromeUISigninErrorURL),
-@@ -556,11 +556,11 @@ SigninViewControllerDelegate::CreateSyncHistoryOptInDelegate(
-   return new SigninViewControllerDelegateViews(
-       std::move(content_view), browser, ui::mojom::ModalType::kWindow,
-       /*wait_for_size=*/true, /*should_show_close_button=*/false,
-       /*animate_on_resize=*/true);
- }
--#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
- 
- // static
- SigninViewControllerDelegate*
- SigninViewControllerDelegate::CreateSigninErrorDelegate(Browser* browser) {
-   return new SigninViewControllerDelegateViews(

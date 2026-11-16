@@ -1,17 +1,4 @@
 diff a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc	(rejected hunks)
-@@ -1860,11 +1861,11 @@ const FeatureEntry::FeatureVariation
-         kNtpFeatureOptimizationShortcutsRemovalTesting,
-         std::size(kNtpFeatureOptimizationShortcutsRemovalTesting), nullptr},
- };
- 
- #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) ||
--        // BUILDFLAG(IS_WIN)
-+        // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
- 
- const FeatureEntry::FeatureParam kOmniboxMlUrlScoringEnabledWithFixes[] = {
-     {"enable_scoring_signals_annotators_for_ml_scoring", "true"},
-     {"MlUrlScoringShortcutDocumentSignals", "true"},
- };
 @@ -10798,11 +10799,11 @@ const FeatureEntry kFeatureEntries[] = {
  #endif
  

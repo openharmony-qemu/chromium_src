@@ -44,36 +44,3 @@ diff a/chrome/browser/digital_credentials/digital_identity_provider_desktop.h b/
                 RequestInfo::RequestType request_type,
                 content::digital_credentials::cross_device::Event);
  
-@@ -69,17 +94,10 @@ class DigitalIdentityProviderDesktop : public content::DigitalIdentityProvider {
-   // Called when the transaction is finished (successfully or not).
-   void OnFinished(
-       base::expected<content::digital_credentials::cross_device::Response,
-                      content::digital_credentials::cross_device::Error>);
- 
--  // Ensures `dialog_` is initialized and returns it.
--  DigitalIdentityMultiStepDialog* EnsureDialogCreated();
--
--  // Shows dialog with QR code.
--  void ShowQrCodeDialog(const std::string& qr_url,
--                        RequestInfo::RequestType request_type);
--
-   // Shows dialog which prompts user to manually turn on bluetooth.
-   void ShowBluetoothManualTurnOnDialog();
- 
-   // Called when the user clicks a button on the dialog requesting Bluetooth
-   // power.
-@@ -98,14 +116,10 @@ class DigitalIdentityProviderDesktop : public content::DigitalIdentityProvider {
- 
-   // Called when the request has failed, possibly as a result of the user
-   // canceling the dialog.
-   void OnCanceled();
- 
--  // Called to end the request with an error.
--  void EndRequestWithError(
--      content::DigitalIdentityProvider::RequestStatusForMetrics);
--
-   // The web contents to which the dialog is modal to.
-   base::WeakPtr<content::WebContents> web_contents_;
- 
-   url::Origin rp_origin_;
- 

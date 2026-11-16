@@ -59,16 +59,3 @@ diff a/content/browser/webid/webid_utils.cc b/content/browser/webid/webid_utils.
        return;
      }
    }
-@@ -86,11 +104,11 @@ void SetIdpSigninStatus(content::BrowserContext* context,
-   if (!delegate) {
-     // The embedder may not have a delegate (e.g. webview)
-     return;
-   }
-   delegate->SetIdpSigninStatus(
--      origin, status == blink::mojom::IdpSigninStatus::kSignedIn, std::nullopt);
-+      idp_origin, status == blink::mojom::IdpSigninStatus::kSignedIn, std::nullopt);
- }
- 
- std::optional<std::string> ComputeConsoleMessageForHttpResponseCode(
-     const char* endpoint_name,
-     int http_response_code) {

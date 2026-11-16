@@ -1,43 +1,4 @@
 diff a/services/proxy_resolver/proxy_resolver_v8.cc b/services/proxy_resolver/proxy_resolver_v8.cc	(rejected hunks)
-@@ -444,12 +444,37 @@ class ProxyResolverV8::Context {
-   }
- 
-   ~Context() {
-     v8::Locker locked(isolate_);
-     v8::Isolate::Scope isolate_scope(isolate_);
-+    if (!v8_context_.IsEmpty()) {
-+      v8::HandleScope scope(isolate_);
-+      v8::Local<v8::Context> context =
-+          v8::Local<v8::Context>::New(isolate_, v8_context_);
-+      v8::Context::Scope context_scope(context);
-+      isolate_->ContextDisposedNotification(
-+          v8::ContextDependants::kNoDependants);
-+    }
-+
- 
--    v8_this_.Reset();
-+    // ContextDisposedNotification only prunes dirty FinalizationRegistries; it
-+    // does not cancel queued ResolveAsyncWaiterPromisesTask foreground tasks
-+    // or flush the isolate's shared default MicrotaskQueue, both of which can
-+    // still strongly root this v8::Context (and the v8::Functions whose
-+    // v8::External data points at the holder). Neutralize the indirection while
-+    // holding the v8::Locker so any later callback observes a null Context*
-+    // instead of a dangling one.
-+    if (holder_) {
-+      holder_->context = nullptr;
-+      if (!holder_->v8_this.IsEmpty()) {
-+        // The v8::External is still alive, so release it. The V8 weak callback
-+        // will delete it when the v8::External is garbage collected. If
-+        // `v8_this` is empty, the v8::External was already garbage collected,
-+        // so we can delete the holder.
-+        holder_.release();
-+      }
-+    }
-     v8_context_.Reset();
-   }
- 
-   JSBindings* js_bindings() { return js_bindings_; }
- 
 @@ -852,14 +897,44 @@ class ProxyResolverV8::Context {
      }
  

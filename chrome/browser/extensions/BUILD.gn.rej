@@ -1,15 +1,4 @@
 diff a/chrome/browser/extensions/BUILD.gn b/chrome/browser/extensions/BUILD.gn	(rejected hunks)
-@@ -1,9 +1,10 @@
- # Copyright 2014 The Chromium Authors
- # Use of this source code is governed by a BSD-style license that can be
- # found in the LICENSE file.
- 
-+import("//arkweb/build/features/features.gni")
- import("//build/config/chromebox_for_meetings/buildflags.gni")
- import("//build/config/chromeos/ui_mode.gni")
- import("//build/config/features.gni")
- import("//build/config/ozone.gni")
- import("//build/config/ui.gni")
 @@ -486,10 +488,15 @@ source_set("extensions") {
      "window_controller.h",
      "window_controller_list.cc",

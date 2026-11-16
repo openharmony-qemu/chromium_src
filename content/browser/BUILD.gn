@@ -113,6 +113,10 @@ rust_static_library("child_process_security_policy_impl") {
   }
 }
 
+if (is_ohos) {
+  import("//build/config/ohos/config.gni")
+}
+
 if (is_ios) {
   import("//build/config/apple/mobile_config.gni")  # For `target_platform`
 }

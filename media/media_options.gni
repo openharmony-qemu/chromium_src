@@ -218,7 +218,7 @@ declare_args() {
   #
   # TODO(crbug.com/1336055): Remove legacy target_cpu hack used for targeting
   # desktop Chromecast builds.
-  if (is_posix && !is_android && !is_apple &&
+  if (is_posix && !is_android && !is_apple && !is_ohos &&
       (!is_castos || (target_cpu == "x86" || target_cpu == "x64"))) {
     use_alsa = true
 
@@ -308,7 +308,7 @@ if (is_cast_media_device) {
     ]
   }
   _default_mojo_media_host = "gpu"
-} else if (is_android) {
+} else if (is_android || arkweb_media_codec || arkweb_enable_cdm) {
   _default_mojo_media_services = [
     "cdm",
     "audio_decoder",

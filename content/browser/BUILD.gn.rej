@@ -1,19 +1,4 @@
 diff a/content/browser/BUILD.gn b/content/browser/BUILD.gn	(rejected hunks)
-@@ -47,10 +65,14 @@ if (is_android) {
-       "//third_party/rust/skrifa/v0_39:lib",
-     ]
-   }
- }
- 
-+if (is_ohos) {
-+  import("//build/config/ohos/config.gni")
-+}
-+
- if (is_ios) {
-   import("//build/config/apple/mobile_config.gni")  # For `target_platform`
- }
- 
- source_set("browser") {
 @@ -345,10 +381,11 @@ source_set("browser") {
    ]
  

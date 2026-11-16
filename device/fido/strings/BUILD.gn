@@ -11,6 +11,13 @@ grit_strings("strings") {
   inputs = process_file_template(xtb_locales,
                                  [ "fido_strings_{{source_name_part}}.xtb" ])
   outputs = [ "grit/fido_strings.h" ]
+
+#ifdef arkweb_i18n
+  if (arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+  }
+
+#endif
   output_prefix = "fido_strings_"
 }
 

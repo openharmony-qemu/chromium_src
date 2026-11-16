@@ -554,6 +554,18 @@ blink_core_sources("ift_custom_font_data") {
     "//third_party/blink/public/common",
     "//third_party/blink/renderer/platform:font_rust_headers",
   ]
+
+  if (arkweb_javascript_bridge) {
+    deps += [ "//arkweb/build/features" ]
+  }
+
+  if (is_ohos) {
+    deps += [
+       "//ohos_glue:ohos_adapter_glue_source",
+       "//components/translate/core/language_detection",
+       "//base:base_static",
+    ]
+  }
 }
 
 # Certain sources should be compiled with heavy optimization enabled.
@@ -562,6 +574,10 @@ blink_core_sources("ift_custom_font_data") {
 blink_core_sources("core_hot") {
   sources = []
   sources += rebase_path(blink_core_hot_sources_dom, "", "dom")
+  if (is_arkweb) {
+    import("//arkweb/chromium_ext/chromium_ext.gni")
+    sources += arkweb_third_party_blink_renderer_core_dom_document_sources
+  }
   sources += rebase_path(blink_core_hot_sources_html, "", "html")
   sources += rebase_path(blink_core_hot_sources_layout, "", "layout")
   sources += rebase_path(blink_core_hot_sources_css, "", "css")
@@ -1922,6 +1938,15 @@ source_set("unit_test_support") {
     "//third_party/blink/web_tests/external/wpt/fonts/mplus-1p-regular.woff",
     "//third_party/blink/web_tests/third_party/DroidSans/DroidSans.ttf.subset-U002E-U0041-42.ttf",
   ]
+
+  if (enable_arkweb) {
+    deps += [ "//arkweb/build/features" ]
+  }
+
+  if (arkweb_unittests) {
+    import("//arkweb/chromium_ext/chromium_ext.gni")
+    sources += arkweb_third_party_blink_renderer_core_unittests_sources
+  }
 }
 
 source_set("fuzztest_utils") {

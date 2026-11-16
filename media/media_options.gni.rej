@@ -77,19 +77,6 @@ diff a/media/media_options.gni b/media/media_options.gni	(rejected hunks)
  assert(!enable_hls_demuxer || enable_mse_mpeg2ts_stream_parser,
         "enable_mse_mpeg2ts_stream_parser required for enable_hls_demuxer")
  assert(!enable_hls_demuxer || proprietary_codecs,
-@@ -209,11 +220,11 @@ declare_args() {
-   # Alsa should be used on all non-Android, non-Mac POSIX systems - with the
-   # exception of CastOS desktop builds.
-   #
-   # TODO(crbug.com/1336055): Remove legacy target_cpu hack used for targeting
-   # desktop Chromecast builds.
--  if (is_posix && !is_android && !is_apple &&
-+  if (is_posix && !is_android && !is_apple && !is_ohos &&
-       (!is_castos || (target_cpu == "x86" || target_cpu == "x64") ||
-        is_cast_audio_only)) {
-     use_alsa = true
- 
-     # Pulse is not supported on Chromecast platforms.
 @@ -222,11 +233,11 @@ declare_args() {
      # disable PulseAudio when these configurations are enabled.
      #
@@ -103,16 +90,3 @@ diff a/media/media_options.gni b/media/media_options.gni	(rejected hunks)
    }
  }
  
-@@ -283,11 +294,11 @@ _default_mojo_media_services = []
- _default_mojo_media_host = ""
- 
- if (is_cast_media_device) {
-   _default_mojo_media_services = cast_mojo_media_services
-   _default_mojo_media_host = cast_mojo_media_host
--} else if (is_android) {
-+} else if (is_android || arkweb_media_codec || arkweb_enable_cdm) {
-   _default_mojo_media_services = [
-     "cdm",
-     "audio_decoder",
-     "audio_encoder",
-     "video_decoder",

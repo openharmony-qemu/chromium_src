@@ -31,16 +31,3 @@ diff a/third_party/blink/public/common/BUILD.gn b/third_party/blink/public/commo
        "font_unique_name_lookup/font_table_persistence.h",
        "font_unique_name_lookup/icu_fold_case_util.h",
      ]
-@@ -390,11 +403,11 @@ source_set("headers") {
-   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
-   # enable the diagnostic by removing this line.
-   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
- }
- 
--if (is_android || is_win) {
-+if (is_android || is_win || (is_arkweb && arkweb_wpt)) {
-   proto_library("font_unique_name_table_proto") {
-     sources = [ "font_unique_name_lookup/font_unique_name_table.proto" ]
-   }
- }
- 

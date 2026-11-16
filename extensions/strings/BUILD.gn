@@ -10,6 +10,13 @@ assert(enable_extensions_core)
 
 grit_strings("strings") {
   source = "extensions_strings.grd"
+
+#ifdef arkweb_i18n
+  if (arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+  }
+
+#endif
   inputs = [
     "extensions_chromium_strings.grdp",
     "extensions_google_chrome_strings.grdp",

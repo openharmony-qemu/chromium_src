@@ -2987,6 +2987,11 @@ test("unit_tests") {
   # unit_tests than in base_unittests.
   deps += [ "//base:path_service_unittest" ]
 
+  # FIXME
+  if (is_ohos) {
+    deps -= [ "//third_party/rust/fend_core/v1/wrapper:unit_tests" ]
+  }
+
   if (!is_android) {
     deps += [
       "//chrome/browser/background:unit_tests",

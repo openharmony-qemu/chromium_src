@@ -112,19 +112,6 @@ diff a/content/test/BUILD.gn b/content/test/BUILD.gn	(rejected hunks)
      "ActionsParserFuzzTest.ParsesJSONCorrectly",
      "FirstPartySetFuzzer.ParsesSetsCorrectly",
    ]
-@@ -3203,11 +3233,11 @@ test("content_unittests") {
-       "../browser/file_system_access/file_system_access_observer_observation_unittest.cc",
-       "../browser/renderer_host/delegated_frame_host_unittest.cc",
-     ]
-   }
- 
--  if (is_android || is_linux || is_chromeos || is_mac || is_win || is_fuchsia) {
-+  if (is_android || is_linux || is_chromeos || is_mac || is_win || is_fuchsia || is_ohos) {
-     data = [
-       "$root_out_dir/content_shell.pak",
-       "data/",
-       "//content/test/data/attribution_reporting/databases/",
-       "//content/test/data/browsing_topics/",
 @@ -3613,10 +3643,11 @@ test("content_unittests") {
      }
      defines += [ "APPCACHE_USE_SIMPLE_CACHE" ]

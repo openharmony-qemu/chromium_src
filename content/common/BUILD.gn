@@ -36,7 +36,7 @@ buildflag_header("buildflags") {
   ]
 }
 
-if (is_linux || is_chromeos) {
+if (is_linux || is_chromeos || arkweb_render_process_startup) {
   source_set("sandbox_support_linux") {
     public = [
       "zygote/zygote_commands_linux.h",

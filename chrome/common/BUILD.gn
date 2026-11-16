@@ -743,6 +743,10 @@ mojom("mojo_bindings") {
     enabled_features += [ "skip_android_unmigrated_actor_files" ]
   }
 
+  if (is_arkweb && arkweb_composite_render) {
+    enabled_features += [ "arkweb_composite_render" ]
+  }
+
   public_deps = [
     "//components/actor/public/mojom:mojo_bindings",
     "//components/content_settings/common:mojom",
@@ -800,6 +804,9 @@ mojom("mojo_bindings") {
 
   if (enable_bound_session_credentials) {
     enabled_features += [ "enable_bound_session_credentials" ]
+  }
+  if (enable_arkweb_ext) {
+    enabled_features += [ "arkweb_ext_exception_list" ]
   }
 
   if (enable_pdf) {

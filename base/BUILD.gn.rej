@@ -1,17 +1,4 @@
 diff a/base/BUILD.gn b/base/BUILD.gn	(rejected hunks)
-@@ -39,10 +40,12 @@ import("//build/rust/rust_bindgen.gni")
- import("//build/rust/rust_static_library.gni")
- import("//build/util/process_version.gni")
- import("//build_overrides/build.gni")
- import("//testing/libfuzzer/fuzzer_test.gni")
- import("//testing/test.gni")
-+import("//arkweb/ohos_nweb/src/nweb_sysevent.gni")
-+import("//arkweb/build/features/features.gni")
- import("//third_party/protobuf/proto_library.gni")
- 
- if (is_ios) {
-   # Used to access target_environment and target_platform.
-   import("//build/config/apple/mobile_config.gni")
 @@ -151,17 +160,26 @@ if (is_fuchsia) {
        "sync",  # Used by spinning_mutex.h.
      ]
@@ -85,22 +72,6 @@ diff a/base/BUILD.gn b/base/BUILD.gn	(rejected hunks)
    # to provide the appropriate `#define` here.
    defines += [ "IS_RAW_PTR_IMPL" ]
  
-@@ -2826,10 +2965,15 @@ static_library("base_static") {
-     "base_switches.h",
-     "immediate_crash.h",
-   ]
- 
-   deps = [ ":fuzzing_buildflags" ]
-+  if (defined(is_arkweb) && is_arkweb) {
-+    deps += [
-+      "//arkweb/build/features:features",
-+    ]
-+  }
- 
-   if (is_win) {
-     sources += [
-       "win/static_constants.cc",
-       "win/static_constants.h",
 @@ -2945,10 +3093,17 @@ component("i18n") {
    }
  

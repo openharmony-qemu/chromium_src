@@ -6,6 +6,10 @@ import("//build/config/ui.gni")
 import("//media/media_options.gni")
 import("//testing/test.gni")
 
+if(is_arkweb) {
+  import("//arkweb/build/features/features.gni")
+}
+
 group("capture") {
   public_deps = [
     ":capture_lib",

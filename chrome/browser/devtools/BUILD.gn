@@ -7,6 +7,13 @@ import("//extensions/buildflags/buildflags.gni")
 import("//printing/buildflags/buildflags.gni")
 import("//third_party/blink/public/public_features.gni")
 
+if (is_arkweb) {
+  import("//arkweb/build/features/features.gni")
+  if (defined(arkweb_devtools) && arkweb_devtools) {
+    import("//arkweb/chromium_ext/chrome/browser/devtools/arkweb_devtools_ext.gni")
+  }
+}
+
 if (enable_devtools_frontend) {
   import("//chrome/common/features.gni")
   import("//tools/grit/grit_rule.gni")

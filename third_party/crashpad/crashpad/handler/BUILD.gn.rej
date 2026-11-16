@@ -1,20 +1,4 @@
 diff a/third_party/crashpad/crashpad/handler/BUILD.gn b/third_party/crashpad/crashpad/handler/BUILD.gn	(rejected hunks)
-@@ -12,11 +12,14 @@
- # See the License for the specific language governing permissions and
- # limitations under the License.
- 
- import("//cef/libcef/features/features.gni")
- import("../build/crashpad_buildconfig.gni")
--
-+import("//arkweb/build/features/features.gni")
-+if (is_arkweb) {
-+  import("//arkweb/chromium_ext/chromium_ext.gni")
-+}
- static_library("handler") {
-   sources = [
-     "handler_main.cc",
-     "handler_main.h",
-     "prune_crash_reports_thread.cc",
 @@ -30,19 +33,20 @@ static_library("handler") {
        "mac/exception_handler_server.cc",
        "mac/exception_handler_server.h",

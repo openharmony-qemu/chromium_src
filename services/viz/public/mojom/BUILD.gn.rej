@@ -1,16 +1,4 @@
 diff a/services/viz/public/mojom/BUILD.gn b/services/viz/public/mojom/BUILD.gn	(rejected hunks)
-@@ -1,10 +1,11 @@
- # Copyright 2017 The Chromium Authors
- # Use of this source code is governed by a BSD-style license that can be
- # found in the LICENSE file.
- import("//build/config/ui.gni")
- import("//mojo/public/tools/bindings/mojom.gni")
-+import("//arkweb/build/features/features.gni")
- mojom("mojom") {
-   generate_java = true
-   sources = [
-     "compositing/animation.mojom",
-     "compositing/begin_frame_args.mojom",
 @@ -51,15 +52,39 @@ mojom("mojom") {
      "hit_test/input_target_client.mojom",
    ]

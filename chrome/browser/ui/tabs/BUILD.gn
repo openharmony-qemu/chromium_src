@@ -453,7 +453,7 @@ if (!is_android) {
       "vertical_tab_strip_state_controller_impl.h",
     ]
 
-    if (is_win || is_mac || is_linux || is_chromeos) {
+    if (is_win || is_mac || is_linux || is_chromeos || is_ohos) {
       sources += [ "inactive_window_mouse_event_controller.h" ]
     }
 
@@ -528,7 +528,7 @@ if (!is_android) {
       "vertical_tab_strip_state_controller_impl.cc",
     ]
 
-    if (is_win || is_mac || is_linux || is_chromeos) {
+    if (is_win || is_mac || is_linux || is_chromeos || is_ohos) {
       sources += [ "inactive_window_mouse_event_controller.cc" ]
     }
 

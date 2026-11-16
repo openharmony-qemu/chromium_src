@@ -2565,6 +2565,12 @@ source_set("blink_platform_unittests_sources") {
     "widget/widget_base_unittest.cc",
   ]
 
+  if (arkweb_unittests) {
+    sources += arkweb_native_event_queue_test_sources
+    sources += arkweb_third_party_blink_renderer_platform_widget_test_sources
+    sources += arkweb_third_party_blink_renderer_platform_media_unittest_sources
+  }
+
   if (use_dawn) {
     sources += [ "graphics/gpu/webgpu_swap_buffer_provider_test.cc" ]
   }
@@ -2657,6 +2663,13 @@ source_set("blink_platform_unittests_sources") {
     "//url:url_test_support",
     "//url/mojom:test_url_mojom_gurl_blink",
   ]
+
+  if (is_arkweb) {
+    deps += [
+      "//cef:libcef_static",
+      "//base:base_static",
+    ]
+  }
 
   deps += [
     ":bridge_ice_controller_tests",

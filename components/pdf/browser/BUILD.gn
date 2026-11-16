@@ -87,6 +87,10 @@ source_set("unit_tests") {
     "plugin_response_writer_unittest.cc",
   ]
 
+  if (is_arkweb) {
+    sources += arkweb_components_pdf_browser_test_sources
+  }
+
   deps = [
     ":browser",
     ":interceptors",

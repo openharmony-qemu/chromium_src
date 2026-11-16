@@ -4,6 +4,8 @@
 
 import("//chrome/common/features.gni")
 import("//mojo/public/tools/bindings/mojom.gni")
+import("//arkweb/build/features/features.gni")
+
 
 assert(!is_android && !is_fuchsia)
 
@@ -98,7 +100,7 @@ source_set("impl") {
   }
 }
 
-if (is_linux || is_mac || is_win) {
+if (is_linux || is_mac || is_win || arkweb_asan) {
   source_set("unit_tests") {
     testonly = true
     sources = [

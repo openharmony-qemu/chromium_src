@@ -39,41 +39,6 @@ diff a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer
               get_target_outputs(":color_data") +
               get_target_outputs(":font_family_names") +
               get_target_outputs(":runtime_feature_state_override_context")
-@@ -2411,10 +2493,16 @@ source_set("blink_platform_unittests_sources") {
-     "widget/input/prediction/filter_factory_unittests.cc",
-     "widget/input/scroll_predictor_unittest.cc",
-     "widget/input/widget_input_handler_manager_unittest.cc",
-   ]
- 
-+  if (arkweb_unittests) {
-+    sources += arkweb_native_event_queue_test_sources
-+    sources += arkweb_third_party_blink_renderer_platform_widget_test_sources
-+    sources += arkweb_third_party_blink_renderer_platform_media_unittest_sources
-+  }
-+
-   if (use_dawn) {
-     sources += [ "graphics/gpu/webgpu_swap_buffer_provider_test.cc" ]
-   }
- 
-   if (rtc_use_h265) {
-@@ -2499,10 +2587,17 @@ source_set("blink_platform_unittests_sources") {
-     "//url",
-     "//url:url_test_support",
-     "//url/mojom:test_url_mojom_gurl_blink",
-   ]
- 
-+  if (is_arkweb) {
-+    deps += [
-+      "//cef:libcef_static",
-+      "//base:base_static",
-+    ]
-+  }
-+
-   deps += [ ":bridge_ice_controller_tests" ]
- 
-   data_deps = [ ":blink_platform_unittests_data" ]
- 
-   defines = [ "INSIDE_BLINK" ]
 @@ -2714,10 +2809,11 @@ source_set("blink_image_decoder_fuzzer_test_support") {
  }
  

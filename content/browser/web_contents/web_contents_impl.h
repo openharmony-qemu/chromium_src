@@ -1341,6 +1341,7 @@ class CONTENT_EXPORT WebContentsImpl
   RenderFrameHostImpl* GetProspectiveOuterDocument() override;
   FrameTree* LoadingTree() override;
   void SetFocusedFrame(FrameTreeNode* node, SiteInstanceGroup* source) override;
+  void DidChangeFocusedFrame() override;
   FrameTree* GetOwnedDocumentPictureInPictureFrameTree() override;
   FrameTree* GetDocumentPictureInPictureOpenerFrameTree() override;
 
@@ -2309,6 +2310,13 @@ class CONTENT_EXPORT WebContentsImpl
   // A scope that disallows custom cursors has expired.
   void DisallowCustomCursorScopeExpired();
 
+  // Schedules a coalesced task to resync `TextInputManager`'s active view with
+  // focus. Focus changes can happen during destructors, `CommitPending()`, or
+  // input filtering, where running IME observers (which may spin nested message
+  // loops or destroy `this`) synchronously is unsafe.
+  void UpdateFocusedViewForTextInputManager();
+  void HandleFocusedViewUpdateForTextInputManager();
+
   // WarmUp a spare render process for future navigations.
   void WarmUpAndroidSpareRenderer();
 
@@ -2679,6 +2687,10 @@ class CONTENT_EXPORT WebContentsImpl
   // return nullptr for the above `text_input_manager_`, effectively blocking
   // IME events from propagating out of the renderer.
   bool suppress_ime_events_for_testing_ = false;
+
+  // True while a task to resync `TextInputManager`'s active view with focus is
+  // pending (see `UpdateFocusedViewForTextInputManager()`).
+  bool focused_view_update_scheduled_ = false;
 
   // Stores the RenderWidgetHost that currently holds a mouse lock or nullptr if
   // there's no RenderWidgetHost holding a lock.

@@ -9,6 +9,7 @@
 #include <optional>
 #include <set>
 
+#include "arkweb/build/features/features.h"
 #include "base/time/time.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/global_routing_id.h"

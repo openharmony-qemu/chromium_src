@@ -1,16 +1,4 @@
 diff a/media/base/media_switches.h b/media/base/media_switches.h	(rejected hunks)
-@@ -14,10 +14,11 @@
- #include "build/build_config.h"
- #include "media/base/media_export.h"
- #include "media/gpu/buildflags.h"
- #include "media/media_buildflags.h"
- #include "ui/gl/angle_implementation.h"
-+#include "arkweb/build/features/features.h"
- 
- namespace base {
- class CommandLine;
- }
- 
 @@ -360,10 +365,14 @@ MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseAudioLatencyFromHAL);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kUseSecurityLevelWhenCheckingMediaDrmVersion);
  MEDIA_EXPORT BASE_DECLARE_FEATURE(kAllowMediaCodecSoftwareDecoder);

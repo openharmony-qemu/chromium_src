@@ -705,6 +705,16 @@ ChunkDemuxer::Status ChunkDemuxer::AddId(const std::string& id,
   // needed. See https://crbug.com/786975.
   CHECK(init_cb_);
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  if (media_info_) {
+    if (content_type.rfind("video", 0) == 0) {
+        media_info_->video_codecs_.push_back(codecs);
+    } else if (content_type.rfind("audio", 0) == 0) {
+        media_info_->audio_codecs_.push_back(codecs);
+    }
+  }
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
   std::unique_ptr<media::StreamParser> stream_parser(
       CreateParserForTypeAndCodecs(content_type, codecs, media_log_.get()));
   if (!stream_parser) {

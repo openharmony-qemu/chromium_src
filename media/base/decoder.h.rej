@@ -29,20 +29,3 @@ diff a/media/base/decoder.h b/media/base/decoder.h	(rejected hunks)
  // List of known VideoDecoder implementations; recorded to UKM, always add new
  // values to the end and do not reorder or delete values from this list.
  enum class VideoDecoderType : int {
-@@ -56,11 +62,16 @@ enum class VideoDecoderType : int {
-   kTesting = 17,       // Never send this to UKM, for tests only.
-   kOutOfProcess = 18,  // OOPVideoDecoder (Linux and ChromeOS)
-   kVideoToolbox = 19,  // VideoToolboxVideoDecoder (Mac)
- 
-   // Keep this at the end and equal to the last entry.
-+#if BUILDFLAG(ARKWEB_MEDIA_CODEC)
-+  kOHOS = 20,
-+  kMaxValue = kOHOS
-+#else
-   kMaxValue = kVideoToolbox
-+#endif
- };
- 
- MEDIA_EXPORT std::string GetDecoderName(AudioDecoderType type);
- MEDIA_EXPORT std::string GetDecoderName(VideoDecoderType type);
- MEDIA_EXPORT std::ostream& operator<<(std::ostream& out, AudioDecoderType type);

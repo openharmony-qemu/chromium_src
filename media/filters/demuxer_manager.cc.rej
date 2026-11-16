@@ -74,20 +74,6 @@ diff a/media/filters/demuxer_manager.cc b/media/filters/demuxer_manager.cc	(reje
  
      // If we've gotten a request to start HLS fallback and logging, we can
      // assert that data source has been set.
-@@ -157,10 +199,13 @@ void DemuxerManager::OnPipelineError(PipelineStatus error) {
-     // TODO(crbug.com/410588476): Ensure that updating the URL like this will
-     // continue to respect CORS attributes for security reasons. Right now all
-     // HLS content is considered CORS, but that will change.
-     loaded_url_ = GetDataSourceUrlAfterRedirects().value();
-     client_->UpdateLoadedUrl(loaded_url_);
-+#if BUILDFLAG(ARKWEB_MEDIA_HLS)
-+    client_->UpdateMediaPlayerUrlType(media::MediaPlayerUrlType::kHlsMediaPlayer);
-+#endif
- 
-     if (auto* co_data_source = data_source_->GetAsCrossOriginDataSource()) {
-       MimeType mime_type =
-           TranslateMimeTypeToHistogramEnum(co_data_source->GetMimeType());
-       base::UmaHistogramEnumeration("Media.WebMediaPlayerImpl.HLS.MimeType",
 @@ -277,17 +322,26 @@ void DemuxerManager::DisableDemuxerCanChangeType() {
  
  PipelineStatus DemuxerManager::CreateDemuxer(

@@ -129,6 +129,9 @@ void DemuxerManager::OnPipelineError(PipelineStatus error) {
     // HLS content is considered CORS, but that will change.
     loaded_url_ = GetDataSourceUrlAfterRedirects().value();
     client_->UpdateLoadedUrl(loaded_url_);
+#if BUILDFLAG(ARKWEB_MEDIA_HLS)
+    client_->UpdateMediaPlayerUrlType(media::MediaPlayerUrlType::kHlsMediaPlayer);
+#endif
 
     // The data source must be stopped after the client, after which the
     // old demuxer and data source can be freed.

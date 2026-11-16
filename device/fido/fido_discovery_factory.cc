@@ -88,6 +88,15 @@ std::vector<std::unique_ptr<FidoDiscoveryBase>> FidoDiscoveryFactory::Create(
         }
       }
 #endif  // BUILDFLAG(IS_WIN)
+#if BUILDFLAG(ARKWEB_FIDO)
+      {
+        bool ohos_handles_hybrid = true;
+        if (ohos_handles_hybrid) {
+          LOG(INFO) << "Not starting hybrid because OHOS handles it.";
+          return {};
+        }
+      }
+#endif  // BUILDFLAG(ARKWEB_FIDO)
       if (device::BluetoothAdapterFactory::Get()->IsLowEnergySupported() &&
           qr_generator_key_.has_value()) {
         std::vector<std::unique_ptr<FidoDiscoveryBase>> ret;

@@ -1311,6 +1311,10 @@ void PipelineImpl::RendererWrapper::InitializeRenderer(
   base::UmaHistogramEnumeration(uma_name, CallbackTimeoutStatus::kCreate);
   shared_state_.media().renderer->Initialize(
       demuxer_, this,
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+      std::move(request_surface_cb_),
+      std::move(decoder_changed_cb_),
+#endif // ARKWEB_VIDEO_ASSISTANT
       WrapCallbackWithTimeoutHandler(
           std::move(done_cb), /*timeout_delay=*/base::Seconds(10),
           base::BindOnce(&OnCallbackTimeout, uma_name)));

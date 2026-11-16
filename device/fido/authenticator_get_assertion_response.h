@@ -20,6 +20,10 @@
 #include "device/fido/public/public_key_credential_descriptor.h"
 #include "device/fido/public/public_key_credential_user_entity.h"
 
+#if BUILDFLAG(ARKWEB_FIDO)
+#include "device/fido/authenticator_credential_response_extra_common.h"
+#endif // BUILDFLAG(ARKWEB_FIDO)
+
 namespace device {
 
 // Represents response from authenticators for AuthenticatorGetAssertion and

@@ -30,6 +30,7 @@
 #include <string>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"
 #include "base/functional/callback.h"
@@ -49,6 +50,10 @@
 #include "media/filters/blocking_url_protocol.h"
 #include "media/media_buildflags.h"
 #include "third_party/ffmpeg/libavutil/rational.h"
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+#include "arkweb/chromium_ext/media/base/media_report_info.h"
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 
 // FFmpeg forward declarations.
 struct AVFormatContext;

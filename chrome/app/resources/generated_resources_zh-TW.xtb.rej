@@ -837,19 +837,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="8356409598322585307">你已註冊這部裝置，因此不必再次註冊。</translation>
  <translation id="8357388086258943206">安裝 Linux 時發生錯誤</translation>
  <translation id="8358685469073206162">你要還原網頁嗎？</translation>
-@@ -11231,11 +11266,11 @@
- <translation id="8709368517685334931">你可以在 Chrome 線上應用程式商店找到舊版色彩主題</translation>
- <translation id="8710414664106871428">奇幻</translation>
- <translation id="8710550057342691420">整理類似分頁</translation>
- <translation id="8711402221661888347">漢堡</translation>
- <translation id="8711538096655725662">自動在你造訪的所有網站上執行</translation>
--<translation id="8712637175834984815">我瞭解了</translation>
-+<translation id="8712637175834984815">知道了</translation>
- <translation id="8713110120305151436">在快速設定中顯示無障礙選項</translation>
- <translation id="8713570323158206935">傳送<ph name="BEGIN_LINK1" />系統資訊<ph name="END_LINK1" /></translation>
- <translation id="8713761545374852805">協助你撰寫評論、電子郵件、社群媒體貼文、文章等內容</translation>
- <translation id="871445143952086903">比較產品時，系統會將產品的分頁標題和網址傳送給 Google</translation>
- <translation id="8714731224866194981">查看手機上的相片和應用程式，以及快速回覆訊息通知。</translation>
 @@ -11249,10 +11284,11 @@
  <translation id="8719665168401479425">使用臉部表情執行動作</translation>
  <translation id="8720200012906404956">正在尋找行動網路。<ph name="BEGIN_LINK" />瞭解詳情<ph name="END_LINK" /></translation>

@@ -1315,6 +1315,9 @@ void SkiaOutputSurfaceImpl::DidSwapBuffersComplete(
   }
   if (needs_swap_size_notifications_)
     client_->DidSwapWithSize(pixel_size);
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE) && !defined(COMPONENT_BUILD)
+  client_->DidSwapWithRotate(pixel_size);
+#endif // ARKWEB_ROTATE_RESIZE
 }
 
 void SkiaOutputSurfaceImpl::ReleaseOverlays(

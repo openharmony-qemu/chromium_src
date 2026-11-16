@@ -290,6 +290,8 @@
         "chrome://add-supervision/*",
         "chrome://contextual-tasks/*",
         "chrome://extensions/*",
+        // ARKWEB_ARKWEB_EXTENSIONS
+        "arkweb://extensions/*",        
         "chrome://glic/*",
         "chrome://glic-fre/*",
         "chrome://glic-experimental-opt-in/*",
@@ -542,7 +544,7 @@
     "dependencies": ["manifest:mime_types_handler"],
     "contexts": ["privileged_extension"],
     // "desktop_android" is not supported.
-    "platforms": ["chromeos", "linux", "mac", "win"]
+    "platforms": ["chromeos", "linux", "mac", "win", "ohos"]
   },
   "mojoPrivate": {
     "contexts": ["privileged_extension"],

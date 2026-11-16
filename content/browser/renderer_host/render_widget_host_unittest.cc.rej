@@ -25,21 +25,3 @@ diff a/content/browser/renderer_host/render_widget_host_unittest.cc b/content/br
    int unhandled_wheel_event_count_;
    WebTouchEvent acked_event_;
    int acked_event_count_;
-@@ -487,11 +502,16 @@ class MockRenderWidgetHostDelegate : public RenderWidgetHostDelegate {
-     return handle_wheel_event_;
-   }
- 
-   void RendererUnresponsive(
-       RenderWidgetHostImpl* render_widget_host,
--      base::RepeatingClosure hang_monitor_restarter) override {
-+      base::RepeatingClosure hang_monitor_restarter
-+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
-+      ,
-+      content::RendererIsUnresponsiveReason reason
-+#endif
-+    ) override {
-     unresponsive_timer_fired_ = true;
-   }
- 
-   bool ShouldIgnoreInputEvents() override { return ignore_input_events_; }
-   bool ShouldIgnoreWebInputEvents(const blink::WebInputEvent& event) override {

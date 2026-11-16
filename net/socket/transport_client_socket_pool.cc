@@ -128,6 +128,10 @@ struct TransportClientSocketPool::IdleSocket {
   base::TimeTicks start_time;
 };
 
+}  // namespace net
+#include "arkweb/chromium_ext/net/socket/transport_client_socket_pool_for_include.cc"
+namespace net {
+
 TransportClientSocketPool::TransportClientSocketPool(
     size_t socket_soft_cap,
     size_t max_sockets_per_group,
@@ -482,10 +486,18 @@ int TransportClientSocketPool::RequestSocketInternal(
   std::unique_ptr<ConnectJob> connect_job(CreateConnectJob(
       group_id, request.socket_params(), request.proxy_annotation_tag(),
       request.priority(), request.socket_tag(), group));
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  connect_job->SetFromPreload(request.socket_params()->IsFromPreload());
+#endif
   connect_job->net_log().AddEvent(
       NetLogEventType::SOCKET_POOL_CONNECT_JOB_CREATED, [&] {
         return NetLogCreateConnectJobParams(false /* backup_job */, &group_id);
       });
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) || \
+    BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  TransportClientSocketPoolUtils::ConnectJobSetConnectTimeoutExt(
+      group_id, connect_job, this);
+#endif
 
   int rv = connect_job->Connect();
   if (rv == ERR_IO_PENDING) {

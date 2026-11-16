@@ -83,16 +83,3 @@ diff a/content/renderer/BUILD.gn b/content/renderer/BUILD.gn	(rejected hunks)
  
    if (is_chromeos) {
      deps += [
-@@ -456,11 +515,11 @@ group("for_content_tests") {
-     ":content_security_policy_util_fuzzer__library__jni_registration__native_sources",
-     "//content/test/*",
-     "//content/web_test:web_test_renderer_public_deps",
-   ]
- 
--  if (!is_component_build) {
-+  if (!is_component_build || arkweb_test) {
-     public_deps = [ ":renderer" ]
-   }
- }
- 
- fuzzer_test("audio_decoder_fuzzer") {

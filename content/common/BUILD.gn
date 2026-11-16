@@ -12,6 +12,12 @@ import("//sandbox/features.gni")
 import("//services/network/public/cpp/features.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("features.gni")
+import("//arkweb/build/features/features.gni")
+import("//arkweb/chromium_ext/chromium_ext.gni")
+
+if (defined(is_arkweb_ext) && is_arkweb_ext) {
+  import("//arkweb/ohos_nweb_ex/build/features/features.gni")
+}
 
 # For feature flags internal to content. See content/public/common:features
 # for feature flags that clients of contents need to know about.
@@ -225,6 +231,7 @@ source_set("common") {
     "//components/network_session_configurator/common",
     "//components/services/filesystem/public/mojom",
     "//components/tracing:tracing_config",
+    "//components/embedder_support:make_ohos_arkweb_version",
     "//content:content_resources",
     "//content/common/fetch:fetch_api_request_proto",
     "//content/common/memory_coordinator/mojom",

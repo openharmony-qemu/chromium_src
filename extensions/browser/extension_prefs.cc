@@ -2040,6 +2040,10 @@ void ExtensionPrefs::OnDisableReasonsChanged(
   for (auto& observer : observer_list_) {
     observer.OnExtensionStateChanged(extension_id, new_enabled);
   }
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  prefs_->CommitPendingWrite();
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 }
 
 base::flat_set<int> ExtensionPrefs::ReadDisableReasonsFromPrefs(

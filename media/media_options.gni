@@ -10,6 +10,7 @@ import("//build/config/ui.gni")
 import("//media/gpu/args.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("//third_party/libaom/options.gni")
+import("//arkweb/build/features/features.gni")
 
 # This flag sets defaults for the current generation of cast devices.
 is_cast_media_device = is_castos || is_cast_android
@@ -414,6 +415,11 @@ if (is_android) {
 
 if (is_fuchsia) {
   media_subcomponent_deps += [ "//media/fuchsia/common" ]
+}
+if (arkweb_asan) {
+  declare_args() {
+    ohos_enable_media_router = false
+  }
 }
 
 if (media_use_ffmpeg) {

@@ -21,19 +21,3 @@ diff a/gpu/BUILD.gn b/gpu/BUILD.gn	(rejected hunks)
      "command_buffer/tests/gl_webgl_multi_draw_test.cc",
      "command_buffer/tests/occlusion_query_unittest.cc",
      "config/gpu_info_collector_gl_test.cc",
-@@ -677,10 +679,15 @@ test("gpu_unittests") {
-   if (is_ios) {
-     bundle_deps =
-         [ "//testing/buildbot/filters:gpu_unittests_filters_bundle_data" ]
-   }
- 
-+  import("//arkweb/chromium_ext/gpu/gpu_ext.gni")
-+  sources += gpu_unittests_ext.sources
-+  sources -= gpu_unittests_ext.sources_del
-+  deps += gpu_unittests_ext.deps
-+
-   if (is_apple) {
-     deps += [ "//ui/accelerated_widget_mac" ]
-   }
- 
-   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and

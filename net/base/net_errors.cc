@@ -47,9 +47,13 @@ std::string ErrorToShortString(int error) {
 #include "net/base/net_error_list.h"
 #undef NET_ERROR
   default:
+#if !BUILDFLAG(IS_ARKWEB)
     // TODO(crbug.com/40909121): Figure out why this is firing, fix and upgrade
     // this to be fatal.
     DUMP_WILL_BE_NOTREACHED() << error;
+#else
+    LOG(ERROR) << "event_message: not support error code " << error;
+#endif
     error_string = "<unknown>";
   }
   return base::StrCat({"ERR_", error_string});

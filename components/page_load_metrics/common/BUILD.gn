@@ -4,6 +4,7 @@
 
 import("//mojo/public/tools/bindings/mojom.gni")
 import("//testing/test.gni")
+import("//arkweb/build/features/features.gni")
 
 source_set("common") {
   sources = [

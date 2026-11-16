@@ -1,21 +1,4 @@
 diff a/components/strings/BUILD.gn b/components/strings/BUILD.gn	(rejected hunks)
-@@ -38,10 +38,16 @@ grit_strings("components_strings") {
-     "enable_vr=$enable_vr",
-     "use_blink=$use_blink",
-   ]
- 
-   outputs = [ "grit/components_strings.h" ]
-+#ifdef arkweb_i18n
-+  if (arkweb_i18n) {
-+    locales = all_chrome_locales + extra_locales
-+  }
-+
-+  #endif
-   if (is_android) {
-     create_android_resources = true
-   }
- }
- 
 @@ -50,18 +56,31 @@ if (is_android) {
      generating_target = ":components_strings"
    }

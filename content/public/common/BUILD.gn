@@ -132,6 +132,13 @@ source_set("switches") {
     "content_switches.cc",
   ]
 
+  if (is_arkweb) {
+    sources += arkweb_content_public_common_sources
+    visibility += [ "//storage:storage_unittests", "//base",
+      "//components/gwp_asan:gwp_asan_unittests"
+    ]
+  }
+
   # Deps required by the above header.
   deps = [
     "//media:media_buildflags",

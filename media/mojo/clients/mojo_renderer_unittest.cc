@@ -36,6 +36,15 @@
 #include "mojo/public/cpp/test_support/test_utils.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "url/gurl.h"
+#include "arkweb/build/features/features.h"
+
+#if BUILDFLAG(ARKWEB_TEST)
+#define private public
+#include "media/mojo/clients/mojo_renderer.h"
+#undef private
+#else
+#include "media/mojo/clients/mojo_renderer.h"
+#endif //ARKWEB_TEST
 
 using ::base::test::RunCallback;
 using ::base::test::RunOnceCallback;

@@ -116,6 +116,12 @@ grit_strings("components_strings") {
   ]
 
   outputs = [ "grit/components_strings.h" ]
+#ifdef arkweb_i18n
+  if (arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+  }
+
+  #endif
   if (is_android) {
     create_android_resources = true
   }

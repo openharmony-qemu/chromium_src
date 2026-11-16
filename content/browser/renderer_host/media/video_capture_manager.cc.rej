@@ -1,22 +1,4 @@
 diff a/content/browser/renderer_host/media/video_capture_manager.cc b/content/browser/renderer_host/media/video_capture_manager.cc	(rejected hunks)
-@@ -253,12 +262,16 @@ void VideoCaptureManager::QueueStartDevice(
-     const media::VideoCaptureParams& params) {
-   DCHECK_CURRENTLY_ON(BrowserThread::IO);
-   DCHECK(lock_time_.is_null());
-   device_start_request_queue_.push_back(
-       CaptureDeviceStartRequest(std::move(controller), session_id, params));
--  if (device_start_request_queue_.size() == 1)
-+  if (device_start_request_queue_.size() == 1) {
-+#if BUILDFLAG(ARKWEB_WEBRTC)
-+    EmitLogMessage("VideoCaptureManager::QueueStartDevice", 1);
-+#endif // BUILDFLAG(ARKWEB_WEBRTC)
-     ProcessDeviceStartRequestQueue();
-+  }
- }
- 
- void VideoCaptureManager::DoStopDevice(VideoCaptureController* controller) {
-   DCHECK_CURRENTLY_ON(BrowserThread::IO);
-   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("video_and_image_capture"),
 @@ -457,13 +484,27 @@ void VideoCaptureManager::ConnectClient(
                         *first_client_origin == *origin;
      base::UmaHistogramBoolean("Media.VideoCapture.StreamSharedSameOrigin",

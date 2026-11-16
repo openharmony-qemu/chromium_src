@@ -32,6 +32,14 @@ target(link_target_type, "renderer_sources") {
   # External code should depend on via ":renderer" above.
   visibility = [ "//content/*" ]
 
+  if (arkweb_unittests) {
+    visibility += [
+      "//media/cdm/library_cdm/clear_key_cdm:clear_key_cdm_bin",
+      "//media:media_unittests",
+      "//device:device_unittests",
+    ]
+  }
+
   sources = [
     "chrome_object_extensions_utils.cc",
     "chrome_object_extensions_utils.h",

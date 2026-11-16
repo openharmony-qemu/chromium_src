@@ -23,10 +23,13 @@
 #include "third_party/skia/include/core/SkBitmap.h"
 #include "ui/gfx/color_space.h"
 #include "ui/gfx/geometry/rect.h"
+#include "arkweb/build/features/features.h"
 
 class SkBitmap;
 
 namespace viz {
+
+class ArkwebCopyOutputResultUtils;
 
 // Base class for providing the result of a CopyOutputRequest. Implementations
 // that execute CopyOutputRequests will use a subclass implementation to define
@@ -34,6 +37,7 @@ namespace viz {
 // CopyOutputResult instance.
 class VIZ_COMMON_EXPORT CopyOutputResult {
  public:
+  friend class ArkwebCopyOutputResultUtils;
   enum class Format : uint8_t {
     // A normal bitmap. When the results are returned in system memory, the
     // AsSkBitmap() will return a bitmap in "N32Premul" form. When the results

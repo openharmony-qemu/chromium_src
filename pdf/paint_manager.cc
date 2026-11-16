@@ -667,9 +667,12 @@ void PaintManager::OnFlushComplete() {
 
   // If more paints were enqueued while we were waiting for the flush to
   // complete, execute them now.
-  if (aggregator_.HasPendingUpdate()) {
+  if (aggregator_.HasPendingUpdate())
+#if BUILDFLAG(ARKWEB_PDF)
+    DoPaint(false);
+#else
     DoPaint();
-  }
+#endif
 
   // If there was another flush request while flushing we flush again.
   if (flush_requested_) {

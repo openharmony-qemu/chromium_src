@@ -54,7 +54,11 @@ MEDIA_EXPORT extern const char kCastStreamingForceEnableHardwareVp8[];
 MEDIA_EXPORT extern const char kCastStreamingForceEnableHardwareVp9[];
 MEDIA_EXPORT extern const char kClearKeyCdmPathForTesting[];
 MEDIA_EXPORT extern const char kDisableAcceleratedMjpegDecode[];
+
+#if BUILDFLAG(ARKWEB_WEBRTC)
 MEDIA_EXPORT extern const char kDisableAudioInput[];
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
+
 MEDIA_EXPORT extern const char kDisableAudioOutput[];
 MEDIA_EXPORT extern const char kDisableBackgroundMediaSuspend[];
 MEDIA_EXPORT extern const char kDisableRTCSmoothnessAlgorithm[];

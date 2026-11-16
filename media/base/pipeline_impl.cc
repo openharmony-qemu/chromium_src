@@ -586,6 +586,10 @@ void PipelineImpl::RendererWrapper::Resume(
   renderer_ended_ = false;
   base::TimeDelta start_timestamp =
       std::max(timestamp, demuxer_->GetStartTime());
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  request_surface_cb_ = std::move(request_surface_cb);
+  decoder_changed_cb_ = std::move(decoder_changed_cb);
+#endif // ARKWEB_VIDEO_ASSISTANT
 
   // Queue the asynchronous actions required to start playback.
   SerialRunner::Queue fns;

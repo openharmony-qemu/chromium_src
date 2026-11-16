@@ -91,6 +91,9 @@ component("input") {
     "web_touch_event_traits.cc",
     "web_touch_event_traits.h",
   ]
+  if (arkweb_input_events) {
+    sources += arkweb_input_router_impl_sources
+  }
   public_deps = [ "//ui/base/mojom:ui_base_types" ]
   deps = [
     ":mojom",
@@ -106,6 +109,9 @@ component("input") {
     "//ui/events/blink",
     "//ui/events/gestures/blink",
   ]
+  if (arkweb_input_events) {
+    deps += [ "//ohos_glue:ohos_adapter_glue_source", "//base" ]
+  }
   if (use_aura) {
     sources += [ "native_web_keyboard_event_aura.cc" ]
   }

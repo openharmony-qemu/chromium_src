@@ -1,30 +1,4 @@
 diff a/content/browser/media/session/media_session_impl.cc b/content/browser/media/session/media_session_impl.cc	(rejected hunks)
-@@ -35,10 +35,11 @@
- #include "media/audio/audio_device_description.h"
- #include "media/base/media_content_type.h"
- #include "media/base/media_switches.h"
- #include "media/base/picture_in_picture_events_info.h"
- #include "mojo/public/cpp/bindings/callback_helpers.h"
-+#include "ohos_nweb/src/sysevent/event_reporter.h"
- #include "services/media_session/public/cpp/media_image_manager.h"
- #include "services/media_session/public/mojom/audio_focus.mojom.h"
- #include "third_party/blink/public/common/features.h"
- #include "third_party/blink/public/mojom/favicon/favicon_url.mojom.h"
- #include "third_party/blink/public/strings/grit/blink_strings.h"
-@@ -745,10 +786,13 @@ void MediaSessionImpl::Stop(SuspendType suspend_type) {
-   if (audio_focus_state_ != State::SUSPENDED)
-     OnSuspendInternal(suspend_type, State::SUSPENDED);
- 
-   DCHECK(audio_focus_state_ == State::SUSPENDED);
-   normal_players_.clear();
-+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+  players_mute_state_.clear();
-+#endif
- 
-   AbandonSystemAudioFocusIfNeeded();
-   RebuildAndNotifyMediaPositionChanged();
- }
- 
 @@ -976,21 +1023,33 @@ MediaSessionImpl::MediaSessionImpl(WebContents* web_contents)
        WebContentsUserData<MediaSessionImpl>(*web_contents),
        audio_focus_state_(State::INACTIVE),

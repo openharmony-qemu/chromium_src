@@ -169,7 +169,12 @@ std::string ClientSocketPool::GroupId::ToString() const {
        NetworkAnonymizationKey::IsPartitioningEnabled()
            ? base::StrCat(
                  {" <", network_anonymization_key_.ToDebugString(), ">"})
-           : ""});
+           : ""
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+        ,
+        secure_dns_only_ ? "sdo/" : ""
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  });
 }
 
 ClientSocketPool::~ClientSocketPool() = default;
@@ -200,7 +205,12 @@ ClientSocketPool::ClientSocketPool(
       proxy_chain_(proxy_chain),
       is_for_websockets_(is_for_websockets),
       common_connect_job_params_(common_connect_job_params),
-      connect_job_factory_(std::move(connect_job_factory)) {}
+      connect_job_factory_(std::move(connect_job_factory)) {
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) || \
+    BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  utils = std::make_unique<ArkWebClientSocketPoolExt>(this);
+#endif
+}
 
 void ClientSocketPool::NetLogTcpClientSocketPoolRequestedSocket(
     const NetLogWithSource& net_log,

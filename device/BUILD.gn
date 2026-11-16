@@ -159,6 +159,10 @@ test("device_unittests") {
     "//url",
   ]
 
+  if (arkweb_resource_interception) {
+    deps += ["//content/public/renderer:renderer_sources"]
+  }
+
   data_deps = [
     "bluetooth/strings:bluetooth_test_strings",
     "//services/device/public/cpp/usb:usb_ids_resources_data",

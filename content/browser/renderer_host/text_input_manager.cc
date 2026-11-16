@@ -93,7 +93,11 @@ gfx::Rect TransformAndClampBounds(RenderWidgetHostViewBase* view,
 
 }  // namespace
 
-TextInputManager::TextInputManager() : active_view_(nullptr) {}
+TextInputManager::TextInputManager() : active_view_(nullptr) {
+#if BUILDFLAG(ARKWEB_MENU)
+  imp_utils_ = std::make_unique<TextInputManagerUtils>(this);
+#endif
+}
 
 TextInputManager::~TextInputManager() {
   // If there is an active view, we should unregister it first so that the

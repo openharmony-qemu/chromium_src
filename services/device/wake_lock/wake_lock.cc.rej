@@ -1,21 +1,4 @@
 diff a/services/device/wake_lock/wake_lock.cc b/services/device/wake_lock/wake_lock.cc	(rejected hunks)
-@@ -134,11 +136,15 @@ void WakeLock::UpdateWakeLock() {
- 
- void WakeLock::CreateWakeLock() {
-   DCHECK(!wake_lock_);
- 
-   wake_lock_ = std::make_unique<PowerSaveBlocker>(type_, reason_, *description_,
--                                                  main_task_runner_);
-+                                                  main_task_runner_
-+                                                  #if BUILDFLAG(ARKWEB_SCREEN_LOCK)
-+                                                  , context_id_
-+                                                  #endif //BUILDFLAG(ARKWEB_SCREEN_LOCK)
-+                                                  );
-   observer_->OnWakeLockActivated(type_);
- 
-   if (type_ != mojom::WakeLockType::kPreventDisplaySleep)
-     return;
- 
 @@ -151,10 +157,14 @@ void WakeLock::CreateWakeLock() {
  
    gfx::NativeView native_view = native_view_getter_.Run(context_id_);

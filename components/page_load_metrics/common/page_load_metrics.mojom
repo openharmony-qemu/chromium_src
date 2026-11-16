@@ -16,11 +16,23 @@ import "ui/gfx/geometry/mojom/geometry.mojom";
 
 // TimeDeltas below relative to navigation start.
 struct DocumentTiming {
+  // Time to finish parsing the DOM tree.
+  [EnableIf=arkweb_network_dfx]
+  mojo_base.mojom.TimeDelta? dom_interactive;
+
   // Time immediately before the DOMContentLoaded event is fired.
   mojo_base.mojom.TimeDelta? dom_content_loaded_event_start;
 
+  // Time when the DOMContentLoaded event is finished.
+  [EnableIf=arkweb_network_dfx]
+  mojo_base.mojom.TimeDelta? dom_content_loaded_event_end;
+
   // Time immediately before the load event is fired.
   mojo_base.mojom.TimeDelta? load_event_start;
+
+  // Time when the load event is finished.
+  [EnableIf=arkweb_network_dfx]
+  mojo_base.mojom.TimeDelta? load_event_end;
 };
 
 struct LcpResourceLoadTimings {

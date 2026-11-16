@@ -61,6 +61,7 @@ CopyOutputResult::CopyOutputResult(Format format,
          format_ == Format::I420_PLANES || format == Format::NV12);
   DCHECK(destination_ == Destination::kSystemMemory ||
          destination_ == Destination::kSharedImage);
+  copy_output_result_utils_ = std::make_unique<ArkwebCopyOutputResultUtils>(this);
 }
 
 CopyOutputResult::~CopyOutputResult() = default;

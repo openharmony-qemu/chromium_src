@@ -14,33 +14,3 @@ diff a/services/network/network_service.h b/services/network/network_service.h	(
  class HostResolverManager;
  class HttpAuthHandlerFactory;
  class IPEndPoint;
-@@ -81,10 +85,14 @@ class DnsConfigChangeManager;
- class HttpAuthCacheProxyCopier;
- class NetLogProxySink;
- class NetworkContext;
- class NetworkService;
- class SCTAuditingCache;
-+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) \
-+    || BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK) || BUILDFLAG(ARKWEB_CUSTOM_DNS) || defined(COMPONENT_BUILD) // FIXME
-+class ArkWebNetworkServiceExt;
-+#endif
- 
- class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkService
-     : public mojom::NetworkService {
-  public:
-   static const base::TimeDelta kInitialDohProbeTimeout;
-@@ -377,10 +392,14 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkService
-   }
- 
-   static NetworkService* GetNetworkServiceForTesting();
- 
-  private:
-+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) \
-+    || BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK) || BUILDFLAG(ARKWEB_CUSTOM_DNS) || defined(COMPONENT_BUILD) // FIXME
-+  friend class ArkWebNetworkServiceExt;
-+#endif
-   class DelayedDohProbeActivator;
- 
-   void InitMockNetworkChangeNotifierForTesting();
- 
-   void DestroyNetworkContexts();

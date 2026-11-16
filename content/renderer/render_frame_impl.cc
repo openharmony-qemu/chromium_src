@@ -2861,6 +2861,27 @@ void RenderFrameImpl::CommitNavigation(
       std::move(navigation_client_impl_), request_id,
       was_initiated_in_this_frame);
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  bool has_cached = false;
+  if (blink::WebView* web_view = GetWebView()) {
+    has_cached = web_view->ApplyCachedViewportMetaEnabled();
+  }
+  if (IsMainFrame() && has_cached) {
+    document_state->set_must_reset_scroll_and_scale_state(true);
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  if (IsMainFrame() &&
+      viewport_meta_enabled_ != GetBlinkPreferences().viewport_meta_enabled &&
+      (common_params->navigation_type == blink::mojom::NavigationType::RELOAD ||
+       common_params->navigation_type ==
+           blink::mojom::NavigationType::RELOAD_BYPASSING_CACHE)) {
+    document_state->set_must_reset_scroll_and_scale_state(true);
+  }
+  viewport_meta_enabled_ = GetBlinkPreferences().viewport_meta_enabled;
+#endif
+
   // Check if the navigation being committed originated as a client redirect.
   bool is_client_redirect =
       !!(common_params->transition & ui::PAGE_TRANSITION_CLIENT_REDIRECT);
@@ -3055,6 +3076,11 @@ void RenderFrameImpl::CommitNavigationWithParams(
   TRACE_EVENT("navigation", "RenderFrameImpl::CommitNavigationWithParams",
               perfetto::Flow::FromPointer(this));
   base::ElapsedTimer timer;
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  bool site_adblock_enabled = commit_params->site_adblock_enabled;
+#endif
+
   if (common_params->url.IsAboutSrcdoc()) {
     WebNavigationParams::FillStaticResponse(navigation_params.get(),
                                             "text/html", "UTF-8",
@@ -4222,6 +4248,10 @@ void RenderFrameImpl::DidCommitNavigation(
   for (auto& observer : observers_) {
     observer.DidCreateNewDocument();
   }
+
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  ResetBlankScreenMonitorForNavigation();
+#endif
 
   DVLOG(1) << "Committed provisional load: "
            << TrimURL(GetLoadingUrl().possibly_invalid_spec());
@@ -5470,7 +5500,12 @@ RenderFrameImpl::MakeDidCommitProvisionalLoadParams(
   }
 
   const bool file_scheme_with_universal_access =
+#if BUILDFLAG(ARKWEB_RECOURCE_SCHEME)
+      (params->origin.scheme() == url::kFileScheme ||
+      params->origin.scheme() == url::kResourcesScheme) &&
+#else
       params->origin.scheme() == url::kFileScheme &&
+#endif
       GetBlinkPreferences().allow_universal_access_from_file_urls;
 
   // Standard URLs must match the reported origin, when it is not unique.
@@ -7261,6 +7296,10 @@ WebView* RenderFrameImpl::CreateNewWindow(
   if (GetContentClient()->renderer()->AllowPopup()) {
     params->allow_popup = true;
   }
+
+#if BUILDFLAG(ARKWEB_MULTI_WINDOW)
+  GetNewWindowWebView(request.Url(), policy, params->allow_popup, features);
+#endif
 
   params->window_container_type = WindowFeaturesToContainerType(features);
 

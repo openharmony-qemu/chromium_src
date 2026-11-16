@@ -38,38 +38,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  void RenderFrameImpl::GetInterface(
      const std::string& interface_name,
      mojo::ScopedMessagePipeHandle interface_pipe) {
-@@ -2671,10 +2737,31 @@ void RenderFrameImpl::CommitNavigation(
-   std::unique_ptr<DocumentState> document_state = BuildDocumentStateFromParams(
-       *common_params, *commit_params, std::move(commit_callback),
-       std::move(navigation_client_impl_), request_id,
-       was_initiated_in_this_frame);
- 
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
-+  bool has_cached = false;
-+  if (blink::WebView* web_view = GetWebView()) {
-+    has_cached = web_view->ApplyCachedViewportMetaEnabled();
-+  }
-+  if (IsMainFrame() && has_cached) {
-+    document_state->set_must_reset_scroll_and_scale_state(true);
-+  }
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_USERAGENT)
-+  if (IsMainFrame() &&
-+      viewport_meta_enabled_ != GetBlinkPreferences().viewport_meta_enabled &&
-+      (common_params->navigation_type == blink::mojom::NavigationType::RELOAD ||
-+       common_params->navigation_type ==
-+           blink::mojom::NavigationType::RELOAD_BYPASSING_CACHE)) {
-+    document_state->set_must_reset_scroll_and_scale_state(true);
-+  }
-+  viewport_meta_enabled_ = GetBlinkPreferences().viewport_meta_enabled;
-+#endif
-+
-   // Check if the navigation being committed originated as a client redirect.
-   bool is_client_redirect =
-       !!(common_params->transition & ui::PAGE_TRANSITION_CLIENT_REDIRECT);
-   auto navigation_params = std::make_unique<WebNavigationParams>(
-       document_token, devtools_navigation_token, base_auction_nonce);
 @@ -2689,10 +2776,20 @@ void RenderFrameImpl::CommitNavigation(
        std::move(commit_params->view_transition_state);
    navigation_params->navigation_timings
@@ -91,22 +59,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
    }
  
    if (IsForInitialWebUI() && base::FeatureList::IsEnabled(
-@@ -2858,10 +2955,15 @@ void RenderFrameImpl::CommitNavigationWithParams(
-   TRACE_EVENT_WITH_FLOW0("navigation",
-                          "RenderFrameImpl::CommitNavigationWithParams",
-                          TRACE_ID_LOCAL(this),
-                          TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-   base::ElapsedTimer timer;
-+
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  bool site_adblock_enabled = commit_params->site_adblock_enabled;
-+#endif
-+
-   if (common_params->url.IsAboutSrcdoc()) {
-     WebNavigationParams::FillStaticResponse(navigation_params.get(),
-                                             "text/html", "UTF-8",
-                                             commit_params->srcdoc_value);
-   }
 @@ -3254,15 +3383,17 @@ void RenderFrameImpl::CommitSameDocumentNavigation(
          &item_for_history_navigation, &load_type);
    }
@@ -126,21 +78,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  #endif
  
      GURL url;
-@@ -3889,10 +4079,14 @@ void RenderFrameImpl::DidCommitNavigation(
-     observer.ReadyToCommitNavigation(document_loader);
- 
-   for (auto& observer : observers_)
-     observer.DidCreateNewDocument();
- 
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
-+  ResetBlankScreenMonitorForNavigation();
-+#endif
-+
-   DVLOG(1) << "Committed provisional load: "
-            << TrimURL(GetLoadingUrl().possibly_invalid_spec());
-   TRACE_EVENT2("navigation,rail", "RenderFrameImpl::didCommitProvisionalLoad",
-                "frame_token", frame_token_, "url",
-                GetLoadingUrl().possibly_invalid_spec());
 @@ -4017,10 +4211,13 @@ void RenderFrameImpl::DidCommitDocumentReplacementNavigation(
      observer.DidStartNavigation(document_loader->GetUrl(), std::nullopt);
    for (auto& observer : observers_)
@@ -261,35 +198,3 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  
    // "Standard" commits from Blink create new NavigationEntries. We also treat
    // main frame "inert" commits as creating new NavigationEntries if they
-@@ -5050,11 +5296,16 @@ RenderFrameImpl::MakeDidCommitProvisionalLoadParams(
-     params->history_list_was_cleared = false;
-   }
- 
-   bool requires_universal_access = false;
-   const bool file_scheme_with_universal_access =
-+#if BUILDFLAG(ARKWEB_RECOURCE_SCHEME)
-+      (params->origin.scheme() == url::kFileScheme ||
-+      params->origin.scheme() == url::kResourcesScheme) &&
-+#else
-       params->origin.scheme() == url::kFileScheme &&
-+#endif
-       GetBlinkPreferences().allow_universal_access_from_file_urls;
- 
-   // Standard URLs must match the reported origin, when it is not unique.
-   // This check is very similar to RenderFrameHostImpl::CanCommitOrigin, but
-   // adapted to the renderer process side.
-@@ -6708,10 +6998,14 @@ WebView* RenderFrameImpl::CreateNewWindow(
-   // handled through the following |if| is an exception.
-   params->allow_popup = false;
-   if (GetContentClient()->renderer()->AllowPopup())
-     params->allow_popup = true;
- 
-+#if BUILDFLAG(ARKWEB_MULTI_WINDOW)
-+  GetNewWindowWebView(request.Url(), policy, params->allow_popup, features);
-+#endif
-+
-   params->window_container_type = WindowFeaturesToContainerType(features);
- 
-   params->session_storage_namespace_id = session_storage_namespace_id;
-   if (!features.noopener) {
-     params->clone_from_session_storage_namespace_id =

@@ -5665,12 +5665,14 @@
     {
       name: "ScriptedSpeechRecognition",
       public: true,
+      depends_on: ["NonAdvancedSecurityMode"],
       status: "stable",
       base_feature: "none",
     },
     {
       name: "ScriptedSpeechSynthesis",
       public: true,
+      depends_on: ["NonAdvancedSecurityMode"],
       status: "stable",
       base_feature: "none",
     },

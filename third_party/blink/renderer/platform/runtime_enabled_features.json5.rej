@@ -126,25 +126,6 @@ diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/thir
        status: "stable",
      },
      // If enabled, both Accept-Language HTTP header and JavaScript getter will
-@@ -4458,16 +4485,18 @@
-     // WebSpeech API with both speech recognition and synthesis functionality
-     // is not fully enabled on all platforms.
-     {
-       name: "ScriptedSpeechRecognition",
-       public: true,
-+      depends_on: ["NonAdvancedSecurityMode"],
-       status: "stable",
-       base_feature: "none",
-     },
-     {
-       name: "ScriptedSpeechSynthesis",
-       public: true,
-+      depends_on: ["NonAdvancedSecurityMode"],
-       status: "stable",
-       base_feature: "none",
-     },
-     {
-       // crbug.com/378692756
 @@ -4677,10 +4706,15 @@
        name: "SendBeaconThrowForBlobWithNonSimpleType",
        public: true,

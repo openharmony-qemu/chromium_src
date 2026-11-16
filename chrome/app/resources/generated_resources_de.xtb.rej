@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/generated_resources_de.xtb	(rejected hunks)
-@@ -102,10 +102,11 @@
- <translation id="1061130374843955397">Willkommen bei deinem <ph name="DEVICE_TYPE" /></translation>
- <translation id="1061373870045429865">QR-Code für diesen Link erstellen</translation>
- <translation id="1061904396131502319">Bald ist es Zeit für eine Pause</translation>
- <translation id="10619348099955377">Anzeigename kopieren</translation>
- <translation id="1062407476771304334">Ersetzen</translation>
-+<translation id="106417762508322279">Optional permissions</translation>
- <translation id="1064236804542808595">Verknüpfungen zur Organisation wiederherstellen</translation>
- <translation id="1065369186007547872">Chrome geht davon aus, dass du von dieser Website keine Benachrichtigungen erhalten möchtest. Entsprechende Anfragen werden daher nicht angezeigt, um Unterbrechungen zu reduzieren.</translation>
- <translation id="1066964438793906105">Auf Malware prüfen</translation>
- <translation id="1067661089446014701">Für zusätzliche Sicherheit kannst du Passwörter auf deinem Gerät verschlüsseln lassen, bevor sie in deinem Google-Konto gespeichert werden.</translation>
- <translation id="1067922213147265141">Weitere Google-Dienste</translation>
 @@ -261,10 +262,11 @@ Du kannst deine Passwörter jederzeit im <ph name="GOOGLE_PASSWORD_MANAGER" /> p
  <translation id="1168704243733734901">Aktuelles KI-Design <ph name="INDEX" /> von <ph name="SUBJECT" /> im Stil „<ph name="STYLE" />“ und mit der Stimmung „<ph name="MOOD" />“.</translation>
  <translation id="1168799042879144934">Google Fragen zur vorherigen Seite stellen</translation>

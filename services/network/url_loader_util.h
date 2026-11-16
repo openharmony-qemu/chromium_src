@@ -148,7 +148,14 @@ mojom::URLResponseHeadPtr BuildResponseHead(
     bool include_load_timing_internal_info_with_response,
     base::TimeTicks response_start,
     const raw_ptr<mojom::DevToolsObserver> devtools_observer,
-    const std::string& devtools_request_id);
+    const std::string& devtools_request_id
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD) || BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
+    , URLLoaderUtils* url_loader_utils
+#endif
+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
+    , int32_t request_id
+#endif
+    );
 
 // Returns true if the site for cookies should be ignored to allow cookies to
 // be sent. This applies the origin access and same-site checks to every URL in

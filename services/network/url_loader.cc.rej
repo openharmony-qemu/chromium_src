@@ -1,21 +1,4 @@
 diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected hunks)
-@@ -12,10 +12,16 @@
- #include <string>
- #include <string_view>
- #include <utility>
- #include <vector>
- 
-+#include "arkweb/chromium_ext/services/network/url_loader_utils.h"
-+#include "arkweb/chromium_ext/services/network/url_loader_ext.h"
-+
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
- #include "base/command_line.h"
- #include "base/containers/enum_set.h"
- #include "base/containers/fixed_flat_set.h"
- #include "base/feature_list.h"
- #include "base/files/file.h"
 @@ -101,10 +107,11 @@
  #include "services/network/public/cpp/header_util.h"
  #include "services/network/public/cpp/ip_address_space_util.h"

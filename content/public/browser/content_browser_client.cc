@@ -101,6 +101,7 @@
 #include "ui/shell_dialogs/select_file_policy.h"
 #include "url/gurl.h"
 #include "url/origin.h"
+#include "arkweb/build/features/features.h"
 
 #if BUILDFLAG(IS_ANDROID)
 #include "content/browser/renderer_host/navigation_transitions/navigation_transition_config.h"
@@ -108,6 +109,10 @@
 #else
 #include "content/public/browser/authenticator_request_client_delegate.h"
 #include "third_party/blink/public/mojom/installedapp/related_application.mojom.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_PERFORMANCE_INC_FREQ)
+#include "base/system/sys_info.h"
 #endif
 
 namespace content {
@@ -2041,6 +2046,12 @@ void ContentBrowserClient::QueryInstalledWebAppsByManifestId(
 bool ContentBrowserClient::AllowNonActivatedCrossOriginPaintHolding() {
   return false;
 }
+
+#if BUILDFLAG(ARKWEB_USERAGENT)
+std::string ContentBrowserClient::GetUAStringForHost(const std::string& host) {
+  return GetUserAgent();
+}
+#endif
 
 std::optional<network::CrossOriginEmbedderPolicy>
 ContentBrowserClient::MaybeOverrideLocalURLCrossOriginEmbedderPolicy(

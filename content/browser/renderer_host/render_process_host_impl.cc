@@ -18,6 +18,7 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/chromium_ext/content/browser/renderer_host/arkweb_render_process_host_impl_utils.h"
 #include "base/atomicops.h"
 #include "base/base_switches.h"
 #include "base/byte_size.h"
@@ -1942,12 +1943,19 @@ RenderProcessHostImpl::~RenderProcessHostImpl() {
       "BrowserRenderProcessHost.MaxOutermostMainFrames",
       max_outermost_main_frames_);
 
+#if BUILDFLAG(IS_ARKWEB) || BUILDFLAG(ARKWEB_DFX_TRACING)
+  TRACE_EVENT_END("shutdown", tracing_track_,
+                  "kRenderProcessHost", "RenderProcessHostImpl");
+  TRACE_EVENT_END("shutdown", tracing_track_,
+                  "kRenderProcessHost", "RenderProcessHostImpl");
+#else
   // "Cleanup in progress"
   TRACE_EVENT_END("shutdown", tracing_track_,
                   ChromeTrackEvent::kRenderProcessHost, *this);
   // "Browser.RenderProcessHostImpl"
   TRACE_EVENT_END("shutdown", tracing_track_,
                   ChromeTrackEvent::kRenderProcessHost, *this);
+#endif
 
   ClearAllUserData();
 }

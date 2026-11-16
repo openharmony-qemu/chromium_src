@@ -4349,4 +4349,10 @@ void NetworkContext::OnLogicalFilterRemoved(
   UpdatePersistenceQueueOrSave(filter, &pending_removals_);
 }
 
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+bool NetworkContext::IsDestructing() const {
+  return is_destructing_;
+}
+#endif // BUILDFLAG(ARKWEB_LOGGER_REPORT)
+
 }  // namespace network

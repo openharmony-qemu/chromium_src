@@ -620,7 +620,11 @@ LayerTreeHostImpl::LayerTreeHostImpl(
           base::BindRepeating(&LayerTreeHostImpl::ResetHasInputForFrameInterval,
                               base::Unretained(this)),
           kHasInputResetDelay),
-      contains_srgb_cache_(kContainsSrgbCacheSize) {
+      contains_srgb_cache_(kContainsSrgbCacheSize)
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+      , frame_rate_estimator_(GetTaskRunner())
+#endif
+       {
   if (!settings_.trees_in_viz_in_viz_process) {
     image_animation_controller_ = std::make_unique<ImageAnimationController>(
         GetTaskRunner(), this, settings_.enable_image_animation_resync);
@@ -3265,8 +3269,18 @@ viz::CompositorFrame LayerTreeHostImpl::GenerateCompositorFrame(
     for (auto& latency : metadata.latency_info) {
       latency.AddLatencyNumberWithTimestamp(
           ui::INPUT_EVENT_LATENCY_RENDERER_SWAP_COMPONENT, draw_time);
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
+                        std::to_string(latency.trace_id()), "step", "INPUT_EVENT_LATENCY_RENDERER_SWAP_COMPONENT");
+#endif
     }
+    }
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  for (auto& latency : metadata.latency_info) {
+      OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
+                        std::to_string(latency.trace_id()), "step", "STEP_SWAP_BUFFERS");
   }
+#endif
 
   auto populate_resources =
       [&](viz::CompositorFrame& comp_frame,

@@ -1,16 +1,4 @@
 diff a/content/public/browser/content_browser_client.h b/content/public/browser/content_browser_client.h	(rejected hunks)
-@@ -14,10 +14,11 @@
- #include <string>
- #include <string_view>
- #include <variant>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/containers/flat_map.h"
- #include "base/containers/flat_set.h"
- #include "base/functional/callback_forward.h"
- #include "base/memory/scoped_refptr.h"
- #include "base/supports_user_data.h"
 @@ -445,10 +456,15 @@ class CONTENT_EXPORT ContentBrowserClient {
    // The default implementation checks whether the transition was initiated via
    // the address bar (rather than whether it was typed) to permit the pasting of
@@ -40,22 +28,6 @@ diff a/content/public/browser/content_browser_client.h b/content/public/browser/
    //   true  - The check was successfully performed without throwing a
    //           Java exception. |*ignore_navigation| is set to the
    //           result of the check in this case.
-@@ -3100,10 +3151,15 @@ class CONTENT_EXPORT ContentBrowserClient {
-   // Checks if `origin` should always receive a first-party StorageKey
-   // in RenderFrameHostImpl. Currently in Chrome, this is true for all
-   // extension origins.
-   virtual bool ShouldUseFirstPartyStorageKey(const url::Origin& origin);
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  virtual void UpdateAdBlockEnabledForSite(RenderFrameHost* rfh,
-+                                           const GURL& gurl) {}
-+#endif
-+
-   // Checks if the BeforeUnload Dialog event should be skipped.
-   virtual bool ShouldSkipBeforeUnloadDialog(content::RenderFrameHost* rfh);
- 
-   // Allows the embedder to return a delegate for the responsiveness calculator.
-   // The default implementation returns nullptr.
 @@ -3298,10 +3354,22 @@ class CONTENT_EXPORT ContentBrowserClient {
    // swap, which used to fire those events at that timing.
    virtual bool ShouldDispatchPagehideDuringCommit(

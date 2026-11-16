@@ -22,6 +22,10 @@
 #include <ranges>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+#include "arkweb/chromium_ext/third_party/crashpad/crashpad/util/linux/crashpad_dfx.h"
+#endif
 #include "base/command_line.h"
 #include "base/containers/circular_deque.h"
 #include "base/debug/dump_without_crashing.h"

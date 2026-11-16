@@ -16,6 +16,7 @@
 #include <variant>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/byte_size.h"
 #include "base/containers/flat_map.h"
 #include "base/containers/flat_set.h"
@@ -3139,6 +3140,11 @@ class CONTENT_EXPORT ContentBrowserClient {
   // invoked on page-activating navigations (BFCache, prerender).
   virtual std::optional<network::ParsedPermissionsPolicy>
   GetContainerPolicyOverrideForCommit(NavigationHandle& navigation_handle);
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  virtual void UpdateAdBlockEnabledForSite(RenderFrameHost* rfh,
+                                           const GURL& gurl) {}
+#endif
 
   // Checks if the BeforeUnload Dialog event should be skipped.
   virtual bool ShouldSkipBeforeUnloadDialog(content::RenderFrameHost* rfh);

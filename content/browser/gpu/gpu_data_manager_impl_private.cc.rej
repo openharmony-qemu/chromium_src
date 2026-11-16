@@ -1,19 +1,4 @@
 diff a/content/browser/gpu/gpu_data_manager_impl_private.cc b/content/browser/gpu/gpu_data_manager_impl_private.cc	(rejected hunks)
-@@ -19,10 +19,14 @@
- #include <array>
- #include <iterator>
- #include <memory>
- #include <utility>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
-+#include "arkweb/chromium_ext/third_party/crashpad/crashpad/util/linux/crashpad_dfx.h"
-+#endif
- #include "base/command_line.h"
- #include "base/debug/dump_without_crashing.h"
- #include "base/feature_list.h"
- #include "base/files/file_path.h"
- #include "base/files/file_util.h"
 @@ -497,26 +508,42 @@ void GpuDataManagerImplPrivate::StartUmaTimer() {
    compositing_mode_timer_.Start(
        FROM_HERE, kTimerInterval, this,

@@ -52,23 +52,3 @@ diff a/content/renderer/render_thread_impl.cc b/content/renderer/render_thread_i
  #endif
  }
  
-@@ -1759,9 +1826,18 @@ void RenderThreadImpl::OnMemoryPressureFromBrowserReceived(
-   if (!blink_platform_impl_) {
-     return;
-   }
-   blink::RequestUserLevelMemoryPressureSignal();
- }
--
- #endif
- 
-+#if BUILDFLAG(ARKWEB_READER_MODE)
-+void RenderThreadImpl::UpdateReaderModeConfig(
-+    blink::mojom::ReaderModeConfigPtr config) {
-+  reader_mode_config_ = std::move(config);
-+}
-+
-+const blink::mojom::ReaderModeConfig* RenderThreadImpl::GetReaderModeConfig() {
-+  return reader_mode_config_.get();
-+}
-+#endif  // ARKWEB_READER_MODE
- }  // namespace content

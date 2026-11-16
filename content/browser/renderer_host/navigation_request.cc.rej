@@ -1,16 +1,4 @@
 diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/renderer_host/navigation_request.cc	(rejected hunks)
-@@ -9,10 +9,11 @@
- #include <string>
- #include <string_view>
- #include <utility>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
- #include "base/auto_reset.h"
- #include "base/check_is_test.h"
- #include "base/command_line.h"
- #include "base/containers/contains.h"
- #include "base/containers/span.h"
 @@ -374,11 +382,12 @@ void AddAdditionalRequestHeaders(
      BrowserContext* browser_context,
      const std::string& method,

@@ -14,6 +14,12 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/chromium_ext/services/network/url_loader_utils.h"
+#include "arkweb/chromium_ext/services/network/url_loader_ext.h"
+
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 #include "base/byte_size.h"
 #include "base/command_line.h"
 #include "base/containers/fixed_flat_set.h"

@@ -20,6 +20,9 @@
 #include "net/dns/opt_record_rdata.h"
 #include "net/dns/public/resolution_details.h"
 #include "net/dns/public/secure_dns_mode.h"
+#if BUILDFLAG(ENABLE_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
 
 namespace net {
 

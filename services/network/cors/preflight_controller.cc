@@ -46,6 +46,10 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+#include "arkweb/chromium_ext/services/network/cors/preflight_controller_for_include.cc"
+#endif  // BUILDFLAG(ARKWEB_NETWORK_BASE))
+
 namespace network::cors {
 
 namespace {

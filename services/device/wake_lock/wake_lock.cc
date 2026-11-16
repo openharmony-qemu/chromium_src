@@ -171,7 +171,11 @@ void WakeLock::SwapWakeLock() {
   // PowerSaveBlocker is unblocked while the new PowerSaveBlocker is not
   // created.
   auto new_wake_lock = std::make_unique<PowerSaveBlocker>(
-      type_, reason_, *description_, main_task_runner_);
+      type_, reason_, *description_, main_task_runner_
+      #if BUILDFLAG(ARKWEB_SCREEN_LOCK)
+      , context_id_
+      #endif //BUILDFLAG(ARKWEB_SCREEN_LOCK)
+      );
   wake_lock_.swap(new_wake_lock);
 
 #if BUILDFLAG(IS_ANDROID)

@@ -1,16 +1,4 @@
 diff a/media/base/decoder.h b/media/base/decoder.h	(rejected hunks)
-@@ -8,10 +8,11 @@
- #include <ostream>
- #include <string>
- 
- #include "media/base/media_export.h"
- #include "media/base/status.h"
-+#include "arkweb/build/features/features.h"
- 
- namespace media {
- 
- // List of known AudioDecoder implementations; recorded to UKM, always add new
- // values to the end and do not reorder or delete values from this list.
 @@ -26,12 +27,17 @@ enum class AudioDecoderType : int {
    kAudioToolbox = 7,     // AudioToolbox (macOS)
    kMediaFoundation = 8,  // MediaFoundationAudioDecoder

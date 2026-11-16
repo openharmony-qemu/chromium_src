@@ -9,6 +9,7 @@
 
 #include "build/build_config.h"
 #include "media/base/media_export.h"
+#include "arkweb/build/features/features.h"
 #include "media/media_buildflags.h"
 
 namespace media {
@@ -58,7 +59,9 @@ struct MEDIA_EXPORT AudioProcessingSettings {
     }
 #endif
 #endif
-
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  return true;
+#endif
     return noise_suppression;
   }
 

@@ -20,6 +20,12 @@
 #include "media/gfx/video_overlay_factory.h"
 #include "media/mojo/clients/mojo_demuxer_stream_impl.h"
 #include "media/mojo/common/media_type_converters.h"
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+#include "base/task/bind_post_task.h"
+#endif // ARKWEB_VIDEO_ASSISTANT
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/media/mojo/clients/mojo_renderer_for_include.cc"
+#endif
 
 namespace media {
 

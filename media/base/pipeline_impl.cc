@@ -397,6 +397,10 @@ void PipelineImpl::RendererWrapper::Start(
     StartType start_type,
     Demuxer* demuxer,
     std::unique_ptr<Renderer> default_renderer,
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+    RequestSurfaceCB request_surface_cb,
+    VideoDecoderChangedCB decoder_changed_cb,
+#endif // ARKWEB_VIDEO_ASSISTANT
     base::WeakPtr<PipelineImpl> weak_pipeline) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(shared_state_.media_sequence_checker);
   DCHECK(state_ == State::kCreated || state_ == State::kStopped)

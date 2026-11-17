@@ -4585,6 +4585,10 @@ NavigationControllerImpl::NavigateWithoutEntry(
   // will be updated when the BeforeUnload ack is received.
   const auto navigation_start_time = base::TimeTicks::Now();
 
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+               "navigationStart", navigation_start_time);
+#endif
   auto request = CreateNavigationRequestFromLoadParams(
       node, params, override_user_agent, should_replace_current_entry,
       network::mojom::SourceLocation::New(), reload_type, pending_entry_,

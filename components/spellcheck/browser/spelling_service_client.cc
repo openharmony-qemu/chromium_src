@@ -42,7 +42,11 @@ namespace {
 
 // The REST endpoint for requesting spell checking and sending user feedback.
 const char kSpellingServiceRestURL[] =
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    "https://xxx%dxxx%s";
+#else
     "https://%s.googleapis.com/spelling/v%d/spelling/check?key=%s";
+#endif
 
 // The spellcheck suggestions object key in the JSON response from the spelling
 // service.

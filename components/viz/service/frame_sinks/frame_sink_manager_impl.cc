@@ -414,7 +414,13 @@ void FrameSinkManagerImpl::CreateCompositorFrameSink(
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   TRACE_EVENT("viz", "FrameSinkManagerImpl::CreateCompositorFrameSink",
               "frame_sink_id", frame_sink_id);
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  LOG(INFO) << "CreateCompositorFrameSink, frame_sink_id info: " << frame_sink_id.ToString();
+#endif
   if (sink_map_.contains(frame_sink_id)) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    LOG(ERROR) << "ReportBadMessage Duplicate FrameSinkId";
+#endif
     std::visit(
         [](auto& receiver) {
           receiver.ReportBadMessage("Duplicate FrameSinkId");

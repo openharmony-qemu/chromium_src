@@ -649,9 +649,14 @@ class FileURLLoader : public network::mojom::URLLoader {
       observer->OnStart();
     }
 
+#if BUILDFLAG(ARKWEB_RECOURCE_SCHEME) || BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    std::unique_ptr<mojo::FileDataSource> file_data_source =
+        FileURLLoaderUtils::FileDataSourceExt(path);
+#else
     auto file_data_source = std::make_unique<mojo::FileDataSource>(
         base::File(path, base::File::FLAG_OPEN | base::File::FLAG_READ |
                              base::File::FLAG_WIN_SHARE_DELETE));
+#endif
 
     std::vector<char> initial_read_buffer(net::kMaxBytesToSniff);
     auto read_result =

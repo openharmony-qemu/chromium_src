@@ -32,27 +32,3 @@ diff a/components/viz/service/frame_sinks/compositor_frame_sink_support.cc b/com
  
    base::TimeTicks now_time = base::TimeTicks::Now();
    pending_received_frame_times_.emplace(
-@@ -992,15 +1129,23 @@ SubmitResult CompositorFrameSinkSupport::MaybeSubmitCompositorFrame(
-     case Surface::QueueFrameResult::ACCEPTED_ACTIVE:
-       // Nothing to do here.
-       break;
-   }
- 
-+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
-+  supportUtils->maximizeResizeCompositorFrame(current_surface, frame_size);
-+#endif
-+
-   if (begin_frame_source_) {
-     begin_frame_source_->DidFinishFrame(this);
-     frame_sink_manager_->DidFinishFrame(frame_sink_id_, last_begin_frame_args_);
-   }
- 
-+#if BUILDFLAG(ARKWEB_VIDEO_LTPO)
-+  supportUtils->videoLtpoMaybeSubmitCompositorFrame();
-+#endif
-+
-   return SubmitResult::ACCEPTED;
- }
- 
- void CompositorFrameSinkSupport::NotifyNewLocalSurfaceIdExpectedWhilePaused() {
-   if (!last_activated_surface_id_.is_valid()) {

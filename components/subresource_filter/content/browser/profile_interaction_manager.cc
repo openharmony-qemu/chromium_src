@@ -50,8 +50,15 @@ void ProfileInteractionManager::OnReloadRequested() {
   CHECK(page_);
   CHECK(page_->IsPrimary());
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  if (profile_context_ && page_) {
+    profile_context_->settings_manager()->AllowlistSite(
+        page_->GetMainDocument().GetLastCommittedURL());
+  }
+#else
   profile_context_->settings_manager()->AllowlistSite(
       page_->GetMainDocument().GetLastCommittedURL());
+#endif
 
   // Since the reload comes from the primary page, the use of WebContents here
   // is correct.

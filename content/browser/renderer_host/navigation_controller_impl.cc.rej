@@ -1,19 +1,4 @@
 diff a/content/browser/renderer_host/navigation_controller_impl.cc b/content/browser/renderer_host/navigation_controller_impl.cc	(rejected hunks)
-@@ -4059,10 +4257,14 @@ base::WeakPtr<NavigationHandle> NavigationControllerImpl::NavigateWithoutEntry(
-   // "Open link in new tab"). If the navigation must wait on the current
-   // RenderFrameHost to execute its BeforeUnload event, the navigation start
-   // will be updated when the BeforeUnload ack is received.
-   const auto navigation_start_time = base::TimeTicks::Now();
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
-+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
-+               "navigationStart", navigation_start_time);
-+#endif
-   std::unique_ptr<NavigationRequest> request =
-       CreateNavigationRequestFromLoadParams(
-           node, params, override_user_agent, should_replace_current_entry,
-           params.has_user_gesture, network::mojom::SourceLocation::New(),
-           reload_type, pending_entry_, pending_entry_->GetFrameEntry(node),
 @@ -4440,16 +4674,22 @@ NavigationControllerImpl::CreateNavigationRequestFromLoadParams(
            net::StorageAccessApiStatus::kNone,
            /*browsing_context_group_info=*/std::nullopt,

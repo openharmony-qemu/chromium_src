@@ -50,21 +50,3 @@ diff a/components/viz/service/frame_sinks/frame_sink_manager_impl.cc b/component
            receiver.ReportBadMessage("Duplicate FrameSinkBundle ID");
          },
          frame_sink_manager_receiver_);
-@@ -298,11 +318,17 @@ void FrameSinkManagerImpl::CreateCompositorFrameSink(
-     mojo::PendingRemote<mojom::CompositorFrameSinkClient> client,
-     input::mojom::RenderInputRouterConfigPtr render_input_router_config) {
-   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-   TRACE_EVENT("viz", "FrameSinkManagerImpl::CreateCompositorFrameSink",
-               "frame_sink_id", frame_sink_id);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  LOG(INFO) << "CreateCompositorFrameSink, frame_sink_id info: " << frame_sink_id.ToString();
-+#endif
-   if (base::Contains(sink_map_, frame_sink_id)) {
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    LOG(ERROR) << "ReportBadMessage Duplicate FrameSinkId";
-+#endif
-     std::visit(
-         [](auto& receiver) {
-           receiver.ReportBadMessage("Duplicate FrameSinkId");
-         },
-         frame_sink_manager_receiver_);

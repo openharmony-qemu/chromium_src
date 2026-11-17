@@ -85,16 +85,3 @@ diff a/content/child/runtime_features.cc b/content/child/runtime_features.cc	(re
  #if BUILDFLAG(IS_ANDROID)
    WebRuntimeFeatures::EnableMediaControlsExpandGesture(
        base::FeatureList::IsEnabled(media::kMediaControlsExpandGesture));
-@@ -384,10 +413,12 @@ void SetRuntimeFeaturesFromChromiumFeatures() {
-           {"ReduceAcceptLanguage",
-            raw_ref(network::features::kReduceAcceptLanguage)},
-           {"RelatedWebsitePartitionAPI",
-            raw_ref(net::features::kRelatedWebsitePartitionAPI)},
-           {"SerialPortConnected", raw_ref(features::kSerialPortConnected)},
-+          {"WebSerialWorldIsolatedCache",
-+           raw_ref(features::kWebSerialWorldIsolatedCache)},
- #if BUILDFLAG(IS_MAC)
-           {"SystemDefaultAccentColors",
-            raw_ref(features::kUseSystemDefaultAccentColors)},
- #endif
-           {"TopicsAPI", raw_ref(features::kPrivacySandboxAdsAPIsOverride),

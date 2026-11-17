@@ -35,18 +35,6 @@ diff a/content/test/BUILD.gn b/content/test/BUILD.gn	(rejected hunks)
      "../browser/webid/test/mock_identity_request_dialog_controller.cc",
      "../browser/webid/test/mock_identity_request_dialog_controller.h",
      "../browser/webid/test/mock_modal_dialog_view_delegate.cc",
-@@ -2029,10 +2045,11 @@ test("content_browsertests") {
-     "//storage/browser:test_support",
-     "//testing/gmock",
-     "//testing/gtest",
-     "//third_party/angle:includes",
-     "//third_party/blink/public:blink",
-+    "//third_party/inspector_protocol:crdtp",
-     "//third_party/leveldatabase",
-     "//third_party/re2",
-     "//third_party/zlib",
-     "//third_party/zlib/google:compression_utils",
-     "//ui/accessibility:ax_base",
 @@ -2548,11 +2565,11 @@ test("content_unittests") {
      "../browser/aggregation_service/public_key_parsing_utils_unittest.cc",
      "../browser/aggregation_service/report_scheduler_timer_unittest.cc",

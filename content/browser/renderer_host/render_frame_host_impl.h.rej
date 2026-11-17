@@ -1,17 +1,4 @@
 diff a/content/browser/renderer_host/render_frame_host_impl.h b/content/browser/renderer_host/render_frame_host_impl.h	(rejected hunks)
-@@ -3465,10 +3639,12 @@ class CONTENT_EXPORT RenderFrameHostImpl
-                            AttemptDuplicateRenderViewHost);
-   FRIEND_TEST_ALL_PREFIXES(SecurityExploitBrowserTest,
-                            AttemptDuplicateRenderWidgetHost);
-   FRIEND_TEST_ALL_PREFIXES(SecurityExploitBrowserTest,
-                            BindToWebUIFromWebViaMojo);
-+  FRIEND_TEST_ALL_PREFIXES(SecurityExploitBrowserTest,
-+                           WindowOpenDisallowedFromSandboxedFrame);
-   FRIEND_TEST_ALL_PREFIXES(SecurityExploitBrowserTest,
-                            CreateNewWindowWithInaccessibleFile);
-   FRIEND_TEST_ALL_PREFIXES(SitePerProcessBrowserTest,
-                            RenderViewHostIsNotReusedAfterDelayedUnloadACK);
-   FRIEND_TEST_ALL_PREFIXES(SitePerProcessBrowserTest,
 @@ -5585,10 +5781,12 @@ class CONTENT_EXPORT RenderFrameHostImpl
  
    PrerenderStateChangedCallback prerender_state_callback_;

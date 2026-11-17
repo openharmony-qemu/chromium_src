@@ -11,57 +11,6 @@ diff a/base/BUILD.gn b/base/BUILD.gn	(rejected hunks)
      "debug/alias.cc",
      "debug/alias.h",
      "debug/asan_invalid_access.cc",
-@@ -1073,18 +1118,32 @@ component("base") {
-     "//build:ios_buildflags",
-     "//build/config/compiler:compiler_buildflags",
-     "//third_party/modp_b64",
-   ]
- 
-+  if (is_arkweb_ext && report_sys_event) {
-+    defines += [ "REPORT_SYS_EVENT" ]
-+  }
-+
-+  if (defined(is_arkweb) && is_arkweb) {
-+    deps += [
-+      "//base:base_static",
-+    ]
-+  }
-+
-   # Used by metrics/crc32
-   deps += [ "//third_party/zlib" ]
- 
-   deps += [
-     ":rust_logger",
-     "//third_party/rust/serde_json_lenient/v0_2/wrapper",
-   ]
- 
-+  if (enable_arkweb) {
-+    deps += [ "//arkweb//build/features", "//third_party:huawei_securec" ]
-+  }
-+
-   # `raw_ptr` cannot be made a component due to CRT symbol issues.
-   # Its gateway to being a component is through `//base`, so we have
-   # to provide the appropriate `#define` here.
-   defines += [ "IS_RAW_PTR_IMPL" ]
- 
-@@ -2945,10 +3093,17 @@ component("i18n") {
-   }
- 
-   if (is_mac) {
-     frameworks = [ "CoreFoundation.framework" ]
-   }
-+
-+  if (is_arkweb) {
-+    sources += arkweb_base_i18n_sources
-+    deps += [
-+      "//ohos_glue:ohos_adapter_glue_source",
-+    ]
-+  }
- }
- 
- executable("containers_memory_benchmark") {
-   sources = [ "containers/containers_memory_benchmark.cc" ]
-   deps = [ ":base" ]
 @@ -3426,10 +3581,11 @@ test("base_unittests") {
      "containers/to_value_list_unittest.cc",
      "containers/to_vector_unittest.cc",

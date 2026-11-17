@@ -22,6 +22,10 @@
 [
     Exposed=Window
 ] interface Navigator {
+
+    // #if BUILDFLAG(ARKWEB_NETWORK_BASE)
+    readonly attribute DOMString appPackageName;
+    // #endif // BUILDFLAG(ARKWEB_NETWORK_BASE)    
 };
 
 Navigator includes NavigatorConcurrentHardware;

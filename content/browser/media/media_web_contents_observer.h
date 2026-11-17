@@ -147,7 +147,6 @@ class CONTENT_EXPORT MediaWebContentsObserver
   // WebContentsObserver implementation.
   void WebContentsDestroyed() override;
   void RenderFrameDeleted(RenderFrameHost* render_frame_host) override;
-  void MediaPictureInPictureChanged(bool is_picture_in_picture) override;
   void DidUpdateAudioMutingState(bool muted) override;
 
 #if BUILDFLAG(ARKWEB_MEDIA_POLICY)
@@ -157,6 +156,10 @@ class CONTENT_EXPORT MediaWebContentsObserver
   void DidStartNavigation(NavigationHandle* navigation_handle) override;
   void RenderFrameHostChanged(RenderFrameHost* old_host,
                               RenderFrameHost* new_host) override;
+  
+  // Called when entering/leaving Picture-in-Picture for the given media player.
+  void OnPictureInPictureStateChanged(const MediaPlayerId& player_id,
+                                      bool is_picture_in_picture);
 
   // MediaPlayerObserverClient implementation.
   void GetHasPlayedBefore(GetHasPlayedBeforeCallback callback) override;

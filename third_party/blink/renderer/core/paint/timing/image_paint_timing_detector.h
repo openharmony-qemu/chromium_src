@@ -118,7 +118,23 @@ class CORE_EXPORT ImagePaintTimingDetector final
   // is attributable to an interaction.
   void NotifyInteractionTriggeredVideoSrcChange(const LayoutObject&);
 
+
+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT) || BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+  bool is_full_viewport_image() const {
+    return is_full_viewport_;
+  }
+
+  std::optional<uint64_t> GetViewportSize() const {
+    return viewport_size_;
+  }
+#endif
   void Trace(Visitor*) const;
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  bool TakeIfHasALCP();
+  void SetForBlankless();
+  unsigned GetFrameIndex() const;
+  void SetFrameIndex(unsigned frame_index);
+#endif
 
   // Returns the load time for the image associated with the `LayoutObject` and
   // `MediaTiming` pair. Note that a given image resource, represented by a

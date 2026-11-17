@@ -1,29 +1,4 @@
 diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/third_party/blink/renderer/platform/media/web_media_player_impl.cc	(rejected hunks)
-@@ -954,19 +1003,23 @@ void WebMediaPlayerImpl::DoLoad(LoadType load_type,
- }
- 
- void WebMediaPlayerImpl::Play() {
-   DVLOG(1) << __func__;
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
--
-+  webMediaPlayerImplUtils_->PlayCapabilitiesExt();
-   // User initiated play unlocks background video playback.
-   if (frame_->HasTransientUserActivation())
-     video_locked_when_paused_when_hidden_ = false;
- 
-   // TODO(sandersd): Do we want to reset the idle timer here?
-   delegate_->SetIdle(delegate_id_, false);
-   paused_ = false;
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  webMediaPlayerImplUtils_->PlayExt();
-+#else
-   pipeline_controller_->SetPlaybackRate(playback_rate_);
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-   background_pause_timer_.Stop();
- 
-   if (observer_)
-     observer_->OnPlaying();
- 
 @@ -1047,11 +1105,17 @@ void WebMediaPlayerImpl::OnFrozen() {
      observer_->OnFrozen();
    }
@@ -59,76 +34,6 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/thir
        video_layer_ = cc::VideoLayer::Create(
            compositor_.get(),
            pipeline_metadata_.video_decoder_config.video_transformation());
-@@ -2527,27 +2642,68 @@ void WebMediaPlayerImpl::OnVideoPipelineInfoChange(
-     return;
- 
-   UpdateSecondaryProperties();
- }
- 
-+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
- void WebMediaPlayerImpl::OnPageHidden() {
-+#else
-+void WebMediaPlayerImpl::OnPageHidden(bool storing_in_bfcache) {
-+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
- 
-+#if BUILDFLAG(ARKWEB_MEDIA)
-+  LOG(INFO) << "OhMedia::WebMediaPlayerImpl::OnPageHidden()"
-+            << " delegate_id_:" << delegate_id_;
-+#endif // ARKWEB_MEDIA
-+
-+#if BUILDFLAG(ARKWEB_BFCACHE)
-+  was_playing_when_entering_bfcache_ = storing_in_bfcache && !paused_;
-+#endif // ARKWEB_BFCACHE
-+
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  if (AsWebMediaPlayerImplExt()) {
-+    AsWebMediaPlayerImplExt()->SaveLastFrameTimeStamp();
-+  }
-+
-+  if (client_) {
-+    client_->OnPageVisibilityChanged();
-+  }
-+
-+  if (paused_) {
-+    has_page_hidden_when_paused_ = true;
-+  }
-+#endif // ARKWEB_VIDEO_ASSISTANT
-+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
-+  if (AsWebMediaPlayerImplExt() && paused_) {
-+    AsWebMediaPlayerImplExt()->RecycleDmaBuffer();
-+  }
-+#endif  // ARKWEB_MEDIA_DMABUF
-+
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+  if (AsWebMediaPlayerImplExt()) {
-+    AsWebMediaPlayerImplExt()->OnHiddenVideoReport(storing_in_bfcache);
-+  }
-+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
-+
-   // Backgrounding a video requires a user gesture to resume playback.
-   if (IsPageHidden()) {
-     video_locked_when_paused_when_hidden_ = true;
-   }
- 
-+  webMediaPlayerImplUtils_->SuspendCdmSessionExt();
-+
-   if (watch_time_reporter_)
-     watch_time_reporter_->OnHidden();
- 
-   if (video_decode_stats_reporter_)
-     video_decode_stats_reporter_->OnHidden();
- 
-   UpdateBackgroundVideoOptimizationState();
-   UpdatePlayState();
--
-+  webMediaPlayerImplUtils_->OnPageHiddenExt(storing_in_bfcache);
-+  webMediaPlayerImplUtils_->DidEndAVSessionExt();
-   // Schedule suspended playing media to be paused if the user doesn't come back
-   // to it within some timeout period to avoid any autoplay surprises.
-   ScheduleIdlePauseTimer();
- 
-   // Notify the compositor of our page visibility status.
 @@ -2564,19 +2720,42 @@ void WebMediaPlayerImpl::SuspendForFrameClosed() {
    was_suspended_for_frame_closed_or_frozen_ = true;
    UpdateBackgroundVideoOptimizationState();

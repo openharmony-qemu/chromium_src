@@ -37,16 +37,26 @@ gfx::Vector2dF FlingBooster::GetVelocityForFlingStart(
   gfx::Vector2dF velocity(fling_start.data.fling_start.velocity_x,
                           fling_start.data.fling_start.velocity_y);
 
+#if BUILDFLAG(ARKWEB_FLING)
+    ScaleVelocity(fling_start, velocity);
+#endif  // BUILDFLAG(ARKWEB_FLING)
   TRACE_EVENT2("input", "FlingBooster::GetVelocityForFlingStart", "vx",
                velocity.x(), "vy", velocity.y());
 
   if (ShouldBoostFling(fling_start)) {
     velocity += previous_fling_starting_velocity_;
+#if BUILDFLAG(ARKWEB_FLING)
+    LimitVelocity(velocity, max_fling_velocity_);
+#endif
     TRACE_EVENT_INSTANT("input", "Boosted", "vx", velocity.x(), "vy",
                         velocity.y());
   }
 
   Reset();
+
+#if BUILDFLAG(ARKWEB_FLING)
+  ShouldLimitFlingVelocity(velocity, max_fling_velocity_);
+#endif
 
   previous_fling_starting_velocity_ = velocity;
   current_fling_velocity_ = velocity;

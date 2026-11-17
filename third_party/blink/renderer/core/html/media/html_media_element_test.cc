@@ -2,8 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "third_party/blink/renderer/core/html/media/html_media_element.h"
-
+#include "arkweb/build/features/features.h"
 #include "base/memory/raw_ptr.h"
 #include "base/run_loop.h"
 #include "base/test/gtest_util.h"
@@ -15,6 +14,17 @@
 #include "services/media_session/public/mojom/media_session.mojom-blink.h"
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
+
+#if BUILDFLAG(ARKWEB_TEST)
+#define private public
+#define protected public
+#endif  // ARKWEB_TEST
+#include "third_party/blink/renderer/core/html/media/html_media_element.h"
+#if BUILDFLAG(ARKWEB_TEST)
+#undef private
+#undef protected
+#endif  // ARKWEB_TEST
+
 #include "third_party/blink/public/mojom/autoplay/autoplay.mojom-blink.h"
 #include "third_party/blink/public/platform/web_media_player.h"
 #include "third_party/blink/public/platform/web_media_player_source.h"
@@ -187,6 +197,19 @@ class MockWebMediaPlayer : public EmptyWebMediaPlayer {
   MOCK_CONST_METHOD0(DidLazyLoad, bool());
 
   MOCK_METHOD0(GetSrcAfterRedirects, GURL());
+#if BUILDFLAG(ARKWEB_TEST)
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  MOCK_METHOD1(SetVideoSurface, void(int32_t widget_id));
+  MOCK_METHOD0(SupportVideoSurface, bool());
+#endif  // ARKWEB_VIDEO_ASSISTANT
+#if BUILDFLAG(ARKWEB_PIP)
+  MOCK_METHOD1(PipEnable, void(bool enable));
+#endif  // ARKWEB_PIP
+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
+  MOCK_METHOD0(RecycleDmaBuffer, void());
+  MOCK_METHOD0(ResumeDmaBuffer, void());
+#endif  // ARKWEB_MEDIA_DMABUF
+#endif  // ARKWEB_TEST
 
   MOCK_CONST_METHOD0(HasAvailableVideoFrame, bool());
   MOCK_CONST_METHOD0(HasReadableVideoFrame, bool());

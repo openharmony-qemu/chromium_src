@@ -862,4 +862,16 @@ void MultiBufferDataSource::Factory::OnUrlData(
   std::move(cb).Run(std::move(data_source));
 }
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+void MultiBufferDataSource::SetMediaWebURLErrorCB(MediaWebURLErrorCB callback) {
+  if (url_data_) {
+    url_data_->SetMediaWebURLErrorCB(callback);
+  }
+}
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
 }  // namespace blink
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+#include "arkweb/chromium_ext/third_party/blink/renderer/platform/media/multi_buffer_data_source_for_include.cc"
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION

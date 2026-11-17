@@ -113,7 +113,9 @@ class WebAutofillClient {
   // begins or webpage JavaScript event listeners execute.
   virtual void DidReceiveLeftPointerDownBeforeDispatch(
       const WebNode& target_node) {}
-
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  virtual void PreSuppressKeyboardIfNeed(const WebNode&) {}
+#endif
   // Called when the given form element is reset.
   virtual void FormElementReset(const WebFormElement&) {}
 

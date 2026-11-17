@@ -1299,7 +1299,14 @@ void GpuInitLegacy::InitializeInProcess(base::CommandLine* command_line,
                                          gpu_info_, command_line)) {
     LOG(FATAL) << "All gr_context_type fallbacks exhausted";
   }
+#if BUILDFLAG(ARKWEB_VULKAN)
+  CHECK_IS_USING_VULKAN_AND_INITIAL()
+#endif
   DisableInProcessGpuVulkan(&gpu_feature_info_, &gpu_preferences_);
+
+#if BUILDFLAG(ARKWEB_VULKAN)
+  }
+#endif
 #endif  // BUILDFLAG(IS_ANDROID)
 
   InitializeDawnProcs();

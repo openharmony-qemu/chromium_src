@@ -142,9 +142,11 @@ const char kDisableAcceleratedMjpegDecode[] =
     "disable-accelerated-mjpeg-decode";
 
 // Forces input and output stream creation to use fake audio streams.
-const char kDisableAudioInput[] = "disable-audio-input";
-
 const char kDisableAudioOutput[] = "disable-audio-output";
+
+#if BUILDFLAG(ARKWEB_WEBRTC)
+const char kDisableAudioInput[] = "disable-audio-input";
+#endif // BUILDFLAG(ARKWEB_WEBRTC)
 
 // Do not immediately suspend media in background tabs.
 const char kDisableBackgroundMediaSuspend[] =

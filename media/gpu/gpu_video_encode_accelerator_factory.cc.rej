@@ -105,16 +105,3 @@ diff a/media/gpu/gpu_video_encode_accelerator_factory.cc b/media/gpu/gpu_video_e
  VideoEncodeAccelerator::SupportedProfiles GetSupportedProfilesInternal(
      const gpu::GpuPreferences& gpu_preferences,
      const gpu::GpuDriverBugWorkarounds& gpu_workarounds,
-@@ -240,11 +268,11 @@ GpuVideoEncodeAcceleratorFactory::CreateVEA(
-   if (!media_log)
-     media_log = std::make_unique<media::NullMediaLog>();
- 
-   EncoderStatus initialization_err{
-       EncoderStatus::Codes::kEncoderInitializationError};
--  std::vector<VEAFactoryFunction> create_vea_functions =
-+  const std::vector<VEAFactoryFunction>& create_vea_functions =
-       GetVEAFactoryFunctions(gpu_preferences, gpu_workarounds, gpu_device);
-   for (const auto& create_vea : create_vea_functions) {
-     std::unique_ptr<VideoEncodeAccelerator> vea = create_vea.Run();
-     if (!vea)
-       continue;

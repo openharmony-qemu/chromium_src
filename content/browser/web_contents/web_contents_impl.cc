@@ -13469,10 +13469,13 @@ void WebContentsImpl::RenderFrameHostStateChanged(
     LifecycleState old_state,
     LifecycleState new_state) {
   DCHECK_NE(old_state, new_state);
+#if !BUILDFLAG(ARKWEB_BFCACHE)
+  // TODO(browser): fix crash temporarily.
   OPTIONAL_TRACE_EVENT("content",
                        "WebContentsImpl::RenderFrameHostStateChanged",
                        "render_frame_host", render_frame_host, "old_state",
                        old_state, "new_state", new_state);
+#endif
 
   if (old_state == LifecycleState::kActive) {
 #if BUILDFLAG(IS_ANDROID)

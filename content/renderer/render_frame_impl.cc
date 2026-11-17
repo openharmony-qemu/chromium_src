@@ -4525,11 +4525,21 @@ void RenderFrameImpl::DidHandleOnloadEvents() {
   for (auto& observer : observers_) {
     observer.DidHandleOnloadEvents();
   }
+#if BUILDFLAG(ARKWEB_EXT_LOG_MESSAGE)
+  if (IsMainFrame()) {
+    LOG(WARNING) << "event_message: page load finished, routing_id: "
+                 <<  ", url: ***";
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    OnDidHandleOnloadEvents();
+#endif
+  }
+#endif
 }
 
 void RenderFrameImpl::DidFinishLoad() {
   TRACE_EVENT1("navigation,benchmark,rail", "RenderFrameImpl::didFinishLoad",
                "frame_token", frame_token_);
+  LOG(INFO) << "[RenderPipeline] DidFinishLoad: is_main_frame=" << IsMainFrame();
   if (!frame_->Parent()) {
     TRACE_EVENT_INSTANT1("WebCore,benchmark,rail", "LoadFinished",
                          TRACE_EVENT_SCOPE_PROCESS, "isOutermostMainFrame",

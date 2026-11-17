@@ -111,28 +111,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
        GetBackForwardCache().GetTaskRunner());
  
    back_forward_cache_eviction_timer_.Start(
-@@ -4206,10 +4274,21 @@ void RenderFrameHostImpl::RenderProcessGone(
- 
-   ++renderer_exit_count_;
- 
-   MaybeGenerateCrashReport(info.status, info.exit_code);
- 
-+  LOG(INFO) << "render process is gone";
-+#if BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
-+  if(base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kEnableNwebEx)) {
-+    if (IsCrossProcessSubframe() &&
-+      (GetMainFrame()->GetLastCommittedURL().SchemeIs(url::kHttpScheme) ||
-+       GetMainFrame()->GetLastCommittedURL().SchemeIs(url::kHttpsScheme))) {
-+      delegate_->NotifyFrameGoneReason(info.status, info.exit_code);
-+    }
-+  }
-+#endif  // ARKWEB_NOT_LOAD_IFRAME
-+
-   // Reporting API: Send any queued reports and mark the reporting source as
-   // expired so that the reporting configuration in the network service can be
-   // removed. This is done here, rather than in the destructor, as it needs the
-   // mojo pipe to the network service.
-   GetProcess()
 @@ -4533,10 +4612,13 @@ void RenderFrameHostImpl::RenderFrameCreated() {
    // destroyed (e.g., via a WebContentsObserver during WebContents shutdown).
    // This seems to have caused crashes in https://crbug.com/717650.

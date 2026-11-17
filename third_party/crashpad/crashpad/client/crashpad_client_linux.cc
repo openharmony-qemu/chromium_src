@@ -752,7 +752,18 @@ bool CrashpadClient::StartHandlerAtCrash(
   std::vector<std::string> argv = BuildHandlerArgvStrings(
       handler, database, metrics_dir, url, annotations, arguments, attachments);
 
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+  LOG(INFO) << "crashpad CrashpadClient::StartHandlerAtCrash enter";
+  CrashpadClientUtils::AddCrashpadArguments(argv, g_happen_time);
+#endif  // BUILDFLAG(ARKWEB_CRASHPAD)
   auto signal_handler = LaunchAtCrashHandler::Get();
+  for (auto sig : unhandled_signals_) {
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+    LOG(INFO)
+        << "crashpad CrashpadClient::StartHandlerAtCrash, unhandled signals = "
+        << sig;
+#endif  // BUILDFLAG(ARKWEB_CRASHPAD)
+  }
   return signal_handler->Initialize(&argv, nullptr, &unhandled_signals_, {});
 }
 

@@ -4609,6 +4609,17 @@ void RenderFrameHostImpl::RenderProcessGone(
 
   MaybeGenerateCrashReport(info.status, info.exit_code);
 
+  LOG(INFO) << "render process is gone";
+#if BUILDFLAG(ARKWEB_NOT_LOAD_IFRAME)
+  if(base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kEnableNwebEx)) {
+    if (IsCrossProcessSubframe() &&
+      (GetMainFrame()->GetLastCommittedURL().SchemeIs(url::kHttpScheme) ||
+       GetMainFrame()->GetLastCommittedURL().SchemeIs(url::kHttpsScheme))) {
+      delegate_->NotifyFrameGoneReason(info.status, info.exit_code);
+    }
+  }
+#endif  // ARKWEB_NOT_LOAD_IFRAME
+
   // When a frame's process dies, its RenderFrame no longer exists, which means
   // that its child frames must be cleaned up as well.
   ResetChildren();

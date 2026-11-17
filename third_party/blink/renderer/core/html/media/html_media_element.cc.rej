@@ -1,25 +1,4 @@
 diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_party/blink/renderer/core/html/media/html_media_element.cc	(rejected hunks)
-@@ -23,16 +23,20 @@
-  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-  */
- 
- #include "third_party/blink/renderer/core/html/media/html_media_element.h"
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_media_element_utils.h"
- 
- #include <algorithm>
- #include <limits>
- #include <utility>
- #include <variant>
- 
-+#include "arkweb/build/features/features.h"
-+#include "base/hash/hash.h"
-+#include "base/command_line.h"
- #include "base/auto_reset.h"
- #include "base/feature_list.h"
- #include "base/memory/ptr_util.h"
- #include "base/metrics/histogram_functions.h"
- #include "base/strings/to_string.h"
 @@ -477,13 +514,25 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
        audio_source_node_(nullptr),
        speech_synthesis_(nullptr),

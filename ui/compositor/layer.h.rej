@@ -1,20 +1,4 @@
 diff a/ui/compositor/layer.h b/ui/compositor/layer.h	(rejected hunks)
-@@ -10,10 +10,15 @@
- #include <array>
- #include <memory>
- #include <string>
- #include <vector>
- 
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#include "arkweb/ohos_nweb_ex/build/features/features.h"
-+#endif
-+#include "base/auto_reset.h"
- #include "base/memory/raw_ptr.h"
- #include "base/memory/safety_checks.h"
- #include "base/memory/scoped_refptr.h"
- #include "base/memory/weak_ptr.h"
- #include "base/observer_list.h"
 @@ -885,10 +893,19 @@ class COMPOSITOR_EXPORT Layer : public LayerAnimationDelegate,
    // the value > 0, means we need to perform trilinear filtering on the layer.
    // If the value == 0, means we should not perform trilinear filtering on the

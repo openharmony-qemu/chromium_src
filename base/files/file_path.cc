@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "base/files/file_path.h"
+#include "arkweb/build/features/features.h"
 
 #include <string.h>
 
@@ -10,6 +11,7 @@
 #include <atomic>
 #include <string_view>
 
+#include "base/logging.h"
 #include "base/check_op.h"
 #include "base/containers/span.h"
 #include "base/features.h"

@@ -110,9 +110,15 @@ bool ShouldIncludeDataSource(const url::Origin& origin,
                              const url::Origin& current_origin,
                              bool enable_in_process_loading_v2) {
   // We only support data sources that serve URLs of the form: chrome://*
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  if (origin.scheme() != kArkWebUIScheme && origin.scheme() != kChromeUIScheme) {
+    return false;
+  }
+#else
   if (origin.scheme() != kChromeUIScheme) {
     return false;
   }
+#endif // ARKWEB_DEVTOOLS
 
   if (!enable_in_process_loading_v2) {
     return true;

@@ -491,6 +491,9 @@ std::unique_ptr<blink::WebMediaPlayer> MediaFactory::CreateMediaPlayer(
                             base::Unretained(web_frame)),
         base::BindRepeating(&blink::WebLocalFrame::CreateAssociatedURLLoader,
                             base::Unretained(web_frame)));
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+    media_player_builder_->SetNewsFeedPageFitted(news_feed_page_fitted_);
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION            
   }
 
   return media_player_builder_->Build(

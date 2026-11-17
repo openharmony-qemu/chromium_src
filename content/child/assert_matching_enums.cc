@@ -57,5 +57,9 @@ STATIC_ASSERT_ENUM(blink::kWebTextInputTypeContentEditable,
                    ui::TEXT_INPUT_TYPE_CONTENT_EDITABLE);
 STATIC_ASSERT_ENUM(blink::kWebTextInputTypeDateTimeField,
                    ui::TEXT_INPUT_TYPE_DATE_TIME_FIELD);
+#if BUILDFLAG(ARKWEB_EXT_FREE_COPY)
+STATIC_ASSERT_ENUM(blink::kMenuSourceShowFreeCopyMenu,
+                   ui::mojom::MenuSourceType::kSelectAndCopy);
+#endif
 
 } // namespace content

@@ -1697,6 +1697,9 @@ NavigationRequest::NavigationRequest(
     bool should_ignore_initiator_policies_for_inheritance,
     bool was_opener_suppressed,
     EmbedderIsolationInfo::Mode embedder_isolation_mode,
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+    const std::string& extra_headers,
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
     bool is_embedder_initiated_fenced_frame_navigation,
     mojo::PendingReceiver<mojom::NavigationRendererCancellationListener>
         renderer_cancellation_listener,
@@ -10012,6 +10015,10 @@ void NavigationRequest::UpdateLocalNetworkAccessRequestPolicy() {
           kBlockInsteadOfWarn) {
     local_network_access_request_policy_ =
         OverrideToBlockInsteadOfWarn(local_network_access_request_policy_);
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+    LOG(INFO) << "NavigationRequest::UpdateLocalNetworkAccessRequestPolicy local_network_access_request_policy_ "
+          << static_cast<int>(local_network_access_request_policy_);
+#endif
   }
 
   if (policy_override ==

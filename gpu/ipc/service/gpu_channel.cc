@@ -189,6 +189,14 @@ class GPU_IPC_SERVICE_EXPORT GpuChannelMessageFilter
       base::UnsafeSharedMemoryRegion shared_memory,
       CopyNativeGmbToSharedMemoryAsyncCallback callback) override;
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  void CreateNativeTexture(
+      int32_t native_id,
+      int32_t texture_owner_mode,
+      bool is_custom_media_player,
+      mojo::PendingAssociatedReceiver<mojom::StreamTexture> receiver,
+      CreateNativeTextureCallback callback) override;
+#endif
   void SignalSyncToken(const std::vector<gpu::SyncToken>& sync_tokens,
                        SignalSyncTokenCallback callback) override;
   void WaitForTokenInRange(int32_t routing_id,
@@ -1192,3 +1200,7 @@ void GpuChannel::Destroy() {
 }
 
 }  // namespace gpu
+
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/gpu/ipc/service/gpu_channel_for_include.cc"
+#endif

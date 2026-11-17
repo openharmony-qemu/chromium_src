@@ -1,23 +1,4 @@
 diff a/gpu/ipc/service/gpu_channel.cc b/gpu/ipc/service/gpu_channel.cc	(rejected hunks)
-@@ -185,10 +191,18 @@ class GPU_IPC_SERVICE_EXPORT GpuChannelMessageFilter
-   void CopyNativeGmbToSharedMemoryAsync(
-       gfx::GpuMemoryBufferHandle buffer_handle,
-       base::UnsafeSharedMemoryRegion shared_memory,
-       CopyNativeGmbToSharedMemoryAsyncCallback callback) override;
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(ARKWEB_SAME_LAYER)
-+  void CreateNativeTexture(
-+      int32_t native_id,
-+      int32_t texture_owner_mode,
-+      bool is_custom_media_player,
-+      mojo::PendingAssociatedReceiver<mojom::StreamTexture> receiver,
-+      CreateNativeTextureCallback callback) override;
-+#endif
-   void WaitForTokenInRange(int32_t routing_id,
-                            int32_t start,
-                            int32_t end,
-                            WaitForTokenInRangeCallback callback) override;
-   void WaitForGetOffsetInRange(
 @@ -698,11 +731,11 @@ std::unique_ptr<GpuChannel> GpuChannel::Create(
      int32_t client_id,
      uint64_t client_tracing_id,
@@ -31,14 +12,3 @@ diff a/gpu/ipc/service/gpu_channel.cc b/gpu/ipc/service/gpu_channel.cc	(rejected
        client_id, client_tracing_id, is_gpu_host,
        enable_extra_handles_validation, gpu_extra_info));
  
-@@ -1110,5 +1163,9 @@ uint64_t GpuChannel::GetMemoryUsage() const {
- 
-   return size;
- }
- 
- }  // namespace gpu
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/gpu/ipc/service/gpu_channel_for_include.cc"
-+#endif
-\ No newline at end of file

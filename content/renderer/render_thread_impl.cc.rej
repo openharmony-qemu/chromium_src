@@ -1,18 +1,4 @@
 diff a/content/renderer/render_thread_impl.cc b/content/renderer/render_thread_impl.cc	(rejected hunks)
-@@ -636,10 +648,13 @@ void RenderThreadImpl::Init() {
-   if (use_cached_routing_table_) {
-     RequestNewItemsForFrameRoutingCache();
-   }
- 
-   blink::WebV8Features::InitializeMojoJSAllowedProtectedMemory();
-+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
-+  ChildThreadImpl::SetWebkitInited();
-+#endif
- }
- 
- RenderThreadImpl::~RenderThreadImpl() {
-   base::trace_event::TraceLog::GetInstance()->RemoveAsyncEnabledStateObserver(
-       this);
 @@ -812,11 +827,15 @@ void RenderThreadImpl::InitializeWebKit(mojo::BinderMap* binders) {
    if (command_line.HasSwitch(switches::kEnableVtune))
      gin::Debug::SetJitCodeEventHandler(vTune::GetVtuneCodeEventHandler());

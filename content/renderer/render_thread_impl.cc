@@ -667,6 +667,9 @@ void RenderThreadImpl::Init() {
   if (use_cached_routing_table_) {
     RequestNewItemsForFrameRoutingCache();
   }
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+  ChildThreadImpl::SetWebkitInited();
+#endif
 }
 
 RenderThreadImpl::~RenderThreadImpl() {

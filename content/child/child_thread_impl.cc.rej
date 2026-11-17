@@ -38,19 +38,3 @@ diff a/content/child/child_thread_impl.cc b/content/child/child_thread_impl.cc	(
    // Generate no memory pressure signals when --single-process is specified.
    // Because we expect a signal for the browser process has been already
    // generated.
-@@ -927,6 +950,15 @@ void ChildThreadImpl::OnMemoryPressureFromBrowserReceived(
-   // Forward the notification to the registry of MemoryPressureListeners.
-   base::MemoryPressureListener::NotifyMemoryPressure(level);
- }
- #endif
- 
-+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
-+void ChildThreadImpl::SetWebkitInited() {
-+  ChildThreadImpl::GetIOTaskRunner()->PostTask(
-+      FROM_HERE,
-+      base::BindOnce(&IOThreadState::SetWebkitInited, io_thread_state_));
-+}
-+#endif
-+
- }  // namespace content
-+

@@ -147,6 +147,9 @@ void LogTimeToStartRunLoop(const base::CommandLine& command_line,
 int RendererMain(MainFunctionParams parameters) {
   // Don't use the TRACE_EVENT0 macro because the tracing infrastructure doesn't
   // expect synchronous events around the main loop of a thread.
+#if BUILDFLAG(ARKWEB_PERFORMANCE_TRACE)
+    StartObserveTraceEnable();
+#endif
   TRACE_EVENT_INSTANT("startup", "RendererMain");
 
 #if BUILDFLAG(IS_MAC)

@@ -8421,6 +8421,15 @@ void WebContentsImpl::ReadyToCommitNavigation(
                "navigation_handle", navigation_handle);
   CHECK(!navigation_handle->IsSameDocument());
 
+  // 作用：导航提交前同步JS禁用状态到renderer；合理性：ArkWeb的PageBroadcast不工作，
+  // 需在ReadyToCommitNavigation中主动推送WebPreferences；必要性：删除后新renderer进程
+  // 可能在WebPreferences到达前执行内联<script>
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  if (cdp_script_execution_disabled_) {
+    OnWebPreferencesChanged();
+  }
+#endif  // BUILDFLAG(ARKWEB_DEVTOOLS)
+
   const bool is_in_main_frame = navigation_handle->IsInMainFrame();
   const bool is_renderer_initiated = navigation_handle->IsRendererInitiated();
   const GURL url = navigation_handle->GetURL();

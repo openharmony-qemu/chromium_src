@@ -1,17 +1,4 @@
 diff a/content/utility/utility_main.cc b/content/utility/utility_main.cc	(rejected hunks)
-@@ -36,11 +36,11 @@
- #include "sandbox/policy/sandbox.h"
- #include "sandbox/policy/sandbox_type.h"
- #include "services/on_device_model/public/mojom/on_device_model_service.mojom.h"
- #include "services/tracing/public/cpp/trace_startup.h"
- 
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || USE_VAAPI
- #include "base/file_descriptor_store.h"
- #include "base/files/file_util.h"
- #include "base/pickle.h"
- #include "content/child/sandboxed_process_thread_type_handler.h"
- #include "content/common/gpu_pre_sandbox_hook_linux.h"
 @@ -147,10 +161,12 @@ std::vector<std::string> GetNetworkContextsParentDirectories() {
  
    return dirs;

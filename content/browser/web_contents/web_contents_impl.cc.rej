@@ -145,26 +145,6 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
                               navigation_handle);
    base::TimeDelta elapsed = duration.Elapsed();
    base::UmaHistogramTimes("WebContentsObserver.DidStartNavigation", elapsed);
-@@ -7362,10 +7647,19 @@ void WebContentsImpl::ReadyToCommitNavigation(
-     NavigationHandle* navigation_handle) {
-   TRACE_EVENT1("navigation", "WebContentsImpl::ReadyToCommitNavigation",
-                "navigation_handle", navigation_handle);
-   CHECK(!navigation_handle->IsSameDocument());
- 
-+  // 作用：导航提交前同步JS禁用状态到renderer；合理性：ArkWeb的PageBroadcast不工作，
-+  // 需在ReadyToCommitNavigation中主动推送WebPreferences；必要性：删除后新renderer进程
-+  // 可能在WebPreferences到达前执行内联<script>
-+#if BUILDFLAG(ARKWEB_DEVTOOLS)
-+  if (cdp_script_execution_disabled_) {
-+    OnWebPreferencesChanged();
-+  }
-+#endif  // BUILDFLAG(ARKWEB_DEVTOOLS)
-+
-   // Cross-document navigation of the top-level frame resets the capture
-   // handle config. Using IsInPrimaryMainFrame is valid here since the browser
-   // caches this state for the active main frame only.
-   if (navigation_handle->IsInPrimaryMainFrame()) {
-     SetCaptureHandleConfig(blink::mojom::CaptureHandleConfig::New());
 @@ -7461,15 +7761,23 @@ void WebContentsImpl::DidFinishNavigation(NavigationHandle* navigation_handle) {
  
      // TODO(crbug.com/40774464) : Move this tracking to PageImpl.

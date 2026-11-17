@@ -337,6 +337,7 @@ void BookmarksAPI::OnListenerAdded(const EventListenerInfo& details) {
   EventRouter::Get(browser_context_)->UnregisterObserver(this);
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseAction BookmarksGetFunction::RunOnReady() {
   std::optional<api::bookmarks::Get::Params> params =
       api::bookmarks::Get::Params::Create(args());
@@ -810,5 +811,6 @@ ExtensionFunction::ResponseAction BookmarksUpdateFunction::RunOnReady() {
   return RespondNow(
       ArgumentList(api::bookmarks::Update::Results::Create(tree_node)));
 }
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 
 }  // namespace extensions

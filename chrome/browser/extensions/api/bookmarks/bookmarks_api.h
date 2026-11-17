@@ -279,6 +279,7 @@ class BookmarksUpdateFunction : public BookmarksFunction {
   // BookmarksFunction:
   ResponseAction RunOnReady() override;
 };
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
 
 }  // namespace extensions
 

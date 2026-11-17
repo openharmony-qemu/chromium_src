@@ -26,6 +26,11 @@
 #include "extensions/common/user_script.h"
 #include "url/gurl.h"
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+struct WebExtensionWindow;
+struct NWebExtensionTab;
+#endif // ARKWEB_ARKWEB_EXTENSIONS
+
 static_assert(BUILDFLAG(ENABLE_EXTENSIONS_CORE));
 
 class BrowserWindowInterface;
@@ -108,6 +113,7 @@ class TabsQueryFunction : public ExtensionFunction {
   // The query parameters passed by the extension.
   api::tabs::Query::Params::QueryInfo query_info_;
 };
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 class TabsCreateFunction : public ExtensionFunction {
  public:
   TabsCreateFunction();
@@ -198,11 +204,13 @@ class TabsMoveFunction : public ExtensionFunction {
                std::string* error);
   DECLARE_EXTENSION_FUNCTION("tabs.move", TABS_MOVE)
 };
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 class TabsReloadFunction : public ExtensionFunction {
   ~TabsReloadFunction() override = default;
   ResponseAction Run() override;
   DECLARE_EXTENSION_FUNCTION("tabs.reload", TABS_RELOAD)
 };
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 class TabsRemoveFunction : public ExtensionFunction {
  public:
   TabsRemoveFunction();
@@ -233,6 +241,7 @@ class TabsUngroupFunction : public ExtensionFunction {
   bool UngroupTab(int tab_id, std::string* error);
   DECLARE_EXTENSION_FUNCTION("tabs.ungroup", TABS_UNGROUP)
 };
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 class TabsCreateSplitFunction : public ExtensionFunction {
  private:
   ~TabsCreateSplitFunction() override;

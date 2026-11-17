@@ -112,6 +112,9 @@ ExtensionFunction::ResponseAction SidePanelOpenFunction::RunFunction() {
     params->options.window_id = window_controller->GetWindowId();
   }
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  return RunOpenFunctionForInclude(params);
+#else
   SidePanelService* service = GetService();
   base::expected<bool, std::string> open_panel_result;
   if (params->options.tab_id) {

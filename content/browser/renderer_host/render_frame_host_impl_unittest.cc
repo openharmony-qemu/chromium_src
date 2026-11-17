@@ -2057,3 +2057,7 @@ TEST_F(RenderFrameHostImplTest,
 }
 
 }  // namespace content
+
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/content/browser/renderer_host/render_frame_host_impl_for_include_unittest.cc"
+#endif

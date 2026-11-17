@@ -162,6 +162,10 @@ class CORE_EXPORT PaintTimingDetector
   // needed to avoid having a reference back into GCed memory, which is
   // forbidden by oilpan.
   std::unique_ptr<PaintTimingVisualizer> visualizer_;
+
+#if BUILDFLAG(IS_ARKWEB)
+  PaintTimingDetectorUtils paint_timing_detector_utils_;
+#endif
 };
 
 // Largest Text Paint and Text Element Timing aggregate text nodes by these

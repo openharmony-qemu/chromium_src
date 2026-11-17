@@ -1,37 +1,4 @@
 diff a/chrome/browser/extensions/extension_action_dispatcher.cc b/chrome/browser/extensions/extension_action_dispatcher.cc	(rejected hunks)
-@@ -129,25 +140,27 @@ ExtensionPrefs* ExtensionActionDispatcher::GetExtensionPrefs() {
-   }
- 
-   return extension_prefs_;
- }
- 
-+// Forwards events to the `context`'s event router.
- void ExtensionActionDispatcher::DispatchEventToExtension(
-     content::BrowserContext* context,
-     const ExtensionId& extension_id,
-     events::HistogramValue histogram_value,
-     const std::string& event_name,
--    base::Value::List event_args) {
--  if (!EventRouter::Get(context)) {
-+    base::Value::List event_args,
-+    EventRouter::UserGestureState user_gesture_state) {
-+  auto* event_router = EventRouter::Get(context);
-+  if (!event_router) {
-     return;
-   }
- 
-   auto event = std::make_unique<Event>(histogram_value, event_name,
-                                        std::move(event_args), context);
--  event->user_gesture = EventRouter::UserGestureState::kEnabled;
--  EventRouter::Get(context)->DispatchEventToExtension(extension_id,
--                                                      std::move(event));
-+  event->user_gesture = user_gesture_state;
-+  event_router->DispatchEventToExtension(extension_id, std::move(event));
- }
- 
- void ExtensionActionDispatcher::Shutdown() {
-   for (auto& observer : observers_) {
-     observer.OnShuttingDown();
 @@ -161,12 +174,17 @@ void ExtensionActionDispatcher::OnActionPinnedStateChanged(
    // Unfortunately, this means we miss out on the compiled types, which would be
    // rather helpful here.

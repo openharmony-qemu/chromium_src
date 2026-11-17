@@ -75,7 +75,13 @@ class URLLoaderFactoryParamsHelper {
       net::CookieSettingOverrides cookie_setting_overrides,
       const base::UnguessableToken& network_restrictions_id,
       bool renderer_accessible_http_cache_write_enabled,
-      std::string_view debug_tag);
+      std::string_view debug_tag
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+,
+      const GURL& main_url = GURL(),
+      uint64_t addr_web_handle = 0
+#endif
+      );
 
   // Creates URLLoaderFactoryParams to be used by |isolated_world_origin| hosted
   // within the |frame|.

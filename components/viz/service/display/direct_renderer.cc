@@ -490,12 +490,33 @@ void DirectRenderer::DrawFrame(
 
   // If we need to redraw the frame, the whole output should be considered
   // damaged.
+#if BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
+  CHECK_DAMAGE_RECT_OHOS();
+#endif
   if (needs_full_frame_redraw) {
     current_frame()->root_damage_rect =
         gfx::Rect(current_frame()->device_viewport_size);
   }
 
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+  if (!features::IsUsingVulkan()) {
+    if (!(is_sync_draw_mode_ || is_blankless_mode_)) {
+      skip_partial_paint_ = IsPresentBuffersFullDamage(current_frame()->root_damage_rect);
+    }
+    if (skip_partial_paint_) {
+      current_frame()->root_damage_rect = gfx::Rect(device_viewport_size);
+    }
+  }
+  TRACE_EVENT2("viz", "DirectRenderer::DrawFrame PARTIAL_DRAW",
+               "skip_partial_paint_", skip_partial_paint_,
+               "root_damage_rect", current_frame()->root_damage_rect.ToString());
+#endif
+
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+  if (!skip_drawing_root_render_pass || has_copy_requests) {
+#else
   if (!skip_drawing_root_render_pass) {
+#endif
     DrawRenderPassAndExecuteCopyRequests(root_render_pass,
                                          tracked_element_rects);
   }

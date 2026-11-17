@@ -121,27 +121,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
  
    return navigation_request;
  }
-@@ -1526,11 +1589,19 @@ NavigationRequest::CreateForSynchronousRendererCommit(
-           network::mojom::CSPDisposition::CHECK,
-           std::vector<int>() /* initiator_origin_trial_features */,
-           std::string() /* href_translate */,
-           false /* is_history_navigation_in_new_child_frame */,
-           base::TimeTicks::Now() /* input_start */,
--          network::mojom::RequestDestination::kEmpty);
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+          network::mojom::RequestDestination::kEmpty, ""
-+#else
-+          network::mojom::RequestDestination::kEmpty
-+#endif
-+#if BUILDFLAG(ARKWEB_ERROR_PAGE)
-+          , false
-+#endif
-+          );
-   // Note that some params are set to default values (e.g. page_state set to
-   // the default blink::PageState()) even if the DidCommit message that came
-   // from the renderer contained relevant info that can be used to fill the
-   // params, because setting those values don't match with the pattern used
-   // by navigations that went through the browser (e.g. page_state is only
 @@ -1598,11 +1669,17 @@ NavigationRequest::CreateForSynchronousRendererCommit(
            net::StorageAccessApiStatus::kNone,
            /*browsing_context_group_info=*/std::nullopt,

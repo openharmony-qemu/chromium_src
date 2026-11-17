@@ -1085,11 +1085,23 @@ MediaSessionImpl::MediaSessionImpl(WebContents* web_contents)
       desired_audio_focus_type_(AudioFocusType::kGainTransientMayDuck),
       is_ducking_(false),
       ducking_volume_multiplier_(media::kDefaultDuckingVolumeMultiplier),
-      routed_service_(nullptr) {
+      routed_service_(nullptr)
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+      , weakMediaSessionFactory_(this)
+#endif // BUILDFLAG(ARKWEB_MEDIA_POLICY)
+{
+  implUtils_ = new MediaSessionImplUtils(this);
 #if BUILDFLAG(IS_ANDROID)
   session_android_ = std::make_unique<MediaSessionAndroid>(this);
   should_throttle_duration_update_ = true;
 #endif  // BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ARKWEB_MEDIA_MEMORY_PRESSURE)
+  memory_pressure_listener_ = std::make_unique<base::MemoryPressureListener>(
+              FROM_HERE,
+              base::BindRepeating(&MediaSessionImpl::OnMemoryPressure,
+                                  weakMediaSessionFactory_.GetWeakPtr()));
+#endif  // ARKWEB_MEDIA_MEMORY_PRESSURE
+  CreateSessionOhos();
   if (web_contents && web_contents->GetPrimaryMainFrame() &&
       web_contents->GetPrimaryMainFrame()->GetView()) {
     focused_ = web_contents->GetPrimaryMainFrame()->GetView()->HasFocus();

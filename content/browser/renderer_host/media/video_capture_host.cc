@@ -337,10 +337,14 @@ void VideoCaptureHost::Start(
 }
 
 void VideoCaptureHost::Stop(const base::UnguessableToken& device_id) {
-  DVLOG(1) << __func__ << " " << device_id;
+  LOG(INFO) << __func__ << " " << device_id;
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M158);
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("video_and_image_capture"),
                "VideoCaptureHost::Stop");
+
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  implUtils->ReportStopScreenCapture();
+#endif
 
   const VideoCaptureControllerID& controller_id(device_id);
 

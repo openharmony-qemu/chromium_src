@@ -1,40 +1,4 @@
 diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc	(rejected hunks)
-@@ -282,17 +285,35 @@
- 
- #if BUILDFLAG(CLANG_PROFILING_INSIDE_SANDBOX)
- #include "content/public/common/profiling_utils.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+#include "base/ohos/logger.h"
-+#include "content/public/common/content_switches.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_CACHE)
-+#include "base/path_service.h"
-+#include "base/files/file_path.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+#include "ohos_nweb_ex/overrides/cef/libcef/browser/alloy/alloy_video_load_optimization_config.h"
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-+
- // VLOG additional statements in Fuchsia release builds.
- #if BUILDFLAG(IS_FUCHSIA)
- #define MAYBEVLOG VLOG
- #else
- #define MAYBEVLOG DVLOG
- #endif
- 
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+size_t g_max_renderer_count_override = 0;
-+#endif
-+
- namespace features {
- 
- // When enabled, the IPC channel will not be paused when launching non-guest
- // renderer processes. This makes it possible for all kinds of mojo calls
- // to be sent to the renderer process before OnProcessLaunched fires. When the
 @@ -1582,12 +1639,17 @@ RenderProcessHost* RenderProcessHostImpl::CreateRenderProcessHost(
        flags |= RenderProcessFlags::kForInitialWebUI;
      }
@@ -175,61 +139,6 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
  void RenderProcessHostImpl::OnChannelError() {
    ChildProcessTerminationInfo info =
        GetChildTerminationInfo(true /* already_dead */);
-@@ -5212,15 +5444,29 @@ RenderProcessHost* RenderProcessHostImpl::GetProcessHostForSiteInstance(
- 
-     // Pass a null StoragePartition. Tests with TestBrowserContext using a
-     // RenderProcessHostFactory may not instantiate a StoragePartition, and
-     // creating one here with GetStoragePartition() can run into cross-thread
-     // issues as TestBrowserContext initialization is done on the main thread.
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+    size_t count = RenderProcessHostImpl::GetProcessCountForLimit();
-+    LOG(INFO) << "Request to create a new rendering process, current count: "
-+              << count << " Max: "
-+              << RenderProcessHostImpl::GetMaxRendererProcessCount();
-+#endif  // BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-     render_process_host =
-         CreateRenderProcessHost(browser_context, site_instance);
- 
-     site_instance->set_process_assignment(
-         SiteInstanceProcessAssignment::CREATED_NEW_PROCESS);
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+  ArkwebRenderProcessHostImplUtils::GetProcessHostForSiteInstanceArkweb(
-+    render_process_host,
-+    site_info,
-+    browser_context,
-+    count,
-+    site_instance);
-+#endif  // ARKWEB_RENDER_PROCESS_MODE
-   }
- 
-   // It is important to call PrepareForFutureRequests *after* potentially
-   // creating a process a few statements earlier - doing this avoids violating
-   // the process limit.
-@@ -5781,17 +6050,22 @@ void RenderProcessHostImpl::OnProcessLaunched() {
-   // especially don't want to send the OnRenderProcessHostCreated notification,
-   // since some clients might expect a RenderProcessHostDestroyed() afterwards
-   // to properly cleanup.
-   if (deleting_soon_)
-     return;
--
-+  LOG(INFO) << "[RenderPipeline] OnProcessLaunched: pid="
-+ 	             << (child_process_launcher_ ? child_process_launcher_->GetProcess().Pid() : -1)
-+ 	             << ", GetID()=" << GetID();
-   if (child_process_launcher_) {
-     DCHECK(child_process_launcher_->GetProcess().IsValid());
-     // TODO(crbug.com/40590142): This should be based on
-     // |priority_.GetProcessPriority()|, see similar check below.
-     DCHECK_EQ(blink::kLaunchingProcessIsBackgrounded, !priority_.visible);
--
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+    ArkwebRenderProcessHostImplExt* implExt = static_cast<ArkwebRenderProcessHostImplExt*>(this);
-+    implExt->StartChannelConnectedCheckTask(implExt);
-+#endif
-     // Unpause the channel now that the process is launched. We don't flush it
-     // yet to ensure that any initialization messages sent here (e.g., things
-     // done in response to OnRenderProcessHostCreated; see below) preempt
-     // already queued messages.
-     if (ShouldPauseChannelUntilProcessLaunched()) {
 @@ -6153,11 +6429,11 @@ void RenderProcessHostImpl::ProvideSwapFileForRenderer() {
                allocator->ProvideTemporaryFile(std::move(file));
            },

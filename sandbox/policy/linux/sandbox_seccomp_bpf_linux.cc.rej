@@ -25,19 +25,6 @@ diff a/sandbox/policy/linux/sandbox_seccomp_bpf_linux.cc b/sandbox/policy/linux/
  using sandbox::bpf_dsl::ResultExpr;
  
  #else  // BUILDFLAG(USE_SECCOMP_BPF)
-@@ -204,11 +204,11 @@ std::unique_ptr<BPFBasePolicy> SandboxSeccompBPF::PolicyForSandboxType(
-       return std::make_unique<ServiceProcessPolicy>();
-     case sandbox::mojom::Sandbox::kServiceWithJit:
-       return std::make_unique<ServiceProcessPolicy>();
-     case sandbox::mojom::Sandbox::kSpeechRecognition:
-       return std::make_unique<SpeechRecognitionProcessPolicy>();
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
-     case sandbox::mojom::Sandbox::kOnDeviceTranslation:
-       return std::make_unique<OnDeviceTranslationProcessPolicy>();
-     case sandbox::mojom::Sandbox::kScreenAI:
-       return std::make_unique<ScreenAIProcessPolicy>();
-     case sandbox::mojom::Sandbox::kShapeDetection:
 @@ -217,27 +217,31 @@ std::unique_ptr<BPFBasePolicy> SandboxSeccompBPF::PolicyForSandboxType(
      case sandbox::mojom::Sandbox::kHardwareVideoDecoding:
        return std::make_unique<HardwareVideoDecodingProcessPolicy>(

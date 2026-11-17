@@ -15,7 +15,7 @@
 #include "services/viz/public/mojom/compositing/transferable_resource.mojom-shared.h"
 #include "skia/public/mojom/image_info_mojom_traits.h"
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
 #include "gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h"
 #include "gpu/vulkan/vulkan_ycbcr_info.h"
 #endif

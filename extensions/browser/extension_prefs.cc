@@ -2310,6 +2310,9 @@ void ExtensionPrefs::RegisterProfilePrefs(
   registry->RegisterListPref(pref_names::kExtensionInstallTypeBlocklist);
   registry->RegisterBooleanPref(
       ManifestV2Handler::kMV2UnsupportedAcknowledgedGloballyPref.name, false);
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  registry->RegisterBooleanPref(kPrefNotDisplayInSettings, false);
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
   registry->RegisterStringPref(pref_names::kGlobalShortcutsUuid, std::string());
 
   registry->RegisterBooleanPref(

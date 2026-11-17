@@ -179,20 +179,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
        navigation_request->is_credentialless(),
        navigation_request->ComputeFencedFrameNonce());
    url::Origin top_level_origin =
-@@ -1679,10 +1761,13 @@ NavigationRequest::NavigationRequest(
-     std::optional<base::SafeRef<RenderFrameHostImpl>>
-         rfh_restored_from_back_forward_cache,
-     int initiator_process_id,
-     bool was_opener_suppressed,
-     bool is_pdf,
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+    const std::string& extra_headers,
-+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
-     bool is_embedder_initiated_fenced_frame_navigation,
-     mojo::PendingReceiver<mojom::NavigationRendererCancellationListener>
-         renderer_cancellation_listener,
-     std::optional<std::u16string> embedder_shared_storage_context)
-     : frame_tree_node_(frame_tree_node),
 @@ -1741,10 +1829,11 @@ NavigationRequest::NavigationRequest(
        has_ad_auction_headers_attribute_(frame_tree_node->ad_auction_headers()),
        request_method_(common_params_->method),
@@ -308,21 +294,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
  
    const PolicyContainerPolicies& policies =
        policy_container_builder_->FinalPolicies();
-@@ -8616,10 +8954,14 @@ void NavigationRequest::UpdatePrivateNetworkRequestPolicy() {
-   if (policy_override ==
-       ContentBrowserClient::PrivateNetworkRequestPolicyOverride::
-           kBlockInsteadOfWarn) {
-     private_network_request_policy_ =
-         OverrideToBlockInsteadOfWarn(private_network_request_policy_);
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+    LOG(INFO) << "NavigationRequest::UpdatePrivateNetworkRequestPolicy private_network_request_policy_ "
-+          << static_cast<int>(private_network_request_policy_);
-+#endif
-   }
- 
-   if (policy_override ==
-       ContentBrowserClient::PrivateNetworkRequestPolicyOverride::
-           kWarnInsteadOfBlock) {
 @@ -9007,11 +9359,11 @@ NavigationRequest::GetOriginForURLLoaderFactoryAfterResponse() {
  void NavigationRequest::WriteIntoTrace(
      perfetto::TracedProto<TraceProto> ctx) const {

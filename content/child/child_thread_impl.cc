@@ -967,4 +967,13 @@ void ChildThreadImpl::OnMemoryPressureFromBrowserReceived(
   base::MemoryPressureListenerRegistry::NotifyMemoryPressure(level);
 }
 
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+void ChildThreadImpl::SetWebkitInited() {
+  ChildThreadImpl::GetIOTaskRunner()->PostTask(
+      FROM_HERE,
+      base::BindOnce(&IOThreadState::SetWebkitInited, io_thread_state_));
+}
+#endif
+
 }  // namespace content
+

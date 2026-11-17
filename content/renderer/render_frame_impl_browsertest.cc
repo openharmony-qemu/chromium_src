@@ -259,6 +259,9 @@ class RenderFrameTestObserver : public RenderFrameObserver {
   gfx::Rect last_main_frame_viewport_rect() const {
     return last_main_frame_viewport_rect_;
   }
+#if BUILDFLAG(ARKWEB_TEST)
+  MOCK_METHOD(void, DidSubresourceFiltered, (), (override));
+#endif
 
  private:
   bool visible_;

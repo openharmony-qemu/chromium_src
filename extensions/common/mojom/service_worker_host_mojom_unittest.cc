@@ -94,6 +94,13 @@ class TestServiceWorkerHostImpl : public mojom::ServiceWorkerHost {
       mojo::PendingAssociatedReceiver<mojom::MessagePortHost> port_host)
       override {
   }
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && BUILDFLAG(IS_ARKWEB_EXT)
+  void OpenChannelToBrowser(
+      const PortId& port_id,
+      mojo::PendingAssociatedRemote<mojom::MessagePort> port,
+      mojo::PendingAssociatedReceiver<mojom::MessagePortHost> port_host)
+      override {}
+#endif
   void OpenChannelToTab(int32_t tab_id,
                         int32_t frame_id,
                         const std::optional<std::string>& document_id,

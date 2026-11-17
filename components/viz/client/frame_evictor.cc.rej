@@ -1,29 +1,4 @@
 diff a/components/viz/client/frame_evictor.cc b/components/viz/client/frame_evictor.cc	(rejected hunks)
-@@ -46,13 +49,24 @@ void FrameEvictor::SetVisible(bool visible) {
-     else
-       FrameEvictionManager::GetInstance()->UnlockFrame(this);
-   }
- }
- 
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+std::vector<SurfaceId> FrameEvictor::CollectSurfaceIdsForEviction(bool isProcessMemoryPressure) const {
-+#else
- std::vector<SurfaceId> FrameEvictor::CollectSurfaceIdsForEviction() const {
-+#endif
-   auto ids = client_->CollectSurfaceIdsForEviction();
-   std::vector<SurfaceId> output_ids = std::move(ids.embedded_ids);
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+  // 1: max child surface size
-+  // also need to evict root frame once memory pressure is critical
-+  if (IsEvictUnlockFrameEnabled() && ids.embedded_ids.size() > 1 && !isProcessMemoryPressure) {
-+    ids.ui_compositor_id = viz::SurfaceId();
-+  }
-+#endif
-   auto current = client_->GetCurrentSurfaceId();
-   DCHECK(output_ids.empty() || !current.is_valid() ||
-          base::Contains(output_ids, current));
- 
-   if (output_ids.empty() && current.is_valid()) {
 @@ -62,15 +76,27 @@ std::vector<SurfaceId> FrameEvictor::CollectSurfaceIdsForEviction() const {
    auto pre_nav_surface_id = client_->GetPreNavigationSurfaceId();
    if (pre_nav_surface_id.is_valid()) {

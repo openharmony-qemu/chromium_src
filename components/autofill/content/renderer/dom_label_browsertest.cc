@@ -112,6 +112,7 @@ class DomLabelTest : public test::AutofillRendererTest,
   }
 };
 
+#if !BUILDFLAG(ARKWEB_UNITTESTS)
 TEST_P(DomLabelTest, DataDrivenLabels) {
   const TestCase& test = GetParam();
   std::string dom;

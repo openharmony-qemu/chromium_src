@@ -350,6 +350,12 @@ RootCompositorFrameSinkImpl::~RootCompositorFrameSinkImpl() {
       begin_frame_source());
 }
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+bool RootCompositorFrameSinkImpl::WillEvictSurface(
+    const SurfaceId& surface_id) {
+  return eviction_handler_.WillEvictSurface(surface_id);
+}
+#else
 void RootCompositorFrameSinkImpl::DidEvictSurface(const SurfaceId& surface_id) {
   const SurfaceId& current_surface_id = display_->CurrentSurfaceId();
   if (!current_surface_id.is_valid()) {

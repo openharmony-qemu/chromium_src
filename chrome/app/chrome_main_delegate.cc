@@ -698,10 +698,16 @@ void InitializeUserDataDir(base::CommandLine* command_line) {
   policy::path_parser::CheckUserDataDirPolicy(&user_data_dir);
 #endif  // BUILDFLAG(IS_MAC)
 
+#if BUILDFLAG(IS_ARKWEB)
+  bool isSeparation = command_line->HasSwitch(switches::kEnableCacheDataDirSeparation);
+  const bool specified_directory_was_invalid = SetUserDataDirForArkweb(user_data_dir, isSeparation);
+#else
   const bool specified_directory_was_invalid =
       !user_data_dir.empty() &&
       !base::PathService::OverrideAndCreateIfNeeded(chrome::DIR_USER_DATA,
                                                     user_data_dir, false, true);
+#endif
+
   // Save inaccessible or invalid paths so the user may be prompted later.
   if (specified_directory_was_invalid) {
     chrome::SetInvalidSpecifiedUserDataDir(user_data_dir);

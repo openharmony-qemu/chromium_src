@@ -29,6 +29,8 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_PAGE_VIEWPORT_DESCRIPTION_H_
 #define THIRD_PARTY_BLINK_RENDERER_CORE_PAGE_VIEWPORT_DESCRIPTION_H_
 
+#include <limits>
+
 #include <optional>
 
 #include "third_party/blink/public/mojom/page/display_cutout.mojom-blink.h"
@@ -124,7 +126,12 @@ struct CORE_EXPORT ViewportDescription {
   constexpr static float kValueHighDPI = -9.;
   constexpr static float kValueExtendToZoom = -10.;
 
-  explicit ViewportDescription(Type type = kUserAgentStyleSheet) : type(type) {}
+  explicit ViewportDescription(Type type = kUserAgentStyleSheet) : type(type)
+#if BUILDFLAG(ARKWEB_FLING)
+      , max_fling_velocity_x(std::numeric_limits<float>::max()),
+        max_fling_velocity_y(std::numeric_limits<float>::max())
+#endif
+  {}
 
   // All arguments are in CSS units.
   PageScaleConstraints Resolve(

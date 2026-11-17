@@ -504,6 +504,16 @@ struct EnumTraits<media::mojom::RendererType, ::media::RendererType> {
         return ::media::RendererType::kContentEmbedderDefined;
       case media::mojom::RendererType::kTest:
         return ::media::RendererType::kTest;
+#if BUILDFLAG(ARKWEB_MEDIA)|| BUILDFLAG(ARKWEB_MEDIA_HLS)
+      case ::media::mojom::RendererType::kNative:
+        return ::media::RendererType::kNative;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+      case media::mojom::RendererType::kOHOSCustomMediaPlayer:
+        return ::media::RendererType::kOHOSCustomMediaPlayer;
+#endif // BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+      case media::mojom::RendererType::kOHOSMediaPlayer:
+        return ::media::RendererType::kOHOSMediaPlayer;
+#endif
     }
 
     NOTREACHED();
@@ -555,6 +565,10 @@ struct EnumTraits<media::mojom::DemuxerType, ::media::DemuxerType> {
         return ::media::DemuxerType::kStreamProviderDemuxer;
       case media::mojom::DemuxerType::kManifestDemuxer:
         return ::media::DemuxerType::kManifestDemuxer;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
+      case media::mojom::DemuxerType::kOhosMediaPlayerDemuxer:
+        return ::media::DemuxerType::kOhosMediaPlayerDemuxer;
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
     }
 
     NOTREACHED();

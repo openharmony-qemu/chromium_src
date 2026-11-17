@@ -169,7 +169,12 @@ class BLINK_EXPORT WebElement : public WebNode {
   // the pasted value.
   //
   // This is a no-op if the element is not editable.
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  void PasteText(const WebString& text, bool replace_all, bool should_smart_replace = true,
+               bool suppress_paste_event = false);
+#else
   void PasteText(const WebString& text, bool replace_all, bool smart_replace);
+#endif
 
   // Returns all <label> elements associated to this element.
   std::vector<WebLabelElement> Labels() const;

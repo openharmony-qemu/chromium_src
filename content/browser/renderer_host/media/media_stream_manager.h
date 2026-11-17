@@ -525,7 +525,14 @@ class CONTENT_EXPORT MediaStreamManager
       const base::UnguessableToken& session_id,
       const GlobalRenderFrameHostId& render_frame_host_id) const;
 
+  virtual MediaStreamManagerExt* AsMediaStreamManagerExt() {
+    return nullptr;
+  }
+#if BUILDFLAG(ARKWEB_TEST)
+ public:
+#else
  private:
+#endif // ARKWEB_TEST
   friend class MediaStreamManagerTest;
   FRIEND_TEST_ALL_PREFIXES(MediaStreamManagerTest, DesktopCaptureDeviceStopped);
   FRIEND_TEST_ALL_PREFIXES(MediaStreamManagerTest, DesktopCaptureDeviceChanged);

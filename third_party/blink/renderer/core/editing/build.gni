@@ -381,6 +381,14 @@ blink_core_sources_editing = [
   "visual_caret_movement.h",
 ]
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  blink_core_sources_editing += arkweb_third_party_blink_renderer_core_ohos_adblock_util_sources
+#endif
+
+if (arkweb_menu) {
+  blink_core_sources_editing += arkweb_third_patry_blink_renderer_core_editing_frame_selection_sources
+}
+
 if (is_mac) {
   blink_core_sources_editing += [
     "commands/smart_replace_cf.cc",

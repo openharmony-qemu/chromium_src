@@ -83,30 +83,3 @@ diff a/media/mojo/mojom/BUILD.gn b/media/mojo/mojom/BUILD.gn	(rejected hunks)
        types = [
          {
            mojom = "media.mojom.AudioParameters"
-@@ -415,10 +506,26 @@ mojom("mojom") {
- 
- mojom("media_types") {
-   generate_java = true
-   sources = [ "media_types.mojom" ]
- 
-+  enabled_features = []
-+  if (arkweb_media) {
-+    enabled_features += ["arkweb_media"]
-+  }
-+  if (arkweb_custom_video_player) {
-+    enabled_features += ["arkweb_custom_video_player"]
-+  }
-+
-+  if (arkweb_media_hls) {
-+    enabled_features += ["arkweb_media_hls"]
-+  }
-+
-+  if (arkweb_video_assistant) {
-+    enabled_features += ["arkweb_render_video_view"]
-+  }
-+
-   shared_typemaps = [
-     {
-       types = [
-         {
-           mojom = "media.mojom.AudioPipelineInfo"

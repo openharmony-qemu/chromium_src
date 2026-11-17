@@ -28,23 +28,6 @@ diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/tou
  
  gfx::Vector2dF ComputeLineOffsetFromBottom(const gfx::SelectionBound& bound) {
    gfx::Vector2dF line_offset =
-@@ -124,12 +163,14 @@ void TouchSelectionController::OnSelectionBoundsChanged(
-   // Ensure that |response_pending_input_event_| is cleared after the method
-   // completes, while also making its current value available for the duration
-   // of the call.
-   InputEventType causal_input_event = response_pending_input_event_;
-   response_pending_input_event_ = INPUT_EVENT_TYPE_NONE;
--  base::AutoReset<InputEventType> auto_reset_response_pending_input_event(
--      &response_pending_input_event_, causal_input_event);
-+  base::WeakAutoReset reset_response_pending_input_event(
-+      weak_factory_.GetWeakPtr(),
-+      &TouchSelectionController::response_pending_input_event_,
-+      causal_input_event);
- 
-   if ((start_orientation_ == TouchHandleOrientation::LEFT ||
-        start_orientation_ == TouchHandleOrientation::RIGHT) &&
-       (end_orientation_ == TouchHandleOrientation::RIGHT ||
-        end_orientation_ == TouchHandleOrientation::LEFT)) {
 @@ -637,16 +743,24 @@ void TouchSelectionController::OnSelectionChanged() {
  
  bool TouchSelectionController::ActivateInsertionIfNecessary() {

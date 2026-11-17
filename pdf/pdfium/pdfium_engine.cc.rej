@@ -1,17 +1,4 @@
 diff a/pdf/pdfium/pdfium_engine.cc b/pdf/pdfium/pdfium_engine.cc	(rejected hunks)
-@@ -621,10 +640,12 @@ PDFiumEngine::PDFiumEngine(PDFiumEngineClient* client,
-   IFSDK_PAUSE::user = nullptr;
-   IFSDK_PAUSE::NeedToPauseNow = Pause_NeedToPauseNow;
- }
- 
- PDFiumEngine::~PDFiumEngine() {
-+  in_dtor_ = true;
-+
-   if (!client_->IsPrintPreview()) {
-     base::UmaHistogramLongTimes("PDF.EngineLifetime",
-                                 base::TimeTicks::Now() - engine_creation_time_);
-   }
- #if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
 @@ -4570,25 +4740,39 @@ void PDFiumEngine::MoveRangeSelectionExtent(const gfx::Point& extent) {
    if (!PageIndexInBounds(point_data.page_index) || point_data.char_index < 0) {
      return;

@@ -385,6 +385,7 @@ ManagementGetPermissionWarningsByManifestFunction::Run() {
 }
 
 ExtensionFunction::ResponseAction ManagementLaunchAppFunction::Run() {
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   if (IsRunningOnAndroid()) {
     return RespondNow(Error(keys::kLaunchAppNotSupported));
   }

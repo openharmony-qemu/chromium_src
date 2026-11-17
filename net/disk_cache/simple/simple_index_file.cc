@@ -314,6 +314,10 @@ SimpleIndexFile::IndexWriteResult SimpleIndexFile::SyncWriteToDiskInternal(
   if (!file_operations->DirectoryExists(index_file_directory) &&
       !file_operations->CreateDirectory(index_file_directory)) {
     LOG(ERROR) << "Could not create a directory to hold the index file";
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    LOG_FEEDBACK(ERROR)
+        << "Could not create a directory to hold the index file";
+#endif
     return IndexWriteResult::kFailedToCreateDir;
   }
 

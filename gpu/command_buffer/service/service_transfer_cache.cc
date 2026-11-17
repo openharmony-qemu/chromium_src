@@ -68,6 +68,14 @@ size_t DiscardableCacheSizeLimit() {
   } else {
     return kNormalCacheSizeBytes;
   }
+#elif BUILDFLAG(IS_OHOS)
+  static int memtest = OHOS::NWeb::OhosAdapterHelper::GetInstance().GetSystemPropertiesInstance()
+                     .GetIntParameter("web.debug.memtest", 0);
+  if (base::ohos::IsOhosLowEndDevice() && (memtest == 0 || memtest == 1)) {
+      return kLowEndCacheSizeBytes;
+  } else {
+      return kLargeCacheSizeBytes;
+  }
 #else
   if (base::SysInfo::AmountOfTotalPhysicalMemory() <
       kLargeCacheSizeMemoryThreshold) {

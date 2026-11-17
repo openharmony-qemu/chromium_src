@@ -1,27 +1,4 @@
 diff a/content/browser/renderer_host/navigation_request.h b/content/browser/renderer_host/navigation_request.h	(rejected hunks)
-@@ -89,10 +89,22 @@
- #if BUILDFLAG(IS_ANDROID)
- #include "base/android/scoped_java_ref.h"
- #include "content/browser/android/navigation_handle_proxy.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+#include "arkweb/chromium_ext/content/public/browser/error_page_reload_reason.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
-+#include "arkweb/chromium_ext/content/public/browser/https_upgrades_policy.h"
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+#include "arkweb/chromium_ext/net/base/web_navigation_info.h"
-+#endif
-+
- namespace network {
- struct IntegrityPolicy;
- struct URLLoaderCompletionStatus;
- }  // namespace network
- 
 @@ -1729,10 +1788,13 @@ class CONTENT_EXPORT NavigationRequest
        std::optional<base::SafeRef<RenderFrameHostImpl>>
            rfh_restored_from_back_forward_cache,

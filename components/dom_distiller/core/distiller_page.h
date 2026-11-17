@@ -45,7 +45,7 @@ enum class DistillationParseResult {
 // following the state transitions described along with the class's states.
 // Constructing a DistillerPage should be cheap, as some of the instances can be
 // thrown away without ever being used.
-class DistillerPage {
+class DistillerPage : public DistillerPageOhos {
  public:
   using DistillerPageCallback = base::OnceCallback<void(
       std::unique_ptr<proto::DomDistillerResult> distilled_page,

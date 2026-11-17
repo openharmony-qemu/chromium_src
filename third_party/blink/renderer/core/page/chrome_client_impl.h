@@ -58,14 +58,25 @@ class PagePopupClient;
 class WebAutofillClient;
 class WebRecordReplayClient;
 class WebViewImpl;
+#if BUILDFLAG(IS_ARKWEB)
+class ChromeClientImplExt;
+#endif  // IS_ARKWEB
 
 // Handles window-level notifications from core on behalf of a WebView.
-class CORE_EXPORT ChromeClientImpl final : public ChromeClient {
+#if BUILDFLAG(IS_ARKWEB)
+class CORE_EXPORT ChromeClientImpl : public ChromeClientExt {
+#else
+class CORE_EXPORT ChromeClientImpl : public ChromeClient {
+#endif
  public:
   explicit ChromeClientImpl(WebViewImpl*);
   ~ChromeClientImpl() override;
   void Trace(Visitor* visitor) const override;
 
+#if BUILDFLAG(IS_ARKWEB)
+  friend class ChromeClientImplExt;
+  virtual ChromeClientImplExt* AsChromeClientImplExt() { return nullptr; }
+#endif  // IS_ARKWEB
   // ChromeClient methods:
   WebViewImpl* GetWebView() const override;
   void ChromeDestroyed() override;

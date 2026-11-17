@@ -527,9 +527,20 @@ void AutoscrollController::Animate() {
     case kAutoscrollForDragAndDrop:
       ScheduleMainThreadAnimation();
       if ((base::TimeTicks::Now() - drag_and_drop_autoscroll_start_time_) >
-          kAutoscrollDelay)
+          kAutoscrollDelay) {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+        LOG(DEBUG) << "AutoscrollController kAutoscrollForDragAndDrop "
+                      "Autoscroll start, position:"
+                   << drag_and_drop_autoscroll_reference_position_.ToString();
         autoscroll_layout_object_->Autoscroll(
             drag_and_drop_autoscroll_reference_position_);
+        LOG(DEBUG)
+            << "AutoscrollController kAutoscrollForDragAndDrop Autoscroll end";
+#else
+        autoscroll_layout_object_->Autoscroll(
+            drag_and_drop_autoscroll_reference_position_);
+#endif
+      }
       break;
     case kAutoscrollForSelection: {
       if (!event_handler.MousePressed()) {

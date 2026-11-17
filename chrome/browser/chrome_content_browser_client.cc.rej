@@ -189,36 +189,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
  
  std::vector<std::unique_ptr<blink::URLLoaderThrottle>>
  ChromeContentBrowserClient::CreateURLLoaderThrottlesForKeepAlive(
-@@ -6281,15 +6475,28 @@ void ChromeContentBrowserClient::
-         ash::ExternalFileURLLoaderFactory::Create(profile, render_process_id));
-   }
- #endif  // BUILDFLAG(IS_CHROMEOS)
- 
- #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
--    BUILDFLAG(IS_CHROMEOS)
-+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ARKWEB)
-   {
-     auto* rph = content::RenderProcessHost::FromID(render_process_id);
-     content::BrowserContext* browser_context = rph->GetBrowserContext();
-     DCHECK(browser_context);
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+    factories->emplace(url::kFileScheme,
-+                       content::CreateFileURLLoaderFactory(
-+                           browser_context->GetPath(),
-+                           browser_context->GetSharedCorsOriginAccessList()));
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_HAP_DECOMPRESSED)
-+    factories->emplace(url::kResourcesScheme,
-+                       content::CreateFileURLLoaderFactory(
-+                           browser_context->GetPath(),
-+                           browser_context->GetSharedCorsOriginAccessList()));
-+#endif
-     bool is_initiator_iwa =
-         request_initiator_origin.has_value() &&
-         request_initiator_origin->scheme() == webapps::kIsolatedAppScheme;
-     if (content::AreIsolatedWebAppsEnabled(browser_context) &&
-         !browser_context->ShutdownStarted() && is_initiator_iwa) {
 @@ -6594,23 +6826,44 @@ void ChromeContentBrowserClient::OnNetworkServiceCreated(
    }
  

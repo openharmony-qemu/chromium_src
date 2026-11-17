@@ -15,19 +15,3 @@ diff a/third_party/blink/renderer/platform/image-decoders/jpeg/jpeg_image_decode
  std::unique_ptr<ImageDecoder> CreateJPEGDecoder() {
    return CreateJPEGDecoder(ImageDecoder::kNoDecodedImageByteLimit);
  }
-@@ -586,11 +590,14 @@ TEST(JPEGImageDecoderTest, Gainmap) {
- 
-   // Ensure that the extracted gainmap image contains an appropriately-sized
-   // image.
-   auto gainmap_decoder = std::make_unique<JPEGImageDecoder>(
-       ImageDecoder::kAlphaNotPremultiplied, ColorBehavior::kTransformToSRGB,
--      cc::AuxImage::kGainmap, ImageDecoder::kNoDecodedImageByteLimit);
-+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
-+      cc::AuxImage::kGainmap,
-+#endif
-+      ImageDecoder::kNoDecodedImageByteLimit);
- 
-   gainmap_decoder->SetData(gainmap_data.get(), true);
-   ASSERT_TRUE(gainmap_decoder->IsSizeAvailable());
-   EXPECT_FALSE(gainmap_decoder->Failed());
-   EXPECT_EQ(gfx::Size(33, 25), gainmap_decoder->DecodedSize());

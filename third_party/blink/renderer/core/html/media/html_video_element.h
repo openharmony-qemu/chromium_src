@@ -387,7 +387,29 @@ class CORE_EXPORT HTMLVideoElement final
   std::unique_ptr<CanvasNon2DResourceProvider> snapshot_provider_;
   std::optional<CanvasSnapshotInfo> cached_draw_info_;
   HeapTaskRunnerTimer<HTMLVideoElement> cache_deleting_timer_;
+#if BUILDFLAG(ARKWEB_PIP)
+  bool pip_down_ = true;
+  bool pip_active_ = false;
+#endif
 
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  uint16_t GetVideoPreloadTimeDefault();
+  uint16_t GetVideoMinCacheTimeDefault();
+  uint16_t GetVideoMaxCacheTimeDefault();
+  uint16_t GetVideoMoovSizeDefault();
+  uint16_t GetVideoBitrateDefault();
+  void CheckAndSetValue(const QualifiedName& name, uint16_t* out);
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
+  // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+  uint16_t hbs_preload_time_;
+  uint16_t hbs_min_cache_time_;
+  uint16_t hbs_max_cache_time_;
+  uint16_t hbs_moov_size_;
+  uint16_t hbs_bitrate_;
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  MediaControlsSizingClass sizing_class_;
+#endif // ARKWEB_MEDIA_CAST
   // Paint flags set based on CSS properties, which must be propagated to the
   // cc::Layer.
   cc::PaintFlags::FilterQuality filter_quality_ =

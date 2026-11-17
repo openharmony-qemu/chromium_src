@@ -55,47 +55,6 @@ diff a/chrome/renderer/chrome_content_renderer_client.cc b/chrome/renderer/chrom
  using autofill::PasswordGenerationAgent;
  using base::ASCIIToUTF16;
  using base::UserMetricsAction;
-@@ -425,27 +451,37 @@ void ChromeContentRendererClient::RenderThreadStarted() {
-       WebString::FromASCII(webapps::kIsolatedAppScheme));
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
-         // BUILDFLAG(IS_CHROMEOS)
-   WebSecurityPolicy::RegisterURLSchemeAsCodeCacheWithHashing(
-       WebString::FromASCII(extensions::kExtensionScheme));
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  WebSecurityPolicy::RegisterURLSchemeAsExtension(
-+      WebString::FromASCII(extensions::kArkwebExtensionScheme));
-+  WebSecurityPolicy::RegisterURLSchemeAsCodeCacheWithHashing(
-+      WebString::FromASCII(extensions::kArkwebExtensionScheme));
-+#endif
- #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)
- 
- #if BUILDFLAG(ENABLE_SPELLCHECK)
-   if (!spellcheck_)
-     InitSpellCheck();
- #endif
- 
--  subresource_filter_ruleset_dealer_ =
--      std::make_unique<subresource_filter::UnverifiedRulesetDealer>();
--
- #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
-   phishing_model_setter_ =
-       std::make_unique<safe_browsing::PhishingModelSetterImpl>();
- #endif
- 
-   thread->AddObserver(chrome_observer_.get());
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  subresource_filter_ruleset_dealer_ =
-+      std::make_unique<subresource_filter::UnverifiedRulesetDealer>();
-   thread->AddObserver(subresource_filter_ruleset_dealer_.get());
-+  subresource_filter_user_ruleset_dealer_.reset(
-+      new subresource_filter::UserUnverifiedRulesetDealer());
-+  thread->AddObserver(subresource_filter_user_ruleset_dealer_.get());
-+#endif
- #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
-   thread->AddObserver(phishing_model_setter_.get());
- #endif
- 
-   blink::WebScriptController::RegisterExtension(
 @@ -1474,11 +1560,15 @@ void ChromeContentRendererClient::
  }
  

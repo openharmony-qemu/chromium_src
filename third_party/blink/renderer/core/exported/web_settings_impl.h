@@ -32,6 +32,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_CORE_EXPORTED_WEB_SETTINGS_IMPL_H_
 
 #include "base/memory/raw_ptr.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/public/mojom/v8_cache_options.mojom-blink.h"
 #include "third_party/blink/public/mojom/webpreferences/web_preferences.mojom-blink.h"
 #include "third_party/blink/public/web/web_settings.h"
@@ -42,11 +43,18 @@ namespace blink {
 
 class DevToolsEmulator;
 class Settings;
+#if BUILDFLAG(IS_ARKWEB)
+class WebSettingsImplExt;
+#endif
 
-class CORE_EXPORT WebSettingsImpl final : public WebSettings {
+class CORE_EXPORT WebSettingsImpl : public WebSettings {
  public:
   WebSettingsImpl(Settings*, DevToolsEmulator*);
   ~WebSettingsImpl() = default;
+#if BUILDFLAG(IS_ARKWEB)
+  friend class WebSettingsImplExt;
+  virtual WebSettingsImplExt* AsWebSettingsImplExt() { return nullptr; }
+#endif
 
   void SetFromStrings(const WebString& name, const WebString& value) override;
 

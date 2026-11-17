@@ -6927,11 +6927,24 @@ void ChromeContentBrowserClient::
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
-    BUILDFLAG(IS_CHROMEOS)
+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ARKWEB)
   {
     auto* rph = content::RenderProcessHost::FromID(render_process_id);
     content::BrowserContext* browser_context = rph->GetBrowserContext();
     DCHECK(browser_context);
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+    factories->emplace(url::kFileScheme,
+                       content::CreateFileURLLoaderFactory(
+                           browser_context->GetPath(),
+                           browser_context->GetSharedCorsOriginAccessList()));
+#endif
+
+#if BUILDFLAG(ARKWEB_HAP_DECOMPRESSED)
+    factories->emplace(url::kResourcesScheme,
+                       content::CreateFileURLLoaderFactory(
+                           browser_context->GetPath(),
+                           browser_context->GetSharedCorsOriginAccessList()));
+#endif
     bool is_initiator_iwa = request_initiator_origin.has_value() &&
                             IsIsolatedWebAppOrigin(*request_initiator_origin);
     if (content::AreIsolatedWebAppsEnabled(browser_context) &&

@@ -136,9 +136,13 @@ void RulesetIndexer::Finish() {
 
   auto style_rule_index_offset = style_rule_indexer_.Finish();
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  auto url_rules_index_offset = AsArkWebRulesetIndexerExt()->CallCreateIndexedRuleset();
+#else
   auto url_rules_index_offset = flat::CreateIndexedRuleset(
       builder_, blocklist_offset, allowlist_offset, deactivation_offset,
       style_rule_index_offset, ruleset_id_);
+#endif
   builder_.Finish(url_rules_index_offset);
 }
 

@@ -1175,11 +1175,19 @@ SubmitResult CompositorFrameSinkSupport::MaybeSubmitCompositorFrame(
       break;
   }
 
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+  supportUtils->maximizeResizeCompositorFrame(current_surface, frame_size);
+#endif
+
   if (begin_frame_source_) {
     begin_frame_source_->DidFinishFrame(this,
                                         DisplaySchedulerDrawResult::kUnknown);
     frame_sink_manager_->DidFinishFrame(frame_sink_id_, last_begin_frame_args_);
   }
+
+#if BUILDFLAG(ARKWEB_VIDEO_LTPO)
+  supportUtils->videoLtpoMaybeSubmitCompositorFrame();
+#endif
 
   return SubmitResult::ACCEPTED;
 }

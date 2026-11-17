@@ -538,9 +538,14 @@ void PermissionControllerImpl::GrantPermissionOverrides(
   // notified manually.
   NotifyChangedSubscriptions(old_statuses);
 
+#if BUILDFLAG(ARKWEB_PERMISSION)
+  GrantPermissionOverridesToDelegate(requesting_origin, permissions,
+                                     std::move(callback));
+#else
   UpdateCookieManagerContentSettings(
       /*permission_to_process=*/std::nullopt,
       base::BindOnce(std::move(callback), OverrideStatus::kOverrideSet));
+#endif
 }
 
 void PermissionControllerImpl::ResetPermissionOverrides(
@@ -1009,6 +1014,9 @@ void PermissionControllerImpl::NotifyEventListener() {
     onchange_listeners_callback_for_tests_.Run();
   }
 }
+#if BUILDFLAG(ARKWEB_NOTIFICATION) || BUILDFLAG(ARKWEB_CLIPBOARD)
+#include "arkweb/chromium_ext/content/browser/permissions/permission_controller_impl_ext.cc"
+#endif // BUILDFLAG(ARKWEB_NOTIFICATION) || BUILDFLAG(ARKWEB_CLIPBOARD)
 
 base::WeakPtr<PermissionControllerImpl> PermissionControllerImpl::GetWeakPtr() {
   return weak_factory_.GetWeakPtr();

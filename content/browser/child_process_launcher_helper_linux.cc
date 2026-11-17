@@ -163,7 +163,11 @@ bool ChildProcessLauncherHelper::TerminateProcess(const base::Process& process,
                                                   int exit_code) {
   // TODO(crbug.com/40565504): Determine whether we should also call
   // EnsureProcessTerminated() to make sure of process-exit, and reap it.
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_STARTUP)
+  return ArkwebChildProcessLauncherHelperUtils::TerminateProcessByAppMgr(process);
+#else
   return process.Terminate(exit_code, false);
+#endif
 }
 
 // static
@@ -172,6 +176,10 @@ void ChildProcessLauncherHelper::ForceNormalProcessTerminationSync(
   TRACE_EVENT0("chromeos",
                "ChildProcessLauncherHelper::ForceNormalProcessTerminationSync");
   CHECK(CurrentlyOnProcessLauncherTaskRunner(), base::NotFatalUntil::M159);
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_STARTUP)
+  ArkwebChildProcessLauncherHelperUtils::TerminateProcessByAppMgr(process.process);
+  return;
+#else
   process.process.Terminate(RESULT_CODE_NORMAL_EXIT, false);
   // On POSIX, we must additionally reap the child.
   if (process.zygote) {
@@ -181,6 +189,7 @@ void ChildProcessLauncherHelper::ForceNormalProcessTerminationSync(
   } else {
     base::EnsureProcessTerminated(std::move(process.process));
   }
+#endif
 }
 
 // static

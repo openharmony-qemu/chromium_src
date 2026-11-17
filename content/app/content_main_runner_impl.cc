@@ -1179,6 +1179,13 @@ NO_STACK_PROTECTOR int ContentMainRunnerImpl::Run() {
   bool needs_startup_tracing_after_sandbox_init = false;
   if (!process_type.empty()) {
     if (process_type != switches::kZygoteProcess) {
+      // Zygotes will run this at a later point in time when the command line
+      // has been updated.
+#if BUILDFLAG(IS_ARKWEB)
+      if (!RunRenderRemoteProxy(*command_line)) {
+        return -1;
+      }
+#endif
       // Initialize pseudonymization salt from shared memory before any tracing.
       // See https://crbug.com/40850085.
       MaybeInitializePseudonymizationSaltFromSharedMemory(

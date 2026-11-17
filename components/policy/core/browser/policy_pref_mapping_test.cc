@@ -469,6 +469,8 @@ class PolicyTestCase {
     static constexpr std::string_view kOsList[] = {"win"};
 #elif BUILDFLAG(IS_FUCHSIA)
     static constexpr std::string_view kOsList[] = {"fuchsia"};
+#elif BUILDFLAG(IS_OHOS)
+    static constexpr std::string_view kOsList[] = {"OHOS"};
 #else
 #error "Unknown platform"
 #endif

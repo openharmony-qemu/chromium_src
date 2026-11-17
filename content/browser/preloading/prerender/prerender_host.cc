@@ -51,6 +51,9 @@
 #include "content/public/browser/navigation_controller.h"
 #include "content/public/browser/preloading_trigger_type.h"
 #include "content/public/browser/web_contents_delegate.h"
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+#include "content/public/common/content_switches.h"
+#endif
 #include "content/public/common/content_client.h"
 #include "content/public/common/content_features.h"
 #include "content/public/common/referrer.h"

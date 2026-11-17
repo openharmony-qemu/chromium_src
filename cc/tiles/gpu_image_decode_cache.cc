@@ -62,7 +62,9 @@
 #include "ui/gfx/geometry/size.h"
 #include "ui/gfx/geometry/skia_conversions.h"
 #include "ui/gfx/skia_span_util.h"
-
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+static const int kMaxRenderTargetSize = 8192;
+#endif
 namespace cc {
 
 namespace {
@@ -72,6 +74,10 @@ namespace {
 // be deleted.
 static const int kNormalMaxItemsInCacheForGpu = 2000;
 static const int kSuspendedMaxItemsInCacheForGpu = 0;
+
+#if BUILDFLAG(ARKWEB_GPU_IMAGE_PERSISTENT_CACHE_LIMIT)
+  constexpr size_t kArkWebMaxPersistentCacheMemoryBytes = 32 * 1024 * 1024;
+#endif
 
 // The maximum number of images that we can lock simultaneously in our working
 // set. This is separate from the memory limit, as keeping very large numbers
@@ -1323,6 +1329,20 @@ void GpuImageDecodeCache::AddToPersistentCache(const DrawImage& draw_image,
                                                scoped_refptr<ImageData> data) {
   DCHECK(persistent_cache_.empty() || has_pending_purge_task());
   PostPurgeOldCacheEntriesTask();
+#if BUILDFLAG(ARKWEB_CLIPPED_IMAGE_SCALING)
+  if (ShouldEnableClippedImageScaling()) {
+    int cid = draw_image.frame_key().content_id();
+    int mip = data->upload_scale_mip_level;
+    gfx::Size base_size = draw_image.paint_image().GetSize(AuxImage::kDefault);
+    bool is_clipped = draw_image.src_rect() !=
+      SkIRect::MakeSize(draw_image.paint_image().GetSkISize(AuxImage::kDefault));
+    if (is_clipped && mip > 0) {
+      LOG(DEBUG) << "ArkWebClipImgCache CACHE cid=" << cid
+          << " base=" << base_size.width() << "x" << base_size.height()
+          << " mipLevel=" << mip;
+    }
+  }
+#endif
 
   WillAddCacheEntry(draw_image);
   persistent_cache_memory_size_ += data->GetTotalSize();

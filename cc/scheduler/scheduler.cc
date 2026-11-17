@@ -711,9 +711,13 @@ void Scheduler::BeginImplFrameWithDeadline(const viz::BeginFrameArgs& args) {
         bmf_sent_to_ready_to_commit_estimate - time_since_main_frame_sent <
         bmf_to_activate_threshold;
   }
+
+#if BUILDFLAG(ARKWEB_WEBGL)
+  scheduler_utils_->SetShouldDeferInvalidation(main_thread_response_expected_soon);
+#else
   state_machine_->set_should_defer_invalidation_for_fast_main_frame(
       main_thread_response_expected_soon);
-
+#endif
   BeginImplFrame(adjusted_args, now);
 }
 

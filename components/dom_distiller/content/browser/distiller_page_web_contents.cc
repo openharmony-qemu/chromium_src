@@ -214,6 +214,10 @@ gfx::Size DistillerPageWebContents::GetSizeForNewRenderView(
 void DistillerPageWebContents::DOMContentLoaded(
     content::RenderFrameHost* render_frame_host) {
   if (render_frame_host == &TargetRenderFrameHost()) {
+
+#if BUILDFLAG(ARKWEB_READER_MODE)
+    if (AsExt() && AsExt()->DOMContentLoadedExt(render_frame_host)) return;
+#endif // ARKWEB_READER_MODE
     ExecuteJavaScript();
   }
 }
@@ -229,11 +233,18 @@ void DistillerPageWebContents::DidFinishNavigation(
     content::WebContentsObserver::Observe(nullptr);
     DCHECK(state_ == LOADING_PAGE || state_ == EXECUTING_JAVASCRIPT);
     state_ = PAGELOAD_FAILED;
+  #if BUILDFLAG(ARKWEB_READER_MODE)
+    if (AsExt()) AsExt()->OnWebContentsDistillationFailed(net::ErrorToShortString(navigation_handle->GetNetErrorCode()));
+#else
     OnWebContentsDistillationDone(GURL(), base::TimeTicks(), base::Value());
+#endif // ARKWEB_READER_MODE
   }
 }
 
 void DistillerPageWebContents::ExecuteJavaScript() {
+#if BUILDFLAG(ARKWEB_READER_MODE)
+  if (AsExt() && AsExt()->ExecuteJavaScriptExt()) return;
+#else
   DCHECK_EQ(LOADING_PAGE, state_);
   state_ = EXECUTING_JAVASCRIPT;
   content::WebContentsObserver::Observe(nullptr);
@@ -245,6 +256,7 @@ void DistillerPageWebContents::ExecuteJavaScript() {
   if (source_page_handle_->owned()) {
     source_page_handle_->web_contents()->Stop();
   }
+#endif // ARKWEB_READER_MODE
   RunIsolatedJavaScript(
       &TargetRenderFrameHost(), script_,
       base::BindOnce(&DistillerPageWebContents::OnWebContentsDistillationDone,

@@ -1533,11 +1533,22 @@ int ChromeBrowserMainParts::PostCreateThreads() {
 int ChromeBrowserMainParts::PreMainMessageLoopRun() {
   TRACE_EVENT0("startup", "ChromeBrowserMainParts::PreMainMessageLoopRun");
 
+#if BUILDFLAG(IS_ARKWEB)
+  LOG(INFO) << "PreMainMessageLoopRun start";
+#endif
   result_code_ = PreMainMessageLoopRunImpl();
 
   for (auto& chrome_extra_part : chrome_extra_parts_) {
     chrome_extra_part->PreMainMessageLoopRun();
   }
+
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  if (g_browser_process) {
+    g_browser_process->subresource_filter_ruleset_service();
+    g_browser_process->AsBrowserProcessImplExt()
+        ->subresource_filter_user_ruleset_service();
+  }
+#endif
 
   return result_code_;
 }

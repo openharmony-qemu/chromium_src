@@ -158,6 +158,22 @@ class CC_EXPORT RenderFrameMetadata {
   static constexpr int64_t kInvalidItemSequenceNumber = -1;
   int64_t primary_main_frame_item_sequence_number = kInvalidItemSequenceNumber;
 
+#if BUILDFLAG(IS_ARKWEB)
+  gfx::SizeF scrollable_viewport_size;
+  gfx::SizeF root_layer_size;
+  bool root_overflow_y_hidden = false;
+
+  // Used to position Android bottom bar, whose position is computed by the
+  // renderer compositor.
+  float bottom_controls_height = 0.f;
+  float bottom_controls_shown_ratio = 0.f;
+
+  // Used to offset views that need to be positioned according to the current
+  // min-height. These offsets follow the min-height change animations.
+  float top_controls_min_height_offset = 0.f;
+  float bottom_controls_min_height_offset = 0.f;
+#endif
+
   // Screen-space rectangles of tracked elements (see Element
   // setTrackedElementSubRect).
   viz::TrackedElementRects tracked_element_rects;

@@ -120,8 +120,35 @@ class UnindexedRulesetTestBuilder {
   }
   const std::string& ruleset_contents() const { return ruleset_contents_; }
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  bool AddCssRule(const std::string& selector, bool is_allowlist = false) {
+    proto::CssRule rule;
+    rule.set_css_selector(selector);
+    rule.set_semantics(proto::RULE_SEMANTICS_BLOCKLIST);
+    if (is_allowlist)
+      rule.set_semantics(proto::RULE_SEMANTICS_ALLOWLIST);
+
+    css_rules_.push_back(rule);
+    return !ruleset_writer_.had_error() &&
+           ruleset_writer_.AddCssRule(css_rules_.back());
+  }
+
+  bool AddCssRules(int number_of_rules) {
+    for (int i = 0; i < number_of_rules; ++i) {
+      std::string select = ".advertisement" + base::NumberToString(i);
+      if (!AddCssRule(select, i & 1))
+        return false;
+    }
+    return true;
+  }
+
+  const std::vector<proto::CssRule>& css_rules() const { return css_rules_; }
+#endif
  private:
   std::vector<proto::UrlRule> url_rules_;
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  std::vector<proto::CssRule> css_rules_;
+#endif
   std::vector<proto::StyleRule> style_rules_;
   std::string ruleset_contents_;
   std::unique_ptr<google::protobuf::io::ZeroCopyOutputStream> output_;

@@ -66,8 +66,33 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
 
   if (has_deferred_events_) {
     TRACE_EVENT_INSTANT("input", "Has Deferred");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    { OHOS_TRACE_EVENT0("input", "Has Deferred"); }
+#endif
     return FilterGestureEventResult::kDelayed;
   }
+
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  {
+    OHOS_TRACE_EVENT1(
+        "input", "active_action", "action",
+        (active_touch_action_.has_value()
+             ? cc::TouchActionToString(active_touch_action_.value())
+             : "n/a"));
+  }
+  {
+    OHOS_TRACE_EVENT1(
+        "input", "allowed_action", "action",
+        (allowed_touch_action_.has_value()
+             ? cc::TouchActionToString(allowed_touch_action_.value())
+             : "n/a"));
+  }
+  {
+    OHOS_TRACE_EVENT1(
+        "input", "compositor_allowed_action", "action",
+        cc::TouchActionToString(compositor_allowed_touch_action_));
+  }
+#endif
 
   TRACE_EVENT_INSTANT(
       "input", "active_action", "action",

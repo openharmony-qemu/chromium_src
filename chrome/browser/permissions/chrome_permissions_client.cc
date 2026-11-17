@@ -734,9 +734,12 @@ bool ChromePermissionsClient::CanBypassEmbeddingOriginCheck(
   // Extensions are excluded from origin checks as currently they can request
   // permission from iframes when embedded in non-secure contexts
   // (https://crbug.com/40435309).
-  if (requesting_origin.SchemeIs(extensions::kExtensionScheme)) {
+  if (requesting_origin.SchemeIs(extensions::kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || requesting_origin.SchemeIs(extensions::kArkwebExtensionScheme)
+#endif
+  )
     return true;
-  }
 #endif
   url::Origin embedder = url::Origin::Create(embedding_origin);
 

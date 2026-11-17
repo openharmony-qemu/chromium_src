@@ -71,7 +71,15 @@ struct SameSizeAsLayer : public base::RefCounted<SameSizeAsLayer>,
 #if DCHECK_IS_ON()
   bool allow_remove_for_readd;
 #endif
+  std::unique_ptr<LayerUtils> layer_utils_;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  bool should_overlay_;
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+
   uint8_t bit_fields[2];
+#if BUILDFLAG(IS_ARKWEB) && defined(__arm__)
+  char dummy[8];
+#endif
 };
 
 static_assert(sizeof(Layer) == sizeof(SameSizeAsLayer),

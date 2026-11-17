@@ -1401,7 +1401,24 @@ void AutofillAgent::ApplyFieldAction(
         break;
       case mojom::ActionPersistence::kFill:
         switch (action_type) {
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+          case mojom::FieldActionType::kNotSmartReplaceSelection: {
+            form_control.PasteText(WebString::FromUtf16(value),
+                                   /*replace_all=*/false, false);
+            break;
+          }
+          case mojom::FieldActionType::kManualReplaceSelection: {
+            form_control.PasteText(WebString::FromUtf16(value),
+                                   /*replace_all=*/false, false,
+                                   /*suppress_paste_event=*/true);
+            break;
+          }
+#endif
           case mojom::FieldActionType::kReplaceAll: {
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+            if (AsAutofillAgentExt()->FillFieldWithValue(field_id, value))
+              return;
+#endif
             DoFillFieldWithValue(value, form_control,
                                  WebAutofillState::kAutofilled);
             break;

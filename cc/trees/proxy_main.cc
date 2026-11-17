@@ -714,6 +714,15 @@ void ProxyMain::SetShouldWarmUp() {
                                 base::Unretained(proxy_impl_.get())));
 }
 
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
+void ProxyMain::SetPinchSmoothMode(bool isEnable) {
+  TRACE_EVENT1("cc", "ProxyMain::SetPinchSmoothMode", "isEnable", isEnable);
+  ImplThreadTaskRunner()->PostTask(
+      FROM_HERE, base::BindOnce(&ProxyImpl::SetPinchSmoothModeOnImpl,
+                                base::Unretained(proxy_impl_.get()), isEnable));
+}
+#endif
+
 void ProxyMain::SetNeedsAnimate(BeginMainFrameReason reason, bool urgent) {
   DCHECK(IsMainThread());
   needs_begin_main_frame_ = true;
@@ -721,6 +730,9 @@ void ProxyMain::SetNeedsAnimate(BeginMainFrameReason reason, bool urgent) {
   if (SendCommitRequestToImplThreadIfNeeded(reason, ANIMATE_PIPELINE_STAGE,
                                             urgent)) {
     TRACE_EVENT_INSTANT("cc", "ProxyMain::SetNeedsAnimate", "urgent", urgent);
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  TRACE_EVENT0("cc", "ProxyMain::SetNeedsAnimate");
+#endif
   }
 }
 

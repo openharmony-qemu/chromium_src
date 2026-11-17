@@ -581,12 +581,25 @@ class MediaFileSystemRegistry::MediaFileSystemContextImpl
 // Constructor in 'private' section because depends on private class definition.
 MediaFileSystemRegistry::MediaFileSystemRegistry()
     : file_system_context_(new MediaFileSystemContextImpl) {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (StorageMonitor::GetInstance()) {
+    StorageMonitor::GetInstance()->AddObserver(this);
+  }
+#else
   StorageMonitor::GetInstance()->AddObserver(this);
+#endif
 }
 
 MediaFileSystemRegistry::~MediaFileSystemRegistry() {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (StorageMonitor::GetInstance()) {
   CHECK(StorageMonitor::GetInstance(), base::NotFatalUntil::M161);
   StorageMonitor::GetInstance()->RemoveObserver(this);
+}
+#else
+  CHECK(StorageMonitor::GetInstance(), base::NotFatalUntil::M161);
+  StorageMonitor::GetInstance()->RemoveObserver(this);
+#endif
 }
 
 void MediaFileSystemRegistry::OnPermissionRemoved(

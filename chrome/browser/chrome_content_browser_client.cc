@@ -654,7 +654,7 @@
 #include "third_party/cros_system_api/switches/chrome_switches.h"
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 #include "components/crash/core/app/crash_switches.h"
 #include "components/crash/core/app/crashpad.h"
 #endif
@@ -666,11 +666,15 @@
 #include "components/permissions/android/permissions_reprompt_controller_android.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+#include "components/crash/content/browser/crash_handler_host_linux.h"
+#endif
+
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
-    BUILDFLAG(IS_CHROMEOS)
+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ARKWEB)
 #include "components/webapps/isolated_web_apps/scheme.h"
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
-        // BUILDFLAG(IS_CHROMEOS)
+        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ARKWEB)
 
 #if BUILDFLAG(ENTERPRISE_CLOUD_CONTENT_ANALYSIS)
 #include "chrome/browser/enterprise/connectors/analysis/network_request_proxying_url_loader_factory.h"
@@ -6401,6 +6405,31 @@ ChromeContentBrowserClient::CreateURLLoaderThrottles(
   if (signin_throttle) {
     result.push_back(std::move(signin_throttle));
   }
+
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  ChromeContentBrowserClientUtils::AddSBURLLoaderThrottle(request, frame_tree_node_id, result);
+#endif // BUILDFLAG(ARKWEB_SAFEBROWSING)
+
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+  ChromeContentBrowserClientUtils::NoStatePrefetchContentsExt(
+      browser_context, wc_getter, result);
+#endif  // ARKWEB_NO_STATE_PREFETCH
+
+#if BUILDFLAG(IS_ARKWEB)
+  ChromeContentBrowserClientUtils::AppLinkThrottleExt(request, result,
+                                                      frame_tree_node_id,
+                                                      is_prerendering);
+#endif
+
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  ChromeContentBrowserClientUtils::AddExtraHeadersThrottle(request, result);
+
+  if (base::FeatureList::IsEnabled(features::kExtraHeaderOptEnable)) {
+    LOG(DEBUG) << "ExtraHeaderOptEnable is enabled, need to add extra headers url throttle.";
+    ChromeContentBrowserClientUtils::AddExtraHeadersUrlThrottle(chrome_navigation_ui_data, 
+                                                                result);
+  }
+#endif
 
   if (base::FeatureList::IsEnabled(
           net::features::kEnablePrivateVerificationTokens) &&

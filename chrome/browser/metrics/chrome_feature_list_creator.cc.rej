@@ -37,28 +37,3 @@ diff a/chrome/browser/metrics/chrome_feature_list_creator.cc b/chrome/browser/me
  // Returns a list of extra switch-dependent feature overrides to be applied
  // during FeatureList initialization. Combines the overrides defined at the
  // content layer with additional chrome layer overrides. The overrides
-@@ -114,11 +141,24 @@ void ChromeFeatureListCreator::CreateFeatureList() {
-           variations::switches::kForceVariationIds);
-   CreatePrefService();
-   ConvertFlagsToSwitches();
-   CreateMetricsServices();
-   SetupInitialPrefs();
-+#if BUILDFLAG(IS_ARKWEB_EXT)
-+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
-+  DealGlobalConfig(local_state_.get());
-+#endif
-+#endif
-   SetUpFieldTrials(command_line_variation_ids);
-+
-+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
-+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+          ::switches::kEnableNwebEx)) {
-+    fallback_proxy::ArkwebGlobalListConfig::GetInstance()->Init(
-+        local_state_.get());
-+  }
-+#endif
- }
- 
- void ChromeFeatureListCreator::SetApplicationLocale(const std::string& locale) {
-   actual_locale_ = locale;
-   metrics_services_manager_->GetVariationsService()->EnsureLocaleEquals(locale);

@@ -787,10 +787,11 @@ StyleRuleBase* StyleRuleBase::Clone(
       return MakeGarbageCollected<StyleRuleCounterStyle>(
           To<StyleRuleCounterStyle>(*this));
     case kKeyframe: {
-      StyleRuleKeyframe& keyframe = To<StyleRuleKeyframe>(*this);
+      auto* keyframe_rule = To<StyleRuleKeyframe>(this);
+      std::unique_ptr<Vector<KeyframeOffset>> keys =
+          std::make_unique<Vector<KeyframeOffset>>(keyframe_rule->Keys());
       return MakeGarbageCollected<StyleRuleKeyframe>(
-          std::make_unique<Vector<KeyframeOffset>>(keyframe.Keys()),
-          keyframe.Properties().MutableCopy());
+          std::move(keys), keyframe_rule->Properties().ImmutableCopyIfNeeded());
     }
     case kCharset:
       return MakeGarbageCollected<StyleRuleCharset>(

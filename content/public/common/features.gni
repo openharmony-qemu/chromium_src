@@ -31,7 +31,7 @@ declare_args() {
 # is only enabled for desktop Android, but should be enabled on all Android
 # at some point once the feature is stable. See crbug.com/40418135.
 enable_screen_capture = is_linux || is_chromeos || (is_apple && use_blink) ||
-                        is_win || is_android || is_fuchsia
+                        is_win || is_android || is_fuchsia || is_ohos
 
 assert(
     !enable_separate_renderer_binary || is_win || is_mac || is_linux,

@@ -53,6 +53,7 @@
 #include "components/viz/service/transitions/surface_animation_manager.h"
 #include "media/filters/video_cadence_estimator.h"
 #include "mojo/public/cpp/system/platform_handle.h"
+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/compositor_frame_sink_support_utils.h"
 #include "third_party/perfetto/include/perfetto/tracing/track_event_args.h"
 
 // This determines whether the provided time since last interval corresponds

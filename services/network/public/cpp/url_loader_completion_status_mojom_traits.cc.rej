@@ -1,23 +1,4 @@
 diff a/services/network/public/cpp/url_loader_completion_status_mojom_traits.cc b/services/network/public/cpp/url_loader_completion_status_mojom_traits.cc	(rejected hunks)
-@@ -2,13 +2,18 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
- #include "services/network/public/cpp/url_loader_completion_status_mojom_traits.h"
- 
-+#include "arkweb/build/features/features.h"
- #include "mojo/public/cpp/base/time_mojom_traits.h"
- #include "services/network/public/cpp/network_param_mojom_traits.h"
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+#include "arkweb/chromium_ext/services/network/public/cpp/navigation_info_mojom_traits.h"
-+#endif
-+
- namespace mojo {
- 
- bool StructTraits<network::mojom::BlockedByResponseReasonWrapperDataView,
-                   network::mojom::BlockedByResponseReason>::
-     Read(network::mojom::BlockedByResponseReasonWrapperDataView data,
 @@ -28,17 +33,34 @@ bool StructTraits<network::mojom::URLLoaderCompletionStatusDataView,
        !data.ReadBlockedByResponseReason(&out->blocked_by_response_reason) ||
        !data.ReadResolveErrorInfo(&out->resolve_error_info)) {

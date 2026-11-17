@@ -3,6 +3,10 @@
 // found in the LICENSE file.
 
 #include "content/public/common/content_switch_dependent_feature_overrides.h"
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
+
 
 #include "content/common/features.h"
 #include "content/public/common/content_features.h"

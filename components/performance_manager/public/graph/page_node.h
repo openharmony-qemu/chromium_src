@@ -20,6 +20,11 @@
 #include "components/performance_manager/public/mojom/lifecycle.mojom.h"
 #include "services/metrics/public/cpp/ukm_source_id.h"
 #include "third_party/blink/public/common/permissions/permission_utils.h"
+#include "arkweb/build/features/features.h"
+#include "components/performance_manager/public/resource_attribution/page_context.h"
+#if BUILDFLAG(ARKWEB_PERFORMANCE_PERSISTENT_TASK)
+#include "content/public/browser/global_routing_id.h"
+#endif
 #include "third_party/blink/public/mojom/favicon/favicon_url.mojom-forward.h"
 
 class GURL;

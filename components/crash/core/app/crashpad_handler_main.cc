@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include <memory>
+#include "arkweb/build/features/features.h"
 #include <utility>
 
 #include "base/debug/debugging_buildflags.h"
@@ -12,6 +13,10 @@
 #include "components/gwp_asan/buildflags/buildflags.h"
 #include "third_party/crashpad/crashpad/handler/handler_main.h"
 #include "third_party/crashpad/crashpad/handler/user_stream_data_source.h"
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+#include "base/logging.h"
+#endif
+
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC)
 #include "components/stability_report/user_stream_data_source_posix.h"

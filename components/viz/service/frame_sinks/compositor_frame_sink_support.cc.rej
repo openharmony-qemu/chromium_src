@@ -1,16 +1,4 @@
 diff a/components/viz/service/frame_sinks/compositor_frame_sink_support.cc b/components/viz/service/frame_sinks/compositor_frame_sink_support.cc	(rejected hunks)
-@@ -48,10 +48,11 @@
- #include "components/viz/service/surfaces/surface.h"
- #include "components/viz/service/surfaces/surface_reference.h"
- #include "components/viz/service/transitions/surface_animation_manager.h"
- #include "media/filters/video_cadence_estimator.h"
- #include "mojo/public/cpp/system/platform_handle.h"
-+#include "arkweb/chromium_ext/components/viz/service/frame_sinks/compositor_frame_sink_support_utils.h"
- 
- // This determines whether the provided time since last interval corresponds
- // to a cadence frame that needs to be rendered.
- bool HasElapsedCadenceInterval(
-     base::TimeDelta render_interval,
 @@ -730,17 +836,32 @@ SubmitResult CompositorFrameSinkSupport::MaybeSubmitCompositorFrame(
          frame_sink_id_.WriteIntoTrace(ctx.Wrap(data->set_frame_sink_id()));
          data->set_surface_frame_trace_id(

@@ -10,6 +10,9 @@
 #include <memory>
 #include <string>
 #include <string_view>
+#include "build/build_config.h"
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/base/process/process_handle_posix_ex.h"
 
 #include "base/byte_size.h"
 #include "base/check.h"

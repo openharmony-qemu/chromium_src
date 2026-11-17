@@ -38,16 +38,3 @@ diff a/chrome/browser/enterprise/connectors/device_trust/device_trust_service_fa
        profile->GetCloudPolicyManager();
    if (user_policy_manager) {
      auto* core = user_policy_manager->core();
-@@ -63,11 +63,11 @@ policy::CloudPolicyStore* GetUserCloudPolicyStore(Profile* profile) {
-       return core->store();
-     }
-   }
-   return nullptr;
- }
--#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(ARKWEB_ASAN)
- 
- }  // namespace
- 
- namespace enterprise_connectors {
- 

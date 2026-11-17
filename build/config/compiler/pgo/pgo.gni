@@ -8,9 +8,14 @@ import("//build/config/cronet/config.gni")
 import("//build/config/dcheck_always_on.gni")
 import("//build/config/features.gni")
 import("//build_overrides/build.gni")
+import("//build/config/coverage/coverage.gni")
 
 if (is_ios) {
   import("//build/config/apple/mobile_config.gni")
+}
+
+declare_args() {
+  arkweb_test = false
 }
 
 declare_args() {

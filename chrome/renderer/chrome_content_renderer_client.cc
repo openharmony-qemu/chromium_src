@@ -1754,7 +1754,11 @@ bool ChromeContentRendererClient::IsSafeRedirectTarget(
     const GURL& target_url,
     const std::optional<url::Origin>& request_initiator) {
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
-  if (target_url.SchemeIs(extensions::kExtensionScheme)) {
+  if (target_url.SchemeIs(extensions::kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || target_url.SchemeIs(extensions::kArkwebExtensionScheme)
+#endif
+  ) {
     // Use a scoped_refptr to keep the extension alive, since this code can be
     // executed on a worker thread. See https://crbug.com/500566906.
     scoped_refptr<const extensions::Extension> extension =

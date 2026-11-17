@@ -3,10 +3,15 @@
 // found in the LICENSE file.
 
 #include "services/network/public/cpp/url_loader_completion_status_mojom_traits.h"
+#include "arkweb/build/features/features.h"
 
 #include "mojo/public/cpp/base/byte_size_mojom_traits.h"
 #include "mojo/public/cpp/base/time_mojom_traits.h"
 #include "services/network/public/cpp/network_param_mojom_traits.h"
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+#include "arkweb/chromium_ext/services/network/public/cpp/navigation_info_mojom_traits.h"
+#endif
+
 #include "services/network/public/cpp/ssl_info_mojom_traits.h"
 
 namespace mojo {

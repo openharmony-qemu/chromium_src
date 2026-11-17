@@ -23,6 +23,7 @@
 #include <algorithm>
 #include <array>
 #include <memory>
+#include "arkweb/build/features/features.h"
 #include <string_view>
 
 #include "base/containers/heap_array.h"
@@ -35,6 +36,7 @@
 #include "base/trace_event/trace_event.h"
 #include "build/build_config.h"
 #include "media/media_buildflags.h"
+#include "ohos_nweb/src/sysevent/event_reporter.h"
 #include "skia/ext/cicp.h"
 #include "third_party/blink/public/common/buildflags.h"
 #include "third_party/blink/public/common/features.h"

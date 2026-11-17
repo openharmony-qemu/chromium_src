@@ -1,16 +1,4 @@
 diff a/content/browser/renderer_host/navigation_controller_impl.cc b/content/browser/renderer_host/navigation_controller_impl.cc	(rejected hunks)
-@@ -56,10 +56,11 @@
- #include "base/trace_event/optional_trace_event.h"
- #include "base/trace_event/trace_event.h"
- #include "base/types/optional_util.h"
- #include "build/build_config.h"
- #include "cc/base/switches.h"
-+#include "arkweb/chromium_ext/content/public/common/content_switches_ext.h"
- #include "content/browser/bad_message.h"
- #include "content/browser/blob_storage/chrome_blob_storage_context.h"
- #include "content/browser/browser_context_impl.h"
- #include "content/browser/browser_url_handler_impl.h"
- #include "content/browser/devtools/devtools_instrumentation.h"
 @@ -4059,10 +4257,14 @@ base::WeakPtr<NavigationHandle> NavigationControllerImpl::NavigateWithoutEntry(
    // "Open link in new tab"). If the navigation must wait on the current
    // RenderFrameHost to execute its BeforeUnload event, the navigation start

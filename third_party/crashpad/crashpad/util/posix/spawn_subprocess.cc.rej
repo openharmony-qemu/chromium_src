@@ -1,19 +1,4 @@
 diff a/third_party/crashpad/crashpad/util/posix/spawn_subprocess.cc b/third_party/crashpad/crashpad/util/posix/spawn_subprocess.cc	(rejected hunks)
-@@ -18,10 +18,14 @@
- #include <spawn.h>
- #include <stdlib.h>
- #include <string.h>
- #include <sys/wait.h>
- #include <unistd.h>
-+#include "arkweb/build/features/features.h"
-+#if BUILDFLAG(ARKWEB_CRASHPAD_FORK)
-+#include <sys/syscall.h>
-+#endif
- 
- #include "base/check.h"
- #include "base/check_op.h"
- #include "base/logging.h"
- #include "base/posix/eintr_wrapper.h"
 @@ -197,13 +205,34 @@ bool SpawnSubprocess(const std::vector<std::string>& argv,
  
      CloseMultipleNowOrOnExec(STDERR_FILENO + 1, preserve_fd);

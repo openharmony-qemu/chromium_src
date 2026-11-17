@@ -21,6 +21,10 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_CRASHPAD_FORK)
+#include <sys/syscall.h>
+#endif
 
 #include <set>
 #include <string>

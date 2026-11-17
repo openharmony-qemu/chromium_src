@@ -836,6 +836,22 @@
 #include "chrome/browser/search/instant_service_factory.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+#include "cef/ohos_cef_ext/libcef/browser/net_service/net_helpers.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+#include "arkweb/chromium_ext/chrome/browser/devtools/devtools_manager_delegate.h"
+#endif // BUILDFLAG(ARKWEB_DEVTOOLS)
+
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+#include "arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_interceptor.h"
+#endif
+
 #include "base/win/windows_h_disallowed.h"
 
 using blink::mojom::EffectiveConnectionType;

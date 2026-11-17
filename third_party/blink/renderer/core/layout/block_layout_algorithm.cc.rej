@@ -1,22 +1,4 @@
 diff a/third_party/blink/renderer/core/layout/block_layout_algorithm.cc b/third_party/blink/renderer/core/layout/block_layout_algorithm.cc	(rejected hunks)
-@@ -252,11 +252,17 @@ LayoutUnit WebkitTextAlignAndJustifySelfOffset(
- 
-   const StyleSelfAlignmentData alignment_data = child_style.ResolvedJustifySelf(
-       {ItemPosition::kNormal, OverflowAlignment::kDefault}, &style);
-   ItemPosition justify_self = alignment_data.GetPosition();
-   OverflowAlignment safe = OverflowAlignment::kSafe;
-+#if BUILDFLAG(IS_ARKWEB)
-+  // revert pr https://chromium-review.googlesource.com/c/chromium/src/+/6509722
-+  if (RuntimeEnabledFeatures::LayoutJustifySelfForBlocksEnabled() &&
-+      justify_self != ItemPosition::kNormal) {
-+#else
-   if (justify_self != ItemPosition::kNormal) {
-+#endif
-     safe = alignment_data.Overflow();
-   } else {
-     justify_self = WebkitTextToItemPosition(style.GetTextAlign());
-   }
-   auto FreeSpace = [&]() -> LayoutUnit {
 @@ -3235,22 +3241,40 @@ BoxStrut BlockLayoutAlgorithm::CalculateMargins(
                                       child_style.GetWritingDirection(),
                                       /* is_new_fc */ false);

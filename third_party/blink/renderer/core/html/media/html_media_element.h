@@ -1233,6 +1233,10 @@ class CORE_EXPORT HTMLMediaElement
   Member<MediaControls> media_controls_;
   Member<HTMLMediaElementControlsList> controls_list_;
 
+ public:
+  HTMLMediaElementUtils html_media_element_utils_;
+ 
+ private:
   // Used by WebMediaPlayer's lazy load to notify when the element becomes
   // visible. Distinct from LazyLoadMediaObserver which handles loading=lazy.
   Member<IntersectionObserver> player_lazy_load_intersection_observer_;

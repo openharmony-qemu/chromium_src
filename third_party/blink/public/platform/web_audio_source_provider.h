@@ -26,6 +26,7 @@
 #define THIRD_PARTY_BLINK_PUBLIC_PLATFORM_WEB_AUDIO_SOURCE_PROVIDER_H_
 
 #include "base/containers/span.h"
+#include "base/functional/callback.h"
 
 namespace blink {
 

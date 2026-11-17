@@ -616,7 +616,11 @@ BASE_FEATURE(kEnableDevtoolsDeepLinkViaExtensibilityApi,
 // Prevents an opener from being returned when a BlobURL is cross-site to the
 // window's top-level site.
 BASE_FEATURE(kEnforceNoopenerOnBlobURLNavigation,
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+             base::FEATURE_DISABLED_BY_DEFAULT);
+#else
              base::FEATURE_ENABLED_BY_DEFAULT);
+#endif
 
 // Killswitch for restrictions on blob URL creation in PDF processes, in case
 // regressions are encountered in the wild. See https://crbug.com/540051167.

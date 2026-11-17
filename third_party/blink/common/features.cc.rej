@@ -1,20 +1,4 @@
 diff a/third_party/blink/common/features.cc b/third_party/blink/common/features.cc	(rejected hunks)
-@@ -639,11 +640,15 @@ BASE_FEATURE_ENUM_PARAM(
-     &enable_lazy_load_image_for_invisible_page_types);
- 
- // Prevents an opener from being returned when a BlobURL is cross-site to the
- // window's top-level site.
- BASE_FEATURE(kEnforceNoopenerOnBlobURLNavigation,
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+             base::FEATURE_DISABLED_BY_DEFAULT);
-+#else
-              base::FEATURE_ENABLED_BY_DEFAULT);
-+#endif
- 
- BASE_FEATURE(kEventTimingIgnorePresentationTimeFromUnexpectedFrameSource,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- 
- BASE_FEATURE(kExpandCompositedCullRect, base::FEATURE_ENABLED_BY_DEFAULT);
 @@ -1542,11 +1568,11 @@ BASE_FEATURE(kLowLatencyWebGLImageChromium,
  #endif
  );

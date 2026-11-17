@@ -147,6 +147,10 @@ bool TextFragmentAnchor::GenerateNewTokenForSameDocument(
     const DocumentLoader& loader,
     WebFrameLoadType load_type,
     mojom::blink::SameDocumentNavigationType same_document_navigation_type) {
+#if BUILDFLAG(ARKWEB_AI)
+  if (TextFragmentAnchorUtils::ShouldIgnoreToken(loader))
+    return true;
+#endif
   if ((load_type != WebFrameLoadType::kStandard &&
        load_type != WebFrameLoadType::kReplaceCurrentItem) ||
       (same_document_navigation_type !=

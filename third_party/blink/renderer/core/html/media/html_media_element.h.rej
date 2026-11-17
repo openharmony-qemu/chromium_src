@@ -96,21 +96,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_p
    bool should_delay_load_event_ : 1;
    bool have_fired_loaded_data_ : 1;
    bool can_autoplay_ : 1;
-@@ -1056,10 +1244,14 @@ class CORE_EXPORT HTMLMediaElement
-   RemotePlaybackClient* remote_playback_client_ = nullptr;
- 
-   Member<MediaControls> media_controls_;
-   Member<HTMLMediaElementControlsList> controls_list_;
- 
-+ public:
-+  HTMLMediaElementUtils html_media_element_utils_;
-+ 
-+ private:
-   Member<IntersectionObserver> lazy_load_intersection_observer_;
- 
-   Member<DisallowNewWrapper<
-       HeapMojoAssociatedRemote<media::mojom::blink::MediaPlayerHost>>>
-       media_player_host_remote_;
 @@ -1076,14 +1268,43 @@ class CORE_EXPORT HTMLMediaElement
    Member<DisallowNewWrapper<
        HeapMojoAssociatedReceiverSet<media::mojom::blink::MediaPlayer,

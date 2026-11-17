@@ -935,6 +935,9 @@ void SchedulerStateMachine::WillCommit(bool commit_has_no_updates) {
   }
   UpdateConsecutiveNoDamageThrottlingInterval();
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  TRACE_EVENT0("cc", "SchedulerStateMachine::WillCommit");
+#endif
   bool can_have_pending_tree =
       commit_has_no_updates &&
       (settings_.main_frame_before_activation_enabled ||

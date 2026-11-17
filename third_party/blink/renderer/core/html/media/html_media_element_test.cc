@@ -382,6 +382,33 @@ class TestMediaPlayerObserver final
     received_video_frame_availability_.reset();
   }
 
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  void OnVideoPlaying(media::mojom::blink::VideoAttributesForVASTPtr
+                          video_attributes) override {}
+  void OnUpdateVideoAttributes(media::mojom::blink::VideoAttributesForVASTPtr
+                                   video_attributes) override {}
+  void OnVideoDestroyed() override {}
+  void OnFullScreenOverlayEnter(media::mojom::blink::MediaInfoForVASTPtr media_info) override {}
+  void OnAVCastStarted(media::mojom::blink::MediaInfoForVASTPtr media_info) override {}
+  void UpdatePlayStateOverlay(uint32_t playState) override {}
+  void MutedChangedOverlay(bool muted) override {}
+  void PlaybackRateChangedOverlay(double playback_rate) override {}
+
+  void DurationChangedOverlay(double duration) override {}
+  void TimeUpdateOverlay(double current_time) override {}
+  void BufferedEndTimeChangedOverlay(double buffered_end_time) override {}
+  void EndedOverlay() override {}
+
+  void FullscreenChangedOverlay(bool fullscreen) override {}
+  void SeekingOverlay() override {}
+  void SeekingFinishedOverlay() override {}
+  void ErrorOverlay(int32_t error_code, const String& error_msg) override {}
+  void VideoSizeChangedOverlay(int32_t width, int32_t height) override {}
+  void FullscreenOverlayChanged(
+      bool fullscreen_overlay, const String& decoder_name) override {}
+  void OnVolumeChanged(double volume) override {}
+#endif  // ARKWEB_VIDEO_ASSISTANT
+
   // Getters used from HTMLMediaElementTest.
   bool received_media_playing() const { return received_media_playing_; }
 

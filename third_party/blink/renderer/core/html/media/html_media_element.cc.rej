@@ -88,26 +88,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
  
        // These steps should not be necessary, but if `play()` is called before
        // a source change, we may get into a state where `paused_ == false` and
-@@ -4595,10 +4889,19 @@ void HTMLMediaElement::SetNetworkState(NetworkState state,
-     return;
- 
-   network_state_ = state;
-   if (update_media_controls && GetMediaControls())
-     GetMediaControls()->NetworkStateChanged();
-+
-+#if BUILDFLAG(ARKWEB_ACCESSIBILITY) && !defined(COMPONENT_BUILD)
-+  Document &document = GetDocument();
-+  AXObjectCacheImpl *cache = static_cast<AXObjectCacheImpl *>(document.ExistingAXObjectCache());
-+  if (cache) {
-+    AXObject *obj = cache->Get(this);
-+    cache->MarkAXObjectDirty(obj);
-+  }
-+#endif
- }
- 
- void HTMLMediaElement::VideoWillBeDrawnToCanvas() const {
-   DCHECK(IsHTMLVideoElement());
-   UseCounter::Count(GetDocument(), WebFeature::kVideoInCanvas);
 @@ -4983,16 +5329,22 @@ void HTMLMediaElement::RequestPause(bool triggered_by_user) {
                      : WebMediaPlayer::PauseReason::kPauseRequestedInternally);
  }

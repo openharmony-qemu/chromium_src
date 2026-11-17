@@ -1802,9 +1802,27 @@ class CONTENT_EXPORT RenderFrameImpl
   // the incoming NavigationState.
   bool is_committing_same_document_navigation_ = false;
 
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  uint32_t nweb_id_ = 0;
+  uint64_t blankless_key_ = base::ohos::BlanklessController::INVALID_BLANKLESS_KEY;
+  uint64_t frame_sink_id_ = 0;
+  int64_t pref_hash_ = 0;
+#endif
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  viz::FrameSinkId cached_blank_screen_frame_sink_id_;
+#endif
+#if BUILDFLAG(ARKWEB_USERAGENT)
+  bool viewport_meta_enabled_{false};
+#endif
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  bool is_offscreen_{false};
+#endif
+  raw_ptr<RenderFrameImplUtils> implUtils;
+
   base::WeakPtrFactory<RenderFrameImpl> weak_factory_{this};
 };
 
 }  // namespace content
 
+#include "arkweb/chromium_ext/content/renderer/media/ohos/arkweb_media_factory_ext.h"
 #endif  // CONTENT_RENDERER_RENDER_FRAME_IMPL_H_

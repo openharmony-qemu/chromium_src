@@ -1554,8 +1554,11 @@ int ChromeBrowserMainParts::PreMainMessageLoopRun() {
 void ChromeBrowserMainParts::PreProfileInit() {
   TRACE_EVENT0("startup", "ChromeBrowserMainParts::PreProfileInit");
 
+#if !BUILDFLAG(IS_OHOS)
+  // TODO:OHOS
   media::AudioManager::SetGlobalAppName(
       l10n_util::GetStringUTF8(IDS_SHORT_PRODUCT_NAME));
+#endif
 
   for (auto& chrome_extra_part : chrome_extra_parts_) {
     chrome_extra_part->PreProfileInit();
@@ -1943,6 +1946,11 @@ int ChromeBrowserMainParts::PreMainMessageLoopRunImpl() {
   // and more directly Profile.CreateAndInitializeProfile.
   StartupProfileInfo profile_info = CreateInitialProfile(
       user_data_dir_, *base::CommandLine::ForCurrentProcess());
+#if !BUILDFLAG(IS_OHOS)
+  // TODO:OHOS
+  if (profile_info.mode == StartupProfileMode::kError)
+    return content::RESULT_CODE_NORMAL_EXIT;
+#endif
 
   if (profile_info.mode == StartupProfileMode::kError) {
     return content::RESULT_CODE_NORMAL_EXIT;

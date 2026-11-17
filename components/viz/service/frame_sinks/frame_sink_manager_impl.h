@@ -74,6 +74,7 @@ class HintSessionFactory;
 class InputManager;
 class OutputSurfaceProvider;
 class SharedImageInterfaceProvider;
+class FrameSinkManagerImplUtils;
 struct VideoCaptureTarget;
 #if BUILDFLAG(IS_MAC)
 class ExternalBeginFrameSourceMojoMac;

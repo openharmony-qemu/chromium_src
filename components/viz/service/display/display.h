@@ -69,7 +69,13 @@ class OutputSurface;
 class RendererSettings;
 class SkiaOutputSurface;
 class SoftwareRenderer;
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+class DumpFrameObserver;
+#endif
 class OcclusionCuller;
+#if !defined(COMPONENT_BUILD) // FIXME
+class ArkwebDisplayUtils;
+#endif
 
 class VIZ_SERVICE_EXPORT DisplayObserver : public base::CheckedObserver {
  public:

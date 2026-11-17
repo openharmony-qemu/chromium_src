@@ -68,9 +68,12 @@ namespace chrome {
 class WebRtcLoggingAgentImpl;
 }  // namespace chrome
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
 namespace subresource_filter {
 class UnverifiedRulesetDealer;
+class UserUnverifiedRulesetDealer;
 }
+#endif
 
 namespace url {
 class Origin;
@@ -79,6 +82,8 @@ class Origin;
 namespace web_cache {
 class WebCacheImpl;
 }
+
+class ArkWebChromeContentRendererClientExt;
 
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
 namespace extensions {

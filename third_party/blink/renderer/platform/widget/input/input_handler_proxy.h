@@ -44,6 +44,7 @@ class WebInputEventAttribution;
 class WebMouseWheelEvent;
 class WebTouchEvent;
 class ElasticOverscrollController;
+class InputHandlerProxyUtils;
 }  // namespace blink
 
 namespace blink {

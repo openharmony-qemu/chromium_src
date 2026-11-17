@@ -39,6 +39,8 @@ class StyleFetchedImage;
 class StyleImage;
 class TextPaintTimingDetector;
 class StyleImage;
+class PaintTimingDetectorUtils;
+class PTDSupplementForBL;
 
 // `PaintTimingDetector` receives signals when text and image elements are
 // painted and forwards those signals to more specific paint detectors

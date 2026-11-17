@@ -22,18 +22,6 @@ diff a/content/browser/renderer_host/navigation_request.h b/content/browser/rend
  struct URLLoaderCompletionStatus;
  }  // namespace network
  
-@@ -111,10 +123,11 @@ class NavigatorDelegate;
- class PrefetchedSignedExchangeCache;
- class PrerenderHostRegistry;
- class RenderFrameHostCSPContext;
- class ServiceWorkerMainResourceHandle;
- class SubframeHistoryNavigationThrottle;
-+class NavigationRequestUtils;
- 
- // The primary implementation of NavigationHandle.
- //
- // Lives from navigation start until the navigation has been committed.
- class CONTENT_EXPORT NavigationRequest
 @@ -126,10 +139,16 @@ class CONTENT_EXPORT NavigationRequest
        private RenderProcessHostObserver,
        private network::mojom::TrustTokenAccessObserver,

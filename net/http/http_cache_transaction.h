@@ -50,6 +50,7 @@ class PartialData;
 struct HttpRequestInfo;
 struct LoadTimingInfo;
 class SSLPrivateKey;
+class HttpTransactionUtils;
 
 // This is the transaction that is returned by the HttpCache transaction
 // factory.

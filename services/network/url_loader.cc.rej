@@ -138,20 +138,6 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
  }
  
  void URLLoader::ProcessInboundSharedStorageInterceptorOnReceivedRedirect(
-@@ -1070,10 +1165,13 @@ void URLLoader::OnAuthRequired(net::URLRequest* url_request,
-     return;
-   }
- 
-   DCHECK(!auth_challenge_responder_receiver_.is_bound());
- 
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  url_loader_utils_->SetPreloadFlagUnSupport();
-+#endif
-   url_loader_network_observer_->OnAuthRequired(
-       fetch_window_id_, request_id_, url_request_->url(), first_auth_attempt_,
-       auth_info, url_request->response_headers(),
-       auth_challenge_responder_receiver_.BindNewPipeAndPassRemote());
- 
 @@ -1284,17 +1416,38 @@ void URLLoader::ContinueOnResponseStarted() {
    // Response Blocking / ORB).
    if (factory_params_->is_orb_enabled) {

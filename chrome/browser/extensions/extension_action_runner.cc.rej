@@ -14,19 +14,3 @@ diff a/chrome/browser/extensions/extension_action_runner.cc b/chrome/browser/ext
  #include "chrome/browser/ui/browser_finder.h"
  #include "chrome/browser/ui/browser_window.h"
  #include "chrome/browser/ui/extensions/extensions_dialogs.h"
-@@ -458,10 +469,15 @@ void ExtensionActionRunner::DidFinishNavigation(
-                                           navigation_handle->GetNavigationId());
-   }
- }
- 
- void ExtensionActionRunner::WebContentsDestroyed() {
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  if (!web_contents() || ExtensionTabUtil::GetTabId(web_contents()) < 0) {
-+    return;
-+  }
-+#endif
-   ExtensionActionDispatcher::Get(browser_context_)
-       ->ClearAllValuesForTab(web_contents());
- 
-   declarative_net_request::RulesMonitorService* rules_monitor_service =
-       declarative_net_request::RulesMonitorService::Get(browser_context_);

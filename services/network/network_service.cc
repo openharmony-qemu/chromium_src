@@ -774,7 +774,12 @@ void NetworkService::CreateNetworkContext(
     return;
   }
 #endif  // BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) \
+    || BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK) || BUILDFLAG(ARKWEB_CUSTOM_DNS)
+  owned_network_contexts_.emplace(std::make_unique<ArkWebNetworkContextExt>(
+#else
   owned_network_contexts_.emplace(std::make_unique<NetworkContext>(
+#endif
       this, std::move(receiver), std::move(params),
       base::BindOnce(&NetworkService::OnNetworkContextConnectionClosed,
                      base::Unretained(this))));

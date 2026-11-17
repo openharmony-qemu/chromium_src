@@ -13,66 +13,6 @@ diff a/content/browser/devtools/devtools_session.cc b/content/browser/devtools/d
  #include "content/browser/devtools/render_frame_devtools_agent_host.h"
  #include "content/public/browser/devtools_external_agent_proxy_delegate.h"
  #include "content/public/browser/devtools_manager_delegate.h"
-@@ -21,10 +23,59 @@
- #include "third_party/inspector_protocol/crdtp/dispatch.h"
- #include "third_party/inspector_protocol/crdtp/json.h"
- 
- namespace content {
- namespace {
-+
-+// Local adaptation: ArkWeb's crdtp::cbor does not have GetString8ValueFromMap.
-+// This replicates the upstream utility to extract a STRING8 value for a given
-+// key from a CBOR-encoded map, without enforcing id/method presence.
-+crdtp::span<uint8_t> GetCBORMapString8Value(crdtp::span<uint8_t> message,
-+                                            crdtp::span<uint8_t> key) {
-+  crdtp::cbor::CBORTokenizer tokenizer(message);
-+  if (tokenizer.TokenTag() != crdtp::cbor::CBORTokenTag::ENVELOPE) {
-+    return {};
-+  }
-+  tokenizer.EnterEnvelope();
-+  if (tokenizer.TokenTag() != crdtp::cbor::CBORTokenTag::MAP_START) {
-+    return {};
-+  }
-+  tokenizer.Next();
-+  crdtp::span<uint8_t> result;
-+  bool found_key = false;
-+  bool found_value = false;
-+  bool is_key = true;
-+  while (tokenizer.TokenTag() != crdtp::cbor::CBORTokenTag::STOP &&
-+         tokenizer.TokenTag() != crdtp::cbor::CBORTokenTag::DONE &&
-+         tokenizer.TokenTag() != crdtp::cbor::CBORTokenTag::ERROR_VALUE) {
-+    if (tokenizer.TokenTag() == crdtp::cbor::CBORTokenTag::MAP_START ||
-+        tokenizer.TokenTag() == crdtp::cbor::CBORTokenTag::ARRAY_START) {
-+      return {};
-+    }
-+    if (is_key) {
-+      if (tokenizer.TokenTag() == crdtp::cbor::CBORTokenTag::STRING8 &&
-+          crdtp::SpanEquals(tokenizer.GetString8(), key)) {
-+        if (found_key) {
-+          return {};
-+        }
-+        found_key = true;
-+      }
-+    } else if (found_key && !found_value) {
-+      if (tokenizer.TokenTag() == crdtp::cbor::CBORTokenTag::STRING8) {
-+        result = tokenizer.GetString8();
-+      }
-+      found_value = true;
-+    }
-+    tokenizer.Next();
-+    is_key = !is_key;
-+  }
-+  if (tokenizer.TokenTag() != crdtp::cbor::CBORTokenTag::STOP) {
-+    return {};
-+  }
-+  return result;
-+}
-+
- // Keep in sync with WebDevToolsAgent::ShouldInterruptForMethod.
- // TODO(petermarshall): find a way to share this.
- bool ShouldSendOnIO(crdtp::span<uint8_t> method) {
-   static auto* kEntries = new std::vector<crdtp::span<uint8_t>>{
-       crdtp::SpanFrom("Debugger.getPossibleBreakpoints"),
 @@ -522,14 +573,23 @@ void DevToolsSession::FlushProtocolNotifications() {}
  // The following methods handle responses or notifications coming from the
  // renderer (blink) to the client. It is important that these messages not be

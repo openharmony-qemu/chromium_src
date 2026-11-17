@@ -259,12 +259,21 @@ const base::FeatureParam<int> kAvoidEntryCreationForNoStoreCacheSize{
     &kAvoidEntryCreationForNoStore, "AvoidEntryCreationForNoStoreCacheSize",
     1000};
 
-#if BUILDFLAG(IS_ARKWEB)
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
 // Prefetch to follow normal semantics instead of 5-minute rule
 // https://crbug.com/1345207
 BASE_FEATURE(kPrefetchFollowsNormalCacheSemantics,
              "PrefetchFollowsNormalCacheSemantics",
              base::FEATURE_DISABLED_BY_DEFAULT);
+
+// ArkWeb NSP: When enabled (default), WriteResponseInfoToEntry skips the
+// UpdateAndReportCacheability check for flipped prefetch entries
+// (updated_prefetch_response_ != null), allowing no-store prefetched entries
+// to be written back to cache so that loadUrl can reuse them. Disabling
+// restores the original behavior where such writes are blocked.
+BASE_FEATURE(kArkWebPrefetchCacheReuseOnLoadUrl,
+             "ArkWebPrefetchCacheReuseOnLoadUrl",
+             base::FEATURE_ENABLED_BY_DEFAULT);
 #endif
 
 // A flag for new Kerberos feature, that suggests new UI

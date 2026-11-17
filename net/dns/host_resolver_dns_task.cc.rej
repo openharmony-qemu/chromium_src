@@ -1,41 +1,4 @@
 diff a/net/dns/host_resolver_dns_task.cc b/net/dns/host_resolver_dns_task.cc	(rejected hunks)
-@@ -528,17 +561,35 @@ void HostResolverDnsTask::OnDnsTransactionComplete(
-   // ERR_NAME_NOT_RESOLVED, so that is not a network error if received with a
-   // valid response.
-   bool fatal_error =
-       IsFatalTransactionFailure(net_error, transaction_info, response);
-   std::optional<DnsResponse> fake_response;
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  DnsResponseResultExtractor::ResultsOrError results;
-+  bool anycast_fallback_used = false;
-+  if (utils && utils->MaybeUseAnycastIPFallback(
-+      std::string(host_.GetHostname()),
-+      net_error, fatal_error, transaction_info.type, results)) {
-+    anycast_fallback_used = true;
-+  }
-+  if (!anycast_fallback_used && net_error != OK &&
-+      !(net_error == ERR_NAME_NOT_RESOLVED && response &&
-+        response->IsValid())) {
-+#else
-   if (net_error != OK && !(net_error == ERR_NAME_NOT_RESOLVED && response &&
-                            response->IsValid())) {
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-     if (transaction_info.error_behavior ==
-             TransactionErrorBehavior::kFallback ||
-         fatal_error) {
-       // Fail task (or maybe Job) completely on network failure.
--      OnFailure(net_error, /*allow_fallback=*/!fatal_error);
-+      OnFailure(net_error, /*allow_fallback=*/!fatal_error
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+                ,
-+                nullptr, transaction_info.type
-+#endif
-+      );
-       return;
-     } else {
-       DCHECK((transaction_info.error_behavior ==
-                   TransactionErrorBehavior::kFatalOrEmpty &&
-               !fatal_error) ||
 @@ -1026,18 +1146,28 @@ void HostResolverDnsTask::OnDeferredFailure(bool allow_fallback) {
    results.insert(std::move(deferred_failure_));
  

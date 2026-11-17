@@ -1007,7 +1007,14 @@ mojom::URLResponseHeadPtr URLLoader::BuildResponseHead() const {
       options_, ShouldSetLoadWithStorageAccess(), is_load_timing_enabled_,
       include_load_timing_internal_info_with_response_,
       /*response_start=*/base::TimeTicks::Now(), devtools_observer_.get(),
-      devtools_request_id().value_or(""));
+      devtools_request_id().value_or("")
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD) || BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
+      , url_loader_utils_.get()
+#endif
+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
+      , request_id_
+#endif
+      );
   response->pvt_token_removed_due_to_cookies =
       pvt_token_removed_due_to_cookies_;
   if (response->load_timing_internal_info) {
@@ -1023,6 +1030,9 @@ void URLLoader::OnReceivedRedirect(net::URLRequest* url_request,
   DCHECK(url_request == url_request_.get());
 
   DCHECK(!deferred_redirect_url_);
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  url_loader_utils_->SetPreloadFlagUnSupport();
+#endif
   deferred_redirect_url_ = std::make_unique<GURL>(redirect_info.new_url);
 
   TRACE_EVENT("loading", "URLLoader::OnReceivedRedirect",

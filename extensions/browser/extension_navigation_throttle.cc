@@ -381,7 +381,11 @@ ExtensionNavigationThrottle::WillStartOrRedirectRequest() {
   //   navigated, but the page that contains the PDF can be.
   const url::Origin& initiator_origin =
       navigation_handle()->GetInitiatorOrigin().value();
-  if (initiator_origin.scheme() == kExtensionScheme &&
+  if ((initiator_origin.scheme() == kExtensionScheme
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+       || initiator_origin.scheme() == kArkwebExtensionScheme
+#endif
+       ) &&
       std::ranges::contains(MimeTypesHandler::GetMIMETypeAllowlist(),
                             initiator_origin.host())) {
     return content::NavigationThrottle::PROCEED;
@@ -392,6 +396,9 @@ ExtensionNavigationThrottle::WillStartOrRedirectRequest() {
   // - https://crbug.com/41284772
   // - similar checks in extensions::ResourceRequestPolicy::CanRequestResource
   if (initiator_origin.scheme() == content::kChromeUIScheme ||
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      initiator_origin.scheme() == content::kArkWebUIScheme ||
+#endif
       initiator_origin.scheme() == content::kChromeDevToolsScheme ||
       ExtensionsBrowserClient::Get()->ShouldSchemeBypassNavigationChecks(
           initiator_origin.scheme())) {

@@ -40,24 +40,3 @@ diff a/net/http/http_stream_factory_job.cc b/net/http/http_stream_factory_job.cc
  int HttpStreamFactory::Job::DoInitConnectionImplQuic() {
    url::SchemeHostPort destination;
  
-@@ -963,10 +985,20 @@ int HttpStreamFactory::Job::DoInitConnectionComplete(int result) {
-     return OK;
-   }
- 
-   resolve_error_info_ = connection_->resolve_error_info();
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  if (using_quic_) {
-+    resolve_info_ = quic_request_.GetDnsResolveInfo();
-+  } else {
-+    resolve_info_ = connection_->resolve_info();
-+  }
-+  secure_dns_fallback_resolved_ = connection_->SecureDnsFallbackResolved();
-+  MaybeCopyExtraConnectionAttemptsFromHandle();
-+#endif
-+
-   // Determine the protocol (HTTP/1.1, HTTP/2, or HTTP/3). This covers both the
-   // origin and some proxy cases. First, if the URL is HTTPS (or WSS), we may
-   // negotiate HTTP/2 or HTTP/3 with the origin. Second, non-tunneled requests
-   // (i.e. HTTP URLs) through an HTTPS or QUIC proxy work by sending the request
-   // to the proxy directly. In that case, this logic also handles the proxy's

@@ -5163,7 +5163,12 @@ void RenderFrameImpl::DidCreateScriptContext(v8::Local<v8::Context> context,
       world_id == ISOLATED_WORLD_ID_GLOBAL) {
     // We only allow these bindings to be installed when creating the main
     // world context of the main frame (or subframes if explicitly enabled).
+#if BUILDFLAG(ARKWEB_DISABLE_MOJO_JS)
+    LOG(WARNING) << "MojoJS ability is disabled for security reasons.";
+#else
     blink::WebV8Features::EnableMojoJS(context, true);
+#endif
+
 
     if (mojo_js_features_) {
       if (mojo_js_features_->file_system_access) {
@@ -5172,6 +5177,11 @@ void RenderFrameImpl::DidCreateScriptContext(v8::Local<v8::Context> context,
     }
   }
 
+#if BUILDFLAG(ARKWEB_DISABLE_MOJO_JS)
+  else {
+    LOG(WARNING) << "For security reasons MojoJS is forcibly disabled.";
+  }
+#endif
   if (world_id == ISOLATED_WORLD_ID_GLOBAL &&
       base::FeatureList::IsEnabled(blink::features::kUnboundedElement)) {
     bool is_privileged =

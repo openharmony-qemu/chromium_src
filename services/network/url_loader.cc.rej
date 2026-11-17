@@ -61,37 +61,6 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
          url_request_.get(), priority, intra_priority_value);
    }
  }
-@@ -940,19 +1014,29 @@ mojom::URLResponseHeadPtr URLLoader::BuildResponseHead() const {
-       private_network_access_interceptor_.ResponseAddressSpace().value_or(
-           mojom::IPAddressSpace::kUnknown),
-       options_, ShouldSetLoadWithStorageAccess(), is_load_timing_enabled_,
-       include_load_timing_internal_info_with_response_,
-       /*response_start=*/base::TimeTicks::Now(), devtools_observer_.get(),
--      devtools_request_id().value_or(""));
-+      devtools_request_id().value_or("")
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD) || BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
-+      , url_loader_utils_.get()
-+#endif
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
-+      , request_id_
-+#endif
-+      );
- }
- 
- void URLLoader::OnReceivedRedirect(net::URLRequest* url_request,
-                                    const net::RedirectInfo& redirect_info,
-                                    bool* defer_redirect) {
-   DCHECK(url_request == url_request_.get());
- 
-   DCHECK(!deferred_redirect_url_);
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  url_loader_utils_->SetPreloadFlagUnSupport();
-+#endif
-   deferred_redirect_url_ = std::make_unique<GURL>(redirect_info.new_url);
- 
-   TRACE_EVENT("loading", "URLLoader::OnReceivedRedirect",
-               net::NetLogWithSourceToFlow(url_request_->net_log()), "new_url",
-               deferred_redirect_url_);
 @@ -1025,10 +1109,21 @@ void URLLoader::OnReceivedRedirect(net::URLRequest* url_request,
    response->emitted_extra_info = emitted_devtools_raw_request_;
  

@@ -1063,6 +1063,16 @@ int HttpStreamFactory::Job::DoInitConnectionComplete(int result) {
 
   resolve_error_info_ = connection_->resolve_error_info();
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  if (using_quic_) {
+    resolve_info_ = quic_request_.GetDnsResolveInfo();
+  } else {
+    resolve_info_ = connection_->resolve_info();
+  }
+  secure_dns_fallback_resolved_ = connection_->SecureDnsFallbackResolved();
+  MaybeCopyExtraConnectionAttemptsFromHandle();
+#endif
+
   if (using_quic_ && result < 0 && !proxy_info_.is_direct() &&
       proxy_info_.proxy_chain().Last().is_quic()) {
     return ReconsiderProxyAfterError(result);

@@ -247,12 +247,21 @@ PipelineStatus DemuxerManager::CreateDemuxer(
     bool load_media_source,
     DataSource::Preload preload,
     bool needs_first_frame,
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+    bool should_create_custom_renderer,
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
     DemuxerManager::DemuxerCreatedCB on_demuxer_created) {
   // TODO(crbug.com/40243452) return a better error
   if (!client_) {
     return DEMUXER_ERROR_COULD_NOT_OPEN;
   }
-
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  if (should_create_custom_renderer) {
+    SetDemuxer(std::make_unique<OhosMediaPlayerDemuxer>(media_task_runner_));
+    return std::move(on_demuxer_created)
+        .Run(demuxer_.get(), Pipeline::StartType::kNormal, false, false);
+  }
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
   // We can only do a universal suspend for posters, unless the flag is enabled.
   auto suspended_mode = Pipeline::StartType::kSuspendAfterMetadataForAudioOnly;
   if (!needs_first_frame) {

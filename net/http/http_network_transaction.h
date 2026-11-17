@@ -41,6 +41,10 @@
 #include "net/third_party/quiche/src/quiche/quic/core/quic_versions.h"
 #include "net/websockets/websocket_handshake_stream_base.h"
 
+#if BUILDFLAG(ENABLE_ARKWEB_EXT)
+#include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
+
 namespace net {
 
 class BidirectionalStreamImpl;
@@ -50,12 +54,15 @@ class HttpStream;
 class IOBuffer;
 class ProxyInfo;
 class SSLPrivateKey;
+class ArkWebHttpNetworkTransactionExt;
 struct HttpRequestInfo;
 
 class NET_EXPORT_PRIVATE HttpNetworkTransaction
     : public HttpTransaction,
       public HttpStreamRequest::Delegate {
  public:
+  friend class ArkWebHttpNetworkTransactionExt;
+
   // These values are persisted to logs. Entries should not be renumbered and
   // numeric values should never be reused.
   //
@@ -82,10 +89,25 @@ class NET_EXPORT_PRIVATE HttpNetworkTransaction
 
   ~HttpNetworkTransaction() override;
 
+  virtual ArkWebHttpNetworkTransactionExt *AsArkWebHttpNetworkTransactionExt() { return nullptr; }
+
   // HttpTransaction methods:
   int Start(const HttpRequestInfo* request_info,
             CompletionOnceCallback callback,
             const NetLogWithSource& net_log) override;
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  int RestartWithSecureDnsOnly(CompletionOnceCallback callback) override { return ERR_IO_PENDING; }
+#endif
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  int RestartWithFallbackProxy(CompletionOnceCallback callback) override {
+    return ERR_IO_PENDING;
+  }
+  int RestartWithDirect(CompletionOnceCallback callback) override {
+    return ERR_IO_PENDING;
+  }
+#endif
+
   int RestartIgnoringLastError(CompletionOnceCallback callback) override;
   int RestartWithCertificate(scoped_refptr<X509Certificate> client_cert,
                              scoped_refptr<SSLPrivateKey> client_private_key,

@@ -452,13 +452,21 @@ void VideoCaptureDeviceClient::OnIncomingCapturedData(
   }
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  int stride = format.stride > format.frame_size.width() ? format.stride : format.frame_size.width();
+#endif
   // libyuv::ConvertToI420 uses Rec601 to convert RGB to YUV.
   if (libyuv::ConvertToI420(
           data.data(), data.size(), i420_buffer.y_plane_data,
           i420_buffer.y_plane_stride, i420_buffer.u_plane_data,
           i420_buffer.uv_plane_stride, i420_buffer.v_plane_data,
           i420_buffer.uv_plane_stride, /*crop_x=*/0,
-          /*crop_y=*/0, format.frame_size.width(),
+          /*crop_y=*/0,
+#if BUILDFLAG(ARKWEB_WEBRTC)
+          stride,
+#else
+          format.frame_size.width(),
+#endif
           (flip ? -1 : 1) * format.frame_size.height(), new_unrotated_width,
           new_unrotated_height, rotation_mode, fourcc_format) != 0) {
     DLOG(WARNING) << "Failed to convert buffer's pixel format to I420 from "

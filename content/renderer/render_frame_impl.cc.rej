@@ -30,34 +30,6 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
  #endif
  
      GURL url;
-@@ -4692,17 +4915,27 @@ void RenderFrameImpl::DidCreateScriptContext(v8::Local<v8::Context> context,
-   if (((enabled_bindings_.Has(BindingsPolicyValue::kMojoWebUi)) ||
-        enable_mojo_js_bindings_) &&
-       IsMainFrame() && world_id == ISOLATED_WORLD_ID_GLOBAL) {
-     // We only allow these bindings to be installed when creating the main
-     // world context of the main frame.
-+#if BUILDFLAG(ARKWEB_DISABLE_MOJO_JS)
-+    LOG(WARNING) << "MojoJS ability is disabled for security reasons.";
-+#else
-     blink::WebV8Features::EnableMojoJS(context, true);
-+#endif
-+
- 
-     if (mojo_js_features_) {
-       if (mojo_js_features_->file_system_access)
-         blink::WebV8Features::EnableMojoJSFileSystemAccessHelper(context, true);
-     }
-   }
-+#if BUILDFLAG(ARKWEB_DISABLE_MOJO_JS)
-+  else {
-+    LOG(WARNING) << "For security reasons MojoJS is forcibly disabled.";
-+  }
-+#endif
- 
-   if (world_id == ISOLATED_WORLD_ID_GLOBAL &&
-       mojo_js_interface_broker_.is_valid()) {
-     // MojoJS interface broker can be enabled on subframes, and will limit the
-     // interfaces JavaScript can request to those provided in the broker.
 @@ -4899,10 +5142,13 @@ RenderFrameImpl::MakeDidCommitProvisionalLoadParams(
    // one if this navigation is committing without the browser process asking for
    // it.

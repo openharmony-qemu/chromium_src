@@ -419,6 +419,21 @@ class TestNetworkContext : public mojom::NetworkContext {
       const ResourceRequest& request,
       const net::MutableNetworkTrafficAnnotationTag& traffic_annotation,
       const base::UnguessableToken& network_restrictions_id) override {}
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  void SetHostIP(const std::string& HostName,
+    const std::vector<std::string>& Address,
+    uint32_t AliveTime) override {}
+  void ClearHostIP(const std::string& HostName) override {}
+  void InitPRParallelPreloadMgr() override {}
+  void StartPage(const std::string &url, const ::net::NetworkAnonymizationKey &networkAnonymizationKey,
+                 uint64_t addr_web_handle, StartPageCallback callback) override {}
+  void StopPage(uint64_t addr_web_handle) override {}
+  void SetURLLoaderFactoryParam(mojom::URLLoaderFactoryParamsPtr params) override {}
+  void LookupServerBasicAuthCredentials(
+      const GURL& url,
+      const net::NetworkAnonymizationKey& network_anonymization_key,
+      LookupServerBasicAuthCredentialsCallback callback) override {}
+#endif  // BUILDFLAG(ARKWEB_UNITTESTS)
   void GetDeviceBoundSessionManager(
       mojo::PendingReceiver<network::mojom::DeviceBoundSessionManager>
           device_bound_session_manager) override {}
@@ -430,6 +445,10 @@ class TestNetworkContext : public mojom::NetworkContext {
   void SetTryQuicByDefault(bool enable) override {}
   void SetVariationsHeaders(
       variations::mojom::VariationsHeadersPtr variations_headers) override {}
+
+#if BUILDFLAG(ARKWEB_CERT_AUTHENTICATION)
+  void ClearClientAuthCache() override {}
+#endif  // BUILDFLAG(ARKWEB_CERT_AUTHENTICATION)
 };
 
 }  // namespace network

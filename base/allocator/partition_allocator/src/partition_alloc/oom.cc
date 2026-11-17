@@ -2,6 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+#include <stdlib.h>
+#include <unistd.h>
+#endif
+
 #include "partition_alloc/oom.h"
 
 #include "partition_alloc/build_config.h"

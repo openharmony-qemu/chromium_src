@@ -60,6 +60,18 @@
 #include "ui/gl/direct_composition_support.h"
 #endif  // BUILDFLAG(IS_WIN)
 
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+#include "third_party/skia/include/core/SkPixmap.h"
+#include "ui/gfx/geometry/rect.h"
+#endif
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE) || BUILDFLAG(ARKWEB_SAFEBROWSING)
+#include "components/viz/common/frame_sinks/copy_output_result.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_REPORT_LOSS_FRAME)
+#include "arkweb/ohos_adapter_ndk/interfaces/hiappevent_adapter.h"
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 namespace base::android {
 class ScudoPurgeCoordinator;

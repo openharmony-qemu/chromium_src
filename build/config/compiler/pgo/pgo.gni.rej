@@ -1,25 +1,4 @@
 diff a/build/config/compiler/pgo/pgo.gni b/build/config/compiler/pgo/pgo.gni	(rejected hunks)
-@@ -6,15 +6,20 @@ import("//build/config/cast.gni")
- import("//build/config/chrome_build.gni")
- import("//build/config/chromeos/ui_mode.gni")
- import("//build/config/cronet/config.gni")
- import("//build/config/dcheck_always_on.gni")
- import("//build/config/features.gni")
-+import("//build/config/coverage/coverage.gni")
- 
- if (is_ios) {
-   import("//build/config/apple/mobile_config.gni")
- }
- 
-+declare_args() {
-+  arkweb_test = false
-+}
-+
- declare_args() {
-   # Specify the current PGO phase.
-   # Here's the different values that can be used:
-   #     0 : Means that PGO is turned off.
-   #     1 : Used during the PGI (instrumentation) phase.
 @@ -22,23 +27,30 @@ declare_args() {
    # PGO profiles are generated from `dcheck_always_on = false` builds. Mixing
    # those profiles with `dcheck_always_on = true` builds can cause the compiler

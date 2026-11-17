@@ -165,3 +165,7 @@ TEST_F(MouseEventManagerTest,
   EXPECT_EQ("rgb(255, 0, 0)", hover_color.SerializeAsCSSColor());
 }
 }  // namespace blink
+
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/input/mouse_event_manager_ext_unittest_include.cc"
+#endif

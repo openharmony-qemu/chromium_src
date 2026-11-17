@@ -823,3 +823,7 @@ TEST_F(SystemClipboardTest, DataObjectItemGetAsFileRespectsSelectionMode) {
 #endif
 
 }  // namespace blink
+
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/clipboard/system_clipboard_utils_unittest.cc"
+#endif

@@ -204,6 +204,9 @@ std::string GetOSUsername() {
   // TODO(crbug.com/40200780): This should be fully implemented when there is
   // support in fuchsia.
   return std::string();
+#elif BUILDFLAG(IS_OHOS)
+  // need to call ets to get ohos username
+  return std::string("ohos-anonymous");
 #else
   NOTREACHED();
 #endif

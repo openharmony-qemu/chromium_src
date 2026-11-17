@@ -95,6 +95,8 @@ LocationProviderManager::LocationProviderManager(
 #elif BUILDFLAG(IS_CHROMEOS)
   // On Ash / Lacros, default to using the network location provider.
   provider_manager_mode_ = kNetworkOnly;
+#elif BUILDFLAG(IS_ARKWEB)
+  provider_manager_mode_ = kPlatformOnly;
 #else
   // On macOS / Windows / Linux platforms, use the mode specified by the feature
   // flag.

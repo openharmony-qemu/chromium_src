@@ -47,6 +47,7 @@ class HostResolverInternalErrorResult;
 // transactions are scheduled separately and started separately.
 class NET_EXPORT_PRIVATE HostResolverDnsTask final {
  public:
+  friend class ArkWebHostResolverDnsTaskExt;
   using Results = std::set<std::unique_ptr<HostResolverInternalResult>>;
   using ResultRefs =
       std::set<raw_ptr<const HostResolverInternalResult, DanglingUntriaged>>;

@@ -575,6 +575,8 @@ bool IsSkiaGraphiteSupportedByDevice() {
   // Graphite on ChromeOS uses the Dawn Vulkan backend. Only enable Graphite
   // if device would already be using Ganesh/Vulkan.
   return IsUsingVulkan();
+#elif BUILDFLAG(IS_OHOS)
+  return base::FeatureList::IsEnabled(kEnableDrDc);
 #elif BUILDFLAG(IS_WIN) && defined(ARCH_CPU_ARM64)
   // Graphite on Windows ARM requires further research.
   return false;

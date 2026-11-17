@@ -797,6 +797,11 @@ void NetworkService::ConfigureStubHostResolver(
   host_resolver_manager_->SetInsecureDnsClientEnabled(
       insecure_dns_mode, additional_dns_types_enabled);
 
+#if BUILDFLAG(ARKWEB_HTTP_DNS)
+  net::DnsConfigOverrides overrides =
+      AsArkWebNetworkServiceExt()->ConfigureStubHostResolverExt(
+          secure_dns_mode, dns_over_https_config);
+#else
   // Configure DNS over HTTPS.
   DCHECK(dns_config_overrides_set_by_ == FunctionTag::None ||
          dns_config_overrides_set_by_ ==

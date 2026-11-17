@@ -41,18 +41,3 @@ diff a/components/cdm/renderer/key_system_support_update.cc b/components/cdm/ren
  
  #if BUILDFLAG(IS_ANDROID)
    // It doesn't make sense to support hw secure codecs but not regular codecs.
-@@ -394,10 +406,14 @@ void AddWidevine(const media::KeySystemCapability& capability,
-   max_video_robustness = Robustness::HW_SECURE_ALL;
- #elif BUILDFLAG(IS_ANDROID)
-   // On Android we support hardware secure if possible.
-   max_audio_robustness = Robustness::HW_SECURE_CRYPTO;
-   max_video_robustness = Robustness::HW_SECURE_ALL;
-+#elif BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
-+  max_audio_robustness = Robustness::SW_SECURE_DECODE;
-+  max_video_robustness = Robustness::SW_SECURE_DECODE;
-+  LOG(INFO) << "[DRM]" << __func__;
- #elif BUILDFLAG(IS_WIN)
-   if (base::FeatureList::IsEnabled(
-           media::kHardwareSecureDecryptionExperiment)) {
-     max_experimental_audio_robustness = Robustness::HW_SECURE_CRYPTO;
-     max_experimental_video_robustness = Robustness::HW_SECURE_ALL;

@@ -1,30 +1,4 @@
 diff a/net/device_bound_sessions/registration_fetcher.cc b/net/device_bound_sessions/registration_fetcher.cc	(rejected hunks)
-@@ -373,10 +373,12 @@ class RegistrationFetcherImpl : public RegistrationFetcher {
- 
-     if (maybe_params->provider_origin.has_value()) {
-       return SessionError::kSessionProviderWellKnownHasProviderOrigin;
-     }
- 
-+    // TODO(crbug.com/511776603): Evaluate whether to use the final redirect
-+    // URL instead of the original URL here in a follow-up.
-     std::string target_origin =
-         url::Origin::Create(fetcher_endpoint_).Serialize();
-     if (!maybe_params->relying_origins.has_value() ||
-         !base::Contains(*maybe_params->relying_origins, target_origin)) {
-       return SessionError::kFederatedNotAuthorizedByProvider;
-@@ -428,10 +430,12 @@ class RegistrationFetcherImpl : public RegistrationFetcher {
- 
-     if (maybe_params->relying_origins.has_value()) {
-       return SessionError::kRelyingPartyWellKnownHasRelyingOrigins;
-     }
- 
-+    // TODO(crbug.com/511776603): Evaluate whether to use the final redirect
-+    // URL instead of the original URL here in a follow-up.
-     if (!maybe_params->provider_origin.has_value() ||
-         url::Origin::Create(provider_url_).Serialize() !=
-             *maybe_params->provider_origin) {
-       return SessionError::kFederatedNotAuthorizedByRelyingParty;
-     }
 @@ -638,15 +642,17 @@ class RegistrationFetcherImpl : public RegistrationFetcher {
        RunCallback(RegistrationResult(std::move(session_or_error).error()));
        // `this` may be deleted.

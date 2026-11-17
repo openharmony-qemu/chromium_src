@@ -224,35 +224,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    // the comemnt on RunCommitDeferringConditions() for details.
    //
    // The prerendered page can be destroyed while the conditions are running.
-@@ -5429,10 +5658,28 @@ NavigationRequest::ComputeErrorPageProcess() {
-   // By policy we can isolate all error pages from both the current and
-   // destination processes.
-   if (frame_tree_node_->IsErrorPageIsolationEnabled())
-     return ErrorPageProcess::kIsolatedProcess;
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  // URL Trust List blocked pages should be handled in the destination process.
-+  RenderFrameHostImpl* rfh = frame_tree_node_->current_frame_host();
-+  if (rfh && rfh->IsUrlTrustListBlocked(this->GetNavigationId()) &&
-+      this->coop_status().browsing_instance_swap()) {
-+    return ErrorPageProcess::kDestinationProcess;
-+  }
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
-+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
-+        switches::kEnableNwebEx)) {
-+    if (net_error_ == net::ERR_BLOCKED_BY_CLIENT) {
-+      return ErrorPageProcess::kDestinationProcess;
-+    }
-+  }
-+#endif  // ARKWEB_SAFEBROWSING
-+
-   // Decide whether to leave the error page in the original process.
-   // * If this was a renderer-initiated navigation, and the request is blocked
-   //   because the initiating document wasn't allowed to make the request,
-   //   commit the error in the existing process. This is a strategy to to
-   //   avoid creating a process for the destination, which may belong to an
 @@ -5571,10 +5822,13 @@ void NavigationRequest::OnStartChecksComplete(
    devtools_instrumentation::OnNavigationRequestWillBeSent(*this);
  
@@ -352,38 +323,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    if (policy_override ==
        ContentBrowserClient::PrivateNetworkRequestPolicyOverride::
            kWarnInsteadOfBlock) {
-@@ -8856,21 +9198,31 @@ url::Origin NavigationRequest::GetOriginForURLLoaderFactoryBeforeResponse(
-   // ```
-   bool use_opaque_origin =
-       (sandbox_flags & network::mojom::WebSandboxFlags::kOrigin) ==
-       network::mojom::WebSandboxFlags::kOrigin;
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  bool find_custom_scheme = nav_request_utils_->GetCustomScheme(origin);
-+  if (!origin.GetURL().IsStandard() &&
-+      !find_custom_scheme) {
-+#else
-   if (!origin.GetURL().IsStandard()) {
-+#endif
-     // Always return an opaque origin for non-standard URLs. Otherwise, the
-     // CanAccessDataForOrigin() check may fail for unregistered custom
-     // scheme requests in CEF.
-     use_opaque_origin = true;
-     if (cef_nonstandard) {
-       *cef_nonstandard = true;
-     }
-   }
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  if (use_opaque_origin && !origin.opaque()) {
-+#else
-   if (use_opaque_origin) {
-+#endif
-     origin = origin.DeriveNewOpaqueOrigin();
-   }
- 
-   return origin;
- }
 @@ -9007,11 +9359,11 @@ NavigationRequest::GetOriginForURLLoaderFactoryAfterResponse() {
  void NavigationRequest::WriteIntoTrace(
      perfetto::TracedProto<TraceProto> ctx) const {

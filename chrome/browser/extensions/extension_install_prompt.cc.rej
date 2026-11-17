@@ -86,22 +86,3 @@ diff a/chrome/browser/extensions/extension_install_prompt.cc b/chrome/browser/ex
        id = IDS_EXTENSION_PROMPT_CAN_ACCESS;
        break;
      case UNSET_PROMPT_TYPE:
-@@ -411,10 +446,18 @@ ExtensionInstallPrompt::DoneCallbackPayload::DoneCallbackPayload(Result result)
- ExtensionInstallPrompt::DoneCallbackPayload::DoneCallbackPayload(
-     Result result,
-     std::string justification)
-     : result(result), justification(std::move(justification)) {}
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+// static
-+ExtensionInstallPrompt::ShowDialogCallback
-+ExtensionInstallPrompt::GetOhosShowDialogCallback() {
-+  return base::BindRepeating(&ohos::ShowExtensionInstallDialogImpl);
-+}
-+#endif
-+
- // static
- ExtensionInstallPrompt::PromptType
- ExtensionInstallPrompt::GetReEnablePromptTypeForExtension(
-     content::BrowserContext* context,
-     const extensions::Extension* extension) {

@@ -589,6 +589,10 @@ void HostResolverManager::Job::RunNextTask() {
   tasks_.pop_front();
   job_running_ = true;
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  finished_tasks_.push_back(next_task);
+#endif
+
   switch (next_task) {
     case TaskType::SYSTEM:
       StartSystemTask();
@@ -602,6 +606,12 @@ void HostResolverManager::Job::RunNextTask() {
     case TaskType::SECURE_DNS:
       StartDnsTask(DnsTransactionFactory::AttemptMode::kHttp);
       break;
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+    case TaskType::SECURE_DNS_FALLBACK:
+      secure_dns_fallback_resolved_ = true;
+      StartDnsTask(true /* secure */, true /* secure_fallback */);
+      break;
+#endif
     case TaskType::MDNS:
       StartMdnsTask();
       break;

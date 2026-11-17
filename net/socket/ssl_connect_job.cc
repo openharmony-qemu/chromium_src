@@ -359,6 +359,9 @@ int SSLConnectJob::DoTunnelConnect() {
   nested_connect_job_ = std::make_unique<HttpProxyConnectJob>(
       priority(), socket_tag(), common_connect_job_params(),
       params_->GetHttpProxyConnectionParams(), this, &net_log());
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  nested_connect_job_->SetConnectTimeout(timeout_override_for_nested_job_);
+#endif
   return nested_connect_job_->Connect();
 }
 
@@ -366,6 +369,18 @@ int SSLConnectJob::DoTunnelConnectComplete(int result) {
   resolve_error_info_ = nested_connect_job_->GetResolveErrorInfo();
   resolution_details_ = nested_connect_job_->GetResolutionDetails();
   nested_socket_ = nested_connect_job_->PassSocket();
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  resolve_info_ = nested_connect_job_->GetResolveInfo();
+  secure_dns_fallback_resolved_ =
+      nested_connect_job_->SecureDnsFallbackResolved();
+  ConnectionAttempts extra_connection_attempts =
+      nested_connect_job_->GetExtraConnectionAttempts();
+  extra_connection_attempts_.insert(extra_connection_attempts_.end(),
+                                    extra_connection_attempts.begin(),
+                                    extra_connection_attempts.end());
+  SetExtraConnectionAttemptsToSocket(extra_connection_attempts_);
+#endif
 
   if (result < 0) {
     // Extract the information needed to prompt for appropriate proxy

@@ -107,30 +107,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
      }
    }
  #endif
-@@ -4847,18 +4961,23 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
-       web_prefs->is_forced_colors_disabled != old_is_forced_colors_disabled;
- 
-   const auto old_preferred_color_scheme = web_prefs->preferred_color_scheme;
-   const auto old_preferred_root_scrollbar_color_scheme =
-       web_prefs->preferred_root_scrollbar_color_scheme;
-+#if BUILDFLAG(IS_ARKWEB)
-+  prefs_changed |=
-+      web_prefs->preferred_color_scheme != old_preferred_color_scheme;
-+#else
-   std::tie(web_prefs->preferred_color_scheme,
-            web_prefs->preferred_root_scrollbar_color_scheme) =
-       GetPreferredColorScheme(*web_prefs, main_frame_site.GetSiteURL(),
-                               web_contents);
-   prefs_changed |=
-       web_prefs->preferred_color_scheme != old_preferred_color_scheme ||
-       web_prefs->preferred_root_scrollbar_color_scheme !=
-           old_preferred_root_scrollbar_color_scheme;
-+#endif
- 
- #if BUILDFLAG(IS_ANDROID)
-   auto* delegate = TabAndroid::FromWebContents(web_contents)
-                        ? static_cast<android::TabWebContentsDelegateAndroid*>(
-                              web_contents->GetDelegate())
 @@ -5878,10 +6025,35 @@ ChromeContentBrowserClient::CreateURLLoaderThrottles(
        signin::URLLoaderThrottle::MaybeCreate(std::move(delegate), wc_getter);
    if (signin_throttle) {

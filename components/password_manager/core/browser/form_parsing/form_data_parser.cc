@@ -1079,6 +1079,10 @@ void SetFields(const SignificantFields& significant_fields,
     password_form->username_value = GetFieldValue(*significant_fields.username);
     password_form->username_element_renderer_id =
         significant_fields.username->renderer_id();
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+    LOG(INFO) << "[Autofill] username renderer_id:"
+              << *password_form->username_element_renderer_id;
+#endif
   }
 
   if (significant_fields.password) {
@@ -1090,6 +1094,10 @@ void SetFields(const SignificantFields& significant_fields,
         std::u16string(GetFieldValue(*significant_fields.password)));
     password_form->password_element_renderer_id =
         significant_fields.password->renderer_id();
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+    LOG(INFO) << "[Autofill] password renderer_id:"
+              << *password_form->password_element_renderer_id;
+#endif
   }
 
   if (significant_fields.new_password) {
@@ -1102,6 +1110,10 @@ void SetFields(const SignificantFields& significant_fields,
         std::u16string(GetFieldValue(*significant_fields.new_password)));
     password_form->new_password_element_renderer_id =
         significant_fields.new_password->renderer_id();
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+    LOG(INFO) << "[Autofill] new-password renderer_id:"
+              << *password_form->new_password_element_renderer_id;
+#endif
   }
 
   if (significant_fields.confirmation_password) {
@@ -1112,6 +1124,10 @@ void SetFields(const SignificantFields& significant_fields,
         significant_fields.confirmation_password->name();
     password_form->confirmation_password_element_renderer_id =
         significant_fields.confirmation_password->renderer_id();
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+    LOG(INFO) << "[Autofill] confirmation-password renderer_id:"
+              << *password_form->confirmation_password_element_renderer_id;
+#endif
   }
 }
 

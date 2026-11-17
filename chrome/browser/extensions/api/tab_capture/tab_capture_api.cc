@@ -214,18 +214,26 @@ ExtensionFunction::ResponseAction TabCaptureCaptureFunction::Run() {
   // custom JS bindings can be found here:
   // chrome/renderer/resources/extensions/tab_capture_custom_bindings.js
   return RespondNow(WithArguments(params->options.ToValue()));
+#else
+  return RespondNow(NoArguments());
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
 }
 
 ExtensionFunction::ResponseAction TabCaptureGetCapturedTabsFunction::Run() {
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   TabCaptureRegistry* registry = TabCaptureRegistry::Get(browser_context());
   base::ListValue list;
   if (registry) {
     registry->GetCapturedTabs(extension()->id(), &list);
   }
   return RespondNow(WithArguments(std::move(list)));
+#else
+  return RespondNow(NoArguments());
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
 }
 
 ExtensionFunction::ResponseAction TabCaptureGetMediaStreamIdFunction::Run() {
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   std::optional<api::tab_capture::GetMediaStreamId::Params> params =
       TabCapture::GetMediaStreamId::Params::Create(args());
   EXTENSION_FUNCTION_VALIDATE(params);

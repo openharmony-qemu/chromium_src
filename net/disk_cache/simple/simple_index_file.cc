@@ -331,6 +331,9 @@ SimpleIndexFile::IndexWriteResult SimpleIndexFile::SyncWriteToDiskInternal(
       file_operations->GetFileInfo(cache_directory);
   if (!file_info) {
     LOG(ERROR) << "Could not obtain information about cache age";
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    LOG_FEEDBACK(ERROR) << "Could not obtain information about cache age";
+#endif
     return IndexWriteResult::kFailedToGetFileInfo;
   }
   cache_dir_mtime = file_info->last_modified;
@@ -338,6 +341,9 @@ SimpleIndexFile::IndexWriteResult SimpleIndexFile::SyncWriteToDiskInternal(
   if (!WritePickleFile(file_operations.get(), pickle.get(),
                        temp_index_filename)) {
     LOG(ERROR) << "Failed to write the temporary index file";
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    LOG_FEEDBACK(ERROR) << "Failed to write the temporary index file";
+#endif
     return IndexWriteResult::kFailedToWritePickle;
   }
 

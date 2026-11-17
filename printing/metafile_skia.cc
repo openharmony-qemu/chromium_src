@@ -51,6 +51,10 @@ namespace {
 // which would then operate upon that.
 constexpr bool kInitFromDataCopyData = true;
 
+#if BUILDFLAG(ARKWEB_PRINT)
+constexpr int kCheckCancelCount = 5;
+#endif // BUILDFLAG(ARKWEB_PRINT)
+
 bool WriteAssetToBuffer(const SkStreamAsset* asset,
                         base::span<uint8_t> buffer) {
   // Calling duplicate() keeps original asset state unchanged.

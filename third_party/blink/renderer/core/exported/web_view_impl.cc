@@ -4485,7 +4485,11 @@ void WebViewImpl::SetVisibilityState(
   // Notify observers of the change.
   if (!is_initial_state) {
     for (auto& observer : observers_) {
+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
       observer.OnPageVisibilityChanged(visibility_state);
+#else
+      observer.OnPageVisibilityChanged(visibility_state, storing_in_bfcache);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
     }
   }
 }

@@ -68,6 +68,9 @@ void URLLoaderCompletionStatus::WriteIntoTrace(
   dict.Add("encoded_data_length", encoded_data_length.InBytes());
   dict.Add("encoded_body_length", encoded_body_length.InBytes());
   dict.Add("decoded_body_length", decoded_body_length.InBytes());
+#if BUILDFLAG(ARKWEB_SCHEME_HANDLER)
+  dict.Add("custom_error_code", custom_error_code);
+#endif
 }
 
 }  // namespace network

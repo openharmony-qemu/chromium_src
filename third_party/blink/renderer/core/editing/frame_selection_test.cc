@@ -1681,3 +1681,7 @@ TEST_F(FrameSelectionBidiTest, ModifyOverridesAffinityAtBidiBoundary) {
 }
 
 }  // namespace blink
+
+#if BUILDFLAG(ARKWEB_MENU)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/editing/frame_selection_ext_unittest_for_include.cc"
+#endif

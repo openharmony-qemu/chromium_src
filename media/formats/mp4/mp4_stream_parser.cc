@@ -533,6 +533,9 @@ bool MP4StreamParser::ParseMoov(BoxReader* reader) {
     BUILDFLAG(ENABLE_PLATFORM_IAMF_AUDIO) || BUILDFLAG(ENABLE_IAMF_TOOLS)
       AudioCodecProfile profile = AudioCodecProfile::kUnknown;
 #endif  // BUILDFLAG(USE_PROPRIETARY_CODECS) || ...
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY) && BUILDFLAG(USE_PROPRIETARY_CODECS)
+      std::vector<uint8_t> aac_extra_data;
+#endif  // BUILDFLAG(USE_PROPRIETARY_CODECS)
 
       if (audio_format == FOURCC_OPUS) {
         codec = AudioCodec::kOpus;

@@ -504,7 +504,11 @@ class WebMediaPlayerImplTest
 
     CHECK(!wmpi_);
     WebLocalFrame* frame = GetWebLocalFrame();
+#if BUILDFLAG(ARKWEB_TEST)
+    wmpi_ = std::make_unique<WebMediaPlayerImplExt>(
+#else
     wmpi_ = std::make_unique<WebMediaPlayerImpl>(
+#endif
         frame->Scheduler(), frame->GetSecurityOrigin(),
         frame->GetDocument().Url(), frame->GetDocument().Title(),
         // Unretained() is safe because `wmpi_` is destroyed before

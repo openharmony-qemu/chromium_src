@@ -121,6 +121,9 @@ class MockInputControllerEventHandler : public InputController::EventHandler {
 
  private:
   std::vector<std::string> log_messages_;
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+  MOCK_METHOD1(OnPaused, void(bool is_paused));
+#endif // ARKWEB_MEDIA_CAPTURE
 };
 
 class MockSyncWriter : public InputController::SyncWriter {

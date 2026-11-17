@@ -88,26 +88,3 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
  
        // These steps should not be necessary, but if `play()` is called before
        // a source change, we may get into a state where `paused_ == false` and
-@@ -4983,16 +5329,22 @@ void HTMLMediaElement::RequestPause(bool triggered_by_user) {
-                     : WebMediaPlayer::PauseReason::kPauseRequestedInternally);
- }
- 
- void HTMLMediaElement::RequestSeekForward(base::TimeDelta seek_time) {
-   double seconds = seek_time.InSecondsF();
-+#if BUILDFLAG(ARKWEB_PIP)
-+  LOG(INFO) << "Pip RequestSeekForward " << seconds << " seconds";
-+#endif
-   DCHECK_GE(seconds, 0) << "Attempted to seek by a negative number of seconds";
-   setCurrentTime(currentTime() + seconds);
- }
- 
- void HTMLMediaElement::RequestSeekBackward(base::TimeDelta seek_time) {
-   double seconds = seek_time.InSecondsF();
-+#if BUILDFLAG(ARKWEB_PIP)
-+  LOG(INFO) << "Pip RequestSeekBackward " << seconds << " seconds";
-+#endif
-   DCHECK_GE(seconds, 0) << "Attempted to seek by a negative number of seconds";
-   setCurrentTime(currentTime() - seconds);
- }
- 
- void HTMLMediaElement::RequestSeekTo(base::TimeDelta seek_time) {

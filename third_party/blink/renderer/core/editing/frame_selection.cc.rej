@@ -1,28 +1,4 @@
 diff a/third_party/blink/renderer/core/editing/frame_selection.cc b/third_party/blink/renderer/core/editing/frame_selection.cc	(rejected hunks)
-@@ -261,16 +267,23 @@ bool FrameSelection::SetSelectionDeprecated(
-     TypingCommand::CloseTyping(frame_);
- 
-   if (options.ShouldClearTypingStyle())
-     frame_->GetEditor().ClearTypingStyle();
- 
-+#if BUILDFLAG(ARKWEB_CLIPBOARD)
-+  AsFrameSelectionExt()->SetIsSelectAll(options.IsSelectAll());
-+#endif  // ARKWEB_CLIPBOARD
-+
-   const SelectionInDOMTree old_selection_in_dom_tree =
-       selection_editor_->GetSelectionInDOMTree();
-   const bool is_changed = old_selection_in_dom_tree != new_selection;
-   const bool should_show_handle = options.ShouldShowHandle();
-   if (!is_changed && is_handle_visible_ == should_show_handle &&
-       is_directional_ == options.IsDirectional())
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+    if (AsFrameSelectionExt()->GetSelectionMarkMaxLengthOverflow())
-+#endif
-     return false;
-   Document& current_document = GetDocument();
-   if (is_changed) {
-     AssertUserSelection(new_selection, options);
-     selection_editor_->SetSelectionAndEndTyping(new_selection);
 @@ -1118,16 +1161,25 @@ static bool IsFrameElement(const Node* n) {
    if (auto* embedded = DynamicTo<LayoutEmbeddedContent>(n->GetLayoutObject()))
      return embedded->ChildFrameView();

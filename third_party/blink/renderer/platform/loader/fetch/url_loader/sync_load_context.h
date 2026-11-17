@@ -109,7 +109,12 @@ class BLINK_PLATFORM_EXPORT SyncLoadContext : public ResourceRequestClient {
       base::WaitableEvent* abort_event,
       base::TimeDelta timeout,
       mojo::PendingRemote<mojom::blink::BlobRegistry> download_to_blob_registry,
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+      scoped_refptr<base::SingleThreadTaskRunner> task_runner,
+      content::RenderThread* render_thread);
+#else
       scoped_refptr<base::SingleThreadTaskRunner> task_runner);
+#endif
   // ResourceRequestClient implementation:
   void OnUploadProgress(uint64_t position, uint64_t size) override;
   void OnReceivedRedirect(
@@ -120,6 +125,10 @@ class BLINK_PLATFORM_EXPORT SyncLoadContext : public ResourceRequestClient {
       network::mojom::URLResponseHeadPtr head,
       mojo::ScopedDataPipeConsumerHandle body,
       std::optional<mojo_base::BigBuffer> cached_metadata) override;
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+  void OnTransferDataWithSharedMemory(base::ReadOnlySharedMemoryRegion region,
+                                      uint64_t buffer_size) override;
+#endif
   void OnTransferSizeUpdated(base::ByteSize transfer_size_diff) override;
   void OnCompletedRequest(
       const network::URLLoaderCompletionStatus& status) override;

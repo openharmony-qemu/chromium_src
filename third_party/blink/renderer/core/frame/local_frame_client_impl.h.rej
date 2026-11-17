@@ -16,32 +16,3 @@ diff a/third_party/blink/renderer/core/frame/local_frame_client_impl.h b/third_p
    void DidStopLoading() override;
    bool NavigateBackForward(
        int offset,
-@@ -293,19 +322,28 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
-       mojo::PendingAssociatedReceiver<mojom::blink::DevToolsAgent> receiver)
-       override;
- 
-   bool IsDomStorageDisabled() const override;
- 
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+  void NotifyLcpForBlankless() override;
-+#endif
-+
-+#if BUILDFLAG(ARKWEB_NWEB_EX) && BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+  void DispatchHistoryGoEvent(LocalFrame* frame, int delta) override;
-+#endif
-+
-  private:
-   bool IsLocalFrameClientImpl() const override { return true; }
-   WebDevToolsAgentImpl* DevToolsAgent(bool create_if_necessary);
- 
-   // The WebFrame that owns this object and manages its lifetime. Therefore,
-   // the web frame object is guaranteed to exist.
-   Member<WebLocalFrameImpl> web_frame_;
- 
-   String user_agent_;
-+  Member<LocalFrameClientImplUtils> impl_utils_;
- };
- 
- template <>
- struct DowncastTraits<LocalFrameClientImpl> {
-   static bool AllowFrom(const LocalFrameClient& client) {

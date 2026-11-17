@@ -327,6 +327,14 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
   bool IsDomStorageDisabled() const override;
   bool AreDedicatedWorkersDisabled() const override;
 
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  void NotifyLcpForBlankless() override;
+#endif
+
+#if BUILDFLAG(ARKWEB_NWEB_EX) && BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  void DispatchHistoryGoEvent(LocalFrame* frame, int delta) override;
+#endif
+
  private:
   bool IsLocalFrameClientImpl() const override { return true; }
   WebDevToolsAgentImpl* DevToolsAgent(bool create_if_necessary);
@@ -336,6 +344,7 @@ class CORE_EXPORT LocalFrameClientImpl final : public LocalFrameClient {
   Member<WebLocalFrameImpl> web_frame_;
 
   String user_agent_;
+  Member<LocalFrameClientImplUtils> impl_utils_;
 };
 
 template <>

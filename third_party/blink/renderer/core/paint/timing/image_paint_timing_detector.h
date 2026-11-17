@@ -201,6 +201,9 @@ class CORE_EXPORT ImagePaintTimingDetector final
   // loading.
   HeapHashMap<WeakMember<const StyleImage>, base::TimeTicks>
       background_image_finished_times_;
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  bool is_for_blankless_only_ = false;
+#endif
 };
 
 }  // namespace blink

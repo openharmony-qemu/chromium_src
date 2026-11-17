@@ -186,6 +186,9 @@ enum class BackForwardCacheAware;
 enum class MediaValueChange;
 struct BlinkTransferableMessage;
 struct WebScriptSource;
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+class BlankScreenDetector;
+#endif
 
 namespace v8_compile_hints {
 class V8LocalCompileHintsProducer;

@@ -47,6 +47,10 @@ class CORE_EXPORT Navigator final : public NavigatorBase,
   String GetAcceptLanguages() override;
 
   void Trace(Visitor*) const override;
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+  String appPackageName() const;
+#endif  // BUILDFLAG(ARKWEB_NETWORK_BASE)
+
 };
 
 }  // namespace blink

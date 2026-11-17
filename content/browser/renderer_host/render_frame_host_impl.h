@@ -2462,6 +2462,11 @@ class CONTENT_EXPORT RenderFrameHostImpl
   void DownloadURL(blink::mojom::DownloadURLParamsPtr params) override;
   void ShowCaptionSettings() override;
   void UpdateToVideoAdFrame() override;
+#if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
+  void DownloadURLForOverrideUA(
+      blink::mojom::DownloadURLParamsPtr& blink_parameters,
+      download::DownloadUrlParameters* parameters);
+#endif
   void FocusedElementChanged(
       bool is_editable_element,
       bool is_richly_editable_element,
@@ -2596,6 +2601,21 @@ class CONTENT_EXPORT RenderFrameHostImpl
                        blink::mojom::LocalMainFrameHost::UpdateTargetURLCallback
                            callback) override;
   void RequestClose() override;
+
+#if BUILDFLAG(ARKWEB_MULTI_WINDOW)
+  void GetCreateNewWindow(const GURL& target_url,
+                          WindowOpenDisposition disposition,
+                          bool allow_popup,
+                          blink::mojom::WindowFeaturesPtr window_features,
+                          GetCreateNewWindowCallback callback) override;
+#endif
+#if BUILDFLAG(ARKWEB_PRECOMPILE)
+  void GenerateCodeCache(const std::string& url,
+                         const std::string& script,
+                         const std::shared_ptr<oh_code_cache::CacheOptions>& cacheOptions,
+                         CodeCacheCallback callback) override;
+#endif
+
   void SetWindowRect(const gfx::Rect& bounds,
                      SetWindowRectCallback callback) override;
   void MoveWindowTo(const gfx::Point& origin,
@@ -2618,6 +2638,11 @@ class CONTENT_EXPORT RenderFrameHostImpl
   void NotifyDocumentInteractive() override;
   void SuppressXSLTDeprecationBanner() override;
   void OnFirstContentfulPaint(base::TimeTicks presentation_time) override;
+
+#if BUILDFLAG(ARKWEB_JS_ON_DOCUMENT_END)
+  void OnDocumentEndReady() override;
+#endif
+
   void OnLargestContentfulPaint(base::TimeTicks presentation_time) override;
   void SetStorageAccessApiStatus(net::StorageAccessApiStatus status) override;
   std::unique_ptr<download::DownloadUrlParameters> CreateDownloadUrlParameters(

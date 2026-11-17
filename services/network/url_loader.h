@@ -188,6 +188,11 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) URLLoader
           device_bound_session_observer,
       mojo::PendingRemote<mojom::AcceptCHFrameObserver>
           accept_ch_frame_observer,
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+      std::shared_ptr<ohos_prp_preload::PRPPRequestLoader> prpp_loader,
+      const std::string& org_main_url,
+      std::shared_ptr<ohos_prp_preload::PRRequestInfo> preload_info,
+#endif
       SharedResourceChecker& shared_resource_checker,
       std::unique_ptr<DevtoolsDurableMessageWriter>
           maybe_durable_message_writer,

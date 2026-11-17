@@ -12,19 +12,6 @@ diff a/content/browser/scheduler/responsiveness/native_event_observer.h b/conten
      : public base::MessagePumpForUI::Observer
  #endif
  {
-@@ -56,11 +56,11 @@ class CONTENT_EXPORT NativeEventObserver
-   // The constructor will register the object as an observer of the native event
-   // processor. The destructor will unregister the object.
-   NativeEventObserver(WillRunEventCallback will_run_event_callback,
-                       DidRunEventCallback did_run_event_callback);
- 
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
- 
-   NativeEventObserver(const NativeEventObserver&) = delete;
-   NativeEventObserver& operator=(const NativeEventObserver&) = delete;
- 
-   ~NativeEventObserver() override;
 @@ -72,11 +72,11 @@ class CONTENT_EXPORT NativeEventObserver
  #if BUILDFLAG(IS_MAC)
    // NativeEventProcessorObserver overrides:

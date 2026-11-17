@@ -2249,7 +2249,7 @@ class CONTENT_EXPORT ContentBrowserClient {
   // convention is to put new constants under a subdict at the key "clientInfo".
   virtual base::DictValue GetNetLogConstants();
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_NETWORK_LOAD)
   // Only used by Android WebView.
   // Returns:
   //   true  - The check was successfully performed without throwing a

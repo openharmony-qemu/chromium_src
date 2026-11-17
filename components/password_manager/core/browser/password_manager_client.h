@@ -598,7 +598,7 @@ class PasswordManagerClient {
   virtual void TriggerSignIn(signin_metrics::AccessPoint access_point) const;
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
-    BUILDFLAG(IS_CHROMEOS)
+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
   // Shows the bubble with the details of the `form`.
   virtual void OpenPasswordDetailsBubble(
       const password_manager::PasswordForm& form) = 0;
@@ -608,9 +608,9 @@ class PasswordManagerClient {
   virtual void MaybeShowSavePasswordPrimingPromo(const url::Origin& origin) = 0;
 
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) ||
-        // BUILDFLAG(IS_CHROMEOS)
+        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 
-#if !BUILDFLAG(IS_IOS)
+#if !BUILDFLAG(IS_IOS) || BUILDFLAG(IS_OHOS)
   // Creates and show the cross domain confirmation popup.
   virtual std::unique_ptr<PasswordCrossDomainConfirmationPopupController>
   ShowCrossDomainConfirmationPopup(const gfx::RectF& element_bounds,
@@ -619,7 +619,7 @@ class PasswordManagerClient {
                                    const std::u16string& password_hostname,
                                    bool show_warning_text,
                                    base::OnceClosure confirmation_callback) = 0;
-#endif  // !BUILDFLAG(IS_IOS)
+#endif  // !BUILDFLAG(IS_IOS) || BUILDFLAG(IS_OHOS)
 
   virtual password_manager::LeakDetectionInitiator GetLeakDetectionInitiator();
 

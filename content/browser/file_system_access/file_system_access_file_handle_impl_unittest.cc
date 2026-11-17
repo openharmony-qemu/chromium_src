@@ -458,6 +458,31 @@ class FileSystemAccessFileHandleImplCreateFileWriterTest
   }
 };
 
+TEST_F(FileSystemAccessFileHandleImplCreateFileWriterTest,
+       CreateFileWriter_SensitiveEntryAccessCheck) {
+  if (!base::FeatureList::IsEnabled(
+          features::kFileSystemAccessWriteBlocklistCheck)) {
+    return;
+  }
+
+  manager_->SetPermissionContextForTesting(&permission_context_);
+  PathInfo path_info(PathType::kExternal, test_file_url_.path());
+  EXPECT_CALL(
+      permission_context_,
+      ConfirmSensitiveEntryAccess_(
+          _, path_info, FileSystemAccessPermissionContext::HandleType::kFile,
+          FileSystemAccessPermissionContext::UserAction::kProgrammaticWrite, _,
+          _))
+      .WillOnce(base::test::RunOnceCallback<5>(
+          FileSystemAccessPermissionContext::SensitiveEntryResult::kAbort));
+
+  auto [result, writer] = CreateFileWriter(
+      /*keep_existing_data=*/false, /*auto_close=*/false,
+      blink::mojom::FileSystemAccessWritableFileStreamLockMode::kExclusive);
+  EXPECT_EQ(result->status, FileSystemAccessStatus::kSecurityError);
+  EXPECT_FALSE(writer.is_valid());
+}
+
 TEST_F(FileSystemAccessFileHandleImplCreateFileWriterTest, OverLimitNotOK) {
   int max_files = 5;
   handle_->set_max_swap_files_for_testing(max_files);

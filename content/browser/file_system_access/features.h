@@ -37,6 +37,9 @@ CONTENT_EXPORT BASE_DECLARE_FEATURE_PARAM(size_t,
 CONTENT_EXPORT BASE_DECLARE_FEATURE(
     kFileSystemAccessRenameRequiresParentWritePermission);
 CONTENT_EXPORT BASE_DECLARE_FEATURE_PARAM(bool, kOnlyInHomedir);
+// When enabled, CreateFileWriter() and GetFile()/GetDirectory() with
+// create=true perform sensitive entry access checks for write operations.
+CONTENT_EXPORT BASE_DECLARE_FEATURE(kFileSystemAccessWriteBlocklistCheck);
 }  // namespace content::features
 
 #endif  // CONTENT_BROWSER_FILE_SYSTEM_ACCESS_FEATURES_H_

@@ -127,6 +127,11 @@ class FileSystemAccessPermissionContext {
     // a user action. This is used for checking additional blocklist check of
     // a path when obtaining a handle, therefore no prompt needs to be shown.
     kNone,
+    // The path is being written to programmatically, e.g. via
+    // createWritable() or getFileHandle()/getDirectoryHandle() with
+    // create=true. This is used to enforce write-specific blocklist rules
+    // without showing a prompt.
+    kProgrammaticWrite,
   };
 
   // This enum helps distinguish between file or directory File System Access

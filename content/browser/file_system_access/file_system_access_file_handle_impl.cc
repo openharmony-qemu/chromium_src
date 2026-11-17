@@ -539,6 +539,49 @@ void FileSystemAccessFileHandleImpl::CreateFileWriterImpl(
                                : GetEffectiveWritePermissionStatus(),
             blink::mojom::PermissionStatus::GRANTED);
 
+  if (base::FeatureList::IsEnabled(
+          features::kFileSystemAccessWriteBlocklistCheck) &&
+      manager()->permission_context() &&
+      url().type() != storage::FileSystemType::kFileSystemTypeTemporary) {
+    PathInfo path_info{
+        url().type() == storage::FileSystemType::kFileSystemTypeLocal
+            ? PathType::kLocal
+            : PathType::kExternal,
+        url().path()};
+    manager()->permission_context()->ConfirmSensitiveEntryAccess(
+        context().storage_key.origin(), path_info,
+        FileSystemAccessPermissionContext::HandleType::kFile,
+        FileSystemAccessPermissionContext::UserAction::kProgrammaticWrite,
+        context().frame_id,
+        base::BindOnce(
+            &FileSystemAccessFileHandleImpl::DidVerifySensitiveEntryAccess,
+            weak_factory_.GetWeakPtr(), keep_existing_data, auto_close, mode,
+            std::move(callback)));
+    return;
+  }
+
+  DidVerifySensitiveEntryAccess(
+      keep_existing_data, auto_close, mode, std::move(callback),
+      FileSystemAccessPermissionContext::SensitiveEntryResult::kAllowed);
+}
+
+void FileSystemAccessFileHandleImpl::DidVerifySensitiveEntryAccess(
+    bool keep_existing_data,
+    bool auto_close,
+    blink::mojom::FileSystemAccessWritableFileStreamLockMode mode,
+    CreateFileWriterCallback callback,
+    FileSystemAccessPermissionContext::SensitiveEntryResult
+        sensitive_entry_result) {
+  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+  if (sensitive_entry_result !=
+      FileSystemAccessPermissionContext::SensitiveEntryResult::kAllowed) {
+    std::move(callback).Run(
+        file_system_access_error::FromStatus(
+            blink::mojom::FileSystemAccessStatus::kSecurityError),
+        mojo::NullRemote());
+    return;
+  }
+
   // TODO(crbug.com/40194651): Expand this check to all backends.
   if (url().type() == storage::kFileSystemTypeLocal) {
     auto checks = base::BindOnce(&HasWritePermission, url().path());

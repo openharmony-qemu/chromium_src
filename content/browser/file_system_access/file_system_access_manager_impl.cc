@@ -2117,6 +2117,7 @@ FileSystemAccessManagerImpl::GetSharedHandleStateForNonSandboxedPath(
     switch (user_action) {
       case FileSystemAccessPermissionContext::UserAction::kNone:
       case FileSystemAccessPermissionContext::UserAction::kLoadFromStorage:
+      case FileSystemAccessPermissionContext::UserAction::kProgrammaticWrite:
         read_grant = write_grant;
         break;
       case FileSystemAccessPermissionContext::UserAction::kOpen:

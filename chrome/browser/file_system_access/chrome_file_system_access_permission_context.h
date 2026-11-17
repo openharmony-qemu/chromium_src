@@ -135,7 +135,9 @@ class ChromeFileSystemAccessPermissionContext
     // directories are still blocked.
     kBlockNestedDirectories,
     // Only the given path and its parents are blocked.
-    kDontBlockChildren
+    kDontBlockChildren,
+    // Only writes are blocked; reads are allowed.
+    kBlockWrite
   };
 
   // The initialization status of `block_path_rules_`.
@@ -152,8 +154,12 @@ class ChromeFileSystemAccessPermissionContext
   // - provided by the caller
   // - or constructed statically during `UpdateBlockPaths()`.
   struct BlockPathRule {
+    BlockPathRule() = default;
+    BlockPathRule(const base::FilePath& p, BlockType t, bool suffix = false)
+        : path(p), type(t), is_suffix(suffix) {}
     base::FilePath path;
     BlockType type;
+    bool is_suffix = false;
   };
 
   // Describes a rule for blocking a directory, but the file path will be
@@ -176,6 +182,9 @@ class ChromeFileSystemAccessPermissionContext
 
     std::vector<BlockPathRule> block_path_rules_;
     std::vector<ProfileBasedBlockPathRule> profile_based_block_path_rules_;
+    // Normalized `base::DIR_HOME` path, used to block hidden dot-files and
+    // dot-directories directly under the home directory.
+    base::FilePath home_path_;
   };
 
   struct BlockPath {
@@ -188,6 +197,9 @@ class ChromeFileSystemAccessPermissionContext
     // set, |path| is treated relative to the path |base_path_key| resolves to.
     const base::FilePath::CharType* path;
     BlockType type;
+    // If true, |path| is treated as a suffix to match against the end of any
+    // path, rather than relative to |base_path_key|.
+    bool is_suffix = false;
   };
 
   explicit ChromeFileSystemAccessPermissionContext(
@@ -453,6 +465,7 @@ class ChromeFileSystemAccessPermissionContext
   void CheckShouldBlockAccessToPathAndReply(
       base::FilePath path,
       HandleType handle_type,
+      UserAction user_action,
       std::vector<BlockPathRule> extra_rules,
       base::OnceCallback<void(bool)> callback,
       BlockPathRules block_path_rules);
@@ -462,6 +475,7 @@ class ChromeFileSystemAccessPermissionContext
   // whether the path is on the blocklist.
   void CheckPathAgainstBlocklist(const content::PathInfo& path_info,
                                  HandleType handle_type,
+                                 UserAction user_action,
                                  base::OnceCallback<void(bool)> callback);
   void DidCheckPathAgainstBlocklist(
       const url::Origin& origin,

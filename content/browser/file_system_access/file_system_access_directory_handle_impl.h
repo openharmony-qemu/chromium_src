@@ -133,6 +133,11 @@ class CONTENT_EXPORT FileSystemAccessDirectoryHandleImpl
   // is the implementation for passing create=true to GetDirectory.
   void GetDirectoryWithWritePermission(const storage::FileSystemURL& child_url,
                                        GetDirectoryCallback callback);
+  void DidVerifySensitiveEntryAccessForGetDirectory(
+      const storage::FileSystemURL& child_url,
+      GetDirectoryCallback callback,
+      FileSystemAccessPermissionContext::SensitiveEntryResult
+          sensitive_entry_result);
 #if BUILDFLAG(IS_ANDROID)
   void DidGetDirectoryQueryUri(GetDirectoryCallback callback,
                                base::FilePath child_path);

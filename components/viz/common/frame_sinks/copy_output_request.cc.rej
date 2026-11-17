@@ -1,18 +1,4 @@
 diff a/components/viz/common/frame_sinks/copy_output_request.cc b/components/viz/common/frame_sinks/copy_output_request.cc	(rejected hunks)
-@@ -73,11 +103,13 @@ CopyOutputRequest::CopyOutputRequest(ResultFormat result_format,
-          result_destination_ == ResultDestination::kSystemMemory);
- 
-   DCHECK(!result_callback_.is_null());
-   TRACE_EVENT_BEGIN("viz", "CopyOutputRequest",
-                     perfetto::Track::FromPointer(this));
-+  copy_output_request_utils_ = std::make_unique<ArkwebCopyOutputRequestUtils>(this);
- }
-+#endif
- 
- CopyOutputRequest::~CopyOutputRequest() {
-   if (!result_callback_.is_null()) {
-     // Send an empty result to indicate the request was never satisfied.
-     SendResult(std::make_unique<CopyOutputResult>(
 @@ -142,13 +174,54 @@ void CopyOutputRequest::set_blit_request(BlitRequest blit_request) {
  void CopyOutputRequest::SendResult(std::unique_ptr<CopyOutputResult> result) {
    TRACE_EVENT_END("viz",

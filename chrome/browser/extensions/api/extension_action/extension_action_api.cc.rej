@@ -16,34 +16,3 @@ diff a/chrome/browser/extensions/api/extension_action/extension_action_api.cc b/
  namespace extensions {
  
  namespace {
-@@ -382,10 +466,18 @@ ActionGetBadgeTextColorFunction::RunExtensionAction() {
- ActionGetUserSettingsFunction::ActionGetUserSettingsFunction() = default;
- ActionGetUserSettingsFunction::~ActionGetUserSettingsFunction() = default;
- 
- ExtensionFunction::ResponseAction ActionGetUserSettingsFunction::Run() {
-   DCHECK(extension());
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  std::optional<NWebExtensionActionUserSettings> user_settings =
-+      OHOS::NWeb::NWebExtensionActionCefDelegate::GetInstance()->OnGetUserSettings(extension()->id());
-+  bool is_pinned = false;
-+  if (user_settings) {
-+    is_pinned = user_settings->isOnToolbar;
-+  }
-+#else
-   ExtensionActionManager* const action_manager =
-       ExtensionActionManager::Get(browser_context());
-   ExtensionAction* const action =
-       action_manager->GetExtensionAction(*extension());
- 
-@@ -399,10 +491,11 @@ ExtensionFunction::ResponseAction ActionGetUserSettingsFunction::Run() {
-           ->IsActionPinned(extension_id());
- 
-   // TODO(crbug.com/360916928): Today, no action APIs are compiled.
-   // Unfortunately, this means we miss out on the compiled types, which would be
-   // rather helpful here.
-+#endif
-   base::Value::Dict ui_settings;
-   ui_settings.Set("isOnToolbar", is_pinned);
- 
-   return RespondNow(WithArguments(std::move(ui_settings)));
- }

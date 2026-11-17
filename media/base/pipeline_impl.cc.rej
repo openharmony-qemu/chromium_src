@@ -1,26 +1,4 @@
 diff a/media/base/pipeline_impl.cc b/media/base/pipeline_impl.cc	(rejected hunks)
-@@ -261,13 +290,21 @@ class PipelineImpl::RendererWrapper final : public DemuxerHost,
-   PipelineStatusCallback create_renderer_done_cb_;
- 
-   // Called from non-media threads when an error occurs.
-   PipelineStatusCB error_cb_;
- 
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  RequestSurfaceCB request_surface_cb_;
-+  VideoDecoderChangedCB decoder_changed_cb_;
-+  int64_t target_timestamp_ = -1;
-+  bool is_set_precise_seek_ = false;
-+#endif // ARKWEB_VIDEO_ASSISTANT
-+
-   base::WeakPtrFactory<RendererWrapper> weak_factory_{this};
- };
- 
-+#ifndef ARKWEB_TEST_INCLUDE
- PipelineImpl::RendererWrapper::RendererWrapper(
-     scoped_refptr<base::SequencedTaskRunner> media_task_runner,
-     scoped_refptr<base::SingleThreadTaskRunner> main_task_runner,
-     MediaLog* media_log)
-     : media_task_runner_(std::move(media_task_runner)),
 @@ -1051,10 +1105,18 @@ void PipelineImpl::RendererWrapper::CompleteSeek(base::TimeDelta seek_time,
    {
      base::AutoLock auto_lock(shared_state_lock_);

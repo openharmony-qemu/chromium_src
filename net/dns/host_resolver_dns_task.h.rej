@@ -1,16 +1,4 @@
 diff a/net/dns/host_resolver_dns_task.h b/net/dns/host_resolver_dns_task.h	(rejected hunks)
-@@ -41,10 +42,11 @@ class HostResolverInternalErrorResult;
- // a DNS stub resolver. One DnsTransaction is created for each resolution
- // needed, which for AF_UNSPEC resolutions includes both A and AAAA. The
- // transactions are scheduled separately and started separately.
- class NET_EXPORT_PRIVATE HostResolverDnsTask final {
-  public:
-+  friend class ArkWebHostResolverDnsTaskExt;
-   using Results = std::set<std::unique_ptr<HostResolverInternalResult>>;
-   using ResultRefs = std::set<const HostResolverInternalResult*>;
- 
-   // Represents a single transaction results.
-   struct SingleTransactionResults {
 @@ -65,11 +67,16 @@ class NET_EXPORT_PRIVATE HostResolverDnsTask final {
    class Delegate {
     public:

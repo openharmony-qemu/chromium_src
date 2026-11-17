@@ -566,6 +566,14 @@ ActionGetUserSettingsFunction::~ActionGetUserSettingsFunction() = default;
 
 ExtensionFunction::ResponseAction ActionGetUserSettingsFunction::Run() {
   CHECK(extension(), base::NotFatalUntil::M161);
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  std::optional<NWebExtensionActionUserSettings> user_settings =
+      OHOS::NWeb::NWebExtensionActionCefDelegate::GetInstance()->OnGetUserSettings(extension()->id());
+  bool is_pinned = false;
+  if (user_settings) {
+    is_pinned = user_settings->isOnToolbar;
+  }
+#else
   ExtensionActionManager* const action_manager =
       ExtensionActionManager::Get(browser_context());
   ExtensionAction* const action =
@@ -584,6 +592,7 @@ ExtensionFunction::ResponseAction ActionGetUserSettingsFunction::Run() {
   // TODO(crbug.com/360916928): Today, no action APIs are compiled.
   // Unfortunately, this means we miss out on the compiled types, which would be
   // rather helpful here.
+#endif
   base::DictValue ui_settings;
   ui_settings.Set("isOnToolbar", is_pinned);
 

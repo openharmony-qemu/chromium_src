@@ -92,7 +92,9 @@ CopyOutputRequest::CopyOutputRequest(ResultFormat result_format,
   DCHECK(!result_callback_.is_null());
   TRACE_EVENT_BEGIN("viz", "CopyOutputRequest",
                     perfetto::Track::FromPointer(this));
+  copy_output_request_utils_ = std::make_unique<ArkwebCopyOutputRequestUtils>(this);
 }
+#endif
 
 CopyOutputRequest::~CopyOutputRequest() {
   if (!result_callback_.is_null()) {

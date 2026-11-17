@@ -357,9 +357,17 @@ class PipelineImpl::RendererWrapper final : public DemuxerHost,
   // Called from non-media threads when an error occurs.
   RepeatingPipelineStatusCallback error_cb_;
 
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  RequestSurfaceCB request_surface_cb_;
+  VideoDecoderChangedCB decoder_changed_cb_;
+  int64_t target_timestamp_ = -1;
+  bool is_set_precise_seek_ = false;
+#endif // ARKWEB_VIDEO_ASSISTANT
+
   base::WeakPtrFactory<RendererWrapper> weak_factory_{this};
 };
 
+#ifndef ARKWEB_TEST_INCLUDE
 PipelineImpl::RendererWrapper::RendererWrapper(
     scoped_refptr<base::SequencedTaskRunner> media_task_runner,
     scoped_refptr<base::SingleThreadTaskRunner> main_task_runner,

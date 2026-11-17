@@ -57,26 +57,3 @@ diff a/chrome/browser/chrome_content_browser_client_receiver_bindings.cc b/chrom
    associated_registry.AddInterface<search::mojom::EmbeddedSearchConnector>(
        base::BindRepeating(
            [](content::RenderFrameHost* render_frame_host,
-@@ -560,10 +599,22 @@ void ChromeContentBrowserClient::
-             SearchTabHelper::BindEmbeddedSearchConnecter(std::move(receiver),
-                                                          render_frame_host);
-           },
-           &render_frame_host));
- #endif  //  !BUILDFLAG(IS_ANDROID)
-+
-+#if BUILDFLAG(ARKWEB_PRINT)
-+  associated_registry.AddInterface<printing::mojom::PrintManagerHost>(
-+      base::BindRepeating(
-+          [](content::RenderFrameHost* render_frame_host,
-+             mojo::PendingAssociatedReceiver<printing::mojom::PrintManagerHost>
-+                 receiver) {
-+            printing::OhosPrintManager::BindPrintManagerHost(
-+                std::move(receiver), render_frame_host);
-+          },
-+          &render_frame_host));
-+#else
- #if BUILDFLAG(ENABLE_PRINTING)
-   associated_registry.AddInterface<printing::mojom::PrintManagerHost>(
-       base::BindRepeating(
-           [](content::RenderFrameHost* render_frame_host,
-              mojo::PendingAssociatedReceiver<printing::mojom::PrintManagerHost>

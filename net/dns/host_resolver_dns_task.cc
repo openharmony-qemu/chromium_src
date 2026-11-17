@@ -289,6 +289,9 @@ HostResolverDnsTask::HostResolverDnsTask(
       tick_clock_(tick_clock),
       task_start_time_(tick_clock_->NowTicks()),
       fallback_available_(fallback_available),
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+      secure_fallback_(secure_fallback),
+#endif
       https_svcb_options_(https_svcb_options),
       ech_mode_(
           resolve_context->GetEchMode(host_.GetHostnameWithoutBrackets())),
@@ -301,6 +304,11 @@ HostResolverDnsTask::HostResolverDnsTask(
   }
 
   PushTransactionsNeeded(MaybeDisableAdditionalQueries(query_types));
+
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  utils = std::make_unique<ArkWebHostResolverDnsTaskExt>(this);
+  delegate_->InitReportInfoForDohFallback();
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
 }
 
 HostResolverDnsTask::~HostResolverDnsTask() = default;

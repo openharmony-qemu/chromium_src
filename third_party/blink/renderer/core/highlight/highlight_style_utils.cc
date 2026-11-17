@@ -164,10 +164,14 @@ std::optional<Color> DefaultForegroundColor(
           document.GetColorProviderForPainting(color_scheme),
           document.IsInWebAppScope() && document.IsInitialProfile());
     case kPseudoIdTargetText:
+#if BUILDFLAG(ARKWEB_AI)
+      return ArkWebHighlightStyleUtils::GetTargetTextForegroundColor(document, color_scheme);
+#else
       return LayoutTheme::GetTheme().PlatformTextSearchColor(
           false /* active match */, document.InForcedColorsMode(), color_scheme,
           document.GetColorProviderForPainting(color_scheme),
           document.IsInWebAppScope() && document.IsInitialProfile());
+#endif
     case kPseudoIdSpellingError:
     case kPseudoIdGrammarError:
     case kPseudoIdHighlight:

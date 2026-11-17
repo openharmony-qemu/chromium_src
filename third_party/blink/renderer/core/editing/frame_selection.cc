@@ -350,12 +350,19 @@ bool FrameSelection::SetSelectionDeprecated(
   if (options.ShouldClearTypingStyle())
     frame_->GetEditor().ClearTypingStyle();
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  AsFrameSelectionExt()->SetIsSelectAll(options.IsSelectAll());
+#endif  // ARKWEB_CLIPBOARD
+
   const SelectionInDomTree old_selection_in_dom_tree =
       selection_editor_->GetSelectionInDomTree();
   const bool is_changed = old_selection_in_dom_tree != new_selection;
   const bool should_show_handle = options.ShouldShowHandle();
   if (!is_changed && is_handle_visible_ == should_show_handle &&
       is_directional_ == options.IsDirectional())
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+    if (AsFrameSelectionExt()->GetSelectionMarkMaxLengthOverflow())
+#endif
     return false;
   Document& current_document = GetDocument();
   if (is_changed) {

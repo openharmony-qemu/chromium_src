@@ -3887,6 +3887,10 @@ void StyleResolver::PropagateStyleToViewport() {
                    SetForcedColorAdjust, EForcedColorAdjust::kAuto);
     PROPAGATE_FROM(document_element_style, ColorSchemeFlagsIsNormal,
                    SetColorSchemeFlagsIsNormal, false);
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+    PROPAGATE_FROM(document_element_style, NightModeEnabled,
+                   SetNightModeEnabled, false);
+#endif
     PROPAGATE_FROM(document_element_style, ScrollAxisLock, SetScrollAxisLock,
                    EScrollAxisLock::kAuto);
   }

@@ -5669,6 +5669,9 @@ void HTMLMediaElement::RequestPause(bool triggered_by_user) {
 
 void HTMLMediaElement::RequestSeekForward(base::TimeDelta seek_time) {
   double seconds = seek_time.InSecondsF();
+#if BUILDFLAG(ARKWEB_PIP)
+  LOG(INFO) << "Pip RequestSeekForward " << seconds << " seconds";
+#endif
   DCHECK_GE(seconds, 0) << "Attempted to seek by a negative number of seconds";
   double time = std::min(currentTime() + seconds, duration());
   if (CanSeekTo(time)) {
@@ -5678,6 +5681,9 @@ void HTMLMediaElement::RequestSeekForward(base::TimeDelta seek_time) {
 
 void HTMLMediaElement::RequestSeekBackward(base::TimeDelta seek_time) {
   double seconds = seek_time.InSecondsF();
+#if BUILDFLAG(ARKWEB_PIP)
+  LOG(INFO) << "Pip RequestSeekBackward " << seconds << " seconds";
+#endif
   DCHECK_GE(seconds, 0) << "Attempted to seek by a negative number of seconds";
   double time = std::max(currentTime() - seconds, EarliestPossiblePosition());
   if (CanSeekTo(time)) {

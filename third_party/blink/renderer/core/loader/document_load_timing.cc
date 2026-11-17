@@ -261,6 +261,10 @@ void DocumentLoadTiming::SetResponseEnd(base::TimeTicks response_end) {
 
 void DocumentLoadTiming::MarkLoadEventStart() {
   document_load_timing_values_->load_event_start = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME", "loadEventStart",
+               document_load_timing_values_->load_event_start);
+#endif
   TRACE_EVENT_MARK_WITH_TIMESTAMP1(
       "blink.user_timing", "loadEventStart",
       document_load_timing_values_->load_event_start, "frame",
@@ -270,6 +274,9 @@ void DocumentLoadTiming::MarkLoadEventStart() {
 
 void DocumentLoadTiming::MarkLoadEventEnd() {
   document_load_timing_values_->load_event_end = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+  TRACE_EVENT1("navigation", "PAGE_LOAD_TIME", "loadEventEnd", document_load_timing_values_->load_event_end);
+#endif
   TRACE_EVENT_MARK_WITH_TIMESTAMP1("blink.user_timing", "loadEventEnd",
                                    document_load_timing_values_->load_event_end,
                                    "frame", GetFrameIdForTracing(GetFrame()));

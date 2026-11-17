@@ -1,32 +1,4 @@
 diff a/net/dns/host_resolver_dns_task.cc b/net/dns/host_resolver_dns_task.cc	(rejected hunks)
-@@ -271,19 +281,27 @@ HostResolverDnsTask::HostResolverDnsTask(
-       delegate_(delegate),
-       net_log_(job_net_log),
-       tick_clock_(tick_clock),
-       task_start_time_(tick_clock_->NowTicks()),
-       fallback_available_(fallback_available),
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+      secure_fallback_(secure_fallback),
-+#endif
-       https_svcb_options_(https_svcb_options) {
-   DCHECK(client_);
-   DCHECK(delegate_);
- 
-   if (!secure_) {
-     DCHECK(client_->CanUseInsecureDnsTransactions());
-   }
- 
-   PushTransactionsNeeded(MaybeDisableAdditionalQueries(query_types));
-+
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  utils = std::make_unique<ArkWebHostResolverDnsTaskExt>(this);
-+  delegate_->InitReportInfoForDohFallback();
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
- }
- 
- HostResolverDnsTask::~HostResolverDnsTask() = default;
- 
- void HostResolverDnsTask::StartNextTransaction() {
 @@ -528,17 +561,35 @@ void HostResolverDnsTask::OnDnsTransactionComplete(
    // ERR_NAME_NOT_RESOLVED, so that is not a network error if received with a
    // valid response.

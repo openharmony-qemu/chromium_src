@@ -649,6 +649,21 @@ void HostFrameSinkManager::OnViewTransitionResourcesCaptured(
   std::move(closure).Run();
 }
 
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+void HostFrameSinkManager::RestoreRenderFit(uint32_t client_id,
+                                            uint32_t sink_id) {
+  managerUtils->UtilsRestoreRenderFit(client_id, sink_id);
+}
+#endif // ARKWEB_MAXIMIZE_RESIZE
+
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+void HostFrameSinkManager::ModifyRenderFit(int32_t fitType,
+                                           uint32_t client_id,
+                                           uint32_t sink_id) {
+  managerUtils->UtilsModifyRenderFit(fitType, client_id, sink_id);
+}
+#endif // ARKWEB_ROTATE_RESIZE
+
 #if BUILDFLAG(IS_ANDROID)
 uint32_t HostFrameSinkManager::CacheBackBufferForRootSink(
     const FrameSinkId& root_sink_id) {

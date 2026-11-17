@@ -10892,7 +10892,15 @@ PrerenderHostRegistry* WebContentsImpl::GetPrerenderHostRegistry() {
   return prerender_host_registry_.get();
 }
 
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
 void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node) {
+  DidStartLoading(frame_tree_node, false);
+}
+void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node,
+                                      bool should_show_loading_ui) {
+#else
+void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node) {
+#endif
   OPTIONAL_TRACE_EVENT1("content", "WebContentsImpl::DidStartLoading",
                         "frame_tree_node", frame_tree_node);
 
@@ -10903,6 +10911,11 @@ void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node) {
                     "Primary Main FrameTreeNode id",
                     GetPrimaryFrameTree().root()->frame_tree_node_id());
   SCOPED_UMA_HISTOGRAM_TIMER("WebContentsObserver.DidStartLoading");
+
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  implUtils_->UpdateMainFrameLoadingControlsState(frame_tree_node, should_show_loading_ui);
+#endif
+
   observers_.NotifyObservers(&WebContentsObserver::DidStartLoading);
 
   // Reset the focus state from DidStartNavigation to false if a new load starts

@@ -57,6 +57,12 @@
 #include "chrome/browser/ui/window_feature_controller/window_feature_controller.h"
 #endif  // !BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "base/logging.h"
+#include "ohos_nweb/src/cef_delegate/nweb_extension_action_cef_delegate.h"
+#include "ohos_nweb/src/capi/nweb_extension_action_icon.h"
+#endif
+
 using content::WebContents;
 using extensions::browser_window_util::GetLastActiveBrowserWithProfile;
 

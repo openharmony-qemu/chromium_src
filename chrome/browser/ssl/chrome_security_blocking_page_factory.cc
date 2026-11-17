@@ -82,7 +82,9 @@ EnterpriseManaged g_is_enterprise_managed_for_testing =
 // CaptivePortalBlockingPage to be invoked when the user has pressed the
 // connect button.
 void OpenLoginPage(content::WebContents* web_contents) {
+#if !BUILDFLAG(IS_OHOS)
 #if !BUILDFLAG(ENABLE_CAPTIVE_PORTAL_DETECTION)
+#if !BUILDFLAG(IS_OHOS)
   // OpenLoginTabForWebContents() is not available on Android (the only
   // platform on which captive portal detection is not enabled). Simply open
   // the platform's portal detection URL in a new tab.
@@ -94,9 +96,15 @@ void OpenLoginPage(content::WebContents* web_contents) {
           ui::PAGE_TRANSITION_LINK);
   web_contents->OpenURL(params, /*navigation_handle_callback=*/{});
 #else
+  LOG(ERROR) << "OpenLoginPage TODO for OS_OHOS";
+#endif
+#else
   ChromeSecurityBlockingPageFactory::OpenLoginTabForWebContents(web_contents,
                                                                 true);
 #endif  // !BUILDFLAG(ENABLE_CAPTIVE_PORTAL_DETECTION)
+#else
+  LOG(ERROR) << "OpenLoginPage TODO for OS_OHOS";
+#endif
 }
 
 std::unique_ptr<ContentMetricsHelper> CreateMetricsHelperAndStartRecording(

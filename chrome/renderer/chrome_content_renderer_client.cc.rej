@@ -34,27 +34,6 @@ diff a/chrome/renderer/chrome_content_renderer_client.cc b/chrome/renderer/chrom
  #include "components/version_info/version_info.h"
  #include "components/visitedlink/renderer/visitedlink_reader.h"
  #include "components/wallet/content/renderer/image_extractor.h"
-@@ -254,14 +268,19 @@
- #if BUILDFLAG(HAS_SPELLCHECK_PANEL)
- #include "components/spellcheck/renderer/spellcheck_panel.h"
- #endif  // BUILDFLAG(HAS_SPELLCHECK_PANEL)
- #endif  // BUILDFLAG(ENABLE_SPELLCHECK)
- 
--#if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(ENABLE_LIBRARY_CDMS) || BUILDFLAG(IS_WIN) || \
-+    BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_ENABLE_CDM)
- #include "chrome/renderer/media/chrome_key_systems.h"
- #endif
- 
-+#if BUILDFLAG(ARKWEB_JS_ON_DOCUMENT_END)
-+#include "components/js_injection/renderer/js_communication.h"
-+#endif
-+
- using autofill::AutofillAgent;
- using autofill::PasswordAutofillAgent;
- using autofill::PasswordGenerationAgent;
- using base::ASCIIToUTF16;
- using base::UserMetricsAction;
 @@ -1474,11 +1560,15 @@ void ChromeContentRendererClient::
  }
  

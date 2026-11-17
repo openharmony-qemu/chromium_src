@@ -126,12 +126,16 @@ void DistillerImpl::DistillNextPage() {
     pages_.push_back(std::make_unique<DistilledPageData>());
     started_pages_index_[page_num] = pages_.size() - 1;
 
+#if BUILDFLAG(ARKWEB_READER_MODE)
+    impl_utils_->DistillNextPage(page_num, url);
+#else
     // TODO(gilmanmh): Investigate whether this needs to be
     // base::BindRepeating() or if base::BindOnce() can be used instead.
     distiller_page_->DistillPage(
         url, options_,
         base::BindRepeating(&DistillerImpl::OnPageDistillationFinished,
                             weak_factory_.GetWeakPtr(), page_num, url));
+#endif // ARKWEB_READER_MODE
   }
 }
 

@@ -496,7 +496,11 @@ HighlightStyleUtils::HighlightPaintingStyle(
     } else {
       colors_from_previous_layer.Put(HighlightColorProperty::kCurrentColor);
     }
-
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    if (ArkWebHighlightStyleUtils::InSelectionDragging(document)) {
+      highlight_style.fill_color = Color::kLightGray;
+    } else {
+#endif
     maybe_color = MaybeResolveColor(document, originating_style, pseudo_style,
                                     pseudo, GetCSSPropertyWebkitTextFillColor(),
                                     false, search_text_is_active_match);
@@ -505,7 +509,9 @@ HighlightStyleUtils::HighlightPaintingStyle(
     } else {
       colors_from_previous_layer.Put(HighlightColorProperty::kFillColor);
     }
-
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    }
+#endif
     // TODO(crbug.com/1147859) ignore highlight ‘text-emphasis-color’
     // https://github.com/w3c/csswg-drafts/issues/7101
     maybe_color = MaybeResolveColor(document, originating_style, pseudo_style,

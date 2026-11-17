@@ -102,36 +102,3 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
                               navigation_handle);
    base::TimeDelta elapsed = duration.Elapsed();
    base::UmaHistogramTimes("WebContentsObserver.DidStartNavigation", elapsed);
-@@ -9508,19 +9863,32 @@ WebContentsImpl::GetActiveTopLevelDocumentsInBrowsingContextGroup(
- PrerenderHostRegistry* WebContentsImpl::GetPrerenderHostRegistry() {
-   DCHECK(prerender_host_registry_);
-   return prerender_host_registry_.get();
- }
- 
-+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
-+void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node) {
-+  DidStartLoading(frame_tree_node, false);
-+}
-+void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node,
-+                                      bool should_show_loading_ui) {
-+#else
- void WebContentsImpl::DidStartLoading(FrameTreeNode* frame_tree_node) {
-+#endif
-   OPTIONAL_TRACE_EVENT1("content", "WebContentsImpl::DidStartLoading",
-                         "frame_tree_node", frame_tree_node);
- 
-   TRACE_EVENT_BEGIN("browser,navigation", "WebContentsImpl Loading",
-                     perfetto::Track::FromPointer(this), "URL", "NULL",
-                     "Primary Main FrameTreeNode id",
-                     GetPrimaryFrameTree().root()->frame_tree_node_id());
-   SCOPED_UMA_HISTOGRAM_TIMER("WebContentsObserver.DidStartLoading");
-+
-+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
-+  implUtils_->UpdateMainFrameLoadingControlsState(frame_tree_node, should_show_loading_ui);
-+#endif
-+
-   observers_.NotifyObservers(&WebContentsObserver::DidStartLoading);
- 
-   // Reset the focus state from DidStartNavigation to false if a new load starts
-   // afterward, in case loading logic triggers a FocusLocationBarByDefault call.
-   should_focus_location_bar_by_default_ = false;

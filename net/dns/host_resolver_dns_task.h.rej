@@ -17,29 +17,3 @@ diff a/net/dns/host_resolver_dns_task.h b/net/dns/host_resolver_dns_task.h	(reje
      // transactions get cancelled, but only if more transactions are
      // needed. If no more transactions are needed, expect `OnDnsTaskComplete()`
      // to be called instead. `single_transaction_results` is passed only when
-@@ -263,15 +298,25 @@ class NET_EXPORT_PRIVATE HostResolverDnsTask final {
-   // If true, there are still significant fallback options available if this
-   // task completes unsuccessfully. Used as a signal that underlying
-   // transactions should timeout more quickly.
-   bool fallback_available_;
- 
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+  bool secure_fallback_{false};
-+  bool need_to_sniff_ip_result_ = false;
-+  std::unique_ptr<ArkWebHostResolverDnsTaskExt> utils;
-+#endif
-+
-   const HostResolver::HttpsSvcbOptions https_svcb_options_;
- 
-   // Set to true when HTTPS query is disabled.
-   bool https_disabled_ = false;
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  std::vector<IPEndPoint> truncation_results_ = {};
-+#endif
-+
-   base::WeakPtrFactory<HostResolverDnsTask> weak_ptr_factory_{this};
- };
- 
- }  // namespace net
- 

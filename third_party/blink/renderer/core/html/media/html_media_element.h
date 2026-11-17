@@ -1062,6 +1062,11 @@ class CORE_EXPORT HTMLMediaElement
   typedef unsigned PendingActionFlags;
   PendingActionFlags pending_action_flags_ = 0;
 
+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+  String media_title_;
+  String video_poster_;
+#endif  // ARKWEB_MEDIA_AVSESSION
+
   // FIXME: HTMLMediaElement has way too many state bits.
   bool playing_ : 1 = false;
   bool should_delay_load_event_ : 1 = false;

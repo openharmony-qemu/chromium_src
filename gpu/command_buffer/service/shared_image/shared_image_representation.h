@@ -128,6 +128,10 @@ class GPU_GLES2_EXPORT SharedImageRepresentation {
   virtual gfx::Rect ClearedRect() const;
   virtual void SetClearedRect(const gfx::Rect& cleared_rect);
 
+#if BUILDFLAG(ARKWEB_VULKAN)
+  const char* GetName() const { return backing_->GetName(); }
+#endif
+
   // Indicates that the underlying graphics context has been lost, and the
   // backing should be treated as destroyed.
   virtual void OnContextLost();

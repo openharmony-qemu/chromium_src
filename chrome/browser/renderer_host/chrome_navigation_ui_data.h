@@ -101,11 +101,19 @@ class ChromeNavigationUIData : public content::NavigationUIData {
     navigation_initiated_from_sync_ = navigation_initiated_from_sync;
   }
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  const std::string& extra_headers() const { return extra_headers_; }
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
+
  private:
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
   // Manages the lifetime of optional ExtensionNavigationUIData information.
   std::unique_ptr<extensions::ExtensionNavigationUIData> extension_data_;
 #endif
+
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  std::string extra_headers_ = std::string();
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
 
 #if BUILDFLAG(ENABLE_OFFLINE_PAGES)
   // Manages the lifetime of optional OfflinePageNavigationUIData information.

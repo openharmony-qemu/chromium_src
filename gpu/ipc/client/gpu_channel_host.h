@@ -35,6 +35,8 @@
 #include "mojo/public/cpp/system/message_pipe.h"
 #include "ui/gfx/gpu_memory_buffer_handle.h"
 
+#include "arkweb/chromium_ext/gpu/ipc/client/gpu_channel_host_utils.h"
+
 namespace IPC {
 class Channel;
 }
@@ -47,6 +49,7 @@ namespace gpu {
 class SharedImageInterface;
 struct SyncToken;
 class GpuChannelHost;
+class GpuChannelHostUtils;
 
 using GpuChannelEstablishedCallback =
     base::OnceCallback<void(scoped_refptr<GpuChannelHost>)>;

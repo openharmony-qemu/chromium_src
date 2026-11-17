@@ -117,9 +117,15 @@ class RulesetIndexer {
  private:
   flatbuffers::FlatBufferBuilder builder_;
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  url_pattern_index::ArkWebUrlPatternIndexBuilderExt blocklist_;
+  url_pattern_index::ArkWebUrlPatternIndexBuilderExt allowlist_;
+  url_pattern_index::ArkWebUrlPatternIndexBuilderExt deactivation_;
+#else
   url_pattern_index::UrlPatternIndexBuilder blocklist_;
   url_pattern_index::UrlPatternIndexBuilder allowlist_;
   url_pattern_index::UrlPatternIndexBuilder deactivation_;
+#endif
 
   StyleRuleIndexer style_rule_indexer_;
 
@@ -133,6 +139,11 @@ class RulesetIndexer {
 // Matches URLs against the FlatBuffer representation of an indexed ruleset.
 class IndexedRulesetMatcher {
  public:
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+   friend class ArkWebIndexedRulesetMatcherExt;
+   virtual ArkWebIndexedRulesetMatcherExt *AsArkWebIndexedRulesetMatcherExt() { return nullptr; }
+#endif
+
   // Returns whether the |buffer| of the given |size| contains a valid
   // flat::IndexedRuleset FlatBuffer.
   static bool Verify(base::span<const uint8_t> buffer,

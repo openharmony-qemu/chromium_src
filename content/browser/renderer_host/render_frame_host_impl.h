@@ -3278,6 +3278,28 @@ class CONTENT_EXPORT RenderFrameHostImpl
   // existence of the MockRenderProcessHost.
   void SetPrerenderStateChangedCallback(
       PrerenderStateChangedCallback prerender_state_callback);
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  void OnCommitNavigation(
+      const GURL& url,
+      bool is_same_document,
+      const base::UnguessableToken& devtools_navigation_token);
+  void OnDidCommitNavigationInternal(
+      const GURL& url,
+      bool is_same_document,
+      NavigationRequest* navigation_request,
+      const base::UnguessableToken& devtools_navigation_token);
+  void OnResetOwnedNavigationRequests(NavigationDiscardReason reason);
+#endif
+
+#if BUILDFLAG(ARKWEB_FLING)
+  bool OnNestedScroll(float& delta_x, float& delta_y);
+
+  bool OnNestedFling(float& velocity_x, float& velocity_y);
+#endif
+
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  bool IsUrlTrustListBlocked(int64_t navigation_id);
+#endif
 
   // Used in tests. This bypasses normal lifecycle security checks around
   // setting a PolicyContainerHost and generating an InitiatorNavigationState.

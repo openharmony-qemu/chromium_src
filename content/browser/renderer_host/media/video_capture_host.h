@@ -51,6 +51,8 @@ class CONTENT_EXPORT VideoCaptureHost
       MediaStreamManager* media_stream_manager,
       mojo::PendingReceiver<media::mojom::VideoCaptureHost> receiver);
 
+  friend class VideoCaptureHostUtils;
+
   // Interface for notifying RenderFrameHost instance about active video
   // capture stream changes.
   class CONTENT_EXPORT RenderFrameHostDelegate {
@@ -60,6 +62,10 @@ class CONTENT_EXPORT VideoCaptureHost
     virtual void NotifyStreamRemoved() = 0;
     virtual GlobalRenderFrameHostId render_frame_host_id() const = 0;
   };
+
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  void OnCameraCaptureStateChanged(CameraCaptureState new_state) override;
+#endif
 
  private:
   friend class VideoCaptureTest;

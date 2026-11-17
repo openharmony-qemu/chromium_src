@@ -3417,6 +3417,14 @@ class CORE_EXPORT Document : public ContainerNode,
   //
   // If you need to add new data members to blink::Document and it requires new
   // #includes, add them to blink::DocumentData instead.
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  float custom_viewport_width_ = 0.0f;
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  bool is_use_video_load_opt_ = false;
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION  
 };
 
 extern template class CORE_EXTERN_TEMPLATE_EXPORT Supplement<Document>;

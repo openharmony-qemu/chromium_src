@@ -34,6 +34,7 @@
 #include "media/capture/video/video_capture_device.h"
 #include "media/capture/video/video_capture_device_info.h"
 #include "media/capture/video_capture_types.h"
+#include "arkweb/build/features/features.h"
 #include "ui/gfx/native_ui_types.h"
 
 #if BUILDFLAG(IS_ANDROID)
@@ -45,6 +46,7 @@ struct GlobalRenderFrameHostId;
 
 class VideoCaptureController;
 class VideoCaptureControllerEventHandler;
+class VideoCaptureManagerExt;
 
 // VideoCaptureManager is used to open/close, start/stop, enumerate available
 // video capture devices, and manage VideoCaptureController's.

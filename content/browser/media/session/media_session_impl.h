@@ -497,6 +497,10 @@ class CONTENT_EXPORT MediaSessionImpl : public MediaSession,
   friend class MediaSessionImplDurationThrottleTest;
   friend class MediaInternalsAudioFocusTest;
   friend class WebAppSystemMediaControlsBrowserTest;
+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+  friend class MediaSessionOHOS;
+#endif  // BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+  raw_ptr<MediaSessionImplUtils> implUtils_;
 
   void SetSourceIconsFromFavicons(
       const std::vector<blink::mojom::FaviconURLPtr>& candidates);

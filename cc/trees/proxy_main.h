@@ -112,6 +112,14 @@ class CC_EXPORT ProxyMain : public Proxy {
   void set_consecutive_no_damage_main_frames_for_testing(int count) {
     consecutive_no_damage_main_frames_ = count;
   }
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  void OnLayerRectUpdate(int id, const gfx::Rect& rect);
+
+  void OnLayerRectVisibilityChange(int id, bool visibility);
+#endif
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  void OnLayerBoundsUpdate(int id, const gfx::Rect& bounds);
+#endif // ARKWEB_VIDEO_ASSISTANT
 
   ProxyImpl* proxy_impl_for_testing() const { return proxy_impl_.get(); }
 
@@ -121,6 +129,9 @@ class CC_EXPORT ProxyMain : public Proxy {
   void SetLayerTreeFrameSink(
       LayerTreeFrameSink* layer_tree_frame_sink) override;
   void SetVisible(bool visible) override;
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
+  void SetPinchSmoothMode(bool isEnable) override;
+#endif
   void SetShouldWarmUp() override;
   void SetNeedsAnimate(BeginMainFrameReason, bool urgent) override;
   void SetNeedsUpdateLayers() override;

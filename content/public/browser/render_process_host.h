@@ -897,6 +897,14 @@ class CONTENT_EXPORT RenderProcessHost : public IPC::Listener,
   // to support MockRenderProcessHost usage in tests.
   virtual bool IsOnlyHostingPrerenderedFramesOrEmpty() = 0;
 
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+  virtual void dumpCurrentJavaScriptStackInMainThread(
+      base::OnceCallback<void(const std::string&)> callback) {}
+
+  virtual void InvokeRenderCrashDump() {}
+
+  virtual void ReportRenderUnresponsive(int32_t pid, const std::string& stack) {}
+#endif
   // Static management functions -----------------------------------------------
 
   // Flag to run the renderer in process.  This is primarily

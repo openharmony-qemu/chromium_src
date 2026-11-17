@@ -168,10 +168,19 @@ class NET_EXPORT_PRIVATE TransportConnectJob : public ConnectJob {
 
   ~TransportConnectJob() override;
 
+  virtual ArkWebTransportConnectJobExt *AsArkWebTransportConnectJobExt() { return nullptr; }
+
   // ConnectJob methods.
   LoadState GetLoadState() const override;
   bool HasEstablishedConnection() const override;
   ConnectionAttempts GetConnectionAttempts() const override;
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ResolveInfo GetResolveInfo() const override;
+  ConnectionAttempts GetExtraConnectionAttempts() const override;
+  bool SecureDnsFallbackResolved() const override;
+#endif
+
   ResolveErrorInfo GetResolveErrorInfo() const override;
   std::optional<HostResolverEndpointResult> GetHostResolverEndpointResult()
       const override;
@@ -179,8 +188,16 @@ class NET_EXPORT_PRIVATE TransportConnectJob : public ConnectJob {
 
   static base::TimeDelta ConnectionTimeout();
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  void SetFromPreload(bool from_preload) override {}
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  void SetConnectTimeout(int timeout_override) override {}
+#endif
  private:
   friend class TransportConnectSubJob;
+  friend class ArkWebTransportConnectJobExt;
 
   enum State {
     STATE_RESOLVE_HOST,

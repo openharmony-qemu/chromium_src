@@ -491,6 +491,9 @@ bool ThemePainterDefault::PaintTextField(const Element& element,
 
   WebThemeEngine::ExtraParams extra_params(text_field);
   mojom::blink::ColorScheme color_scheme = style.UsedColorScheme();
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  color_scheme = GetColorScheme(style);
+#endif
   const ui::ColorProvider* color_provider =
       element.GetDocument().GetColorProviderForPainting(color_scheme);
 
@@ -737,6 +740,9 @@ bool ThemePainterDefault::PaintSliderThumb(const Element& element,
                      element.GetDocument(), paint_info);
   WebThemeEngine::ExtraParams extra_params(slider);
   mojom::blink::ColorScheme color_scheme = style.UsedColorScheme();
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  color_scheme = GetColorScheme(style);
+#endif
 
   // This is used for `kPartSliderThumb`, which gets drawn adjacent to
   // `accent_color`. In order to guarantee contrast between `kPartSliderThumb`

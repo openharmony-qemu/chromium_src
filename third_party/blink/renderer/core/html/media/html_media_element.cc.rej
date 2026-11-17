@@ -109,18 +109,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_
  
        // These steps should not be necessary, but if `play()` is called before
        // a source change, we may get into a state where `paused_ == false` and
-@@ -4564,10 +4857,11 @@ void HTMLMediaElement::Trace(Visitor* visitor) const {
-   visitor->Trace(media_player_host_remote_);
-   visitor->Trace(media_player_observer_remote_set_);
-   visitor->Trace(media_player_receiver_set_);
-   visitor->Trace(opener_document_);
-   visitor->Trace(opener_context_observer_);
-+  visitor->Trace(html_media_element_utils_);
-   visitor->Trace(audio_output_device_controller_);
-   visitor->Trace(html_media_element_encrypted_media_);
-   visitor->Trace(remote_playback_controller_);
-   HTMLElement::Trace(visitor);
-   ExecutionContextLifecycleStateObserver::Trace(visitor);
 @@ -4595,10 +4889,19 @@ void HTMLMediaElement::SetNetworkState(NetworkState state,
      return;
  

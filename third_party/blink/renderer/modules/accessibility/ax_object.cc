@@ -8057,7 +8057,11 @@ bool AXObject::PerformAction(const ui::AXActionData& action_data) {
     case ax::mojom::blink::Action::kInternalInvalidateTree:
     case ax::mojom::blink::Action::kLoadInlineTextBoxes:
     case ax::mojom::blink::Action::kNone:
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
     case ax::mojom::blink::Action::kReplaceSelectedText:
+      return OnArkWebReplaceSelectedTextAction(
+          String::FromUtf8(action_data.value));
+#endif
     case ax::mojom::blink::Action::kSetSelection:
     case ax::mojom::blink::Action::kSignalEndOfTest:
     case ax::mojom::blink::Action::kResumeMedia:

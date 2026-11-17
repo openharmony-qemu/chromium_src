@@ -1145,7 +1145,11 @@ bool LocalFrame::CanAccessEvent(
   }
 }
 
+#if BUILDFLAG(ARKWEB_EXT_RECEIVE_RESPONSE)
+void LocalFrame::Reload(WebFrameLoadType load_type, bool is_triggered_by_js) {
+#else
 void LocalFrame::Reload(WebFrameLoadType load_type) {
+#endif
   DCHECK(IsReloadLoadType(load_type));
   if (!loader_.GetDocumentLoader()->GetHistoryItem()) {
     return;

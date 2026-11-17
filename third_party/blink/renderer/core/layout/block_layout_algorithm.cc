@@ -257,7 +257,13 @@ LayoutUnit WebkitTextAlignAndJustifySelfOffset(
       {ItemPosition::kNormal, OverflowAlignment::kDefault}, &style);
   ItemPosition justify_self = alignment_data.GetUsedPosition();
   OverflowAlignment safe = OverflowAlignment::kSafe;
+#if BUILDFLAG(IS_ARKWEB)
+  // revert pr https://chromium-review.googlesource.com/c/chromium/src/+/6509722
+  if (RuntimeEnabledFeatures::LayoutJustifySelfForBlocksEnabled() &&
+      justify_self != ItemPosition::kNormal) {
+#else
   if (justify_self != ItemPosition::kNormal) {
+#endif
     safe = alignment_data.Overflow();
   } else {
     justify_self = WebkitTextToItemPosition(style.GetTextAlign());

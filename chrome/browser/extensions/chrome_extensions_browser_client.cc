@@ -736,6 +736,7 @@ bool ChromeExtensionsBrowserClient::IsTelemetryLoggingEnabled(
   return activity_log && activity_log->IsTelemetryLoggingActive();
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 void ChromeExtensionsBrowserClient::GetTabAndWindowIdForWebContents(
     content::WebContents* web_contents,
     int* tab_id,

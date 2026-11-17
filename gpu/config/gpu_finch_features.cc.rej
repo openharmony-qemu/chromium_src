@@ -35,19 +35,6 @@ diff a/gpu/config/gpu_finch_features.cc b/gpu/config/gpu_finch_features.cc	(reje
               // DrDC will not be running if Graphite is disabled on Mac.
               base::FEATURE_DISABLED_BY_DEFAULT
  #else
-@@ -240,11 +244,11 @@ BASE_FEATURE(kWebGPUEnableRangeAnalysisForRobustness,
- 
- BASE_FEATURE(kWebGPUUseSpirv14, base::FEATURE_DISABLED_BY_DEFAULT);
- 
- BASE_FEATURE(kWebGPUDecomposeUniformBuffers, base::FEATURE_ENABLED_BY_DEFAULT);
- 
--#if BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_ANDROID) && !BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
- 
- const base::FeatureParam<std::string> kVulkanBlockListByHardware{
-     &kVulkan, "BlockListByHardware", ""};
- 
- const base::FeatureParam<std::string> kVulkanBlockListByBrand{
 @@ -435,11 +439,11 @@ const base::FeatureParam<int> kGPUBlockListTestGroupId{&kGPUBlockListTestGroup,
  BASE_FEATURE(kGPUDriverBugListTestGroup, base::FEATURE_DISABLED_BY_DEFAULT);
  const base::FeatureParam<int> kGPUDriverBugListTestGroupId{

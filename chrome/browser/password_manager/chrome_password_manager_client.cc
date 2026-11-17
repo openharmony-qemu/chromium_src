@@ -2046,7 +2046,7 @@ template <typename T>
 bool ChromePasswordManagerClient::IsReauthBeforeFillingRequiredImpl(
     T* availability_provider) {
 #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || \
-    BUILDFLAG(IS_CHROMEOS)
+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
   if (!GetLocalStatePrefs() || !GetPrefs() || !availability_provider) {
     return false;
   }

@@ -126,7 +126,7 @@ base::subtle::PlatformSharedMemoryRegion UnwrapPlatformSharedMemoryRegion(
     return base::subtle::PlatformSharedMemoryRegion();
   }
   region_handle.reset(static_cast<mach_port_t>(platform_handles[0].value));
-#elif BUILDFLAG(IS_ANDROID)
+#elif BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
   if (num_platform_handles != 1) {
     return base::subtle::PlatformSharedMemoryRegion();
   }

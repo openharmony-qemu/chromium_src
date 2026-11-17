@@ -310,6 +310,7 @@ std::vector<GpuFeatureData> GetGpuFeatureData(
       SafeGetFeatureStatus(gpu_feature_info,
                            gpu::GPU_FEATURE_TYPE_WEBGPU_ON_VK_VIA_GL_INTEROP));
 #endif
+#endif
   return features;
 }
 

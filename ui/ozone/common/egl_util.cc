@@ -158,7 +158,7 @@ bool LoadDefaultEGLGLES2Bindings(
 #endif  // BUILDFLAG(USE_STATIC_ANGLE)
 
     base::FilePath module_path;
-#if !BUILDFLAG(IS_FUCHSIA)
+#if !BUILDFLAG(IS_FUCHSIA) && !BUILDFLAG(IS_OHOS)
     if (!base::PathService::Get(base::DIR_ASSETS, &module_path)) {
       return false;
     }

@@ -54,20 +54,6 @@ diff a/base/allocator/partition_allocator/src/partition_alloc/partition_address_
    // 0x400000000. Find a different address instead.
    if (setup_.regular_pool_base_address_ == 0x400000000) {
      uintptr_t new_base_address =
-@@ -349,11 +387,13 @@ void PartitionAddressSpace::UninitForTesting() {
- #if PA_BUILDFLAG(ENABLE_POINTER_COMPRESSION)
-   CompressedPointerBaseGlobal::ResetBaseForTesting();
- #endif  // PA_BUILDFLAG(ENABLE_POINTER_COMPRESSION)
- 
- #if PA_CONFIG(MOVE_METADATA_OUT_OF_GIGACAGE)
-+#if !PA_BUILDFLAG(IS_OHOS)
-   FreePages(metadata_region_start_, MetadataRegionSize());
-+#endif  // !PA_BUILDFLAG(IS_OHOS)
-   metadata_region_start_ = kUninitializedPoolBaseAddress;
- #if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
-   metadata_region_size_ = 0;
- #endif  // PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
-   for (size_t i = 0; i < kMaxPoolHandle; ++i) {
 @@ -442,16 +493,23 @@ void PartitionAddressSpace::InitMetadataRegionAndOffsets() {
  
    metadata_region_start_ = address;

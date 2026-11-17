@@ -324,12 +324,12 @@ bool BrowserExtensionWindowController::OpenOptionsPage(
   // However, if the options page opens inside the chrome://extensions page, we
   // can override an existing page.
   // Note: ref behavior is to ignore.
+  // Follow-up Processing
   ShowSingletonTabOverwritingNTP(browser_to_use, url,
                                  open_in_tab
                                      ? NavigateParams::RESPECT
                                      : NavigateParams::IGNORE_AND_NAVIGATE);
 #endif
-
   return true;
 }
 

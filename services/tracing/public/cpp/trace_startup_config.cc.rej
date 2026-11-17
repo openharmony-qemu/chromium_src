@@ -24,19 +24,6 @@ diff a/services/tracing/public/cpp/trace_startup_config.cc b/services/tracing/pu
      }
    } else if (command_line->HasSwitch(switches::kEnableTracing)) {
      // For --enable-tracing, tracing should last until browser shutdown.
-@@ -301,11 +302,11 @@ bool TraceStartupConfig::EnableFromConfigHandle() {
-   is_enabled_ = true;
-   return true;
- }
- 
- bool TraceStartupConfig::EnableFromJsonConfigFile() {
--#if BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
-   base::FilePath trace_config_file(kAndroidTraceConfigFile);
- #else
-   auto* command_line = base::CommandLine::ForCurrentProcess();
-   if (!command_line->HasSwitch(switches::kTraceConfigFile)) {
-     return false;
 @@ -314,30 +315,33 @@ bool TraceStartupConfig::EnableFromJsonConfigFile() {
        command_line->GetSwitchValuePath(switches::kTraceConfigFile);
  #endif

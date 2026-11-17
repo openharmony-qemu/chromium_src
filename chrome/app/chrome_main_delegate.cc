@@ -652,7 +652,7 @@ struct MainFunction {
 };
 
 #if !defined(BUILDING_CHROME_RENDERER)
-#if !BUILDFLAG(ENABLE_CEF)
+// #if !BUILDFLAG(ENABLE_CEF)
 // Initializes the user data dir. Must be called before InitializeLocalState().
 void InitializeUserDataDir(base::CommandLine* command_line) {
 #if BUILDFLAG(IS_WIN)
@@ -752,7 +752,7 @@ void InitializeUserDataDir(base::CommandLine* command_line) {
 }
 #endif  // !defined(BUILDING_CHROME_RENDERER)
 
-#if !BUILDFLAG(IS_ANDROID)
+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
 void InitLogging(const std::string& process_type) {
   logging::OldFileDeletionState file_state = logging::APPEND_TO_OLD_LOG_FILE;
   if (process_type.empty()) {
@@ -805,7 +805,7 @@ void RecordMainStartupMetrics(const StartupTimestamps& timestamps) {
 
   startup_metric_utils::GetCommon().RecordChromeMainEntryTime(now);
 }
-#endif  // !BUILDFLAG(ENABLE_CEF)
+// #endif  // !BUILDFLAG(ENABLE_CEF)
 
 #if BUILDFLAG(IS_WIN) && !defined(BUILDING_CHROME_RENDERER)
 constexpr wchar_t kOnResourceExhaustedMessage[] =

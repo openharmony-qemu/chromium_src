@@ -825,12 +825,23 @@ void ChromeContentRendererClient::RenderFrameCreated(
   new page_load_metrics::MetricsRenderFrameObserver(render_frame);
   // There is no render thread, thus no UnverifiedRulesetDealer in
   // ChromeRenderViewTests.
+
+#if !defined(COMPONENT_BUILD) // FIXME  
   if (subresource_filter_ruleset_dealer_) {
     auto* subresource_filter_agent =
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+        new subresource_filter::ArkWebSubresourceFilterAgentExt(
+#else
         new subresource_filter::SubresourceFilterAgent(
+#endif
             render_frame, subresource_filter_ruleset_dealer_.get());
     subresource_filter_agent->Initialize();
   }
+#endif
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  AsArkWebChromeContentRendererClientExt()
+      ->RenderFrameCreateSubresourceFilterAgent(render_frame, this);
+#endif
 
 #if BUILDFLAG(ENABLE_WEBUI_NTP)
   if (process_state::IsInstantProcess() && render_frame->IsMainFrame()) {

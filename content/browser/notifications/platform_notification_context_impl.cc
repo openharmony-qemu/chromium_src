@@ -308,7 +308,11 @@ void PlatformNotificationContextImpl::CreateService(
     return;
   }
 
+#if BUILDFLAG(ARKWEB_NOTIFICATION)
+  services_.push_back(std::make_unique<BlinkNotificationServiceImplExt>(
+#else
   services_.push_back(std::make_unique<BlinkNotificationServiceImpl>(
+#endif
       this, browser_context_, service_worker_context_, render_process_host,
       storage_key, document_url, weak_document_ptr, creator_type,
       std::move(receiver)));

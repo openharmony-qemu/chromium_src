@@ -38,22 +38,6 @@ diff a/cc/trees/layer_tree_host_impl.cc b/cc/trees/layer_tree_host_impl.cc	(reje
  void LayerTreeHostImpl::QueueSwapPromiseForMainThreadScrollUpdate(
      std::unique_ptr<SwapPromise> swap_promise) {
    swap_promises_for_main_thread_scroll_update_.push_back(
-@@ -2353,11 +2383,15 @@ void LayerTreeHostImpl::SetExternalTilePriorityConstraints(
-     const gfx::Transform& transform) {
-   const bool tile_priority_params_changed =
-       viewport_rect_for_tile_priority_ != viewport_rect;
-   viewport_rect_for_tile_priority_ = viewport_rect;
- 
-+#if BUILDFLAG(ARKWEB_SYNC_RENDER)
-+  if (isNeedDrawRect_ || tile_priority_params_changed) {
-+#else
-   if (tile_priority_params_changed) {
-+#endif
-     active_tree_->set_needs_update_draw_properties();
-     if (pending_tree_)
-       pending_tree_->set_needs_update_draw_properties();
- 
-     // Compositor, not LayerTreeFrameSink, is responsible for setting damage
 @@ -2799,10 +2838,34 @@ RenderFrameMetadata LayerTreeHostImpl::MakeRenderFrameMetadata(
    metadata.has_offset_tag = browser_controls_offset_manager_->HasOffsetTag();
  #endif

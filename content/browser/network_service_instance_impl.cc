@@ -271,7 +271,11 @@ static NetworkServiceClient* g_client = nullptr;
 void CreateInProcessNetworkServiceOnThread(
     mojo::PendingReceiver<network::mojom::NetworkService> receiver) {
   TRACE_EVENT0("loading", "CreateInProcessNetworkServiceOnThread");
+#if BUILDFLAG(IS_ARKWEB)
+  g_in_process_instance = new network::ArkWebNetworkServiceExt(
+#else
   g_in_process_instance = new network::NetworkService(
+#endif
       nullptr /* registry */, std::move(receiver),
       true /* delay_initialization_until_set_client */);
 }

@@ -11,32 +11,6 @@ diff a/content/browser/BUILD.gn b/content/browser/BUILD.gn	(rejected hunks)
      "//media/mojo/mojom:remoting",
      "//skia:skia_switches",
      "//third_party/blink/public/mojom:embedded_frame_sink_mojo_bindings",
-@@ -1378,10 +1416,25 @@ source_set("browser") {
-     "media/capture/desktop_capture_device_uma_types.cc",
-     "media/capture/desktop_capture_device_uma_types.h",
-     "media/capture/desktop_streams_registry_impl.cc",
-     "media/capture/desktop_streams_registry_impl.h",
-     "permissions/permission_descriptor_util.cc",
-+
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/agent_scheduling_group_host_utils.cc",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/agent_scheduling_group_host_utils.h",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/media/video_capture_host_utils.cc",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/media/video_capture_host_utils.h",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/navigation_request_utils.cc",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/navigation_request_utils.h",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/render_widget_host_impl_ext.cc",
-+    "../../arkweb/chromium_ext/content/browser/renderer_host/render_widget_host_impl_ext.h",
-+    "../../arkweb/chromium_ext/content/browser/web_contents/web_contents_impl_ext.cc",
-+    "../../arkweb/chromium_ext/content/browser/web_contents/web_contents_impl_ext.h",
-+    "../../arkweb/chromium_ext/content/browser/web_contents/web_contents_impl_utils.cc",
-+    "../../arkweb/chromium_ext/content/browser/web_contents/web_contents_impl_utils.h",
-+    "//arkweb/chromium_ext/content/browser/renderer_host/navigator_utils.cc",
-+    "//arkweb/chromium_ext/content/browser/renderer_host/navigator_utils.h",
-     "web_contents_based_canceller.cc",
-     "web_contents_based_canceller.h",
- 
-     # TODO(crbug.com/202736352): This is built even if enable_screen_capture is
-     # false. Consider better separation of the screen capture and the other
 @@ -2643,18 +2806,30 @@ source_set("browser") {
        "//content/common:sandbox_support_linux",
        "//third_party/blink/public/mojom:memory_usage_monitor_linux_mojo_bindings",

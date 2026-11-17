@@ -95,25 +95,6 @@ diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/thir
        // 'playsinline' is set.
        name: "VideoAutoFullscreen",
        settable_from_internals: true,
-@@ -5930,10 +5968,18 @@
-     },
-     {
-       name: "WebPrinting",
-       status: {"Android": "", "default": "test"},
-     },
-+    {
-+      // Restricts the sharing of SerialPort instances across different V8
-+      // worlds (e.g., main world and isolated worlds) to prevent cross-world
-+      // leaks.
-+      name: "WebSerialWorldIsolatedCache",
-+      status: "stable",
-+      base_feature: "none",
-+    },
-     // WebShare is enabled by default on Android (non-WebView), Win, ChromeOS, and Mac.
-     // This is done in chrome/renderer/chrome_content_renderer_client.cc to prevent
-     // making the API available to Linux and WebView. Ideally we would set the status
-     // below to "stable" once we can do so without significant test expectation duplication.
-     {
 @@ -6140,8 +6186,14 @@
      },
      {

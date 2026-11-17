@@ -23,24 +23,6 @@ diff a/third_party/blink/renderer/core/svg/svg_resource.cc b/third_party/blink/r
  LayoutSVGResourceContainer* SVGResource::ResourceContainer(
      SVGResourceClient& client) const {
    auto it = clients_.find(&client);
-@@ -317,10 +324,17 @@ Element* ExternalSVGResourceDocumentContent::ResolveTarget() {
-   AtomicString decoded_fragment(DecodeURLEscapeSequences(
-       url_.FragmentIdentifier(), DecodeURLMode::kUTF8OrIsomorphic));
-   return external_document->getElementById(decoded_fragment);
- }
- 
-+void ExternalSVGResourceDocumentContent::UpdateContentLifecycleForUse() const {
-+  if (!document_content_) {
-+    return;
-+  }
-+  document_content_->UpdateLifecycleForUse();
-+}
-+
- void ExternalSVGResourceDocumentContent::Trace(Visitor* visitor) const {
-   visitor->Trace(document_content_);
-   SVGResource::Trace(visitor);
- }
- 
 @@ -351,11 +365,21 @@ Element* ExternalSVGResourceImageContent::ResolveTarget() {
    if (!svg_image) {
      return nullptr;

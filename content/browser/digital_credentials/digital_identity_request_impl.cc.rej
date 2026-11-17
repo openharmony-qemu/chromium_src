@@ -36,24 +36,3 @@ diff a/content/browser/digital_credentials/digital_identity_request_impl.cc b/co
  void DigitalIdentityRequestImpl::Create(
      std::vector<blink::mojom::DigitalCredentialCreateRequestPtr>
          digital_credential_requests,
-@@ -654,14 +666,20 @@ void DigitalIdentityRequestImpl::Abort() {
-     // Renderer sent abort request after the browser sent the callback but
-     // before the renderer received it.
-     return;
-   }
- 
-+  base::WeakPtr<DigitalIdentityRequestImpl> weak_this =
-+      weak_ptr_factory_.GetWeakPtr();
-   if (update_interstitial_on_abort_callback_) {
-     std::move(update_interstitial_on_abort_callback_).Run();
-   }
- 
-+  if (!weak_this) {
-+    return;
-+  }
-+
-   CompleteRequestWithStatus(
-       /*protocol=*/std::nullopt, RequestDigitalIdentityStatus::kErrorCanceled,
-       base::unexpected(RequestStatusForMetrics::kErrorAborted));
- }
- 

@@ -11,31 +11,3 @@ diff a/components/performance_manager/decorators/tab_page_decorator_unittest.cc 
  #include "components/performance_manager/test_support/mock_graphs.h"
  #include "content/public/common/content_features.h"
  #include "testing/gmock/include/gmock/gmock.h"
-@@ -62,20 +63,27 @@ TEST_F(TabPageDecoratorTest, TestBecomesTabAndRemoval) {
-   EXPECT_CALL(*observer_, OnBeforeTabRemoved(
-                               Truly(TabHandleMatches(mock_graph.page.get()))))
-       .Times(1);
- 
-   EXPECT_EQ(TabPageDecorator::FromPageNode(mock_graph.page.get()), nullptr);
-+  EXPECT_EQ(TabPageDecorator::WeakHandleFromPageNode(mock_graph.page.get()),
-+            nullptr);
- 
-   mock_graph.page->SetType(PageType::kTab);
- 
-   TabPageDecorator::TabHandle* handle =
-       TabPageDecorator::FromPageNode(mock_graph.page.get());
-   EXPECT_NE(handle, nullptr);
-   EXPECT_EQ(handle->page_node(), mock_graph.page.get());
- 
-+  base::WeakPtr<TabPageDecorator::TabHandle> weak_handle =
-+      TabPageDecorator::WeakHandleFromPageNode(mock_graph.page.get());
-+  EXPECT_EQ(weak_handle.get(), handle);
-+
-   mock_graph.frame.reset();
-   mock_graph.page.reset();
-+  EXPECT_FALSE(weak_handle);
- }
- 
- TEST_F(TabPageDecoratorTest, TestDiscarding) {
-   using ::testing::Truly;
- 

@@ -126,24 +126,3 @@ diff a/third_party/blink/renderer/modules/serial/serial.cc b/third_party/blink/r
  
  ScriptPromise<IDLSequence<SerialPort>> Serial::getPorts(
      ScriptState* script_state,
-@@ -267,15 +337,20 @@ void Serial::ForgetPort(
-     mojom::blink::SerialService::ForgetPortCallback callback) {
-   EnsureServiceConnection();
-   service_->ForgetPort(token, std::move(callback));
- }
- 
-+void Serial::SerialPortCache::Trace(Visitor* visitor) const {
-+  visitor->Trace(port_cache_);
-+}
-+
- void Serial::Trace(Visitor* visitor) const {
-   visitor->Trace(service_);
-   visitor->Trace(receiver_);
-   visitor->Trace(get_ports_promises_);
-   visitor->Trace(request_port_promises_);
-+  visitor->Trace(port_caches_);
-   visitor->Trace(port_cache_);
-   EventTarget::Trace(visitor);
-   visitor->Trace(navigator_base_);
-   ExecutionContextLifecycleObserver::Trace(visitor);
- }

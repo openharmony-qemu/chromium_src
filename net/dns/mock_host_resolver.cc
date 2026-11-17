@@ -464,6 +464,11 @@ class MockHostResolverBase::ServiceEndpointRequestImpl
     return resolve_error_info_;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  net::ResolveInfo GetResolveInfo() const override { return {}; }
+  bool SecureDnsFallbackResolved() const override { return false; }
+#endif
+
   const HostCache::EntryStaleness* GetStaleInfo() const override {
     return nullptr;
   }

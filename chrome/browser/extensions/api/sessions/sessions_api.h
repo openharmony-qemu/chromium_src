@@ -37,6 +37,7 @@ namespace extensions {
 
 class SessionId;
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 class SessionsGetRecentlyClosedFunction : public ExtensionFunction {
  public:
   SessionsGetRecentlyClosedFunction();
@@ -140,6 +141,7 @@ class SessionsRestoreFunction : public ExtensionFunction {
   base::android::ScopedJavaGlobalRef<jobject> global_ref_tab_model_;
 #endif  // BUILDFLAG(IS_ANDROID)
 };
+#endif
 
 class SessionsEventRouter : public sessions::TabRestoreServiceObserver {
  public:

@@ -92,6 +92,7 @@ bool IndexSupportsGroupMove(TabListInterface* tab_list,
 
 }  // namespace
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseAction TabGroupsGetFunction::Run() {
   std::optional<api::tab_groups::Get::Params> params =
       api::tab_groups::Get::Params::Create(args());
@@ -528,5 +529,5 @@ void TabGroupsMoveFunction::OnTabGroupCreated(tab_groups::TabGroupId group_id) {
   Release();  // Balanced in MoveGroup().
 }
 #endif  // BUILDFLAG(IS_ANDROID)
-
+#endif
 }  // namespace extensions

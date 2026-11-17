@@ -196,5 +196,5 @@ ExtensionFunction::ResponseAction SearchQueryFunction::Run() {
 void SearchQueryFunction::OnNavigate() {
   Respond(NoArguments());
 }
-
+#endif  // ARKWEB_ARKWEB_EXTENSIONS
 }  // namespace extensions

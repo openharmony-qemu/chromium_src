@@ -202,9 +202,11 @@ api::sessions::Session CreateSessionModelHelper(
   return session_struct;
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 bool is_window_entry(const sessions::tab_restore::Entry& entry) {
   return entry.type == sessions::tab_restore::Type::WINDOW;
 }
+#endif
 
 // Returns the active web contents or null if none is found.
 content::WebContents* GetActiveWebContents(BrowserWindowInterface* browser) {
@@ -275,6 +277,7 @@ void UnpackRecentlyClosedWindowMetadata(
 
 }  // namespace
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 SessionsGetRecentlyClosedFunction::SessionsGetRecentlyClosedFunction() =
     default;
 
@@ -1083,6 +1086,7 @@ SessionsEventRouter::SessionsEventRouter(Profile* profile)
       env, profile_, std::move(callback));
 #endif  // BUILDFLAG(IS_ANDROID)
 }
+#endif  // !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 
 SessionsEventRouter::~SessionsEventRouter() {
   if (tab_restore_service_) {

@@ -14,27 +14,3 @@ diff a/chrome/browser/extensions/api/sessions/sessions_api.h b/chrome/browser/ex
  
  namespace sync_sessions {
  struct SyncedSession;
-@@ -27,10 +31,11 @@ struct SyncedSession;
- 
- namespace extensions {
- 
- class SessionId;
- 
-+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
- class SessionsGetRecentlyClosedFunction : public ExtensionFunction {
-  protected:
-   ~SessionsGetRecentlyClosedFunction() override = default;
-   ResponseAction Run() override;
-   DECLARE_EXTENSION_FUNCTION("sessions.getRecentlyClosed",
-@@ -81,10 +86,11 @@ class SessionsRestoreFunction : public ExtensionFunction {
-   ResponseValue RestoreLocalSession(const SessionId& session_id,
-                                     Browser* browser);
-   ResponseValue RestoreForeignSession(const SessionId& session_id,
-                                       Browser* browser);
- };
-+#endif
- 
- class SessionsEventRouter : public sessions::TabRestoreServiceObserver {
-  public:
-   explicit SessionsEventRouter(Profile* profile);
- 

@@ -616,6 +616,7 @@ ExtensionFunction::ResponseAction TabsQueryFunction::Run() {
 
   return RespondNow(WithArguments(std::move(result)));
 }
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 
 base::ListValue TabsQueryFunction::BuildTabList(
     BrowserWindowInterface* current_browser,
@@ -1747,6 +1748,7 @@ bool TabsUpdateFunction::UpdateURL(content::WebContents* web_contents,
   return true;
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseValue TabsUpdateFunction::GetResult(
     content::WebContents* web_contents) {
   if (!has_callback()) {
@@ -1802,6 +1804,8 @@ ExtensionFunction::ResponseAction TabsMoveFunction::Run() {
   // Return the results as an array if there are multiple tabs.
   return RespondNow(WithArguments(std::move(tab_values)));
 }
+
+#endif // !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 
 bool TabsMoveFunction::MoveTab(int tab_id,
                                int* new_index,
@@ -2049,6 +2053,7 @@ ExtensionFunction::ResponseAction TabsRemoveFunction::Run() {
   }
   return RespondLater();
 }
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 
 bool TabsRemoveFunction::RemoveTab(int tab_id, std::string* error) {
   WindowController* window = nullptr;
@@ -2457,6 +2462,7 @@ ExtensionFunction::ResponseAction TabsUnsplitFunction::Run() {
   return RespondNow(NoArguments());
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseAction TabsDetectLanguageFunction::Run() {
   std::optional<tabs::DetectLanguage::Params> params =
       tabs::DetectLanguage::Params::Create(args());
@@ -2889,7 +2895,11 @@ ScriptExecutor* ExecuteCodeInTabFunction::GetScriptExecutor(
   bool success = tabs_util::GetTabById(execute_tab_id_, browser_context(),
                                        include_incognito_information(), &window,
                                        &contents, nullptr, error) &&
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      contents;
+#else
                  contents && window;
+#endif
 
   if (!success) {
     return nullptr;
@@ -3066,6 +3076,7 @@ ExtensionFunction::ResponseAction TabsGetZoomSettingsFunction::Run() {
   return RespondNow(
       ArgumentList(api::tabs::GetZoomSettings::Results::Create(zoom_settings)));
 }
+#endif // ARKWEB_ARKWEB_EXTENSIONS
 
 ExtensionFunction::ResponseAction TabsDiscardFunction::Run() {
   std::optional<tabs::Discard::Params> params =
@@ -3140,6 +3151,7 @@ ExtensionFunction::ResponseAction TabsDiscardFunction::Run() {
 TabsDiscardFunction::TabsDiscardFunction() = default;
 TabsDiscardFunction::~TabsDiscardFunction() = default;
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 ExtensionFunction::ResponseAction TabsGoForwardFunction::Run() {
   std::optional<tabs::GoForward::Params> params =
       tabs::GoForward::Params::Create(args());

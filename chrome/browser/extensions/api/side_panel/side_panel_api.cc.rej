@@ -25,17 +25,3 @@ diff a/chrome/browser/extensions/api/side_panel/side_panel_api.cc b/chrome/brows
  
  SidePanelApiFunction::SidePanelApiFunction() = default;
  SidePanelApiFunction::~SidePanelApiFunction() = default;
-@@ -84,10 +105,13 @@ ExtensionFunction::ResponseAction SidePanelOpenFunction::RunFunction() {
-   if (!params->options.tab_id && !params->options.window_id) {
-     return RespondNow(
-         Error("At least one of `tabId` and `windowId` must be provided"));
-   }
- 
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+  return RunOpenFunctionForInclude(params);
-+#else
-   SidePanelService* service = GetService();
-   base::expected<bool, std::string> open_panel_result;
-   if (params->options.tab_id) {
-     open_panel_result = service->OpenSidePanelForTab(
-         *extension(), browser_context(), *params->options.tab_id,

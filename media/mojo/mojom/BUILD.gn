@@ -477,6 +477,22 @@ mojom("media_types") {
     "media_types.mojom",
   ]
 
+  enabled_features = []
+  if (arkweb_media) {
+    enabled_features += ["arkweb_media"]
+  }
+  if (arkweb_custom_video_player) {
+    enabled_features += ["arkweb_custom_video_player"]
+  }
+
+  if (arkweb_media_hls) {
+    enabled_features += ["arkweb_media_hls"]
+  }
+
+  if (arkweb_video_assistant) {
+    enabled_features += ["arkweb_render_video_view"]
+  }
+
   shared_typemaps = [
     {
       types = [

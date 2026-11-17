@@ -40,11 +40,28 @@ bool StructTraits<network::mojom::URLLoaderCompletionStatusDataView,
     return false;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  if (!data.ReadNavigationInfo(&out->navigation_info)) {
+    return false;
+  }
+#endif
+
   out->error_code = data.error_code();
   out->extended_error_code = data.extended_error_code();
   out->exists_in_cache = data.exists_in_cache();
   out->should_report_orb_blocking = data.should_report_orb_blocking();
   out->should_collapse_initiator = data.should_collapse_initiator();
+#if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
+  out->abort_due_to_cef_browser_destroyed = data.abort_due_to_cef_browser_destroyed();
+#endif  //  ARKWEB_EX_DOWNLOAD
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  out->used_fallback_proxy = data.used_fallback_proxy();
+  out->needs_reload_with_fallback_proxy =
+      data.needs_reload_with_fallback_proxy();
+#endif
+#if BUILDFLAG(ARKWEB_SCHEME_HANDLER)
+  out->custom_error_code = data.custom_error_code();
+#endif
   return true;
 }
 

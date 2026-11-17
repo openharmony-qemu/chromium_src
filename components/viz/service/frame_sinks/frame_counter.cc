@@ -32,11 +32,18 @@ FrameCounter::FrameCounter(base::TimeTicks start_time,
 FrameCounter::~FrameCounter() = default;
 
 void FrameCounter::AddFrameSink(const FrameSinkId& frame_sink_id,
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+                                mojom::CompositorFrameSinkType type,
+#endif
+
                                 bool is_root,
                                 std::string_view debug_label) {
   CHECK(!frame_sink_data_.contains(frame_sink_id));
 
   auto per_sink_data = mojom::FrameCountingPerSinkData::New(
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+    type,
+#endif
       is_root, static_cast<std::string>(debug_label), 0,
       std::vector<uint16_t>());
   per_sink_data->presented_frames.reserve(kMaxFrameRecords);

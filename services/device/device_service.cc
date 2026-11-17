@@ -210,6 +210,8 @@ void DeviceService::BindVibrationManager(
     mojo::PendingRemote<mojom::VibrationManagerListener> listener) {
 #if BUILDFLAG(IS_ANDROID)
   VibrationManagerAndroid::Create(std::move(receiver), std::move(listener));
+#elif BUILDFLAG(IS_ARKWEB)
+  VibrationManagerOhos::Create(std::move(receiver), std::move(listener));
 #else
   VibrationManagerImpl::Create(std::move(receiver), std::move(listener));
 #endif
@@ -217,10 +219,15 @@ void DeviceService::BindVibrationManager(
 
 void DeviceService::BindHidManager(
     mojo::PendingReceiver<mojom::HidManager> receiver) {
+#if BUILDFLAG(ARKWEB_BUGFIX_CRASH)
+  // OHOS platform functions is not implemented.
+  LOG(INFO) << "OHOS don't support hid_device.";
+#else
   if (!hid_manager_) {
     hid_manager_ = std::make_unique<HidManagerImpl>();
   }
   hid_manager_->AddReceiver(std::move(receiver));
+#endif  // BUILDFLAG(ARKWEB_BUGFIX_CRASH)
 }
 
 #if BUILDFLAG(IS_CHROMEOS)

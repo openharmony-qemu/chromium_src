@@ -946,6 +946,9 @@ class CORE_EXPORT PaintLayerScrollableArea
 
   ContainerScrolled last_scrolled_horizontal_ = ContainerScrolled::kNone;
   ContainerScrolled last_scrolled_vertical_ = ContainerScrolled::kNone;
+#if BUILDFLAG(IS_ARKWEB)
+  Member<PaintLayerScrollableAreaUtils> utils_;
+#endif  // ARKWEB_SCROLLBAR
 
   // The used pointer events value that was in effect at last paint
   // invalidation. Used to invalidate paint!

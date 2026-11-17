@@ -75,6 +75,12 @@ bool IsValidInput(std::string_view scheme,
   if (std::ranges::contains(GetNoAccessSchemes(), scheme))
     return false;
 
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  if (scheme == url::kChromeUIScheme && host == url::kChromeUIInspectHost) {
+    return false;
+  }
+#endif // ARKWEB_DEVTOOLS
+
   SchemeType scheme_type = SCHEME_WITH_HOST_PORT_AND_USER_INFORMATION;
   bool is_standard = GetStandardSchemeType(scheme, &scheme_type);
   if (!is_standard) {
@@ -83,11 +89,26 @@ bool IsValidInput(std::string_view scheme,
     //
     // TODO: Migrate "content:" and "externalfile:" to be standard schemes, and
     // remove this local scheme exception.
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+    if (url::IsUsingStandardCompliantNonSpecialSchemeURLParsing()) {
+      // If the flag is enabled, a host can be empty for non-special URLs.
+      // Therefore, we don't check a host nor port.
+      if (base::Contains(GetLocalSchemes(), scheme)) {
+        return true;
+      }
+    } else {
+      if (base::Contains(GetLocalSchemes(), scheme) && host.empty() &&
+          port == 0) {
+        return true;
+      }
+    }
+#else
     // For standard compliant non special scheme url parsing, a host can be
     // empty for non-special URLs. Therefore, we don't check a host nor port.
     if (std::ranges::contains(GetLocalSchemes(), scheme)) {
       return true;
     }
+#endif
 
     // Otherwise, allow non-standard schemes only if the Android WebView
     // workaround is enabled.

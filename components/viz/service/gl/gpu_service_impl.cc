@@ -136,6 +136,12 @@
 #include "components/vrp_flags/vrp_flags_impl.h"  // nogncheck
 #endif                                            // BUILDFLAG(ENABLE_VRP_FLAGS)
 
+// Follow-up Processing, 141统一删除了image_decode_相关文件/功能，为解决编译错误，删除arkweb对应的相关逻辑
+// #if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+// #include "media/gpu/ohos/ohos_image_decode_accelerator_worker.h"
+// #endif  // BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+
+#include "arkweb/chromium_ext/components/viz/service/gl/gpu_service_impl_utils.cc"
 namespace viz {
 
 namespace {

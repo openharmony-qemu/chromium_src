@@ -643,6 +643,14 @@ class PLATFORM_EXPORT WidgetBase : public mojom::blink::Widget,
   // disconnected in preparation to destroy this widget.
   bool will_be_destroyed_ = false;
 
+#if BUILDFLAG(ARKWEB_MENU)
+  bool is_need_change_cursor_ = false;
+#endif
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+  bool is_worker_pool_initial_ = false;
+#endif
+std::unique_ptr<WidgetBaseUtils> widget_base_utils_;
+
   // To store Viz side `WidgetInputHandler` receiver in case it arrives before
   // Browser side. We do not want to start processing messages on this interface
   // until a WidgetInputHandlerHost is bound which only happens after Browser
@@ -656,6 +664,7 @@ class PLATFORM_EXPORT WidgetBase : public mojom::blink::Widget,
   bool is_using_early_frame_sink_ = false;
 
   base::WeakPtrFactory<WidgetBase> weak_ptr_factory_{this};
+
 };
 
 }  // namespace blink

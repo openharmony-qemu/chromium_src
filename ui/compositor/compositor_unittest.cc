@@ -20,6 +20,14 @@
 #include "testing/gmock/include/gmock/gmock.h"
 #include "testing/gtest/include/gtest/gtest.h"
 #include "ui/base/ui_base_features.h"
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#define private public
+#endif  // ARKWEB_UNITTESTS
+#include "ui/compositor/compositor.h"
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#undef private
+#include "cc/test/fake_layer_tree_frame_sink.h"
+#endif  // ARKWEB_UNITTESTS
 #include "ui/compositor/compositor_metrics_tracker.h"
 #include "ui/compositor/layer_delegate.h"
 #include "ui/compositor/layer_solid_color.h"
@@ -28,9 +36,12 @@
 #include "ui/compositor/test/in_process_context_factory.h"
 #include "ui/compositor/test/test_context_factories.h"
 #include "ui/display/types/display_constants.h"
+#include "arkweb/chromium_ext/ui/compositor/compositor_utils.h"
 
-using testing::Mock;
 using testing::_;
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+using testing::Mock;
+#endif  // ARKWEB_UNITTESTS
 
 namespace ui {
 namespace {

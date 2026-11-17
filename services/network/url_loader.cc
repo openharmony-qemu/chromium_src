@@ -486,11 +486,21 @@ URLLoader::URLLoader(
   receiver_.set_disconnect_handler(
       base::BindOnce(&URLLoader::OnMojoDisconnect, base::Unretained(this)));
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  bool isStartReplay = url_loader_utils_->HandlePrppLoaderStartReplay(
+      prpp_loader, context, request, traffic_annotation,
+      shared_dictionary_manager, org_main_url, preload_info,
+      shared_storage_writable_eligible);
+  if (isStartReplay) {
+    return;
+  }
+#else
   url_request_ = url_request_context_->CreateRequest(
       request.url, request.priority, this, traffic_annotation,
       factory_params_->target_network.value_or(
           net::handles::kInvalidNetworkHandle),
       /*is_for_websockets=*/false, request.net_log_create_info);
+#endif
 
   // If the request is to a URL that we can determine is an LNA request from
   // just the URL, then trigger the LNA prompt. We only trigger this for request

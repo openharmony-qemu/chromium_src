@@ -146,6 +146,11 @@ struct CORE_EXPORT ViewportDescription {
   float deprecated_target_density_dpi =
       kValueAuto;  // Only used for Android WebView
 
+#if BUILDFLAG(ARKWEB_FLING)
+  float max_fling_velocity_x;
+  float max_fling_velocity_y;
+#endif
+
   // Whether the computed value was explicitly specified rather than being
   // inferred.
   bool zoom_is_explicit = false;

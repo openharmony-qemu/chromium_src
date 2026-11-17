@@ -31,30 +31,6 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
      if (!factory_params_->is_orb_enabled) {
        discard_buffer_ =
            base::MakeRefCounted<net::IOBufferWithSize>(kDiscardBufferSize);
-@@ -499,13 +530,23 @@ URLLoader::URLLoader(
-             base::BindOnce([](bool permission_granted) {}));
-       }
-     }
-   }
- 
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+  bool isStartReplay = url_loader_utils_->HandlePrppLoaderStartReplay(
-+      prpp_loader, context, request, traffic_annotation,
-+      shared_dictionary_manager, org_main_url, preload_info,
-+      shared_storage_writable_eligible);
-+  if (isStartReplay) {
-+    return;
-+  }
-+#else
-   url_request_ = url_request_context_->CreateRequest(
-       request.url, request.priority, this, traffic_annotation,
-       /*is_for_websockets=*/false, request.net_log_create_info);
-+#endif
- 
-   TRACE_EVENT("loading", "URLLoader::URLLoader",
-               net::NetLogWithSourceToFlow(url_request_->net_log()));
-   // Set up UserData (pointing to `this`) first.
-   url_request_->SetUserData(kUserDataKey,
 @@ -830,19 +894,29 @@ void URLLoader::FollowRedirect(
        removed_headers, modified_headers);
  

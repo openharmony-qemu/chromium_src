@@ -59,6 +59,10 @@ class HTMLInputElement;
 class Node;
 class Page;
 class WebMouseEvent;
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+class DragControllerExt;
+class DragControllerUtils;
+#endif
 
 // Helper struct to store the bitmap and the position and size relative to
 // the mouse required to create the overlay that users see during a drag.
@@ -69,13 +73,20 @@ struct DragOverlay {
   gfx::Rect overlay_rect;
 };
 
-class CORE_EXPORT DragController final
+class CORE_EXPORT DragController
     : public GarbageCollected<DragController>,
       public ExecutionContextLifecycleObserver {
  public:
   explicit DragController(Page*);
   DragController(const DragController&) = delete;
   DragController& operator=(const DragController&) = delete;
+
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  friend class DragControllerExt;
+  friend class DragControllerUtils;
+  virtual DragControllerExt* AsDragControllerExt() { return nullptr; }
+  virtual bool IsDragEnabled() const { return true; }
+#endif
 
   // Holds the drag operation and whether the document is handling it.  Also see
   // DragTargetDragEnter() in widget.mojom for further details.
@@ -191,6 +202,10 @@ class CORE_EXPORT DragController final
 
   DragDestinationAction drag_destination_action_;
   bool did_initiate_drag_;
+
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  Member<DragControllerUtils> utils_;
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
   // Used to set the correct pointer id to synthetic events. Principally added
   // to track touch drag and drop when `TouchDragEndContextMenu` is enabled.
   std::optional<PointerId> drag_pointer_id_;
@@ -206,5 +221,8 @@ class CORE_EXPORT DragController final
 };
 
 }  // namespace blink
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/page/drag_controller_ext.h"
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
 
 #endif  // THIRD_PARTY_BLINK_RENDERER_CORE_PAGE_DRAG_CONTROLLER_H_

@@ -136,15 +136,20 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) NetworkServiceNetworkDelegate
   bool enable_referrers_;
   bool validate_referrer_policy_on_initial_request_;
   mojo::Remote<mojom::ProxyErrorClient> proxy_error_client_;
-  raw_ptr<NetworkContext> network_context_;
 
   base::RepeatingCallback<void(const net::URLRequest&)>
       should_force_ignore_site_for_cookies_callback_for_testing_;
 
   mutable base::WeakPtrFactory<NetworkServiceNetworkDelegate> weak_ptr_factory_{
       this};
+
+ protected:
+  raw_ptr<NetworkContext> network_context_;
 };
 
 }  // namespace network
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+#include "arkweb/chromium_ext/services/network/network_service_network_delegate_ext.h"
+#endif
 
 #endif  // SERVICES_NETWORK_NETWORK_SERVICE_NETWORK_DELEGATE_H_

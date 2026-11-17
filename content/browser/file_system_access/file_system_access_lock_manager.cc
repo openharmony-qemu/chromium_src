@@ -204,9 +204,6 @@ class Lock {
     // child's `LockHandleDestroyed()`, while the child's `LockHandle` still
     // holds a `parent_lock_handle_` to `this`. `this` is instead destroyed when
     // that parent handle is released.
-    // TODO(crbug.com/553525515): Remove the `DestroySelf()` fallback below if
-    // there are no reports of this CHECK failing.
-    CHECK(!CanDestroySelf(), base::NotFatalUntil::M160);
     if (CanDestroySelf()) {
       DestroySelf();
     }
@@ -279,7 +276,6 @@ class Lock {
         // If we are an Evicting subroot, then we must destroy ourselves through
         // the `pending_lock` that owns us.
         Lock* pending_lock = parent_lock_->GetChild(path_);
-        CHECK(pending_lock);
         bool in_pending_subtree = InPendingSubtree();
         CHECK(!in_pending_subtree || !IsPendingSubroot());
 
@@ -419,7 +415,6 @@ class Lock {
   // comment.
   void SetEvictingSubrootLock(std::unique_ptr<Lock> evicting_subroot_lock) {
     DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
-    CHECK(evicting_subroot_lock);
     is_pending_ = true;
 
     // If `evicting_subroot_lock` was itself pending on an evicting subroot,

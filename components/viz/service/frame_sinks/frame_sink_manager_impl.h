@@ -577,6 +577,25 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
   // requires throttling on affected frame sinks to be started or stopped.
   void UpdateThrottling();
 
+#if BUILDFLAG(ARKWEB_OCCLUDED_OPT)
+  void EvictFrameBackBuffers(const FrameSinkId& root_frame_sink_id) override;
+#endif
+
+#if BUILDFLAG(ARKWEB_CLEAN_BUFFERS_WHEN_INVISIBLE)
+  void SetIfNeedCleanBuffers(const FrameSinkId& frame_sink_id, bool need_clean_buffers) override;
+#endif
+
+#if BUILDFLAG(ARKWEB_OFFLINE_WEB_EVICT_BACK_BUFFERS)
+  void SetIsOfflineWebComponentInactive(bool is_inactive, const FrameSinkId& frame_sink_id) override;
+#endif
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  void DiscardCompositingResources(
+    const FrameSinkId& root_frame_sink_id) override;
+  void UpdateFocusAndScreenStatus(bool is_focused,
+                                  bool is_single_screen,
+                                  const FrameSinkId& frame_sink_id) override;
+#endif
   // Applies throttling to all descendants of `throttled_roots`, and disables
   // throttling for all descendants of `captured_roots` (e.g. during video
   // capture).

@@ -28,7 +28,10 @@ extern const char kChromeDevToolsScheme[];
 // here.
 COMPONENT_EXPORT(UKM_RECORDER)
 extern const char kIsolatedAppScheme[];
-
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+COMPONENT_EXPORT(UKM_RECORDER)
+extern const char kArkwebExtensionScheme[];
+#endif
 }  // namespace ukm
 
 #endif  // COMPONENTS_UKM_SCHEME_CONSTANTS_H_

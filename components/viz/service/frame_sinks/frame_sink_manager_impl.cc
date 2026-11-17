@@ -354,6 +354,14 @@ void FrameSinkManagerImpl::CreateRootCompositorFrameSink(
           /*render_input_router_config=*/nullptr, create_input_receiver,
           widget);
     }
+#if BUILDFLAG(ARKWEB_OFFLINE_WEB_EVICT_BACK_BUFFERS)
+    managerImplUtils->SetRootCompositorFrameSink(frame_sink_id);
+#endif
+#if BUILDFLAG(ARKWEB_CLEAN_BUFFERS_WHEN_INVISIBLE)
+  if (managerImplUtils) {
+    managerImplUtils->UpdateIfNeedCleanBuffers(frame_sink_id);
+  }
+#endif
   }
 
   MaybeAddHitTestQuery(frame_sink_id);
@@ -388,9 +396,16 @@ void FrameSinkManagerImpl::CreateFrameSinkBundle(
     mojo::PendingReceiver<mojom::FrameSinkBundle> receiver,
     mojo::PendingRemote<mojom::FrameSinkBundleClient> client) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  LOG(INFO) << "CreateFrameSinkBundle client_id " << bundle_id.client_id()
+            << " bundle_id " << bundle_id.bundle_id();
+#endif
   if (bundle_map_.contains(bundle_id)) {
     uint32_t client_id = bundle_id.client_id();
     uint32_t bundle_id_value = bundle_id.bundle_id();
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    LOG(ERROR) << "ReportBadMessage Duplicate FrameSinkBundle ID";
+#endif
     std::visit(
         [](auto& receiver) {
           receiver.ReportBadMessage("Duplicate FrameSinkBundle ID");

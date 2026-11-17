@@ -968,6 +968,10 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
   bool have_damage = false;
   auto& last_render_pass = *frame.render_pass_list.back();
 
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+  AddDebugQuad(last_render_pass);
+#endif
+
   // The CompositorFrame provided by the SurfaceAggregator includes the display
   // transform while |current_surface_size_| is the pre-transform size received
   // from the client.
@@ -977,6 +981,9 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
       cc::MathUtil::MapEnclosedRectWith2dAxisAlignedTransform(
           display_transform, gfx::Rect(current_surface_size_))
           .size();
+#if BUILDFLAG(ARKWEB_SYNC_RENDER) && !defined(COMPONENT_BUILD) // FIXME
+    display_utils_->DrawAndSwap(last_render_pass, current_surface_size, frame);
+#else
   if (settings_.auto_resize_output_surface &&
       last_render_pass.output_rect.size() != current_surface_size &&
       last_render_pass.damage_rect == last_render_pass.output_rect &&
@@ -987,6 +994,7 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
     last_render_pass.damage_rect = last_render_pass.output_rect;
     frame.surface_damage_rect_list_.push_back(last_render_pass.damage_rect);
   }
+#endif
   surface_size = last_render_pass.output_rect.size();
   have_damage = !last_render_pass.damage_rect.size().IsEmpty();
 
@@ -995,6 +1003,9 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
     TRACE_EVENT_INSTANT("viz", "Size mismatch.");
 
   bool should_draw = have_copy_requests || (have_damage && size_matches);
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE) && !defined(COMPONENT_BUILD) // FIXME
+  should_draw = display_utils_->ShouldDisableSwap(should_draw);
+#endif  // ARKWEB_MAXIMIZE_RESIZE
   client_->DisplayWillDrawAndSwap(should_draw, &frame.render_pass_list);
 
   std::optional<base::ElapsedTimer> draw_timer;
@@ -1005,6 +1016,18 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
     base::ElapsedTimer draw_occlusion_timer;
     occlusion_culler_->RemoveOverdrawQuads(&frame);
     DebugDrawFrameVisible(frame);
+
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+    display_utils_->DumpSnapshotForBlankLess(frame);
+#endif
+
+#if BUILDFLAG(IS_ARKWEB_EXT) && !defined(COMPONENT_BUILD)
+    display_utils_->DumpSnapshotForSBS(frame);
+#endif
+
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+    display_utils_->DrawAndSwapDump(frame);
+#endif
     base::TimeTicks draw_occlusion_end_time;
     UMA_HISTOGRAM_COUNTS_1000(
         "Compositing.Display.Draw.Occlusion.Calculation.Time",

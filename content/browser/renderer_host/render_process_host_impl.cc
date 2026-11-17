@@ -299,11 +299,29 @@
 #include "components/vrp_flags/vrp_flags.h"  // nogncheck
 #endif
 
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+#include "base/ohos/logger.h"
+#include "content/public/common/content_switches.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_CACHE)
+#include "base/path_service.h"
+#include "base/files/file_path.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+#include "ohos_nweb_ex/overrides/cef/libcef/browser/alloy/alloy_video_load_optimization_config.h"
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
 // VLOG additional statements in Fuchsia release builds.
 #if BUILDFLAG(IS_FUCHSIA)
 #define MAYBEVLOG VLOG
 #else
 #define MAYBEVLOG DVLOG
+#endif
+
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+size_t g_max_renderer_count_override = 0;
 #endif
 
 
@@ -5742,6 +5760,12 @@ RenderProcessHost* RenderProcessHostImpl::GetProcessHostForSiteInstance(
     // RenderProcessHostFactory may not instantiate a StoragePartition, and
     // creating one here with GetStoragePartition() can run into cross-thread
     // issues as TestBrowserContext initialization is done on the main thread.
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+    size_t count = RenderProcessHostImpl::GetProcessCountForLimit();
+    LOG(INFO) << "Request to create a new rendering process, current count: "
+              << count << " Max: "
+              << RenderProcessHostImpl::GetMaxRendererProcessCount();
+#endif  // BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
     bool is_for_outermost_main_frame =
         allocation_context.navigation_context.has_value() &&
         allocation_context.navigation_context->is_outermost_main_frame;
@@ -5751,6 +5775,14 @@ RenderProcessHost* RenderProcessHostImpl::GetProcessHostForSiteInstance(
 
     site_instance->set_process_assignment(
         SiteInstanceProcessAssignment::CREATED_NEW_PROCESS);
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  ArkwebRenderProcessHostImplUtils::GetProcessHostForSiteInstanceArkweb(
+    render_process_host,
+    site_info,
+    browser_context,
+    count,
+    site_instance);
+#endif  // ARKWEB_RENDER_PROCESS_MODE
   }
 
   // It is important to call PrepareForFutureRequests *after* potentially
@@ -6361,7 +6393,9 @@ void RenderProcessHostImpl::OnProcessLaunched() {
   // to properly cleanup.
   if (deleting_soon_)
     return;
-
+  LOG(INFO) << "[RenderPipeline] OnProcessLaunched: pid="
+ 	             << (child_process_launcher_ ? child_process_launcher_->GetProcess().Pid() : -1)
+ 	             << ", GetID()=" << GetID();
   process_launched_time_ = base::TimeTicks::Now();
 
 #if BUILDFLAG(IS_ANDROID)
@@ -6375,7 +6409,10 @@ void RenderProcessHostImpl::OnProcessLaunched() {
     // |applied_priority_.GetProcessPriority()|, see similar check below.
     CHECK_EQ(blink::kLaunchingProcessIsBackgrounded, !applied_priority_.visible,
              base::NotFatalUntil::M152);
-
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+    ArkwebRenderProcessHostImplExt* implExt = static_cast<ArkwebRenderProcessHostImplExt*>(this);
+    implExt->StartChannelConnectedCheckTask(implExt);
+#endif
     // Unpause the channel now that the process is launched. We don't flush it
     // yet to ensure that any initialization messages sent here (e.g., things
     // done in response to OnRenderProcessHostCreated; see below) preempt

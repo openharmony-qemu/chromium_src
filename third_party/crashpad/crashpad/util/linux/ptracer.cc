@@ -22,6 +22,7 @@
 
 #include <algorithm>
 
+#include "arkweb/build/features/features.h"
 #include "base/check_op.h"
 #include "base/logging.h"
 #include "build/build_config.h"

@@ -487,6 +487,12 @@ void ChromeContentRendererClient::RenderThreadStarted() {
       WebString::FromAscii(webapps::kIsolatedAppScheme));
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
         // BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  WebSecurityPolicy::RegisterURLSchemeAsExtension(
+      WebString::FromAscii(extensions::kArkwebExtensionScheme));
+  WebSecurityPolicy::RegisterURLSchemeAsCodeCacheWithHashing(
+      WebString::FromAscii(extensions::kArkwebExtensionScheme));
+#endif
 #endif  // BUILDFLAG(ENABLE_EXTENSIONS_CORE)
 
 #if BUILDFLAG(ENABLE_SPELLCHECK)
@@ -494,16 +500,20 @@ void ChromeContentRendererClient::RenderThreadStarted() {
     InitSpellCheck();
 #endif
 
-  subresource_filter_ruleset_dealer_ =
-      std::make_unique<subresource_filter::UnverifiedRulesetDealer>();
-
 #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
   phishing_model_setter_ =
       std::make_unique<safe_browsing::PhishingModelSetterImpl>();
 #endif
 
   thread->AddObserver(chrome_observer_.get());
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  subresource_filter_ruleset_dealer_ =
+      std::make_unique<subresource_filter::UnverifiedRulesetDealer>();
   thread->AddObserver(subresource_filter_ruleset_dealer_.get());
+  subresource_filter_user_ruleset_dealer_.reset(
+      new subresource_filter::UserUnverifiedRulesetDealer());
+  thread->AddObserver(subresource_filter_user_ruleset_dealer_.get());
+#endif
 #if BUILDFLAG(SAFE_BROWSING_AVAILABLE)
   thread->AddObserver(phishing_model_setter_.get());
 #endif

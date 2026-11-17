@@ -19,8 +19,17 @@
 #include <sys/prctl.h>
 #include <sys/wait.h>
 #include <unistd.h>
-
+#include "arkweb/build/features/features.h"
 #include "base/check_op.h"
+#if BUILDFLAG(ARKWEB_CRASHPAD_FORK)
+#include <sys/syscall.h>
+#endif
+
+#include "arkweb/chromium_ext/base/process/process_handle_posix_ex.h"
+#if BUILDFLAG(ARKWEB_CRASHPAD)
+#include "arkweb/chromium_ext/third_party/crashpad/crashpad/util/linux/crashpad_dfx.h"
+#include "info/fatal_message.h"
+#endif
 #include "base/logging.h"
 #include "base/posix/eintr_wrapper.h"
 #include "build/build_config.h"
@@ -30,6 +39,9 @@
 #include "util/linux/socket.h"
 #include "util/misc/from_pointer_cast.h"
 #include "util/posix/signals.h"
+#if BUILDFLAG(ARKWEB_CRASHPAD_FORK)
+#include "base/process/process_handle.h"
+#endif
 
 namespace crashpad {
 

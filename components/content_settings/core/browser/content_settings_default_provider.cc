@@ -235,8 +235,16 @@ bool DefaultProvider::SetWebsiteSetting(
 
   // The default settings may not be directly modified for OTR sessions.
   // Instead, they are synced to the main profile's setting.
-  if (is_off_the_record_)
+  if (is_off_the_record_) {
+#if BUILDFLAG(ARKWEB_EXT_EXCEPTION_LIST)
+    if (ShouldSkipSettingForContentTypeExt(content_type)) {
     return true;
+    }
+#else
+    return true;
+#endif
+  }
+
 
   {
     base::AutoReset<bool> auto_reset(&updating_preferences_, true);

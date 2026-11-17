@@ -1145,7 +1145,10 @@ TEST(JPEGImageDecoderTest, Gainmap) {
   // image.
   auto gainmap_decoder = CreateJpegImageDecoder(
       ImageDecoder::kAlphaNotPremultiplied, ColorBehavior::kTransformToSRGB,
-      cc::AuxImage::kGainmap, ImageDecoder::kNoDecodedImageByteLimit);
+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+      cc::AuxImage::kGainmap,
+#endif
+      ImageDecoder::kNoDecodedImageByteLimit);
 
   gainmap_decoder->SetData(gainmap_data.get(), true);
   ASSERT_TRUE(gainmap_decoder->IsSizeAvailable());

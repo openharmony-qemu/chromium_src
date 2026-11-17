@@ -171,6 +171,11 @@ void PictureInPictureControllerImpl::EnterPictureInPictureInternal(
                                        "");
     }
 
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+    std::string errorType = "pip play error";
+    std::string errorDesc = "get web media player fail";
+    ReportWebMediaPlayErrorInfo(errorType, DEFAULT_PIP_ERROR_CODE, errorDesc);
+#endif
     return;
   }
 
@@ -181,8 +186,14 @@ void PictureInPictureControllerImpl::EnterPictureInPictureInternal(
     return;
   }
 
-  if (!EnsureService())
+  if (!EnsureService()) {
+#if BUILDFLAG(ARKWEB_REPORT_SYS_EVENT)
+    std::string errorType = "pip play error";
+    std::string errorDesc = "EnsureService is null";
+    ReportWebMediaPlayErrorInfo(errorType, DEFAULT_PIP_ERROR_CODE, errorDesc);
+#endif
     return;
+  }
 
   // Immersive playback confirmation flow must remain in native fullscreen
   // in order to display the user confirmation dialog and start the session.

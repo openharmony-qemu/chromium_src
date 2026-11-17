@@ -5,6 +5,7 @@
 #include "extensions/browser/extension_frame_host.h"
 
 #include <string>
+#include "arkweb/build/features/features.h"
 
 #include "base/check.h"
 #include "base/strings/strcat.h"

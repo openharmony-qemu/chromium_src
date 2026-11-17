@@ -107,6 +107,7 @@ class TextFragmentAnchorTest;
 class TextFragmentAnchorMetricsTest;
 class TextFragmentHandlerTest;
 class TextFragmentGenerationNavigationTest;
+class PageUtils;
 
 typedef uint64_t LinkHash;
 

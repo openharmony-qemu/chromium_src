@@ -1,22 +1,4 @@
 diff a/components/viz/service/display/display.h b/components/viz/service/display/display.h	(rejected hunks)
-@@ -62,11 +64,17 @@ class DisplayResourceProvider;
- class FrameIntervalDecider;
- class OutputSurface;
- class RendererSettings;
- class SkiaOutputSurface;
- class SoftwareRenderer;
-+#if BUILDFLAG(ARKWEB_DFX_DUMP)
-+class DumpFrameObserver;
-+#endif
- class OcclusionCuller;
-+#if !defined(COMPONENT_BUILD) // FIXME
-+class ArkwebDisplayUtils;
-+#endif
- 
- class VIZ_SERVICE_EXPORT DisplayObserver {
-  public:
-   virtual ~DisplayObserver() = default;
- 
 @@ -156,17 +168,23 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
    const SurfaceId& CurrentSurfaceId() const;
  

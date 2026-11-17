@@ -46,6 +46,7 @@ class Digestor;
 class DiskDataAllocator;
 class WebProcessMemoryDump;
 struct BackgroundTaskParams;
+class ParkableStringUtils;
 
 // A cryptographic message digest of a string, used to identify strings in
 // security-sensitive contexts.

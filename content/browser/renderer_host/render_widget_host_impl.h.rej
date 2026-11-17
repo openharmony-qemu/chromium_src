@@ -1,16 +1,4 @@
 diff a/content/browser/renderer_host/render_widget_host_impl.h b/content/browser/renderer_host/render_widget_host_impl.h	(rejected hunks)
-@@ -122,10 +123,11 @@ class MockRenderWidgetHostImpl;
- class RenderWidgetHostOwnerDelegate;
- class RenderWidgetHostFactory;
- class SiteInstanceGroup;
- class SyntheticGestureController;
- class VisibleTimeRequestTrigger;
-+class RenderWidgetHostImplExt;
- 
- // This implements the RenderWidgetHost interface that is exposed to
- // embedders of content, and adds things only visible to content.
- //
- // Several core rendering primitives are mirrored between the browser and
 @@ -197,10 +200,14 @@ class CONTENT_EXPORT RenderWidgetHostImpl
  
    ~RenderWidgetHostImpl() override;

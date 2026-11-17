@@ -1,21 +1,4 @@
 diff a/components/viz/service/frame_sinks/compositor_frame_sink_support.h b/components/viz/service/frame_sinks/compositor_frame_sink_support.h	(rejected hunks)
-@@ -43,12 +43,16 @@
- namespace viz {
- 
- class FrameSinkManagerImpl;
- class LatestLocalSurfaceIdLookupDelegate;
- class LayerContextImpl;
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+class RendererSettings;
-+#endif
- class Surface;
- class SurfaceManager;
-+class CompositorFrameSinkSupportUtils;
- 
- // Possible outcomes of MaybeSubmitCompositorFrame().
- // These values are persisted to logs. Entries should not be renumbered and
- // numeric values should never be reused.
- enum class SubmitResult {
 @@ -147,11 +153,17 @@ class VIZ_SERVICE_EXPORT CompositorFrameSinkSupport
    // If |simple_cadence_only| is true, then it will further check if the
    // |interval| is a simple cadence and apply only if that is true. Returns true

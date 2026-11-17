@@ -46,8 +46,12 @@ namespace viz {
 class FrameSinkManagerImpl;
 class LatestLocalSurfaceIdLookupDelegate;
 class LayerContextImpl;
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+class RendererSettings;
+#endif
 class Surface;
 class SurfaceManager;
+class CompositorFrameSinkSupportUtils;
 
 // Possible outcomes of MaybeSubmitCompositorFrame().
 // These values were previously persisted to logs. Entries should not be

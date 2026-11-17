@@ -126,6 +126,7 @@ class SiteInstanceGroup;
 class SyntheticGestureController;
 class TrackedElementObserver;
 class VisibleTimeRequestTrigger;
+class RenderWidgetHostImplExt;
 
 // This implements the RenderWidgetHost interface that is exposed to
 // embedders of content, and adds things only visible to content.

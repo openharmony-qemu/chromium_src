@@ -1,17 +1,4 @@
 diff a/third_party/blink/renderer/core/paint/timing/paint_timing_detector.h b/third_party/blink/renderer/core/paint/timing/paint_timing_detector.h	(rejected hunks)
-@@ -30,10 +36,12 @@ class LocalFrameView;
- class Node;
- class PropertyTreeStateOrAlias;
- class MediaTiming;
- class TextPaintTimingDetector;
- class StyleImage;
-+class PaintTimingDetectorUtils;
-+class PTDSupplementForBL;
- 
- // PaintTimingDetector receives signals regarding text and image paints and
- // orchestrates the functionality of more specific paint detectors
- // (ImagePaintTimingDetector and TextPaintTimingDetector), to ensure proper
- // registration and emission of LCP entries. The class has a dual role, both
 @@ -48,11 +56,25 @@ class CORE_EXPORT PaintTimingDetector
        public LargestContentfulPaintCalculator::Delegate {
    friend class ImagePaintTimingDetectorTest;

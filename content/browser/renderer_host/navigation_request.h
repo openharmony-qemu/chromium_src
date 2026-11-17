@@ -130,6 +130,7 @@ class PrerenderHostRegistry;
 class RenderFrameHostCSPContext;
 class ServiceWorkerMainResourceHandle;
 class SubframeHistoryNavigationThrottle;
+class NavigationRequestUtils;
 
 enum class ErrorPageProcess;
 

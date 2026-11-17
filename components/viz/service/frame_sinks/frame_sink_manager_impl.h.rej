@@ -1,16 +1,4 @@
 diff a/components/viz/service/frame_sinks/frame_sink_manager_impl.h b/components/viz/service/frame_sinks/frame_sink_manager_impl.h	(rejected hunks)
-@@ -64,10 +65,11 @@ class FrameSinkBundleImpl;
- class GmbVideoFramePoolContextProvider;
- class HintSessionFactory;
- class InputManager;
- class OutputSurfaceProvider;
- class SharedImageInterfaceProvider;
-+class FrameSinkManagerImplUtils;
- struct VideoCaptureTarget;
- 
- // FrameSinkManagerImpl manages BeginFrame hierarchy. This is the implementation
- // detail for FrameSinkManagerImpl.
- class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
 @@ -472,10 +501,29 @@ class VIZ_SERVICE_EXPORT FrameSinkManagerImpl
    // an update include: starting of video capturing requires throttling on the
    // frame sink being captured to be stopped; a frame sink hierarchical change

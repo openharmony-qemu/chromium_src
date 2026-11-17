@@ -86,6 +86,17 @@ class BLINK_PLATFORM_EXPORT WebVideoFrameSubmitter
   // Set whether frames should always be submitted regardless of visibility.
   virtual void SetForceSubmit(bool) = 0;
 
+  virtual void ResetDroppedFrameMetrics() = 0;
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  virtual void SetRenderVideoView(bool) {}
+#endif
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  virtual void SetHasNativeLayer(bool has_native_layer) {}
+  virtual void SetDeviceScaleFactor(float device_scale_factor) {}
+#endif
+
   // Returns an adaptive estimate of when the next frame will be displayed,
   // based on the observed compositor receive to present latency.
   // Returns std::nullopt if the adaptive estimate isn't available.

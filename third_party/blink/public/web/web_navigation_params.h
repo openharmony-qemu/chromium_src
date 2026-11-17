@@ -248,6 +248,10 @@ struct BLINK_EXPORT WebNavigationInfo {
   // parent.
   bool is_container_initiated = false;
 
+#if BUILDFLAG(ARKWEB_EXT_RECEIVE_RESPONSE)
+  bool is_triggered_by_js = false;
+#endif
+
   // Used by the navigation API to indicate that a deferred commit should be
   // resumed.
   mojo::PendingReceiver<mojom::NavigationResumeDeferredCommitListener>

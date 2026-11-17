@@ -77,6 +77,9 @@ class HitTestRequest {
     kAvoidCache = 1 << 13,
     kIgnoreZeroOpacityObjects = 1 << 14,
     kHitTestVisualOverflow = 1 << 15,
+#if BUILDFLAG(ARKWEB_MENU)
+    kOnDoHitTest = 1 << 17,
+#endif  // BUILDFLAG(ARKWEB_MENU)
   };
 
   typedef unsigned HitTestRequestType;

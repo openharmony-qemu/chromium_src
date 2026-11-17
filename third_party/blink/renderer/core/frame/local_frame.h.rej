@@ -13,22 +13,3 @@ diff a/third_party/blink/renderer/core/frame/local_frame.h b/third_party/blink/r
  class RemoteObjectGatewayFactoryImpl;
  class RemoteObjectGatewayImpl;
  class TextSuggestionBackendImpl;
-@@ -1309,10 +1417,18 @@ class CORE_EXPORT LocalFrame final
-       dev_tools_frontend_impl_;
- 
-   void OnStorageAccessCallback(base::OnceCallback<void(bool)> callback,
-                                mojom::blink::StorageTypeAccessed storage_type,
-                                bool isAllowed);
-+
-+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
-+  VideoUrlLoaderManager loader_manager_;
-+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
-+
-+#if BUILDFLAG(ARKWEB_GET_SCROLL_OFFSET)
-+  base::WeakPtrFactory<LocalFrame> weak_local_frame_{this};
-+#endif
- };
- 
- inline FrameLoader& LocalFrame::Loader() const {
-   return loader_;
- }

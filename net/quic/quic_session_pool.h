@@ -328,6 +328,9 @@ class NET_EXPORT_PRIVATE QuicSessionRequest {
   CompletionOnceCallback host_resolution_callback_;
 
   CompletionOnceCallback create_session_callback_;
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ResolveInfo resolve_info_;
+#endif
 
   base::WeakPtrFactory<QuicSessionRequest> weak_factory_{this};
 };

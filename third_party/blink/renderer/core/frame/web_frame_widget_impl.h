@@ -179,6 +179,10 @@ class CORE_EXPORT WebFrameWidgetImpl
   ~WebFrameWidgetImpl() override;
 
   void Trace(Visitor*) const override;
+  #if BUILDFLAG(IS_ARKWEB)
+  friend class WebFrameWidgetImplExt;
+  virtual WebFrameWidgetImplExt* AsWebFrameWidgetImplExt() { return nullptr; }
+  #endif // BUILDFLAG(IS_ARKWEB)
 
   // Shutdown the widget.
   void Close(DetachReason detach_reason);

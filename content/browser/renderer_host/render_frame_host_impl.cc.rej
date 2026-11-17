@@ -53,44 +53,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
      // transient user activation and the delegated token are both inactive.
      CHECK(owner_);  // See `owner_` invariants about `IsActive()`.
      // Consume any transient user activation and delegated fullscreen token.
-@@ -9641,28 +9775,29 @@ void RenderFrameHostImpl::OpenURL(blink::mojom::OpenURLParamsPtr params) {
-     // whether the renderer says we should replace the current entry, i.e.
-     // make sure there are no situations where we should actually replace the
-     // current entry but don't, due to this line.
-     bool should_replace_current_entry = false;
- 
--    // TODO(crbug.com/40221940): Null out the initiator origin, frame token, and
--    // site instance.
--    // We use an opaque `initiator_origin` in order to avoid leaking
--    // information from the fenced frame to its embedder. (The navigation will
--    // be treated as cross-origin unconditionally.) We don't need to provide a
--    // `source_site_instance`.
--    // url::Origin initiator_origin;
-+    // Use an opaque initiator_origin to prevent the fenced frame's
-+    // origin from leaking to the destination of the _unfencedTop
-+    // navigation via Sec-Fetch-Site and related request headers.
-+    // The fenced frame privacy model requires that the embedder
-+    // cannot identify the content of the fenced frame; passing the
-+    // renderer-supplied params->initiator_origin would violate this.
-+    // See crbug.com/40221940.
-+    url::Origin initiator_origin;
- 
-     // TODO(crbug.com/40193166): Resolve the discussion of download policy.
-     blink::NavigationDownloadPolicy download_policy;
- 
-     MaybeRecordAdClickMainFrameNavigationMetrics(
-         /*initiator_frame=*/this, params->initiator_activation_and_ad_status);
- 
-     target_frame->frame_tree_node()->navigator().NavigateFromFrameProxy(
-         target_frame, validated_params_url,
-         base::OptionalToPtr(params->initiator_frame_token),
--        GetProcess()->GetDeprecatedID(), params->initiator_origin,
-+        GetProcess()->GetDeprecatedID(), initiator_origin,
-         params->initiator_base_url, GetSiteInstance(), content::Referrer(),
-         ui::PAGE_TRANSITION_LINK, should_replace_current_entry, download_policy,
-         "GET",
-         /*post_body=*/nullptr, params->extra_headers,
-         /*blob_url_loader_factory=*/nullptr,
 @@ -9980,12 +10125,12 @@ void RenderFrameHostImpl::CreateNewWindow(
    bool is_new_browsing_instance =
        params->opener_suppressed || no_javascript_access;
@@ -201,26 +163,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
  void RenderFrameHostImpl::MaybeSendFencedFrameAutomaticReportingBeacon(
      NavigationRequest& navigation_request,
      blink::mojom::AutomaticBeaconType event_type) {
-@@ -11617,10 +11788,19 @@ CanCommitStatus RenderFrameHostImpl::CanCommitOriginAndUrl(
-   // process lock. For example, it can be either "cid:..." or arbitrary URL at
-   // which the frame was at the time of generating the MHTML
-   // (e.g. "http://localhost"). In such cases, don't verify the URL, but require
-   // the URL to commit in the process of the main frame.
-   if (IsMhtmlSubframe()) {
-+    // Documents derived from an MHTML archive are behind sandbox flags, so
-+    // their origin is opaque. The early-return below validates neither URL
-+    // nor origin, so a compromised renderer could otherwise launder an
-+    // arbitrary non-opaque origin past this point via
-+    // DidCommitSameDocumentNavigation.
-+    if (!origin.opaque()) {
-+      LogCanCommitOriginAndUrlFailureReason("mhtml_subframe_non_opaque_origin");
-+      return CanCommitStatus::CANNOT_COMMIT_ORIGIN;
-+    }
-     RenderFrameHostImpl* main_frame = GetMainFrame();
-     if (IsSameSiteInstance(main_frame)) {
-       return CanCommitStatus::CAN_COMMIT_ORIGIN_AND_URL;
-     }
- 
 @@ -13620,12 +13815,33 @@ RenderFrameHostImpl* RenderFrameHostImpl::GetOutermostMainFrame() {
    return current;
  }

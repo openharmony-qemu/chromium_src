@@ -27,15 +27,3 @@ diff a/chrome/browser/ui/webauthn/authenticator_request_window.cc b/chrome/brows
    std::string command_line_url =
        base::CommandLine::ForCurrentProcess()->GetSwitchValueASCII(
            webauthn::switches::kGpmPinResetReauthUrlSwitch);
-@@ -84,10 +93,11 @@ class ReauthWebContentsObserver : public content::WebContentsObserver {
-     if (!net::GetValueForKeyInQuery(url, "rapt", &rapt)) {
-       return;
-     }
- 
-     std::move(callback_).Run(std::move(rapt));
-+    // `this` may have been destroyed.
-   }
- 
-  private:
-   static bool IsValidHttpStatus(int status) {
-     return status == net::HTTP_OK || status == net::HTTP_NO_CONTENT;

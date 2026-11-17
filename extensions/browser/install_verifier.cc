@@ -505,7 +505,29 @@ void InstallVerifier::BeginFetch() {
 
   auto url_loader_factory = context_->GetDefaultStoragePartition()
                                 ->GetURLLoaderFactoryForBrowserProcess();
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   signer_ = std::make_unique<InstallSigner>(url_loader_factory, ids_to_sign);
+#else
+  ExtensionRegistry* extension_registry = ExtensionRegistry::Get(context_);
+  if (!extension_registry) {
+    return;
+  }
+
+  std::map<ExtensionId, int> webstore_types;
+  for (auto& id : ids_to_sign) {
+    auto iter = webstore_types_.find(id);
+    if (iter != webstore_types_.end()) {
+      webstore_types[id] = iter->second;
+      webstore_types_.erase(iter);
+      continue;
+    }
+
+    const Extension* extension =
+        extension_registry->GetExtensionById(id, ExtensionRegistry::EVERYTHING);
+    webstore_types[id] = CustomData::GetStoreType(extension);
+  }
+  signer_ = std::make_unique<InstallSigner>(url_loader_factory, webstore_types);
+#endif
   signer_->GetSignature(base::BindOnce(&InstallVerifier::SignatureCallback,
                                        weak_factory_.GetWeakPtr()));
 }
@@ -514,7 +536,11 @@ void InstallVerifier::SaveToPrefs() {
   if (signature_.get())
     DCHECK(InstallSigner::VerifySignature(*signature_));
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (!signature_.get()) {
+#else
   if (!signature_.get() || signature_->ids.empty()) {
+#endif
     DVLOG(1) << "SaveToPrefs - saving NULL";
     prefs_->SetInstallSignature(nullptr);
   } else {

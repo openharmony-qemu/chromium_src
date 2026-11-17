@@ -46,6 +46,22 @@ bool RendererMainPlatformDelegate::EnableSandbox() {
   // https://chromium.googlesource.com/chromium/src/+/main/docs/linux/suid_sandbox.md
   //
   // Anything else is started in InitializeSandbox().
+#if BUILDFLAG(ARKWEB_RENDER_REMOVE_BINDER)
+#if defined(__arm__) || defined(__aarch64__)
+#if !defined(COMPONENT_BUILD) // FIXME
+  LOG(INFO) << "EnableSandbox is triggered now, commands related to binder are removed.";
+  sandbox::SeccompStarterOhos starter;
+  starter.set_policy(std::make_unique<sandbox::BaselinePolicyOhos>());
+  starter.StartSandbox();
+  if (starter.status() == sandbox::SeccompSandboxStatus::ENGAGED) {
+    return true;
+  }
+  return false;
+#endif
+#else
+  return true;
+#endif
+#else
   sandbox::policy::SandboxLinux::Options options;
   sandbox::policy::Sandbox::Initialize(
       sandbox::policy::SandboxTypeFromCommandLine(

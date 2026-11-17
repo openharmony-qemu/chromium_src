@@ -740,6 +740,7 @@ void PrefProxyConfigTrackerImpl::OnEnterpriseProxyServiceDestroyed() {
 }
 #endif  // BUILDFLAG(ENTERPRISE_PROXY)
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) || defined(COMPONENT_BUILD)
 bool PrefProxyConfigTrackerImpl::PrefConfigToNetConfig(
     const ProxyConfigDictionary& proxy_dict,
     net::ProxyConfigWithAnnotation* config) {

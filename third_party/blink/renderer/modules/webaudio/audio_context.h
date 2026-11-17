@@ -289,7 +289,13 @@ class MODULES_EXPORT AudioContext final
   void EndContextInterruption();
 
   // Methods for unit tests
+#if BUILDFLAG(ARKWEB_MEDIA)
+  void set_was_audible_for_testing(bool value) {
+    was_audible_.store(value, std::memory_order_relaxed);
+  }
+#else
   void set_was_audible_for_testing(bool value) { was_audible_ = value; }
+#endif
   void invoke_onrendererror_from_platform_for_testing();
   void set_clock_for_testing(const base::TickClock* clock);
 
@@ -373,6 +379,10 @@ class MODULES_EXPORT AudioContext final
       VALID_CONTEXT_REQUIRED(main_thread_sequence_checker_);
   void NotifyAudibleAudioStopped()
       VALID_CONTEXT_REQUIRED(main_thread_sequence_checker_);
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+  void NotifyMediaPausedForAudibleTermination();
+#endif
 
   void EnsureAudioContextManagerService();
   void OnAudioContextManagerServiceConnectionError();
@@ -467,7 +477,13 @@ class MODULES_EXPORT AudioContext final
 
   // Keeps track if the output of this destination was audible, before the
   // current rendering quantum.  Used for recording "playback" time.
+  // On ArkWeb it is atomic because it is also exchanged from the
+  // termination-notification path, which may run off the audio thread.
+#if BUILDFLAG(ARKWEB_MEDIA)
+  std::atomic<bool> was_audible_{false};
+#else
   bool was_audible_ = false;
+#endif
 
   // Counts the number of render quanta where audible sound was played.  We
   // determine audibility on render quantum boundaries, so counting quanta is

@@ -12,16 +12,3 @@ diff a/components/feature_engagement/public/feature_list.h b/components/feature_
          VARIATION_ENTRY(kIPHCompanionSidePanelRegionSearchFeature),
          VARIATION_ENTRY(kIPHComposeMSBBSettingsFeature),
          VARIATION_ENTRY(kIPHComposeNewBadgeFeature),
-@@ -852,11 +852,11 @@ inline constexpr flags_ui::FeatureEntry::FeatureVariation
-         VARIATION_ENTRY(kIPHDesktopSharedHighlightingFeature),
-         VARIATION_ENTRY(kIPHWebUiHelpBubbleTestFeature),
-         VARIATION_ENTRY(kIPHPriceTrackingInSidePanelFeature),
-         VARIATION_ENTRY(kIPHBackNavigationMenuFeature),
- #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
--        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA)
-+        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_FUCHSIA) || BUILDFLAG(IS_OHOS)
- 
- #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_APPLE) || BUILDFLAG(IS_LINUX) || \
-     BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_FUCHSIA)
-         VARIATION_ENTRY(kIPHAutofillAiOptInFeature),
-         VARIATION_ENTRY(kIPHAutofillAiValuablesFeature),

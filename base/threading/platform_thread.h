@@ -393,7 +393,7 @@ class BASE_EXPORT PlatformThreadLinux : public PlatformThreadBase {
   // it is in the urgent or non-urgent cpuset
   static bool IsThreadBackgroundedForTest(PlatformThreadId thread_id);
 };
-#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 
 #if BUILDFLAG(IS_CHROMEOS)
 class CrossProcessPlatformThreadDelegate;

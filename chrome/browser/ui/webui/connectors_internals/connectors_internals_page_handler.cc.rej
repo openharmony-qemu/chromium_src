@@ -56,19 +56,6 @@ diff a/chrome/browser/ui/webui/connectors_internals/connectors_internals_page_ha
    auto* device_trust_service =
        DeviceTrustServiceFactory::GetForProfile(profile_);
  
-@@ -133,11 +133,11 @@ void ConnectorsInternalsPageHandler::GetDeviceTrustState(
-   // of the policy value (i.e. even if service->IsEnabled is false).
-   device_trust_service->GetSignals(
-       base::BindOnce(&ConnectorsInternalsPageHandler::OnSignalsCollected,
-                      weak_ptr_factory_.GetWeakPtr(), std::move(callback),
-                      device_trust_service->IsEnabled()));
--#endif  // BUILDFLAG(IS_ANDROID)
-+#endif  // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
- }
- 
- void ConnectorsInternalsPageHandler::DeleteDeviceTrustKey(
-     DeleteDeviceTrustKeyCallback callback) {
- #if BUILDFLAG(IS_MAC)
 @@ -198,11 +198,11 @@ void ConnectorsInternalsPageHandler::GetClientCertificateState(
  }
  
@@ -99,13 +86,3 @@ diff a/chrome/browser/ui/webui/connectors_internals/connectors_internals_page_ha
      bool is_device_trust_enabled,
      const base::Value::Dict signals) {
    std::string signals_json;
-@@ -306,8 +306,8 @@ void ConnectorsInternalsPageHandler::OnSignalsCollected(
-   auto state = connectors_internals::mojom::DeviceTrustState::New(
-       is_device_trust_enabled, policy_enabled_levels, utils::GetKeyInfo(),
-       signals_json, std::move(consent_metadata));
-   std::move(callback).Run(std::move(state));
- }
--#endif  // !BUILDFLAG(IS_ANDROID)
-+#endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
- 
- }  // namespace enterprise_connectors

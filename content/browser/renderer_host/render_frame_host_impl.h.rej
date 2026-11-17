@@ -12,24 +12,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.h b/content/browser/
    FRIEND_TEST_ALL_PREFIXES(SitePerProcessBrowserTest,
                             RenderViewHostIsNotReusedAfterDelayedUnloadACK);
    FRIEND_TEST_ALL_PREFIXES(SitePerProcessBrowserTest,
-@@ -5553,10 +5742,17 @@ class CONTENT_EXPORT RenderFrameHostImpl
-   // is ongoing. Destroying this object cancels the validation.
-   std::unique_ptr<WebAuthRequestSecurityChecker::RemoteValidation>
-       webauthn_remote_rp_id_validation_;
- #endif
- 
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
-+  bool blank_screen_detection_enable_ = false;
-+  std::vector<double> blank_screen_detection_timing_;
-+  std::vector<int32_t> blank_screen_detection_methods_;
-+  int32_t blank_screen_threshold_ = 0;
-+#endif
-+
-   // Tracks the page that initiates Protected Audience auction. This is set
-   // when AdAuctionServiceImpl is constructed, which is when the first call to
-   // Protected Audience API takes place on the frame.
-   //
-   // See crbug.com/1422301 for why this is needed.
 @@ -5585,10 +5781,12 @@ class CONTENT_EXPORT RenderFrameHostImpl
  
    PrerenderStateChangedCallback prerender_state_callback_;

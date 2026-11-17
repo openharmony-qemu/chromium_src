@@ -5646,6 +5646,13 @@ class CONTENT_EXPORT RenderFrameHostImpl
   std::unique_ptr<webauthn::RemoteValidation> webauthn_remote_rp_id_validation_;
 #endif
 
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+  bool blank_screen_detection_enable_ = false;
+  std::vector<double> blank_screen_detection_timing_;
+  std::vector<int32_t> blank_screen_detection_methods_;
+  int32_t blank_screen_threshold_ = 0;
+#endif
+
   // The default group for crash reports is `default`. However, if
   // `Reporting-Endpoints` response header specifies `crash-reporting`, crash
   // reports will be grouped under `crash-reporting`.

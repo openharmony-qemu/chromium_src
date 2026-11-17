@@ -12,17 +12,3 @@ diff a/base/allocator/partition_allocator/src/partition_alloc/page_allocator_con
  
  #if (PA_BUILDFLAG(IS_LINUX) || PA_BUILDFLAG(IS_CHROMEOS)) && \
      !(defined(PR_SET_VMA) && defined(PR_SET_VMA_ANON_NAME))
-@@ -102,11 +102,12 @@ extern PageCharacteristics page_characteristics;
- 
- #if defined(PR_SET_VMA) && defined(PR_SET_VMA_ANON_NAME)
- #define LINUX_NAME_REGION 1
- #endif
- 
--#endif  // PA_BUILDFLAG(IS_ANDROID) || PA_BUILDFLAG(IS_LINUX)
-+#endif  // PA_BUILDFLAG(IS_ANDROID) || PA_BUILDFLAG(IS_LINUX) || \
-+        // PA_BUILDFLAG(IS_OHOS) || PA_BUILDFLAG(IS_CHROMEOS)
- 
- namespace partition_alloc {
- namespace internal {
- 
- // Forward declaration, implementation below

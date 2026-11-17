@@ -379,8 +379,10 @@ void CreateAndGrantAccessLoggingError(
 SandboxGrantResult MaybeGrantSandboxAccessToNetworkContextData(
     const SandboxParameters& sandbox_params,
     network::mojom::NetworkContextParams* params) {
+#if !BUILDFLAG(ARKWEB_COOKIE)
   CHECK(!BrowserThread::CurrentlyOn(BrowserThread::UI),
         base::NotFatalUntil::M159);
+#endif
 #if BUILDFLAG(IS_WIN)
 #if DCHECK_IS_ON()
   params->win_permissions_set = true;

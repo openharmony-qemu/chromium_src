@@ -276,6 +276,14 @@ if (is_android) {
 locales_without_pseudolocales = platform_pak_locales - pseudolocales
 locales_with_pseudolocales = platform_pak_locales
 
+#ifdef arkweb_i18n
+if (arkweb_i18n) {
+  locales_for_ohos = locales_without_pseudolocales
+  locales_for_ohos += extra_locales
+}
+
+#endif
+
 # locales used for typical .xtb files.
 xtb_locales = all_chrome_locales - pseudolocales - [
                 "en-US",
@@ -307,6 +315,13 @@ declare_args() {
 if (!enable_pseudolocales) {
   platform_pak_locales -= pseudolocales
 }
+
+#ifdef arkweb_i18n
+if (arkweb_i18n) {
+  ohos_platform_pak_locales = all_chrome_locales + extra_locales
+}
+
+#endif
 
 if (is_apple) {
   # Same as the locales list but in the format Mac expects for output files:

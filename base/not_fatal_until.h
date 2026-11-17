@@ -5,6 +5,8 @@
 #ifndef BASE_NOT_FATAL_UNTIL_H_
 #define BASE_NOT_FATAL_UNTIL_H_
 
+#include "arkweb/build/features/features.h"
+
 namespace base {
 
 // Add new entries a few milestones into the future whenever necessary.
@@ -17,6 +19,10 @@ namespace base {
 // See binary size cost: https://bit.ly/not-fatal-until-perf
 enum class NotFatalUntil {
   NoSpecifiedMilestoneInternal = -1,
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  M114 = 114,
+  M115 = 115,
+#endif
   M152 = 152,
   M153 = 153,
   M154 = 154,

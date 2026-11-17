@@ -484,6 +484,12 @@ if (is_debug) {
   default_compiler_configs += [ "//build/config:release" ]
 }
 
+#if BUILDFLAG(ARKWEB_NWEB_EX)
+if (ohos_nweb_ex_config_name != "") {
+  default_compiler_configs += [ "//build/config:ohos_nweb_ex_def_main" ]
+  default_compiler_configs += [ "//build/config/clang:raw_ptr_check" ]
+} #endif //ARKWEB_NWEB_EX
+
 if (current_os == "zos") {
   default_compiler_configs += [ "//build/config/zos:compiler" ]
 }

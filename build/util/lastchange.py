@@ -774,7 +774,9 @@ def main(argv=None):
             "matches the supplied filter regex. Defaults to "
             "'^Change-Id:' to suppress local commits."
         ),
-        default='^Change-Id:',
+        # IS_ARKWEB
+        # default='^Change-Id:')
+        default='',
     )
     parser.add_argument(
         "--minibranch-out",

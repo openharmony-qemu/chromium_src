@@ -84,6 +84,9 @@ class NET_EXPORT_PRIVATE TransportSocketParams
   const base::flat_set<std::string>& supported_alpns() const {
     return supported_alpns_;
   }
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  bool secure_dns_only() const { return secure_dns_only_; }
+#endif
 
  private:
   friend class base::RefCounted<TransportSocketParams>;
@@ -95,7 +98,12 @@ class NET_EXPORT_PRIVATE TransportSocketParams
   const handles::NetworkHandle target_network_;
   const OnHostResolutionCallback host_resolution_callback_;
   const base::flat_set<std::string> supported_alpns_;
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  const bool secure_dns_only_;
+#endif
 };
+
+HostPortPair ToLegacyDestinationEndpoint(const TransportSocketParams::Endpoint& endpoint);
 
 // TransportConnectJob handles the host resolution necessary for socket creation
 // and the transport (likely TCP) connect. TransportConnectJob also has fallback
@@ -107,6 +115,10 @@ class NET_EXPORT_PRIVATE TransportSocketParams
 // a headstart) and return the one that completes first to the socket pool.
 class NET_EXPORT_PRIVATE TransportConnectJob : public ConnectJob {
  public:
+#if BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)
+  static const int kMaxMultiSocketNum = 15;
+#endif
+
   // May return TcpConnectJobs instead of TransportConnectJobs, based on enabled
   // features.
   //

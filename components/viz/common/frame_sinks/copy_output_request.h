@@ -203,6 +203,11 @@ class VIZ_COMMON_EXPORT CopyOutputRequest {
   std::optional<gfx::Rect> result_selection_;
 
   std::optional<BlitRequest> blit_request_;
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  uint64_t dump_frame_id_ = 0;
+  std::string dump_frame_path_ = "";
+#endif
+  std::unique_ptr<ArkwebCopyOutputRequestUtils> copy_output_request_utils_;
 
   bool is_secure_ = false;
 };

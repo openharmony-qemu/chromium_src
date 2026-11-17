@@ -201,6 +201,11 @@ class NET_EXPORT HostResolver {
     // the callback is invoked).
     virtual void ChangeRequestPriority(RequestPriority priority) {}
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+    virtual ResolveInfo GetResolveInfo() const { return {}; }
+    virtual bool SecureDnsFallbackResolved() const = 0;
+#endif
+
     // Returns details about how the host resolution was performed. Only
     // available after the request has completed. Returns std::nullopt if the
     // resolution is not completed or failed.

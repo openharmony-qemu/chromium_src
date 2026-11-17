@@ -258,6 +258,9 @@ class GESTURE_DETECTION_EXPORT GestureDetector {
   bool showpress_enabled_ = true;
   bool swipe_enabled_ = false;
   bool two_finger_tap_enabled_ = false;
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  bool draglongpress_enabled_ = true;
+#endif
   bool unconfirmed_tap_was_converted_to_tap_ = false;
 
   // Determines speed during touch scrolling.
@@ -266,4 +269,7 @@ class GESTURE_DETECTION_EXPORT GestureDetector {
 
 }  // namespace ui
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/ui/events/gesture_detection/gesture_detector_ext.h"
+#endif
 #endif  // UI_EVENTS_GESTURE_DETECTION_GESTURE_DETECTOR_H_

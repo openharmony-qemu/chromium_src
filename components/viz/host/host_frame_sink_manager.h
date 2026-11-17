@@ -457,6 +457,13 @@ class VIZ_HOST_EXPORT HostFrameSinkManager
       std::unique_ptr<CopyOutputResult> copy_output_result) override;
   void OnVizTouchStateAvailable(
       base::ReadOnlySharedMemoryRegion region) override;
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+  void RestoreRenderFit(uint32_t client_id, uint32_t sink_id) override;
+#endif // ARKWEB_MAXIMIZE_RESIZE
+
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  void ModifyRenderFit(int32_t fitType, uint32_t client_id, uint32_t sink_id) override;
+#endif // ARKWEB_ROTATE_RESIZE
   void OnViewTransitionResourcesCaptured(
       const blink::ViewTransitionToken& transition_token) override;
 

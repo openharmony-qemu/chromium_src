@@ -421,6 +421,16 @@ class CONTENT_EXPORT VideoCaptureManager
   SetDesktopCaptureWindowIdCallback
       set_desktop_capture_window_id_callback_for_testing_;
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  NWebIdMap nWebId_;
+  mutable std::mutex NWebIdMutex_;
+#endif  // BUILDFLAG(ARKWEB_WEBRTC)
+
+#if BUILDFLAG(ARKWEB_EX_SCREEN_CAPTURE)
+  bool is_picker_show_ = false;
+  bool is_session_reuse_ = true;
+#endif  // defined(ARKWEB_EX_SCREEN_CAPTURE)
+
   // Stores the session IDs of display capture streams in the order they were
   // started. Used for testing purposes.
   // TODO(crbug.com/485200165): Remove this once testing is completed and the
@@ -430,5 +440,6 @@ class CONTENT_EXPORT VideoCaptureManager
 };
 
 }  // namespace content
+#include "arkweb/chromium_ext/content/browser/renderer_host/media/video_capture_manager_ext.h"
 
 #endif  // CONTENT_BROWSER_RENDERER_HOST_MEDIA_VIDEO_CAPTURE_MANAGER_H_

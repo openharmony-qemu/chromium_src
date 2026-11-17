@@ -1414,6 +1414,9 @@ void ScrollableArea::Trace(Visitor* visitor) const {
   visitor->Trace(mac_scrollbar_animator_);
   visitor->Trace(programmatic_scroll_animator_);
   visitor->Trace(fade_overlay_scrollbars_timer_);
+#if BUILDFLAG(IS_ARKWEB)
+  visitor->Trace(scrollable_area_utils_);
+#endif
   visitor->Trace(text_overflow_snapshot_);
 }
 

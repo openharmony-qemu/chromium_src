@@ -1631,6 +1631,9 @@ void DragController::Trace(Visitor* visitor) const {
   visitor->Trace(drag_initiator_);
   visitor->Trace(drag_state_);
   visitor->Trace(file_input_element_under_mouse_);
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  visitor->Trace(utils_);
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
   visitor->Trace(drag_origin_hit_test_result_);
   ExecutionContextLifecycleObserver::Trace(visitor);
 }

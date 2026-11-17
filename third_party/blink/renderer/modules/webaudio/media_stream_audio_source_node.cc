@@ -33,6 +33,9 @@
 #include "third_party/blink/renderer/modules/webaudio/audio_context.h"
 #include "third_party/blink/renderer/modules/webaudio/audio_graph_tracer.h"
 #include "third_party/blink/renderer/modules/webaudio/media_stream_audio_source_handler.h"
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/webaudio/media_stream_audio_source_node_for_include.cc"
+#endif // ARKWEB_MEDIA_CAPTURE
 #include "third_party/blink/renderer/platform/wtf/text/format.h"
 
 namespace blink {

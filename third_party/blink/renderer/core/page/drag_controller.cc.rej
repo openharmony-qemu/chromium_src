@@ -206,16 +206,3 @@ diff a/third_party/blink/renderer/core/page/drag_controller.cc b/third_party/bli
  
  void DragController::DoSystemDrag(DragImage* image,
                                    const gfx::Rect& drag_obj_rect,
-@@ -1452,9 +1547,12 @@ void DragController::Trace(Visitor* visitor) const {
-   visitor->Trace(page_);
-   visitor->Trace(document_under_mouse_);
-   visitor->Trace(drag_initiator_);
-   visitor->Trace(drag_state_);
-   visitor->Trace(file_input_element_under_mouse_);
-+#if BUILDFLAG(ARKWEB_DRAG_DROP)
-+  visitor->Trace(utils_);
-+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
-   ExecutionContextLifecycleObserver::Trace(visitor);
- }
- 
- }  // namespace blink

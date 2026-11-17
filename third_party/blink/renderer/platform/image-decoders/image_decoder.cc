@@ -91,6 +91,11 @@ cc::ImageType FileExtensionToImageType(String image_extension) {
     return cc::ImageType::kAVIF;
   }
 #endif
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  if (image_extension == "heif") {
+    return cc::ImageType::kHEIF;
+  }
+#endif
 #if BUILDFLAG(ENABLE_JXL_DECODER)
   if (base::FeatureList::IsEnabled(features::kJXLImageFormat) &&
       image_extension == "jxl") {

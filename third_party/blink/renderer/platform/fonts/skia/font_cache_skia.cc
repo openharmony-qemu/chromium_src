@@ -401,9 +401,15 @@ sk_sp<SkTypeface> FontCache::CreateTypeface(
       return typeface;
   }
 #endif  // BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_OHOS)
+  auto typeface = sk_sp<SkTypeface>(skia::DefaultFontMgr()->matchFamilyStyle(
+      name.empty() ? nullptr : name.c_str(), font_description.SkiaFontStyle()));
+  return ApplyWeightToVariableTypeface(typeface, font_description);
+#else
   sk_sp<SkTypeface> typeface = MatchFamilyStyle(
       name.empty() ? nullptr : name.c_str(), font_description.SkiaFontStyle());
   return typeface;
+#endif      
 }
 
 #if !BUILDFLAG(IS_WIN)

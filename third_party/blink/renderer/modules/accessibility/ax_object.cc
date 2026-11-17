@@ -2476,9 +2476,13 @@ void AXObject::SerializeUnignoredAttributes(ui::AXNodeData* node_data,
     // Do not send the value attribute for non-atomic text fields in order to
     // improve the performance of the cross-process communication with the
     // browser process, and since it can be easily computed in that process.
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+    SerializeArkWebValueAttribute(node_data);
+#else
     TruncateAndAddStringAttribute(node_data,
                                   ax::mojom::blink::StringAttribute::kValue,
                                   GetValueForControl());
+#endif
     TruncateAndAddStringAttribute(
         node_data, ax::mojom::blink::StringAttribute::kAriaValueText,
         AriaAttribute(html_names::kAriaValuetextAttr));

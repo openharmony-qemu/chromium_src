@@ -137,17 +137,3 @@ diff a/third_party/blink/renderer/core/paint/timing/paint_timing_detector.cc b/t
  const LargestContentfulPaintDetails&
  PaintTimingDetector::LatestLcpDetailsForTest() {
    return GetLargestContentfulPaintCalculator()->LatestLcpDetails();
-@@ -550,10 +599,13 @@ ScopedPaintTimingDetectorBlockPaintHook::
- void PaintTimingDetector::Trace(Visitor* visitor) const {
-   visitor->Trace(text_paint_timing_detector_);
-   visitor->Trace(image_paint_timing_detector_);
-   visitor->Trace(frame_view_);
-   visitor->Trace(largest_contentful_paint_calculator_);
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+  visitor->Trace(paint_timing_detector_utils_);
-+#endif
- }
- 
- LocalDOMWindow* PaintTimingDetector::DomWindow() const {
-   return frame_view_->GetFrame().DomWindow();
- }

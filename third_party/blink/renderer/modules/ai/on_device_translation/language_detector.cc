@@ -396,10 +396,14 @@ ScriptPromise<IDLSequence<LanguageDetectionResult>> LanguageDetector::detect(
       ResolverWithAbortSignal<IDLSequence<LanguageDetectionResult>>>(
       script_state, composite_signal);
 
+#if BUILDFLAG(ARKWEB_AI)
+  LanguageDetectorOHOS::Detect(script_state, input, composite_signal, task_runner_, resolver);
+#else
   language_detection_model_->DetectLanguage(
       task_runner_, input,
       blink::BindOnce(&LanguageDetector::OnDetectComplete,
                       WrapPersistent(resolver), base::TimeTicks::Now()));
+#endif
   return resolver->Promise();
 }
 

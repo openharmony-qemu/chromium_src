@@ -173,11 +173,17 @@ int AudioRendererMixer::Render(base::TimeDelta delay,
   // sink to avoid wasting resources when media elements are present but remain
   // in the pause state.
   const base::TimeTicks now = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+  audio_output_tid_ = base::PlatformThread::CurrentRealId();
+#endif
   if (!aggregate_converter_.empty()) {
     last_play_time_ = now;
   } else if (now - last_play_time_ >= pause_delay_ && playing_) {
     audio_sink_->Pause(media::AudioRendererSink::PauseReason::kPlaybackPaused);
     playing_ = false;
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+    implUtils->AddMixerInputShareRender(audio_output_tid_, media_tid_);
+#endif
   }
 
   // Since AudioConverter uses uint32_t for delay calculations, we must drop

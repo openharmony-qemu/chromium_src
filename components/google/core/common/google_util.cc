@@ -151,7 +151,11 @@ BASE_FEATURE(kIsViewerGoogleSearchUrl, base::FEATURE_ENABLED_BY_DEFAULT);
 
 // Global functions -----------------------------------------------------------
 
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+const char kGoogleHomepageURL[] = "https://***/";
+#else
 const char kGoogleHomepageURL[] = "https://www.google.com/";
+#endif
 const char kGoogleSearchPrewarmPath[] = "/search/warmup.html";
 
 bool HasGoogleSearchQueryParam(std::string_view str) {

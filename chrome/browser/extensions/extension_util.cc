@@ -354,6 +354,11 @@ void SetDeveloperModeForProfile(Profile* profile, bool in_developer_mode) {
 void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
   registry->RegisterBooleanPref(prefs::kShouldGarbageCollectStoragePartitions,
                                 false);
+
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  LOG(INFO) << "registry webstore config to prefs";
+  registry->RegisterDictionaryPref(pref_names::kWebStoreConfig);
+#endif
   registry->RegisterBooleanPref(prefs::kExtensionReviewPromptsAllowed, true);
 }
 

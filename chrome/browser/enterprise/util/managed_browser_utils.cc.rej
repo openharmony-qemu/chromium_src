@@ -11,20 +11,3 @@ diff a/chrome/browser/enterprise/util/managed_browser_utils.cc b/chrome/browser/
  #include "chrome/browser/ui/managed_ui.h"
  #include "components/enterprise/browser/reporting/common_pref_names.h"
  #include "components/enterprise/connectors/core/features.h"
-@@ -272,12 +294,16 @@ void AutoSelectCertificates(
-     net::ClientCertIdentityList client_certs,
-     net::ClientCertIdentityList* matching_client_certs,
-     net::ClientCertIdentityList* nonmatching_client_certs) {
-   matching_client_certs->clear();
-   nonmatching_client_certs->clear();
-+#if BUILDFLAG(IS_OHOS)
-+  const base::Value::List auto_selection_filters = getList(requesting_url);
-+#else
-   const base::Value::List auto_selection_filters =
-       GetCertAutoSelectionFilters(profile, requesting_url);
-+#endif
-   for (auto& client_cert : client_certs) {
-     if (CertMatchesSelectionFilters(*client_cert, auto_selection_filters))
-       matching_client_certs->push_back(std::move(client_cert));
-     else
-       nonmatching_client_certs->push_back(std::move(client_cert));

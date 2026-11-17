@@ -955,6 +955,9 @@ void LayerTreeHostImpl::NotifyInputEvent(bool is_fling) {
   has_input_for_frame_interval_ = true;
   has_input_resetter_.Schedule();
   has_non_fling_input_since_last_frame_ |= (!is_fling);
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  frame_rate_estimator_.NotifyInputEvent();
+#endif
   delegate_->NotifyInputEvent();
 }
 
@@ -3001,6 +3004,10 @@ OHOS_TRACE_EVENT0("viz,benchmark", "MainFrame.SubmitCompositorFrame");
 
 viz::CompositorFrame LayerTreeHostImpl::GenerateCompositorFrame(
     FrameData* frame) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
+                    std::to_string(CurrentBeginFrameArgs().trace_id), "step", "GenerateCompositorFrame");
+#endif
   CHECK(frame);
   if (!settings_.trees_in_viz_in_viz_process) {
     memory_history_->SaveEntry(tile_manager_.memory_stats_from_last_assign());

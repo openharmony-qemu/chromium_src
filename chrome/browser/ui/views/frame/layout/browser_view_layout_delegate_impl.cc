@@ -10,6 +10,11 @@
 #include "chrome/browser/profiles/profile.h"
 #include "chrome/browser/ui/animation/browser_animation_controller.h"
 #include "chrome/browser/ui/browser_window/public/browser_window_features.h"
+
+#if BUILDFLAG(IS_OHOS)
+#include "ui/base/layout.h"
+#endif
+
 #include "chrome/browser/ui/find_bar/find_bar.h"
 #include "chrome/browser/ui/find_bar/find_bar_controller.h"
 #include "chrome/browser/ui/tabs/features.h"
@@ -29,6 +34,13 @@
 #include "chrome/common/pref_names.h"
 #include "ui/gfx/geometry/rect.h"
 #include "ui/views/view.h"
+
+#if BUILDFLAG(IS_OHOS)
+namespace {
+// Width of the window control button in the upper right corner
+const int kWindowControlButtonsWidth = 100;
+}  // namespace
+#endif
 
 #if BUILDFLAG(IS_MAC)
 #include "chrome/browser/ui/fullscreen_util_mac.h"

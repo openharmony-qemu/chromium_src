@@ -407,6 +407,14 @@ void ItemStatePrefsChangedObserver::OnWillDispatchEvent(const Event& event) {
   }
 }
 
+#if BUILDFLAG(IS_OHOS)
+void SetDraggedExtensionFileName(const std::string& file_name) {
+  ohos::adapter::DragDropOhosAdapter::GetInstance().SetDraggedExtensionFileName(
+      file_name);
+}
+#endif
+
+
 #if BUILDFLAG(IS_ANDROID)
 // Copies a source directory into an existing ScopedTempDir and generates a
 // content URI for it.

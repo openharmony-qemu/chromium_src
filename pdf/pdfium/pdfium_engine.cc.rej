@@ -12,18 +12,6 @@ diff a/pdf/pdfium/pdfium_engine.cc b/pdf/pdfium/pdfium_engine.cc	(rejected hunks
                                  base::TimeTicks::Now() - engine_creation_time_);
    }
  #if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
-@@ -832,10 +876,11 @@ void PDFiumEngine::PostPaint() {
-                 [](const ProgressivePaint& entry) { return !entry.painted(); });
- }
- 
- bool PDFiumEngine::HandleDocumentLoad(std::unique_ptr<UrlLoader> loader,
-                                       const std::string& original_url) {
-+  LOG(INFO) << __func__ << ", PDF client start to consume.";
-   password_tries_remaining_ = kMaxPasswordTries;
-   process_when_pending_request_complete_ =
-       base::FeatureList::IsEnabled(features::kPdfIncrementalLoading);
- 
-   if (!doc_loader_set_for_testing_) {
 @@ -2496,10 +2575,14 @@ bool PDFiumEngine::SelectFindResult(bool forward) {
    return true;
  }
@@ -39,18 +27,6 @@ diff a/pdf/pdfium/pdfium_engine.cc b/pdf/pdfium/pdfium_engine.cc	(rejected hunks
    next_page_to_search_ = -1;
    last_page_to_search_ = -1;
    last_character_index_to_search_ = -1;
-@@ -2831,10 +2925,11 @@ base::Value::Dict PDFiumEngine::TraverseBookmarks(FPDF_BOOKMARK bookmark,
-         /*check_expected_size=*/true);
-     if (!uri.empty() && base::IsStringUTF8AllowingNoncharacters(uri)) {
-       dict.Set("uri", uri);
-     }
-   }
-+#endif  // BUILDFLAG(ARKWEB_PDF)
- 
-   base::Value::List children;
- 
-   // Don't trust PDFium to handle circular bookmarks.
-   constexpr unsigned int kMaxDepth = 128;
 @@ -4570,25 +4740,39 @@ void PDFiumEngine::MoveRangeSelectionExtent(const gfx::Point& extent) {
    if (!PageIndexInBounds(point_data.page_index) || point_data.char_index < 0) {
      return;

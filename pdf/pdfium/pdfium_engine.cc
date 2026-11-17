@@ -1324,6 +1324,7 @@ void PDFiumEngine::PostPaint() {
 
 bool PDFiumEngine::HandleDocumentLoad(std::unique_ptr<UrlLoader> loader,
                                       const std::string& original_url) {
+  LOG(INFO) << __func__ << ", PDF client start to consume.";
   password_tries_remaining_ = kMaxPasswordTries;
   is_password_protected_ = false;
   process_when_pending_request_complete_ =
@@ -3357,6 +3358,7 @@ base::DictValue PDFiumEngine::TraverseBookmarks(FPDF_BOOKMARK bookmark,
       dict.Set("uri", uri);
     }
   }
+#endif  // BUILDFLAG(ARKWEB_PDF)
 
   base::ListValue children;
 

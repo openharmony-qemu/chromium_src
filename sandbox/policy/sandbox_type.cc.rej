@@ -1,17 +1,4 @@
 diff a/sandbox/policy/sandbox_type.cc b/sandbox/policy/sandbox_type.cc	(rejected hunks)
-@@ -133,11 +133,11 @@ void SetCommandLineFlagsForSandboxType(base::CommandLine* command_line,
-     case Sandbox::kPdfConversion:
-     case Sandbox::kIconReader:
-     case Sandbox::kMediaFoundationCdm:
-     case Sandbox::kProxyResolver:
- #endif  // BUILDFLAG(IS_WIN)
--#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
-     case Sandbox::kShapeDetection:
- #if BUILDFLAG(USE_LINUX_VIDEO_ACCELERATION)
-     case Sandbox::kHardwareVideoDecoding:
-     case Sandbox::kHardwareVideoEncoding:
- #endif
 @@ -149,16 +149,16 @@ void SetCommandLineFlagsForSandboxType(base::CommandLine* command_line,
  #endif  // BUILDFLAG(IS_CHROMEOS)
  #if BUILDFLAG(IS_MAC)

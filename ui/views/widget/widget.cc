@@ -14,6 +14,7 @@
 #include "base/containers/adapters.h"
 #include "base/functional/bind.h"
 #include "base/i18n/rtl.h"
+#include "base/logging.h"
 #include "base/notreached.h"
 #include "base/observer_list.h"
 #include "base/strings/utf_string_conversions.h"
@@ -1049,14 +1050,20 @@ void Widget::Show() {
     } else {
       native_widget_->Show(saved_show_state_, gfx::Rect());
     }
-    CHECK(weak_this);
+    if (!weak_this) {
+      LOG(ERROR) << "Widget destroyed during Show() with a non-client view.";
+      return;
+    }
     // |saved_show_state_| only applies the first time the window is shown.
     // If we don't reset the value the window may be shown maximized every time
     // it is subsequently shown after being hidden.
     saved_show_state_ = preferred_show_state;
   } else {
     native_widget_->Show(preferred_show_state, gfx::Rect());
-    CHECK(weak_this);
+    if (!weak_this) {
+      LOG(ERROR) << "Widget destroyed during Show() without a non-client view.";
+      return;
+    }
   }
 
   HandleShowRequested();
@@ -1089,11 +1096,17 @@ void Widget::ShowInactive() {
   if (saved_show_state_ == ui::mojom::WindowShowState::kMaximized &&
       !initial_restored_bounds_.IsEmpty()) {
     SetBounds(initial_restored_bounds_);
-    CHECK(weak_this);
+    if (!weak_this) {
+      LOG(ERROR) << "Widget destroyed during ShowInactive() SetBounds().";
+      return;
+    }
     saved_show_state_ = ui::mojom::WindowShowState::kNormal;
   }
   native_widget_->Show(ui::mojom::WindowShowState::kInactive, gfx::Rect());
-  CHECK(weak_this);
+  if (!weak_this) {
+    LOG(ERROR) << "Widget destroyed during ShowInactive() native Show().";
+    return;
+  }
 
   HandleShowRequested();
 }

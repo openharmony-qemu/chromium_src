@@ -719,6 +719,12 @@ class NET_EXPORT URLRequest : public base::SupportsUserData {
   // request.
   void CancelWithSSLError(int error, const SSLInfo& ssl_info);
 
+#if BUILDFLAG(ENABLE_ARKWEB_EXT) && BUILDFLAG(IS_ARKWEB)
+  // Reports SSL cancel-with-error NOTREACHED hit to OperationStatistics when
+  // --enable-nweb-ex is enabled. Extracted to url_request_for_include.cc.
+  void ReportSslCancelWithErrorNotReached(int error, const SSLInfo& ssl_info);
+#endif
+
   // Read initiates an asynchronous read from the response, and must only be
   // called after the OnResponseStarted callback is received with a net::OK. If
   // data is available, length and the data will be returned immediately. If the

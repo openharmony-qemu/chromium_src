@@ -796,6 +796,10 @@ int URLRequest::CancelWithError(int error) {
 void URLRequest::CancelWithSSLError(int error, const SSLInfo& ssl_info) {
   // This should only be called on a started request.
   if (!is_pending_ || !job_.get() || job_->has_response_started()) {
+#if BUILDFLAG(ENABLE_ARKWEB_EXT) && BUILDFLAG(IS_ARKWEB)
+    ReportSslCancelWithErrorNotReached(error, ssl_info);
+#endif
+
     NOTREACHED();
   }
   DoCancel(error, ssl_info);

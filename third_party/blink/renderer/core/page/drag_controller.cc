@@ -1231,7 +1231,12 @@ gfx::RectF DragController::ClippedSelection(const LocalFrame& frame) {
 // static
 std::unique_ptr<DragImage> DragController::DragImageForSelection(
     LocalFrame& frame,
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    float opacity,
+    const gfx::RectF& visibleRect) {
+#else
     float opacity) {
+#endif
   if (!frame.Selection()
            .ComputeVisibleSelectionInDomTreeDeprecated()
            .IsRange()) {

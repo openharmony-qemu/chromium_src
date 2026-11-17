@@ -30,7 +30,7 @@ scoped_refptr<BlobEntry> BlobStorageRegistry::CreateEntry(
     const std::string& content_disposition) {
   auto entry = base::MakeRefCounted<BlobEntry>(content_type, content_disposition);
   auto [_, inserted] = blob_map_.insert(std::make_pair(uuid, entry));
-  CHECK(inserted);
+  DCHECK(inserted);
   return entry;
 }
 

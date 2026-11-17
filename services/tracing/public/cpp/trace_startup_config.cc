@@ -382,7 +382,7 @@ bool TraceStartupConfig::EnableFromConfigHandle(
 
 bool TraceStartupConfig::EnableFromJsonConfigFile(
     const base::CommandLine& command_line) {
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
   base::FilePath trace_config_file(kAndroidTraceConfigFile);
 #else
   if (!command_line.HasSwitch(switches::kTraceConfigFile)) {

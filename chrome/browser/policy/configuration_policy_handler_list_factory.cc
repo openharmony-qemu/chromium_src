@@ -2498,7 +2498,9 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
     prefs::kCAPlatformIntegrationEnabled,
     base::Value::Type::BOOLEAN },
 #endif
+#endif
 
+#if !BUILDFLAG(ARKWEB_ASAN) && !BUILDFLAG(ARKWEB_TEST)
 // The per-user policy is available on ChromeOS (declared `future_on:
 // chrome_os`), but the per-browser policy is not (it is `chrome.*`, i.e.
 // win/mac/linux only). As a result the per-browser `key::` constant is only
@@ -2512,6 +2514,7 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
     client_certificates::prefs::kProvisionManagedClientCertificateForBrowserPrefs,
     base::Value::Type::INTEGER },
 #endif  // !BUILDFLAG(IS_CHROMEOS)
+#endif // !BUILDFLAG(ARKWEB_ASAN) && !BUILDFLAG(ARKWEB_TEST)
 
 #if BUILDFLAG(IS_CHROMEOS)
   { key::kDeviceAuthenticationFlowAutoReloadInterval,

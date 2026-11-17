@@ -449,7 +449,9 @@ void PartitionAddressSpace::UninitForTesting() {
 #endif  // PA_BUILDFLAG(ENABLE_POINTER_COMPRESSION)
 
 #if PA_CONFIG(MOVE_METADATA_OUT_OF_GIGACAGE)
+#if !PA_BUILDFLAG(IS_OHOS)
   FreePages(setup_.metadata_region_start_, MetadataRegionSize());
+#endif  // !PA_BUILDFLAG(IS_OHOS)
   setup_.metadata_region_start_ = kUninitializedPoolBaseAddress;
 #if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
   metadata_region_size_ = 0;

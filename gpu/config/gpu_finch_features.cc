@@ -343,7 +343,7 @@ BASE_FEATURE(kWebGPUUseSpirvReconvergenceMode,
 BASE_FEATURE(kWebGPUUseDedicatedTransferBuffer,
              base::FEATURE_DISABLED_BY_DEFAULT);
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) && !BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
 
 // Blocklists meant for DrDc.
 // crbug.com/1294648, crbug.com/1397578: the screen flickers.

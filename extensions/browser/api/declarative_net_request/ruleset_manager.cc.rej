@@ -1,20 +1,4 @@
 diff a/extensions/browser/api/declarative_net_request/ruleset_manager.cc b/extensions/browser/api/declarative_net_request/ruleset_manager.cc	(rejected hunks)
-@@ -49,10 +49,15 @@ void NotifyRequestWithheld(const ExtensionId& extension_id,
-   DCHECK(ExtensionsAPIClient::Get());
-   ExtensionsAPIClient::Get()->NotifyWebRequestWithheld(
-       request.render_process_id, request.frame_routing_id, extension_id);
- }
- 
-+bool IsRedirectToFileUrl(const std::optional<RequestAction>& action) {
-+  return action && action->IsRedirectOrUpgrade() && action->redirect_url &&
-+         action->redirect_url->SchemeIsFile();
-+}
-+
- // Helper to log the time taken in RulesetManager::EvaluateRequestInternal.
- class ScopedEvaluateRequestTimer {
-  public:
-   ScopedEvaluateRequestTimer() = default;
-   ~ScopedEvaluateRequestTimer() {
 @@ -515,20 +529,31 @@ bool RulesetManager::ShouldEvaluateRequest(
  
    // Prevent extensions from modifying any resources on the chrome-extension

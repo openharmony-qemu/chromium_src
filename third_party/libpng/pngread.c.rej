@@ -58,32 +58,3 @@ diff a/third_party/libpng/pngread.c b/third_party/libpng/pngread.c	(rejected hun
  png_image_read_composite(png_voidp argument)
  {
     png_image_read_control *display = png_voidcast(png_image_read_control*,
-@@ -4085,10 +4140,28 @@ png_image_read_direct(png_voidp argument)
-       png_free(png_ptr, row);
- 
-       return result;
-    }
- 
-+   else if (do_local_scale != 0)
-+   {
-+      /* For interlaced 16-to-8 conversion, use an intermediate row buffer
-+       * to avoid buffer overflows in png_combine_row. The local_row is sized
-+       * for the transformed (8-bit) output, preventing the overflow that would
-+       * occur if png_combine_row wrote 16-bit data directly to the user buffer.
-+       */
-+      int result;
-+      png_voidp row = png_malloc(png_ptr, png_get_rowbytes(png_ptr, info_ptr));
-+
-+      display->local_row = row;
-+      result = png_safe_execute(image, png_image_read_direct_scaled, display);
-+      display->local_row = NULL;
-+      png_free(png_ptr, row);
-+
-+      return result;
-+   }
-+
-    else
-    {
-       png_alloc_size_t row_bytes = (png_alloc_size_t)display->row_bytes;
- 
-       while (--passes >= 0)

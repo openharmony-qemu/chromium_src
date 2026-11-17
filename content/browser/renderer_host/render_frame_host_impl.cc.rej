@@ -95,27 +95,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
  
    if (old_render_frame_state == RenderFrameState::kDeleted) {
      // Dispatch update notification when a Page is recreated after a crash. Only
-@@ -6175,14 +6268,20 @@ void RenderFrameHostImpl::DidCommitPageActivation(
-       DCHECK_EQ(pair.first->nav_entry_id(), 0);
-     }
-   });
- #endif
- 
-+  base::WeakPtr<RenderFrameHostImpl> weak_ptr = GetWeakPtr();
-   DidCommitNavigationInternal(
-       std::move(owned_request), std::move(params),
-       /*same_document_params=*/nullptr,
-       /*did_commit_ipc_received_time=*/base::TimeTicks());
-+  if (!weak_ptr) {
-+    // This RFH may be deleted after DidCommitNavigationInternal due to a nested
-+    // message loop. All callers should handle this.
-+    return;
-+  }
- 
-   // NOTE: Navigation metrics assume that not much work is done between
-   // DidCommitNavigationInternal() and the end of this function. Avoid adding
-   // code below unless absolutely needed specifically for page activation.
- 
 @@ -8920,11 +9038,15 @@ void RenderFrameHostImpl::EnterFullscreen(
    }
  
@@ -132,25 +111,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
      // transient user activation and the delegated token are both inactive.
      CHECK(owner_);  // See `owner_` invariants about `IsActive()`.
      // Consume any transient user activation and delegated fullscreen token.
-@@ -9013,12 +9135,18 @@ void RenderFrameHostImpl::EnterFullscreen(
- 
- // TODO(alexmos): When the allowFullscreen flag is known in the browser
- // process, use it to double-check that fullscreen can be entered here.
- void RenderFrameHostImpl::ExitFullscreen() {
-   base::RecordAction(base::UserMetricsAction("ExitFullscreen_API"));
-+
-+  base::WeakPtr<RenderFrameHostImpl> weak_ptr = GetWeakPtr();
-   delegate_->ExitFullscreenMode(/*will_cause_resize=*/true);
- 
-+  if (!weak_ptr) {
-+    return;
-+  }
-+
-   // The previous call might change the fullscreen state. We need to make sure
-   // the renderer is aware of that, which is done via the resize message.
-   // Typically, this will be sent as part of the call on the |delegate_| above
-   // when resizing the native windows, but sometimes fullscreen can be entered
-   // without causing a resize, so we need to ensure that the resize message is
 @@ -9641,28 +9775,29 @@ void RenderFrameHostImpl::OpenURL(blink::mojom::OpenURLParamsPtr params) {
      // whether the renderer says we should replace the current entry, i.e.
      // make sure there are no situations where we should actually replace the
@@ -189,27 +149,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
          "GET",
          /*post_body=*/nullptr, params->extra_headers,
          /*blob_url_loader_factory=*/nullptr,
-@@ -9852,10 +9987,20 @@ void RenderFrameHostImpl::CreateNewWindow(
-     frame_host_associated_receiver_.ReportBadMessage(
-         "Only top-most frames can open picture-in-picture windows.");
-     return;
-   }
- 
-+  // Sandboxed frames should only be allowed to create a popup when they have
-+  // the "allow-popups" attribute. This should have already been checked by the
-+  // renderer process (see blink::CreateNewWindow()), and this browser-side
-+  // check defends against compromised renderers.
-+  if (IsSandboxed(network::mojom::WebSandboxFlags::kPopups)) {
-+    bad_message::ReceivedBadMessage(
-+        GetProcess(), bad_message::RFH_CREATE_NEW_WINDOW_FROM_SANDBOXED_FRAME);
-+    return;
-+  }
-+
-   // Fenced frames that have revoked network access can't open popups.
-   if (base::FeatureList::IsEnabled(
-           blink::features::kFencedFramesLocalUnpartitionedDataAccess)) {
-     const std::optional<FencedFrameProperties>&
-         initiator_fenced_frame_properties =
 @@ -9980,12 +10125,12 @@ void RenderFrameHostImpl::CreateNewWindow(
    bool is_new_browsing_instance =
        params->opener_suppressed || no_javascript_access;

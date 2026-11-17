@@ -308,12 +308,20 @@ LaunchContext::BackgroundLaunchResult LaunchContext::LaunchInBackground(
 
   VLOG(1) << "Launching native messaging host with command line: "
           << RedactedCommandLineForLogging(command_line);
+#endif // !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (auto state = LaunchConnectNative(native_host_name, origin)) {
+    return BackgroundLaunchResult(*std::move(state));
+  }
+  return BackgroundLaunchResult(NativeProcessLauncher::RESULT_FAILED_TO_START);
+#else
   if (auto state = LaunchNativeProcess(
           command_line, native_hosts_executables_launch_directly)) {
     return BackgroundLaunchResult(*std::move(state));
   }
   return BackgroundLaunchResult(NativeProcessLauncher::RESULT_FAILED_TO_START);
+#endif
 }
 
 // static

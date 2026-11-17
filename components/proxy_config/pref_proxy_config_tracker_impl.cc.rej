@@ -12,15 +12,3 @@ diff a/components/proxy_config/pref_proxy_config_tracker_impl.cc b/components/pr
  }
  
  void PrefProxyConfigTrackerImpl::DetachFromPrefService() {
-@@ -647,10 +651,11 @@ void PrefProxyConfigTrackerImpl::OnProxyConfigChanged(
-       FROM_HERE, base::BindOnce(&ProxyConfigServiceImpl::UpdateProxyConfig,
-                                 base::Unretained(proxy_config_service_impl_),
-                                 config_state, config));
- }
- 
-+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) || defined(COMPONENT_BUILD)
- bool PrefProxyConfigTrackerImpl::PrefConfigToNetConfig(
-     const ProxyConfigDictionary& proxy_dict,
-     net::ProxyConfigWithAnnotation* config) {
-   ProxyPrefs::ProxyMode mode;
-   if (!proxy_dict.GetMode(&mode)) {

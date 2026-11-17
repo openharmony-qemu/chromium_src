@@ -125,6 +125,7 @@ bool FrameViewAutoSizeInfo::AutoSizeIfNeeded(bool should_reset_for_content) {
   int height = document_layout_box->ScrollHeight().ToInt();
   gfx::Size new_size(width, height);
 
+#if !BUILDFLAG(ARKWEB_NWEB_EX)
   const bool uses_overlay_scrollbars =
       RuntimeEnabledFeatures::AutoSizeUsesScrollWidthForOverflowEnabled() &&
       layout_viewport->GetLayoutBox()->UsesOverlayScrollbars();

@@ -404,6 +404,9 @@ void ResourceBundle::LoadAdditionalLocaleDataWithPakFileRegion(
 // static
 bool ResourceBundle::LocaleDataPakExists(const base::i18n::LanguageTag& locale,
                                          Gender gender) {
+#if BUILDFLAG(ARKWEB_HAP_DECOMPRESSED)
+  return LocaleDataPakExistsExt(locale.tag_string());
+#else
   // TODO: Support gender translations on non-Android platforms.
   const auto path = GetLocaleFilePath(locale.tag_string());
   if (path.empty()) {

@@ -730,8 +730,9 @@ void InitializeUserDataDir(base::CommandLine* command_line) {
 
     // The browser process (which is identified by an empty |process_type|) will
     // handle the error later; other processes that need the dir crash here.
-    CHECK(process_type.empty()) << "Unable to get the user data directory "
-                                << "for process type: " << process_type;
+    // TODO: IS_OHOS
+    // CHECK(process_type.empty()) << "Unable to get the user data directory "
+    //                            << "for process type: " << process_type;
   }
 
   // Append the fallback user data directory to the commandline. Otherwise,

@@ -139,20 +139,6 @@ diff a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn	(rejected hunks)
      if (include_js2gtest_tests && is_chromeos) {
        data += js2gtest_js_libraries
      }
-@@ -10432,10 +10475,13 @@ test("unit_tests") {
-     deps += [ "//components/enterprise:test_support" ]
- 
-     if (is_win) {
-       deps += [ "//chrome/browser/win:registry_watcher" ]
-     }
-+    if (is_mac) {
-+      deps += [ "//components/remote_cocoa/browser" ]
-+    }
-   }
- 
-   if (toolkit_views) {
-     deps += [
-       "//chrome/browser/enterprise/watermark:watermark_view_lib",
 @@ -10931,11 +10977,13 @@ if (!is_android) {
        "user_education/mock_browser_user_education_interface.cc",
        "user_education/mock_browser_user_education_interface.h",

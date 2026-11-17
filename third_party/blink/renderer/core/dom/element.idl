@@ -201,6 +201,9 @@ dictionary ParseHTMLUnsafeOptions {
 
     [RuntimeEnabled=SequentialFocusPrimitives] Focusable? nextFocusable();
     [RuntimeEnabled=SequentialFocusPrimitives] Focusable? previousFocusable();
+
+    // arkweb_ai
+    boolean hasArkWebShadowRoot();
 };
 
 Element includes ParentNode;

@@ -1247,6 +1247,12 @@ void PrintRenderFrameHelper::ScriptedPrint(bool user_initiated) {
   TRACE_EVENT("latency", "PrintRenderFrameHelper::ScriptedPrint");
 
   blink::WebLocalFrame* web_frame = render_frame()->GetWebFrame();
+#if BUILDFLAG(ARKWEB_PRINT)
+  if (IsExtensionPopupPrint(web_frame)) {
+    return;
+  }
+#endif // BUILDFLAG(ARKWEB_PRINT)
+
   if (!IsScriptInitiatedPrintAllowed(web_frame, user_initiated))
     return;
 
@@ -1256,6 +1262,10 @@ void PrintRenderFrameHelper::ScriptedPrint(bool user_initiated) {
   // Detached documents can't be printed.
   if (!web_frame->GetDocument().GetFrame())
     return;
+
+  if (PrintQuitLoop(web_frame)) {
+    return;
+  }
 
   if (print_in_progress_) {
     return;

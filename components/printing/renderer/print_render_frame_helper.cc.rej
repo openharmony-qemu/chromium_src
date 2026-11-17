@@ -1,35 +1,4 @@
 diff a/components/printing/renderer/print_render_frame_helper.cc b/components/printing/renderer/print_render_frame_helper.cc	(rejected hunks)
-@@ -1219,20 +1237,30 @@ void PrintRenderFrameHelper::DidFinishLoadForPrinting() {
-   DidFinishLoad();
- }
- 
- void PrintRenderFrameHelper::ScriptedPrint(bool user_initiated) {
-   blink::WebLocalFrame* web_frame = render_frame()->GetWebFrame();
-+#if BUILDFLAG(ARKWEB_PRINT)
-+  if (IsExtensionPopupPrint(web_frame)) {
-+    return;
-+  }
-+#endif // BUILDFLAG(ARKWEB_PRINT)
-+
-   if (!IsScriptInitiatedPrintAllowed(web_frame, user_initiated))
-     return;
- 
-   if (delegate_->OverridePrint(web_frame))
-     return;
- 
-   // Detached documents can't be printed.
-   if (!web_frame->GetDocument().GetFrame())
-     return;
- 
-+  if (PrintQuitLoop(web_frame)) {
-+    return;
-+  }
-+
-   if (print_in_progress_) {
-     return;
-   }
- 
-   if (g_is_preview_enabled) {
 @@ -1286,23 +1314,29 @@ void PrintRenderFrameHelper::OnDestruct() {
  void PrintRenderFrameHelper::BindPrintRenderFrameReceiver(
      mojo::PendingAssociatedReceiver<mojom::PrintRenderFrame> receiver) {

@@ -101,8 +101,20 @@ bool DevToolsDownloadManagerDelegate::DetermineDownloadTarget(
   CHECK_CURRENTLY_ON(content::BrowserThread::UI, base::NotFatalUntil::M159);
 
   // Check if we should failback to delegate.
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+  if (original_download_delegate_ &&
+      download_behavior_ != DownloadBehavior::DENY) {
+    // When behavior is ALLOW_AND_NAME, mark the download item so that
+    // the ArkWeb NWebDownloadHandlerDelegate can use guid as the suggested
+    // file name instead of generating one from URL/content-disposition.
+    if (download_behavior_ == DownloadBehavior::ALLOW_AND_NAME) {
+      item->SetUserData(kArkWebAllowAndNameKey,
+                        std::make_unique<ArkWebAllowAndNameData>());
+    }
+#else
   if (original_download_delegate_ &&
       download_behavior_ == DownloadBehavior::DEFAULT) {
+#endif
     return original_download_delegate_->DetermineDownloadTarget(item, callback);
   }
 

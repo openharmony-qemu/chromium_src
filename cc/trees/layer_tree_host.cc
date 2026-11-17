@@ -138,7 +138,11 @@ std::unique_ptr<LayerTreeHost> LayerTreeHost::CreateSingleThreaded(
   scoped_refptr<base::SingleThreadTaskRunner> main_task_runner =
       params.main_task_runner;
   auto layer_tree_host = base::WrapUnique(
+#if BUILDFLAG(IS_ARKWEB)
+      new LayerTreeHostExt(std::move(params), CompositorMode::SINGLE_THREADED));
+#else
       new LayerTreeHost(std::move(params), CompositorMode::SINGLE_THREADED));
+#endif
   layer_tree_host->InitializeSingleThreaded(single_thread_delegate,
                                             std::move(main_task_runner));
   return layer_tree_host;

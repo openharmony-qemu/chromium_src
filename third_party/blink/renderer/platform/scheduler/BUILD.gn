@@ -334,6 +334,9 @@ blink_fuzzer_test("sequence_manager_fuzzer") {
     "//third_party/blink/renderer/platform",
     "//third_party/blink/renderer/platform:test_support",
     "//third_party/libprotobuf-mutator",
+    "//cef:libcef_static",
+    "//ohos_nweb:cef_nweb",
+    "//ohos_nweb:nweb_sources",
   ]
 
   # TODO(crbug.com/505034799): Migrate to FUZZ_TEST.

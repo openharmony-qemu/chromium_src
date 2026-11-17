@@ -86,32 +86,6 @@ diff a/content/test/BUILD.gn b/content/test/BUILD.gn	(rejected hunks)
      "../browser/renderer_host/back_forward_cache_impl_unittest.cc",
      "../browser/renderer_host/back_forward_cache_metrics_unittest.cc",
      "../browser/renderer_host/back_forward_cache_subframe_navigation_throttle_unittest.cc",
-@@ -3098,12 +3115,25 @@ test("content_unittests") {
-     "../renderer/worker/worker_thread_registry_unittest.cc",
-     "navigation_simulator_unittest.cc",
-     "test_aggregation_service_impl_unittest.cc",
-     "test_page_unittest.cc",
-     "test_render_frame_host_unittest.cc",
-+    "../../arkweb/chromium_ext/ohos_test/unittest/dfx/dfx_reporter_browser_impl_unittest.cc",
-   ]
- 
-+  if (arkweb_unittests) {
-+    sources += arkweb_content_browser_ai_ohos_unittest_sources
-+    sources += arkweb_content_browser_accessibility_resources
-+    sources += arkweb_content_browser_test_sources
-+    sources += [ "//arkweb/chromium_ext/media/audio/ohos/ohos_audio_focus_controller_unittest.cc" ]
-+    sources += [ "../../arkweb/chromium_ext/content/browser/renderer_host/arkweb_render_process_host_impl_utils_unittest.cc" ]    
-+  }
-+
-+  if (arkweb_test) {
-+    sources += arkweb_content_browser_unittests_sources
-+  }
-+
-   fuzztests = [
-     "BiddingAndAuctionSerializerTargetSizeEstimator.DoesNotCrashForAnyInput",
-     "ActionsParserFuzzTest.ParsesJSONCorrectly",
-     "FirstPartySetFuzzer.ParsesSetsCorrectly",
-   ]
 @@ -3613,10 +3643,11 @@ test("content_unittests") {
      }
      defines += [ "APPCACHE_USE_SIMPLE_CACHE" ]

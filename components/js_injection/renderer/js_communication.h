@@ -101,6 +101,9 @@ class JsCommunication
   // to prevent doing multiple injection in that case.
   bool inside_did_clear_window_object_ = false;
 
+#if BUILDFLAG(ARKWEB_JSPROXY)
+  std::vector<std::unique_ptr<DocumentStartJavaScript>> swap_scripts_;
+#endif
   std::vector<std::unique_ptr<JavaScriptExecutable>> scripts_;
   std::vector<cppgc::WeakPersistent<JsBinding>> js_bindings_;
 

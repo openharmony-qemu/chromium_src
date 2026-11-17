@@ -556,7 +556,19 @@ class Profile : public content::BrowserContext {
 
   const std::optional<OTRProfileID> otr_profile_id_;
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  void ClearOffTheRecordProfile(Profile* otr_profile) {
+    if (off_the_record_ == otr_profile) {
+      off_the_record_ = nullptr;
+    }
+  }
+#endif
+
  private:
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  Profile* off_the_record_ = nullptr;
+#endif
+
   LifecycleState lifecycle_state_ = LifecycleState::kNotRegistered;
 
   bool restored_last_session_ = false;

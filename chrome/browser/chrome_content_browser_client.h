@@ -316,6 +316,10 @@ class ChromeContentBrowserClient : public content::ContentBrowserClient {
       content::SiteInstance* site_instance,
       const GURL& current_effective_url,
       const GURL& destination_effective_url) override;
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  void UpdateAdBlockEnabledForSite(content::RenderFrameHost* rfh,
+                                   const GURL& gurl) override;
+#endif
   std::vector<url::Origin> GetOriginsRequiringDedicatedProcess() override;
   void WillComputeSiteForNavigation(content::BrowserContext* browser_context,
                                     const GURL& url) override;

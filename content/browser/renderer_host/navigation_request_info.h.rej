@@ -18,19 +18,3 @@ diff a/content/browser/renderer_host/navigation_request_info.h b/content/browser
  
    blink::mojom::CommonNavigationParamsPtr common_params;
    blink::mojom::BeginNavigationParamsPtr begin_params;
-@@ -166,10 +172,15 @@ struct CONTENT_EXPORT NavigationRequestInfo {
-   // advertising purposes.
-   bool is_ad_tagged;
- 
-   // If true, the navigation will not be upgraded to HTTPS.
-   bool force_no_https_upgrade;
-+
-+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
-+  const bool retry_with_fallback_proxy;
-+  const int original_error_code;
-+#endif
- };
- 
- }  // namespace content
- 
- #endif  // CONTENT_BROWSER_RENDERER_HOST_NAVIGATION_REQUEST_INFO_H_

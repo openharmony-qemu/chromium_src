@@ -30,17 +30,3 @@ diff a/components/js_injection/renderer/js_communication.h b/components/js_injec
    void WillReleaseScriptContext(v8::Local<v8::Context> context,
                                  int32_t world_id) override;
    void OnDestruct() override;
-@@ -68,10 +108,13 @@ class JsCommunication
- 
-   // In some cases DidClearWindowObject will be called twice in a row, we need
-   // to prevent doing multiple injection in that case.
-   bool inside_did_clear_window_object_ = false;
- 
-+#if BUILDFLAG(ARKWEB_JSPROXY)
-+  std::vector<std::unique_ptr<DocumentStartJavaScript>> swap_scripts_;
-+#endif
-   std::vector<std::unique_ptr<DocumentStartJavaScript>> scripts_;
-   std::vector<cppgc::WeakPersistent<JsBinding>> js_bindings_;
- 
-   // Associated with legacy IPC channel.
-   mojo::AssociatedReceiver<mojom::JsCommunication> receiver_{this};

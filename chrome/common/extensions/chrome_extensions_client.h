@@ -40,6 +40,11 @@ class ChromeExtensionsClient : public ExtensionsClient {
       const Extension* extension,
       const APIPermissionSet& api_permissions) const override;
   bool IsScriptableURL(const GURL& url, std::string* error) const override;
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  void SetWebstoreBaseURL(const GURL& url) override;
+  void SetNewWebstoreBaseURL(const GURL& url) override;
+  void SetWebstoreUpdateURL(const GURL& url) override;
+#endif
   bool IsCapturableURL(const GURL& url, std::string* error) const override;
   const GURL& GetWebstoreBaseURL() const override;
   const GURL& GetNewWebstoreBaseURL() const override;

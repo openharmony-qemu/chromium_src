@@ -126,6 +126,9 @@ class PasswordRequirementsService;
 class PasswordReuseManager;
 class PasswordStoreInterface;
 class WebAuthnCredentialsDelegate;
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+class PasswordManagerClientExt;
+#endif
 struct StoredCredential;
 struct PasswordForm;
 

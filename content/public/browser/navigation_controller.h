@@ -460,6 +460,11 @@ class NavigationController {
     // unconventional handling of HTTPS URLs.
     bool force_no_https_upgrade = false;
 
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+    // HTTPS upgrade policy for this navigation.
+    HttpsUpgradesPolicy https_upgrades_policy = HttpsUpgradesPolicy::NONE;
+#endif
+
     // A text fragment selector (that uses the syntax defined in
     // https://wicg.github.io/scroll-to-text-fragment/#syntax) to scroll the
     // matched text into the viewport without applying the standard highlight

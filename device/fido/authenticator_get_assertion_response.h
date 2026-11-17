@@ -98,6 +98,10 @@ class COMPONENT_EXPORT(DEVICE_FIDO) AuthenticatorGetAssertionResponse {
   // the Windows WebAuthn API.
   std::optional<FidoTransportProtocol> transport_used;
 
+#if BUILDFLAG(ARKWEB_FIDO)
+  std::optional<AuthenticatorGetAssertionResponseExtra> response_extra;
+#endif // BUILDFLAG(ARKWEB_FIDO)
+
   // Contains the CMTG public key and signature if requested and supported.
   std::optional<CmtgKeyResponse> cmtg_key;
 };

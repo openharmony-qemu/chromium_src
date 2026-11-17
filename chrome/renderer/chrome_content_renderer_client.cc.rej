@@ -96,34 +96,6 @@ diff a/chrome/renderer/chrome_content_renderer_client.cc b/chrome/renderer/chrom
  #endif
  
    blink::WebScriptController::RegisterExtension(
-@@ -703,16 +766,27 @@ void ChromeContentRendererClient::RenderFrameCreated(
- 
-   // Owned by |render_frame|.
-   new page_load_metrics::MetricsRenderFrameObserver(render_frame);
-   // There is no render thread, thus no UnverifiedRulesetDealer in
-   // ChromeRenderViewTests.
-+
-+#if !defined(COMPONENT_BUILD) // FIXME  
-   if (subresource_filter_ruleset_dealer_) {
-     auto* subresource_filter_agent =
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+        new subresource_filter::ArkWebSubresourceFilterAgentExt(
-+#else
-         new subresource_filter::SubresourceFilterAgent(
-+#endif
-             render_frame, subresource_filter_ruleset_dealer_.get());
-     subresource_filter_agent->Initialize();
-   }
-+#endif
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  AsArkWebChromeContentRendererClientExt()
-+      ->RenderFrameCreateSubresourceFilterAgent(render_frame, this);
-+#endif
- 
- #if !BUILDFLAG(IS_ANDROID)
-   if (process_state::IsInstantProcess() && render_frame->IsMainFrame()) {
-     new SearchBox(render_frame);
-   }
 @@ -1448,13 +1533,14 @@ void ChromeContentRendererClient::
    if (base::FeatureList::IsEnabled(
            autofill::features::kAutofillPolicyControlledFeatureManualText)) {

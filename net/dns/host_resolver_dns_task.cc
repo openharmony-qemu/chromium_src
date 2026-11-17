@@ -591,13 +591,31 @@ void HostResolverDnsTask::OnDnsTransactionComplete(
   bool fatal_error =
       IsFatalTransactionFailure(net_error, *transaction_info, response);
   std::optional<DnsResponse> fake_response;
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  DnsResponseResultExtractor::ResultsOrError results;
+  bool anycast_fallback_used = false;
+  if (utils && utils->MaybeUseAnycastIPFallback(
+      std::string(host_.GetHostname()),
+      net_error, fatal_error, transaction_info->type, results)) {
+    anycast_fallback_used = true;
+  }
+  if (!anycast_fallback_used && net_error != OK &&
+      !(net_error == ERR_NAME_NOT_RESOLVED && response &&
+        response->IsValid())) {
+#else
   if (net_error != OK && !(net_error == ERR_NAME_NOT_RESOLVED && response &&
                            response->IsValid())) {
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
     if (transaction_info->error_behavior ==
             TransactionErrorBehavior::kFallback ||
         fatal_error) {
       // Fail task (or maybe Job) completely on network failure.
-      OnFailure(net_error, /*allow_fallback=*/!fatal_error);
+      OnFailure(net_error, /*allow_fallback=*/!fatal_error
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+                ,
+                nullptr, transaction_info->type
+#endif
+      );
       return;
     } else {
       DCHECK((transaction_info->error_behavior ==

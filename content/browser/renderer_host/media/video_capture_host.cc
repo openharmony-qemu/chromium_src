@@ -263,12 +263,17 @@ void VideoCaptureHost::OnEnded(const VideoCaptureControllerID& controller_id) {
 
 void VideoCaptureHost::OnStarted(
     const VideoCaptureControllerID& controller_id) {
-  DVLOG(1) << __func__;
+  LOG(INFO) << __func__;
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M158);
   if (controllers_.find(controller_id) == controllers_.end()) {
     return;
   }
 
+#if BUILDFLAG(ARKWEB_WEBRTC)
+  if (implUtils) {
+    implUtils->OnCameraCaptureStarted(controller_id);
+  }
+#endif
   auto it = device_id_to_observer_map_.find(controller_id);
   if (it != device_id_to_observer_map_.end()) {
     it->second->OnStateChanged(media::mojom::VideoCaptureResult::NewState(

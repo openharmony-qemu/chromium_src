@@ -28,29 +28,6 @@ diff a/content/browser/renderer_host/media/video_capture_host.cc b/content/brows
  // static
  void VideoCaptureHost::Create(
      GlobalRenderFrameHostId render_frame_host_id,
-@@ -249,16 +266,21 @@ void VideoCaptureHost::OnEnded(const VideoCaptureControllerID& controller_id) {
-                                 weak_factory_.GetWeakPtr(), controller_id));
- }
- 
- void VideoCaptureHost::OnStarted(
-     const VideoCaptureControllerID& controller_id) {
--  DVLOG(1) << __func__;
-+  LOG(INFO) << __func__;
-   DCHECK_CURRENTLY_ON(BrowserThread::IO);
-   if (controllers_.find(controller_id) == controllers_.end()) {
-     return;
-   }
- 
-+#if BUILDFLAG(ARKWEB_WEBRTC)
-+  if (implUtils) {
-+    implUtils->OnCameraCaptureStarted(controller_id);
-+  }
-+#endif
-   auto it = device_id_to_observer_map_.find(controller_id);
-   if (it != device_id_to_observer_map_.end()) {
-     it->second->OnStateChanged(media::mojom::VideoCaptureResult::NewState(
-         media::mojom::VideoCaptureState::STARTED));
-     NotifyStreamAdded();
 @@ -271,11 +293,11 @@ void VideoCaptureHost::OnStartedUsingGpuDecode(
  void VideoCaptureHost::Start(
      const base::UnguessableToken& device_id,

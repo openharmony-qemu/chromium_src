@@ -234,12 +234,33 @@ bool StructTraits<
   out->is_fetch_later_api = data.is_fetch_later_api();
   out->is_favicon = data.is_favicon();
   out->original_destination = data.original_destination();
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+  out->is_sync_mode = data.is_sync_mode();
+#endif
   out->is_ad_tagged = data.is_ad_tagged();
   out->shared_dictionary_writer_enabled =
       data.shared_dictionary_writer_enabled();
   out->client_side_content_decoding_enabled =
       data.client_side_content_decoding_enabled();
   out->required_ip_address_space = data.required_ip_address_space();
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  out->allow_preload_record = data.allow_preload_record();
+  out->is_preflight = data.is_preflight();
+#endif  //  ARKWEB_PRP_PRELOAD
+#if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
+  out->is_download_request = data.is_download_request();
+  out->is_triggered_by_download = data.is_triggered_by_download();
+#endif  //  ARKWEB_EX_DOWNLOAD
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  out->usage_scenario_ = data.usage_scenario_();
+#endif
+#if BUILDFLAG(ARKWEB_COOKIE)
+  out->disable_web_security = data.disable_web_security_();
+#endif
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  out->retry_with_fallback_proxy = data.retry_with_fallback_proxy();
+  out->original_error_code = data.original_error_code();
+#endif
   out->allows_device_bound_sessions = data.allows_device_bound_sessions();
   return true;
 }

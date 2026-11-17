@@ -10928,6 +10928,25 @@ void NavigationHandle::SetBypassRedirectChecksForNextRedirect(
   }
 }
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+const std::string& NavigationRequest::GetExtraHeaders() const {
+  return extra_headers();
+}
+
+std::string NavigationRequest::GetCompleteHeaders() const {
+  if (!begin_params_) {
+    return std::string();
+  }
+  if (extra_headers_.empty()) {
+    return begin_params_->headers;
+  }
+  net::HttpRequestHeaders headers;
+  headers.AddHeadersFromString(begin_params_->headers);
+  headers.AddHeadersFromString(extra_headers_);
+  return headers.ToString();
+}
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
+
 ukm::SourceId NavigationRequest::GetNextPageUkmSourceId() {
   // If the navigation is restoring from back-forward cache, the UKM id
   // will get restored, too.

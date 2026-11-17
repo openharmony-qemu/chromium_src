@@ -241,7 +241,11 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
       {"appIcon", IDS_EXTENSIONS_APP_ICON},
       {"extensionIcon", IDS_EXTENSIONS_EXTENSION_ICON},
       {"extensionA11yAssociation", IDS_EXTENSIONS_EXTENSION_A11Y_ASSOCIATION},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"extensionsSectionHeader", IDS_EXTENSIONS_SECTION_HEADER_V2},
+#else
       {"extensionsSectionHeader", IDS_EXTENSIONS_SECTION_HEADER},
+#endif
       {"pinNewExtensions", IDS_EXTENSIONS_PIN_NEW_EXTENSIONS},
       {"itemIdHeading", IDS_EXTENSIONS_ITEM_ID_HEADING},
       {"extensionEnabled", IDS_EXTENSIONS_EXTENSION_ENABLED},
@@ -252,7 +256,12 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
       {"itemOn", IDS_EXTENSIONS_ITEM_ON},
       {"itemOptions", IDS_EXTENSIONS_ITEM_OPTIONS},
       {"itemPermissions", IDS_EXTENSIONS_ITEM_PERMISSIONS},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"itemPermissionsEmpty", IDS_EXTENSIONS_ITEM_PERMISSIONS_EMPTY_V2},
+      {"itemOptionalPermissions", IDS_EXTENSIONS_ITEM_OPTIONAL_PERMISSIONS},
+#else
       {"itemPermissionsEmpty", IDS_EXTENSIONS_ITEM_PERMISSIONS_EMPTY},
+#endif
       {"itemPermissionsAndSiteAccessEmpty",
        IDS_EXTENSIONS_ITEM_PERMISSIONS_AND_SITE_ACCESS_EMPTY},
       {"itemPinToToolbar", IDS_EXTENSIONS_ITEM_PIN_TO_TOOLBAR},
@@ -263,7 +272,11 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
        IDS_EXTENSIONS_ACCESS_REQUESTS_LEARN_MORE},
       {"itemSiteAccess", IDS_EXTENSIONS_ITEM_SITE_ACCESS},
       {"itemSiteAccessAddHost", IDS_EXTENSIONS_ITEM_SITE_ACCESS_ADD_HOST},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"itemSiteAccessEmpty", IDS_EXTENSIONS_ITEM_SITE_ACCESS_EMPTY_V2},
+#else
       {"itemSiteAccessEmpty", IDS_EXTENSIONS_ITEM_SITE_ACCESS_EMPTY},
+#endif
       {"itemSource", IDS_EXTENSIONS_ITEM_SOURCE},
       {"itemSourceInstalledByDefault",
        IDS_EXTENSIONS_ITEM_SOURCE_INSTALLED_BY_DEFAULT},

@@ -71,7 +71,20 @@ void ChromeFeatureListCreator::CreateFeatureList() {
   ConvertFlagsToSwitches();
   CreateMetricsServices();
   SetupInitialPrefs();
+#if BUILDFLAG(IS_ARKWEB_EXT)
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  DealGlobalConfig(local_state_.get());
+#endif
+#endif
   SetUpFieldTrials();
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          ::switches::kEnableNwebEx)) {
+    fallback_proxy::ArkwebGlobalListConfig::GetInstance()->Init(
+        local_state_.get());
+  }
+#endif
 }
 
 void ChromeFeatureListCreator::SetApplicationLocale(const std::string& locale) {

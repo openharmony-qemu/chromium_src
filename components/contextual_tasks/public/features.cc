@@ -543,8 +543,12 @@ const base::FeatureParam<bool> kContextualTasksTabAutoSuggestionChipEnabled(
 
 // The base URL for the AI page.
 const base::FeatureParam<std::string> kContextualTasksAiPageUrl{
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+    &kContextualTasks, "ai-page-url", "https://***"};
+#else
     &kContextualTasks, "contextual-tasks-ai-page-url",
     "https://www.google.com/search?udm=50&sourceid=chrome&ccb=1"};
+#endif
 
 const base::FeatureParam<std::string> kContextualTasksGeminiBaseUrl{
     &kContextualTasks, "contextual-tasks-gemini-base-url",

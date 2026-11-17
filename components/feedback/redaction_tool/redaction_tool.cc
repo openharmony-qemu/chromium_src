@@ -1259,7 +1259,11 @@ bool IsUrlExempt(std::string_view url,
   }
 
   // Exempt URLs of the format chrome-extension://<first-party-id>/*.js
-  if (!url.starts_with("chrome-extension://")) {
+  if (!url.starts_with("chrome-extension://")
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      && !url.starts_with("arkweb-extension://")
+#endif
+  ) {
     return false;
   }
 
@@ -1267,8 +1271,17 @@ bool IsUrlExempt(std::string_view url,
   if (!url.ends_with(".js")) {
     return false;
   }
-  const std::string_view url_sub =
+  std::string_view url_sub;
+  if (url.starts_with("chrome-extension://")) {
+    url_sub =
       url.substr(sizeof("chrome-extension://") - 1);
+  }
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  else if (url.starts_with("arkweb-extension://")) {
+    url_sub =
+      url.substr(sizeof("arkweb-extension://") - 1);
+  }
+#endif
   for (const auto& id : first_party_extension_ids) {
     if (url_sub.starts_with(id)) {
       return true;

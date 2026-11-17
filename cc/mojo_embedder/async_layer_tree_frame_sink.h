@@ -146,6 +146,13 @@ class CC_MOJO_EMBEDDER_EXPORT AsyncLayerTreeFrameSink
   void SetLocalSurfaceId(const viz::LocalSurfaceId& local_surface_id) override;
   void SubmitCompositorFrame(viz::CompositorFrame frame,
                              bool hit_test_data_changed) override;
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+  void OnSetBypassVsyncCondition(int32_t condition) override;
+#endif
+
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  void UpdateThrottleMode(bool is_enable) override;
+#endif
   void DidNotProduceFrame(const viz::BeginFrameAck& ack,
                           FrameSkippedReason reason) override;
   void ExportFrameTiming() override;
@@ -156,6 +163,16 @@ class CC_MOJO_EMBEDDER_EXPORT AsyncLayerTreeFrameSink
     return last_hit_test_data_;
   }
 
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  void InitSoftwareCompositorRender(SoftwareCompositorRegistryOhos* registry);
+#endif
+
+
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_MONITOR)
+  AsyncLayerTreeFrameSinkUtils* GetAsyncLayerTreeFrameSinkUtils() const {
+    return async_layer_tree_frame_sink_utils_;
+  }
+#endif
 
  private:
   friend class AsyncLayerTreeFrameSinkSimpleTest;

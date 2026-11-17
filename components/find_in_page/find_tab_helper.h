@@ -72,7 +72,12 @@ class FindTabHelper : public content::WebContentsUserData<FindTabHelper>,
                     bool case_sensitive,
                     bool find_match,
                     bool scroll_to_match = true,
-                    bool run_synchronously_for_testing = false);
+                    bool run_synchronously_for_testing = false
+#if BUILDFLAG(ARKWEB_FIND_IN_PAGE)
+                    ,
+                    bool new_session = false
+#endif
+  );
 
   // Stops the current Find operation.
   void StopFinding(SelectionAction selection_action);

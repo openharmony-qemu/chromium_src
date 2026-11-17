@@ -671,15 +671,25 @@ void InputRouterImpl::FilterAndSendWebInputEvent(
   // UseAfterFree bug as the RenderInputRouter might be destroyed synchronously
   // in case of Ctrl+W callback.
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  arkweb_input_router_impl_utils_->TracingAndSceneReport(input_event, latency_info);
+#else
   TRACE_EVENT1("input", "InputRouterImpl::FilterAndSendWebInputEvent", "type",
                WebInputEvent::GetName(input_event.GetType()));
 
+#endif
   output_stream_validator_.Validate(input_event);
   blink::mojom::InputEventResultState filtered_state =
       client_->FilterInputEvent(input_event, latency_info);
 
   if (WasHandled(filtered_state)) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+    LOG(INFO) << "event was filtered for " << InputEventResultStateToString(filtered_state);
+    TRACE_EVENT1("input", "InputEventFiltered", "filtered_state",
+                 InputEventResultStateToString(filtered_state));
+#else
     TRACE_EVENT_INSTANT("input", "InputEventFiltered");
+#endif
     std::move(dispatch_callback)
         .Run(input_event, DispatchToRendererResult::kNotDispatched);
     if (filtered_state != blink::mojom::InputEventResultState::kUnknown) {
@@ -689,6 +699,9 @@ void InputRouterImpl::FilterAndSendWebInputEvent(
     return;
   }
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  arkweb_input_router_impl_utils_->ProcessFilteredEvent(input_event);
+#endif
   std::move(dispatch_callback)
       .Run(input_event, DispatchToRendererResult::kDispatched);
 

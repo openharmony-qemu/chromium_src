@@ -82,40 +82,6 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
      ShowSuggestions(
          element, AutofillSuggestionTriggerSource::kTextFieldDidReceiveKeyDown,
          /*form_cache=*/{},
-@@ -1188,16 +1259,33 @@ void AutofillAgent::ApplyFieldAction(
-             break;
-         }
-         break;
-       case mojom::ActionPersistence::kFill:
-         switch (action_type) {
-+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
-+          case mojom::FieldActionType::kNotSmartReplaceSelection: {
-+            form_control.PasteText(WebString::FromUTF16(value),
-+                                   /*replace_all=*/false, false);
-+            break;
-+          }
-+          case mojom::FieldActionType::kManualReplaceSelection: {
-+            form_control.PasteText(WebString::FromUTF16(value),
-+                                   /*replace_all=*/false, false,
-+                                   /*suppress_paste_event=*/true);
-+            break;
-+          }
-+#endif
-           case mojom::FieldActionType::kReplaceSelection: {
-             form_control.PasteText(WebString::FromUTF16(value),
-                                    /*replace_all=*/false);
-             break;
-           }
-           case mojom::FieldActionType::kReplaceAll: {
-+#if BUILDFLAG(ARKWEB_AUTOFILL)
-+            if (AsAutofillAgentExt()->FillFieldWithValue(field_id, value))
-+              return;
-+#endif
-             DoFillFieldWithValue(value, form_control,
-                                  WebAutofillState::kAutofilled);
-             break;
-           }
-           case mojom::FieldActionType::kSelectAll:
 @@ -1436,11 +1553,15 @@ void AutofillAgent::ShowSuggestions(
  
    is_popup_possibly_visible_ = true;

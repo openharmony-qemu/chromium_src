@@ -20,12 +20,14 @@
 #include "media/base/picture_in_picture_events_info.h"
 #include "services/media_session/public/cpp/media_position.h"
 #include "services/media_session/public/mojom/media_session.mojom.h"
+#include "arkweb/build/features/features.h"
 #include "ui/gfx/geometry/size.h"
 
 namespace content {
 
 class MediaSessionImpl;
 class WebContentsImpl;
+class MediaSessionControllerExt;
 
 // Helper class for controlling a single player's MediaSession instance.  Sends
 // browser side MediaSession commands back to a player hosted in the renderer
@@ -129,7 +131,16 @@ class CONTENT_EXPORT MediaSessionController
   // Called when video frame availability changes for the given media player.
   void OnVideoFrameAvailabilityChanged(bool available);
 
+  virtual MediaSessionControllerExt* AsMediaSessionControllerExt() {
+    return nullptr;
+  }
+
+#if BUILDFLAG(ARKWEB_TEST)
+ public:
+#else
  private:
+#endif  // ARKWEB_TEST
+
   bool IsMediaSessionNeeded() const;
 
   // Determines whether a session is needed and adds or removes the player

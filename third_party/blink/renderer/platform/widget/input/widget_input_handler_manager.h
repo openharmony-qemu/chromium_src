@@ -218,6 +218,27 @@ class PLATFORM_EXPORT WidgetInputHandlerManager final
   void set_destruction_callback_for_testing(base::OnceClosure callback) {
     destruction_callback_for_testing_ = std::move(callback);
   }
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  void DidNativeEmbedEvent(blink::WebInputEvent::Type type,
+                           std::string embedId,
+                           int32_t id,
+                           float x,
+                           float y) override;
+  void TouchHitTest(const WebPointerEvent& event, size_t fingerId) override;
+  void DidNativeEmbedMouseEvent(blink::WebInputEvent::Type type,
+                                  blink::WebInputEvent::Modifiers modifiers,
+                                  std::string embedId,
+                                  bool isHitNativeArea,
+                                  float x,
+                                  float y) override;
+  void MouseHitTest(const WebMouseEvent& event, int32_t button) override;
+#endif
+#if BUILDFLAG(ARKWEB_GET_SCROLL_OFFSET)
+  void OnOverScrollOffsetChanged(float offset_x, float offset_y) override;
+#endif
+  WidgetInputHandlerManagerUtils* manager_utils() {
+    return manager_utils_.get();
+  }
 
   uint16_t suppressing_input_events_state() const {
     return suppressing_input_events_state_;

@@ -1,16 +1,4 @@
 diff a/media/base/ipc/media_param_traits.cc b/media/base/ipc/media_param_traits.cc	(rejected hunks)
-@@ -6,11 +6,10 @@
- 
- #include "base/strings/stringprintf.h"
- #include "ipc/param_traits_utils.h"
- #include "media/base/audio_parameters.h"
- #include "media/base/audio_point.h"
--#include "media/base/encryption_pattern.h"
- #include "media/base/encryption_scheme.h"
- #include "media/base/limits.h"
- #include "media/base/media_switches.h"
- #include "ui/gfx/ipc/geometry/gfx_param_traits.h"
- #include "ui/gfx/ipc/gfx_param_traits.h"
 @@ -27,30 +26,41 @@ void ParamTraits<AudioParameters>::Write(base::Pickle* m,
    WriteParam(m, p.channel_layout());
    WriteParam(m, p.sample_rate());
@@ -68,33 +56,3 @@ diff a/media/base/ipc/media_param_traits.cc b/media/base/ipc/media_param_traits.
  
    return r->IsValid();
  }
-@@ -108,29 +122,10 @@ bool ParamTraits<AudioParameters::HardwareCapabilities>::Read(
-   r->require_encapsulation = require_encapsulation;
-   r->require_audio_offload = require_audio_offload;
-   return true;
- }
- 
--void ParamTraits<media::EncryptionPattern>::Write(base::Pickle* m,
--                                                  const param_type& p) {
--  WriteParam(m, p.crypt_byte_block());
--  WriteParam(m, p.skip_byte_block());
--}
--
--bool ParamTraits<media::EncryptionPattern>::Read(const base::Pickle* m,
--                                                 base::PickleIterator* iter,
--                                                 param_type* r) {
--  uint32_t crypt_byte_block, skip_byte_block;
--  if (!ReadParam(m, iter, &crypt_byte_block) ||
--      !ReadParam(m, iter, &skip_byte_block)) {
--    return false;
--  }
--
--  *r = media::EncryptionPattern(crypt_byte_block, skip_byte_block);
--  return true;
--}
--
- }  // namespace IPC
- 
- // Generate param traits write methods.
- #include "ipc/param_traits_write_macros.h"
- namespace IPC {

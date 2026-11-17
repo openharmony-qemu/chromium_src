@@ -23,18 +23,6 @@ diff a/content/test/BUILD.gn b/content/test/BUILD.gn	(rejected hunks)
      "../browser/gpu/peak_gpu_memory_tracker_impl_browsertest.cc",
      "../browser/host_zoom_map_impl_browsertest.cc",
      "../browser/indexed_db/indexed_db_browsertest.cc",
-@@ -1791,10 +1803,11 @@ test("content_browsertests") {
-     "../browser/web_contents/web_contents_impl_browsertest.cc",
-     "../browser/web_contents/web_contents_observer_browsertest.cc",
-     "../browser/web_package/signed_exchange_request_handler_browsertest.cc",
-     "../browser/web_package/signed_exchange_subresource_prefetch_browsertest.cc",
-     "../browser/webid/delegation/jwt_signer_browsertest.cc",
-+    "../browser/webid/idp_signin_status_browsertest.cc",
-     "../browser/webid/test/mock_digital_identity_provider.cc",
-     "../browser/webid/test/mock_digital_identity_provider.h",
-     "../browser/webid/test/mock_identity_request_dialog_controller.cc",
-     "../browser/webid/test/mock_identity_request_dialog_controller.h",
-     "../browser/webid/test/mock_modal_dialog_view_delegate.cc",
 @@ -2548,11 +2565,11 @@ test("content_unittests") {
      "../browser/aggregation_service/public_key_parsing_utils_unittest.cc",
      "../browser/aggregation_service/report_scheduler_timer_unittest.cc",
@@ -74,15 +62,3 @@ diff a/content/test/BUILD.gn b/content/test/BUILD.gn	(rejected hunks)
      "../browser/renderer_host/back_forward_cache_impl_unittest.cc",
      "../browser/renderer_host/back_forward_cache_metrics_unittest.cc",
      "../browser/renderer_host/back_forward_cache_subframe_navigation_throttle_unittest.cc",
-@@ -3613,10 +3643,11 @@ test("content_unittests") {
-     }
-     defines += [ "APPCACHE_USE_SIMPLE_CACHE" ]
-   } else {
-     # Non-Android.
-     sources += [
-+      "../browser/devtools/devtools_refcount_unittest.cc",
-       "../browser/devtools/protocol/webauthn_handler_unittest.cc",
-       "../browser/host_zoom_map_impl_unittest.cc",
-       "../browser/picture_in_picture/document_picture_in_picture_navigation_throttle_unittest.cc",
-       "../browser/picture_in_picture/document_picture_in_picture_window_controller_impl_unittest.cc",
-       "../browser/speech/network_speech_recognition_engine_impl_unittest.cc",

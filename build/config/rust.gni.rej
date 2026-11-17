@@ -12,11 +12,3 @@ diff a/build/config/rust.gni b/build/config/rust.gni	(rejected hunks)
  chromium_toolchain_supports_platform = !is_wasm
  custom_toolchain_supports_platform = true
  
-@@ -402,6 +417,6 @@ if (toolchain_for_rust_host_build_tools) {
- 
- # When this is true, a prebuilt Rust stdlib will be used. This has implications
- # such as that the panic strategy (unwind, abort) must match how the stdlib is
- # compiled, which is typically as unwind.
- rust_prebuilt_stdlib =
--    !use_chromium_rust_toolchain || toolchain_for_rust_host_build_tools
-+    (!use_chromium_rust_toolchain && !is_ohos) || toolchain_for_rust_host_build_tools

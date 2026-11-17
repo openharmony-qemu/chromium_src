@@ -40,19 +40,6 @@ diff a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc	(
  #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
      BUILDFLAG(IS_MAC)
      webapps::kIsolatedAppScheme,
-@@ -406,11 +414,11 @@ void SetUpProfilingShutdownHandler() {
-   sigact.sa_handler = SIGTERMProfilingShutdown;
-   sigact.sa_flags = SA_RESETHAND;
-   sigemptyset(&sigact.sa_mask);
-   CHECK_EQ(sigaction(SIGTERM, &sigact, nullptr), 0);
- }
--#endif  // !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_ANDROID)
-+#endif  // !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_OHOS)
- 
- #endif  // BUILDFLAG(IS_POSIX)
- 
- // Returns true if the browser will exit before feature list initialization
- // happens in the browser process.
 @@ -523,11 +531,11 @@ std::optional<int> AcquireProcessSingleton(
  struct MainFunction {
    const char* name;

@@ -68,7 +68,7 @@ connectors_internals::mojom::KeyManagerPermanentFailure ConvertPermanentFailure(
 }
 
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) ||
-        // BUILDFLAG(IS_ANDROID)
+        // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
 
 }  // namespace
 

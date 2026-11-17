@@ -3254,15 +3254,25 @@ void RenderFrameHostImpl::WillLeaveBackForwardCacheInternal() {
 #if BUILDFLAG(IS_P2P_ENABLED)
   GetProcess()->ResumeSocketManagerForRenderFrameHost(GetGlobalId());
 #endif  // BUILDFLAG(IS_P2P_ENABLED)
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER) || BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+  if (delegate_) {
+    delegate_->OnRenderFrameHostLeaveBackForwardCache(GetGlobalId());
+  }
+#endif  // BUILDFLAG(ARKWEB_SAME_LAYER) || BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
 }
 
 void RenderFrameHostImpl::StartBackForwardCacheEvictionTimer() {
   CHECK(IsInBackForwardCache());
   base::TimeDelta evict_after =
+#if BUILDFLAG(ARKWEB_BFCACHE)
+      GetBackForwardCache().ArkWebGetTimeToLiveInBackForwardCache();
+#else
       GetBackForwardCache().GetTimeToLiveInBackForwardCache(
           LoadedWithCacheControlNoStoreHeader()
               ? BackForwardCacheImpl::kInCCNSContext
               : BackForwardCacheImpl::kNotInCCNSContext);
+#endif
 
   back_forward_cache_eviction_timer_.SetTaskRunner(
       GetBackForwardCache().GetTaskRunner());

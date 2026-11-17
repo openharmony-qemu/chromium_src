@@ -1082,14 +1082,25 @@ bool ExecutableExistsInPath(Environment* env,
 #if !BUILDFLAG(IS_APPLE)
 // This is implemented in file_util_apple.mm for Mac.
 bool GetTempDir(FilePath* path) {
+#if !BUILDFLAG(IS_ARKWEB)
   const char* tmp = getenv("TMPDIR");
   if (tmp && tmp[0]) {
     *path = FilePath(tmp);
     return true;
   }
+#endif  // BUILDFLAG(IS_ARKWEB)
 
-#if BUILDFLAG(IS_ANDROID)
-  return PathService::Get(DIR_CACHE, path);
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
+  if (PathService::Get(DIR_CACHE, path) && path != nullptr) {
+    *path = path->Append("Temp");
+    if (!base::PathExists(*path)) {
+      return base::CreateDirectory(*path);
+    }
+
+    return true;
+  } else {
+    return false;
+  }
 #else
   *path = FilePath("/tmp");
   return true;

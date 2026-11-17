@@ -28,32 +28,3 @@ diff a/net/socket/transport_client_socket_pool.cc b/net/socket/transport_client_
      RemoveGroup(group_id);
  
    return rv;
-@@ -1402,16 +1472,28 @@ void TransportClientSocketPool::OnConnectJobComplete(Group* group,
-   // The case where there's no request is handled above.
-   DCHECK(request);
- 
-   if (result != OK)
-     request->handle()->SetAdditionalErrorState(job);
-+
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  request->handle()->SetExtraConnectionAttempts(
-+      job->GetExtraConnectionAttempts());
-+#endif
-+
-   if (job->socket()) {
-     HandOutSocket(job->PassSocket(),
-                   StreamSocketHandle::SocketReuseType::kUnused,
-                   job->connect_timing(), request->handle(), base::TimeDelta(),
-                   group, request->net_log());
-   }
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  else {
-+    request->handle()->SetResolveInfo(job->GetResolveInfo());
-+  }
-+#endif
-+
-   request->net_log().EndEventWithNetErrorCode(NetLogEventType::SOCKET_POOL,
-                                               result);
-   InvokeUserCallbackLater(request->handle(), request->release_callback(),
-                           result, request->socket_tag());
-   if (!bound_request)

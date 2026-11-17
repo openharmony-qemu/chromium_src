@@ -160,12 +160,30 @@ bool AsyncLayerTreeFrameSink::BindToClient(LayerTreeFrameSinkClient* client) {
   compositor_frame_sink_ptr_->SetThreads(threads);
 #endif
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+  async_layer_tree_frame_sink_utils_->BindToClientArkWebPerSch(compositor_frame_sink_ptr_,
+      base::PlatformThread::CurrentRealId().truncate_to_int32_for_display_only(),
+      base::GetCurrentRealPid());
+#endif
+
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  async_layer_tree_frame_sink_utils_->BindToClientArkWebSoftCom(client, begin_frame_source_.get());
+#endif
+
   return true;
 }
 
 void AsyncLayerTreeFrameSink::DetachFromClient() {
   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
   client_->SetBeginFrameSource(nullptr);
+
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  // Teardown the software compositor before releasing begin_frame_source_ so that
+  // CompositorFrameSinkSupport destructs while the BeginFrameSource is still
+  // alive, preventing use-after-free in UpdateNeedsBeginFramesInternal().
+  async_layer_tree_frame_sink_utils_->DetachFromClientArkWebSoftCom();
+#endif
+
   begin_frame_source_.reset();
   synthetic_begin_frame_source_.reset();
   client_receiver_ = std::monostate{};
@@ -174,6 +192,7 @@ void AsyncLayerTreeFrameSink::DetachFromClient() {
   compositor_frame_sink_ptr_ = nullptr;
   compositor_frame_sink_.reset();
   compositor_frame_sink_associated_.reset();
+
   LayerTreeFrameSink::DetachFromClient();
   weak_factory_.InvalidateWeakPtrs();
 }

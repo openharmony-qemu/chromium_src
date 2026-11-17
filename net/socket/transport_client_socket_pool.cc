@@ -1462,12 +1462,24 @@ void TransportClientSocketPool::OnConnectJobComplete(Group* group,
 
   if (result != OK)
     request->handle()->SetAdditionalErrorState(job);
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  request->handle()->SetExtraConnectionAttempts(
+      job->GetExtraConnectionAttempts());
+#endif
+
   if (job->socket()) {
     HandOutSocket(
         job->PassSocket(), StreamSocketHandle::SocketReuseType::kUnused,
         job->connect_timing(), job->GetResolutionDetails(), request->handle(),
         base::TimeDelta(), group, request->net_log());
   }
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  else {
+    request->handle()->SetResolveInfo(job->GetResolveInfo());
+  }
+#endif
+
   request->net_log().EndEventWithNetErrorCode(NetLogEventType::SOCKET_POOL,
                                               result);
   InvokeUserCallbackLater(request->handle(), request->release_callback(),

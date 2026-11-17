@@ -5215,6 +5215,10 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
   const auto old_preferred_color_scheme = web_prefs->preferred_color_scheme;
   const auto old_preferred_root_scrollbar_color_scheme =
       web_prefs->preferred_root_scrollbar_color_scheme;
+#if BUILDFLAG(IS_ARKWEB)
+  prefs_changed |=
+      web_prefs->preferred_color_scheme != old_preferred_color_scheme;
+#else
   std::tie(web_prefs->preferred_color_scheme,
            web_prefs->preferred_root_scrollbar_color_scheme) =
       GetPreferredColorScheme(
@@ -5223,6 +5227,7 @@ bool ChromeContentBrowserClient::OverrideWebPreferencesAfterNavigation(
       web_prefs->preferred_color_scheme != old_preferred_color_scheme ||
       web_prefs->preferred_root_scrollbar_color_scheme !=
           old_preferred_root_scrollbar_color_scheme;
+#endif
 
 #if BUILDFLAG(IS_ANDROID)
   if (auto* theme_client =

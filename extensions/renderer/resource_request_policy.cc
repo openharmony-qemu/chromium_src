@@ -79,7 +79,11 @@ bool ResourceRequestPolicy::CanRequestResource(
     const url::Origin* initiator_origin) {
   // `target_url` is expected to have a chrome-extension scheme.
   // `upstream_url` could be empty, have a chrome-extension scheme, or other.
-  CHECK(target_url.SchemeIs(kExtensionScheme));
+  CHECK(target_url.SchemeIs(kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+        || target_url.SchemeIs(kArkwebExtensionScheme)
+#endif
+  );
 
   GURL frame_url = frame->GetDocument().Url();
   url::Origin frame_origin = frame->GetDocument().GetSecurityOrigin();
@@ -89,6 +93,9 @@ bool ResourceRequestPolicy::CanRequestResource(
   // - https://crbug.com/41284772
   // - similar scheme checks in ExtensionNavigationThrottle
   if (frame_origin.scheme() == content::kChromeUIScheme ||
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      frame_origin.scheme() == content::kArkWebUIScheme ||
+#endif
       frame_origin.scheme() == content::kChromeDevToolsScheme) {
     return true;
   }

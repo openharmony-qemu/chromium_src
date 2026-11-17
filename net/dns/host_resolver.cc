@@ -112,6 +112,13 @@ class FailingRequestImpl : public HostResolver::ResolveHostRequest,
     return std::nullopt;
   }
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ResolveInfo GetResolveInfo() const override {
+    return ResolveInfo(error_, kDnsResolvedUndefined);
+  }
+  bool SecureDnsFallbackResolved() const override { return false; }
+#endif
+
  private:
   const int error_;
 };

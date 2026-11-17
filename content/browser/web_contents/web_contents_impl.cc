@@ -4180,11 +4180,20 @@ const blink::web_pref::WebPreferences WebContentsImpl::ComputeWebPreferences(
   prefs.prefers_reduced_transparency = prefers_reduced_transparency_;
   prefs.inverted_colors = inverted_colors_;
 
+#if BUILDFLAG(ARKWEB_BUGFIX_CRASH)
+  if (GetRenderViewHost() && GetRenderViewHost()->GetProcess() &&
+      ChildProcessSecurityPolicyImpl::GetInstance()->HasWebUIBindings(
+          GetRenderViewHost()->GetProcess()->GetID().GetUnsafeValue())) {
+    prefs.loads_images_automatically = true;
+    prefs.javascript_enabled = true;
+  }
+#else
   if (ChildProcessSecurityPolicyImpl::GetInstance()->HasWebUIBindings(
           GetRenderViewHost()->GetProcess()->GetID())) {
     prefs.loads_images_automatically = true;
     prefs.javascript_enabled = true;
   }
+#endif
 
   prefs.viewport_enabled = command_line.HasSwitch(switches::kEnableViewport);
 
@@ -8577,6 +8586,11 @@ void WebContentsImpl::DidFinishNavigation(NavigationHandle* navigation_handle) {
     if (navigation_handle->IsInPrimaryMainFrame() &&
         !navigation_handle->IsSameDocument()) {
       was_ever_audible_ = false;
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+      if (AsWebContentsImplExt()->video_assistant_) {
+        AsWebContentsImplExt()->video_assistant_->DidFinishNavigation();
+      }
+#endif  // ARKWEB_VIDEO_ASSISTANT
     }
 
     if (navigation_handle->IsInPrimaryMainFrame()) {
@@ -8586,6 +8600,9 @@ void WebContentsImpl::DidFinishNavigation(NavigationHandle* navigation_handle) {
     if (!navigation_handle->IsSameDocument()) {
       last_screen_orientation_change_time_ = base::TimeTicks();
     }
+#if BUILDFLAG(ARKWEB_PDF)
+    AsWebContentsImplExt()->ProcessForPdfType(navigation_handle);
+#endif
   }
 
   // If we didn't end up on about:blank after setting this in DidStartNavigation

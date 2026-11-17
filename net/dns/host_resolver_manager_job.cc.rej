@@ -1,35 +1,4 @@
 diff a/net/dns/host_resolver_manager_job.cc b/net/dns/host_resolver_manager_job.cc	(rejected hunks)
-@@ -444,20 +454,30 @@ void HostResolverManager::Job::RunNextTask() {
-     start_time_ = tick_clock_->NowTicks();
-   }
-   tasks_.pop_front();
-   job_running_ = true;
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  finished_tasks_.push_back(next_task);
-+#endif
-+
-   switch (next_task) {
-     case TaskType::SYSTEM:
-       StartSystemTask();
-       break;
-     case TaskType::DNS:
-       StartDnsTask(false /* secure */);
-       break;
-     case TaskType::SECURE_DNS:
-       StartDnsTask(true /* secure */);
-       break;
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+    case TaskType::SECURE_DNS_FALLBACK:
-+      secure_dns_fallback_resolved_ = true;
-+      StartDnsTask(true /* secure */, true /* secure_fallback */);
-+      break;
-+#endif
-     case TaskType::MDNS:
-       StartMdnsTask();
-       break;
-     case TaskType::INSECURE_CACHE_LOOKUP:
-       InsecureCacheLookup();
 @@ -685,31 +747,50 @@ void HostResolverManager::Job::InsecureCacheLookup() {
    std::optional<HostCache::EntryStaleness> stale_info;
    std::optional<HostCache::Entry> resolved = resolver_->MaybeServeFromCache(

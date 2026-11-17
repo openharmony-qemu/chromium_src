@@ -74,7 +74,11 @@ GURL GetWebstoreLaunchURL() {
   extensions::ExtensionsClient* client = extensions::ExtensionsClient::Get();
   if (client)
     return client->GetWebstoreBaseURL();
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   return GURL(kChromeWebstoreBaseURL);
+#else
+  return GURL(GetDefaultWebstoreLaunchURL());
+#endif
 }
 
 GURL GetModernWebGuidanceURL() {
@@ -85,7 +89,11 @@ GURL GetNewWebstoreLaunchURL() {
   extensions::ExtensionsClient* client = extensions::ExtensionsClient::Get();
   if (client)
     return client->GetNewWebstoreBaseURL();
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   return GURL(kNewChromeWebstoreBaseURL);
+#else
+  return GURL(GetDefaultNewWebstoreLaunchURL());
+#endif
 }
 
 GURL AppendUtmSource(const GURL& url, std::string_view utm_source_value) {
@@ -93,10 +101,14 @@ GURL AppendUtmSource(const GURL& url, std::string_view utm_source_value) {
 }
 
 GURL GetWebstoreExtensionsCategoryURL() {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  return GetWebStoreHomePageUrl();
+#else
   GURL base_url = GetNewWebstoreLaunchURL();
   CHECK_EQ(base_url.path(), "/")
       << "GURL::Resolve() won't work with a URL with a path.";
   return base_url.Resolve("category/extensions");
+#endif
 }
 
 std::string GetWebstoreItemDetailURLPrefix() {

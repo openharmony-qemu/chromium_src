@@ -81,36 +81,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
  
  // static
  RenderFrameHost* RenderFrameHost::FromID(const GlobalRenderFrameHostId& id) {
-@@ -3032,19 +3076,29 @@ void RenderFrameHostImpl::WillLeaveBackForwardCacheInternal() {
-   DedicatedWorkerHostsForDocument::GetOrCreateForCurrentDocument(this)
-       ->OnRestoreFromBackForwardCache();
- #if BUILDFLAG(IS_P2P_ENABLED)
-   GetProcess()->ResumeSocketManagerForRenderFrameHost(GetGlobalId());
- #endif  // BUILDFLAG(IS_P2P_ENABLED)
-+
-+#if BUILDFLAG(ARKWEB_SAME_LAYER) || BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
-+  if (delegate_) {
-+    delegate_->OnRenderFrameHostLeaveBackForwardCache(GetGlobalId());
-+  }
-+#endif  // BUILDFLAG(ARKWEB_SAME_LAYER) || BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
- }
- 
- void RenderFrameHostImpl::StartBackForwardCacheEvictionTimer() {
-   DCHECK(IsInBackForwardCache());
-   base::TimeDelta evict_after =
-+#if BUILDFLAG(ARKWEB_BFCACHE)
-+      GetBackForwardCache().ArkWebGetTimeToLiveInBackForwardCache();
-+#else
-       GetBackForwardCache().GetTimeToLiveInBackForwardCache(
-           LoadedWithCacheControlNoStoreHeader()
-               ? BackForwardCacheImpl::kInCCNSContext
-               : BackForwardCacheImpl::kNotInCCNSContext);
-+#endif
- 
-   back_forward_cache_eviction_timer_.SetTaskRunner(
-       GetBackForwardCache().GetTaskRunner());
- 
-   back_forward_cache_eviction_timer_.Start(
 @@ -4533,10 +4612,13 @@ void RenderFrameHostImpl::RenderFrameCreated() {
    // destroyed (e.g., via a WebContentsObserver during WebContents shutdown).
    // This seems to have caused crashes in https://crbug.com/717650.

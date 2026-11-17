@@ -68,6 +68,14 @@ InstallPromptData::PromptType
     ExtensionInstallPrompt::g_last_prompt_type_for_tests =
         InstallPromptData::UNSET_PROMPT_TYPE;
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+// static
+ExtensionInstallPrompt::ShowDialogCallback
+ExtensionInstallPrompt::GetOhosShowDialogCallback() {
+  return base::BindRepeating(&ohos::ShowExtensionInstallDialogImpl);
+}
+#endif
+
 // static
 InstallPromptData::PromptType
 ExtensionInstallPrompt::GetReEnablePromptTypeForExtension(

@@ -39,29 +39,3 @@ diff a/components/autofill/core/common/autofill_prefs.cc b/components/autofill/c
  #elif BUILDFLAG(IS_CHROMEOS)
    if (!base::FeatureList::IsEnabled(
            features::kAutofillEnablePaymentsMandatoryReauthChromeOs)) {
-@@ -304,11 +305,11 @@ bool IsPaymentMethodsMandatoryReauthSetExplicitly(const PrefService* prefs) {
- #endif
- }
- 
- bool IsPaymentMethodsMandatoryReauthPromoShownCounterBelowMaxCap(
-     const PrefService* prefs) {
--#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
-   return prefs->GetInteger(
-              kAutofillPaymentMethodsMandatoryReauthPromoShownCounter) <
-          kMaxValueForMandatoryReauthPromoShownCounter;
- #elif BUILDFLAG(IS_CHROMEOS)
-   if (!base::FeatureList::IsEnabled(
-@@ -323,11 +324,11 @@ bool IsPaymentMethodsMandatoryReauthPromoShownCounterBelowMaxCap(
- #endif
- }
- 
- void IncrementPaymentMethodsMandatoryReauthPromoShownCounter(
-     PrefService* prefs) {
--#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
-   if (prefs->GetInteger(
-           kAutofillPaymentMethodsMandatoryReauthPromoShownCounter) >=
-       kMaxValueForMandatoryReauthPromoShownCounter) {
-     return;
-   }

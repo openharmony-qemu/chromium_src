@@ -490,10 +490,15 @@ void ScriptResource::ResponseReceived(const ResourceResponse& response) {
     cached_metadata_handler_ =
         MakeGarbageCollected<ScriptCachedMetadataHandlerWithHashing>(
             Encoding(), std::move(sender));
+#if BUILDFLAG(ARKWEB_CUSTOM_SCHEME_CODECACHE)
+  } else if (http_family || code_cache_with_response_time_supported) {
+    LOG(DEBUG) << "Create CachedMetadataSender";
+#else
   } else if (http_family && !response.ShouldUseSourceHashForJSCodeCache() &&
              (!response.WasFetchedViaServiceWorker() ||
               !RuntimeEnabledFeatures::
                   ServiceWorkerCodeCacheHashingEnabled())) {
+#endif
     std::unique_ptr<CachedMetadataSender> sender = CachedMetadataSender::Create(
         response, mojom::blink::CodeCacheType::kJavascript,
         GetResourceRequest().RequestorOrigin());

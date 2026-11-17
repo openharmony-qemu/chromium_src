@@ -504,6 +504,9 @@ class MultiBufferDataSourceTest : public testing::Test {
   void set_is_client_audio_element(bool value) {
     is_client_audio_element_ = value;
   }
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  uint16_t data_source_byte_rate() { return data_source_->byte_rate_; }
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
 
   media::DataSource::Preload GetPreload(MultiBufferDataSource* source) {
     return source->preload_;

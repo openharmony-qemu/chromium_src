@@ -362,6 +362,9 @@ void PaintTimingDetector::Trace(Visitor* visitor) const {
   visitor->Trace(text_paint_timing_detector_);
   visitor->Trace(image_paint_timing_detector_);
   visitor->Trace(paint_timing_);
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  visitor->Trace(paint_timing_detector_utils_);
+#endif
 }
 
 LocalDOMWindow* PaintTimingDetector::DomWindow() const {

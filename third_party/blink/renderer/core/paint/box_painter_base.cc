@@ -348,8 +348,13 @@ void BoxPainterBase::PaintNormalBoxShadow(
     // Draw only the shadow. If the color of the shadow is transparent we will
     // set an empty draw looper.
     DrawLooperBuilder draw_looper_builder;
+    
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+    draw_looper_builder.AddShadow(shadow.Offset(), shadow.BlurAsSigma(), inverted_shadow_color,
+#else
     draw_looper_builder.AddShadow(shadow.Offset(), shadow.BlurAsSigma(),
                                   *shadow_color,
+#endif
                                   DrawLooperBuilder::kShadowRespectsTransforms,
                                   DrawLooperBuilder::kShadowIgnoresAlpha);
     context.SetDrawLooper(draw_looper_builder.DetachDrawLooper());

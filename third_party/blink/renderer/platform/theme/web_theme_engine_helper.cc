@@ -64,7 +64,11 @@ WebThemeEngineHelper::AndroidScrollbarStyle() {
     return desktop_style;
   }
   DEFINE_STATIC_LOCAL(WebThemeEngine::ScrollbarStyle, style,
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+                      ({/*thumb_thickness=*/8,
+#else
                       ({/*thumb_thickness=*/4,
+#endif
                         /*scrollbar_margin=*/0}));
   return style;
 }

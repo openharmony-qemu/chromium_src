@@ -21,7 +21,11 @@ PaintTimingRecord::PaintTimingRecord(Node* node,
     : node_(node),
       node_layout_object_(node->GetLayoutObject()),
       root_visual_rect_(root_visual_rect),
+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT) || BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+      lcp_rect_info_(true
+#else
       lcp_rect_info_(PaintTimingVisualizer::IsTracingEnabled()
+#endif
                          ? std::make_optional<LCPRectInfo>(
                                frame_visual_rect,
                                gfx::ToRoundedRect(root_visual_rect))

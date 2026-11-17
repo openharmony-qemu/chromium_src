@@ -802,3 +802,8 @@ base::TimeDelta GestureDetector::GetDoubleTapTimeoutForTesting() const {
 }
 
 }  // namespace ui
+
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/ui/events/gesture_detection/gesture_detector_ext.cc"
+#include "arkweb/chromium_ext/ui/events/gesture_detection/gesture_detector_utils.cc"
+#endif

@@ -354,32 +354,48 @@ void RenderAccessibilityImpl::PerformAction(const ui::AXActionData& data) {
       AXActionTargetFactory::CreateFromNodeIdOrRole(
           document, plugin_action_target_adapter_, data.focus_node_id);
 
-#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
-  if (target->GetType() == ui::AXActionTarget::Type::kNull) {
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY)
+  // Only search child frames with a valid lookup key. For kSetSelection,
+  // target_node_id is structurally invalid (kInvalidAXNodeID); the action
+  // endpoint id (anchor/focus) is the actual lookup key instead. A child frame
+  // is only committed to when its document actually contains the key node,
+  // otherwise an unrelated child frame (e.g. an about:blank overlay iframe)
+  // would clobber the anchor/focus built from the valid main document.
+  int search_id = data.target_node_id;
+  if (search_id == ui::kInvalidAXNodeID) {
+    search_id =
+        data.anchor_node_id != -1 ? data.anchor_node_id : data.focus_node_id;
+  }
+  if (target->GetType() == ui::AXActionTarget::Type::kNull && search_id != -1) {
     blink::WebFrame* curFrame = render_frame_->GetWebFrame()->FirstChild();
-    blink::WebFrame* middleFrame = nullptr;
     int ilayers = 1;
     // Child document layers max value for limit count
     const int kLayersMax = 10;
     while (curFrame && ilayers < kLayersMax) {
-      middleFrame = curFrame;
-      if (middleFrame->ToWebLocalFrame()) {
-        document = middleFrame->ToWebLocalFrame()->GetDocument();
+      blink::WebLocalFrame* localFrame = curFrame->ToWebLocalFrame();
+      if (!localFrame) {
+        break;
+      }
+      WebDocument child_document = localFrame->GetDocument();
+      if (child_document.IsNull()) {
+        curFrame = localFrame->FirstChild();
+        ilayers = ilayers + 1;
+        continue;
+      }
+      // Probe the child frame with the key node before committing to it.
+      auto probe = AXActionTargetFactory::CreateFromNodeIdOrRole(
+          child_document, plugin_action_target_adapter_, search_id);
+      if (probe->GetType() != ui::AXActionTarget::Type::kNull) {
+        // Found in this child frame; rebuild all targets from it.
         target = AXActionTargetFactory::CreateFromNodeIdOrRole(
-            document, plugin_action_target_adapter_, data.target_node_id);
+            child_document, plugin_action_target_adapter_, data.target_node_id);
         anchor = AXActionTargetFactory::CreateFromNodeIdOrRole(
-            document, plugin_action_target_adapter_, data.anchor_node_id);
+            child_document, plugin_action_target_adapter_, data.anchor_node_id);
         focus = AXActionTargetFactory::CreateFromNodeIdOrRole(
-            document, plugin_action_target_adapter_, data.focus_node_id);
-      } else {
+            child_document, plugin_action_target_adapter_, data.focus_node_id);
         break;
       }
-
-      if (target->GetType() == ui::AXActionTarget::Type::kNull) {
-        curFrame = middleFrame->FirstChild();
-      } else {
-        break;
-      }
+      curFrame = localFrame->FirstChild();
       ilayers = ilayers + 1;
     }
   }

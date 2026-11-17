@@ -155,7 +155,7 @@ class CrashpadClient {
   );
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
-    DOXYGEN
+    DOXYGEN || BUILDFLAG(IS_OHOS)
   //! \brief Retrieve the socket and process ID for the handler.
   //!
   //! `StartHandler()` must have successfully been called before calling this
@@ -383,7 +383,7 @@ class CrashpadClient {
 #endif  // BUILDFLAG(IS_ANDROID) || DOXYGEN
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_CHROMEOS) || \
-    DOXYGEN
+    DOXYGEN || BUILDFLAG(IS_OHOS)
   //! \brief Installs a signal handler to launch a handler process in reponse to
   //!     a crash.
   //!

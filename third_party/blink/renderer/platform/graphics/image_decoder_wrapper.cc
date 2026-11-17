@@ -317,11 +317,15 @@ std::unique_ptr<ImageDecoder> ImageDecoderWrapper::CreateDecoderWithData(
               : ImageDecoder::kDefaultBitDepth;
 
   // The newly created decoder just grabbed the data.  No need to reset it.
-  return ImageDecoder::Create(
+  std::unique_ptr<ImageDecoder> decoder = ImageDecoder::Create(
       data_, all_data_received_, PixmapAlphaOption(pixmap_),
-      high_bit_depth_decoding_option, decoder_color_behavior_, aux_image_,
+      high_bit_depth_decoding_option, decoder_color_behavior_,
+#if !BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+      aux_image_,
+#endif
       Platform::GetMaxDecodedImageBytes(),
       gfx::SkISizeToSize(pixmap_.dimensions()));
+  return decoder;
 }
 
 }  // namespace blink

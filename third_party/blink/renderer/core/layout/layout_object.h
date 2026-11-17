@@ -99,7 +99,9 @@ struct PaintInfo;
 struct PaintInvalidatorContext;
 struct SVGLayoutInfo;
 struct SVGLayoutResult;
-
+#if BUILDFLAG(ARKWEB_MENU)
+class LayoutObjectUtils;
+#endif
 enum class PhysicalAxis : uint8_t;
 
 enum class BoxQuadType {
@@ -2754,13 +2756,18 @@ class CORE_EXPORT LayoutObject : public GarbageCollected<LayoutObject>,
     if (Parent())
       Parent()->RemoveChild(this);
   }
-
+#if BUILDFLAG(ARKWEB_MENU)
+  bool VisibleToHitTestRequest(const HitTestRequest& request) const;
+  void SetPositionMode(bool mode);
+  bool IsGetPostionForSelection() const;
+#else
   bool VisibleToHitTestRequest(const HitTestRequest& request) const {
     NOT_DESTROYED();
     return Style().Visibility() == EVisibility::kVisible &&
            (request.IgnorePointerEventsNone() ||
             Style().UsedPointerEvents() != EPointerEvents::kNone);
   }
+#endif  // BUILDFLAG(ARKWEB_MENU)
 
   bool VisibleToHitTesting() const {
     NOT_DESTROYED();

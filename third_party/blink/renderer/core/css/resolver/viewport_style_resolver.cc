@@ -90,6 +90,16 @@ ViewportDescription ViewportStyleResolver::ResolveViewportDescription(
     // the page layout size should remain fixed relative to page zoom in order
     // to reflow into it.
     case mojom::blink::ViewportStyle::kMobile: {
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+      if (document_ && base::CommandLine::ForCurrentProcess()->HasSwitch(
+ 	             switches::kEnableNwebEx)) {
+        float width = document_->GetCustomViewportWidth();
+        if (width > zero) {
+          description.min_width = Length::Fixed(width * DeviceScaleZoom());
+          return description;
+        }
+      }
+#endif
       description.min_width = ViewportLength::Fixed(980 * DeviceScaleZoom());
       return description;
     }

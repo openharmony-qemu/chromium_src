@@ -1068,7 +1068,7 @@ void WebMediaPlayerImpl::UnlockBackgroundPlayback() {
 void WebMediaPlayerImpl::Play() {
   DVLOG(1) << __func__;
   DCHECK(main_task_runner_->BelongsToCurrentThread());
-
+  webMediaPlayerImplUtils_->PlayCapabilitiesExt();
   // User initiated play unlocks background video playback.
   if (has_transient_user_activation_cb_.Run()) {
     allow_background_video_playback_ = true;
@@ -1077,7 +1077,11 @@ void WebMediaPlayerImpl::Play() {
   // TODO(sandersd): Do we want to reset the idle timer here?
   delegate_->SetIdle(delegate_id_, false);
   paused_ = false;
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  webMediaPlayerImplUtils_->PlayExt();
+#else
   pipeline_controller_->SetPlaybackRate(playback_rate_);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 
   if (observer_)
     observer_->OnPlaying();
@@ -2755,13 +2759,53 @@ void WebMediaPlayerImpl::OnVideoPipelineInfoChange(
   UpdateSecondaryProperties();
 }
 
+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
 void WebMediaPlayerImpl::OnPageHidden() {
+#else
+void WebMediaPlayerImpl::OnPageHidden(bool storing_in_bfcache) {
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
   DCHECK(main_task_runner_->BelongsToCurrentThread());
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+  LOG(INFO) << "OhMedia::WebMediaPlayerImpl::OnPageHidden()"
+            << " delegate_id_:" << delegate_id_;
+#endif // ARKWEB_MEDIA
+
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  was_playing_when_entering_bfcache_ = storing_in_bfcache && !paused_;
+#endif // ARKWEB_BFCACHE
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  if (AsWebMediaPlayerImplExt()) {
+    AsWebMediaPlayerImplExt()->SaveLastFrameTimeStamp();
+  }
+
+  if (client_) {
+    client_->OnPageVisibilityChanged();
+  }
+
+  if (paused_) {
+    has_page_hidden_when_paused_ = true;
+  }
+#endif // ARKWEB_VIDEO_ASSISTANT
+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
+  if (AsWebMediaPlayerImplExt() && paused_) {
+    AsWebMediaPlayerImplExt()->RecycleDmaBuffer();
+  }
+#endif  // ARKWEB_MEDIA_DMABUF
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  if (AsWebMediaPlayerImplExt()) {
+    AsWebMediaPlayerImplExt()->OnHiddenVideoReport(storing_in_bfcache);
+  }
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 
   // Backgrounding a video requires a user gesture to resume playback.
   if (IsPageHidden()) {
     allow_background_video_playback_ = false;
   }
+
+  webMediaPlayerImplUtils_->SuspendCdmSessionExt();
 
   if (watch_time_reporter_)
     watch_time_reporter_->OnHidden();
@@ -2771,7 +2815,8 @@ void WebMediaPlayerImpl::OnPageHidden() {
 
   UpdateBackgroundVideoOptimizationState();
   UpdatePlayState();
-
+  webMediaPlayerImplUtils_->OnPageHiddenExt(storing_in_bfcache);
+  webMediaPlayerImplUtils_->DidEndAVSessionExt();
   // Notify the compositor of our page visibility status.
   PostCrossThreadTask(
       *vfc_task_runner_, FROM_HERE,

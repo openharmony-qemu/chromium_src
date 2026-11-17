@@ -90,15 +90,30 @@ sk_sp<cc::DrawLooper> CreateDrawLooper(
     DrawLooperBuilder::ShadowAlphaMode alpha_mode,
     const Color& current_color,
     mojom::blink::ColorScheme color_scheme,
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+    bool night_mode_enabled,
+#endif
     TextPainter::ShadowMode shadow_mode) {
   DrawLooperBuilder draw_looper_builder;
 
   if (shadow_mode != TextPainter::kTextProperOnly) {
     for (wtf_size_t i = shadow_vector.size(); i--;) {
       const ShadowData& shadow = shadow_vector[i];
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+      Color shadow_color =
+          shadow.GetColor().Resolve(current_color, color_scheme);
+      if (night_mode_enabled) {
+        shadow_color = NightModeInverter::GetInverter().InvertElementColor(
+            shadow_color, NightModeInverter::ElementRole::kBackground);
+      }
+#endif
       draw_looper_builder.AddShadow(
           shadow.Offset(), shadow.BlurAsSigma(),
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+          shadow_color,
+#else
           shadow.GetColor().Resolve(current_color, color_scheme),
+#endif
           DrawLooperBuilder::kShadowRespectsTransforms, alpha_mode);
     }
   }

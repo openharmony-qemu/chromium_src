@@ -62,34 +62,6 @@ diff a/third_party/blink/renderer/core/paint/timing/image_paint_timing_detector.
  // ImagePaintTimingDetector contains Largest Image Paint.
  //
  // Largest Image Paint timing measures when the largest image element within
-@@ -264,11 +294,27 @@ class CORE_EXPORT ImagePaintTimingDetector final
-     return recording_largest_image_paint_;
-   }
-   void StopRecordingLargestImagePaint() {
-     recording_largest_image_paint_ = false;
-   }
-+
-+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT) || BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
-+  bool is_full_viewport_image() const {
-+    return is_full_viewport_;
-+  }
-+
-+  std::optional<uint64_t> GetViewportSize() const {
-+    return viewport_size_;
-+  }
-+#endif
-   void Trace(Visitor*) const;
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+  bool TakeIfHasALCP();
-+  void SetForBlankless();
-+  unsigned GetFrameIndex() const;
-+  void SetFrameIndex(unsigned frame_index);
-+#endif
- 
-  private:
-   friend class LargestContentfulPaintCalculatorTest;
-   friend class ImagePaintTimingDetectorTest;
-   FRIEND_TEST_ALL_PREFIXES(ImagePaintTimingDetectorTest,
 @@ -303,9 +352,12 @@ class CORE_EXPORT ImagePaintTimingDetector final
    bool recording_largest_image_paint_ = true;
  

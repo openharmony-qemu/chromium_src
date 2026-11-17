@@ -17,19 +17,3 @@ diff a/net/dns/host_resolver.h b/net/dns/host_resolver.h	(rejected hunks)
  
  class AddressList;
  class ContextHostResolver;
-@@ -189,10 +196,15 @@ class NET_EXPORT HostResolver {
- 
-     // Changes the priority of the specified request. Can only be called while
-     // the request is running (after Start() returns |ERR_IO_PENDING| and before
-     // the callback is invoked).
-     virtual void ChangeRequestPriority(RequestPriority priority) {}
-+
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+    virtual ResolveInfo GetResolveInfo() const { return {}; }
-+    virtual bool SecureDnsFallbackResolved() const = 0;
-+#endif
-   };
- 
-   // Handler for a service endpoint resolution request. Unlike
-   // ResolveHostRequest, which waits for all responses, this could provide
-   // intermediate endpoint candidates in the middle of the resolution.

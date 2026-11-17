@@ -81,6 +81,12 @@ class VIZ_SERVICE_EXPORT DisplaySchedulerBase
       base::flat_set<base::PlatformThreadId> renderer_main_thread_ids,
       base::TimeTicks draw_start,
       HintSession::BoostType boost_type) = 0;
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+  virtual void SetShouldFrameSubmissionBeforeDraw(bool should) = 0;
+#endif  // BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+  void ReenableSwapCheck(const SurfaceId& surface_id, int width, int height) override;
+#endif // ARKWEB_MAXIMIZE_RESIZE
   virtual void OnPresentationFeedback(
       const gfx::PresentationFeedback& feedback,
       int64_t choreographer_vsync_id,

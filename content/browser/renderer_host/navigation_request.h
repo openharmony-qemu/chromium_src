@@ -2085,6 +2085,9 @@ class CONTENT_EXPORT NavigationRequest
       bool should_ignore_initiator_policies_for_inheritance,
       bool was_opener_suppressed,
       EmbedderIsolationInfo::Mode embedder_isolation_mode,
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+      const std::string& extra_headers,
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
       bool is_embedder_initiated_fenced_frame_navigation = false,
       mojo::PendingReceiver<mojom::NavigationRendererCancellationListener>
           renderer_cancellation_listener = mojo::NullReceiver(),

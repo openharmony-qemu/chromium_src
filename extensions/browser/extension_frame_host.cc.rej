@@ -83,40 +83,6 @@ diff a/extensions/browser/extension_frame_host.cc b/extensions/browser/extension
  void ExtensionFrameHost::DecrementLazyKeepaliveCount() {
    content::RenderFrameHost* render_frame_host =
        receivers_.GetCurrentTargetFrame();
-@@ -111,12 +163,31 @@ void ExtensionFrameHost::DecrementLazyKeepaliveCount() {
-     bad_message::ReceivedBadMessage(
-         render_frame_host->GetProcess(),
-         bad_message::EFH_NO_BACKGROUND_HOST_FOR_FRAME);
-     return;
-   }
--  process_manager->DecrementLazyKeepaliveCount(
--      extension, Activity::LIFECYCLE_MANAGEMENT, Activity::kIPC);
-+
-+  const content::GlobalRenderFrameHostId frame_id =
-+      render_frame_host->GetGlobalId();
-+  auto it = frame_ipc_keepalives_.find(frame_id);
-+  // Silently ignore unbalanced decrements. The renderer-side bindings layer
-+  // is not robust enough to guarantee perfectly balanced increment/decrement
-+  // pairs, so an unmatched decrement is not by itself proof of a compromised
-+  // renderer. Dropping the IPC on the floor still prevents counter underflow.
-+  // See https://crbug.com/513156160.
-+  if (it == frame_ipc_keepalives_.end() || it->second.count <= 0) {
-+    return;
-+  }
-+
-+  --it->second.count;
-+  if (it->second.count == 0) {
-+    std::string activity_data = std::move(it->second.activity_data);
-+    frame_ipc_keepalives_.erase(it);
-+
-+    process_manager->DecrementLazyKeepaliveCount(
-+        extension, Activity::LIFECYCLE_MANAGEMENT, activity_data);
-+  }
- }
- 
- const Extension* ExtensionFrameHost::GetExtension(
-     ProcessManager* process_manager,
-     content::RenderFrameHost* frame) {
 @@ -126,10 +197,36 @@ const Extension* ExtensionFrameHost::GetExtension(
      return nullptr;
    }

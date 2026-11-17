@@ -16,24 +16,3 @@ diff a/extensions/browser/script_executor.cc b/extensions/browser/script_executo
          }
        }
      }
-@@ -195,10 +199,20 @@ class Handler : public content::WebContentsObserver {
-     if (!frame->IsRenderFrameLive() ||
-         base::Contains(pending_render_frames_, frame)) {
-       return content::RenderFrameHost::FrameIterationAction::kContinue;
-     }
- 
-+    // Avoid injecting into error documents (e.g. frames blocked by CSP) and
-+    // their subtrees, matching the explicit-frameId execution path validation.
-+    // This prevents compromised renderers from tricking ScriptInjectionTracker
-+    // into believing an extension is executing scripts inside an
-+    // attacker-controlled process.
-+    // See https://crbug.com/517153117.
-+    if (frame->IsErrorDocument()) {
-+      return content::RenderFrameHost::FrameIterationAction::kSkipChildren;
-+    }
-+
-     PushPendingRenderFrame(frame, ExtensionApiFrameIdMap::GetFrameId(frame));
-     return content::RenderFrameHost::FrameIterationAction::kContinue;
-   }
- 
-   void PushPendingRenderFrame(content::RenderFrameHost* frame, int frame_id) {

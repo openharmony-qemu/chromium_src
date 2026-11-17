@@ -1,23 +1,4 @@
 diff a/components/input/input_router_impl.cc b/components/input/input_router_impl.cc	(rejected hunks)
-@@ -153,12 +159,18 @@ void InputRouterImpl::SendGestureEvent(
-   TRACE_EVENT0("input", "InputRouterImpl::SendGestureEvent");
-   input_stream_validator_.Validate(original_gesture_event.event);
- 
-   GestureEventWithLatencyInfo gesture_event(original_gesture_event);
- 
-+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
-+  arkweb_input_router_impl_utils_->SendGestureEventEx(gesture_event);
-+#endif
-   if (gesture_event_queue_.PassToFlingController(gesture_event)) {
-     TRACE_EVENT_INSTANT0("input", "FilteredForFling", TRACE_EVENT_SCOPE_THREAD);
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    { OHOS_TRACE_EVENT0("input", "FilteredForFling"); }
-+#endif
-     // See the comment in `FilterAndSendWebInputEvent` about the order of the
-     // callbacks here.
-     std::move(dispatch_callback)
-         .Run(original_gesture_event.event,
-              DispatchToRendererResult::kNotDispatched);
 @@ -627,29 +648,42 @@ void InputRouterImpl::FilterAndSendWebInputEvent(
    // We need to run DispatchToRendererCallback before the event ack callback,
    // since running the event ack callback before this might result in

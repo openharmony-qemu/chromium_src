@@ -88,7 +88,11 @@ TEST(UnixDomainSocketTest, SendRecvMsgAvoidsSIGPIPE) {
   Pickle request;
   ASSERT_EQ(-1, UnixDomainSocket::SendRecvMsg(fds[1], span<uint8_t>(), nullptr,
                                               request));
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  ASSERT_EQ(ECONNREFUSED, errno);
+#else
   ASSERT_EQ(EPIPE, errno);
+#endif
   // Restore the SIGPIPE handler.
   ASSERT_EQ(0, sigaction(SIGPIPE, &oldact, nullptr));
 }

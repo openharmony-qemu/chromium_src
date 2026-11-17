@@ -312,8 +312,12 @@ void AutoSelectCertificates(
     net::ClientCertIdentityList* nonmatching_client_certs) {
   matching_client_certs->clear();
   nonmatching_client_certs->clear();
+#if BUILDFLAG(IS_OHOS)
+  const base::ListValue auto_selection_filters = getList(requesting_url);
+#else
   const base::ListValue auto_selection_filters =
       GetCertAutoSelectionFilters(profile, requesting_url);
+#endif
   for (auto& client_cert : client_certs) {
     if (CertMatchesSelectionFilters(*client_cert, auto_selection_filters))
       matching_client_certs->push_back(std::move(client_cert));

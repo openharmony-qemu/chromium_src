@@ -173,8 +173,14 @@ void InputRouterImpl::SendGestureEvent(
 
   GestureEventWithLatencyInfo gesture_event(original_gesture_event);
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  arkweb_input_router_impl_utils_->SendGestureEventEx(gesture_event);
+#endif
   if (gesture_event_queue_.PassToFlingController(gesture_event)) {
     TRACE_EVENT_INSTANT("input", "FilteredForFling");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    { OHOS_TRACE_EVENT0("input", "FilteredForFling"); }
+#endif
     // See the comment in `FilterAndSendWebInputEvent` about the order of the
     // callbacks here.
     std::move(dispatch_callback)

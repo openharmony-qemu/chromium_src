@@ -1375,6 +1375,12 @@ void AutofillAgent::ApplyFieldAction(
     switch (action_persistence) {
       case mojom::ActionPersistence::kPreview:
         switch (action_type) {
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+          case mojom::FieldActionType::kNotSmartReplaceSelection:
+            [[fallthrough]];
+          case mojom::FieldActionType::kManualReplaceSelection:
+            [[fallthrough]];
+#endif
           case mojom::FieldActionType::kReplaceAll:
             previewed_elements_.emplace_back(field_id,
                                              form_control.GetAutofillState());

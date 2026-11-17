@@ -124,6 +124,9 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
         res = FilterGestureEventResult::kFiltered;
       } else {
         TRACE_EVENT_INSTANT("input", "Deferring Events");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+        { OHOS_TRACE_EVENT0("input", "Deferring Events"); }
+#endif
         has_deferred_events_ = true;
         res = FilterGestureEventResult::kDelayed;
       }
@@ -133,6 +136,9 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
     case WebInputEvent::Type::kGestureScrollUpdate: {
       if (drop_scroll_events_) {
         TRACE_EVENT_INSTANT("input", "Drop Events");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+        { OHOS_TRACE_EVENT0("input", "Drop Events"); }
+#endif
         return FilterGestureEventResult::kFiltered;
       }
 
@@ -148,6 +154,9 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
         if (!active_touch_action_.has_value() &&
             gesture_event->data.scroll_update.delta_y != 0) {
           TRACE_EVENT_INSTANT("input", "Defer Due to YAxis");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+          { OHOS_TRACE_EVENT0("input", "Defer Due to YAxis"); }
+#endif
           has_deferred_events_ = true;
           return FilterGestureEventResult::kDelayed;
         }
@@ -156,6 +165,9 @@ FilterGestureEventResult TouchActionFilter::FilterGestureEvent(
         if (!active_touch_action_.has_value() &&
             gesture_event->data.scroll_update.delta_x != 0) {
           TRACE_EVENT_INSTANT("input", "Defer Due to XAxis");
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+          { OHOS_TRACE_EVENT0("input", "Defer Due to XAxis"); }
+#endif
           has_deferred_events_ = true;
           return FilterGestureEventResult::kDelayed;
         }

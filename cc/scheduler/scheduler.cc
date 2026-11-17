@@ -276,8 +276,12 @@ void Scheduler::DidSubmitCompositorFrame(SubmitInfo& submit_info) {
   // Hardware and software draw may occur at the same frame simultaneously for
   // Android WebView. There is no need to call DidSubmitCompositorFrame here for
   // software draw.
+#if BUILDFLAG(ARKWEB_SOFTWARE_COMPOSITOR)
+  if (!state_machine_->resourceless_draw()) {
+#else
   if (!settings_.using_synchronous_renderer_compositor ||
       !state_machine_->resourceless_draw()) {
+#endif
     compositor_frame_reporting_controller_->DidSubmitCompositorFrame(
         submit_info, begin_main_frame_args_.frame_id,
         last_activate_origin_frame_args_.frame_id);
@@ -468,6 +472,10 @@ void Scheduler::OnBeginFrameSourcePausedChanged(bool paused) {
 // If the scheduler is busy, we queue the BeginFrame to be handled later as a
 // pending BeginMainFrame.
 bool Scheduler::OnBeginFrameDerivedImpl(const viz::BeginFrameArgs& args) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  scheduler_utils_->HandleScrollUpdateForInternalBeginFrame(args);
+#endif  // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+
   // If the begin frame interval is different than last frame and bigger than
   // zero then let |client_| know about the new interval for animations. In
   // theory the interval should always be bigger than zero but the value is

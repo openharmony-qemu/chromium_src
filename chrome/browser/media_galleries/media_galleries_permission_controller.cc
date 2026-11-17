@@ -111,8 +111,15 @@ MediaGalleriesPermissionController::MediaGalleriesPermissionController(
 }
 
 MediaGalleriesPermissionController::~MediaGalleriesPermissionController() {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (StorageMonitor::GetInstance()) {
+  DCHECK(StorageMonitor::GetInstance());
+  StorageMonitor::GetInstance()->RemoveObserver(this);
+  }
+#else
   CHECK(StorageMonitor::GetInstance(), base::NotFatalUntil::M161);
   StorageMonitor::GetInstance()->RemoveObserver(this);
+#endif
 
   // |preferences_| may be NULL in tests.
   if (preferences_)

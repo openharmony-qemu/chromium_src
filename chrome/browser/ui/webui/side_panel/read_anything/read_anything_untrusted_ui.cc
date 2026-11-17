@@ -257,10 +257,15 @@ ReadAnythingUntrustedUI::ReadAnythingUntrustedUI(content::WebUI* web_ui)
       network::mojom::CSPDirectiveName::ConnectSrc,
       "connect-src 'self' https://translate.googleapis.com "
       "https://translate.google.com;");
+#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
+  source->OverrideContentSecurityPolicy(
+      network::mojom::CSPDirectiveName::StyleSrc, ";");
+#else
   source->OverrideContentSecurityPolicy(
       network::mojom::CSPDirectiveName::StyleSrc,
       "style-src 'self' chrome-untrusted://resources chrome-untrusted://theme "
       "https://fonts.googleapis.com https://www.gstatic.com 'unsafe-inline';");
+#endif
   source->OverrideContentSecurityPolicy(
       network::mojom::CSPDirectiveName::FontSrc,
       "font-src 'self' chrome-untrusted://resources "

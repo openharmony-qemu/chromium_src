@@ -1694,6 +1694,9 @@ void PasswordManager::OnLoginSuccessful() {
   RecordMetricsForLoginWithChangedPassword(client_, *submitted_manager,
                                            /*login_successful=*/true);
 
+// OH password autofill does not need to store the password in the chromium and
+// does not need to check is able to save passwords.
+#if !BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
   bool able_to_save_passwords =
       password_manager_util::IsAbleToSavePasswords(client_);
   bool able_to_save_passwords_after_fixing_trusted_vault_error =
@@ -1713,6 +1716,7 @@ void PasswordManager::OnLoginSuccessful() {
       !able_to_save_passwords_after_fixing_recoverable_error) {
     return;
   }
+#endif  // BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
 
   // Check for leaks only if there are no muted credentials and it is not a
   // single username submission (a leak warning may offer an automated password

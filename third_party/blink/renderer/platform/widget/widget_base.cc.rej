@@ -84,16 +84,3 @@ diff a/third_party/blink/renderer/platform/widget/widget_base.cc b/third_party/b
        } else {
          // For safety in case GetInputMethodController() is null, because -1 is
          // invalid value to send to browser process.
-@@ -1263,11 +1308,11 @@ void WidgetBase::UpdateTextInputStateInternal(bool show_virtual_keyboard,
-         // Reset the visibility state.
-         frame_widget->ResetVirtualKeyboardVisibilityRequest();
-       }
-     }
- 
--#if BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_INPUT_EVENTS)
-     // If we send a new TextInputStateChanged message, we must also deliver a
-     // new RenderFrameMetadata, as the IME will need this info to be updated.
-     // TODO(ericrk): Consider folding the above IPC into RenderFrameMetadata.
-     // https://crbug.com/912309
-     // Compositing might not be initialized but input can still be dispatched

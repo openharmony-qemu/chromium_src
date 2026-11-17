@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "ui/ozone/common/native_pixmap_egl_binding.h"
+#include "arkweb/build/features/features.h"
 
 #include <array>
 
@@ -12,8 +13,13 @@
 #include "base/numerics/safe_conversions.h"
 #include "ui/gfx/linux/drm_util_linux.h"
 #include "ui/gl/gl_bindings.h"
+#include "ui/gl/buffer_format_utils.h"
 #include "ui/gl/gl_surface_egl.h"
 #include "ui/gl/scoped_binders.h"
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+#include "ui/gl/ohos/native_buffer_utils.h"
+#endif
+
 
 namespace ui {
 

@@ -101,6 +101,18 @@
 #include "content/browser/android/navigation_handle_proxy.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+#include "arkweb/chromium_ext/content/public/browser/error_page_reload_reason.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
+#include "arkweb/chromium_ext/content/public/browser/https_upgrades_policy.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+#include "arkweb/chromium_ext/net/base/web_navigation_info.h"
+#endif
+
 namespace blink {
 struct NavigationDownloadPolicy;
 }  // namespace blink

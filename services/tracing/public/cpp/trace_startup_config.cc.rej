@@ -1,17 +1,4 @@
 diff a/services/tracing/public/cpp/trace_startup_config.cc b/services/tracing/public/cpp/trace_startup_config.cc	(rejected hunks)
-@@ -26,11 +26,11 @@
- #include "services/tracing/public/cpp/perfetto/perfetto_config.h"
- #include "services/tracing/public/mojom/perfetto_service.mojom.h"
- #include "third_party/perfetto/protos/perfetto/config/track_event/track_event_config.gen.h"
- #include "third_party/snappy/src/snappy.h"
- 
--#if BUILDFLAG(IS_ANDROID)
-+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
- #include "base/android/early_trace_event_binding.h"
- #endif
- 
- namespace tracing {
- 
 @@ -128,10 +128,11 @@ TraceStartupConfig::TraceStartupConfig() {
    auto* command_line = base::CommandLine::ForCurrentProcess();
    const std::string value =

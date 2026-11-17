@@ -101,7 +101,7 @@ content::RenderFrameHost& PrintManager::CurrentTargetFrame() {
 }
 
 void PrintManager::PrintingRenderFrameDeleted() {
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   PdfWritingDone(0);
 #endif
 }

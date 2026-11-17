@@ -85,7 +85,8 @@ bool CloseMultipleNowOrOnExecUsingFDDir(int min_fd,
                                         const std::set<int>& preserve_fds) {
 #if BUILDFLAG(IS_APPLE)
   static constexpr char kFDDir[] = "/dev/fd";
-#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || \
+    BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
   static constexpr char kFDDir[] = "/proc/self/fd";
 #endif
 

@@ -54,20 +54,3 @@ diff a/net/socket/transport_connect_job.cc b/net/socket/transport_connect_job.cc
    if (scheme_host_port) {
      if (scheme_host_port->scheme() == url::kHttpsScheme) {
        // HTTPS destinations will, when passed to the DNS resolver, return
-@@ -96,11 +106,16 @@ std::unique_ptr<TransportConnectJob> TransportConnectJob::Factory::Create(
-     const SocketTag& socket_tag,
-     const CommonConnectJobParams* common_connect_job_params,
-     const scoped_refptr<TransportSocketParams>& params,
-     Delegate* delegate,
-     const NetLogWithSource* net_log) {
-+#if (BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) || BUILDFLAG(ARKWEB_PRP_PRELOAD) || BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)) && \
-+    !defined(COMPONENT_BUILD) // FIXME
-+  return std::make_unique<ArkWebTransportConnectJobExt>(priority, socket_tag,
-+#else
-   return std::make_unique<TransportConnectJob>(priority, socket_tag,
-+#endif
-                                                common_connect_job_params,
-                                                params, delegate, net_log);
- }
- 
- TransportConnectJob::EndpointResultOverride::EndpointResultOverride(

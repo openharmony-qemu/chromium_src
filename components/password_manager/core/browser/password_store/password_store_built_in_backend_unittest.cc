@@ -200,6 +200,17 @@ class PasswordStoreBuiltInBackendBaseTest : public testing::Test {
   }
 
  protected:
+  void ClosePasswordStore() {
+    if (!store_) {
+      return;
+    }
+    PasswordStoreBackend* backend = store_.get();
+    backend->Shutdown(base::BindOnce(
+        [](std::unique_ptr<PasswordStoreBackend> backend) { backend.reset(); },
+        std::move(store_)));
+    RunUntilIdle();
+  }
+
   base::FilePath test_login_db_file_path() const {
     return temp_dir_.GetPath().Append(FILE_PATH_LITERAL("login_test"));
   }
@@ -211,11 +222,14 @@ class PasswordStoreBuiltInBackendBaseTest : public testing::Test {
  private:
   void SetupTempDir();
 
-  void ClosePasswordStore();
-
+#if BUILDFLAG(ARKWEB_EXT_PASSWORD)
+  content::BrowserTaskEnvironment task_environment_{
+      base::test::TaskEnvironment::TimeSource::MOCK_TIME};
+#else
   base::test::TaskEnvironment task_environment_{
       base::test::TaskEnvironment::MainThreadType::UI,
       base::test::TaskEnvironment::TimeSource::MOCK_TIME};
+#endif
 
   base::ScopedTempDir temp_dir_;
   TestingPrefServiceSimple pref_service_;

@@ -3879,7 +3879,7 @@ base::WeakPtr<WebMediaPlayer> WebMediaPlayerImpl::AsWeakPtr() {
 bool WebMediaPlayerImpl::ShouldPausePlaybackWhenHidden() const {
   DCHECK(main_task_runner_->BelongsToCurrentThread());
 
-  if (should_pause_when_frame_is_hidden_ && IsFrameHidden()) {
+  if (should_pause_when_frame_is_hidden_ && IsHidden()) {
     return true;
   }
 
@@ -3895,6 +3895,14 @@ bool WebMediaPlayerImpl::ShouldPausePlaybackWhenHidden() const {
   // Audio only stream is allowed to play when in background.
   if (!HasVideo() && preserve_audio)
     return false;
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
+  if (media_player_url_params_.GetMediaPlayerUrlType() != media::MediaPlayerUrlType::kNoMediaPlayer &&
+      !has_video_natural_size_ && preserve_audio) {
+    LOG(INFO) << "OhMedia: using media player renderer and no video natural size";
+    return false;
+  }
+#endif
 
   // Video PiP is the only exception when background video playback is disabled.
   if (HasVideo() && IsInVideoPictureInPicture()) {

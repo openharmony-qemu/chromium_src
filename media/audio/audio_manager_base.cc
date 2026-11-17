@@ -994,4 +994,12 @@ AudioManagerBase::DeviceLogHelper* AudioManagerBase::GetDeviceLogHelper() {
   return device_log_helper_.get();
 }
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPTURE)
+absl::flat_hash_map<raw_ptr<AudioOutputStream, CtnExperimental>, AudioParameters>
+AudioManagerBase::GetStreamParametersMap() {
+	base::AutoLock lock(stream_parameters_map_lock_);
+	return stream_parameters_map_;
+}
+#endif // ARKWEB_MEDIA_CAPTURE
+ 	
 }  // namespace media

@@ -51,23 +51,6 @@ diff a/third_party/blink/renderer/core/css/resolver/style_resolver.cc b/third_pa
      // NOTE: This must occur before CascadeAndApplyMatchedProperties for correct
      // computation of font-relative lengths.
      // NOTE: This can never be overwritten by a MPC hit, since we don't use the
-@@ -2754,11 +2788,16 @@ StyleResolver::CacheSuccess StyleResolver::ApplyMatchedCache(
-         cached_matched_properties->computed_style.Get();
- 
-     InitStyle(element, style_request, *style_to_clone, style_to_clone,
-               style_to_clone, state);
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+    if (cached_matched_properties->computed_style &&
-+        cached_matched_properties->computed_style->CanAffectAnimations()) {
-+#else
-     if (cached_matched_properties->computed_style->CanAffectAnimations()) {
-+#endif
-       // Need to set this flag from the cached ComputedStyle to make
-       // ShouldStoreOldStyle() correctly return true. We do not collect matching
-       // rules when the cache is hit, and the flag is set as part of that
-       // process for the full style resolution.
-       state.StyleBuilder().SetCanAffectAnimations();
 @@ -3547,10 +3586,14 @@ void StyleResolver::PropagateStyleToViewport() {
                     nullptr);
      PROPAGATE_FROM(document_element_style, ForcedColorAdjust,

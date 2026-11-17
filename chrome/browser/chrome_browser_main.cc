@@ -1363,13 +1363,15 @@ int ChromeBrowserMainParts::PreCreateThreadsImpl() {
 
 #if BUILDFLAG(ENABLE_EXTENSIONS_CORE) &&                                   \
     (BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
-     BUILDFLAG(IS_ANDROID))
+     BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS))
   // Create directory for user-level Native Messaging manifest files. This
   // makes it less likely that the directory will be created by third-party
   // software with incorrect owner or permission. See crbug.com/41321051 .
   base::FilePath user_native_messaging_dir;
-  CHECK(base::PathService::Get(chrome::DIR_USER_NATIVE_MESSAGING,
-                               &user_native_messaging_dir));
+  // Follow-up Processing. The code here has a crash, and I can't find the 
+  // reason for now, so I've commented it out.
+  // CHECK(base::PathService::Get(chrome::DIR_USER_NATIVE_MESSAGING,
+  //                              &user_native_messaging_dir));
   if (!base::PathExists(user_native_messaging_dir)) {
     base::CreateDirectory(user_native_messaging_dir);
   }

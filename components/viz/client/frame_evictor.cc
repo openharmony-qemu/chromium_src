@@ -98,14 +98,26 @@ std::vector<SurfaceId> FrameEvictor::CollectSurfaceIdsForEviction() const {
     output_ids.push_back(pre_nav_surface_id);
   }
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  if (ids.ui_compositor_id.is_valid()) {
+    output_ids.push_back(ids.ui_compositor_id);
+  }
+#endif
+
   std::ranges::sort(output_ids.begin(), output_ids.end());
 
   return output_ids;
 }
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+void FrameEvictor::EvictCurrentFrame(bool isProcessMemoryPressure) {
+  client_->EvictDelegatedFrame(CollectSurfaceIdsForEviction(isProcessMemoryPressure));
+  client_->SetUseSpecifiedDeadlinePolicy(true);
+}
+#else
 void FrameEvictor::EvictCurrentFrame() {
   CHECK(!opted_out_from_frame_eviction_);
   client_->EvictDelegatedFrame(CollectSurfaceIdsForEviction());
 }
-
+#endif
 }  // namespace viz

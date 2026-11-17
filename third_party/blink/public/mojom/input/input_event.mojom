@@ -164,6 +164,13 @@ enum EventType {
   kTypeLast = kPointerTypeLast
 };
 // LINT.ThenChange(/tools/metrics/histograms/metadata/input/enums.xml:WebInputEventType)
+// input focus event for notify kKeyboard
+enum RequestKeyboardReason {
+  NONE,          // no event reason
+  MOUSE,         // user triggered mouse event
+  TOUCH,         // user triggered touch event
+  OTHER = 20     // other reason
+};
 
 // The rail mode for a wheel event specifies the axis on which scrolling is
 // expected to stick. If this axis is set to Free, then scrolling is not

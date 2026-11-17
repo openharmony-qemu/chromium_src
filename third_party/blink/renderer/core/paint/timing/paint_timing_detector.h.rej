@@ -25,18 +25,3 @@ diff a/third_party/blink/renderer/core/paint/timing/paint_timing_detector.h b/th
    // paint, otherwise false. When this method is called we do not know the
    // largest status for certain, because we need to wait for presentation.
    // Hence the "maybe" return value.
-@@ -170,10 +197,14 @@ class CORE_EXPORT PaintTimingDetector
- 
-   std::optional<PaintTimingVisualizer> visualizer_;
- 
-   // The LCP details reported to metrics (UKM).
-   LargestContentfulPaintDetails lcp_details_for_metrics_;
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+  PaintTimingDetectorUtils paint_timing_detector_utils_;
-+#endif
- };
- 
- // Largest Text Paint and Text Element Timing aggregate text nodes by these
- // text nodes' ancestors. In order to tell whether a text node is contained by
- // another node efficiently, The aggregation relies on the paint order of the

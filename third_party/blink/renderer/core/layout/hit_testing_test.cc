@@ -607,3 +607,7 @@ TEST_F(SVGChild3DTransformHitTest, ContainerUnderSVGRootPerspective) {
 }
 
 }  // namespace blink
+
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/layout/hit_test_result_utils_unittest.cc"
+#endif

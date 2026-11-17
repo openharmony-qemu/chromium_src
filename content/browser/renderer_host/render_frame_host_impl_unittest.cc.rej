@@ -31,13 +31,3 @@ diff a/content/browser/renderer_host/render_frame_host_impl_unittest.cc b/conten
  // AncestorChainBit when frames are nested in an A->B->A
  // configuration.
  TEST_F(RenderFrameHostImplTest, CrossSiteAncestorInFrameTree) {
-@@ -1883,5 +1904,9 @@ TEST_F(RenderFrameHostImplTest, CapturedMediaStreamAddedRemoved) {
-   main_rfh->OnMediaStreamRemoved(
-       RenderFrameHostImpl::MediaStreamType::kCapturingMediaStream);
- }
- 
- }  // namespace content
-+
-+#if BUILDFLAG(ARKWEB_TEST)
-+#include "arkweb/chromium_ext/content/browser/renderer_host/render_frame_host_impl_for_include_unittest.cc"
-+#endif

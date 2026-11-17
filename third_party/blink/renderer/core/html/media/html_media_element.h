@@ -1264,7 +1264,36 @@ class CORE_EXPORT HTMLMediaElement
                                     HTMLMediaElement>>>
       media_player_receiver_set_;
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  bool is_first_scale_ = false;
+  float resolved_scale_ = -1.0f;
+  gfx::Rect layer_rect_;
+  std::string media_format_;
+  Member<Node> next_retry_child_node_ = nullptr;
+  bool should_create_custom_renderer_ = true;
+  bool played_by_custom_mp_ = false;
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  bool video_assistant_enabled_ = false;
+  bool video_visible_ = false;
+  bool has_been_seen_playing_once_ = false;
+  bool has_notified_playing_ = false;
+  gfx::RectF video_rect_;
+  std::optional<bool> video_assistant_;
+#endif  // ARKWEB_VIDEO_ASSISTANT
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  bool cast_botton_show_ = false;
+#endif // ARKWEB_MEDIA_CAST
   bool is_disposing_ = false;
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  bool is_logger_export_ = false;
+  HeapMojoRemote<mojom::blink::VideoExperienceReporter,
+        HeapMojoWrapperMode::kForceWithoutContextObserver>
+      video_experience_reporter_;
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 };
 
 template <>

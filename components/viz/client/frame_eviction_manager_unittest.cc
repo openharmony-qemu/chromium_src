@@ -89,6 +89,58 @@ class FakeFrameEvictorClient : public FrameEvictorClient {
   std::vector<SurfaceId> evicted_ids_;
 };
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+class TestFrameEvictionManagerClientWithEvictControl
+    : public FrameEvictionManagerClient {
+ public:
+  TestFrameEvictionManagerClientWithEvictControl() = default;
+  explicit TestFrameEvictionManagerClientWithEvictControl(
+      FrameEvictionManager* manager)
+      : manager_(manager) {}
+
+  TestFrameEvictionManagerClientWithEvictControl(
+      const TestFrameEvictionManagerClientWithEvictControl&) = delete;
+  TestFrameEvictionManagerClientWithEvictControl& operator=(
+      const TestFrameEvictionManagerClientWithEvictControl&) = delete;
+
+  ~TestFrameEvictionManagerClientWithEvictControl() override {
+    if (has_frame_)
+      manager_->RemoveFrame(this);
+  }
+
+  void EvictCurrentFrame(bool isProcessMemoryPressure) override {
+    if (should_remove_self_) {
+      manager_->RemoveFrame(this);
+      has_frame_ = false;
+    }
+  }
+
+  bool has_frame() const { return has_frame_; }
+  void set_should_remove_self(bool should_remove) {
+    should_remove_self_ = should_remove;
+  }
+
+ private:
+  raw_ptr<FrameEvictionManager> manager_ = FrameEvictionManager::GetInstance();
+  bool has_frame_ = true;
+  bool should_remove_self_ = true;
+};
+#endif
+
+class FakeMemoryPressureMonitor : public base::MemoryPressureMonitor {
+ public:
+  explicit FakeMemoryPressureMonitor(base::MemoryPressureLevel level)
+      : level_(level) {}
+
+  base::MemoryPressureLevel GetCurrentPressureLevel(base::MemoryPressureMonitorTag tag) const override {
+    return level_;
+  }
+
+ private:
+  base::MemoryPressureLevel level_ =
+      base::MEMORY_PRESSURE_LEVEL_NONE;
+};
+
 }  // namespace
 
 class FrameEvictionManagerTest
@@ -116,7 +168,16 @@ class FrameEvictionManagerTest
 INSTANTIATE_TEST_SUITE_P(All, FrameEvictionManagerTest, testing::Bool());
 
 TEST_P(FrameEvictionManagerTest, ScopedPause) {
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  int kMaxSavedFrames = 0;
+  if (IsEvictUnlockFrameEnabled()) {
+    kMaxSavedFrames = 0;
+  } else {
+    kMaxSavedFrames = 1;
+  }
+#else
   constexpr int kMaxSavedFrames = 1;
+#endif
   constexpr int kFrames = 2;
 
   FrameEvictionManager* manager = FrameEvictionManager::GetInstance();

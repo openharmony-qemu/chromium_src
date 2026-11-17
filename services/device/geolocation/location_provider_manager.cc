@@ -403,7 +403,7 @@ LocationProviderManager::NewSystemLocationProvider() {
   return device::NewSystemLocationProvider(
       geolocation_system_permission_manager_->GetSystemGeolocationSource());
 #elif BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID) || \
-    (BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS))
+    (BUILDFLAG(IS_LINUX) && BUILDFLAG(USE_DBUS)) || BUILDFLAG(IS_ARKWEB)
   return device::NewSystemLocationProvider();
 #else
   return nullptr;

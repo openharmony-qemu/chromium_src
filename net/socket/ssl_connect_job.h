@@ -243,6 +243,17 @@ class NET_EXPORT_PRIVATE SSLConnectJob : public ConnectJob,
   // flow. `endpoint_result_` will then contain the endpoint to reconnect to.
   std::optional<std::vector<uint8_t>> ech_retry_configs_;
 
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  // Only for transport_connect_job
+  int timeout_override_for_nested_job_{0};
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  ResolveInfo resolve_info_;
+  ConnectionAttempts extra_connection_attempts_;
+  bool secure_dns_fallback_resolved_ = false;
+#endif
+
 
   // True if the connection was established using a stale DNS result. Passed
   // up from the nested ConnectJob.

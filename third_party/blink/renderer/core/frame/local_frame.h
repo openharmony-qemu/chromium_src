@@ -1401,6 +1401,14 @@ class CORE_EXPORT LocalFrame final
   // when the frame or any of its ancestors is not rendered (e.g. display:none,
   // visibility:hidden, or zero-area layout on the iframe element).
   std::optional<bool> is_hidden_for_media_playback_;
+
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  VideoUrlLoaderManager loader_manager_;
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
+#if BUILDFLAG(ARKWEB_GET_SCROLL_OFFSET)
+  base::WeakPtrFactory<LocalFrame> weak_local_frame_{this};
+#endif
 };
 
 inline FrameLoader& LocalFrame::Loader() const {

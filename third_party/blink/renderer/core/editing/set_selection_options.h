@@ -61,6 +61,14 @@ class CORE_EXPORT SetSelectionOptions final {
   bool should_show_handle_ = false;
   bool should_shrink_next_tap_ = false;
   bool is_directional_ = false;
+
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  bool is_select_all_ = false;
+#endif  // ARKWEB_CLIPBOARD
+
+#if BUILDFLAG(ARKWEB_FOCUS)
+  bool is_skip_focus_check_ = false;
+#endif
   bool should_notify_selection_controller_of_unchanged_selection_ = false;
 };
 

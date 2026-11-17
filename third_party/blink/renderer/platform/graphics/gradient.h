@@ -164,6 +164,9 @@ class PLATFORM_EXPORT Gradient {
   void SortStopsIfNecessary() const;
   void FillSkiaStops(ColorBuffer&, OffsetBuffer&) const;
   bool HasNonLegacyColor() const;
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  bool is_night_mode_ = false;
+#endif
 
   mutable sk_sp<PaintShader> cached_shader_;
   mutable sk_sp<cc::ColorFilter> color_filter_;

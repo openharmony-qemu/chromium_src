@@ -416,6 +416,10 @@ class PLATFORM_EXPORT UrlIndex {
   // Currently only changed for testing purposes.
   const int block_shift_;
 
+#if BUILDFLAG(ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION)
+  std::atomic<bool> news_feed_page_fitted_ {false};
+#endif // ARKWEB_EXT_VIDEO_LOAD_OPTIMIZATION
+
   const scoped_refptr<base::SingleThreadTaskRunner> task_runner_;
 
   base::WeakPtrFactory<UrlIndex> weak_factory_{this};

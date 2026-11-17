@@ -185,6 +185,10 @@ class NET_EXPORT ClientSocketPool : public LowerLayeredPool {
     // scripts (e.g., PAC fetches).
     bool disable_cert_network_fetches_;
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+    bool secure_dns_only_ = false;
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+
     handles::NetworkHandle target_network_ = handles::kInvalidNetworkHandle;
   };
 

@@ -149,6 +149,9 @@ class CORE_EXPORT ImagePaintTimingDetector final
   base::TimeTicks LoadTime(MediaRecordIdHash) const;
 
   void ForEachPaintTimingClient(base::FunctionRef<void(PaintTimingClient*)>);
+#if BUILDFLAG(ARKWEB_FIRST_SCREEN_PAINT) || BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+  bool is_full_viewport_ = false;
+#endif
 
   // We cache the viewport size computation to avoid performing it on every
   // image. This value is reset when paint is finished and is computed if unset

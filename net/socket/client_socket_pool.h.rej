@@ -76,18 +76,3 @@ diff a/net/socket/client_socket_pool.h b/net/socket/client_socket_pool.h	(reject
      // The endpoint of the final destination (not the proxy).
      url::SchemeHostPort destination_;
  
-@@ -171,10 +208,14 @@ class NET_EXPORT ClientSocketPool : public LowerLayeredPool {
- 
-     // Whether cert validation-related network fetches are allowed. Should only
-     // be true for a very limited number of network-configuration related
-     // scripts (e.g., PAC fetches).
-     bool disable_cert_network_fetches_;
-+
-+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-+    bool secure_dns_only_ = false;
-+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-   };
- 
-   // Parameters that, in combination with GroupId, proxy, websocket information,
-   // and global state, are sufficient to create a ConnectJob.
-   //

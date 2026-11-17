@@ -28,59 +28,6 @@ diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/tou
  
  gfx::Vector2dF ComputeLineOffsetFromBottom(const gfx::SelectionBound& bound) {
    gfx::Vector2dF line_offset =
-@@ -61,26 +72,51 @@ TouchSelectionController::TouchSelectionController(
-       longpress_drag_selector_(this),
-       selection_handle_dragged_(false),
-       consume_touch_sequence_(false),
-       show_touch_handles_(false) {
-   DCHECK(client_);
-+#if BUILDFLAG(IS_ARKWEB)
-+  utils_ = std::make_unique<TouchSelectionControllerUtils>(this);
-+#endif
- }
- 
- TouchSelectionController::~TouchSelectionController() {
- }
- 
- void TouchSelectionController::OnSelectionBoundsChanged(
-     const gfx::SelectionBound& start,
-     const gfx::SelectionBound& end) {
--  if (start == start_ && end_ == end)
-+  if (start == start_ && end_ == end) {
-+#if BUILDFLAG(ARKWEB_MENU)
-+    utils_->SetResetSelectionTemporarily(false);
-+#endif
-     return;
-+  }
- 
-   if (!start.HasHandle() || !end.HasHandle() || !show_touch_handles_) {
-+#if BUILDFLAG(ARKWEB_MENU)
-+    if (auto* ext = AsTouchSelectionControllerExt()) {
-+      if (ext->SelectOverImg())
-+        return;
-+    }
-+#endif
-     HideHandles();
-+#if BUILDFLAG(ARKWEB_MENU)
-+    LOG(INFO) << "OnSelectionBoundsChanged show_touch_handles_: " << show_touch_handles_
-+              << " start.visible: " << start.visible();
-+    if (show_touch_handles_ && start.visible()) {
-+      if (auto* ext = AsTouchSelectionControllerExt())
-+        ext->OnInsertionChangedExt(start, end);
-+    }
-+#endif
-     return;
-   }
- 
-+#if BUILDFLAG(ARKWEB_MENU)
-+  utils_->SetResetSelectionTemporarily(false);
-+#endif
-+
-   // Swap the Handles when the start and end selection points cross each other.
-   if (active_status_ == SELECTION_ACTIVE) {
-     // Bounds have the same orientation.
-     bool need_swap = (start_selection_handle_->IsActive() &&
-                       end_.edge_end() == start.edge_end()) ||
 @@ -124,12 +163,14 @@ void TouchSelectionController::OnSelectionBoundsChanged(
    // Ensure that |response_pending_input_event_| is cleared after the method
    // completes, while also making its current value available for the duration

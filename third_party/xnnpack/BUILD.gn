@@ -42984,7 +42984,12 @@ if (current_cpu == "arm64") {
 
   if (build_with_chromium) {
     source_set("f16-vcos_arch=armv8.2-a+fp16") {
-      cflags = [ "-march=armv8.2-a+fp16" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+fp16" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+fp16" ]
+      }
 
       sources = [
         "src/include/xnnpack.h",
@@ -43010,7 +43015,12 @@ if (current_cpu == "arm64") {
   # This is a target that cannot depend on //base.
   if (build_with_internal_optimization_guide) {
     source_set("f16-vcos_arch=armv8.2-a+fp16_standalone") {
-      cflags = [ "-march=armv8.2-a+fp16" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+fp16" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+fp16" ]
+      }
 
       sources = [
         "src/include/xnnpack.h",
@@ -43968,7 +43978,12 @@ if (current_cpu == "arm64") {
 
   if (build_with_chromium) {
     source_set("f16-vsin_arch=armv8.2-a+fp16") {
-      cflags = [ "-march=armv8.2-a+fp16" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+fp16" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+fp16" ]
+      }
 
       sources = [
         "src/include/xnnpack.h",
@@ -43994,7 +44009,12 @@ if (current_cpu == "arm64") {
   # This is a target that cannot depend on //base.
   if (build_with_internal_optimization_guide) {
     source_set("f16-vsin_arch=armv8.2-a+fp16_standalone") {
-      cflags = [ "-march=armv8.2-a+fp16" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+fp16" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+fp16" ]
+      }
 
       sources = [
         "src/include/xnnpack.h",
@@ -44202,7 +44222,12 @@ if (current_cpu == "arm64") {
 
   if (build_with_chromium) {
     source_set("f16-vtanh_arch=armv8.2-a+fp16") {
-      cflags = [ "-march=armv8.2-a+fp16" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+fp16" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+fp16" ]
+      }
 
       sources = [
         "src/include/xnnpack.h",
@@ -44228,7 +44253,12 @@ if (current_cpu == "arm64") {
   # This is a target that cannot depend on //base.
   if (build_with_internal_optimization_guide) {
     source_set("f16-vtanh_arch=armv8.2-a+fp16_standalone") {
-      cflags = [ "-march=armv8.2-a+fp16" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+fp16" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+fp16" ]
+      }
 
       sources = [
         "src/include/xnnpack.h",
@@ -49570,7 +49600,13 @@ if (current_cpu == "arm64") {
   # This is a target that cannot depend on //base.
   if (build_with_internal_optimization_guide) {
     source_set("qd8-f32-qc2w-gemm_arch=armv8.2-a+dotprod_standalone") {
-      cflags = [ "-march=armv8.2-a+dotprod" ]
+      if (!enable_cfi_protection) {
+        cflags = [ "-march=armv8.2-a+dotprod" ]
+      } else {
+        configs -= [ "//arkweb/build/config/sanitizers:armv83a" ]
+        cflags = [ "-march=armv8.2-a+pauth-hint-only+dotprod" ]
+      }
+
 
       sources = [
         "src/include/xnnpack.h",

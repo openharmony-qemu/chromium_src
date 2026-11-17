@@ -406,13 +406,28 @@ component("network_service") {
     "//third_party/re2",
     "//third_party/zstd:decompress",
     "//url",
+    "//arkweb/chromium_ext/services/network:network_service",
   ]
+  if (defined(is_arkweb) && is_arkweb) {
+    deps += [
+      "//base:base_static",
+  ]
+  }
 
-  if (is_linux || is_chromeos) {
+  if (is_linux || is_chromeos || is_ohos) {
     deps += [
       ":network_sandbox_hook",
       "//sandbox/linux:sandbox_services",  # TODO(crbug.com/40220505): remove.
     ]
+    if (is_ohos) {
+      deps += [ "//cef/libcef/features:deps" ]
+    }
+
+    configs += [ "//cef/libcef/features:config" ]
+  }
+
+  if (arkweb_prp_preload) {
+    deps += [ "//arkweb/chromium_ext/services/network/prp_preload:prp_preload", ]
   }
 
   public_deps = [ "//services/network/public/cpp:buildflags" ]

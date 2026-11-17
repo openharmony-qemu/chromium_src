@@ -376,10 +376,31 @@ component("core") {
   sources +=
       rebase_path(blink_core_sources_xmlhttprequest, "", "xmlhttprequest")
   sources += rebase_path(blink_core_sources_preferences, "", "preferences")
+  sources += arkweb_third_patry_blink_renderer_core_exported_sources
+  sources += arkweb_third_patry_blink_renderer_core_frame_sources
+  sources += arkweb_third_patry_blink_renderer_core_html_sources
+  sources += arkweb_third_patry_blink_renderer_core_v8_sources
+  sources += arkweb_third_patry_blink_renderer_core_sources
+  if (defined(arkweb_ai) && arkweb_ai) {
+    sources += arkweb_third_patry_blink_renderer_core_fragment_directive_sources
+  }
 
   configs -= core_config_remove
   configs += core_config_add
   configs += [ "//v8:external_startup_data" ]
+
+  if (defined(arkweb_reader_mode) && arkweb_reader_mode) {
+    import("//arkweb/chromium_ext/third_party/blink/renderer/core/dom/arkweb_blink_renderer_core_dom_ext.gni")
+    sources += arkweb_third_party_blink_renderer_core_dom_sources
+  }
+
+  if (defined(is_arkweb) && is_arkweb) {
+    sources += arkweb_third_patry_blink_renderer_core_html_forms_sources
+  }
+
+  if (arkweb_night_mode) {
+    sources += arkweb_third_party_blink_renderer_core_paint_night_mode_sources
+  }
 
   public_deps = [
     ":buildflags",

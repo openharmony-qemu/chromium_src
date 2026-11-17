@@ -1,32 +1,4 @@
 diff a/base/BUILD.gn b/base/BUILD.gn	(rejected hunks)
-@@ -151,17 +160,26 @@ if (is_fuchsia) {
-       "sync",  # Used by spinning_mutex.h.
-     ]
-   }
- }
- 
-+if (is_ohos) {
-+  config("ohos_system_libs") {
-+    libs = [
-+      "hilog_ndk.z",
-+      "qos"
-+    ]
-+  }
-+}
-+
- buildflag_header("ios_cronet_buildflags") {
-   header = "ios_cronet_buildflags.h"
-   header_dir = "base/message_loop"
-   flags = [ "CRONET_BUILD=$is_cronet_build" ]
- }
- 
--use_epoll = is_linux || is_chromeos || is_android
-+use_epoll = is_linux || is_chromeos || is_android || is_ohos
- 
- # Base and everything it depends on should be a static library rather than
- # a source set. Base is more of a "library" in the classic sense in that many
- # small parts of it are used in many different contexts. This combined with a
- # few static initializers floating around means that dead code stripping
 @@ -263,10 +281,11 @@ component("base") {
      "containers/to_vector.h",
      "containers/unique_ptr_adapters.h",

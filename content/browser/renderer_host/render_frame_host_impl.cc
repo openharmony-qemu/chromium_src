@@ -72,6 +72,9 @@
 #include "components/input/timeout_monitor.h"
 #include "components/input/utils.h"
 #include "components/tracing/common/tracing_switches.h"
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD) && !defined(COMPONENT_BUILD)
+#include "components/security_interstitials/content/security_interstitial_tab_helper.h"
+#endif
 #include "components/viz/common/features.h"
 #include "components/webauthn/core/browser/remote_validation.h"
 #include "content/browser/about_url_loader_factory.h"

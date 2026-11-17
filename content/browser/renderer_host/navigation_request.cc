@@ -12238,6 +12238,13 @@ bool NavigationRequest::ShouldReplaceCurrentEntryForSameUrlNavigation() const {
     return false;
   }
 
+  // set |common_params_->should_replace_current_entry|.
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  if (common_params_->navigation_type !=
+      blink::mojom::NavigationType::DIFFERENT_DOCUMENT) {
+    return false;
+  }
+#else
   // Only (1) cross-document navigations, (2) same-document navigations from
   // browser UI (e.g., address bar or bookmark), and (3) navigations recovering
   // from an error document need to consider replacing the entry for same URL

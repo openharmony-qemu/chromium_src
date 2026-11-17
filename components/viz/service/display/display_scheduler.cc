@@ -740,6 +740,10 @@ DisplayScheduler::AdjustedBeginFrameDeadlineMode() const {
 
 DisplayScheduler::BeginFrameDeadlineMode
 DisplayScheduler::DesiredBeginFrameDeadlineMode() const {
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER) && !defined(COMPONENT_BUILD) // FIXME
+  DESIRED_BEGIN_FRAME_DEADLINE_MODED();
+#endif  // BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+
   if (output_surface_lost_) {
     TRACE_EVENT_INSTANT("viz", "Lost output surface");
     return BeginFrameDeadlineMode::kImmediate;

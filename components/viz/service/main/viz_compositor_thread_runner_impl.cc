@@ -157,6 +157,7 @@ VizCompositorThreadRunnerImpl::VizCompositorThreadRunnerImpl()
     : thread_(CreateAndStartCompositorThread()),
       task_runner_(thread_->task_runner()) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(gpu_sequence_checker_);
+  implUtils = std::make_unique<VizCompositorThreadRunnerImplUtils>(this);
 }
 
 VizCompositorThreadRunnerImpl::~VizCompositorThreadRunnerImpl() {
@@ -165,6 +166,9 @@ VizCompositorThreadRunnerImpl::~VizCompositorThreadRunnerImpl() {
       base::BindOnce(&VizCompositorThreadRunnerImpl::TearDownOnCompositorThread,
                      base::Unretained(this)));
   thread_->Stop();
+#if BUILDFLAG(ARKWEB_OOP_GPU_PROCESS)
+  implUtils->ReportThreadForDestroy(thread_);
+#endif
 }
 
 bool VizCompositorThreadRunnerImpl::CreateHintSessionFactory(

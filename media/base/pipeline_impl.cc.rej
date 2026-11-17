@@ -21,21 +21,6 @@ diff a/media/base/pipeline_impl.cc b/media/base/pipeline_impl.cc	(rejected hunks
      scoped_refptr<base::SingleThreadTaskRunner> main_task_runner,
      MediaLog* media_log)
      : media_task_runner_(std::move(media_task_runner)),
-@@ -293,10 +330,14 @@ PipelineImpl::RendererWrapper::~RendererWrapper() {
- 
- void PipelineImpl::RendererWrapper::Start(
-     StartType start_type,
-     Demuxer* demuxer,
-     std::unique_ptr<Renderer> default_renderer,
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+    RequestSurfaceCB request_surface_cb,
-+    VideoDecoderChangedCB decoder_changed_cb,
-+#endif // ARKWEB_VIDEO_ASSISTANT
-     base::WeakPtr<PipelineImpl> weak_pipeline) {
-   DCHECK(media_task_runner_->RunsTasksInCurrentSequence());
-   DCHECK(state_ == State::kCreated || state_ == State::kStopped)
-       << "Received start in unexpected state: " << GetStateString(state_);
-   DCHECK(!demuxer_);
 @@ -1051,10 +1105,18 @@ void PipelineImpl::RendererWrapper::CompleteSeek(base::TimeDelta seek_time,
    {
      base::AutoLock auto_lock(shared_state_lock_);

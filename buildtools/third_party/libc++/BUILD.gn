@@ -555,6 +555,13 @@ target(libcxx_target_type, "libc++") {
 
   deps = [ "//third_party/llvm-libc:llvm-libc-shared" ]
 
+  if(use_custom_libcxx && enable_cfi_protection) {
+    configs -= [ 
+      "//arkweb/build/config/sanitizers:ptrauth_base",
+      "//arkweb/build/config/sanitizers:armv83a",
+    ]
+  }
+
   if (use_clang_modules) {
     # TODO(https://github.com/llvm/llvm-project/issues/127012): We don't enable
     # Clang modules for libc++ as libc++'s iostream.cpp has ODR issue

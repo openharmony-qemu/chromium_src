@@ -1057,6 +1057,11 @@ bool AutofillAgent::DidReceiveKeyDown(const WebElement& element,
 
 void AutofillAgent::OpenTextDataListChooser(const WebInputElement& element) {
   DCHECK(form_util::MaybeWasOwnedByFrame(element, unsafe_render_frame()));
+#if BUILDFLAG(ARKWEB_DATALIST)
+  if (is_popup_possibly_visible_ || last_left_mouse_down_or_gesture_tap_in_node_caused_focus_) {
+    return;
+  }
+#endif
   std::optional<PasswordSuggestionRequest> password_request =
       password_autofill_agent_
           ? password_autofill_agent_->CreateRequestForDomain(

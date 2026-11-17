@@ -82,22 +82,6 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
      ShowSuggestions(
          element, AutofillSuggestionTriggerSource::kTextFieldDidReceiveKeyDown,
          /*form_cache=*/{},
-@@ -932,10 +992,15 @@ void AutofillAgent::TextFieldDidReceiveKeyDown(const WebInputElement& element,
-   }
- }
- 
- void AutofillAgent::OpenTextDataListChooser(const WebInputElement& element) {
-   DCHECK(form_util::MaybeWasOwnedByFrame(element, unsafe_render_frame()));
-+#if BUILDFLAG(ARKWEB_DATALIST)
-+  if (is_popup_possibly_visible_ || last_left_mouse_down_or_gesture_tap_in_node_caused_focus_) {
-+    return;
-+  }
-+#endif
-   ShowSuggestions(
-       element, AutofillSuggestionTriggerSource::kOpenTextDataListChooser,
-       /*form_cache=*/{},
-       password_autofill_agent_->CreateRequestForDomain(
-           element, AutofillSuggestionTriggerSource::kOpenTextDataListChooser,
 @@ -1172,10 +1237,16 @@ void AutofillAgent::ApplyFieldAction(
          form_util::MaybeWasOwnedByFrame(form_control, unsafe_render_frame()));
      ClearPreviewedForm();

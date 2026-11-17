@@ -492,6 +492,11 @@ void ExtensionActionRunner::DidFinishNavigation(
 }
 
 void ExtensionActionRunner::WebContentsDestroyed() {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (!web_contents() || ExtensionTabUtil::GetTabId(web_contents()) < 0) {
+    return;
+  }
+#endif
   ExtensionActionDispatcher::Get(browser_context_)
       ->ClearAllValuesForTab(web_contents(),
                              /*web_contents_being_destroyed=*/true);

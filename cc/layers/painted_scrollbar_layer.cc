@@ -295,6 +295,7 @@ bool PaintedScrollbarLayer::UpdateThumbIfNeeded() {
     }
     return updated;
   }
+#endif
 
   gfx::Size thumb_size = scrollbar_.Read(*this)->ThumbRect().size();
   gfx::Size scaled_thumb_size = LayerSizeToContentSize(thumb_size);

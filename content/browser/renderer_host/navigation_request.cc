@@ -12273,6 +12273,7 @@ bool NavigationRequest::ShouldReplaceCurrentEntryForSameUrlNavigation() const {
        blink::mojom::NavigationType::DIFFERENT_DOCUMENT)) {
     return false;
   }
+#endif
   // Form submissions to the same url should not replace.
   if (begin_params_->is_form_submission) {
     return false;

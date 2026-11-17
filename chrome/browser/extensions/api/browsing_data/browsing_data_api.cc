@@ -388,6 +388,7 @@ void BrowsingDataRemoverFunction::StartRemoving() {
   }
   OnTaskFinished();
 }
+#endif
 
 bool BrowsingDataRemoverFunction::ParseOriginTypeMask(
     const base::DictValue& options,

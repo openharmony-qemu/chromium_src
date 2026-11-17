@@ -427,15 +427,3 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    // will get restored, too.
    if (IsServedFromBackForwardCache()) {
      return GetRenderFrameHostRestoredFromBackForwardCache()
-@@ -10681,10 +11069,11 @@ bool NavigationRequest::ShouldReplaceCurrentEntryForSameUrlNavigation() const {
-   if (!is_same_document_navigation_from_browser_ui &&
-       (common_params_->navigation_type !=
-        blink::mojom::NavigationType::DIFFERENT_DOCUMENT)) {
-     return false;
-   }
-+#endif
-   // Form submissions to the same url should not replace.
-   if (begin_params_->is_form_submission)
-     return false;
- 
-   // If the initiating frame is cross-origin to the target frame, do not

@@ -39,5 +39,6 @@ const char kPasswordManagerHelpCenteriOSURL[] =
 const char kManageMyPasswordsURL[] = "https://passwords.google.com/app";
 
 const char kReferrerURL[] = "https://passwords.google/";
+#endif
 
 }  // namespace password_manager

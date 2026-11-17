@@ -311,6 +311,7 @@ int ThreadTypeToNiceValue(const ThreadType thread_type) {
       return -8;
     case ThreadType::kRealtimeAudio:
       return -10;
+#endif
   }
 }
 

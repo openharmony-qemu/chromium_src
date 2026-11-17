@@ -112,24 +112,6 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
      }
    }
  
-@@ -5436,15 +5689,17 @@ FrameTree* WebContentsImpl::CreateNewWindow(
-     pending_contents_[id] =
-         CreatedWindow(std::move(new_contents), params.target_url);
-     AddWebContentsDestructionObserver(new_contents_impl);
-   }
- 
-+#if !BUILDFLAG(ARKWEB_MULTI_WINDOW)
-   if (delegate_) {
-     delegate_->WebContentsCreated(this, render_process_id,
-                                   opener->GetRoutingID(), params.frame_name,
-                                   params.target_url, new_contents_impl);
-   }
-+#endif  // BUILDFLAG(ARKWEB_MULTI_WINDOW)
- 
-   observers_.NotifyObservers(&WebContentsObserver::DidOpenRequestedURL,
-                              new_contents_impl, opener, params.target_url,
-                              params.referrer.To<Referrer>(), params.disposition,
-                              ui::PAGE_TRANSITION_LINK,
 @@ -7300,10 +7577,14 @@ bool WebContentsImpl::FocusLocationBarByDefault() {
  }
  

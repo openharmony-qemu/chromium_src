@@ -6158,12 +6158,14 @@ FrameTree* WebContentsImpl::CreateNewWindow(
     AddWebContentsDestructionObserver(new_contents_impl);
   }
 
+#if !BUILDFLAG(ARKWEB_MULTI_WINDOW)
   if (delegate_) {
     delegate_->WebContentsCreated(
         this,
         GlobalRenderFrameHostId(render_process_id, opener->GetRoutingID()),
         params.frame_name, params.target_url, new_contents_impl);
   }
+#endif  // BUILDFLAG(ARKWEB_MULTI_WINDOW)
 
   observers_.NotifyObservers(&WebContentsObserver::DidOpenRequestedURL,
                              new_contents_impl, opener, params.target_url,

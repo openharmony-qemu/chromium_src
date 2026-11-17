@@ -333,6 +333,10 @@ BASE_FEATURE(kProxyOverrideRulesFixUnsetSystemProxy,
 
 //============================= ProxyConfigServiceImpl =======================
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && !defined(COMPONENT_BUILD)
+#include "arkweb/chromium_ext/components/proxy_config/pref_proxy_config_tracker_impl_for_include_file.cc"
+#endif // ARKWEB_ARKWEB_EXTENSIONS
+
 ProxyConfigServiceImpl::ProxyConfigServiceImpl(
     std::unique_ptr<net::ProxyConfigService> base_service,
     ProxyPrefs::ConfigState initial_config_state,

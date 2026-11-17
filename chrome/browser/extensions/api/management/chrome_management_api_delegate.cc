@@ -46,7 +46,11 @@ class ManagementSetEnabledFunctionInstallPromptDelegate
                            OnInstallPromptDone,
                        weak_factory_.GetWeakPtr()),
         extension, nullptr,
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+        ExtensionInstallPrompt::GetOhosShowDialogCallback());
+#else
         ExtensionInstallPrompt::GetDefaultShowDialogCallback());
+#endif
   }
 
   ManagementSetEnabledFunctionInstallPromptDelegate(

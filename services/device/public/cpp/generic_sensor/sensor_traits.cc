@@ -88,6 +88,9 @@ double GetSensorDefaultFrequency(mojom::SensorType type) {
           SensorType::RELATIVE_ORIENTATION_QUATERNION>::kDefaultFrequency;
     // No default so the compiler will warn us if a new type is added.
   }
+#if BUILDFLAG(ARKWEB_SENSOR)
+  NOTREACHED() << "Unknown sensor type " << type;
+#endif
 }
 
 bool IsValidSensorFrequency(double frequency) {

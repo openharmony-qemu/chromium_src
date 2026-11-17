@@ -1,21 +1,4 @@
 diff a/pdf/paint_manager.cc b/pdf/paint_manager.cc	(rejected hunks)
-@@ -194,11 +199,16 @@ void PaintManager::EnsureCallbackPending() {
-       FROM_HERE, base::BindOnce(&PaintManager::OnManualCallbackComplete,
-                                 weak_factory_.GetWeakPtr()));
-   manual_callback_pending_ = true;
- }
- 
-+#if BUILDFLAG(ARKWEB_PDF)
-+void PaintManager::DoPaint(bool is_repainting) {
-+  TRACE_EVENT0("media", "PaintManager::DoPaint");
-+#else
- void PaintManager::DoPaint() {
-+#endif
-   base::AutoReset<bool> auto_reset_in_paint(&in_paint_, true);
- 
-   DCHECK(aggregator_.HasPendingUpdate());
- 
-   // Apply any pending resize. Setting the graphics to this class must happen
 @@ -310,13 +344,25 @@ void PaintManager::DoPaint() {
      // over the stale data in `skia_rect` in `surface_`.
      SkPaint paint;

@@ -318,7 +318,12 @@ std::unique_ptr<PaintManager::BufferData> PaintManager::GetBuffer() {
                                       buffer_return_weak_factory_.GetWeakPtr());
 }
 
+#if BUILDFLAG(ARKWEB_PDF)
+void PaintManager::DoPaint(bool is_repainting) {
+  TRACE_EVENT0("media", "PaintManager::DoPaint");
+#else
 void PaintManager::DoPaint() {
+#endif
   base::AutoReset<bool> auto_reset_in_paint(&in_paint_, true);
 
   DCHECK(aggregator_.HasPendingUpdate());

@@ -79,7 +79,7 @@ const char kPartialSiteIsolationMemoryThresholdParamName[] =
 // kSiteIsolationMemoryThresholdsAndroid or default values.
 BASE_FEATURE(kSiteIsolationEnableMemoryThresholdAndroid,
              base::FEATURE_ENABLED_BY_DEFAULT);
-#endif  // BUILDFLAG(IS_ANDROID)
+#endif  // BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_SITE_ISOLATION)
 
 // Controls the rollout of the IsolateOriginsShortlist policy, which allows
 // isolating a shortlist of critical origins on resource-constrained devices

@@ -1,17 +1,4 @@
 diff a/chrome/app/chrome_main_delegate.cc b/chrome/app/chrome_main_delegate.cc	(rejected hunks)
-@@ -188,11 +188,11 @@
- #include "base/nix/scoped_xdg_activation_token_injector.h"
- #include "ui/linux/display_server_utils.h"
- #endif
- 
- #if BUILDFLAG(IS_MAC) || BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ANDROID) || \
--    BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
-+    BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
- #include "chrome/browser/policy/policy_path_parser.h"
- #include "components/crash/core/app/crashpad.h"
- #endif
- 
- #if BUILDFLAG(ENABLE_EXTENSIONS_CORE)
 @@ -211,18 +211,26 @@
  
  #if BUILDFLAG(IS_OZONE)

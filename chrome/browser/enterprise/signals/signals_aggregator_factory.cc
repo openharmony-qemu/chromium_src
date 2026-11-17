@@ -42,13 +42,13 @@
 #include "chrome/browser/enterprise/util/affiliation.h"
 #endif
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
 #include "components/device_signals/core/browser/android/android_signals_collector.h"
 #else
 #include "chrome/browser/enterprise/signals/system_signals_service_host_factory.h"
 #include "components/device_signals/core/browser/desktop/desktop_os_signals_collector.h"
 #include "components/device_signals/core/browser/system_signals_service_host.h"
-#endif  // BUILDFLAG(IS_ANDROID)
+#endif  // BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
 
 #if BUILDFLAG(IS_MAC)
 #include "components/device_signals/core/browser/mac/plist_settings_client.h"

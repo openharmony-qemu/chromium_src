@@ -1,27 +1,4 @@
 diff a/chrome/browser/policy/configuration_policy_handler_list_factory.cc b/chrome/browser/policy/configuration_policy_handler_list_factory.cc	(rejected hunks)
-@@ -249,18 +249,20 @@
- 
- #if BUILDFLAG(ENABLE_SPELLCHECK)
- #include "components/spellcheck/browser/pref_names.h"
- #endif  // BUILDFLAG(ENABLE_SPELLCHECK)
- 
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
-+    BUILDFLAG(IS_OHOS)
- #include "chrome/browser/browser_switcher/browser_switcher_prefs.h"
- #include "chrome/browser/enterprise/idle/action.h"
- #include "chrome/browser/enterprise/signin/enterprise_signin_prefs.h"
- #include "chrome/browser/external_protocol/auto_launch_protocols_policy_handler.h"
- #include "components/device_signals/core/browser/pref_names.h"  // nogncheck due to crbug.com/1125897
- #include "components/proxy_config/proxy_config_pref_names.h"
--#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
-+        // BUILDFLAG(IS_OHOS)
- 
- #if BUILDFLAG(ENTERPRISE_CLIENT_CERTIFICATES)
- #include "components/enterprise/client_certificates/core/prefs.h"
- #endif  // BUILDFLAG(ENTERPRISE_CLIENT_CERTIFICATES)
- 
 @@ -2431,19 +2436,22 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
  #if !BUILDFLAG(IS_CHROMEOS)
    { key::kCAPlatformIntegrationEnabled,

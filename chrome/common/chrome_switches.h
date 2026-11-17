@@ -1047,7 +1047,7 @@ inline constexpr char kDebugPrint[] = "debug-print";
 #endif
 
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_MAC) || \
-    BUILDFLAG(IS_WIN)
+    BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
 // Causes the browser to launch directly in guest mode.
 inline constexpr char kGuest[] = "guest";
 

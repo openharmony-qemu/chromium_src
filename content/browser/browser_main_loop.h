@@ -377,7 +377,7 @@ class CONTENT_EXPORT BrowserMainLoop {
   std::unique_ptr<tracing::StartupTracingController>
       startup_tracing_controller_;
   std::unique_ptr<BackgroundTracingManagerImpl> background_tracing_manager_;
-#if !BUILDFLAG(IS_ANDROID)
+#if !BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   std::unique_ptr<viz::HostFrameSinkManager> host_frame_sink_manager_;
 
   // Reports on the compositing mode in the system for clients to submit

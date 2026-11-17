@@ -1,23 +1,4 @@
 diff a/chrome/browser/ui/browser_window/public/browser_window_features.h b/chrome/browser/ui/browser_window/public/browser_window_features.h	(rejected hunks)
-@@ -103,16 +103,16 @@ class PdfInfoBarController;
- namespace default_browser {
- class PinInfoBarController;
- }  // namespace default_browser
- #endif
- 
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
- class ProfileCustomizationBubbleSyncController;
- namespace session_restore_infobar {
- class SessionRestoreInfobarController;
- }
--#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
- 
- #if !BUILDFLAG(IS_CHROMEOS)
- class DownloadToolbarUIController;
- #endif
- 
 @@ -465,17 +465,17 @@ class BrowserWindowFeatures {
  
    BrowserSelectFileDialogController* browser_select_file_dialog_controller() {

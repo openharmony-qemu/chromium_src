@@ -41,9 +41,18 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+#include "base/supports_user_data.h"
+#endif
+
 namespace download {
 class DownloadFile;
 class DownloadItemImplDelegate;
+class ArkWebDownloadItemImplExt;
+
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+bool CallIsCancellation(DownloadInterruptReason reason);
+#endif
 
 // See download_item.h for usage.
 class COMPONENTS_DOWNLOAD_EXPORT DownloadItemImpl
@@ -53,6 +62,11 @@ class COMPONENTS_DOWNLOAD_EXPORT DownloadItemImpl
   SANITIZED_OBJECT();
 
  public:
+  friend ArkWebDownloadItemImplExt;
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  friend class ArkWebDownloadItemImplExtTest;
+#endif
+  virtual ArkWebDownloadItemImplExt *AsArkWebDownloadItemImplExt() { return nullptr; }
   // Information about the initial request that triggers the download. Most of
   // the fields are immutable after the DownloadItem is successfully
   // created. However, it is possible that the url chain is changed when
@@ -944,6 +958,10 @@ class COMPONENTS_DOWNLOAD_EXPORT DownloadItemImpl
   bool allow_auto_open_after_completion_ = true;
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+  std::string request_method_;
+#endif
+
   THREAD_CHECKER(thread_checker_);
 
   scoped_refptr<network::SharedURLLoaderFactory> url_loader_factory_;
@@ -952,5 +970,7 @@ class COMPONENTS_DOWNLOAD_EXPORT DownloadItemImpl
 };
 
 }  // namespace download
+
+#include "arkweb/chromium_ext/components/download/internal/common/arkweb_download_item_impl_ext.h"
 
 #endif  // COMPONENTS_DOWNLOAD_PUBLIC_COMMON_DOWNLOAD_ITEM_IMPL_H_

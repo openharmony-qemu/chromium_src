@@ -80,22 +80,6 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_p
    void RequestSeekBackward(base::TimeDelta seek_time) override;
    void RequestSeekTo(base::TimeDelta seek_time) override;
    void RequestEnterPictureInPicture() override {}
-@@ -888,10 +1071,15 @@ class CORE_EXPORT HTMLMediaElement
-   double fragment_end_time_;
- 
-   typedef unsigned PendingActionFlags;
-   PendingActionFlags pending_action_flags_;
- 
-+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
-+  String media_title_;
-+  String video_poster_;
-+#endif  // ARKWEB_MEDIA_AVSESSION
-+
-   // FIXME: HTMLMediaElement has way too many state bits.
-   bool playing_ : 1;
-   bool should_delay_load_event_ : 1;
-   bool have_fired_loaded_data_ : 1;
-   bool can_autoplay_ : 1;
 @@ -1076,14 +1268,43 @@ class CORE_EXPORT HTMLMediaElement
    Member<DisallowNewWrapper<
        HeapMojoAssociatedReceiverSet<media::mojom::blink::MediaPlayer,

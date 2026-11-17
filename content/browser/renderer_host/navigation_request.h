@@ -3584,6 +3584,10 @@ class CONTENT_EXPORT NavigationRequest
   // or another MimeHandler.
   const EmbedderIsolationInfo embedder_isolation_info_;
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  std::string extra_headers_;
+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
+
   // Indicates that this navigation is an embedder-initiated navigation of a
   // fenced frame root. That is to say, the navigation is caused by a `src`
   // attribute mutation on the <fencedframe> element, which cannot be performed

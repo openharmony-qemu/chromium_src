@@ -222,6 +222,28 @@ class VIZ_COMMON_EXPORT CopyOutputResult {
     return tracked_element_rects_;
   }
 
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  void SetDumpFrameId(uint64_t id) {
+    dump_frame_id_ = id;
+  }
+
+  uint64_t DumpFrameId() const {
+    return dump_frame_id_;
+  }
+
+  void SetDumpFramePath(const std::string path) {
+    dump_frame_path_ = path;
+  }
+
+  std::string DumpFramePath() const {
+    return dump_frame_path_;
+  }
+#endif
+
+  ArkwebCopyOutputResultUtils* copy_output_result_utils() {
+    return copy_output_result_utils_.get();
+  }
+
  protected:
   // Lock the content of SkBitmap returned from AsSkBitmap() call.
   // Return true, if lock operation is successful, implementations should
@@ -255,6 +277,11 @@ class VIZ_COMMON_EXPORT CopyOutputResult {
 
   // Cached bitmap returned by the default implementation of AsSkBitmap().
   mutable SkBitmap cached_bitmap_;
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  uint64_t dump_frame_id_ = 0;
+  std::string dump_frame_path_ = "";
+#endif
+  std::unique_ptr<ArkwebCopyOutputResultUtils> copy_output_result_utils_;
 
   TrackedElementRects tracked_element_rects_;
 };

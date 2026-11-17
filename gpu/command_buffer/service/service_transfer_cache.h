@@ -29,10 +29,12 @@
 #include "third_party/skia/include/core/SkImageInfo.h"
 #include "third_party/skia/include/core/SkRefCnt.h"
 #include "third_party/skia/include/core/SkYUVAInfo.h"
+#include "arkweb/build/features/features.h"
 
 class GrDirectContext;
 
 namespace gpu {
+class ServiceTransferCacheExt;
 
 // ServiceTransferCache is a GPU process interface for retrieving cached entries
 // from the transfer cache. These entries are populated by client calls to the

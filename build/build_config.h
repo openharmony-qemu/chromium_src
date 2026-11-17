@@ -281,6 +281,30 @@
 #define BUILDFLAG_INTERNAL_ARCH_CPU_PTRAUTH() (0)
 #endif
 
+#if defined(OS_OHOS)
+#define BUILDFLAG_INTERNAL_IS_OHOS() (1)
+#else
+#define BUILDFLAG_INTERNAL_IS_OHOS() (0)
+#endif
+
+#if defined(IS_ARKWEB_TRUE)
+#define BUILDFLAG_INTERNAL_IS_ARKWEB() (1)
+#else
+#define BUILDFLAG_INTERNAL_IS_ARKWEB() (0)
+#endif
+
+#if defined(ENABLE_ARKWEB_EXT_TRUE)
+#define BUILDFLAG_INTERNAL_ENABLE_ARKWEB_EXT() (1)
+#else
+#define BUILDFLAG_INTERNAL_ENABLE_ARKWEB_EXT() (0)
+#endif
+
+#if defined(IS_ARKWEB_EXT_TRUE)
+#define BUILDFLAG_INTERNAL_IS_ARKWEB_EXT() (1)
+#else
+#define BUILDFLAG_INTERNAL_IS_ARKWEB_EXT() (0)
+#endif
+
 // Compiler detection. Note: clang masquerades as GCC on POSIX and as MSVC on
 // Windows.
 #if defined(__GNUC__)

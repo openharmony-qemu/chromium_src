@@ -331,6 +331,12 @@ class NET_EXPORT_PRIVATE HostResolverDnsTask final {
   // transactions should timeout more quickly.
   bool fallback_available_;
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  bool secure_fallback_{false};
+  bool need_to_sniff_ip_result_ = false;
+  std::unique_ptr<ArkWebHostResolverDnsTaskExt> utils;
+#endif
+
   const HostResolver::HttpsSvcbOptions https_svcb_options_;
   const EchMode ech_mode_;
 
@@ -342,6 +348,10 @@ class NET_EXPORT_PRIVATE HostResolverDnsTask final {
   bool https_disabled_ = false;
 
   std::optional<DohResolutionDetails> doh_details_;
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  std::vector<IPEndPoint> truncation_results_ = {};
+#endif
 
   base::WeakPtrFactory<HostResolverDnsTask> weak_ptr_factory_{this};
 };

@@ -226,6 +226,11 @@ class PageHandler : public DevToolsDomainHandler,
                                      std::string* identifier) override;
   Response RemoveScriptToEvaluateOnLoad(const std::string& identifier) override;
 
+// do not turn off ARKWEB_AUTOLAYOUT or build will fail here
+#if BUILDFLAG(ARKWEB_AUTOLAYOUT)
+  Response GetPageVisibility(bool* is_visible) override;
+#endif // ARKWEB_AUTOLAYOUT
+
   Response AssureTopLevelActiveFrame();
 
  private:

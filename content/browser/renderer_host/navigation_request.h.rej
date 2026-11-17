@@ -13,18 +13,3 @@ diff a/content/browser/renderer_host/navigation_request.h b/content/browser/rend
            renderer_cancellation_listener = mojo::NullReceiver(),
        std::optional<std::u16string> embedder_shared_storage_context =
            std::nullopt);
-@@ -3059,10 +3127,14 @@ class CONTENT_EXPORT NavigationRequest
-   // Indicates that this navigation is for PDF content in a renderer. On
-   // Android, this can only be true when a PDF NativePage is created for
-   // a main frame navigation.
-   bool is_pdf_ = false;
- 
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  std::string extra_headers_;
-+#endif // BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+
-   // Indicates that this navigation is an embedder-initiated navigation of a
-   // fenced frame root. That is to say, the navigation is caused by a `src`
-   // attribute mutation on the <fencedframe> element, which cannot be performed
-   // from inside the fenced frame tree.
-   // TODO(crbug.com/40202462): Make this `const` again once ShadowDOM is gone.

@@ -169,6 +169,9 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
   bool DrawAndSwap(const DrawAndSwapParams& params) override;
   void DidFinishFrame(const BeginFrameId& frame_id,
                       DisplaySchedulerDrawResult result) override;
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+  void ReenableSwapCheck(const SurfaceId& surface_id, int width, int height) override;
+#endif // ARKWEB_MAXIMIZE_RESIZE
   int GetCurrentAllocatedBuffers() const override;
 
   // OutputSurfaceClient implementation.
@@ -176,6 +179,9 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
                                 gfx::GpuFenceHandle release_fence) override;
   void DidReceiveCALayerParams(gfx::CALayerParams ca_layer_params) override;
   void DidSwapWithSize(const gfx::Size& pixel_size) override;
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE) && !defined(COMPONENT_BUILD)
+  void DidSwapWithRotate(const gfx::Size& pixel_size) override;
+#endif // ARKWEB_ROTATE_RESIZE
   void DidReceivePresentationFeedback(
       const gfx::PresentationFeedback& feedback) override;
   void DidReceiveReleasedOverlays(

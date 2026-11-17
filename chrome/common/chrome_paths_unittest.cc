@@ -82,6 +82,7 @@ TEST(ChromePaths, UserCacheDir) {
 #else
   EXPECT_EQ(non_special_profile_dir.value(), cache_dir.value());
 #endif
+#endif
 }
 
 #if BUILDFLAG(IS_ANDROID)

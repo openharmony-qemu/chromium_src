@@ -32,28 +32,6 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
  #include "components/captive_portal/content/captive_portal_tab_helper.h"
  #include "components/captive_portal/content/captive_portal_url_loader_throttle.h"
  #endif
-@@ -989,19 +1025,21 @@ GetRendererConfiguration(content::RenderProcessHost* render_process_host) {
-   channel->GetRemoteAssociatedInterface(&renderer_configuration);
-   return renderer_configuration;
- }
- #endif  // !BUILDFLAG(IS_ANDROID)
- 
-+#if !BUILDFLAG(IS_OHOS)
- bool ShouldHonorPolicies() {
- #if BUILDFLAG(IS_WIN)
-   return policy::ManagementServiceFactory::GetForPlatform()
-              ->GetManagementAuthorityTrustworthiness() >=
-          policy::ManagementAuthorityTrustworthiness::TRUSTED;
- #else
-   return true;
- #endif
- }
-+#endif
- 
- // Used by Enterprise policy. Disable blocking of navigations toward external
- // applications from a sandboxed iframe.
- // https://chromestatus.com/feature/5680742077038592
- const char kDisableSandboxExternalProtocolSwitch[] =
 @@ -2014,11 +2067,15 @@ bool ChromeContentBrowserClient::ShouldTreatURLSchemeAsFirstPartyWhenTopLevel(
    // a list of available accounts on the NTP (chrome://new-tab-page), etc.
    if (is_embedded_origin_secure && scheme == content::kChromeUIScheme) {

@@ -410,6 +410,7 @@ bool ShouldAddLocale(const base::FilePath& locale_folder,
   return true;
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 std::string CurrentLocaleOrDefault() {
   const std::optional<LanguageTag>& current_tag = GetProcessLocale();
   if (current_tag) {
@@ -417,6 +418,7 @@ std::string CurrentLocaleOrDefault() {
   }
   return "en";
 }
+#endif
 
 void GetAllLocales(std::set<std::string>* all_locales) {
   for (const LanguageTag& tag : base::i18n::GetSupportedIcuLocales()) {
@@ -430,6 +432,7 @@ std::vector<LanguageTag> GetAllFallbackLocales(
       GetProcessLocale().value_or(GetKnownLanguageTag("en"));
   std::vector<LanguageTag> all_fallback_locales;
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   // Use the preferred locale if available. Otherwise, fall back to the
   // application locale or the application locale's parent locales. Thus, a
   // preferred locale of "en_CA" with an application locale of "en_GB" will
@@ -439,6 +442,7 @@ std::vector<LanguageTag> GetAllFallbackLocales(
       *preferred_tag != application_locale_tag) {
     all_fallback_locales.push_back(*preferred_tag);
   }
+#endif
 
   if (application_locale_tag != default_locale) {
     std::vector<LanguageTag> lineage = application_locale_tag.GetLineage();

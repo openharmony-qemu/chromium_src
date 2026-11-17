@@ -1223,6 +1223,7 @@ GetRendererConfiguration(content::RenderProcessHost* render_process_host) {
 }
 #endif
 
+#if !BUILDFLAG(IS_OHOS)
 bool ShouldHonorPolicies() {
   bool management_check_required = false;
 
@@ -1243,6 +1244,7 @@ bool ShouldHonorPolicies() {
   }
   return true;
 }
+#endif
 
 // Used by Enterprise policy. Disable blocking of navigations toward external
 // applications from a sandboxed iframe.

@@ -132,6 +132,7 @@ void ExtensionActionDispatcher::DispatchExtensionActionClicked(
   }
 }
 
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 void ExtensionActionDispatcher::ClearAllValuesForTab(
     content::WebContents* web_contents,
     bool web_contents_being_destroyed) {
@@ -157,6 +158,7 @@ void ExtensionActionDispatcher::ClearAllValuesForTab(
     }
   }
 }
+#endif
 
 ExtensionPrefs* ExtensionActionDispatcher::GetExtensionPrefs() {
   // This lazy initialization is more than just an optimization, because it

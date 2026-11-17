@@ -38,6 +38,7 @@ ExtensionFunction::ResponseAction TopSitesGetFunction::Run() {
   // already populated.
   return did_respond() ? AlreadyResponded() : RespondLater();
 }
+#endif
 
 void TopSitesGetFunction::OnMostVisitedURLsAvailable(
     const history::MostVisitedURLList& data) {

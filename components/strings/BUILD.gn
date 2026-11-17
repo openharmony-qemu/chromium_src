@@ -229,6 +229,12 @@ grit_strings("privacy_sandbox_strings") {
           xtb_locales,
           [ "privacy_sandbox_strings_{{source_name_part}}.xtb" ])
   outputs = [ "grit/privacy_sandbox_strings.h" ]
+#ifdef arkweb_i18n
+  if (arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+  }
+
+  #endif
 
   if (is_android) {
     create_android_resources = true

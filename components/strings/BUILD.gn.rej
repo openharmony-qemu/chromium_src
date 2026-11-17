@@ -31,20 +31,3 @@ diff a/components/strings/BUILD.gn b/components/strings/BUILD.gn	(rejected hunks
    }
  }
  
-@@ -72,10 +91,16 @@ if (is_android) {
- }
- 
- grit_strings("privacy_sandbox_strings") {
-   source = "../privacy_sandbox_strings.grd"
-   outputs = [ "grit/privacy_sandbox_strings.h" ]
-+#ifdef arkweb_i18n
-+  if (arkweb_i18n) {
-+    locales = all_chrome_locales + extra_locales
-+  }
-+
-+  #endif
- 
-   if (is_android) {
-     create_android_resources = true
-   }
- }

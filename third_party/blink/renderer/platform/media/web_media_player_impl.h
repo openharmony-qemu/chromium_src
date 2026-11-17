@@ -1185,6 +1185,38 @@ class PLATFORM_EXPORT WebMediaPlayerImpl
   bool has_reported_hardware_context_reset_recovery_umas_ = false;
 #endif  // BUILDFLAG(IS_WIN)
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER) || BUILDFLAG(ARKWEB_MEDIA_HLS)
+  bool should_create_custom_renderer_ = false;
+  bool should_overlay_ = false;
+  media::RendererType primitive_renderer_type_ =
+      media::RendererType::kRendererImpl;
+  std::string poster_url_;
+  int native_texture_id_ = 0;
+  bool has_video_natural_size_ = false;
+  uint32_t initial_preload_ =
+      static_cast<uint32_t>(media::DataSource::METADATA);
+  media::Renderer::OnGetRectCallback on_get_rect_cb_;
+  media::ActionReason action_reason_ = media::ActionReason::kNormal;
+  media::MediaPlayerUrlParams media_player_url_params_;
+#endif
+
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  bool was_playing_when_entering_bfcache_ = false;
+#endif // ARKWEB_BFCACHE
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  media::SurfaceCreatedCB surface_created_cb_;
+  int32_t video_surface_id_ = -1;
+  bool support_video_surface_ = true;
+  bool has_page_hidden_when_paused_ = false;
+  int64_t last_frame_timestamp_ = -1;
+#endif // ARKWEB_VIDEO_ASSISTANT
+
+#if BUILDFLAG(ARKWEB_PIP)
+  bool skip_surface_recover_ = false;
+  bool pip_enabled_ = false;
+#endif // ARKWEB_PIP
+
   base::WeakPtr<WebMediaPlayerImpl> weak_this_;
   base::WeakPtrFactory<WebMediaPlayerImpl> weak_factory_{this};
 };

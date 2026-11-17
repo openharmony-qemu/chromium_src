@@ -359,13 +359,34 @@ class BASE_EXPORT PlatformThreadApple : public PlatformThreadBase {
 };
 #endif  // BUILDFLAG(IS_APPLE)
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 class ThreadTypeDelegate;
 
 class BASE_EXPORT PlatformThreadLinux : public PlatformThreadBase {
  public:
+#if BUILDFLAG(IS_OHOS)
+  static constexpr struct sched_param kRealTimeAudioPrio = {
+    8, 0,
+#if _REDIR_TIME64
+    {0, 0, 0, 0},
+#else
+    {{0, 0}, {0, 0}},
+#endif
+    0
+  };
+  static constexpr struct sched_param kRealTimeDisplayPrio = {
+    6, 0,
+#if _REDIR_TIME64
+    {0, 0, 0, 0},
+#else
+    {{0, 0}, {0, 0}},
+#endif
+    0
+  };
+#else
   static constexpr struct sched_param kRealTimeAudioPrio = {8};
   static constexpr struct sched_param kRealTimeDisplayPrio = {6};
+#endif  // BUILDFLAG(IS_OHOS)
 
   // Sets a delegate which handles thread type changes for this process. This
   // must be externally synchronized with any call to SetCurrentThreadType.

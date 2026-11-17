@@ -2173,6 +2173,10 @@ void URLLoader::NotifyCompleted(int error_code) {
     }
     status.exists_in_cache = url_request_->response_info().was_cached;
     status.completion_time = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_NETWORK_DFX)
+    TRACE_EVENT1("navigation", "PAGE_LOAD_TIME",
+                 "responseEnd", status.completion_time);
+#endif
     status.encoded_data_length = url_request_->GetTotalReceivedBytes();
     // For responses served from cache where the original encoded body size
     // is stored (e.g., shared dictionary compressed responses where the cache
@@ -2187,6 +2191,14 @@ void URLLoader::NotifyCompleted(int error_code) {
     status.decoded_body_length = total_written_bytes_;
     status.resolve_error_info =
         url_request_->response_info().resolve_error_info;
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+    if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+            ::switches::kEnableNwebEx)) {
+      status.used_fallback_proxy = url_request_->used_fallback_proxy();
+      status.needs_reload_with_fallback_proxy =
+          url_request_->needs_reload_with_fallback_proxy();
+    }
+#endif
     if (trust_token_interceptor_ && trust_token_interceptor_->status()) {
       status.trust_token_operation_status = *trust_token_interceptor_->status();
     }
@@ -2197,9 +2209,25 @@ void URLLoader::NotifyCompleted(int error_code) {
       status.ssl_info = url_request_->ssl_info();
     }
 
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+    if (url_loader_utils_ && url_request_->context()) {
+      url_loader_utils_->PopulateURLLoaderCompletionStatus(status);
+    }
+#endif
+
     url_loader_client_.Get()->OnComplete(status);
+#if BUILDFLAG(ARKWEB_PERFORMANCE_NETWORK_TRACE)
+    if (url_loader_utils_) {
+      url_loader_utils_->PrintNetworkInfo();
+    }
+#endif
   }
 
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  if (url_loader_utils_->prpp_loader_.get()) {
+    url_loader_utils_->prpp_loader_->ClearLoaderCallback(devtools_request_id().has_value());
+  }
+#endif
   DeleteSelf();
 }
 

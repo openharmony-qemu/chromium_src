@@ -5156,6 +5156,15 @@ void HTMLMediaElement::SetNetworkState(NetworkState state,
   }
   if (update_media_controls && GetMediaControls())
     GetMediaControls()->NetworkStateChanged();
+
+#if BUILDFLAG(ARKWEB_ACCESSIBILITY) && !defined(COMPONENT_BUILD)
+  Document &document = GetDocument();
+  AXObjectCacheImpl *cache = static_cast<AXObjectCacheImpl *>(document.ExistingAXObjectCache());
+  if (cache) {
+    AXObject *obj = cache->Get(this);
+    cache->MarkAXObjectDirty(obj);
+  }
+#endif
 }
 
 bool HTMLMediaElement::MatchesBufferingPseudo() const {

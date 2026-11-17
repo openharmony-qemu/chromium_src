@@ -84,11 +84,46 @@ class VIZ_SERVICE_EXPORT DirectRenderer {
 
   bool use_partial_swap() const { return use_partial_swap_; }
 
+#if BUILDFLAG(ARKWEB_VULKAN)
+  void disable_partial_swap() { use_partial_swap_ = false; }
+
+  void enable_partial_swap() {
+    use_partial_swap_ = true;
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_VULKAN_INC_PRESENT)
+  bool GetInitPartialSwap() const {
+    return init_partial_swap_;
+  }
+#endif
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  void SetNativeInnerWeb(bool isInnerWeb);
+#endif
+
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+  void SetBypassVsyncCondition(int32_t condition);
+#endif
+
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  void SetAsyncStackId(uint64_t stackId);
+#endif
+
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  void SetNextFrameSkipsDrawRenderPasses(bool skip) {
+    next_frame_skips_draw_render_passes_ = skip;
+  }
+#endif
+
   void SetOutputSurfaceClipRect(const gfx::Rect& clip_rect);
   // Tells the renderer whether to retain or discard its compositing back
   // buffers.
   void SetHasBackBuffers(bool has_back_buffers);
   void ReallocatedFrameBuffers();
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  void UpdateFocusAndScreenStatus(bool is_focused, bool is_single_screen);
+#endif
   void DecideRenderPassAllocationsForFrame(
       const AggregatedRenderPassList& render_passes_in_draw_order,
       bool skip_root_render_pass_allocation);

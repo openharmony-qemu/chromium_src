@@ -1385,6 +1385,48 @@ void FrameSinkManagerImpl::ApplyThrottlingRules(
   }
 }
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+void FrameSinkManagerImpl::SendInternalBeginFrame(const FrameSinkId& id) {
+  root_sink_map_[id]->AsExt()->SendInternalBeginFrame();
+}
+#endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
+#if BUILDFLAG(ARKWEB_OCCLUDED_OPT)
+void FrameSinkManagerImpl::EvictFrameBackBuffers(
+    const FrameSinkId& root_frame_sink_id) {
+    managerImplUtils->EvictFrameBackBuffers(root_frame_sink_id);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_CLEAN_BUFFERS_WHEN_INVISIBLE)
+void FrameSinkManagerImpl::SetIfNeedCleanBuffers(const FrameSinkId& frame_sink_id, bool need_clean_buffers)
+{
+  if (managerImplUtils) {
+    managerImplUtils->SetIfNeedCleanBuffers(frame_sink_id, need_clean_buffers);
+  }
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_OFFLINE_WEB_EVICT_BACK_BUFFERS)
+void FrameSinkManagerImpl::SetIsOfflineWebComponentInactive(bool is_inactive,
+    const FrameSinkId& frame_sink_id) {
+    managerImplUtils->SetIsOfflineWebComponentInactive(is_inactive, frame_sink_id);
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+void FrameSinkManagerImpl::DiscardCompositingResources(
+    const FrameSinkId& root_frame_sink_id) {
+  managerImplUtils->DiscardCompositingResources(root_frame_sink_id);
+}
+
+void FrameSinkManagerImpl::UpdateFocusAndScreenStatus(
+    bool is_focused, bool is_single_screen, const FrameSinkId& frame_sink_id) {
+  managerImplUtils->UpdateFocusAndScreenStatus(is_focused,
+                                               is_single_screen,
+                                               frame_sink_id);
+}
+#endif
+
 void FrameSinkManagerImpl::UpdateThrottling() {
   // Update throttling on all frame sinks to an initial state, which is
   // either the global state or the unthrottled state.

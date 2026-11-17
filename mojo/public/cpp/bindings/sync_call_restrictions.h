@@ -28,6 +28,9 @@ class AndroidOverlaySyncHelper;
 #if BUILDFLAG(IS_WIN)
 class DCOMPTextureFactory;
 #endif
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+class NativeTextureFactory;
+#endif
 }  // namespace content
 
 namespace gpu {
@@ -35,6 +38,10 @@ class CommandBufferProxyImpl;
 class GpuChannelHost;
 class SharedImageInterfaceProxy;
 }  // namespace gpu
+
+namespace ui {
+class CompositorUtils;
+}  // namespace ui
 
 namespace viz {
 class GpuDisplayProvider;
@@ -113,6 +120,7 @@ class COMPONENT_EXPORT(MOJO_CPP_BINDINGS) SyncCallRestrictions {
   // For destroying the GL context/surface that draw to a platform window before
   // the platform window is destroyed.
   friend class viz::HostFrameSinkManager;
+  friend class ui::CompositorUtils;
   // For calling sync mojo API to get cdm origin in the ChromeOS GPU process.
   // Migrating to async is non-trivial and has not been prioritized.
   // (http://crbug.com/368792274)

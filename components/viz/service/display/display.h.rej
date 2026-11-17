@@ -23,18 +23,3 @@ diff a/components/viz/service/display/display.h b/components/viz/service/display
    void DidReceiveReleasedOverlays(
        const std::vector<gpu::Mailbox>& released_overlays) override;
    void AddChildWindowToBrowser(gpu::SurfaceHandle child_window) override;
-@@ -352,10 +390,14 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
- 
-   uint64_t frame_sequence_number_ = 0;
- 
-   // A subsampler for potential quad information logging.
-   base::MetricsSubSampler metrics_subsampler_;
-+
-+#if !defined(COMPONENT_BUILD) // FIXME
-+  std::unique_ptr<ArkwebDisplayUtils> display_utils_;
-+#endif
- };
- 
- }  // namespace viz
- 
- #endif  // COMPONENTS_VIZ_SERVICE_DISPLAY_DISPLAY_H_

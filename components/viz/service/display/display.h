@@ -391,6 +391,10 @@ class VIZ_SERVICE_EXPORT Display : public DisplaySchedulerClient,
   int pending_swaps_ = 0;
 
   uint64_t frame_sequence_number_ = 0;
+
+#if !defined(COMPONENT_BUILD) // FIXME
+  std::unique_ptr<ArkwebDisplayUtils> display_utils_;
+#endif
 };
 
 }  // namespace viz

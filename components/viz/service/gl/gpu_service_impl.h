@@ -638,6 +638,13 @@ class VIZ_SERVICE_EXPORT GpuServiceImpl
       scudo_purge_coordinator_;
 #endif
 
+#if BUILDFLAG(ARKWEB_REPORT_LOSS_FRAME)
+  bool oop_gpu_enabled_ = false;
+#endif
+
+  bool allow_snapshot_ = false;
+  std::mutex allow_snapshot_mtx_;
+
   base::WeakPtr<GpuServiceImpl> weak_ptr_;
   base::WeakPtrFactory<GpuServiceImpl> weak_ptr_factory_{this};
 };

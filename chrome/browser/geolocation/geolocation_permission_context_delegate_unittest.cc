@@ -19,6 +19,11 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/blink/public/common/permissions/permission_utils.h"
 
+#if BUILDFLAG(IS_OHOS)
+#include "chrome/browser/geolocation/geolocation_permission_context_delegate.h"
+#include "components/permissions/contexts/geolocation_permission_context.h"
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 #include "components/location/android/location_settings_dialog_outcome.h"
 #include "components/location/android/mock_location_settings.h"

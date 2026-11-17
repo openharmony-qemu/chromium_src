@@ -45,9 +45,24 @@
 #include "third_party/blink/renderer/platform/graphics/graphics_context.h"
 #include "third_party/blink/renderer/platform/graphics/paint/drawing_recorder.h"
 
+#if BUILDFLAG(ARKWEB_MENU)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/editing/caret_display_item_client_utils.h"
+#include "third_party/blink/renderer/core/exported/web_view_impl.h"
+#endif
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/paint/night_mode_inverter.h"
+#endif
+
 namespace blink {
 
+#if BUILDFLAG(ARKWEB_MENU)
+CaretDisplayItemClient::CaretDisplayItemClient() {
+  caret_display_item_client_utils_ =
+      MakeGarbageCollected<CaretDisplayItemClientUtils>(this);
+}
+#else
 CaretDisplayItemClient::CaretDisplayItemClient() = default;
+#endif  // BUILDFLAG(ARKWEB_MENU)
 CaretDisplayItemClient::~CaretDisplayItemClient() = default;
 void CaretDisplayItemClient::Trace(Visitor* visitor) const {
   visitor->Trace(layout_block_);
@@ -55,6 +70,9 @@ void CaretDisplayItemClient::Trace(Visitor* visitor) const {
   visitor->Trace(box_fragment_);
   visitor->Trace(block_caret_anchor_);
   DisplayItemClient::Trace(visitor);
+#if BUILDFLAG(ARKWEB_MENU)
+  visitor->Trace(caret_display_item_client_utils_);
+#endif  // BUILDFLAG(ARKWEB_MENU)
 }
 
 namespace {
@@ -398,9 +416,26 @@ void CaretDisplayItemClient::PaintCaret(
   }
 
   gfx::Rect paint_rect = ToPixelSnappedRect(drawing_rect);
+#if BUILDFLAG(ARKWEB_MENU)
+  const ComputedStyle& style = layout_block_->StyleRef();
+  if (style.CaretShape() != ECaretShape::kUnderscore) {
+    if (caret_display_item_client_utils_->GetBlinkCaretRect(
+            context, paint_rect, layout_block_, color_)) {
+      return;
+    }
+  }
+#endif  // BUILDFLAG(ARKWEB_MENU)
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  Color color = color_;
+  color = NightModeInverter::GetInverter().InvertElementColor(
+      layout_block_->StyleRef(), color,
+      NightModeInverter::ElementRole::kForeground);
+  context.FillRect(paint_rect, color, AutoDarkMode::Disabled());
+#else
   context.FillRect(paint_rect, color_,
                    PaintAutoDarkMode(layout_block_->Style(),
                                      DarkModeFilter::ElementRole::kForeground));
+#endif
 }
 
 void CaretDisplayItemClient::RecordSelection(GraphicsContext& context,

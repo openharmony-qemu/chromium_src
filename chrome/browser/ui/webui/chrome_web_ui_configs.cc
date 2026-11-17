@@ -252,6 +252,10 @@
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
         // BUILDFLAG(IS_CHROMEOS)
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
+
 void RegisterChromeWebUIConfigs() {
   // Don't add calls to `AddWebUIConfig()` for Ash-specific WebUIs here. Add
   // them to `AshWebUIConfigManager::RegisterWebUIConfigs()` in
@@ -270,6 +274,20 @@ void RegisterChromeWebUIConfigs() {
 #endif  // BUILDFLAG(IS_CHROMEOS)
 
   auto& map = content::WebUIConfigMap::GetInstance();
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+  if (base::ohos::IsPcDevice()) {
+    map.AddWebUIConfig(std::make_unique<extensions::ExtensionsUIConfig>());
+  }
+#endif
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  map.AddWebUIConfig(std::make_unique<NetExportUIConfig>());
+#endif
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+  map.AddWebUIConfig(std::make_unique<InspectUIConfig>());
+#endif // ARKWEB_DEVTOOLS
+#if BUILDFLAG(IS_ARKWEB)
+  return;
+#endif // IS_ARKWEB
   map.AddWebUIConfig(std::make_unique<AccessibilityUIConfig>());
   map.AddWebUIConfig(std::make_unique<AutofillInternalsUIConfig>());
   map.AddWebUIConfig(std::make_unique<BluetoothInternalsUIConfig>());

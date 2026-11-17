@@ -59,6 +59,8 @@ std::string PlatformToString(variations::Study::Platform platform) {
       return "WebView";
     case variations::Study::PLATFORM_FUCHSIA:
       return "Fuchsia";
+    case variations::Study::PLATFORM_OHOS:
+      return "OhOS";
   }
   NOTREACHED();
 }

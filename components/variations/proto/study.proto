@@ -252,6 +252,7 @@ message Study {
     // Tracking bug: b/435674999
     reserved 9;
     reserved PLATFORM_CHROMEOS_LACROS;
+    PLATFORM_OHOS = 10;
   }
 
   // Possible form factors Chrome is running on.

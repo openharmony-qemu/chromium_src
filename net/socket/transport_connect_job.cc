@@ -125,7 +125,12 @@ std::unique_ptr<ConnectJob> TransportConnectJob::Factory::CreateJob(
         net_log, /*endpoint_result_override=*/std::nullopt,
         /*disable_stale_dns=*/true);
   }
+#if (BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION) || BUILDFLAG(ARKWEB_PRP_PRELOAD) || BUILDFLAG(ARKWEB_MULTI_IP_CONNECT)) && \
+    !defined(COMPONENT_BUILD) // FIXME
+  return std::make_unique<ArkWebTransportConnectJobExt>(priority, socket_tag,
+#else
   return std::make_unique<TransportConnectJob>(priority, socket_tag,
+#endif
                                                common_connect_job_params,
                                                params, delegate, net_log);
 }

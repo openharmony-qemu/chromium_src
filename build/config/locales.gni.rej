@@ -1,16 +1,4 @@
 diff a/build/config/locales.gni b/build/config/locales.gni	(rejected hunks)
-@@ -1,10 +1,11 @@
- # Copyright 2014 The Chromium Authors
- # Use of this source code is governed by a BSD-style license that can be
- # found in the LICENSE file.
- 
- import("//build/config/chromeos/ui_mode.gni")
-+import("//arkweb/build/features/features.gni")
- 
- # This file creates |platform_pak_locales| which is the set of packed locales
- # based on the current platform. Locales in this list are formatted based on
- # what .pak files expect. The |platform_pak_locales| variable *may* contain
- # pseudolocales, depending on the |enable_pseudolocales| flag.
 @@ -255,20 +279,35 @@ if (is_android) {
  }
  

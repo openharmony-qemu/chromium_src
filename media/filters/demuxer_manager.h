@@ -127,6 +127,9 @@ class MEDIA_EXPORT DemuxerManager {
   PipelineStatus CreateDemuxer(bool load_media_source,
                                DataSource::Preload preload,
                                bool needs_first_frame,
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+      bool should_create_custom_renderer,
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
                                DemuxerCreatedCB on_demuxer_created);
 
   // Methods that help manage or access |data_source_|

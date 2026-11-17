@@ -265,6 +265,9 @@ inline constexpr char kLocalNetworkAccessPermissionsPolicyDefaultEnabled[] =
 inline constexpr char kBackForwardCacheForWebSocketsAllowed[] =
     "policy.back_forward_cache_for_web_sockets_allowed";
 
+#if BUILDFLAG(ARKWEB_EDM_POLICY)
+extern const char kBrowserPolicyVersion[];
+#endif
 }  // namespace policy_prefs
 }  // namespace policy
 

@@ -21,19 +21,3 @@ diff a/services/network/url_loader.h b/services/network/url_loader.h	(rejected h
    // implementation can be used if present to avoid posting a task to call back
    // into CorsURLLoader.
    class MaybeSyncURLLoaderClient {
-@@ -182,10 +190,15 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) URLLoader
-       ObserverWrapper<mojom::DeviceBoundSessionAccessObserver>
-           device_bound_session_observer,
-       mojo::PendingRemote<mojom::AcceptCHFrameObserver>
-           accept_ch_frame_observer,
-       bool shared_storage_writable_eligible,
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+      std::shared_ptr<ohos_prp_preload::PRPPRequestLoader> prpp_loader,
-+      const std::string& org_main_url,
-+      std::shared_ptr<ohos_prp_preload::PRRequestInfo> preload_info,
-+#endif
-       SharedResourceChecker& shared_resource_checker,
-       base::WeakPtr<DevtoolsDurableMessage> devtools_durable_message);
- 
-   URLLoader(const URLLoader&) = delete;
-   URLLoader& operator=(const URLLoader&) = delete;

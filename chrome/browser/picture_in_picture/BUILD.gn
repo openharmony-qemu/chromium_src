@@ -4,7 +4,7 @@
 
 import("//chrome/common/features.gni")
 
-assert(is_win || is_mac || is_linux || is_chromeos || is_android)
+assert(is_win || is_mac || is_linux || is_chromeos || is_android || is_ohos)
 
 # The window occlusion logic is currently for desktop only, and the
 # WebContentsObserver-based implementation does not work on Linux

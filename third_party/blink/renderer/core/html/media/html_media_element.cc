@@ -25,12 +25,16 @@
  */
 
 #include "third_party/blink/renderer/core/html/media/html_media_element.h"
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/html/media/html_media_element_utils.h"
 
 #include <algorithm>
 #include <limits>
 #include <utility>
 #include <variant>
 
+#include "arkweb/build/features/features.h"
+#include "base/hash/hash.h"
+#include "base/command_line.h"
 #include "base/auto_reset.h"
 #include "base/check_is_test.h"
 #include "base/containers/span.h"

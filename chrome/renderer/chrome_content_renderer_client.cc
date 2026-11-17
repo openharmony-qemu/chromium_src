@@ -1599,9 +1599,10 @@ void ChromeContentRendererClient::
     blink::WebRuntimeFeatures::EnableManualText(true);
   }
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
   if (base::FeatureList::IsEnabled(subresource_filter::kAdTagging))
     blink::WebRuntimeFeatures::EnableAdTagging(true);
-
+#endif
   auto state = base::FeatureList::GetStateIfOverridden(
       features::kIncomingCallNotifications);
   if (state.has_value()) {

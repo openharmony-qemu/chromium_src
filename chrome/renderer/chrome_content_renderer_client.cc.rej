@@ -96,22 +96,6 @@ diff a/chrome/renderer/chrome_content_renderer_client.cc b/chrome/renderer/chrom
  #endif
  
    blink::WebScriptController::RegisterExtension(
-@@ -1448,13 +1533,14 @@ void ChromeContentRendererClient::
-   if (base::FeatureList::IsEnabled(
-           autofill::features::kAutofillPolicyControlledFeatureManualText)) {
-     blink::WebRuntimeFeatures::EnableManualText(true);
-   }
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-   if (base::FeatureList::IsEnabled(subresource_filter::kAdTagging))
-     blink::WebRuntimeFeatures::EnableAdTagging(true);
--
-+#endif
-   if (IsStandaloneContentExtensionProcess()) {
-     // These Web API features are exposed in extensions.
-     blink::WebRuntimeFeatures::EnableWebUSBOnServiceWorkers(true);
- #if !BUILDFLAG(IS_ANDROID)
-     blink::WebRuntimeFeatures::EnableWebHIDOnServiceWorkers(true);
 @@ -1474,11 +1560,15 @@ void ChromeContentRendererClient::
  }
  

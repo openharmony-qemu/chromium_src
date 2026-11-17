@@ -1,17 +1,4 @@
 diff a/base/allocator/partition_allocator/src/partition_alloc/partition_address_space.cc b/base/allocator/partition_allocator/src/partition_alloc/partition_address_space.cc	(rejected hunks)
-@@ -116,11 +121,11 @@ uintptr_t PartitionAddressSpace::metadata_region_start_ =
- #if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
- size_t PartitionAddressSpace::metadata_region_size_ = 0;
- #endif  // PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
- #endif  // PA_CONFIG(MOVE_METADATA_OUT_OF_GIGACAGE)
- 
--#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
-+#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE) && !PA_BUILDFLAG(IS_OHOS)
- #if !PA_BUILDFLAG(IS_IOS)
- #error Dynamic pool size is only supported on iOS.
- #endif
- 
- bool PartitionAddressSpace::IsIOSTestProcess() {
 @@ -152,27 +157,53 @@ bool PartitionAddressSpace::IsIOSTestProcess() {
                 suffix, suffix_length) == 0;
    };

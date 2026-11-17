@@ -22,32 +22,6 @@ diff a/chrome/browser/policy/configuration_policy_handler_list_factory.cc b/chro
  #include "components/enterprise/client_certificates/core/prefs.h"
  #endif  // BUILDFLAG(ENTERPRISE_CLIENT_CERTIFICATES)
  
-@@ -1993,21 +1995,23 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
-     base::Value::Type::BOOLEAN },
-   { key::kLiveTranslateEnabled,
-     prefs::kLiveTranslateEnabled,
-     base::Value::Type::BOOLEAN },
- #endif // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
--#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
-+    BUILDFLAG(IS_OHOS)
-   { key::kDefaultBrowserSettingEnabled,
-     prefs::kDefaultBrowserSettingEnabled,
-     base::Value::Type::BOOLEAN },
-   { key::kRoamingProfileSupportEnabled,
-     syncer::prefs::kEnableLocalSyncBackend,
-     base::Value::Type::BOOLEAN },
-   { key::kDesktopSharingHubEnabled,
-     prefs::kDesktopSharingHubEnabled,
-     base::Value::Type::BOOLEAN },
--#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
-+#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) \
-+        // BUILDFLAG(IS_OHOS)
- #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) \
-     || BUILDFLAG(IS_CHROMEOS)
-   { key::kAutoplayAllowed,
-     prefs::kAutoplayAllowed,
-     base::Value::Type::BOOLEAN },
 @@ -2431,19 +2436,22 @@ const PolicyToPreferenceMapEntry kSimplePolicyMap[] = {
  #if !BUILDFLAG(IS_CHROMEOS)
    { key::kCAPlatformIntegrationEnabled,

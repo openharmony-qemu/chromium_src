@@ -1,17 +1,4 @@
 diff a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn	(rejected hunks)
-@@ -299,11 +299,11 @@ config("default_include_dirs") {
- 
- # Compiler instrumentation can introduce dependencies in DSOs to symbols in
- # the executable they are loaded into, so they are unresolved at link-time.
- config("no_unresolved_symbols") {
-   if (!using_sanitizer &&
--      (is_linux || is_chromeos || is_android || is_fuchsia)) {
-+      (is_linux || is_chromeos || is_android || is_fuchsia || is_ohos)) {
-     ldflags = [
-       "-Wl,-z,defs",
-       "-Wl,--as-needed",
-     ]
-   }
 @@ -683,10 +685,13 @@ config("compiler") {
          "-fcrash-diagnostics=all",
          "-fcrash-diagnostics-dir=" + clang_diagnostic_dir,

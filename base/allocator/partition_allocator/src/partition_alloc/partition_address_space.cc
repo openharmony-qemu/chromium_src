@@ -108,7 +108,7 @@ constinit PartitionAddressSpace::PoolSetup PartitionAddressSpace::setup_;
 size_t PartitionAddressSpace::zero_segment_size_ = 0;
 #endif
 
-#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
+#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE) && !PA_BUILDFLAG(IS_OHOS)
 #if !PA_BUILDFLAG(IS_IOS)
 #error Dynamic pool size is only supported on iOS.
 #endif

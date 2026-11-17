@@ -32,21 +32,6 @@ diff a/net/BUILD.gn b/net/BUILD.gn	(rejected hunks)
  # Android:
  # The way the cache uses mmap() is inefficient on some Android devices. If
  # this flag is set, we hackily avoid using mmap() in the disk cache. We are
-@@ -62,12 +74,12 @@ enable_unix_sockets = is_posix && !is_ios
- is_arm_cast_shell_build = (is_castos || is_cast_android) &&
-                           (current_cpu == "arm" || current_cpu == "arm64")
- 
- # Python works only on Linux, MacOS and Windows so exclude the others,
- # chromecast, android, fuchsia, ios.
--enable_python_utils =
--    !is_arm_cast_shell_build && !is_android && !is_fuchsia && !is_ios
-+enable_python_utils = !is_arm_cast_shell_build && !is_android && !is_fuchsia &&
-+                      !is_ios && !is_ohos
- 
- # Platforms that cannot use python_utils (like Android but see full
- # list above) will instead use a remote server.
- use_remote_test_server =
-     !enable_python_utils && (enable_websockets || (is_cronet_build && !is_ios))
 @@ -3199,10 +3292,27 @@ target(_test_target_type, "net_unittests") {
      "//third_party/zlib",
      "//url",

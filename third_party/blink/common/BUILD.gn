@@ -515,6 +515,7 @@ source_set("common_unittests_sources") {
   if (arkweb_unittests) {
     sources += arkweb_string_message_codec_test_sources
     sources += arkweb_third_party_blink_common_event_test_sources
+    sources += arkweb_third_party_blink_common_web_preferences_test_sources
   }
 
   if (is_android || is_win) {

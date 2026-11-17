@@ -175,13 +175,22 @@ if (is_fuchsia) {
   }
 }
 
+if (is_ohos) {
+  config("ohos_system_libs") {
+    libs = [
+      "hilog_ndk.z",
+      "qos"
+    ]
+  }
+}
+
 buildflag_header("ios_cronet_buildflags") {
   header = "ios_cronet_buildflags.h"
   header_dir = "base/message_loop"
   flags = [ "CRONET_BUILD=$is_cronet_build" ]
 }
 
-use_epoll = is_linux || is_chromeos || is_android
+use_epoll = is_linux || is_chromeos || is_android || is_ohos
 
 generate_allowlist_from_histograms_file("memory_dump_provider_name_variants") {
   namespace = "trace_event_metrics"

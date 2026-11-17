@@ -18,40 +18,6 @@ diff a/services/network/BUILD.gn b/services/network/BUILD.gn	(rejected hunks)
    sources = [
      "accept_ch_frame_interceptor.cc",
      "accept_ch_frame_interceptor.h",
-@@ -371,17 +383,32 @@ component("network_service") {
-     "//services/service_manager/public/cpp",
-     "//services/service_manager/public/mojom",
-     "//third_party/liburlpattern",
-     "//third_party/re2",
-     "//url",
-+    "//arkweb/chromium_ext/services/network:network_service",
-+  ]
-+  if (defined(is_arkweb) && is_arkweb) {
-+    deps += [
-+      "//base:base_static",
-   ]
-+  }
- 
--  if (is_linux || is_chromeos) {
-+  if (is_linux || is_chromeos || is_ohos) {
-     deps += [
-       ":network_sandbox_hook",
-       "//sandbox/linux:sandbox_services",  # TODO(crbug.com/40220505): remove.
-     ]
-+    if (is_ohos) {
-+      deps += [ "//cef/libcef/features:deps" ]
-+    }
-+
-+    configs += [ "//cef/libcef/features:config" ]
-+  }
-+
-+  if (arkweb_prp_preload) {
-+    deps += [ "//arkweb/chromium_ext/services/network/prp_preload:prp_preload", ]
-   }
- 
-   public_deps = [ "//services/network/public/cpp:buildflags" ]
- 
-   if (is_ct_supported) {
 @@ -621,17 +653,29 @@ source_set("tests") {
        "sct_auditing/sct_auditing_reporter_unittest.cc",
      ]

@@ -64,6 +64,9 @@ TouchSelectionController::TouchSelectionController(
       consume_touch_sequence_(false),
       show_touch_handles_(false) {
   DCHECK(client_);
+#if BUILDFLAG(IS_ARKWEB)
+  utils_ = std::make_unique<TouchSelectionControllerUtils>(this);
+#endif
 }
 
 TouchSelectionController::~TouchSelectionController() {
@@ -72,13 +75,35 @@ TouchSelectionController::~TouchSelectionController() {
 void TouchSelectionController::OnSelectionBoundsChanged(
     const gfx::SelectionBound& start,
     const gfx::SelectionBound& end) {
-  if (start == start_ && end_ == end)
-    return;
-
-  if (!start.HasHandle() || !end.HasHandle() || !show_touch_handles_) {
-    HideHandles();
+  if (start == start_ && end_ == end) {
+#if BUILDFLAG(ARKWEB_MENU)
+    utils_->SetResetSelectionTemporarily(false);
+#endif
     return;
   }
+
+  if (!start.HasHandle() || !end.HasHandle() || !show_touch_handles_) {
+#if BUILDFLAG(ARKWEB_MENU)
+    if (auto* ext = AsTouchSelectionControllerExt()) {
+      if (ext->SelectOverImg())
+        return;
+    }
+#endif
+    HideHandles();
+#if BUILDFLAG(ARKWEB_MENU)
+    LOG(INFO) << "OnSelectionBoundsChanged show_touch_handles_: " << show_touch_handles_
+              << " start.visible: " << start.visible();
+    if (show_touch_handles_ && start.visible()) {
+      if (auto* ext = AsTouchSelectionControllerExt())
+        ext->OnInsertionChangedExt(start, end);
+    }
+#endif
+    return;
+  }
+
+#if BUILDFLAG(ARKWEB_MENU)
+  utils_->SetResetSelectionTemporarily(false);
+#endif
 
   // Swap the Handles when the start and end selection points cross each other.
   if (active_status_ == ActiveStatus::kSelectionActive) {

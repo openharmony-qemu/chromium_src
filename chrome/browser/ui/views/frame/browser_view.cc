@@ -5680,11 +5680,14 @@ void BrowserView::ProcessFullscreen(bool fullscreen, const int64_t display_id) {
     return;
   }
 
-#if !BUILDFLAG(IS_MAC)
+#if !BUILDFLAG(IS_MAC) && !BUILDFLAG(IS_OHOS)
   // On Mac platforms, FullscreenStateChanged() is invoked from
   // BrowserNativeWidgetMac::OnWindowFullscreenTransitionComplete when the
   // asynchronous fullscreen transition is complete. On other platforms, there
   // is no asynchronous transition so we synchronously invoke the function.
+  // On Ohos,FullscreenStateChanged() is invoked from
+  // BrowserDesktopWindowTreeHostOhos::OnFullscreenModeChanged when the
+  // fullscreen state is updated after.
   FullscreenStateChanged();
 #endif
 

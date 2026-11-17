@@ -65,7 +65,7 @@ void SetThreadTypeChromeOS(ProcessId process_id,
 #endif
 #if BUILDFLAG(IS_CHROMEOS)
 inline constexpr auto SetThreadType = SetThreadTypeChromeOS;
-#elif BUILDFLAG(IS_LINUX)
+#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_OHOS)
 inline constexpr auto SetThreadType = SetThreadTypeLinux;
 #endif
 

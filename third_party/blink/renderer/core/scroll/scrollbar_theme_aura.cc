@@ -29,6 +29,11 @@
  */
 
 #include "third_party/blink/renderer/core/scroll/scrollbar_theme_aura.h"
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#include "third_party/blink/renderer/core/scroll/scrollbar_theme_overlay_mobile.h"
+#include "cc/base/features.h"
+#endif
 
 #include "base/numerics/safe_conversions.h"
 #include "build/build_config.h"

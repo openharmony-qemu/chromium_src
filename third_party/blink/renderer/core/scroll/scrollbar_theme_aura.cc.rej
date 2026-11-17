@@ -1,25 +1,4 @@
 diff a/third_party/blink/renderer/core/scroll/scrollbar_theme_aura.cc b/third_party/blink/renderer/core/scroll/scrollbar_theme_aura.cc	(rejected hunks)
-@@ -28,14 +28,20 @@
-  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-  */
- 
- #include "third_party/blink/renderer/core/scroll/scrollbar_theme_aura.h"
- 
-+#if BUILDFLAG(ARKWEB_SCROLLBAR)
-+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
-+#include "third_party/blink/renderer/core/scroll/scrollbar_theme_overlay_mobile.h"
-+#include "cc/base/features.h"
-+#endif
- #include "base/numerics/safe_conversions.h"
- #include "build/build_config.h"
- #include "cc/input/scrollbar.h"
- #include "third_party/blink/public/common/input/web_mouse_event.h"
-+#include "third_party/blink/renderer/core/paint/paint_info.h"
- #include "third_party/blink/renderer/core/scroll/scrollbar.h"
- #include "third_party/blink/renderer/core/scroll/scrollbar_theme_fluent.h"
- #include "third_party/blink/renderer/core/scroll/scrollbar_theme_overlay.h"
- #include "third_party/blink/renderer/core/style/computed_style_base_constants.h"
- #include "third_party/blink/renderer/platform/graphics/graphics_context.h"
 @@ -364,10 +395,13 @@ ScrollbarThemeAura::BuildScrollbarThumbExtraParams(
  
    if (scrollbar.ScrollbarThumbColor().has_value()) {

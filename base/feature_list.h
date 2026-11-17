@@ -643,6 +643,18 @@ class BASE_EXPORT FeatureList {
                            StoreAndRetrieveFeaturesFromSharedMemory);
   FRIEND_TEST_ALL_PREFIXES(FeatureListTest,
                            StoreAndRetrieveAssociatedFeaturesFromSharedMemory);
+
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, ModifyFeaturesToAllocator);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, AddFeaturesToAllocator);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, AddFeatureToField);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, SetScrollbarEnableTest002);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, SetScrollbarEnableTest003);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, IsFeatureEnabled001);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, IsFeatureEnabled002);
+  FRIEND_TEST_ALL_PREFIXES(FeatureListTest, IsFeatureEnabled003);
+#endif
+
   FRIEND_TEST_ALL_PREFIXES(FeatureListTest, FeatureParamBypassCache);
 
   // Allow Accessor to access GetOverrideStateByFeatureName().

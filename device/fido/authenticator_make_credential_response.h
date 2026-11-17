@@ -101,6 +101,10 @@ class COMPONENT_EXPORT(DEVICE_FIDO) AuthenticatorMakeCredentialResponse {
   // `cmtg_key` is present if the client requested a CMTG key and the
   // authenticator supported it.
   std::optional<CmtgKeyResponse> cmtg_key;
+
+#if BUILDFLAG(ARKWEB_FIDO)
+  std::optional<AuthenticatorMakeCredentialResponseExtra> response_extra;
+#endif // BUILDFLAG(ARKWEB_FIDO)
 };
 
 // Through cbor::Writer, produces a CTAP style CBOR-encoded byte array

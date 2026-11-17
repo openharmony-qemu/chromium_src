@@ -147,6 +147,11 @@ struct CONTENT_EXPORT NavigationRequestInfo {
   // If true, the navigation will not be upgraded to HTTPS.
   bool force_no_https_upgrade;
 
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  const bool retry_with_fallback_proxy;
+  const int original_error_code;
+#endif
+
   // Whether the WebContents where the navigation is happening is visible.
   const bool is_visible;
 };

@@ -88,7 +88,12 @@ class VIZ_SERVICE_EXPORT DisplayScheduler
 
   void SetTickClockForTesting(const base::TickClock* tick_clock);
 
+#if BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+  void SetShouldFrameSubmissionBeforeDraw(bool should) override;
+#endif  // BUILDFLAG(ARKWEB_COMPOSITE_RENDER)
+
  protected:
+  friend class DisplaySchedulerUtils;
   class BeginFrameObserver : public BeginFrameObserverBase {
    public:
     explicit BeginFrameObserver(DisplayScheduler& scheduler);

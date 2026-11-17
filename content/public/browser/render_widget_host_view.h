@@ -367,6 +367,12 @@ class CONTENT_EXPORT RenderWidgetHostView {
   // Returns true if this widget is a HTML popup, e.g. a <select> menu.
   virtual bool IsHTMLFormPopup() const = 0;
 
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS) || BUILDFLAG(ARKWEB_EX_TOPCONTROLS)
+  virtual float GetTopControlsOffset() const = 0;
+  virtual float GetTopContentOffset() const = 0;
+  virtual float GetBottomContentOffset() const = 0;
+#endif
+
   // Returns true if this view has a saved compositor frame.
   virtual bool HasSavedCompositorFrame() const = 0;
 

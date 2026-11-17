@@ -11,17 +11,3 @@ diff a/content/browser/renderer_host/render_widget_host_view_base.h b/content/br
  #include "ui/accessibility/ax_action_handler_registry.h"
  #include "ui/base/ime/mojom/text_input_state.mojom-forward.h"
  #include "ui/base/ime/text_input_mode.h"
-@@ -142,10 +155,13 @@ class CONTENT_EXPORT RenderWidgetHostViewBase
-   std::unique_ptr<viz::ClientFrameSinkVideoCapturer> CreateVideoCapturer()
-       override;
-   display::ScreenInfo GetScreenInfo() const override;
-   display::ScreenInfos GetScreenInfos() const override;
-   virtual void ResetGestureDetection();
-+#if BUILDFLAG(ARKWEB_CLIPBOARD)
-+  virtual void ResetGestureDetection(bool is_lost_focus) {}
-+#endif
- 
-   // RenderWidgetHostViewInput implementation
-   base::WeakPtr<input::RenderWidgetHostViewInput> GetInputWeakPtr() override;
-   input::RenderInputRouter* GetViewRenderInputRouter() override;
-   void ProcessMouseEvent(const blink::WebMouseEvent& event,

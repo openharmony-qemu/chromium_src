@@ -174,6 +174,9 @@ class CONTENT_EXPORT RenderWidgetHostViewBase
   display::ScreenInfo GetScreenInfo() const override;
   display::ScreenInfos GetScreenInfos() const override;
   virtual void ResetGestureDetection();
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  virtual void ResetGestureDetection(bool is_lost_focus) {}
+#endif
   void SetShouldUseDefaultDeadlineOnResize(bool enable) override;
 
   // RenderWidgetHostViewInput implementation

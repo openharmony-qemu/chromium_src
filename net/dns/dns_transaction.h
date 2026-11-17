@@ -62,6 +62,11 @@ class NET_EXPORT_PRIVATE DnsTransaction {
 
   virtual void SetRequestPriority(RequestPriority priority) = 0;
 
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  virtual void SetNotNeedMoreAttemptIPQueryType(
+      uint16_t not_need_more_another_ip_query_type) = 0;
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+
   virtual std::optional<DohResolutionDetails> GetDohResolutionDetails()
       const = 0;
 };

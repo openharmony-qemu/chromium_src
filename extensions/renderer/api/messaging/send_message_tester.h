@@ -58,6 +58,13 @@ class SendMessageTester {
       const std::string& expected_application_name,
       SigningCertificates expected_android_certificates = {});
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && BUILDFLAG(IS_ARKWEB_EXT)
+  // Tests the sendBrowserMessage API with the specified expectations.
+  v8::Local<v8::Value> TestSendBrowserMessage(
+      const std::string& args,
+      const std::string& expected_message);
+#endif
+
   // Tests the connect API with the specified expectations.
   void TestConnect(const std::string& args,
                    const std::string& expected_channel,
@@ -68,6 +75,9 @@ class SendMessageTester {
     kSendRequest,
     kSendMessage,
     kSendNativeMessage,
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS) && BUILDFLAG(IS_ARKWEB_EXT)
+    SEND_BROWSER_MESSAGE,
+#endif
   };
 
   // Common handler for testing sendMessage and sendRequest.

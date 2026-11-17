@@ -407,6 +407,10 @@ class MEDIA_EXPORT FFmpegDemuxer : public Demuxer {
   // integrate with libavformat.
   raw_ptr<DataSource> data_source_;
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  scoped_refptr<MediaReportInfo> media_info_;
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+
   const std::unique_ptr<MediaLog> media_log_;
 
   // Derived bitrate after initialization has completed.

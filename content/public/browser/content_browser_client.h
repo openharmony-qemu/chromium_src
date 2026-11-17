@@ -470,6 +470,11 @@ class CONTENT_EXPORT ContentBrowserClient {
   // debug URLs.
   virtual bool IsExplicitNavigation(ui::PageTransition transition);
 
+  // Returns whether gesture fling events should use the mobile-behavior gesture
+  // curve for scrolling.
+#if BUILDFLAG(ARKWEB_PERFORMANCE_INC_FREQ)
+  virtual bool ShouldUseMobileFlingCurve();
+#endif
   // Returns whether the given |web_contents|, which does not currently have
   // focus, should be allowed to enter fullscreen mode. This provides a hook
   // for handling special scenarios where an unfocused WebContents needs

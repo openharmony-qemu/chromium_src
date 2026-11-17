@@ -12,21 +12,6 @@ diff a/pdf/pdfium/pdfium_engine.cc b/pdf/pdfium/pdfium_engine.cc	(rejected hunks
                                  base::TimeTicks::Now() - engine_creation_time_);
    }
  #if BUILDFLAG(ENABLE_SCREEN_AI_SERVICE)
-@@ -2496,10 +2575,14 @@ bool PDFiumEngine::SelectFindResult(bool forward) {
-   return true;
- }
- 
- void PDFiumEngine::StopFind() {
-   FindResultChangeInvalidator find_change_invalidator(this);
-+#if BUILDFLAG(ARKWEB_PDF)
-+  is_finding_result_ = false;
-+  range_moved_ = false;
-+#endif  // BUILDFLAG(ARKWEB_PDF)
- 
-   find_results_.clear();
-   next_page_to_search_ = -1;
-   last_page_to_search_ = -1;
-   last_character_index_to_search_ = -1;
 @@ -4570,25 +4740,39 @@ void PDFiumEngine::MoveRangeSelectionExtent(const gfx::Point& extent) {
    if (!PageIndexInBounds(point_data.page_index) || point_data.char_index < 0) {
      return;

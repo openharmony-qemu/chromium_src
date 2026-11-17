@@ -40,11 +40,20 @@ AudioRendererMixer::AudioRendererMixer(
   // ever calls Play() (e.g. media that is loaded but not playing), the output
   // stream pumps silence until the delayed pause kicks in.
   audio_sink_->Start();
+  implUtils = new AudioRendererMixerUtils(this);
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+  media_tid_ = base::PlatformThread::CurrentRealId();
+  implUtils->AudioRendererMixerShareInit(media_tid_);
+#endif
 }
 
 AudioRendererMixer::~AudioRendererMixer() {
   // AudioRendererSink must be stopped before mixer is destructed.
   audio_sink_->Stop();
+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
+  implUtils->AudioRendererMixerShareDestroy(audio_output_tid_, media_tid_);
+#endif
+  delete implUtils;
 
   // Ensure that all mixer inputs have removed themselves prior to destruction.
   DCHECK(aggregate_converter_.empty());

@@ -13,19 +13,3 @@ diff a/extensions/browser/api/web_request/web_request_api.cc b/extensions/browse
      needed_for_webview =
          web_view_guest &&
          IsAvailableToWebViewEmbedderFrame(web_view_guest->GetGuestMainFrame());
-@@ -724,13 +739,15 @@ void WebRequestAPI::ResetURLLoaderFactories() {
-   }
- }
- 
- void WebRequestAPI::UpdateMayHaveProxies() {
-   bool may_have_proxies = MayHaveProxies();
-+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-   if (!may_have_proxies_ && may_have_proxies) {
-     ResetURLLoaderFactories();
-   }
-+#endif
-   may_have_proxies_ = may_have_proxies;
- }
- 
- void WebRequestAPI::OnExtensionLoaded(content::BrowserContext* browser_context,
-                                       const Extension* extension) {

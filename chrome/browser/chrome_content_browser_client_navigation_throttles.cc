@@ -443,6 +443,7 @@ void CreateAndAddChromeThrottlesForNavigation(
 
   // Before setting up SSL error detection, configure SSLErrorHandler to invoke
   // the relevant extension API whenever an SSL interstitial is shown.
+#if !BUILDFLAG(ARKWEB_NETWORK_LOAD)
   SSLErrorHandler::SetClientCallbackOnInterstitialsShown(base::BindRepeating(
       [](content::WebContents* web_contents, const GURL& page_url,
          const std::string& reason, int net_error_code) {
@@ -454,7 +455,7 @@ void CreateAndAddChromeThrottlesForNavigation(
       base::BindOnce(&IsInWebApp),
       base::BindOnce(
           &ShouldIgnoreSslInterstitialBecauseNavigationDefaultedToHttps)));
-
+#endif
   registry.AddThrottle(std::make_unique<LoginNavigationThrottle>(registry));
 
   if (base::FeatureList::IsEnabled(omnibox::kDefaultTypedNavigationsToHttps)) {

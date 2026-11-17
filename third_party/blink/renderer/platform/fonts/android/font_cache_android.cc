@@ -157,9 +157,11 @@ const SimpleFontData* FontCache::PlatformFallbackFontForCharacter(
 
   FontFallbackPriority fallback_priority_with_emoji_text = fallback_priority;
 
+#if !BUILDFLAG(IS_ARKWEB)
   if (fallback_priority == FontFallbackPriority::kText && unicode::IsEmoji(c)) {
     fallback_priority_with_emoji_text = FontFallbackPriority::kEmojiText;
   }
+#endif
 
   const FontPlatformData* font_platform_data =
       CreateFontPlatformDataForCharacter(fm.get(), c, font_description,

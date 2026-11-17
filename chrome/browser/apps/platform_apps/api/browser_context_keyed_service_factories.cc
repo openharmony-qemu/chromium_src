@@ -11,7 +11,10 @@ namespace chrome_apps::api {
 
 void EnsureBrowserContextKeyedServiceFactoriesBuilt() {
   ArcAppsPrivateAPI::GetFactoryInstance();
+  #if !BUILDFLAG(IS_OHOS)
+  // TODO:OHOS
   MediaGalleriesEventRouter::GetFactoryInstance();
+#endif
 }
 
 }  // namespace chrome_apps::api

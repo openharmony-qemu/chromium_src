@@ -6363,7 +6363,7 @@ void RenderViewContextMenu::AppendRevisedTextSelectionSection() {
 }
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
-    BUILDFLAG(IS_CHROMEOS)
+    BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 bool RenderViewContextMenu::IsLinkToIsolatedWebApp() const {
   // Using `unfiltered_link_url`, because `link_url` is being replaced with
   // about:blank#blocked if the source is a normal site.
@@ -6371,7 +6371,7 @@ bool RenderViewContextMenu::IsLinkToIsolatedWebApp() const {
          params_.unfiltered_link_url.scheme() == webapps::kIsolatedAppScheme;
 }
 #endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
-        // BUILDFLAG(IS_CHROMEOS)
+        // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
 
 std::optional<RenderViewContextMenu::IndigoReplacementInfo>
 RenderViewContextMenu::GetIndigoReplacementInfo() const {

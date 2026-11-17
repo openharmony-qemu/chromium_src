@@ -26,9 +26,11 @@ WaitableEvent::~WaitableEvent() {
     // (which can be performance sensitive, crbug.com/40275035).
     if (TRACE_EVENT_CATEGORY_ENABLED("wakeup.flow,toplevel.flow") &&
         IsSignaled()) {
+#if !BUILDFLAG(ARKWEB_DFX_TRACING)
       TRACE_EVENT_INSTANT("wakeup.flow,toplevel.flow",
                           "~WaitableEvent while Signaled",
                           perfetto::TerminatingFlow::FromPointer(this));
+#endif
     }
   }
 }
@@ -37,8 +39,10 @@ void WaitableEvent::Signal() {
   // Must be ordered before SignalImpl() to guarantee it's emitted before the
   // matching TerminatingFlow in TimedWait().
   if (!only_used_while_idle_) {
+#if !BUILDFLAG(ARKWEB_DFX_TRACING)
     TRACE_EVENT_INSTANT("wakeup.flow,toplevel.flow", "WaitableEvent::Signal",
                         perfetto::Flow::FromPointer(this));
+#endif
   }
   SignalImpl();
 }

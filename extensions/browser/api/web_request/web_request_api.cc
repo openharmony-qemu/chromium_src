@@ -1167,9 +1167,11 @@ void WebRequestAPI::ResetURLLoaderFactories() {
 
 void WebRequestAPI::UpdateMayHaveProxies() {
   bool may_have_proxies = MayHaveProxies();
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
   if (may_have_proxies_ != may_have_proxies) {
     ResetURLLoaderFactories();
   }
+#endif
   may_have_proxies_ = may_have_proxies;
 }
 

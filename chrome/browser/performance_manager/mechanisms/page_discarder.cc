@@ -47,12 +47,16 @@ std::optional<base::ByteSize> PageDiscarder::DiscardPageNode(
 
   std::optional<DiscardPageOnUIThreadOutcome> outcome;
   absl::Cleanup record_discard_outcome = [&]() {
+#if !BUILDFLAG(IS_ARKWEB)
     CHECK(outcome.has_value());
     base::UmaHistogramEnumeration("Discarding.DiscardPageOnUIThreadOutcome",
                                   outcome.value());
+#endif
   };
 
+#if !BUILDFLAG(IS_ARKWEB)
   CHECK(contents);
+#endif
   if (!contents) {
     outcome = DiscardPageOnUIThreadOutcome::kNoContents;
     return std::nullopt;

@@ -30,31 +30,6 @@ diff a/third_party/blink/renderer/modules/media/audio/audio_renderer_mixer.cc b/
      const media::AudioParameters& output_params,
      scoped_refptr<media::AudioRendererSink> sink)
      : output_params_(output_params),
-@@ -33,15 +42,24 @@ AudioRendererMixer::AudioRendererMixer(
-   // If enabled we will disable the real audio output stream for muted/silent
-   // playbacks after some time elapses.
-   RenderCallback* callback = this;
-   audio_sink_->Initialize(output_params, callback);
-   audio_sink_->Start();
-+  implUtils = new AudioRendererMixerUtils(this);
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
-+  media_tid_ = base::PlatformThread::CurrentRealId();
-+  implUtils->AudioRendererMixerShareInit(media_tid_);
-+#endif
- }
- 
- AudioRendererMixer::~AudioRendererMixer() {
-   // AudioRendererSink must be stopped before mixer is destructed.
-   audio_sink_->Stop();
-+#if BUILDFLAG(ARKWEB_PERFORMANCE_SCHEDULING)
-+  implUtils->AudioRendererMixerShareDestroy(audio_output_tid_, media_tid_);
-+#endif
-+  delete implUtils;
- 
-   // Ensure that all mixer inputs have removed themselves prior to destruction.
-   DCHECK(aggregate_converter_.empty());
-   DCHECK(converters_.empty());
-   DCHECK(error_callbacks_.empty());
 @@ -134,15 +155,21 @@ int AudioRendererMixer::Render(base::TimeDelta delay,
  
    // If there are no mixer inputs and we haven't seen one for a while, pause the

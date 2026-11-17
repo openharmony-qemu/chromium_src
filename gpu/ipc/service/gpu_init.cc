@@ -1103,6 +1103,9 @@ bool GpuInitLegacy::InitializeAndStartSandbox(
 
 void GpuInitLegacy::InitializeInProcess(base::CommandLine* command_line,
                                         const GpuPreferences& gpu_preferences) {
+#if BUILDFLAG(ARKWEB_GL_INIT)
+  TRACE_EVENT0("startup", "GpuInit::InitializeInProcess");
+#endif
   gpu_preferences_ = gpu_preferences;
   init_successful_ = true;
 

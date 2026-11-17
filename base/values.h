@@ -826,6 +826,10 @@ class BASE_EXPORT GSL_OWNER Value {
   BlobStorage TakeBlob() &&;
   DictValue TakeDict() &&;
   ListValue TakeList() &&;
+#if BUILDFLAG(IS_ARKWEB)
+  Value* FindPath(std::string_view path);
+  const Value* FindPath(std::string_view path) const;
+#endif
   // Note: Do not add more types. See the file-level comment above for why.
 
   // Comparison operators so that Values can easily be used with standard

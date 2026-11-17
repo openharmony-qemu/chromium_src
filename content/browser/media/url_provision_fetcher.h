@@ -42,6 +42,11 @@ class URLProvisionFetcher : public media::ProvisionFetcher {
   void Retrieve(const GURL& default_url,
                 const std::string& request_data,
                 media::ProvisionFetcher::ResponseCB response_cb) override;
+#if BUILDFLAG(ARKWEB_ENABLE_WISEPLAY)
+  void RetrieveWiseplayLicense(const GURL& default_url,
+                const std::string& request_data,
+                ProvisionFetcher::ResponseCB response_cb) override;
+#endif
 
  private:
   void OnSimpleLoaderComplete(std::optional<std::string> response_body);

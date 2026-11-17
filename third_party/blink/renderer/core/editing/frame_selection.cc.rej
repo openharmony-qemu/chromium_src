@@ -23,24 +23,6 @@ diff a/third_party/blink/renderer/core/editing/frame_selection.cc b/third_party/
    if (is_changed) {
      AssertUserSelection(new_selection, options);
      selection_editor_->SetSelectionAndEndTyping(new_selection);
-@@ -770,11 +787,17 @@ bool FrameSelection::ComputeAbsoluteBounds(gfx::Rect& anchor,
- void FrameSelection::PaintCaret(GraphicsContext& context,
-                                 const PhysicalOffset& paint_offset) {
-   frame_caret_->PaintCaret(context, paint_offset);
- }
- 
-+#if BUILDFLAG(ARKWEB_CLIPBOARD)
-+bool FrameSelection::Contains(const PhysicalOffset& point,
-+                              bool contains_boundaries) {
-+#else
- bool FrameSelection::Contains(const PhysicalOffset& point) {
-+#endif
-+
-   if (!GetDocument().GetLayoutView())
-     return false;
- 
-   // This is a workaround of the issue that we sometimes get null from
-   // ComputeVisibleSelectionInDOMTree(), but non-null from flat tree.
 @@ -1118,16 +1161,25 @@ static bool IsFrameElement(const Node* n) {
    if (auto* embedded = DynamicTo<LayoutEmbeddedContent>(n->GetLayoutObject()))
      return embedded->ChildFrameView();

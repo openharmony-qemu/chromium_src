@@ -1,20 +1,4 @@
 diff a/third_party/blink/renderer/core/loader/frame_loader.cc b/third_party/blink/renderer/core/loader/frame_loader.cc	(rejected hunks)
-@@ -257,11 +268,15 @@ void FrameLoader::Init(const DocumentToken& document_token,
-   navigation_params->document_token = document_token;
-   navigation_params->frame_policy =
-       frame_->Owner() ? frame_->Owner()->GetFramePolicy() : FramePolicy();
-   navigation_params->document_ukm_source_id = document_ukm_source_id;
- 
-+#if BUILDFLAG(ARKWEB_ADBLOCK)
-+  DocumentLoader* new_document_loader = MakeGarbageCollected<ArkWebDocumentLoaderExt>(
-+#else
-   DocumentLoader* new_document_loader = MakeGarbageCollected<DocumentLoader>(
-+#endif
-       frame_, kWebNavigationTypeOther, std::move(navigation_params),
-       std::move(policy_container), nullptr /* extra_data */);
- 
-   CommitDocumentLoader(new_document_loader, nullptr,
-                        CommitReason::kInitialization);
 @@ -977,11 +1032,15 @@ void FrameLoader::StartNavigation(FrameLoadRequest& request,
        request.GetInputStartTime(), request.GetCreationTime(),
        request.HrefTranslate().GetString(), request.Impression(),

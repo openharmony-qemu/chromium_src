@@ -946,7 +946,13 @@ const LayoutBlock* FrameSelection::GetCaretLayoutBlock() const {
   return frame_caret_->GetCaretLayoutBlock();
 }
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+bool FrameSelection::Contains(const PhysicalOffset& point,
+                              bool contains_boundaries) {
+#else
 bool FrameSelection::Contains(const PhysicalOffset& point) {
+#endif
+
   if (!GetDocument().GetLayoutView())
     return false;
 

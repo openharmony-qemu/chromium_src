@@ -293,7 +293,11 @@ void FrameLoader::Init(
     }
   }
 
+#if BUILDFLAG(ARKWEB_ADBLOCK)
+  DocumentLoader* new_document_loader = MakeGarbageCollected<ArkWebDocumentLoaderExt>(
+#else
   DocumentLoader* new_document_loader = MakeGarbageCollected<DocumentLoader>(
+#endif
       frame_, kWebNavigationTypeOther, std::move(navigation_params),
       std::move(policy_container), nullptr /* extra_data */);
 

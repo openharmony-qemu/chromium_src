@@ -1,22 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/generated_resources_pl.xtb	(rejected hunks)
-@@ -2002,15 +2007,15 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
- <translation id="2348176352564285430">Aplikacja: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – zgłoszono prośbę o uprawnienia. Aby odpowiedzieć, naciśnij Ctrl + Dalej.</translation>
- <translation id="234889437187286781">Błąd podczas ładowania danych</translation>
- <translation id="2349610121459545414">Nadal zezwalaj tej stronie na dostęp do Twojej lokalizacji</translation>
- <translation id="2349896577940037438">Jeśli włączysz ustawienie Dodatkowa aktywność w internecie i aplikacjach, te dane mogą być zapisywane na Twoim koncie Google. Na account.google.com możesz je zobaczyć, usunąć oraz zmienić ustawienia konta.</translation>
--<translation id="2350133097354918058">Załadowano ponownie</translation>
-+<translation id="2350133097354918058">Wczytano ponownie</translation>
- <translation id="2350182423316644347">Inicjuję aplikację...</translation>
- <translation id="235028206512346451">Gdy odchodzisz od urządzenia, ekran automatycznie się blokuje. Gdy znajdujesz się przed ekranem, urządzenie przez dłuższy czas pozostaje aktywne. Jeśli nie korzystasz z ekranu blokady, zamiast tego urządzenie przechodzi w tryb uśpienia.</translation>
- <translation id="2351923523007389195">Zezwolono – <ph name="PERMISSION_DETAILS" />. Włącz <ph name="LINK_BEGIN" />w systemie dostęp do lokalizacji<ph name="LINK_END" />.</translation>
--<translation id="2352662711729498748">&lt; 1 MB</translation>
-+<translation id="2352662711729498748">&lt;1 MB</translation>
- <translation id="2353168619378866466">Otwórz grupę</translation>
- <translation id="2353297238722298836">Zezwolono na dostęp do kamery i mikrofonu</translation>
- <translation id="2353910600995338714">Wyeksportowano</translation>
- <translation id="2355314311311231464">Wystąpił błąd obsługi administracyjnej, ponieważ nie udało się pobrać szczegółów konta. Spróbuj jeszcze raz. Kod błędu: <ph name="ERROR_CODE" />.</translation>
- <translation id="2355477091455974894">Opcje oszczędzania energii</translation>
 @@ -4395,10 +4403,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="3974514184580396500">Kliknij „Dalej”, aby przejść do następnego elementu na ekranie</translation>
  <translation id="3975017815357433345">Autostrada</translation>

@@ -1,22 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources/generated_resources_pt-PT.xtb	(rejected hunks)
-@@ -2012,15 +2017,15 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
- <translation id="2348176352564285430">Aplicação: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – Autorização solicitada, prima Ctrl + Avançar para responder</translation>
- <translation id="234889437187286781">Ocorreu um erro ao carregar os dados.</translation>
- <translation id="2349610121459545414">Continuar a permitir que este site aceda à sua localização</translation>
- <translation id="2349896577940037438">Se a definição Atividade da Web e de apps adicional estiver ativada, estes dados podem ser guardados na sua Conta Google. Pode ver os seus dados, eliminá-los e alterar as definições da conta em account.google.com.</translation>
--<translation id="2350133097354918058">Atualizada.</translation>
-+<translation id="2350133097354918058">Recarregado.</translation>
- <translation id="2350182423316644347">A inicializar a aplicação...</translation>
- <translation id="235028206512346451">Quando se afasta do seu dispositivo, o ecrã é automaticamente bloqueado. Quando está à frente do dispositivo, o ecrã mantém-se ativado durante mais tempo. Se não estiver a usar um ecrã de bloqueio, o seu dispositivo fica suspenso em vez de bloqueado.</translation>
- <translation id="2351923523007389195">Permitida: <ph name="PERMISSION_DETAILS" />. Ative o <ph name="LINK_BEGIN" />acesso à localização do sistema<ph name="LINK_END" />.</translation>
--<translation id="2352662711729498748">&lt;1 MB</translation>
-+<translation id="2352662711729498748">&lt; 1 MB</translation>
- <translation id="2353168619378866466">Abrir grupo</translation>
- <translation id="2353297238722298836">Câmara e microfone permitidos</translation>
- <translation id="2353910600995338714">Exportação com êxito</translation>
- <translation id="2355314311311231464">A Administração de contas falhou porque não foi possível obter os detalhes da sua conta. Tente novamente. Código de erro: <ph name="ERROR_CODE" />.</translation>
- <translation id="2355477091455974894">Opções de poupança de energia</translation>
 @@ -4405,21 +4413,22 @@ Quer pará-lo?</translation>
  <translation id="3965984916551757611">Notificações, Google Play</translation>
  <translation id="3966072572894326936">Escolher outra pasta...</translation>

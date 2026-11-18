@@ -150,6 +150,10 @@ if (is_android) {
 # Use a static library here because many test binaries depend on this but don't
 # require many files from it. This makes linking more efficient.
 static_library("test_support") {
+  if (defined(arkweb_test) && arkweb_test) {
+    configs += [ "//cef/libcef/features:config" ]
+  }
+
   testonly = true
   defines = []
   allow_circular_includes_from = []

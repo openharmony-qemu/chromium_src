@@ -139,6 +139,7 @@
 <translation id="8353683614194668312">앱의 권한:</translation>
 <translation id="8517576857589387417">매니페스트 파일이 없거나 읽을 수 없습니다</translation>
 <translation id="8565650234829130278">앱을 다운그레이드하려 했습니다.</translation>
+<translation id="8602184400052594090">매니페스트 파일이 없거나 읽을 수 없습니다.</translation>
 <translation id="8621383749470166852">콘텐츠 스크립트용 파일('<ph name="RELATIVE_PATH" />')을 로드할 수 없습니다. 콘텐츠 스크립트는 .js 파일과 같이 지원되는 JavaScript 파일에서만 로드할 수 있습니다.</translation>
 <translation id="8636666366616799973">패키지가 잘못되었습니다. 세부정보: '<ph name="ERROR_MESSAGE" />'.</translation>
 <translation id="8746654918629346731">이미 '<ph name="EXTENSION_NAME" />'을(를) 요청하셨습니다</translation>

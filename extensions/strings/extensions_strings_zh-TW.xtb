@@ -139,6 +139,7 @@
 <translation id="8353683614194668312">可用權限：</translation>
 <translation id="8517576857589387417">資訊清單檔案遺失或無法讀取</translation>
 <translation id="8565650234829130278">試圖降級應用程式。</translation>
+<translation id="8602184400052594090">清單檔案缺失或不可讀取</translation>
 <translation id="8621383749470166852">無法載入「<ph name="RELATIVE_PATH" />」檔案的內容指令碼，內容指令碼只能從支援的 JavaScript 檔案 (例如 .js 檔案) 載入。</translation>
 <translation id="8636666366616799973">套件無效，詳細資料：<ph name="ERROR_MESSAGE" />。</translation>
 <translation id="8746654918629346731">你已要求安裝「<ph name="EXTENSION_NAME" />」</translation>

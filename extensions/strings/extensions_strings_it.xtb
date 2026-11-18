@@ -139,6 +139,7 @@
 <translation id="8353683614194668312">Può:</translation>
 <translation id="8517576857589387417">File manifest mancante o illeggibile</translation>
 <translation id="8565650234829130278">Hai tentato di eseguire il downgrade dell'applicazione.</translation>
+<translation id="8602184400052594090">File manifest mancante o illeggibile.</translation>
 <translation id="8621383749470166852">Impossibile caricare il file "<ph name="RELATIVE_PATH" />" per lo script di contenuti. Gli script di contenuti possono essere caricati solo da file JavaScript supportati, come i file .js.</translation>
 <translation id="8636666366616799973">Il pacchetto non è valido. Dettagli: "<ph name="ERROR_MESSAGE" />".</translation>
 <translation id="8746654918629346731">Hai già richiesto "<ph name="EXTENSION_NAME" />"</translation>

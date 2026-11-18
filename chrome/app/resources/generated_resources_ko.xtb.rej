@@ -1,22 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/generated_resources_ko.xtb	(rejected hunks)
-@@ -2027,15 +2032,15 @@
- <translation id="2348176352564285430">앱: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> - 권한 요청됨, Ctrl 키와 앞으로를 눌러 응답</translation>
- <translation id="234889437187286781">데이터를 로드하는 중에 오류가 발생했습니다.</translation>
- <translation id="2349610121459545414">이 사이트의 위치 액세스 계속 허용</translation>
- <translation id="2349896577940037438">추가 웹 및 앱 활동이 사용 설정되어 있다면 이 데이터가 Google 계정에 저장될 수 있습니다. account.google.com에서 데이터를 보고 삭제하거나 계정 설정을 변경할 수 있습니다.</translation>
--<translation id="2350133097354918058">새로고침 완료</translation>
-+<translation id="2350133097354918058">다시 로드됨</translation>
- <translation id="2350182423316644347">애플리케이션 초기화 중...</translation>
- <translation id="235028206512346451">기기를 두고 떠나면 화면이 자동으로 잠깁니다. 기기 앞에 있으면 화면의 절전모드 해제 상태가 더 오래 유지됩니다. 잠금 화면을 사용하고 있지 않은 경우 기기가 잠기지 않고 절전 모드로 전환됩니다.</translation>
- <translation id="2351923523007389195">허용됨 – <ph name="PERMISSION_DETAILS" />. <ph name="LINK_BEGIN" />시스템 위치 액세스<ph name="LINK_END" />를 사용 설정하세요.</translation>
--<translation id="2352662711729498748">1MB 미만</translation>
-+<translation id="2352662711729498748">&lt; 1MB</translation>
- <translation id="2353168619378866466">그룹 열기</translation>
- <translation id="2353297238722298836">카메라 및 마이크 허용됨</translation>
- <translation id="2353910600995338714">내보내기 완료</translation>
- <translation id="2355314311311231464">계정 세부정보를 가져올 수 없으므로 프로비저닝할 수 없습니다. 다시 시도해 주세요. 오류 코드: <ph name="ERROR_CODE" /></translation>
- <translation id="2355477091455974894">절전 모드 옵션</translation>
 @@ -4430,10 +4438,11 @@
  <translation id="3974514184580396500">'다음'을 사용하여 화면에서 포커스를 앞으로 이동합니다.</translation>
  <translation id="3975017815357433345">고속도로</translation>

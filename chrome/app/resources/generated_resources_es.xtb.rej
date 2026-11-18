@@ -1,22 +1,4 @@
 diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/generated_resources_es.xtb	(rejected hunks)
-@@ -2013,15 +2018,15 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="2348176352564285430">Aplicación: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" />: permiso solicitado, pulsa Ctrl + Adelante para responder</translation>
- <translation id="234889437187286781">Error al cargar los datos</translation>
- <translation id="2349610121459545414">Seguir permitiendo que este sitio web acceda a tu ubicación</translation>
- <translation id="2349896577940037438">Si la opción Actividad en la Web y en Aplicaciones Adicional está activada, es posible que estos datos se guarden en tu cuenta de Google. Puedes ver, eliminar y cambiar la configuración de tu cuenta en account.google.com.</translation>
--<translation id="2350133097354918058">Recargada</translation>
-+<translation id="2350133097354918058">Se ha vuelto a cargar</translation>
- <translation id="2350182423316644347">Iniciando aplicación...</translation>
- <translation id="235028206512346451">Si te alejas de tu dispositivo, la pantalla se bloqueará automáticamente. Mientras estés enfrente del dispositivo, la pantalla se mantendrá activa durante más tiempo. Si no usas una pantalla de bloqueo, el dispositivo se suspenderá en lugar de bloquearse.</translation>
- <translation id="2351923523007389195">Permitido (<ph name="PERMISSION_DETAILS" />). Activa el <ph name="LINK_BEGIN" />acceso a la ubicación del sistema<ph name="LINK_END" />.</translation>
--<translation id="2352662711729498748">Menos de 1 MB</translation>
-+<translation id="2352662711729498748">&lt;1 MB</translation>
- <translation id="2353168619378866466">Abrir grupo</translation>
- <translation id="2353297238722298836">Cámara y micrófono permitidos</translation>
- <translation id="2353910600995338714">Exportación finalizada correctamente</translation>
- <translation id="2355314311311231464">Se ha producido un error en la configuración porque no se ha podido acceder a los detalles de tu cuenta. Vuelve a intentarlo. Código de error: <ph name="ERROR_CODE" />.</translation>
- <translation id="2355477091455974894">Opciones de ahorro de energía</translation>
 @@ -4415,10 +4423,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="3974514184580396500">Usa Siguiente para avanzar en la pantalla</translation>
  <translation id="3975017815357433345">Autopista</translation>

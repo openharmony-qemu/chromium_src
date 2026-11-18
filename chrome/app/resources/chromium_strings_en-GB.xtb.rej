@@ -18,18 +18,6 @@ diff a/chrome/app/resources/chromium_strings_en-GB.xtb b/chrome/app/resources/ch
            • Reset some Chromium settings and Chromium shortcuts
            <ph name="LINE_BREAK" />
            • Disable extensions
-@@ -144,10 +146,11 @@ Some features may be unavailable and changes to preferences won't be saved.</tra
- <translation id="2560420686485554789">Chromium needs storage access to download files</translation>
- <translation id="2572494885440352020">Chromium Helper</translation>
- <translation id="2575822587468774919">Select anything to search with image search</translation>
- <translation id="2576118232315942160">To get your passwords and more on all your devices, sign in to Chromium</translation>
- <translation id="2592940277904433508">Continue using Chromium</translation>
-+<translation id="259482898795437589">{NUM_EXTENSIONS,plural, =1{Browser recommends that you remove it}other {Browser recommends that you remove them}}</translation>
- <translation id="259935314519650377">Failed to cache the downloaded installer. Error: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
- <translation id="2620436844016719705">System</translation>
- <translation id="2629740064077610681">Your organisation can see and manage browsing data, such as your bookmarks, history and passwords. It can't see browsing data in other Chromium profiles</translation>
- <translation id="2635452620547538388">Verify that it's you to use and save Chromium data in your account, <ph name="ACCOUNT_EMAIL" /></translation>
- <translation id="2637732208198500597">{COUNT,plural, =0{Advanced Protection requires that you relaunch Chromium to apply an update}=1{Advanced Protection requires that you relaunch Chromium to apply an update. Your Incognito window won't reopen.}other{Advanced Protection requires that you relaunch Chromium to apply an update. Your # Incognito windows won't reopen.}}</translation>
 @@ -221,19 +224,21 @@ Some features may be unavailable and changes to preferences won't be saved.</tra
  <translation id="3366305173356742781">Chromium data in your account</translation>
  <translation id="3369405342922656244">Search this page with image search</translation>

@@ -37,19 +37,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Tetapan ini milik <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Edit nama folder</translation>
  <translation id="2225927550500503913">Kad maya dihidupkan</translation>
-@@ -2029,11 +2034,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="2349896577940037438">Jika tetapan Aktiviti Web &amp; Apl tambahan anda dihidupkan, data ini mungkin disimpan pada Google Account anda. Anda dapat melihat data anda, memadamkan data dan menukar tetapan akaun melalui account.google.com.</translation>
- <translation id="2350133097354918058">Dimuat semula</translation>
- <translation id="2350182423316644347">Memulakan aplikasi...</translation>
- <translation id="235028206512346451">Jika anda menjauhi peranti anda, skrin anda akan dikunci secara automatik. Apabila anda berada di hadapan peranti, skrin anda akan tetap berjaga lebih lama. Jika anda tidak menggunakan skrin kunci, peranti anda akan tidur dan bukannya kunci.</translation>
- <translation id="2351923523007389195">Dibenarkan – <ph name="PERMISSION_DETAILS" />. Hidupkan <ph name="LINK_BEGIN" />akses lokasi sistem<ph name="LINK_END" />.</translation>
--<translation id="2352662711729498748">&lt;1 MB</translation>
-+<translation id="2352662711729498748">&lt; 1 MB</translation>
- <translation id="2353168619378866466">Buka kumpulan</translation>
- <translation id="2353297238722298836">Kamera dan mikrofon dibenarkan</translation>
- <translation id="2353910600995338714">Eksport berjaya</translation>
- <translation id="2355314311311231464">Peruntukan gagal kerana butiran akaun anda tidak dapat didapatkan kembali. Sila cuba lagi. Kod ralat: <ph name="ERROR_CODE" />.</translation>
- <translation id="2355477091455974894">Pilihan penjimat tenaga</translation>
 @@ -3753,17 +3760,18 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>

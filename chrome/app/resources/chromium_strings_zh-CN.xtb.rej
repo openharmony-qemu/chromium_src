@@ -18,18 +18,6 @@ diff a/chrome/app/resources/chromium_strings_zh-CN.xtb b/chrome/app/resources/ch
            • 重置某些 Chromium 设置和快捷键
            <ph name="LINE_BREAK" />
            • 停用扩展程序
-@@ -141,10 +143,11 @@
- <translation id="2560420686485554789">Chromium 需要获得存储空间使用权限，才能下载文件</translation>
- <translation id="2572494885440352020">Chromium 帮助程序</translation>
- <translation id="2575822587468774919">选择任何内容即可使用图片搜索功能进行搜索</translation>
- <translation id="2576118232315942160">如需获取您所有设备上的密码等信息，请登录 Chromium</translation>
- <translation id="2592940277904433508">继续使用 Chromium</translation>
-+<translation id="259482898795437589">{NUM_EXTENSIONS,plural, =1{建议您移除它}other {建议您移除它们}}</translation>
- <translation id="259935314519650377">未能缓存所下载的安装程序。错误：<ph name="UNPACK_CACHING_ERROR_CODE" />。</translation>
- <translation id="2620436844016719705">系统</translation>
- <translation id="2629740064077610681">您的组织可以查看和管理浏览数据，例如您的书签、历史记录和密码，但无法查看其他 Chromium 资料中的浏览数据</translation>
- <translation id="2635452620547538388">请验证您的身份，以便将 Chromium 数据保存在您的账号 <ph name="ACCOUNT_EMAIL" /> 中并使用这些数据</translation>
- <translation id="2637732208198500597">{COUNT,plural, =0{高级保护计划要求您重新启动 Chromium 以应用一项更新}=1{高级保护计划要求您重新启动 Chromium 以应用一项更新。无痕式窗口将不会重新打开。}other{高级保护计划要求您重新启动 Chromium 以应用一项更新。# 个无痕式窗口将不会重新打开。}}</translation>
 @@ -218,19 +221,21 @@
  <translation id="3366305173356742781">您账号中的 Chromium 数据</translation>
  <translation id="3369405342922656244">使用图片搜索功能搜索此页面</translation>

@@ -366,6 +366,7 @@
     "write",
     "writeend",
     "writestart",
+    "videofreeze",
     "zoomlevelchange",
   ],
 }

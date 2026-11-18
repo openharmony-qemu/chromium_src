@@ -1,17 +1,4 @@
 diff a/third_party/blink/renderer/core/page/page.h b/third_party/blink/renderer/core/page/page.h	(rejected hunks)
-@@ -80,11 +80,11 @@ class BrowserControls;
- class ChromeClient;
- class ConsoleMessageStorage;
- class ContextMenuController;
- class Document;
- class DragCaret;
--class DragController;
-+class DragControllerExt;
- class FocusController;
- class Frame;
- class InternalSettings;
- class LinkHighlight;
- class LocalFrame;
 @@ -612,10 +613,14 @@ class CORE_EXPORT Page final : public GarbageCollected<Page>,
      suspend_capture_observer_ = suspend_capture_observer;
    }

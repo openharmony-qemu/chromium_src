@@ -4076,6 +4076,7 @@
 <translation id="4042941173059740150">المتابعة إلى <ph name="SITE_ETLD_PLUS_ONE" /> باستخدام <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">حجم مؤشر الماوس</translation>
 <translation id="4043620984511647481">إضافة طابعة يدويًا</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{تم اكتشاف ملحق مدرج في القائمة المحظورة}one{تم اكتشاف ملحق مدرج في القائمة المحظورة}zero{تم اكتشاف {NUM_EXTENSIONS} ملحقات مدرجة في القائمة المحظورة}two{تم اكتشاف ملحقين مدرجين في القائمة المحظورة}few{تم اكتشاف {NUM_EXTENSIONS} ملحقات مدرجة في القائمة المحظورة}many{تم اكتشاف {NUM_EXTENSIONS} ملحقًا مدرجًا في القائمة المحظورة}other{تم اكتشاف {NUM_EXTENSIONS} ملحق مدرج في القائمة المحظورة}}</translation>
 <translation id="4044708573046946214">كلمة مرور قفل الشاشة</translation>
 <translation id="404493185430269859">محرك البحث التلقائي</translation>
 <translation id="4044964245574571633">‏يتم استخدام مساحة التخزين في Microsoft OneDrive.</translation>

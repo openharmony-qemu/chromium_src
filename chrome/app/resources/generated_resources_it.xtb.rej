@@ -87,18 +87,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Non potrai utilizzare le app per Android o il Google Play Store</translation>
  <translation id="4001540981461989979">Evidenzia il puntatore del mouse quando si muove</translation>
  <translation id="4002347779798688515">Il profilo scaricato potrebbe non essere utilizzabile se l'operatore di rete mobile è bloccato. Contatta il tuo provider per ricevere assistenza.</translation>
-@@ -4510,10 +4519,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="4040041015953651705">Lingua da cui tradurre</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Esci dalla pagina}other{Esci dalle pagine}}</translation>
- <translation id="4042941173059740150">Continua su <ph name="SITE_ETLD_PLUS_ONE" /> con <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Dimensioni cursore</translation>
- <translation id="4043620984511647481">Aggiungi manualmente stampante</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Rilevata {NUM_EXTENSIONS} estensione nella lista bloccati}other{Rilevate {NUM_EXTENSIONS} estensioni nella lista bloccati}}</translation>
- <translation id="4044708573046946214">Password del blocco schermo</translation>
- <translation id="4044883420905480380">Hai effettuato il collegamento alla rete Wi-Fi e hai eseguito l'accesso a <ph name="USER_EMAIL" /> usando il tuo smartphone Android</translation>
- <translation id="404493185430269859">Motore di ricerca predefinito</translation>
- <translation id="4044964245574571633">Usa lo spazio di archiviazione di Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Suoni del dispositivo</translation>
 @@ -4676,11 +4686,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="4158364720893025815">Controllo superato</translation>
  <translation id="4159784952369912983">Viola</translation>

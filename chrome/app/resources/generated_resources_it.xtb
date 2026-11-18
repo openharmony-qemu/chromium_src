@@ -4074,6 +4074,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="4042941173059740150">Continua su <ph name="SITE_ETLD_PLUS_ONE" /> con <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">Dimensioni cursore</translation>
 <translation id="4043620984511647481">Aggiungi manualmente stampante</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Rilevata {NUM_EXTENSIONS} estensione nella lista bloccati}other{Rilevate {NUM_EXTENSIONS} estensioni nella lista bloccati}}</translation>
 <translation id="4044708573046946214">Password del blocco schermo</translation>
 <translation id="404493185430269859">Motore di ricerca predefinito</translation>
 <translation id="4044964245574571633">Usa lo spazio di archiviazione di Microsoft OneDrive</translation>

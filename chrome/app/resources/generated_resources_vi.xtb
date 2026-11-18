@@ -4088,6 +4088,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="4042941173059740150">Tiếp tục truy cập <ph name="SITE_ETLD_PLUS_ONE" /> bằng tài khoản <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">Kích thước con trỏ</translation>
 <translation id="4043620984511647481">Thêm máy in theo cách thủ công</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Đã phát hiện {NUM_EXTENSIONS} tiện ích mở rộng nằm trong danh sách chặn}other{Đã phát hiện {NUM_EXTENSIONS} tiện ích mở rộng nằm trong danh sách chặn}}</translation>
 <translation id="4044708573046946214">Phương thức khóa màn hình: mật khẩu</translation>
 <translation id="404493185430269859">Công cụ tìm kiếm mặc định</translation>
 <translation id="4044964245574571633">Sử dụng bộ nhớ Microsoft OneDrive</translation>

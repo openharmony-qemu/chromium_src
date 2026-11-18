@@ -59,19 +59,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="2224444042887712269">This setting belongs to <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Edit folder name</translation>
  <translation id="2225927550500503913">Virtual card turned on</translation>
-@@ -2220,11 +2230,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="2477218554275525952">Keep the Gemini sidebar open when you open a new tab</translation>
- <translation id="2477607419416067650">Other Google data</translation>
- <translation id="2478176599153288112">Media-File Permissions for "<ph name="EXTENSION" />"</translation>
- <translation id="24786041351753425">Enable data recovery service.</translation>
- <translation id="2479541499757560845">Accessibility keyboard settings</translation>
--<translation id="2480868415629598489">Modify data that you copy and paste</translation>
-+<translation id="2480868415629598489">Modify data you copy and paste</translation>
- <translation id="2480881140544300950">Current search engine managing your new tab page</translation>
- <translation id="2482878487686419369">Notifications</translation>
- <translation id="2482895651873876648">Tab moved into group <ph name="GROUP_NAME" /> – <ph name="GROUP_CONTENTS" /></translation>
- <translation id="2483627560139625913">Set search engine in Chrome browser settings</translation>
- <translation id="2483698983806594329">Downloaded unverified file</translation>
 @@ -2320,10 +2330,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="2541002089857695151">Optimise full-screen casting?</translation>
  <translation id="2541343621592284735">Camera and microphone not allowed</translation>
@@ -193,32 +180,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="4565377596337484307">Hide password</translation>
  <translation id="4565917129334815774">Store system logs</translation>
  <translation id="4566170377336116390">If you want to switch after enrolment, you will need to factory reset (powerwash) your device.</translation>
-@@ -6215,11 +6242,11 @@ Use Ctrl + Alt + Brightness down to zoom out.</translation>
- <translation id="5233736638227740678">&amp;Paste</translation>
- <translation id="5234523649284990414">The screen reader on ChromeOS, ChromeVox, is primarily used by people with blindness or low vision to read text displayed on the screen with a speech synthesiser or braille display. Press the space bar to turn on ChromeVox. When ChromeVox is activated, you’ll go through a quick tour.</translation>
- <translation id="5234764350956374838">Dismiss</translation>
- <translation id="5235050375939235066">Uninstall app?</translation>
- <translation id="523505283826916779">Accessibility settings</translation>
--<translation id="5235750401727657667">Replace the page that you see when opening a new tab</translation>
-+<translation id="5235750401727657667">Replace the page you see when opening a new tab</translation>
- <translation id="5237124927415201087">Easily set up your <ph name="DEVICE_TYPE" /> with your phone. You can add your Wi-Fi and Google Account without manually entering your passwords.
-     <ph name="BR" />
-     <ph name="BR" />
-     Visible as <ph name="DEVICE_TYPE" />…</translation>
- <translation id="5238301240406177137">Save in account</translation>
-@@ -6459,11 +6486,11 @@ You can assign multiple switches to this action.</translation>
- <translation id="5410889048775606433">Fuchsia</translation>
- <translation id="5411022484772257615">Couldn't complete school enrolment</translation>
- <translation id="54118879136097217">Install app on your <ph name="DEVICE_TYPE" /></translation>
- <translation id="5413640305322530561">Learn more about diagnostic and usage data</translation>
- <translation id="5414198321558177633">Refreshing profile list. This may take a few minutes.</translation>
--<translation id="5414566801737831689">Read the icons of the websites that you visit</translation>
-+<translation id="5414566801737831689">Read the icons of the websites you visit</translation>
- <translation id="5414836363063783498">Verifying…</translation>
- <translation id="5415328625985164836">This is a beta program. You can now use Steam to play some games on your Chromebook.</translation>
- <translation id="5415497281076257439">Phrase</translation>
- <translation id="5415871492522952905">You’ll have your history and tabs on all your devices so that you can continue what you were doing</translation>
- <translation id="5417293056300086453">This site can use identifiers to play protected content.</translation>
 @@ -7540,10 +7568,11 @@ You can assign multiple switches to this action.</translation>
  <translation id="6163376401832887457">Kerberos settings</translation>
  <translation id="6163522313638838258">Expand all...</translation>
@@ -277,19 +238,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="7820561748632634942">Assign additional switches?</translation>
  <translation id="782057141565633384">C&amp;opy video address</translation>
  <translation id="7824665136384946951">Your organisation has turned off Safe Browsing</translation>
-@@ -10150,11 +10185,11 @@ Press an assigned switch or key to remove assignment.</translation>
- <translation id="7966241909927244760">C&amp;opy Image Address</translation>
- <translation id="7966571622054096916">{COUNT,plural, =1{1 item in bookmark list}other{{COUNT} items in bookmark list}}</translation>
- <translation id="7967776604158229756">More web app settings and permissions</translation>
- <translation id="7968072247663421402">Provider options</translation>
- <translation id="7968576769959093306">Downloading voices…</translation>
--<translation id="7968742106503422125">Read and modify data that you copy and paste</translation>
-+<translation id="7968742106503422125">Read and modify data you copy and paste</translation>
- <translation id="7968833647796919681">Enable performance data collection</translation>
- <translation id="7968982339740310781">View details</translation>
- <translation id="7969046989155602842">Command</translation>
- <translation id="7969144945436590933">Get more details</translation>
- <translation id="7970673414865679092">Ethernet details</translation>
 @@ -10212,10 +10247,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
  <translation id="8004507136466386272">Words</translation>
  <translation id="8004582292198964060">Browser</translation>
@@ -302,19 +250,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="8009196983040865987">When you use organise tabs, the titles and URLs of your open tabs are sent to Google to generate suggested tab groups</translation>
  <translation id="8009225694047762179">Manage passwords</translation>
  <translation id="8010312870936510509">Data was encrypted with your sync passphrase on <ph name="TIME" />. This doesn't include payment methods and addresses from Google Pay.</translation>
-@@ -10260,11 +10296,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
- <translation id="8034399942062051455">V8 optimisation is off</translation>
- <translation id="8034697324150621782">Swap with top view</translation>
- <translation id="8035059678007243127">Incognito back-forward cached page: <ph name="BACK_FORWARD_CACHE_INCOGNITO_PAGE_URL" /></translation>
- <translation id="8036193484521570992">Help improve auto-fill</translation>
- <translation id="8036504271468642248">Previous sentence</translation>
--<translation id="8037117027592400564">Read all text spoken using synthesised speech</translation>
-+<translation id="8037117027592400564">Read all text spoken using synthesized speech</translation>
- <translation id="8037357227543935929">Ask (default)</translation>
- <translation id="803771048473350947">File</translation>
- <translation id="8037801708772278989">Checked just now</translation>
- <translation id="8038111231936746805">(default)</translation>
- <translation id="8039151841428107077">{NUM_OF_FILES,plural, =1{Copying 1 file to <ph name="CLOUD_PROVIDER" />}other{Copying {NUM_OF_FILES} files to <ph name="CLOUD_PROVIDER" />}}</translation>
 @@ -10407,11 +10443,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
  <translation id="8133297578569873332">Acceptable – FM</translation>
  <translation id="8133676275609324831">&amp;Show in folder</translation>

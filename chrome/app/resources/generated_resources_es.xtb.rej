@@ -79,18 +79,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Las teclas persistentes no están disponibles cuando ChromeVox está activado</translation>
  <translation id="3978732922947854545">Chrome mejora los PDFs</translation>
  <translation id="3979093622823535817">Unirme a la reunión <ph name="MEETING_TITLE" /></translation>
-@@ -4510,10 +4519,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="4040041015953651705">Idioma del que se va a traducir</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Salir de la página}other{Salir de las páginas}}</translation>
- <translation id="4042941173059740150">Sigue usando <ph name="SITE_ETLD_PLUS_ONE" /> con <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Tamaño del cursor</translation>
- <translation id="4043620984511647481">Añadir impresora manualmente</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} extensión de la lista de bloqueo detectada}other{{NUM_EXTENSIONS} extensiones de la lista de bloqueo detectadas}}</translation>
- <translation id="4044708573046946214">Contraseña de bloqueo de pantalla</translation>
- <translation id="4044883420905480380">Te has conectado a una red Wi-Fi y has iniciado sesión con <ph name="USER_EMAIL" /> usando tu teléfono Android</translation>
- <translation id="404493185430269859">Motor de búsqueda predeterminado</translation>
- <translation id="4044964245574571633">Usa el almacenamiento de Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Sonidos del dispositivo</translation>
 @@ -4676,11 +4686,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="4158364720893025815">Aprobada</translation>
  <translation id="4159784952369912983">Morado</translation>

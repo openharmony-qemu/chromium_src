@@ -73,18 +73,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Режим залипания клавиш недоступен при включенной программе ChromeVox</translation>
  <translation id="3978732922947854545">Chrome делает PDF-файлы лучше</translation>
  <translation id="3979093622823535817">Присоединиться к встрече "<ph name="MEETING_TITLE" />"</translation>
-@@ -4512,10 +4521,11 @@
- <translation id="4040041015953651705">Исходный язык</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Закрыть страницу}one{Закрыть страницы}few{Закрыть страницы}many{Закрыть страницы}other{Закрыть страницы}}</translation>
- <translation id="4042941173059740150">Продолжите на <ph name="SITE_ETLD_PLUS_ONE" /> с аккаунтом <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Размер указателя</translation>
- <translation id="4043620984511647481">Добавить принтер вручную</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Обнаружено {NUM_EXTENSIONS} расширение, добавленное в черный список}one{Обнаружено {NUM_EXTENSIONS} расширение, добавленное в черный список}few{Обнаружено {NUM_EXTENSIONS} расширения, добавленных в черный список}many{Обнаружено {NUM_EXTENSIONS} расширений, добавленных в черный список}other{Обнаружено {NUM_EXTENSIONS} расширения, добавленных в черный список}}</translation>
- <translation id="4044708573046946214">Пароль для блокировки экрана</translation>
- <translation id="4044883420905480380">Вы подключились к сети Wi-Fi и выполнили вход в аккаунт <ph name="USER_EMAIL" /> на телефоне Android.</translation>
- <translation id="404493185430269859">Поисковая система по умолчанию</translation>
- <translation id="4044964245574571633">Используется хранилище Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Звуки устройства</translation>
 @@ -4678,11 +4688,11 @@
  <translation id="4158364720893025815">Проверка пройдена</translation>
  <translation id="4159784952369912983">Фиолетовый</translation>

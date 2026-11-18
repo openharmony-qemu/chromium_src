@@ -120,18 +120,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Vous ne pourrez pas utiliser les applis Android ni le Google Play Store</translation>
  <translation id="4001540981461989979">Mettre le curseur de la souris en surbrillance lors du déplacement</translation>
  <translation id="4002347779798688515">Si le fournisseur de réseau mobile est verrouillé, il se peut que le profil téléchargé ne soit pas utilisable. Contactez votre fournisseur pour obtenir de l'aide.</translation>
-@@ -4509,10 +4518,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="4040041015953651705">Langue source</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Quitter la page}one{Quitter la page}other{Quitter les pages}}</translation>
- <translation id="4042941173059740150">Continuez vers <ph name="SITE_ETLD_PLUS_ONE" /> avec <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Taille du curseur</translation>
- <translation id="4043620984511647481">Ajouter une imprimante manuellement</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} extension bloquée détectée}other{{NUM_EXTENSIONS} extensions bloquées détectées}}</translation>
- <translation id="4044708573046946214">Mot de passe de verrouillage de l'écran</translation>
- <translation id="4044883420905480380">Vous vous êtes connecté au Wi-Fi et à <ph name="USER_EMAIL" /> avec votre téléphone Android</translation>
- <translation id="404493185430269859">Moteur de recherche par défaut</translation>
- <translation id="4044964245574571633">Utilise l'espace de stockage Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Sons de l'appareil</translation>
 @@ -4675,11 +4685,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
  <translation id="4158364720893025815">Succès</translation>
  <translation id="4159784952369912983">Violet</translation>

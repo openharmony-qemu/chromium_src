@@ -48,18 +48,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">ChromeVox açıkken yapışkan tuşlar kullanılamaz</translation>
  <translation id="3978732922947854545">Chrome, PDF'leri daha iyi hale getirir</translation>
  <translation id="3979093622823535817"><ph name="MEETING_TITLE" /> toplantısına katılın</translation>
-@@ -4506,10 +4515,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="4040041015953651705">Çevirinin kaynak dili</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Sayfadan Çık}other{Sayfalardan Çık}}</translation>
- <translation id="4042941173059740150"><ph name="SITE_ETLD_PLUS_ONE" /> sitesinde <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> kimliğinizle devam edin</translation>
- <translation id="4043267180218562935">İmleç boyutu</translation>
- <translation id="4043620984511647481">Yazıcıyı manuel olarak ekleyin</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} engellenen uzantı tespit edildi}other{{NUM_EXTENSIONS} engellenen uzantı tespit edildi}}</translation>
- <translation id="4044708573046946214">Ekran kilidi şifresi</translation>
- <translation id="4044883420905480380">Android telefonunuzla kablosuz ağa bağlanıp <ph name="USER_EMAIL" /> adresinde oturum açtınız</translation>
- <translation id="404493185430269859">Varsayılan arama motoru</translation>
- <translation id="4044964245574571633">Microsoft OneDrive depolama alanını kullanır</translation>
- <translation id="4045196801416070837">Cihaz sesleri</translation>
 @@ -5237,10 +5248,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="4562155266774382038">Öneriyi reddet</translation>
  <translation id="4562364000855074606">Bu <ph name="DEVICE_TYPE" /> cihazda yüklü uygulamaları engelleyin. Uygulama veya içerik indirmeyi kısıtlamak için Google Play Ayarları'na gidin. <ph name="BEGIN_LINK_LEARN_MORE" />Daha fazla bilgi edinin<ph name="END_LINK_LEARN_MORE" />.</translation>

@@ -4086,6 +4086,7 @@
 <translation id="4042941173059740150"><ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> ဖြင့် <ph name="SITE_ETLD_PLUS_ONE" /> ကို ရှေ့ဆက်ပါ</translation>
 <translation id="4043267180218562935">ကာဆာအရွယ်အစား</translation>
 <translation id="4043620984511647481">ပရင်တာကို ကိုယ်တိုင်ထည့်ရန်</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{တားမြစ်စာရင်းတွင် ပါဝင်နေသော Extension {NUM_EXTENSIONS} ခု တွေ့ရှိထားသည်}other{တားမြစ်စာရင်းတွင် ပါဝင်နေသော Extension {NUM_EXTENSIONS} ခု တွေ့ရှိထားသည်}}</translation>
 <translation id="4044708573046946214">ဖုန်းမျက်နှာပြင် လော့ခ်ချရန် စကားဝှက်</translation>
 <translation id="404493185430269859">ပုံသေ ရှာဖွေရေး အင်ဂျင်</translation>
 <translation id="4044964245574571633">Microsoft OneDrive သိုလှောင်ခန်းကို သုံးနိုင်သည်</translation>

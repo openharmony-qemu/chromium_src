@@ -4063,6 +4063,7 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
 <translation id="4042941173059740150">Przejdź do witryny <ph name="SITE_ETLD_PLUS_ONE" />, używając: <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">Rozmiar kursora</translation>
 <translation id="4043620984511647481">Dodaj drukarkę ręcznie</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Wykryto {NUM_EXTENSIONS} rozszerzenie na liście zablokowanych}one{Wykryto {NUM_EXTENSIONS} rozszerzenie na liście zablokowanych}few{Wykryto {NUM_EXTENSIONS} rozszerzenia na liście zablokowanych}many{Wykryto {NUM_EXTENSIONS} rozszerzeń na liście zablokowanych}other{Wykryto {NUM_EXTENSIONS} rozszerzenia na liście zablokowanych}}</translation>
 <translation id="4044708573046946214">Hasło blokady ekranu</translation>
 <translation id="404493185430269859">Domyślna wyszukiwarka</translation>
 <translation id="4044964245574571633">Korzysta z miejsca na dane w Microsoft OneDrive</translation>

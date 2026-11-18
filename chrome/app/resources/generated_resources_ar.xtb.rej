@@ -73,18 +73,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">‏لا يمكن تفعيل ميزة "تثبيت المفاتيح" عندما يكون ChromeVox مفعَّلاً.</translation>
  <translation id="3978732922947854545">‏تحسين ملفات PDF في Chrome</translation>
  <translation id="3979093622823535817">الانضمام إلى اجتماع "<ph name="MEETING_TITLE" />"</translation>
-@@ -5244,10 +5255,11 @@
- <translation id="4562155266774382038">إغلاق الاقتراح</translation>
- <translation id="4562364000855074606">‏يتم حظر التطبيقات المثبَّتة على جهاز <ph name="DEVICE_TYPE" /> هذا. ولفرض قيود على تنزيل التطبيقات أو المحتوى، يُرجى الانتقال إلى إعدادات Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />مزيد من المعلومات<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">لغة الإدخال الأولية هي الصينية</translation>
- <translation id="4563382028841851106">الإزالة من الحساب</translation>
- <translation id="4563880231729913339">إصبع 3</translation>
-+<translation id="4564150883622494122">كل الامتدادات</translation>
- <translation id="4564245002465020751">إكمال عملية ضبط الإعدادات على هاتفك</translation>
- <translation id="456449593072900590">الحذف عند الخروج</translation>
- <translation id="4565377596337484307">إخفاء كلمة المرور</translation>
- <translation id="4565917129334815774">تخزين سجلّات النظام</translation>
- <translation id="4566170377336116390">‏إذا أردت التبديل بعد إتمام التسجيل، عليك إعادة ضبط جهازك على الإعدادات الأصلية (Powerwash).</translation>
 @@ -6218,11 +6231,11 @@
  <translation id="5240931875940563122">‏تسجيل الدخول باستخدام هاتف Android</translation>
  <translation id="5241689948221696942">تلخِّص جداول المقارنة المراجعات المنشورة على الويب لبعض المنتجات</translation>

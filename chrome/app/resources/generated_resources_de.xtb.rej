@@ -35,18 +35,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Einfingerbedienung nicht verfügbar, wenn ChromeVox aktiviert ist</translation>
  <translation id="3978732922947854545">Chrome macht PDFs besser</translation>
  <translation id="3979093622823535817">An Besprechung „<ph name="MEETING_TITLE" />“ teilnehmen</translation>
-@@ -5236,10 +5247,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
- <translation id="4562155266774382038">Vorschlag ablehnen</translation>
- <translation id="4562364000855074606">Hier kannst du Apps blockieren, die auf diesem <ph name="DEVICE_TYPE" /> installiert sind. Wenn du das Herunterladen von Apps oder Inhalten einschränken möchtest, rufe die Google Play-Einstellungen auf. <ph name="BEGIN_LINK_LEARN_MORE" />Weitere Informationen<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Anfängliche Eingabesprache ist Chinesisch.</translation>
- <translation id="4563382028841851106">Aus dem Konto entfernen</translation>
- <translation id="4563880231729913339">Finger 3</translation>
-+<translation id="4564150883622494122">Alle Erweiterungen</translation>
- <translation id="4564245002465020751">Einrichtung auf dem Smartphone abschließen</translation>
- <translation id="456449593072900590">Beim Beenden löschen</translation>
- <translation id="4565377596337484307">Passwort ausblenden</translation>
- <translation id="4565917129334815774">Systemprotokolle speichern</translation>
- <translation id="4566170377336116390">Wenn du nach der Registrierung wechseln möchtest, musst du dein Gerät auf die Werkseinstellungen zurücksetzen (Powerwash).</translation>
 @@ -6209,11 +6222,11 @@ Zum Herauszoomen drücke Strg + Alt + „Helligkeit verringern“.</translatio
  <translation id="5240931875940563122">Mit Android-Smartphone anmelden</translation>
  <translation id="5241689948221696942">Für einige Produkte werden Rezensionen aus dem Web in Vergleichstabellen zusammengefasst</translation>

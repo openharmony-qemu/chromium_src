@@ -68,18 +68,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">คีย์ติดหนึบไม่พร้อมใช้งานเมื่อ ChromeVox เปิดอยู่</translation>
  <translation id="3978732922947854545">Chrome ช่วยปรับปรุง PDF ให้ดีขึ้น</translation>
  <translation id="3979093622823535817">เข้าร่วมการประชุม <ph name="MEETING_TITLE" /></translation>
-@@ -5239,10 +5250,11 @@
- <translation id="4562155266774382038">ปิดคำแนะนำ</translation>
- <translation id="4562364000855074606">บล็อกแอปที่ติดตั้งใน <ph name="DEVICE_TYPE" /> เครื่องนี้ หากต้องการจำกัดการดาวน์โหลดแอปหรือเนื้อหา ให้ไปที่การตั้งค่า Google Play <ph name="BEGIN_LINK_LEARN_MORE" />ดูข้อมูลเพิ่มเติม<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">ภาษาป้อนข้อมูลเบื้องต้นคือจีน</translation>
- <translation id="4563382028841851106">นำออกจากบัญชี</translation>
- <translation id="4563880231729913339">นิ้วที่ 3</translation>
-+<translation id="4564150883622494122">ส่วนขยายทั้งหมด</translation>
- <translation id="4564245002465020751">ตั้งค่าโทรศัพท์ให้เสร็จ</translation>
- <translation id="456449593072900590">ลบเมื่อออก</translation>
- <translation id="4565377596337484307">ซ่อนรหัสผ่าน</translation>
- <translation id="4565917129334815774">จัดเก็บบันทึกระบบ</translation>
- <translation id="4566170377336116390">หากต้องการเปลี่ยนหลังจากลงทะเบียน คุณจะต้องรีเซ็ตอุปกรณ์เป็นค่าเริ่มต้น (Powerwash)</translation>
 @@ -6999,11 +7013,11 @@
  <translation id="5801051031414037185">ตั้งค่าโทรศัพท์</translation>
  <translation id="5801568494490449797">ค่ากำหนด</translation>

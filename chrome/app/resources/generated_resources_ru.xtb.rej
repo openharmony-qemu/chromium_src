@@ -47,18 +47,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Режим залипания клавиш недоступен при включенной программе ChromeVox</translation>
  <translation id="3978732922947854545">Chrome делает PDF-файлы лучше</translation>
  <translation id="3979093622823535817">Присоединиться к встрече "<ph name="MEETING_TITLE" />"</translation>
-@@ -5243,10 +5254,11 @@
- <translation id="4562155266774382038">Закрыть рекомендацию</translation>
- <translation id="4562364000855074606">Вы можете блокировать приложения, установленные на этом устройстве (<ph name="DEVICE_TYPE" />). Чтобы ограничить скачивание приложений или контента, перейдите в настройки Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Подробнее…<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Первоначальный язык ввода – китайский</translation>
- <translation id="4563382028841851106">Удалить из аккаунта</translation>
- <translation id="4563880231729913339">3-й палец</translation>
-+<translation id="4564150883622494122">Все расширения</translation>
- <translation id="4564245002465020751">Завершите настройку на телефоне</translation>
- <translation id="456449593072900590">Удалить при закрытии браузера</translation>
- <translation id="4565377596337484307">Скрыть пароль</translation>
- <translation id="4565917129334815774">Сохранить системные журналы</translation>
- <translation id="4566170377336116390">Чтобы сменить режим после регистрации, необходимо сбросить устройство до заводских настроек (Powerwash).</translation>
 @@ -6216,11 +6229,11 @@
  <translation id="5240931875940563122">Войти с помощью телефона Android</translation>
  <translation id="5241689948221696942">Для некоторых товаров есть сравнительные таблицы, в которых собраны отзывы из интернета.</translation>

@@ -102,18 +102,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="3978325380690188371">ChromeVox 開啟時無法使用相黏鍵</translation>
  <translation id="3978732922947854545">Chrome 讓 PDF 檔案更容易閱讀</translation>
  <translation id="3979093622823535817">加入這場會議：<ph name="MEETING_TITLE" /></translation>
-@@ -5234,10 +5253,11 @@
- <translation id="4562155266774382038">關閉建議</translation>
- <translation id="4562364000855074606">禁止在這部 <ph name="DEVICE_TYPE" /> 上安裝應用程式。如要限制下載應用程式或內容，請前往 Google Play 設定。<ph name="BEGIN_LINK_LEARN_MORE" />瞭解詳情<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">初始輸入語言為中文</translation>
- <translation id="4563382028841851106">從帳戶中移除</translation>
- <translation id="4563880231729913339">手指 3</translation>
-+<translation id="4564150883622494122">所有延伸程式</translation>
- <translation id="4564245002465020751">在手機上完成設定</translation>
- <translation id="456449593072900590">結束時刪除</translation>
- <translation id="4565377596337484307">隱藏密碼</translation>
- <translation id="4565917129334815774">儲存系統記錄</translation>
- <translation id="4566170377336116390">如果要在完成註冊後切換裝置，必須將裝置恢復原廠設定 (Powerwash)。</translation>
 @@ -7160,11 +7183,11 @@
  
    公開指數 (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> 位元)：

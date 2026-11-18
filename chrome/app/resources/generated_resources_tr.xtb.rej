@@ -35,18 +35,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">ChromeVox açıkken yapışkan tuşlar kullanılamaz</translation>
  <translation id="3978732922947854545">Chrome, PDF'leri daha iyi hale getirir</translation>
  <translation id="3979093622823535817"><ph name="MEETING_TITLE" /> toplantısına katılın</translation>
-@@ -5237,10 +5248,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="4562155266774382038">Öneriyi reddet</translation>
- <translation id="4562364000855074606">Bu <ph name="DEVICE_TYPE" /> cihazda yüklü uygulamaları engelleyin. Uygulama veya içerik indirmeyi kısıtlamak için Google Play Ayarları'na gidin. <ph name="BEGIN_LINK_LEARN_MORE" />Daha fazla bilgi edinin<ph name="END_LINK_LEARN_MORE" />.</translation>
- <translation id="4563210852471260509">Başlangıç giriş dili Çince</translation>
- <translation id="4563382028841851106">Hesaptan kaldır</translation>
- <translation id="4563880231729913339">3. parmak</translation>
-+<translation id="4564150883622494122">Tüm uzantılar</translation>
- <translation id="4564245002465020751">Kurulumu telefonunuzda tamamlayın</translation>
- <translation id="456449593072900590">Çıkışta sil</translation>
- <translation id="4565377596337484307">Şifreyi gizle</translation>
- <translation id="4565917129334815774">Sistem günlüklerini depola</translation>
- <translation id="4566170377336116390">Kaydolduktan sonra geçiş yapmak isterseniz cihazınızı fabrika ayarlarına sıfırlamanız (powerwash) gerekir.</translation>
 @@ -6211,11 +6224,11 @@ Uzaklaştırmak için Ctrl + Alt + Parlaklığı Azalt tuşlarını kullanın.</
  <translation id="5240931875940563122">Android telefonla oturum açın</translation>
  <translation id="5241689948221696942">Bazı ürünler için karşılaştırma tablolarında web'deki yorumlar özetlenir</translation>

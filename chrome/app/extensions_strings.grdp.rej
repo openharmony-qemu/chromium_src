@@ -86,26 +86,3 @@ diff a/chrome/app/extensions_strings.grdp b/chrome/app/extensions_strings.grdp	(
    </message>
    <message name="IDS_EXTENSIONS_TOOLBAR_PACK" desc="The text displayed in the toolbar to pack an extension directory.">
      Pack extension
-@@ -569,16 +635,22 @@
-     Extensions updated
-   </message>
-   <message name="IDS_EXTENSIONS_TOOLBAR_UPDATING_TOAST" desc="Text displayed in a toast popup message while extensions are updating.">
-     Updating...
-   </message>
-+  <message name="IDS_EXTENSIONS_TOOLBAR_UPDATING_TOAST_V2" desc="Text displayed in a toast popup message while extensions are updating.">
-+    Updating…
-+  </message>
-   <message name="IDS_EXTENSIONS_SUBPAGE_BUTTON" is_accessibility_with_no_ui="true" desc="Accessibility description for a button navigating the user from an extension's settings page to its settings subpage.">
-     Subpage button
-   </message>
-   <message name="IDS_EXTENSIONS_SECTION_HEADER" desc="The label for the extensions section in chrome://extensions.">
-     All Extensions
-   </message>
-+  <message name="IDS_EXTENSIONS_SECTION_HEADER_V2" desc="The label for the extensions section in hwbrowser://extensions.">
-+    All extensions
-+  </message>
-   <!-- Extension Safety Check Review Panel strings -->
-   <message name="IDS_EXTENSIONS_SAFETY_HUB_HEADER" desc="Name of a section in chrome://extensions that gives users an overview over their safety status and where users can take action to improve their safety.">
-     Safety Check
-   </message>
-   <message name="IDS_EXTENSIONS_SC_MALWARE" desc="The text explaining the reason for extension being potentially unsafe. The extension in question contains malware.">

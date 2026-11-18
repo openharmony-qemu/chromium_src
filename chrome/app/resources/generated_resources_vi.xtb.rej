@@ -56,18 +56,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Bạn không thể sử dụng phím cố định khi đang bật ChromeVox</translation>
  <translation id="3978732922947854545">Chrome giúp cải thiện tệp PDF</translation>
  <translation id="3979093622823535817">Tham gia cuộc họp <ph name="MEETING_TITLE" /></translation>
-@@ -5254,10 +5265,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
- <translation id="4562155266774382038">Đóng đề xuất</translation>
- <translation id="4562364000855074606">Chặn các ứng dụng được cài đặt trên <ph name="DEVICE_TYPE" /> này. Để hạn chế việc tải ứng dụng hoặc nội dung xuống, hãy chuyển đến phần Cài đặt Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Tìm hiểu thêm<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Ngôn ngữ nhập vào ban đầu là tiếng Trung</translation>
- <translation id="4563382028841851106">Xoá khỏi tài khoản</translation>
- <translation id="4563880231729913339">Ngón tay số 3</translation>
-+<translation id="4564150883622494122">Tất cả tiện ích mở rộng</translation>
- <translation id="4564245002465020751">Hoàn tất quá trình thiết lập điện thoại của bạn.</translation>
- <translation id="456449593072900590">Xoá khi thoát</translation>
- <translation id="4565377596337484307">Ẩn mật khẩu</translation>
- <translation id="4565917129334815774">Lưu trữ nhật ký hệ thống</translation>
- <translation id="4566170377336116390">Nếu muốn chuyển đổi sau khi đăng ký, bạn sẽ phải đặt lại thiết bị về trạng thái ban đầu (powerwash).</translation>
 @@ -6228,11 +6241,11 @@ Nhấn tổ hợp phím Ctrl + Alt + Giảm độ sáng để thu nhỏ.</transl
  <translation id="5240931875940563122">Đăng nhập bằng điện thoại Android</translation>
  <translation id="5241689948221696942">Đối với một số sản phẩm, bảng so sánh sẽ tổng hợp các bài đánh giá trên web</translation>

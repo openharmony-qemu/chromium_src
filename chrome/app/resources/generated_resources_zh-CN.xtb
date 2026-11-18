@@ -2040,6 +2040,7 @@
 <translation id="2541706104884128042">已设定新的就寝时间</translation>
 <translation id="2542050502251273923">使用 ff_debug 设定网络连接管理器和其他服务的调试级别。</translation>
 <translation id="254274314549093389">更新结果：<ph name="OUTCOMES" /></translation>
+<translation id="25436473744628215">正在更新…</translation>
 <translation id="2543780089903485983">{NUM_SUB_APP_INSTALLS,plural, =1{您授予“<ph name="APP_NAME" />”的权限也会授予此应用。<ph name="MANAGE_LINK" />}other{您授予“<ph name="APP_NAME" />”的权限也会授予这些应用。<ph name="MANAGE_LINK" />}}</translation>
 <translation id="2544352060595557290">此标签页</translation>
 <translation id="2546302722632337735">不允许网站使用标识符来播放受保护内容</translation>
@@ -4727,6 +4728,7 @@
 <translation id="4563210852471260509">初始输入语言是中文</translation>
 <translation id="4563382028841851106">从账号中移除</translation>
 <translation id="4563883094055457792">恢复拆分视图(&amp;E)</translation>
+<translation id="4564150883622494122">所有扩展程序</translation>
 <translation id="4564245002465020751">在手机上完成设置</translation>
 <translation id="456449593072900590">退出时删除</translation>
 <translation id="4565377596337484307">隐藏密码</translation>

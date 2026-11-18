@@ -61,18 +61,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">ChromeVox ဖွင့်ထားစဉ် ကပ်ခွာကီးများ မရနိုင်ပါ</translation>
  <translation id="3978732922947854545">Chrome သည် PDF များကို ပိုကောင်းစေသည်</translation>
  <translation id="3979093622823535817"><ph name="MEETING_TITLE" /> အစည်းအဝေးတက်ရန်</translation>
-@@ -5252,10 +5263,11 @@
- <translation id="4562155266774382038">အကြံပြုချက်ကို ပယ်ရန်</translation>
- <translation id="4562364000855074606">ဤ <ph name="DEVICE_TYPE" /> တွင် ထည့်သွင်းထားသော အက်ပ်များကို ပိတ်ထားနိုင်သည်။ အက်ပ်များ (သို့) အကြောင်းအရာ ဒေါင်းလုဒ်လုပ်ခြင်းကို ကန့်သတ်ရန် Google Play ဆက်တင်များသို့ သွားပါ။ <ph name="BEGIN_LINK_LEARN_MORE" />ပိုမိုလေ့လာရန်<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">အဦးဆုံးထည့်သွင်းရန် နည်းလမ်းမှာ တရုတ်ဖြစ်</translation>
- <translation id="4563382028841851106">အကောင့်မှ ဖယ်ရှားရန်</translation>
- <translation id="4563880231729913339">လက်ချောင်း ၃</translation>
-+<translation id="4564150883622494122">Extension အားလုံး</translation>
- <translation id="4564245002465020751">သင့်ဖုန်းတွင် စနစ်ထည့်သွင်းမှု အပြီးသတ်ပါ</translation>
- <translation id="456449593072900590">ထွက်ချိန်တွင် ဖျက်ရန်</translation>
- <translation id="4565377596337484307">စကားဝှက်ကို ဖျောက်ရန်</translation>
- <translation id="4565917129334815774">စနစ် မှတ်တမ်းများ သိမ်းရန်</translation>
- <translation id="4566170377336116390">စာရင်းသွင်းပြီးနောက် သင်ပြောင်းလိုပါက သင့်စက်ကို စက်ရုံထုတ်အတိုင်း ပြင်ဆင်သတ်မှတ် (Powerwash) ရမည်ဖြစ်သည်။</translation>
 @@ -6226,11 +6239,11 @@
  <translation id="5240931875940563122">Android ဖုန်းဖြင့် လက်မှတ်ထိုးဝင်ရန်</translation>
  <translation id="5241689948221696942">ကုန်ပစ္စည်းအချို့အတွက် နှိုင်းယှဉ်မှုပြဇယားများသည် ဝဘ်ပေါ်မှ သုံးသပ်ချက်များကို အကျဉ်းချုပ်ပေးသည်</translation>

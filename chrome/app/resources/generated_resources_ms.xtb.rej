@@ -43,18 +43,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Kekunci lekit tidak tersedia apabila ChromeVox dihidupkan</translation>
  <translation id="3978732922947854545">Chrome menjadikan PDF lebih baik</translation>
  <translation id="3979093622823535817">Sertai mesyuarat <ph name="MEETING_TITLE" /></translation>
-@@ -5254,10 +5265,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="4562155266774382038">Ketepikan cadangan</translation>
- <translation id="4562364000855074606">Sekat apl yang dipasang pada <ph name="DEVICE_TYPE" /> ini. Untuk menyekat muat turun apl atau kandungan, akses Tetapan Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Ketahui lebih lanjut<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Bahasa input permulaan adalah bahasa Cina</translation>
- <translation id="4563382028841851106">Alih keluar daripada akaun</translation>
- <translation id="4563880231729913339">Jari 3</translation>
-+<translation id="4564150883622494122">Semua Sambungan</translation>
- <translation id="4564245002465020751">Selesaikan persediaan pada telefon anda</translation>
- <translation id="456449593072900590">Padamkan ketika keluar</translation>
- <translation id="4565377596337484307">Sembunyikan kata laluan</translation>
- <translation id="4565917129334815774">Simpan log sistem</translation>
- <translation id="4566170377336116390">Jika anda ingin menukar selepas pendaftaran, anda perlu membuat tetapan semula kilang (powerwash) peranti anda.</translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangkan kecerahan untuk zum keluar.</translation>
  <translation id="5240931875940563122">Log masuk dengan telefon Android</translation>
  <translation id="5241689948221696942">Untuk sesetengah produk, jadual perbandingan meringkaskan ulasan daripada seluruh web</translation>

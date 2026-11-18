@@ -55,18 +55,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Touches rémanentes non disponibles quand ChromeVox est activé</translation>
  <translation id="3978732922947854545">Chrome améliore les PDF</translation>
  <translation id="3979093622823535817">Rejoindre la réunion <ph name="MEETING_TITLE" /></translation>
-@@ -5240,10 +5251,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="4562155266774382038">Fermer la suggestion</translation>
- <translation id="4562364000855074606">Bloquer les applis installées sur ce <ph name="DEVICE_TYPE" />. Pour limiter le téléchargement d'applis ou de contenu, accédez aux paramètres Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />En savoir plus<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Le chinois est la langue de saisie initiale</translation>
- <translation id="4563382028841851106">Supprimer du compte</translation>
- <translation id="4563880231729913339">Doigt 3</translation>
-+<translation id="4564150883622494122">Toutes les extensions</translation>
- <translation id="4564245002465020751">Terminer la configuration sur votre téléphone</translation>
- <translation id="456449593072900590">Supprimer en quittant</translation>
- <translation id="4565377596337484307">Masquer le mot de passe</translation>
- <translation id="4565917129334815774">Stocker les journaux système</translation>
- <translation id="4566170377336116390">Si vous voulez changer de mise à niveau après l'enregistrement, vous devrez rétablir la configuration d'usine (Powerwash) de votre appareil.</translation>
 @@ -6213,11 +6226,11 @@ Appuyez sur Ctrl+Alt+Baisser la luminosité pour faire un zoom arrière.</transl
  <translation id="5240931875940563122">Se connecter depuis un Android</translation>
  <translation id="5241689948221696942">Pour certains produits, des tableaux de comparaison résument les avis provenant du Web</translation>

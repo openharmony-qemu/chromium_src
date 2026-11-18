@@ -11,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="2224444042887712269">此设置属于<ph name="OWNER_EMAIL" />。</translation>
  <translation id="2224551243087462610">修改文件夹名</translation>
  <translation id="2225927550500503913">虚拟卡已开启</translation>
-@@ -2299,10 +2309,11 @@
- <translation id="2541002089857695151">优化全屏投放？</translation>
- <translation id="2541343621592284735">不允许使用摄像头和麦克风</translation>
- <translation id="2541400104619216245">提供详细的产品比较数据，作为选择产品时的比较建议</translation>
- <translation id="2541706104884128042">已设定新的就寝时间</translation>
- <translation id="2542050502251273923">使用 ff_debug 设定网络连接管理器和其他服务的调试级别。</translation>
-+<translation id="25436473744628215">正在更新…</translation>
- <translation id="2543780089903485983">{NUM_SUB_APP_INSTALLS,plural, =1{您授予“<ph name="APP_NAME" />”的权限也会授予此应用。<ph name="MANAGE_LINK" />}other{您授予“<ph name="APP_NAME" />”的权限也会授予这些应用。<ph name="MANAGE_LINK" />}}</translation>
- <translation id="2544352060595557290">此标签页</translation>
- <translation id="2545743249923338554">新标签页</translation>
- <translation id="2546302722632337735">不允许网站使用标识符来播放受保护内容</translation>
- <translation id="2546991196809436099">放大屏幕上的各项内容。使用搜索键 + Ctrl + M 可开启和关闭放大镜。</translation>
 @@ -3097,10 +3108,11 @@
  <translation id="3093714882666365141">不允许网站安装付款处理程序</translation>
  <translation id="3094080575472025333">屏蔽应用</translation>
@@ -72,18 +60,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="404493185430269859">默认搜索引擎</translation>
  <translation id="4044964245574571633">使用 Microsoft OneDrive 存储空间</translation>
  <translation id="4045196801416070837">设备提示音</translation>
-@@ -5230,10 +5254,11 @@
- <translation id="4562155266774382038">忽略建议</translation>
- <translation id="4562364000855074606">屏蔽在此 <ph name="DEVICE_TYPE" /> 上安装的应用。如要限制下载应用或内容，请前往 Google Play 设置。<ph name="BEGIN_LINK_LEARN_MORE" />了解详情<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">初始输入语言是中文</translation>
- <translation id="4563382028841851106">从账号中移除</translation>
- <translation id="4563880231729913339">手指 3</translation>
-+<translation id="4564150883622494122">所有扩展程序</translation>
- <translation id="4564245002465020751">在手机上完成设置</translation>
- <translation id="456449593072900590">退出时删除</translation>
- <translation id="4565377596337484307">隐藏密码</translation>
- <translation id="4565917129334815774">存储系统日志</translation>
- <translation id="4566170377336116390">若想在注册后切换，您需为相应设备恢复出厂设置（对设备执行 Powerwash 操作）。</translation>
 @@ -7511,10 +7539,11 @@
  <translation id="6163376401832887457">Kerberos 设置</translation>
  <translation id="6163522313638838258">全部展开...</translation>

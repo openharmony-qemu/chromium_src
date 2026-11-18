@@ -66,18 +66,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">Más acciones del acceso directo de <ph name="SHORTCUT_TITLE" /></translation>
  <translation id="4168015872538332605">Algunas opciones que pertenecen a <ph name="PRIMARY_EMAIL" /> se están compartiendo contigo. Estas opciones solo se aplican a tu cuenta cuando utilizas el inicio de sesión múltiple.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> que termina en <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -5241,10 +5252,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="4562155266774382038">Rechazar sugerencia</translation>
- <translation id="4562364000855074606">Bloquea las aplicaciones instaladas en este <ph name="DEVICE_TYPE" />. Para restringir la descarga de aplicaciones o contenido, ve a Ajustes en Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Más información<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">El lenguaje de entrada inicial es el chino.</translation>
- <translation id="4563382028841851106">Quitar de la cuenta</translation>
- <translation id="4563880231729913339">Dedo 3</translation>
-+<translation id="4564150883622494122">Todas las extensiones</translation>
- <translation id="4564245002465020751">Termina la configuración en tu teléfono</translation>
- <translation id="456449593072900590">Eliminar al salir</translation>
- <translation id="4565377596337484307">Ocultar contraseña</translation>
- <translation id="4565917129334815774">Almacenar registros del sistema</translation>
- <translation id="4566170377336116390">Si quieres cambiarlo después de registrarte, tendrás que restablecer el estado de fábrica (Powerwash) de tu dispositivo.</translation>
 @@ -6214,11 +6227,11 @@ Usa Ctrl + Alt + Reducir el brillo para reducir la pantalla.</translation>
  <translation id="5240931875940563122">Iniciar sesión con un teléfono Android</translation>
  <translation id="5241689948221696942">En el caso de algunos productos, las tablas comparativas resumen reseñas de Internet</translation>

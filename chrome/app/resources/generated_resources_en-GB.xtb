@@ -2053,6 +2053,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="2541706104884128042">New bedtime set</translation>
 <translation id="2542050502251273923">Sets the debugging level of the network connection manager and other services using ff_debug.</translation>
 <translation id="254274314549093389">Update outcome: <ph name="OUTCOMES" /></translation>
+<translation id="25436473744628215">Updating…</translation>
 <translation id="2543780089903485983">{NUM_SUB_APP_INSTALLS,plural, =1{Permissions that you allow for <ph name="APP_NAME" /> will also be allowed for this app. <ph name="MANAGE_LINK" />}other{Permissions that you allow for <ph name="APP_NAME" /> will also be allowed for these apps. <ph name="MANAGE_LINK" />}}</translation>
 <translation id="2544352060595557290">This tab</translation>
 <translation id="2546302722632337735">Don't allow sites to use identifiers to play protected content</translation>
@@ -4743,6 +4744,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="4563210852471260509">Initial input language is Chinese</translation>
 <translation id="4563382028841851106">Remove from account</translation>
 <translation id="4563883094055457792">R&amp;estore split view</translation>
+<translation id="4564150883622494122">All extensions</translation>
 <translation id="4564245002465020751">Finish setting up on your phone</translation>
 <translation id="456449593072900590">Delete on exit</translation>
 <translation id="4565377596337484307">Hide password</translation>

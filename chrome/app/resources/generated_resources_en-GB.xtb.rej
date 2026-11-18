@@ -11,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="2224444042887712269">This setting belongs to <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Edit folder name</translation>
  <translation id="2225927550500503913">Virtual card turned on</translation>
-@@ -2320,10 +2330,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="2541002089857695151">Optimise full-screen casting?</translation>
- <translation id="2541343621592284735">Camera and microphone not allowed</translation>
- <translation id="2541400104619216245">Suggests comparison details to look at when choosing between products</translation>
- <translation id="2541706104884128042">New bedtime set</translation>
- <translation id="2542050502251273923">Sets the debugging level of the network connection manager and other services using ff_debug.</translation>
-+<translation id="25436473744628215">Updating…</translation>
- <translation id="2543780089903485983">{NUM_SUB_APP_INSTALLS,plural, =1{Permissions that you allow for "<ph name="APP_NAME" />' will also be allowed for this app. <ph name="MANAGE_LINK" />}other{Permissions that you allow for ‘<ph name="APP_NAME" />' will also be allowed for these apps. <ph name="MANAGE_LINK" />}}</translation>
- <translation id="2544352060595557290">This tab</translation>
- <translation id="2545743249923338554">New tabs</translation>
- <translation id="2546302722632337735">Don't allow sites to use identifiers to play protected content</translation>
- <translation id="2546991196809436099">Zoom in to make items on the screen bigger. Use Search + Ctrl + M to turn the magnifier on and off.</translation>
 @@ -3118,10 +3129,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="3093714882666365141">Don't allow sites to install payment handlers</translation>
  <translation id="3094080575472025333">Block apps</translation>
@@ -72,18 +60,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="404493185430269859">Default search engine</translation>
  <translation id="4044964245574571633">Uses Microsoft OneDrive storage</translation>
  <translation id="4045196801416070837">Device sounds</translation>
-@@ -5254,10 +5278,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="4562155266774382038">Dismiss suggestion</translation>
- <translation id="4562364000855074606">Block apps installed on this <ph name="DEVICE_TYPE" />. To restrict downloading apps or content, go to Google Play settings. <ph name="BEGIN_LINK_LEARN_MORE" />Learn more<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Initial input language is Chinese</translation>
- <translation id="4563382028841851106">Remove from account</translation>
- <translation id="4563880231729913339">Finger 3</translation>
-+<translation id="4564150883622494122">All extensions</translation>
- <translation id="4564245002465020751">Finish setting up on your phone</translation>
- <translation id="456449593072900590">Delete on exit</translation>
- <translation id="4565377596337484307">Hide password</translation>
- <translation id="4565917129334815774">Store system logs</translation>
- <translation id="4566170377336116390">If you want to switch after enrolment, you will need to factory reset (powerwash) your device.</translation>
 @@ -7540,10 +7568,11 @@ You can assign multiple switches to this action.</translation>
  <translation id="6163376401832887457">Kerberos settings</translation>
  <translation id="6163522313638838258">Expand all...</translation>

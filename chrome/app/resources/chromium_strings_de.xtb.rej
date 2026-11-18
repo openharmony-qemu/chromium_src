@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_de.xtb b/chrome/app/resources/chromium_strings_de.xtb	(rejected hunks)
-@@ -227,10 +228,11 @@ Diese Aktion wirkt sich nicht auf Lesezeichen, gespeicherte Passwörter und den
- <translation id="3509308970982693815">Schließe bitte alle Chromium-Fenster und versuche es erneut.</translation>
- <translation id="3522404737534491619">Wenn du dein Fenster teilen möchtest, musst du in den Systemeinstellungen die Bildschirmaufzeichnung für Chromium zulassen</translation>
- <translation id="3530103706039034513"><ph name="EXISTING_USER" /> ist bereits angemeldet.  Wenn du deine Browsingaktivitäten getrennt halten möchtest, melde dich mit <ph name="USER_EMAIL_ADDRESS" /> in deinem eigenen Profil in Chromium an.</translation>
- <translation id="3561853857681580870">Wenn du deinen Bildschirm teilen möchtest, musst du in den Systemeinstellungen die Bildschirmaufzeichnung für Chromium zulassen.</translation>
- <translation id="3597003331831379823">Die Einrichtung konnte nicht mit erhöhten Berechtigungen ausgeführt werden. <ph name="METAINSTALLER_ERROR" /></translation>
-+<translation id="360610872308168435">Der Browser empfiehlt Ihnen, diese Erweiterung zu überprüfen</translation>
- <translation id="3639635944603682591">Die Browserdaten dieser Person werden von diesem Gerät gelöscht. Wenn du die Daten wiederherstellen möchtest, melde dich als <ph name="USER_EMAIL" /> in Chromium an.</translation>
- <translation id="364817392622123556">{COUNT,plural, =0{Ein neues Update für Chromium ist verfügbar und wird installiert, sobald du den Browser neu startest.}=1{Ein neues Update für Chromium ist verfügbar und wird installiert, sobald du den Browser neu startest. Dein Inkognitofenster wird nicht wieder geöffnet.}other{Ein neues Update für Chromium ist verfügbar und wird installiert, sobald du den Browser neu startest. Deine # Inkognitofenster werden nicht wieder geöffnet.}}</translation>
- <translation id="3651803019964686660">Wenn du eine Nummer von <ph name="ORIGIN" /> an dein Android-Smartphone senden möchtest, musst du dich auf beiden Geräten in Chromium anmelden.</translation>
- <translation id="3667616615096815454">Installation nicht möglich. Die App ist dem Server nicht bekannt.</translation>
- <translation id="3675854891107786059">Verwende deine <ph name="BEGIN_LINK" />eigene Passphrase<ph name="END_LINK" /> für die Verschlüsselung aller Chromium-Daten in deinem Google-Konto. Zahlungsmethoden und Adressen bei Google Pay werden nicht verschlüsselt. Der Chromium-Browserverlauf wird nicht synchronisiert.</translation>
-@@ -512,10 +515,11 @@ Einige Funktionen stehen möglicherweise nicht zur Verfügung. Gib bitte ein and
- <translation id="6857782730669500492">Chromium – <ph name="PAGE_TITLE" /></translation>
- <translation id="6859580922007887573">Drücke die Tabulatortaste zum Fortfahren</translation>
- <translation id="6862030660799253820">Dieses Bild mit der Bildersuche durchsuchen</translation>
- <translation id="6873893289264747459">Chromium hat festgestellt, dass „<ph name="EXTENSION_NAME" />“ Malware enthält</translation>
- <translation id="6877155553248388166">Rechte untere Ecke des Suchbereichs: rechts <ph name="RIGHT" /> %, unten <ph name="BOTTOM" /> %</translation>
-+<translation id="6885534934768077023">Hinweis: Browser kann nicht verhindern, dass Erweiterungen Ihren Browserverlauf aufzeichnen. Schalten Sie diese Option aus, um diese Erweiterung im Privatmodus zu deaktivieren.</translation>
- <translation id="6896758677409633944">Kopieren</translation>
- <translation id="6901631050894301805">Chromium als Standardbrowser festlegen und an die Taskleiste anheften</translation>
- <translation id="6909503629704372277">&amp;Chromium-Profile verwalten</translation>
- <translation id="6934579572334859869">Bildersuche nach Infos zu diesem Bild fragen</translation>
- <translation id="6964305034639999644">Link in Chromium-Inkognitofenster öffnen</translation>
 @@ -570,10 +574,11 @@ Chromium kann deine Einstellungen nicht wiederherstellen.</translation>
  <translation id="7517403744065880907">Deine Passwörter und andere Daten werden in deinem Google-Konto gespeichert und verwendet, wenn du in Chromium angemeldet bist. <ph name="LEARN_MORE" /></translation>
  <translation id="751935028865900641">Websites sollten wie erwartet funktionieren. Wenn du alle Chromium-Fenster schließt, wirst du auf den meisten Websites abgemeldet – mit Ausnahme deines Google-Kontos, falls du in Chromium angemeldet bist.</translation>

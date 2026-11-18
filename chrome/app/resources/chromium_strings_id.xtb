@@ -255,6 +255,7 @@
 <translation id="3588112919289558122">Perlindungan yang ditingkatkan menonaktifkan pengoptimalan JavaScript untuk situs yang tidak dikenali Chromium</translation>
 <translation id="3597003331831379823">Gagal menjalankan penyiapan dengan hak istimewa yang ditingkatkan. <ph name="METAINSTALLER_ERROR" /></translation>
 <translation id="3600428265489994557">Login ke Chromium</translation>
+<translation id="360610872308168435">Browser menyarankan Anda untuk meninjau ekstensi ini</translation>
 <translation id="3639635944603682591">Data browsing pengguna ini akan dihapus dari perangkat ini. Untuk memulihkan data, login ke Chromium sebagai <ph name="USER_EMAIL" />.</translation>
 <translation id="364817392622123556">{COUNT,plural, =0{Update baru untuk Chromium telah tersedia dan akan diterapkan segera setelah diluncurkan kembali.}=1{Update baru untuk Chromium telah tersedia dan akan diterapkan segera setelah diluncurkan kembali. Jendela Samaran Anda tidak akan dibuka kembali.}other{Update baru untuk Chromium telah tersedia dan akan diterapkan segera setelah diluncurkan kembali. # jendela Samaran Anda tidak akan dibuka kembali.}}</translation>
 <translation id="3667616615096815454">Tidak dapat menginstal, aplikasi tidak dikenali oleh server.</translation>
@@ -568,6 +569,7 @@ Sebagian fitur mungkin tidak tersedia. Tentukan direktori profil yang berbeda at
 <translation id="6869568587896659271">Akses mudah ke situs di bawah kolom URL</translation>
 <translation id="6873893289264747459">Chromium menemukan bahwa "<ph name="EXTENSION_NAME" />" berisi malware</translation>
 <translation id="6877155553248388166">pojok kanan bawah area penelusuran: kanan <ph name="RIGHT" />%, bawah <ph name="BOTTOM" />%</translation>
+<translation id="6885534934768077023">Catatan: Browser tidak dapat mencegah ekstensi dari perekaman riwayat penjelajahan Anda. Untuk menonaktifkan ekstensi ini dalam Mode pribadi, matikan opsi ini.</translation>
 <translation id="6896758677409633944">Salin</translation>
 <translation id="6898028264630240901">Anda dapat menyematkan Tugas Kontekstual untuk mengajukan pertanyaan saat menjelajah</translation>
 <translation id="6901631050894301805">Setel Chromium sebagai browser default Anda dan sematkan Chromium ke taskbar</translation>

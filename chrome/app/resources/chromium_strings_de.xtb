@@ -254,6 +254,7 @@
 <translation id="3588112919289558122">Durch den erweiterten Schutz wird die JavaScript-Optimierung für Websites deaktiviert, die von Chromium nicht erkannt werden</translation>
 <translation id="3597003331831379823">Die Einrichtung konnte nicht mit erhöhten Berechtigungen ausgeführt werden. <ph name="METAINSTALLER_ERROR" /></translation>
 <translation id="3600428265489994557">In Chromium anmelden</translation>
+<translation id="360610872308168435">Der Browser empfiehlt Ihnen, diese Erweiterung zu überprüfen</translation>
 <translation id="3639635944603682591">Die Browserdaten dieser Person werden von diesem Gerät gelöscht. Wenn du die Daten wiederherstellen möchtest, melde dich als <ph name="USER_EMAIL" /> in Chromium an.</translation>
 <translation id="364817392622123556">{COUNT,plural, =0{Ein neues Update für Chromium ist verfügbar und wird installiert, sobald du den Browser neu startest.}=1{Ein neues Update für Chromium ist verfügbar und wird installiert, sobald du den Browser neu startest. Dein Inkognitofenster wird nicht wieder geöffnet.}other{Ein neues Update für Chromium ist verfügbar und wird installiert, sobald du den Browser neu startest. Deine # Inkognitofenster werden nicht wieder geöffnet.}}</translation>
 <translation id="3667616615096815454">Installation nicht möglich. Die App ist dem Server nicht bekannt.</translation>
@@ -567,6 +568,7 @@ Einige Funktionen stehen möglicherweise nicht zur Verfügung. Gib bitte ein and
 <translation id="6869568587896659271">Einfacher Zugriff auf Websites unter der Adressleiste</translation>
 <translation id="6873893289264747459">Chromium hat festgestellt, dass „<ph name="EXTENSION_NAME" />“ Malware enthält</translation>
 <translation id="6877155553248388166">Rechte untere Ecke des Suchbereichs: rechts <ph name="RIGHT" /> %, unten <ph name="BOTTOM" /> %</translation>
+<translation id="6885534934768077023">Hinweis: Browser kann nicht verhindern, dass Erweiterungen Ihren Browserverlauf aufzeichnen. Schalten Sie diese Option aus, um diese Erweiterung im Privatmodus zu deaktivieren.</translation>
 <translation id="6896758677409633944">Kopieren</translation>
 <translation id="6898028264630240901">Du kannst kontextbezogene Aufgaben anpinnen, um beim Surfen Fragen zu stellen</translation>
 <translation id="6901631050894301805">Chromium als Standardbrowser festlegen und an die Taskleiste anheften</translation>

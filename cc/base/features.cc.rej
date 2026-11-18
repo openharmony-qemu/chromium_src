@@ -12,22 +12,3 @@ diff a/cc/base/features.cc b/cc/base/features.cc	(rejected hunks)
               base::FEATURE_DISABLED_BY_DEFAULT);
  
  BASE_FEATURE(kSkipFinishDuringReleaseLayerTreeFrameSink,
-@@ -249,9 +254,18 @@ BASE_FEATURE_PARAM(bool,
- BASE_FEATURE(kManualBeginFrame, base::FEATURE_DISABLED_BY_DEFAULT);
- 
- BASE_FEATURE(kDropMetricsFromNonProducedFramesOnlyIfTheyHadNoDamage,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- 
-+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
-+BASE_FEATURE(kThrottleFrameRateOnManyDidNotProduceFrame,
-+            "ThrottleFrameRateOnManyDidNotProduceFrame",
-+            base::FEATURE_DISABLED_BY_DEFAULT);
-+const base::FeatureParam<int> kNumDidNotProduceFrameBeforeThrottle{
-+    &kThrottleFrameRateOnManyDidNotProduceFrame,
-+    "num_did_not_produce_frame_before_throttle", 4};
-+#endif
-+
- BASE_FEATURE(kUnlockDuringGpuImageOperations,
-              base::FEATURE_DISABLED_BY_DEFAULT);
- 
- }  // namespace features

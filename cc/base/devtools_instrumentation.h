@@ -60,6 +60,9 @@ class CC_BASE_EXPORT ScopedImageTask {
     kAvif,
     kBmp,
     kGif,
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+    kHeif,
+#endif
     kIco,
     kJpeg,
     kJxl,

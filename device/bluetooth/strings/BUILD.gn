@@ -13,6 +13,12 @@ grit_strings("strings") {
                             [ "bluetooth_strings_{{source_name_part}}.xtb" ])
   outputs = [ "grit/bluetooth_strings.h" ]
   output_prefix = "bluetooth_strings_"
+
+  if (is_arkweb && defined(arkweb_i18n) && arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+    inputs += process_file_template(
+        extra_locales, [ "bluetooth_strings_{{source_name_part}}.xtb" ])
+  }
 }
 
 repack("bluetooth_test_strings") {

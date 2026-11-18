@@ -140,6 +140,12 @@ grit_strings("components_branded_strings") {
           xtb_locales,
           [ "components_${branding_path_product}_strings_{{source_name_part}}.xtb" ])
   outputs = [ "grit/components_branded_strings.h" ]
+
+  if (is_arkweb && defined(arkweb_i18n) && arkweb_i18n && !is_chrome_branded) {
+    locales = all_chrome_locales + extra_locales
+    inputs += process_file_template(
+        extra_locales, [ "components_${branding_path_product}_strings_{{source_name_part}}.xtb" ])
+  }
 }
 
 grit_strings("components_locale_settings") {
@@ -195,6 +201,12 @@ grit_strings("components_locale_settings") {
 
   if (is_android) {
     create_android_resources = true
+  }
+
+  if (is_arkweb && defined(arkweb_i18n) && arkweb_i18n && !is_chrome_branded) {
+    locales = all_chrome_locales + extra_locales
+    inputs += process_file_template(
+        extra_locales, [ "components_locale_settings_{{source_name_part}}.xtb" ])
   }
 }
 

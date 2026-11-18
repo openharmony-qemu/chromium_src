@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources/generated_resources_pt-PT.xtb	(rejected hunks)
-@@ -1811,10 +1815,11 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
- <translation id="2219081237089444028">Defina uma palavra-passe do dispositivo <ph name="DEVICE_TYPE" /> para facilitar o início de sessão</translation>
- <translation id="2220529011494928058">Comunicar um problema</translation>
- <translation id="2220572644011485463">PIN ou palavra-passe</translation>
- <translation id="222115440608612541">Mude de tema ao nascer e pôr do sol</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL inválido</translation>
- <translation id="222201875806112242">Origem multimédia sem nome</translation>
- <translation id="2224337661447660594">Sem Internet</translation>
- <translation id="2224444042887712269">Esta definição pertence a <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Editar nome da pasta</translation>
- <translation id="2225927550500503913">Cartão virtual ativado</translation>
 @@ -2012,15 +2017,15 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
  <translation id="2348176352564285430">Aplicação: <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – Autorização solicitada, prima Ctrl + Avançar para responder</translation>
@@ -98,18 +86,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="6170313103929479668">Organizar vista dividida</translation>
  <translation id="6170470584681422115">Sanduíche</translation>
  <translation id="6170498031581934115">Não foi possível ativar a depuração do adb. Aceda às Definições e tente novamente.</translation>
-@@ -9093,10 +9109,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
- <translation id="7260206782629605806">Se diminuir o limite, pode usar um movimento subtil. Se aumentar o limite, pode precisar de um movimento mais exagerado.</translation>
- <translation id="7260802376010589729">Use "c" para soltar um botão do rato</translation>
- <translation id="7261217796641151584">Partilhar grupo</translation>
- <translation id="7261612856573623172">Voz da conversão de texto em voz do sistema</translation>
- <translation id="7262004276116528033">Este serviço de início de sessão é alojado por <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Visitar a <ph name="BEGIN_LINK"/>Loja de ferramentas do navegador<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Este perfil é gerido por <ph name="PROFILE_MANAGER" />, que pode ver algumas informações, incluindo</translation>
- <translation id="7264695323040866038">Usar sempre a app <ph name="APP" /> para abrir links da Web suportados?</translation>
- <translation id="7267044199012331848">Não foi possível instalar a máquina virtual. Tente novamente ou contacte o administrador. Código de erro: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Vá levantando o dedo para adicionar as diferentes partes da sua impressão digital.</translation>
- <translation id="7267898843336437186">Selecione uma pasta que este site possa ver</translation>
 @@ -10201,10 +10219,11 @@ Mantenha o seu ficheiro de chave num local seguro, pois irá precisar dele para
  <translation id="8004507136466386272">Palavras</translation>
  <translation id="8004582292198964060">Navegador</translation>

@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/generated_resources_ja.xtb	(rejected hunks)
-@@ -1808,10 +1812,11 @@
- <translation id="2219081237089444028"><ph name="DEVICE_TYPE" /> のパスワードを設定して簡単にログイン</translation>
- <translation id="2220529011494928058">問題を報告</translation>
- <translation id="2220572644011485463">PIN またはパスワード</translation>
- <translation id="222115440608612541">日の出と日の入りに合わせてテーマを切り替えます</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />、<ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">無効なURLです</translation>
- <translation id="222201875806112242">名前のないメディアソース</translation>
- <translation id="2224337661447660594">インターネットに接続されていません</translation>
- <translation id="2224444042887712269">この設定は <ph name="OWNER_EMAIL" /> に帰属します。</translation>
- <translation id="2224551243087462610">フォルダ名の編集</translation>
- <translation id="2225927550500503913">仮想カードは有効になっています</translation>
 @@ -2008,15 +2013,15 @@
  <translation id="2348176352564285430">アプリ: <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> - 権限がリクエストされました。対応するには、Ctrl+Forward キーを押してください</translation>
@@ -29,18 +17,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">エクスポートが完了しました</translation>
  <translation id="2355314311311231464">アカウントの詳細を取得できなかったため、プロピジョニングに失敗しました。もう一度お試しください。エラーコード: <ph name="ERROR_CODE" />。</translation>
  <translation id="2355477091455974894">省エネツールのオプション</translation>
-@@ -3739,10 +3746,11 @@
- <translation id="3557101512409028104">ファミリー リンクでウェブサイトの制限と利用時間の上限を設定します</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS デバイスが自動レポートを送信することを許可して、Google が優先度の高い順に ChromeOS を修正および改善する取り組みにご協力ください。障害レポートでは、ChromeOS がクラッシュした時間や使用された機能、通常のメモリ使用量などが送信されます。<ph name="END_PARAGRAPH1" /><ph name="BEGIN_PARAGRAPH2" />これらのレポートの送信は、お子様の ChromeOS デバイスの設定でいつでも開始および停止できます。あなたがドメイン管理者である場合は、管理コンソールでこの設定を変更できます。<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653"><ph name="DEVICE_NAME" /> への画面のキャストを停止する</translation>
- <translation id="3559262020195162408">ポリシーをデバイスにインストールできませんでした。</translation>
- <translation id="3559533181353831840">残り時間: 約 <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">サイトを追加</translation>
- <translation id="3560034655160545939">スペルチェック(&amp;S)</translation>
- <translation id="3561201631376780358">サイドパネルを開いてすべてのブックマークを表示</translation>
- <translation id="3562423906127931518">この処理には数分かかることがあります。Linux コンテナを設定します。</translation>
- <translation id="3562655211539199254">スマートフォンで最近使った Chrome タブを表示します</translation>
- <translation id="356268274299520831">サイトで変更</translation>
 @@ -4407,10 +4415,11 @@
  <translation id="3974514184580396500">画面上のフォーカスを次に移動させるには [次へ] を使用します</translation>
  <translation id="3975017815357433345">高速道路</translation>
@@ -78,18 +54,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">分割表示を変更</translation>
  <translation id="6170470584681422115">サンドイッチ</translation>
  <translation id="6170498031581934115">ADB デバッグを有効にできませんでした。設定に移動して、もう一度お試しください。</translation>
-@@ -9074,10 +9090,11 @@
- <translation id="7260206782629605806">しきい値を下げると、わずかな動きで操作できます。しきい値を上げると、大きな動きが必要になります。</translation>
- <translation id="7260802376010589729">C キーを使用してマウスボタンを離す</translation>
- <translation id="7261217796641151584">グループを共有</translation>
- <translation id="7261612856573623172">システムのテキスト読み上げの音声</translation>
- <translation id="7262004276116528033">このログイン サービスは <ph name="SAML_DOMAIN" /> でホストされています</translation>
-+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>ブラウザツールストア<ph name="END_LINK"/>に移動</translation>
- <translation id="7262919421769447042">あなたのプロファイルは <ph name="PROFILE_MANAGER" /> によって管理されており、この組織は次の情報を見ることができます</translation>
- <translation id="7264695323040866038">サポートされているウェブリンクを開く際に、常に <ph name="APP" /> アプリを使用しますか？</translation>
- <translation id="7267044199012331848">仮想マシンをインストールできませんでした。もう一度お試しいただくか、管理者にお問い合わせください。エラーコード: <ph name="ERROR_CODE" />。</translation>
- <translation id="7267875682732693301">指を何度か離して、あらゆる角度から指紋を登録します</translation>
- <translation id="7267898843336437186">このサイトに表示を許可するフォルダを選択してください</translation>
 @@ -10181,10 +10199,11 @@
  <translation id="8004507136466386272">1 つの数値として</translation>
  <translation id="8004582292198964060">ブラウザ</translation>

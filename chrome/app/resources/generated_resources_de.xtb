@@ -1602,6 +1602,7 @@ Wenn du die Family Link App auf deinem Gerät installierst, kannst du die Einste
 <translation id="2220529011494928058">Problem melden</translation>
 <translation id="2220572644011485463">PIN oder Passwort</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">Ungültige URL</translation>
 <translation id="222201875806112242">Unbenannte Medienquelle</translation>
 <translation id="2224337661447660594">Kein Internet</translation>
 <translation id="2224444042887712269">Inhaber dieser Einstellung ist <ph name="OWNER_EMAIL" />.</translation>
@@ -3383,6 +3384,7 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
 <translation id="3557101512409028104">Mit Family Link den Web-Zugriff und die Bildschirmzeit begrenzen</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" /> – Gemini arbeitet an deiner Aufgabe…</translation>
 <translation id="3559079791149580653">Streamen des Bildschirms an „<ph name="DEVICE_NAME" />“ beenden</translation>
+<translation id="3559702738171272112">Website hinzufügen</translation>
 <translation id="3560034655160545939">&amp;Rechtschreibprüfung</translation>
 <translation id="3561201631376780358">Seitenleiste öffnen, um alle Lesezeichen zu sehen</translation>
 <translation id="356178838783806371">Nach „<ph name="SEARCH_TERMS" />“ suchen</translation>
@@ -8214,6 +8216,7 @@ Du hast # weitere kompromittierte Passwörter. Der Google Passwortmanager empfi
 <translation id="7262004276116528033">Dieser Anmeldedienst wird von <ph name="SAML_DOMAIN" /> gehostet.</translation>
 <translation id="7262162806583378242">Du kannst beim Surfen alle Inhalte auf dem Bildschirm auswählen, um mit KI einzukaufen, zu übersetzen und zu suchen</translation>
 <translation id="7262564444061174264">Weitere Informationen zur Tastenkombination</translation>
+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>Browser-Werkzeuggeschäft<ph name="END_LINK"/> besuchen</translation>
 <translation id="7262919421769447042">Dieses Profil wird von <ph name="PROFILE_MANAGER" /> verwaltet. Daher können andere Personen als du bestimmte Informationen in deinem Profil einsehen, wie z. B.:</translation>
 <translation id="7264695323040866038">Immer die <ph name="APP" /> App verwenden, um unterstützte Weblinks zu öffnen?</translation>
 <translation id="7267898843336437186">Ordner auswählen, der von dieser Website aufgerufen werden kann</translation>

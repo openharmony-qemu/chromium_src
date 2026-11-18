@@ -1601,6 +1601,7 @@
 <translation id="2220529011494928058">問題を報告</translation>
 <translation id="2220572644011485463">PIN またはパスワード</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />、<ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">無効なURLです</translation>
 <translation id="222201875806112242">名前のないメディアソース</translation>
 <translation id="2224337661447660594">インターネットに接続されていません</translation>
 <translation id="2224444042887712269">この設定は <ph name="OWNER_EMAIL" /> に帰属します。</translation>
@@ -3382,6 +3383,7 @@
 <translation id="3557101512409028104">ファミリー リンクでウェブサイトの制限と利用時間の上限を設定します</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" /> - Gemini がタスクを処理しています...</translation>
 <translation id="3559079791149580653"><ph name="DEVICE_NAME" /> への画面のキャストを停止する</translation>
+<translation id="3559702738171272112">サイトを追加</translation>
 <translation id="3560034655160545939">スペルチェック(&amp;S)</translation>
 <translation id="3561201631376780358">サイドパネルを開いてすべてのブックマークを表示</translation>
 <translation id="356178838783806371">「<ph name="SEARCH_TERMS" />」を検索</translation>
@@ -8214,6 +8216,7 @@
 <translation id="7262004276116528033">このログイン サービスは <ph name="SAML_DOMAIN" /> でホストされています</translation>
 <translation id="7262162806583378242">ブラウジング中に画面上のアイテムを選択し、AI を使ってショッピング、翻訳、検索を行えます</translation>
 <translation id="7262564444061174264">ナビゲーション ショートカットの詳細</translation>
+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>ブラウザツールストア<ph name="END_LINK"/>に移動</translation>
 <translation id="7262919421769447042">あなたのプロファイルは <ph name="PROFILE_MANAGER" /> によって管理されており、この組織は次の情報を見ることができます</translation>
 <translation id="7264695323040866038">サポートされているウェブリンクを開く際に、常に <ph name="APP" /> アプリを使用しますか？</translation>
 <translation id="7267898843336437186">このサイトに表示を許可するフォルダを選択してください</translation>

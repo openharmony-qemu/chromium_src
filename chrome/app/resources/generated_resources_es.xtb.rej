@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/generated_resources_es.xtb	(rejected hunks)
-@@ -1811,10 +1815,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="2219081237089444028">Configura una contraseña de <ph name="DEVICE_TYPE" /> para que sea más fácil iniciar sesión</translation>
- <translation id="2220529011494928058">Notificar un problema</translation>
- <translation id="2220572644011485463">PIN o contraseña</translation>
- <translation id="222115440608612541">Cambia de tema al amanecer y al atardecer</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL no válida</translation>
- <translation id="222201875806112242">Fuente multimedia sin nombre</translation>
- <translation id="2224337661447660594">Sin conexión a Internet</translation>
- <translation id="2224444042887712269">Esta opción pertenece a <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Editar nombre de carpeta</translation>
- <translation id="2225927550500503913">Tarjeta virtual activada</translation>
 @@ -2013,15 +2018,15 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="2348176352564285430">Aplicación: <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593"><ph name="WINDOW_TITLE" />: permiso solicitado, pulsa Ctrl + Adelante para responder</translation>
@@ -29,18 +17,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">Exportación finalizada correctamente</translation>
  <translation id="2355314311311231464">Se ha producido un error en la configuración porque no se ha podido acceder a los detalles de tu cuenta. Vuelve a intentarlo. Código de error: <ph name="ERROR_CODE" />.</translation>
  <translation id="2355477091455974894">Opciones de ahorro de energía</translation>
-@@ -3748,10 +3755,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Si permites que los dispositivos ChromeOS nos envíen informes de forma automática, nos ayudarás a priorizar qué debemos arreglar y mejorar en ChromeOS. Estos informes pueden incluir información como cuándo ha fallado ChromeOS, qué funciones se han utilizado y cuánta memoria se ha usado habitualmente.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Puedes activar o desactivar la opción para permitir que se generen estos informes en cualquier momento en los ajustes del dispositivo ChromeOS de tu hijo/a. Si eres el administrador de un dominio, puedes cambiar esta opción en la consola de administración.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Detener envío de pantalla a <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Se ha producido un error al instalar la política en el dispositivo.</translation>
- <translation id="3559533181353831840">Tiempo restante aproximado: <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Añadir sitio</translation>
- <translation id="3560034655160545939">Revi&amp;sión ortográfica</translation>
- <translation id="3561201631376780358">Abrir panel lateral para ver todos los marcadores</translation>
- <translation id="3562423906127931518">Este proceso puede tardar unos minutos. Iniciando el contenedor de Linux.</translation>
- <translation id="3562655211539199254">Visualiza las pestañas de Chrome recientes de tu teléfono</translation>
- <translation id="356268274299520831">Cambiar en el sitio</translation>
 @@ -4415,10 +4423,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="3974514184580396500">Usa Siguiente para avanzar en la pantalla</translation>
  <translation id="3975017815357433345">Autopista</translation>
@@ -117,18 +93,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Disponer vista dividida</translation>
  <translation id="6170470584681422115">Bocadillo</translation>
  <translation id="6170498031581934115">No se ha podido habilitar la depuración ADB. Ve a Ajustes y vuelve a intentarlo.</translation>
-@@ -9089,10 +9105,11 @@ Tienes # contraseñas vulneradas más. El Gestor de contraseñas de Google te re
- <translation id="7260206782629605806">Si reduces el umbral, puedes usar un movimiento sutil. Si aumentas el umbral, es posible que necesites un movimiento más exagerado.</translation>
- <translation id="7260802376010589729">Usa "c" para soltar un botón del ratón</translation>
- <translation id="7261217796641151584">Compartir grupo</translation>
- <translation id="7261612856573623172">Nombre de la conversión de texto a voz del sistema</translation>
- <translation id="7262004276116528033">Este servicio de inicio de sesión está alojado por <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Visita la <ph name="BEGIN_LINK"/>tienda de herramientas del navegador<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042"><ph name="PROFILE_MANAGER" /> gestiona tu perfil, por lo que puede ver cierta información, como la siguiente:</translation>
- <translation id="7264695323040866038">¿Usar siempre la aplicación <ph name="APP" /> para abrir enlaces web compatibles?</translation>
- <translation id="7267044199012331848">No se ha podido instalar la máquina virtual. Vuelve a intentarlo o ponte en contacto con el administrador. Código de error: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Sigue levantando el dedo para añadir diferentes partes de tu huella digital</translation>
- <translation id="7267898843336437186">Selecciona una carpeta que este sitio pueda ver</translation>
 @@ -10197,10 +10215,11 @@ Guarda tu archivo de clave en un lugar seguro, ya que lo necesitarás para crear
  <translation id="8004507136466386272">Palabras</translation>
  <translation id="8004582292198964060">Navegador</translation>

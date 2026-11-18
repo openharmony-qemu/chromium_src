@@ -583,8 +583,14 @@
   <message name="IDS_EXTENSIONS_RUNTIME_HOSTS_DIALOG_TITLE" desc="The title of the dialog used to allow a user to add a new site that an extension is allowed to run on.">
     Add a site
   </message>
+  <message name="IDS_EXTENSIONS_RUNTIME_HOSTS_DIALOG_TITLE_V2" desc="The title of the dialog used to allow a user to add a new site that an extension is allowed to run on." meaning="Add site for extension">
+    Add site
+  </message>
   <message name="IDS_EXTENSIONS_RUNTIME_HOSTS_DIALOG_INPUT_ERROR" desc="The error message shown to the user when they entered an invalid site address into the input field.">
     Not a valid web address
+  </message>
+  <message name="IDS_EXTENSIONS_RUNTIME_HOSTS_DIALOG_INPUT_ERROR_V2" desc="The error message shown to the user when they entered an invalid site address into the input field." meaning="Invalid site address">
+    Invalid URL
   </message>
   <message name="IDS_EXTENSIONS_RUNTIME_HOSTS_DIALOG_INPUT_LABEL" desc="The label for the input field where a user enters a new site for an extension to run on.">
     Site
@@ -595,6 +601,9 @@
   <message name="IDS_EXTENSIONS_SIDEBAR_DISCOVER_MORE" desc="The text displayed in the sidebar of the chrome://extensions page to open the Chrome Web Store to get more extensions.">
     Discover more extensions and themes on the <ph name="BEGIN_LINK">&lt;a target="_blank" href="$1"&gt;</ph>Chrome Web Store<ph name="END_LINK">&lt;/a&gt; <ex>&lt;/a&gt;</ex> </ph>
   </message>
+  <message name="IDS_EXTENSIONS_SIDEBAR_DISCOVER_MORE_V2" desc="The text displayed in the sidebar to open the Browser Web Store to get more extensions.">
+    Visit <ph name="BEGIN_LINK">&lt;a target="_blank" href="$1"&gt;</ph>Browser Tools Store<ph name="END_LINK">&lt;/a&gt; <ex>&lt;/a&gt;</ex> </ph>
+  </message>
   <message name="IDS_EXTENSIONS_MODERN_WEB_GUIDANCE_PROMO" desc="The promotional text displayed in the sidebar of the chrome://extensions page when Developer Mode is enabled. It encourages developers to download the Chrome Extensions and Chrome Web Store skill for their AI coding agents to get latest API updates and best practices.">
     Using AI coding agents to build extensions? Install the <ph name="BEGIN_LINK">&lt;a target="_blank" href="$1"&gt;</ph><ph name="CHROME_EXTENSIONS">Chrome Extensions<ex>Chrome Extensions</ex></ph> and <ph name="WEB_STORE_SKILL">Chrome Web Store skill<ex>Chrome Web Store skill</ex></ph><ph name="END_LINK">&lt;/a&gt;</ph> to teach your coding agent the latest API updates and best practices.
   </message>
@@ -603,6 +612,9 @@
   </message>
   <message name="IDS_EXTENSIONS_TOOLBAR_LOAD_UNPACKED" desc="The text displayed in the toolbar to load an unpacked extension.">
     Load unpacked
+  </message>
+  <message name="IDS_EXTENSIONS_TOOLBAR_LOAD_UNPACKED_V2" desc="The text displayed in the toolbar to load an unpacked extension.">
+    Load decompressed
   </message>
   <message name="IDS_EXTENSIONS_TOOLBAR_LOAD_UNPACKED_DONE" desc="Text displayed in a toast popup message when extension has been loaded.">
     Extension loaded

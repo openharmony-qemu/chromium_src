@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/generated_resources_ar.xtb	(rejected hunks)
-@@ -1816,10 +1820,11 @@
- <translation id="2219081237089444028">ضبط كلمة مرور <ph name="DEVICE_TYPE" /> لتسهيل تسجيل الدخول</translation>
- <translation id="2220529011494928058">الإبلاغ عن مشكلة</translation>
- <translation id="2220572644011485463">رقم التعريف الشخصي أو كلمة المرور</translation>
- <translation id="222115440608612541">التبديل بين الوضع الفاتح والداكن عند شروق الشمس وعند غروبها</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" /> و<ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">‏الرابط غير صالح</translation>
- <translation id="222201875806112242">مصدر وسائط بلا اسم</translation>
- <translation id="2224337661447660594">لا يتوفّر اتصال بالإنترنت</translation>
- <translation id="2224444042887712269">ينتمي هذا الإعداد إلى <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">تعديل اسم المجلد</translation>
- <translation id="2225927550500503913">البطاقة الافتراضية مُفعّلة</translation>
 @@ -2017,15 +2022,15 @@
  <translation id="2348176352564285430">التطبيق: <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593">‏<ph name="WINDOW_TITLE" /> - تم طلب الإذن، اضغط على Ctrl + السهم المتجه للأمام للاستجابة للطلب</translation>
@@ -124,18 +112,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">ترتيب وضع "تقسيم العرض"</translation>
  <translation id="6170470584681422115">ساندويتش</translation>
  <translation id="6170498031581934115">‏يتعذّر تفعيل خيار "تصحيح الأخطاء عبر ADB". انتقِل إلى "الإعدادات" وأعِد المحاولة.</translation>
-@@ -9103,10 +9119,11 @@
- <translation id="7260206782629605806">إذا خفضت الحدّ، يمكنك استخدام حركة خفيفة. أمّا إذا رفعته، فقد تحتاج إلى حركة أقوى.</translation>
- <translation id="7260802376010589729">‏لتحرير زر الماوس، يجب استخدام مفتاح "c"</translation>
- <translation id="7261217796641151584">مشاركة المجموعة</translation>
- <translation id="7261612856573623172">اسم الصوت المستخدَم في ميزة "تحويل النص إلى كلام" في النظام</translation>
- <translation id="7262004276116528033">يستضيف <ph name="SAML_DOMAIN" /> خدمة تسجيل الدخول هذه.</translation>
-+<translation id="7262594386509694692">زيارة <ph name="BEGIN_LINK"/>متجر أدوات المتصفح<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">يتولّى الحساب <ph name="PROFILE_MANAGER" /> إدارة ملفك الشخصي، وبالتالي يمكنه الاطّلاع على بعض المعلومات، بما في ذلك:</translation>
- <translation id="7264695323040866038">هل تريد استخدام التطبيق <ph name="APP" /> دائمًا لفتح روابط الويب المتوافقة؟</translation>
- <translation id="7267044199012331848">تعذّر تثبيت الآلة الافتراضية. يُرجى إعادة المحاولة أو التواصل مع المشرف. رمز الخطأ: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">يُرجى تكرار اللمس بالإصبع لإضافة الأجزاء المختلفة من بصمته.</translation>
- <translation id="7267898843336437186">اختيار مجلد يمكن أن يعرضه هذا الموقع الإلكتروني</translation>
 @@ -10210,10 +10228,11 @@
  <translation id="8004507136466386272">كلمات</translation>
  <translation id="8004582292198964060">المتصفّح</translation>

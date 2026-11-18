@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources/generated_resources_en-GB.xtb	(rejected hunks)
-@@ -1821,10 +1830,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="2219081237089444028">Set a <ph name="DEVICE_TYPE" /> password to make it easier to sign in</translation>
- <translation id="2220529011494928058">Report an issue</translation>
- <translation id="2220572644011485463">PIN or password</translation>
- <translation id="222115440608612541">Switch themes at sunrise and sunset</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">Invalid URL</translation>
- <translation id="222201875806112242">Unnamed media source</translation>
- <translation id="2224337661447660594">No Internet</translation>
- <translation id="2224444042887712269">This setting belongs to <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Edit folder name</translation>
- <translation id="2225927550500503913">Virtual card turned on</translation>
 @@ -3118,10 +3129,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="3093714882666365141">Don't allow sites to install payment handlers</translation>
  <translation id="3094080575472025333">Block apps</translation>
@@ -23,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="3101126716313987672">Dim light</translation>
  <translation id="3101709781009526431">Date and time</translation>
  <translation id="3102309003841389927">Review logo update</translation>
-@@ -3760,10 +3775,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Allowing ChromeOS devices to send automatic reports helps us prioritise what to fix and improve in ChromeOS. These reports can include things like when ChromeOS crashes, which features were enabled and how much memory was typically used.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />You can start or stop allowing these reports at any time in your child's ChromeOS device settings. If you're a domain administrator, you can change this setting in the Admin console.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Stop casting screen to <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Failed to install policy on the device.</translation>
- <translation id="3559533181353831840">About <ph name="TIME_LEFT" /> left</translation>
-+<translation id="3559702738171272112">Add site</translation>
- <translation id="3560034655160545939">&amp;Spell check</translation>
- <translation id="3561201631376780358">Open side panel to see all Bookmarks</translation>
- <translation id="3562423906127931518">This process may take a few minutes. Setting up the Linux container.</translation>
- <translation id="3562655211539199254">View recent Chrome tabs from your phone</translation>
- <translation id="356268274299520831">Change it on the site</translation>
 @@ -4428,10 +4445,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="3974514184580396500">Use 'Next' to move your focus forward on the screen</translation>
  <translation id="3975017815357433345">Main road</translation>

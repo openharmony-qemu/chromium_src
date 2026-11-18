@@ -1613,6 +1613,7 @@
 <translation id="2220529011494928058">문제 신고</translation>
 <translation id="2220572644011485463">PIN 또는 비밀번호</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">올바르지 않은 URL</translation>
 <translation id="222201875806112242">이름이 지정되지 않은 미디어 소스</translation>
 <translation id="2224337661447660594">인터넷 연결 없음</translation>
 <translation id="2224444042887712269"><ph name="OWNER_EMAIL" />의 설정입니다.</translation>
@@ -8233,6 +8234,7 @@
 <translation id="7262004276116528033">이 로그인 서비스는 <ph name="SAML_DOMAIN" />에서 호스팅됩니다.</translation>
 <translation id="7262162806583378242">탐색 중에 화면에서 원하는 항목을 선택한 다음 AI를 활용해 쇼핑하고, 번역하고, 검색해 보세요</translation>
 <translation id="7262564444061174264">탐색 단축키에 대해 자세히 알아보기</translation>
+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>브라우저 도구 스토어<ph name="END_LINK"/> 방문</translation>
 <translation id="7262919421769447042"><ph name="PROFILE_MANAGER" />에서 이 프로필을 관리하며 다음과 같은 정보를 볼 수 있습니다</translation>
 <translation id="7264695323040866038">지원되는 웹 링크를 열 때 항상 <ph name="APP" /> 앱을 사용할까요?</translation>
 <translation id="7267898843336437186">사이트에서 볼 수 있는 폴더를 선택하세요</translation>

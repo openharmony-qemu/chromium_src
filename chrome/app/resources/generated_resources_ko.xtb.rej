@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/generated_resources_ko.xtb	(rejected hunks)
-@@ -1822,10 +1826,11 @@
- <translation id="2219081237089444028">더 쉽게 로그인할 수 있도록 <ph name="DEVICE_TYPE" /> 비밀번호 설정하기</translation>
- <translation id="2220529011494928058">문제 신고</translation>
- <translation id="2220572644011485463">PIN 또는 비밀번호</translation>
- <translation id="222115440608612541">일출 및 일몰 시 테마를 전환합니다.</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">올바르지 않은 URL</translation>
- <translation id="222201875806112242">이름이 지정되지 않은 미디어 소스</translation>
- <translation id="2224337661447660594">인터넷 연결 없음</translation>
- <translation id="2224444042887712269"><ph name="OWNER_EMAIL" />의 설정입니다.</translation>
- <translation id="2224551243087462610">폴더 이름 수정</translation>
- <translation id="2225927550500503913">가상 카드 사용 설정됨</translation>
 @@ -2027,15 +2032,15 @@
  <translation id="2348176352564285430">앱: <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> - 권한 요청됨, Ctrl 키와 앞으로를 눌러 응답</translation>
@@ -125,18 +113,6 @@ diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">분할 뷰 정렬</translation>
  <translation id="6170470584681422115">샌드위치</translation>
  <translation id="6170498031581934115">ADB 디버깅을 사용 설정할 수 없습니다. 설정으로 이동하여 다시 시도해 보세요.</translation>
-@@ -9105,10 +9121,11 @@ https://support.google.com/chromebook/?p=tpm</translation>
- <translation id="7260206782629605806">기준점을 낮추면 미세하게 움직여도 감지됩니다. 기준점을 높이면 더욱 과장되게 움직여야 감지될 수 있습니다.</translation>
- <translation id="7260802376010589729">마우스 버튼을 놓으려면 'c' 키를 사용하세요.</translation>
- <translation id="7261217796641151584">그룹 공유</translation>
- <translation id="7261612856573623172">시스템 TTS(텍스트 음성 변환) 음성</translation>
- <translation id="7262004276116528033">이 로그인 서비스는 <ph name="SAML_DOMAIN" />에서 호스팅됩니다.</translation>
-+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>브라우저 도구 스토어<ph name="END_LINK"/> 방문</translation>
- <translation id="7262919421769447042"><ph name="PROFILE_MANAGER" />에서 이 프로필을 관리하며 다음과 같은 정보를 볼 수 있습니다</translation>
- <translation id="7264695323040866038">지원되는 웹 링크를 열 때 항상 <ph name="APP" /> 앱을 사용할까요?</translation>
- <translation id="7267044199012331848">가상 머신을 설치할 수 없습니다. 다시 시도하거나 관리자에게 문의하세요. 오류 코드: <ph name="ERROR_CODE" /></translation>
- <translation id="7267875682732693301">손가락을 뗀 후 다시 터치하여 지문의 다른 부분을 추가하세요.</translation>
- <translation id="7267898843336437186">사이트에서 볼 수 있는 폴더를 선택하세요</translation>
 @@ -10213,10 +10231,11 @@ https://support.google.com/chromebook/?p=sm</translation>
  <translation id="8004507136466386272">단어</translation>
  <translation id="8004582292198964060">브라우저</translation>

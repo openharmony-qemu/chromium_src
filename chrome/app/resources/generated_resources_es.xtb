@@ -1602,6 +1602,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="2220529011494928058">Notificar un problema</translation>
 <translation id="2220572644011485463">PIN o contraseña</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">URL no válida</translation>
 <translation id="222201875806112242">Fuente multimedia sin nombre</translation>
 <translation id="2224337661447660594">Sin conexión a Internet</translation>
 <translation id="2224444042887712269">Esta opción pertenece a <ph name="OWNER_EMAIL" />.</translation>
@@ -3386,6 +3387,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="3557101512409028104">Define restricciones de sitios web y límites de tiempo de pantalla con Family Link</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" /> - Gemini está trabajando en tu tarea...</translation>
 <translation id="3559079791149580653">Detener envío de pantalla a <ph name="DEVICE_NAME" /></translation>
+<translation id="3559702738171272112">Añadir sitio</translation>
 <translation id="3560034655160545939">Revi&amp;sión ortográfica</translation>
 <translation id="3561201631376780358">Abrir panel lateral para ver todos los marcadores</translation>
 <translation id="356178838783806371">Buscar "<ph name="SEARCH_TERMS" />"</translation>
@@ -8219,6 +8221,7 @@ Tienes # contraseñas vulneradas más. El Gestor de contraseñas de Google te re
 <translation id="7262004276116528033">Este servicio de inicio de sesión está alojado por <ph name="SAML_DOMAIN" /></translation>
 <translation id="7262162806583378242">Selecciona cualquier elemento de tu pantalla mientras navegas para comprar, traducir y buscar usando la IA</translation>
 <translation id="7262564444061174264">Más información sobre la combinación de teclas de navegación</translation>
+<translation id="7262594386509694692">Visita la <ph name="BEGIN_LINK"/>tienda de herramientas del navegador<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042"><ph name="PROFILE_MANAGER" /> gestiona tu perfil, por lo que puede ver cierta información, como la siguiente:</translation>
 <translation id="7264695323040866038">¿Usar siempre la aplicación <ph name="APP" /> para abrir enlaces web compatibles?</translation>
 <translation id="7267898843336437186">Selecciona una carpeta que este sitio pueda ver</translation>

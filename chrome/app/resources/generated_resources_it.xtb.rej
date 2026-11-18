@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/generated_resources_it.xtb	(rejected hunks)
-@@ -1810,10 +1814,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="2219007152108311874">Chiedi a ogni visita</translation>
- <translation id="2219081237089444028">Imposta una password di <ph name="DEVICE_TYPE" /> per facilitare l'accesso</translation>
- <translation id="2220529011494928058">Segnala un problema</translation>
- <translation id="2220572644011485463">PIN o password</translation>
- <translation id="222115440608612541">Cambia tema all'alba e al tramonto</translation>
-+<translation id="2221474331696610163">URL non valido</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" /> e <ph name="SECOND_SWITCH" /></translation>
- <translation id="222201875806112242">Origine di contenuti multimediali senza nome</translation>
- <translation id="2224337661447660594">Nessuna connessione a internet</translation>
- <translation id="2224444042887712269">Questa impostazione appartiene a <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Modifica nome cartella</translation>
-@@ -3747,10 +3754,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Se consenti ai dispositivi ChromeOS di inviare i report automatici, ci aiuti a capire a quali problemi e miglioramenti dare la priorità in ChromeOS. Questi report possono includere, ad esempio, informazioni su quando ChromeOS ha un arresto anomalo, sulle funzionalità che sono state utilizzate o sulla quantità di memoria solitamente impiegata.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Puoi attivare o disattivare l'invio di questi report in qualsiasi momento nelle impostazioni del dispositivo ChromeOS di tuo figlio. Se sei un amministratore di dominio, puoi modificare questa impostazione nella Console di amministrazione.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Interrompi la trasmissione dello schermo su <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Impossibile installare le norme sul dispositivo.</translation>
- <translation id="3559533181353831840">Ancora <ph name="TIME_LEFT" /> circa</translation>
-+<translation id="3559702738171272112">Aggiungi sito</translation>
- <translation id="3560034655160545939">&amp;Controllo ortografico</translation>
- <translation id="3561201631376780358">Apri il riquadro laterale per vedere tutti i preferiti</translation>
- <translation id="3562423906127931518">Questa procedura potrebbe richiedere alcuni minuti. Configurazione del container Linux in corso.</translation>
- <translation id="3562655211539199254">Visualizza le schede recenti di Chrome dal tuo telefono</translation>
- <translation id="356268274299520831">Modifica sul sito</translation>
 @@ -4415,10 +4423,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="3974514184580396500">Usa "Avanti" per spostare lo stato attivo in avanti sullo schermo</translation>
  <translation id="3975017815357433345">Autostrada</translation>
@@ -86,18 +62,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organizza visualizzazione divisa</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossibile attivare il debug ADB. Vai alle impostazioni e riprova.</translation>
-@@ -9087,10 +9103,11 @@ Hai altre # password compromesse. Gestore delle password di Google consiglia di
- <translation id="7260206782629605806">Se diminuisci la soglia, puoi usare un movimento impercettibile. Se aumenti la soglia, potresti aver bisogno di fare un movimento più esagerato.</translation>
- <translation id="7260802376010589729">Usa il tasto "C" per rilasciare un pulsante del mouse</translation>
- <translation id="7261217796641151584">Condividi gruppo</translation>
- <translation id="7261612856573623172">Voce del sistema per la sintesi vocale</translation>
- <translation id="7262004276116528033">Questo servizio di accesso è in hosting su <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Visita il <ph name="BEGIN_LINK"/>negozio di strumenti per il browser<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Il tuo profilo è gestito da <ph name="PROFILE_MANAGER" />, che può visualizzare alcune informazioni, tra cui:</translation>
- <translation id="7264695323040866038">Vuoi sempre usare l'app <ph name="APP" /> per aprire i link web supportati?</translation>
- <translation id="7267044199012331848">Impossibile installare la macchina virtuale. Riprova o contatta l'amministratore. Codice di errore: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Solleva ripetutamente il dito per aggiungere le varie parti dell'impronta</translation>
- <translation id="7267898843336437186">Seleziona una cartella visibile da questo sito</translation>
 @@ -10195,10 +10213,11 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
  <translation id="8004507136466386272">Parole</translation>
  <translation id="8004582292198964060">Browser</translation>

@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/generated_resources_ms.xtb	(rejected hunks)
-@@ -1821,10 +1825,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="2219081237089444028">Tetapkan kata laluan <ph name="DEVICE_TYPE" /> untuk lebih memudahkan log masuk</translation>
- <translation id="2220529011494928058">Laporkan isu</translation>
- <translation id="2220572644011485463">PIN atau kata laluan</translation>
- <translation id="222115440608612541">Tukar tema pada waktu matahari terbit dan terbenam</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL tidak sah</translation>
- <translation id="222201875806112242">Sumber media tidak bernama.</translation>
- <translation id="2224337661447660594">Tiada Internet</translation>
- <translation id="2224444042887712269">Tetapan ini milik <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Edit nama folder</translation>
- <translation id="2225927550500503913">Kad maya dihidupkan</translation>
 @@ -3753,17 +3760,18 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -81,18 +69,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Susun paparan terpisah</translation>
  <translation id="6170470584681422115">Sandwic</translation>
  <translation id="6170498031581934115">Tidak dapat mendayakan penyahpepijatan ADB. Buka Tetapan dan cuba lagi.</translation>
-@@ -9104,10 +9120,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
- <translation id="7260206782629605806">Jika anda mengurangkan ambang, anda boleh menggunakan pergerakan halus. Jika anda meningkatkan ambang, anda mungkin perlu melakukan pergerakan yang lebih ketara.</translation>
- <translation id="7260802376010589729">Gunakan “c” untuk melepaskan butang tetikus</translation>
- <translation id="7261217796641151584">Kumpulan Kongsi</translation>
- <translation id="7261612856573623172">Suara Teks ke Pertuturan Sistem</translation>
- <translation id="7262004276116528033">Perkhidmatan log masuk ini dihoskan oleh <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Lawati <ph name="BEGIN_LINK"/>Kedai Alat Pelayar<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Profil ini diurus oleh <ph name="PROFILE_MANAGER" />, yang boleh melihat sesetengah maklumat, termasuk</translation>
- <translation id="7264695323040866038">Gunakan apl <ph name="APP" /> pada bila-bila masa untuk membuka pautan web yang disokong?</translation>
- <translation id="7267044199012331848">Tidak dapat memasang mesin maya. Sila cuba lagi atau hubungi pentadbir anda. Kod ralat: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Angkat jari berulang kali untuk menambahkan beberapa bahagian cap jari anda</translation>
- <translation id="7267898843336437186">Pilih folder yang boleh dilihat oleh laman ini</translation>
 @@ -10212,10 +10231,11 @@ Simpan fail kunci anda di tempat selamat. Anda akan memerlukannya untuk mencipta
  <translation id="8004507136466386272">Perkataan</translation>
  <translation id="8004582292198964060">Penyemak Imbas</translation>

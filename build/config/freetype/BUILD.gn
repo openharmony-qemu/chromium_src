@@ -19,6 +19,7 @@ group("freetype") {
   # Therefore no new entries should be added to this list.
   visibility = [
     "//chrome/test:*",
+    "//content/browser:browser",
     "//content/test:*",
 
     # The path/label of the PDFium target that depends on `freetype` is

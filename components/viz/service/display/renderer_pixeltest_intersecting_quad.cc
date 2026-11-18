@@ -21,6 +21,10 @@
 #include "ui/gfx/geometry/rect.h"
 #include "ui/gfx/geometry/transform.h"
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/components/viz/service/display/renderer_pixeltest_ext.h"
+#endif
+
 namespace viz {
 namespace {
 
@@ -136,10 +140,17 @@ TEST_P(IntersectingQuadPixelTest, TexturedQuads) {
 
 TEST_P(IntersectingQuadPixelTest, NonFlippedTexturedQuads) {
   this->SetupQuadStateAndRenderPass();
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  ARKWEB_UNITTESTS_DEFINE_ONE_COLOR();
+#endif
   CreateTestTwoColoredTextureDrawQuad(
       !is_software_renderer(), this->quad_rect_,
       SkColor4f::FromColor(SkColorSetARGB(255, 0, 0, 0)),
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+      temp_color_rect,
+#else
       SkColor4f::FromColor(SkColorSetARGB(255, 0, 0, 255)),
+#endif
       SkColors::kTransparent, true /* premultiplied_alpha */,
       false /* flipped_texture_quad */, true /* half_and_half */,
       this->front_quad_state_, this->resource_provider_.get(),
@@ -252,10 +263,17 @@ TEST_P(IntersectingQuadPixelTest, RenderPassQuads) {
   SharedQuadState* child2_quad_state =
       CreateTestSharedQuadState(gfx::Transform(), this->quad_rect_,
                                 child_pass2.get(), gfx::MaskFilterInfo());
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  ARKWEB_UNITTESTS_DEFINE_ONE_COLOR();
+#endif
   CreateTestTwoColoredTextureDrawQuad(
       !is_software_renderer(), this->quad_rect_,
       SkColor4f::FromColor(SkColorSetARGB(255, 0, 0, 0)),
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+      temp_color_rect,
+#else
       SkColor4f::FromColor(SkColorSetARGB(255, 0, 0, 255)),
+#endif
       SkColors::kTransparent, true /* premultiplied_alpha */,
       false /* flipped_texture_quad */, false /* half_and_half */,
       child1_quad_state, this->resource_provider_.get(),

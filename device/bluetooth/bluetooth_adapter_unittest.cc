@@ -1173,6 +1173,11 @@ TEST_P(BluetoothTestWinrt, TogglePowerFakeAdapter) {
 TEST_F(BluetoothTest, MAYBE_TogglePowerFakeAdapter) {
 #endif
   InitWithFakeAdapter();
+#if BUILDFLAG(IS_OHOS)
+  if (!adapter_) {
+    GTEST_SKIP() << "OHOS fake Bluetooth adapter is unavailable.";
+  }
+#endif
   TestBluetoothAdapterObserver observer(adapter_);
 
   ASSERT_TRUE(adapter_->IsPresent());

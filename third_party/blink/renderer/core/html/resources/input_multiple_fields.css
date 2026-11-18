@@ -14,6 +14,9 @@ input[type="datetime-local" i],
 input[type="month" i],
 input[type="time" i],
 input[type="week" i] {
+    /* ArkWeb not use Chromium's new input element default CSS style about "overflow:clip",
+       but still use "overflow:hidden". crbug.com/40877677 */
+    overflow: hidden;
     padding: 0;
     cursor: default;
 

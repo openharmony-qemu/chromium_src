@@ -68,18 +68,3 @@ diff a/media/mojo/mojom/BUILD.gn b/media/mojo/mojom/BUILD.gn	(rejected hunks)
      enabled_features += [ "mojo_media_in_browser" ]
    } else if (mojo_media_host == "gpu") {
      enabled_features += [ "mojo_media_in_gpu" ]
-@@ -137,10 +201,14 @@ mojom("mojom") {
- 
-   if (enable_cast_renderer) {
-     enabled_features += [ "enable_cast_renderer" ]
-   }
- 
-+  if (is_arkweb) {
-+    enabled_features += [ "is_arkweb" ]
-+    enabled_features += [ "arkweb_activity_state" ]
-+  }
-   shared_typemaps = [
-     {
-       types = [
-         {
-           mojom = "media.mojom.AudioParameters"

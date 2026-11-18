@@ -164,6 +164,10 @@ mojom("mojom") {
     enabled_features += [ "enable_cdm_storage_id" ]
   }
 
+  if (is_arkweb) {
+    enabled_features += [ "is_arkweb", "arkweb_activity_state" ]
+  }
+
   shared_typemaps = [
     {
       types = [

@@ -268,6 +268,7 @@ def RePack(
   allowlist_file=None,
   suppress_removed_key_output=False,
   output_info_filepath=None,
+  rejectlist_file=None,
 ):
   """Write a new data pack file by combining input pack files.
 
@@ -296,9 +297,13 @@ def RePack(
     if not lines:
       raise Exception('Allowlist file should not be empty')
     allowlist = {int(x) for x in lines}
+  rejectlist = None
+  if rejectlist_file:
+    rejectlist = GetRejectList(input_info_files, rejectlist_file)
+
   inputs = [(p.resources, p.encoding) for p in input_data_packs]
   resources, encoding = RePackFromDataPackStrings(
-    inputs, allowlist, suppress_removed_key_output
+    inputs, allowlist, suppress_removed_key_output, rejectlist
   )
   WriteDataPack(resources, output_file, encoding)
   if output_info_filepath is None:
@@ -310,7 +315,7 @@ def RePack(
 
 
 def RePackFromDataPackStrings(
-  inputs, allowlist, suppress_removed_key_output=False
+  inputs, allowlist, suppress_removed_key_output=False, rejectlist=None
 ):
   """Combines all inputs into one.
 
@@ -319,6 +324,7 @@ def RePackFromDataPackStrings(
       allowlist: a list of resource IDs that should be kept in the output string
                  or None to include all resources.
       suppress_removed_key_output: Do not print removed keys.
+      rejectlist: resource IDs to exclude from the output, or None.
 
   Returns:
       Returns (resources_by_id, encoding).

@@ -12,7 +12,7 @@ export function getHtml(this: ViewerPageSelectorElement) {
   <input part="input" type="text" id="pageSelector"
       .value="${this.pageNo.toString()}" @pointerup="${this.onPointerup_}"
       @input="${this.onInput_}" @change="${this.onChange_}"
-      aria-label="$i18n{labelPageNumber}">
+      aria-label="$i18n{labelPageNumber}" enterkeyhint="done">
   <span id="divider">/</span>
   <span id="pagelength">${this.docLength}</span>
 </div>

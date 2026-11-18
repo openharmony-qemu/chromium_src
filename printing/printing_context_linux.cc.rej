@@ -12,19 +12,6 @@ diff a/printing/printing_context_linux.cc b/printing/printing_context_linux.cc	(
    if (!print_dialog_)
      print_dialog_ = ui::PrintingContextLinuxDelegate::instance()->CreatePrintDialog(this);
  
-@@ -83,11 +83,11 @@ mojom::ResultCode PrintingContextLinux::UseDefaultSettings() {
-   return mojom::ResultCode::kSuccess;
- }
- 
- gfx::Size PrintingContextLinux::GetPdfPaperSizeDeviceUnits() {
- #if BUILDFLAG(IS_LINUX)
--  if (ui::PrintingContextLinuxDelegate::instance())
-+  if (ui::PrintingContextLinuxDelegate::instance()) {
-     return ui::PrintingContextLinuxDelegate::instance()->GetPdfPaperSize(this);
- #endif
- 
-   return gfx::Size();
- }
 @@ -96,16 +96,12 @@ mojom::ResultCode PrintingContextLinux::UpdatePrinterSettings(
      const PrinterSettings& printer_settings) {
    DCHECK(!printer_settings.show_system_dialog);

@@ -87,6 +87,8 @@ class PlatformWindowSurface;
 
 namespace viz {
 
+class SkiaOutputSurfaceImplOnGpuUtils;
+
 class AsyncReadResultHelper;
 class AsyncReadResultLock;
 class ImageContextImpl;
@@ -343,6 +345,8 @@ class SkiaOutputSurfaceImplOnGpu
   }
 
  private:
+  friend class SkiaOutputSurfaceImplOnGpuUtils;
+
   struct MailboxAccessData {
     MailboxAccessData();
     MailboxAccessData(MailboxAccessData&& other);

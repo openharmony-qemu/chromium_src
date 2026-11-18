@@ -918,9 +918,12 @@ class CC_EXPORT Layer : public LayerExt,
   // surface, returns the ID of that resource.
   virtual viz::ViewTransitionElementResourceId ViewTransitionResourceId() const;
 
+  LayerUtils* layer_utils() { return layer_utils_.get(); }
+
  protected:
   friend class LayerImpl;
   friend class TreeSynchronizer;
+  friend class LayerUtils;
 
   Layer();
   ~Layer() override;

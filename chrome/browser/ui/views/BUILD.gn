@@ -1344,6 +1344,15 @@ source_set("chrome_browser_main_extra_parts_views") {
       deps += [ "//ui/linux:portal_settings" ]
     }
   }
+
+  if (is_ohos) {
+    public += [ "//arkweb/chromium_ext/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.h" ]
+    sources += [ "//arkweb/chromium_ext/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.cc" ]
+    deps += [
+      "//arkweb/build/features",
+      "//ui/native_theme",
+    ]
+  }
 }
 
 if (enable_extensions) {

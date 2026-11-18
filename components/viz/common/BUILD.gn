@@ -257,6 +257,10 @@ viz_component("common") {
     "//mojo/public/cpp/bindings",
     "//skia",
   ]
+
+  if (is_arkweb && enable_arkweb) {
+    deps += [ "//arkweb/build/features"]
+  }
 }
 
 viz_source_set("unit_tests") {

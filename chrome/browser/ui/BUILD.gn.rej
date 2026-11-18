@@ -167,24 +167,6 @@ diff a/chrome/browser/ui/BUILD.gn b/chrome/browser/ui/BUILD.gn	(rejected hunks)
          "views/bluetooth_device_credentials_view.h",
          "views/bluetooth_device_pair_confirm_view.cc",
          "views/bluetooth_device_pair_confirm_view.h",
-@@ -4980,10 +5028,17 @@ static_library("ui") {
-         "views/accessibility/accessibility_util.cc",
-         "views/chrome_views_delegate_win.cc",
-       ]
-     }
- 
-+    if (is_ohos) {
-+      sources += [
-+        "//arkweb/chromium_ext/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.cc",
-+        "//arkweb/chromium_ext/chrome/browser/ui/views/chrome_browser_main_extra_parts_views_ohos.h",
-+      ]
-+    }
-+
-     if (use_aura && is_linux) {
-       # These files can do Gtk+-based theming for builds with gtk enabled.
-       sources += [
-         "views/chrome_browser_main_extra_parts_views_linux.cc",
-         "views/chrome_browser_main_extra_parts_views_linux.h",
 @@ -5218,10 +5273,14 @@ static_library("ui") {
          "views/javascript_app_modal_event_blocker_aura.cc",
          "views/javascript_app_modal_event_blocker_aura.h",

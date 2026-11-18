@@ -42,32 +42,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">Wyeksportowano</translation>
  <translation id="2355314311311231464">Wystąpił błąd obsługi administracyjnej, ponieważ nie udało się pobrać szczegółów konta. Spróbuj jeszcze raz. Kod błędu: <ph name="ERROR_CODE" />.</translation>
  <translation id="2355477091455974894">Opcje oszczędzania energii</translation>
-@@ -2831,11 +2836,11 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
- <translation id="2912247081180973411">Zamknij okna</translation>
- <translation id="2915102088417824677">Wyświetl historię aktywności</translation>
- <translation id="2915873080513663243">Automatyczne skanowanie</translation>
- <translation id="2916067990491711240">Zakończ zarządzane sesje gościa</translation>
- <translation id="2916073183900451334">Naciśnięcie klawisza Tab na stronie internetowej powoduje podświetlenie linków, a także pól formularza</translation>
--<translation id="2916745397441987255">Szukaj w rozszerzeniach</translation>
-+<translation id="2916745397441987255">Szukaj rozszerzeń</translation>
- <translation id="2918484639460781603">Przejdź do ustawień</translation>
- <translation id="2918484644467055090">To urządzenie jest oznaczone jako zarządzane przez inną organizację i nie można go przypisać do organizacji, do której należy Twoje konto.</translation>
- <translation id="2920346489891435227">Otwórz link w widoku po prawej stronie</translation>
- <translation id="2920852127376356161">Nie zezwolono na obsługę protokołów</translation>
- <translation id="2921081876747860777">Utwórz hasło, by chronić swoje dane lokalne.</translation>
-@@ -3141,11 +3146,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="3130863904455712965">Historia i inne elementy</translation>
- <translation id="313205617302240621">Nie pamiętasz hasła?</translation>
- <translation id="3132277757485842847">Nie udało się utrzymać połączenia z Twoim telefonem. Sprawdź, czy telefon jest w pobliżu, jest odblokowany i ma włączone Bluetooth oraz Wi-Fi.</translation>
- <translation id="3132896062549112541">Reguła</translation>
- <translation id="3132996321662585180">Odświeżaj codziennie</translation>
--<translation id="3134312457920437826">Nie można zainstalować rozszerzenia, ponieważ używa ono nieobsługiwanej wersji pliku manifestu.</translation>
-+<translation id="3134312457920437826">Nie można zainstalować rozszerzenia, ponieważ korzysta z nieobsługiwanej wersji manifestu.</translation>
- <translation id="3134393957315651797">Wybierz stan eksperymentu <ph name="EXPERIMENT_NAME" />. Opis eksperymentu: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Domyślny żółty awatar</translation>
- <translation id="3141093262818886744">Otwórz mimo to</translation>
- <translation id="3141318088920353606">Słucham…</translation>
- <translation id="3142562627629111859">Nowa grupa</translation>
 @@ -3729,10 +3736,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Jeśli pozwolisz na wysyłanie automatycznych raportów z urządzeń z ChromeOS, pomożesz nam w ustalaniu, co przede wszystkim należy naprawić i ulepszyć w tym systemie operacyjnym. Raporty mogą zawierać na przykład informacje o czasie wystąpienia awarii ChromeOS, używanych funkcjach i typowym wykorzystaniu pamięci.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Wysyłanie raportów możesz rozpocząć lub zatrzymać w dowolnym momencie w ustawieniach używanego przez dziecko urządzenia z ChromeOS. Jeśli jesteś administratorem domeny, możesz zmienić to ustawienie w konsoli administracyjnej.<ph name="END_PARAGRAPH2" /></translation>
@@ -206,45 +180,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Uporządkuj widok podzielony</translation>
  <translation id="6170470584681422115">Kanapka</translation>
  <translation id="6170498031581934115">Nie udało sie włączyć debugowania ADB. Otwórz Ustawienia i spróbuj ponownie.</translation>
-@@ -7799,11 +7815,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="6367853307713830174">Gemini wyświetla swoje działania i próbuje je potwierdzić, zanim skorzysta z informacji poufnych. W każdej chwili możesz przerwać działanie lub przejąć pełną kontrolę.</translation>
- <translation id="6367985768157257101">Odebrać przez Udostępnianie w pobliżu?</translation>
- <translation id="6368157733310917710">&amp;Adresy i inne dane</translation>
- <translation id="6368276408895187373">Włączono – <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">Rejestracja w firmie</translation>
--<translation id="6370021412472292592">Nie można wczytać pliku manifestu.</translation>
-+<translation id="6370021412472292592">Nie można załadować manifestu.</translation>
- <translation id="6370551072524410110">Klawisz wyszukiwania + Shift + Backspace</translation>
- <translation id="637135143619858508">Luźno</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">Spróbuj jeszcze raz</translation>
- <translation id="637642201764944055">Z końcem grudnia 2022 r. stare wersje aplikacji Chrome przestaną działać na urządzeniach z Linuksem. Skontaktuj się z administratorem, aby zaktualizować tę aplikację do nowej wersji lub ją usunąć.</translation>
-@@ -8198,11 +8214,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
- <translation id="665061930738760572">Otwórz w &amp;nowym oknie</translation>
- <translation id="6651366126843599466">może używać Twoich danych podczas przeglądania przez Ciebie stron internetowych</translation>
- <translation id="6651495917527016072">Zsynchronizuj sieci Wi-Fi z telefonem. <ph name="LINK_BEGIN" />Więcej informacji<ph name="LINK_END" /></translation>
- <translation id="6651762277693024112">Uruchamia się automatycznie przy każdej wizycie na tej stronie</translation>
- <translation id="6654509035557065241">Ustaw sieć jako preferowaną</translation>
--<translation id="6655190889273724601">Tryb dewelopera</translation>
-+<translation id="6655190889273724601">Tryb programisty</translation>
- <translation id="6655458902729017087">Ukryj konta</translation>
- <translation id="6657180931610302174">Dodać nazwę użytkownika?</translation>
- <translation id="6657240842932274095">Zezwolić usługom systemowym na korzystanie z Twojej lokalizacji?</translation>
- <translation id="6657585470893396449">Hasło</translation>
- <translation id="6659213950629089752">Powiększenie strony zostało zmienione przez rozszerzenie „<ph name="NAME" />”</translation>
-@@ -8688,11 +8704,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
- <translation id="6983507711977005608">Rozłącz sieć błyskawicznego połączenia w tetheringu</translation>
- <translation id="6983783921975806247">Zarejestrowany identyfikator OID</translation>
- <translation id="6983890893900549383">escape</translation>
- <translation id="698428203349952091">Dodaj witrynę do listy niedozwolonych</translation>
- <translation id="6985235333261347343">Agent odzyskiwania kluczy firmy Microsoft</translation>
--<translation id="698524779381350301">Automatycznie zezwól na dostęp na tych stronach</translation>
-+<translation id="698524779381350301">Automatycznie zezwalaj na dostęp do następujących witryn</translation>
- <translation id="6985607387932385770">Drukarki</translation>
- <translation id="6988094684494323731">Uruchamiam kontener Linuksa</translation>
- <translation id="6988403677482707277">Karta została przeniesiona na początek paska kart</translation>
- <translation id="6988572888918530647">Zarządzaj kontem Google</translation>
- <translation id="6989274756151920076">Zostań tutaj</translation>
 @@ -8910,11 +8926,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
  <translation id="714301620504747562">Przeglądanie i wyszukiwanie jest szybsze niż standardowe wstępne wczytywanie</translation>
  <translation id="7143207342074048698">Łączenie</translation>
@@ -270,19 +205,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Nie udało się zainstalować maszyny wirtualnej. Spróbuj jeszcze raz lub skontaktuj się z administratorem. Kod błędu: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Unoś palec, by odcisk był dokładniejszy</translation>
  <translation id="7267898843336437186">Wybierz folder, który może widzieć ta witryna</translation>
-@@ -9368,11 +9386,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
- <translation id="7465635034594602553">Coś poszło nie tak. Zaczekaj kilka minut, a potem uruchom <ph name="APP_NAME" /> ponownie.</translation>
- <translation id="7465777686629334728">Usuń zarządzane środowisko programistyczne (<ph name="SPECIFIC_NAME" />)</translation>
- <translation id="7465778193084373987">Adres URL odwołania certyfikatu firmy Netscape</translation>
- <translation id="7466431077154602932">Widok kompaktowy</translation>
- <translation id="7466861475611330213">Styl znaków przestankowych</translation>
--<translation id="746861123368584540">Rozszerzenie zostało załadowane</translation>
-+<translation id="746861123368584540">Rozszerzenie załadowane</translation>
- <translation id="7470131554696493512">Nie zezwalaj akcesoriom Thunderbolt i USB4 na dostęp do pamięci RAM i jej udostępnianie</translation>
- <translation id="7470274830728993952">Dołącz do grupy kart</translation>
- <translation id="7470284766345262333">To konto nie jest powiązane z Google, więc funkcje takie jak synchronizacja Chrome są niedostępne</translation>
- <translation id="7470424110735398630">Zezwolono na wyświetlanie schowka</translation>
- <translation id="747114903913869239">Błąd: nie można zdekodować rozszerzenia</translation>
 @@ -10177,10 +10195,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
  <translation id="8004507136466386272">Słowa</translation>
  <translation id="8004582292198964060">Przeglądarka</translation>
@@ -308,19 +230,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="8139440916039659819">Przyspieszenie kursora</translation>
  <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
  <translation id="8140108728130537923">Twoją <ph name="BEGIN_LINK" />przeglądarką zarządza<ph name="END_LINK" /> <ph name="BROWSER_DOMAIN" />, a Twoim <ph name="BEGIN_LINK" />profilem<ph name="END_LINK" /> <ph name="PROFILE_DOMAIN" /></translation>
-@@ -10753,11 +10774,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
-     <ph name="BEGIN_PARAGRAPH2" />Dodatkową pomoc znajdziesz na: g.co/flex/InstallErrors<ph name="END_PARAGRAPH2" /></translation>
- <translation id="8383614331548401927">Podsumowanie ostatnich działań</translation>
- <translation id="8386091599636877289">Nie znaleziono zasady.</translation>
- <translation id="8387361103813440603">Nie zezwolono na sprawdzanie lokalizacji</translation>
- <translation id="8388770971141403598">Profile dodatkowe nie są obsługiwane</translation>
--<translation id="8389492867173948260">Zezwól temu rozszerzeniu na odczytywanie i zmienianie wszystkich Twoich danych w witrynach, które otwierasz:</translation>
-+<translation id="8389492867173948260">Zezwól temu rozszerzeniu na odczytywanie i zmienianie wszystkich Twoich danych w witrynach, które otwierasz:</translation>
- <translation id="8390392581097975659">Instaluję oprogramowanie skanera</translation>
- <translation id="8390449457866780408">Serwer jest niedostępny.</translation>
- <translation id="8391218455464584335">Płyta winylowa</translation>
- <translation id="8391918125842702622">Alert o problemie z wydajnością</translation>
- <translation id="8392726714909453725">Ustawienia funkcji Przeczytaj na głos</translation>
 @@ -11239,10 +11260,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
  <translation id="8719665168401479425">Wykonuj czynności za pomocą gestów z wykorzystaniem twarzy</translation>
  <translation id="8720200012906404956">Szukam sieci komórkowej. <ph name="BEGIN_LINK" />Więcej informacji<ph name="END_LINK" /></translation>

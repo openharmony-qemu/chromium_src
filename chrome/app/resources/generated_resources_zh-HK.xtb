@@ -1595,7 +1595,7 @@
 <translation id="2204168219363024184">如要使用「Google 密碼管理工具」建立此密鑰，請驗證身分</translation>
 <translation id="2204387456724731099">翻譯唔到呢個揀咗嘅項目</translation>
 <translation id="2204613850236199029">資料已經移除咗</translation>
-<translation id="2207116775853792104">保留此擴充程式</translation>
+<translation id="2207116775853792104">保留此擴展程式</translation>
 <translation id="2208283860517704341">分享「<ph name="CREDENTIAL_TYPE" />」</translation>
 <translation id="2209841631181508629">如要繼續，<ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> 將會與此網站分享你的<ph name="FIELDS_STRING" />，詳情請參閱網站<ph name="BEGIN_LINK" />服務條款<ph name="END_LINK" />。</translation>
 <translation id="2211043920024403606">設定檔資料</translation>
@@ -2548,7 +2548,7 @@
 <translation id="2915873080513663243">自動掃瞄</translation>
 <translation id="2916067990491711240">退出受管訪客工作階段</translation>
 <translation id="2916073183900451334">在網頁上按 Tab 鍵可反白顯示連結和表格欄位</translation>
-<translation id="2916745397441987255">搜尋擴充程式</translation>
+<translation id="2916745397441987255">搜尋擴展程式</translation>
 <translation id="2918484639460781603">前往設定</translation>
 <translation id="2920257489056757859">呢個圖示表示設定檔由你嘅機構管理</translation>
 <translation id="2920346489891435227">在右邊畫面中開啟連結</translation>
@@ -2844,7 +2844,7 @@
 <translation id="3132277757485842847">我們無法與您的手機維持連線狀態。請確認您的手機在附近並已解鎖，且已開啟藍牙和 Wi-Fi。</translation>
 <translation id="3132896062549112541">規則</translation>
 <translation id="3132996321662585180">每日重新整理</translation>
-<translation id="3134312457920437826">擴充程式使用的資訊清單版本不受支援，因此無法安裝擴充程式。</translation>
+<translation id="3134312457920437826">無法安裝擴展程式，因為它使用了不受支援的清單版本。</translation>
 <translation id="3134393957315651797">揀「<ph name="EXPERIMENT_NAME" />」嘅實驗狀態。實驗描述：<ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">允許其他 Gemini 應用程式從任何裝置遙距瀏覽</translation>
 <translation id="3139925690611372679">預設黃色圖片</translation>
@@ -3015,7 +3015,7 @@
 <translation id="3262336253311870293">由於此帳戶由 <ph name="DOMAIN" /> 管理，您將不會登出 Google 帳戶。系統將不會繼續同步您的書籤、記錄、密碼和其他設定。不過，您先前同步的資料仍會儲存在 Google 帳戶中，並可在「<ph name="BEGIN_LINK" />Google 資訊主頁<ph name="END_LINK" />」上管理。</translation>
 <translation id="3262986719682892278">太大</translation>
 <translation id="3264544094376351444">Sans-serif 字型</translation>
-<translation id="3264582393905923483">內容</translation>
+<translation id="3264582393905923483">上下文</translation>
 <translation id="3265303262625691029"><ph name="VERDICT_MESSAGE" />。管理員訊息：「<ph name="CUSTOM_MESSAGE" />」。</translation>
 <translation id="3265459715026181080">關閉視窗</translation>
 <translation id="3266022278425892773">Linux 開發環境</translation>
@@ -3818,7 +3818,7 @@
 <translation id="3829765597456725595">SMB 檔案共用</translation>
 <translation id="3830470485672984938">使用其他密鑰</translation>
 <translation id="3834728400518755610">Linux 需要關閉，麥克風設定的變更才會生效。關閉 Linux 即可繼續。</translation>
-<translation id="3838085852053358637">無法載入擴充程式</translation>
+<translation id="3838085852053358637">未能成功載入擴展程式</translation>
 <translation id="3838486795898716504">更多<ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">沒有已放大或縮小的網站</translation>
 <translation id="3839108710633244251">如要取用其他裝置上的記錄，請登入並同步記錄和分頁至 <ph name="EMAIL" />。你也可在你的所有裝置上取用已儲存的資料及其他內容。你可在設定中隨時停止同步。Google 可能會根據你的記錄，提供個人化「搜尋」和其他服務。</translation>
@@ -3858,7 +3858,7 @@
 <translation id="3864481028928394786">你曾瀏覽這些網站，而這些網站要求成為捷徑。你可以選擇開啟。</translation>
 <translation id="3865414814144988605">解像度</translation>
 <translation id="3866142613641074814">您有密碼面臨安全風險</translation>
-<translation id="3866249974567520381">描述</translation>
+<translation id="3866249974567520381">說明</translation>
 <translation id="3866863539038222107">檢查</translation>
 <translation id="3867134342671430205">透過拖曳方式或方向鍵移動螢幕</translation>
 <translation id="3867831579565057323">對應觸控螢幕</translation>
@@ -7058,7 +7058,7 @@
 <translation id="6367985768157257101">要透過咫尺共享接收嗎？</translation>
 <translation id="6368276408895187373">已啟用 - <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">功能和擴充程式捷徑</translation>
-<translation id="6370021412472292592">無法載入資訊清單。</translation>
+<translation id="6370021412472292592">無法載入清單。</translation>
 <translation id="6370551072524410110">搜尋鍵 + Shift 鍵 + Backspace 鍵</translation>
 <translation id="637135143619858508">寬行距</translation>
 <translation id="6372413553057593904">「<ph name="WINDOW_TITLE" />」的閒置分頁</translation>
@@ -7426,7 +7426,7 @@
 <translation id="6651495917527016072">將 Wi-Fi 網絡設定同步至您的手機。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">在您每次瀏覽此網站時自動執行</translation>
 <translation id="6654509035557065241">偏好網絡</translation>
-<translation id="6655190889273724601">開發人員模式</translation>
+<translation id="6655190889273724601">開發者模式</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{聚焦分頁}other{聚焦分頁}}</translation>
 <translation id="6657180931610302174">要新增使用者名稱嗎？</translation>
 <translation id="6657240842932274095">要允許系統服務使用你的位置嗎？</translation>
@@ -7877,7 +7877,7 @@
 <translation id="6983890893900549383">Esc 鍵</translation>
 <translation id="698428203349952091">將網站加至禁止清單</translation>
 <translation id="6985235333261347343">Microsoft 金鑰復原代理程式</translation>
-<translation id="698524779381350301">自動允許存取以下網站：</translation>
+<translation id="698524779381350301">自動允許存取以下網站</translation>
 <translation id="6985607387932385770">打印機</translation>
 <translation id="6986887242592019603">嘗試收合分頁列以騰出更多空間</translation>
 <translation id="6988403677482707277">分頁移咗去分頁欄嘅開頭</translation>
@@ -8510,7 +8510,7 @@
 <translation id="7466431077154602932">密集檢視</translation>
 <translation id="7466861475611330213">標點符號樣式</translation>
 <translation id="7467547999067230412">透過分頁、檔案或 AI 工具提升搜尋體驗</translation>
-<translation id="746861123368584540">已載入擴充程式</translation>
+<translation id="746861123368584540">擴展程式已載入完畢</translation>
 <translation id="7470131554696493512">禁止 Thunderbolt 或 USB4 配件存取並分享記憶體 (RAM)</translation>
 <translation id="7470274830728993952">加入分頁群組</translation>
 <translation id="7470284766345262333">此帳戶未與 Google 建立關聯，因此無法使用 Chrome 同步等功能</translation>
@@ -9030,7 +9030,7 @@
 <translation id="7872758299142009420">巢狀群組過多：<ph name="ERROR_LINE" /></translation>
 <translation id="7875512939198436953">在我閒置時更新</translation>
 <translation id="7876027585589532670">無法編輯捷徑</translation>
-<translation id="7876243839304621966">全部移除</translation>
+<translation id="7876243839304621966">全部刪除</translation>
 <translation id="7877126887274043657">修正同步功能問題(&amp;S)</translation>
 <translation id="7877212753140190672">提出關於此圖片的問題</translation>
 <translation id="7877451762676714207">不明的伺服器錯誤。請再試一次，或與伺服器管理員聯絡。</translation>

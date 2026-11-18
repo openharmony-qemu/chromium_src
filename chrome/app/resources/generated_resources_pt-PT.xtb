@@ -2535,7 +2535,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="2915873080513663243">Análise automática</translation>
 <translation id="2916067990491711240">Sair das sessões de convidado geridas</translation>
 <translation id="2916073183900451334">Premir Separador numa página Web realça links e campos de formulários</translation>
-<translation id="2916745397441987255">Pesquisar extensões</translation>
+<translation id="2916745397441987255">Procurar extensões</translation>
 <translation id="2918484639460781603">Ir para definições</translation>
 <translation id="2920257489056757859">Um ícone que indica que este perfil é gerido pela sua organização</translation>
 <translation id="2920346489891435227">Abrir link na vista direita</translation>
@@ -2832,7 +2832,7 @@ Quer pará-lo?</translation>
 <translation id="3132277757485842847">Não foi possível manter uma ligação ao seu telemóvel. Certifique-se de que o telemóvel está próximo, desbloqueado e com o Bluetooth e o Wi-Fi ativados.</translation>
 <translation id="3132896062549112541">Regra</translation>
 <translation id="3132996321662585180">Atualizar diariamente</translation>
-<translation id="3134312457920437826">Não é possível instalar a extensão porque usa uma versão de manifesto incompatível.</translation>
+<translation id="3134312457920437826">Não é possível instalar a extensão porque esta utiliza uma versão de manifesto não suportada.</translation>
 <translation id="3134393957315651797">Selecione o estado da experiência <ph name="EXPERIMENT_NAME" />. Descrição da experiência: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">Permitir que outras apps do Gemini naveguem remotamente a partir de qualquer dispositivo</translation>
 <translation id="3139925690611372679">Avatar amarelo predefinido</translation>
@@ -7052,7 +7052,7 @@ Certifique-se de que não revela informações confidenciais.</translation>
 <translation id="6367985768157257101">Quer receber através da funcionalidade Partilhar na proximidade?</translation>
 <translation id="6368276408895187373">Ativado – <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">Atalhos para funcionalidades e extensões</translation>
-<translation id="6370021412472292592">Não foi possível carregar manifesto.</translation>
+<translation id="6370021412472292592">Não foi possível carregar o manifesto.</translation>
 <translation id="6370551072524410110">pesquisa + shift + retrocesso</translation>
 <translation id="637135143619858508">Espaçado</translation>
 <translation id="6372413553057593904">Separador inativo em "<ph name="WINDOW_TITLE" />"</translation>
@@ -7155,7 +7155,7 @@ Certifique-se de que não revela informações confidenciais.</translation>
 <translation id="6453921811609336127">Para mudar para o método de introdução seguinte, prima <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />Espaço<ph name="END_SPACE" /><ph name="END_SHORTCUT" /></translation>
 <translation id="645433497989692531">Esta ação elimina permanentemente os dados de navegação deste dispositivo. Para recuperar os dados, inicie sessão como</translation>
 <translation id="6454456397828627257">Lado a lado</translation>
-<translation id="6455264371803474013">Em sites específicos</translation>
+<translation id="6455264371803474013">Em páginas específicas</translation>
 <translation id="6455521402703088376">Desativada • A publicação desta extensão foi anulada pelo programador</translation>
 <translation id="6455894534188563617">&amp;Nova pasta</translation>
 <translation id="6456162045957729200">Explica esta seleção</translation>
@@ -7420,7 +7420,7 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
 <translation id="6651495917527016072">Sincronize redes Wi-Fi com o seu telemóvel. <ph name="LINK_BEGIN" />Saiba mais<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">É executada automaticamente sempre que visitar este site</translation>
 <translation id="6654509035557065241">Predefinir rede</translation>
-<translation id="6655190889273724601">Modo de programador</translation>
+<translation id="6655190889273724601">Modo de desenvolvimento</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{Focar no separador}other{Focar nos separadores}}</translation>
 <translation id="6657180931610302174">Adicionar um nome de utilizador?</translation>
 <translation id="6657240842932274095">Permitir que os serviços do sistema usem a sua localização?</translation>
@@ -7871,7 +7871,7 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
 <translation id="6983890893900549383">escape</translation>
 <translation id="698428203349952091">Adicionar site à lista de não permitidos</translation>
 <translation id="6985235333261347343">Microsoft Key Recovery Agent</translation>
-<translation id="698524779381350301">Autorizar automaticamente o acesso aos sites seguintes</translation>
+<translation id="698524779381350301">Permitir automaticamente o acesso às seguintes páginas</translation>
 <translation id="6985607387932385770">Impressoras</translation>
 <translation id="6986887242592019603">Experimente reduzir a Faixa de separadores para ter mais espaço</translation>
 <translation id="6988403677482707277">Separador movido para o início da faixa de separadores</translation>
@@ -8504,7 +8504,7 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
 <translation id="7466431077154602932">Vista compacta</translation>
 <translation id="7466861475611330213">Estilo da pontuação</translation>
 <translation id="7467547999067230412">Melhore a sua pesquisa com separadores, ficheiros ou uma ferramenta de IA</translation>
-<translation id="746861123368584540">Extensão carregada.</translation>
+<translation id="746861123368584540">Extensão carregada</translation>
 <translation id="7470131554696493512">Impedir os acessórios Thunderbolt ou USB4 de acederem e partilharem a memória (RAM)</translation>
 <translation id="7470274830728993952">Adira ao grupo de separadores</translation>
 <translation id="7470284766345262333">Esta conta não está associada à Google. Por isso, certas funcionalidades, como a Sincronização do Chrome, não estão disponíveis</translation>
@@ -9026,7 +9026,7 @@ Prima uma tecla ou um interruptor atribuído para remover a atribuição.</trans
 <translation id="7872758299142009420">Demasiados grupos aninhados: <ph name="ERROR_LINE" /></translation>
 <translation id="7875512939198436953">Atualizar quando estiver ausente</translation>
 <translation id="7876027585589532670">Não é possível editar o atalho.</translation>
-<translation id="7876243839304621966">Remover tudo</translation>
+<translation id="7876243839304621966">Eliminar tudo</translation>
 <translation id="7877126887274043657">Corrigir problema de &amp;sincronização</translation>
 <translation id="7877212753140190672">Pergunte acerca desta imagem</translation>
 <translation id="7877451762676714207">Erro de servidor desconhecido. Tente novamente ou contacte o gestor do servidor.</translation>

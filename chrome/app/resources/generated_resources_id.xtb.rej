@@ -38,19 +38,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">Lanjutan</translation>
  <translation id="1974159333077206889">Audio yang sama di semua speaker</translation>
  <translation id="1975841812214822307">Buang...</translation>
-@@ -1802,11 +1806,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="2204020417499639567">Email telah diisi.</translation>
- <translation id="2204034823255629767">Membaca dan mengubah apa saja yang Anda ketik</translation>
- <translation id="2204168219363024184">Untuk membuat kunci sandi ini dengan Pengelola Sandi Google, verifikasi diri Anda</translation>
- <translation id="2204387456724731099">Pilihan ini tidak dapat diterjemahkan</translation>
- <translation id="2204613850236199029">Info dihapus</translation>
--<translation id="2207116775853792104">Simpan ekstensi ini</translation>
-+<translation id="2207116775853792104">Pertahankan ekstensi ini</translation>
- <translation id="2209841631181508629">Untuk melanjutkan, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> akan membagikan <ph name="FIELDS_STRING" /> Anda ke situs ini. Lihat <ph name="BEGIN_LINK" />persyaratan layanan<ph name="END_LINK" /> situs ini.</translation>
- <translation id="2210462644007531147">Tidak dapat menyelesaikan penginstalan</translation>
- <translation id="2211043920024403606">Informasi profil</translation>
- <translation id="221297410904507041">Hapus histori, cookie, cache, dan lainnya</translation>
- <translation id="2213410656650624348">Sedang</translation>
 @@ -1821,10 +1825,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="2219081237089444028">Setel sandi <ph name="DEVICE_TYPE" /> untuk memudahkan proses login</translation>
  <translation id="2220529011494928058">Laporkan masalah</translation>
@@ -63,32 +50,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Setelan ini adalah milik <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Edit nama folder</translation>
  <translation id="2225927550500503913">Kartu virtual diaktifkan</translation>
-@@ -2858,11 +2863,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="2912247081180973411">Tutup jendela</translation>
- <translation id="2915102088417824677">Lihat log aktivitas</translation>
- <translation id="2915873080513663243">Pemindaian otomatis</translation>
- <translation id="2916067990491711240">Keluar dari sesi tamu terkelola</translation>
- <translation id="2916073183900451334">Menekan Tab pada halaman web akan menyorot link, juga bidang formulir</translation>
--<translation id="2916745397441987255">Telusuri ekstensi</translation>
-+<translation id="2916745397441987255">Cari ekstensi</translation>
- <translation id="2918484639460781603">Buka setelan</translation>
- <translation id="2918484644467055090">Perangkat ini tidak dapat didaftarkan ke organisasi tempat akun Anda berada karena perangkat ditandai untuk dikelola oleh organisasi lain.</translation>
- <translation id="2920346489891435227">Buka Link di Tampilan Kanan</translation>
- <translation id="2920852127376356161">Tidak diizinkan menangani protokol</translation>
- <translation id="2921081876747860777">Buat sandi untuk melindungi data lokal Anda.</translation>
-@@ -3168,11 +3173,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3130863904455712965">Histori dan lainnya</translation>
- <translation id="313205617302240621">Lupa sandi?</translation>
- <translation id="3132277757485842847">Kami tidak dapat mempertahankan koneksi dengan ponsel Anda. Pastikan ponsel berada di dekat Anda, tidak terkunci, serta Bluetooth dan Wi-Fi aktif.</translation>
- <translation id="3132896062549112541">Aturan</translation>
- <translation id="3132996321662585180">Perbarui tiap hari</translation>
--<translation id="3134312457920437826">Tidak dapat menginstal ekstensi karena ekstensi menggunakan versi manifes yang tidak didukung.</translation>
-+<translation id="3134312457920437826">Tidak dapat memasang ekstensi karena menggunakan versi manifes yang tidak didukung.</translation>
- <translation id="3134393957315651797">Pilih status eksperimen untuk eksperimen <ph name="EXPERIMENT_NAME" />. Deskripsi eksperimen: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Avatar kuning default</translation>
- <translation id="3141093262818886744">Tetap buka</translation>
- <translation id="3141318088920353606">Mendengarkan...</translation>
- <translation id="3142562627629111859">Grup Baru</translation>
 @@ -3753,17 +3760,18 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -109,19 +70,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Proses ini dapat memerlukan waktu beberapa menit. Menyiapkan container Linux.</translation>
  <translation id="3562655211539199254">Lihat tab Chrome terbaru dari ponsel</translation>
  <translation id="356268274299520831">Ubah di Situs</translation>
-@@ -4217,11 +4225,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3834728400518755610">Perubahan pada setelan mikrofon mengharuskan Linux dimatikan. Matikan Linux untuk melanjutkan.</translation>
- <translation id="3834775135533257713">Tidak dapat menambahkan aplikasi "<ph name="TO_INSTALL_APP_NAME" />" karena bentrok dengan "<ph name="INSTALLED_APP_NAME" />".</translation>
- <translation id="3835904559946595746">Tidak dapat memulihkan cadangan Linux</translation>
- <translation id="383669374481694771">Ini adalah informasi umum tentang perangkat ini dan cara penggunaannya (seperti tingkat daya baterai, aktivitas sistem dan aplikasi, serta error). Data ini akan digunakan untuk menyempurnakan Android. Beberapa informasi gabungan juga akan membantu aplikasi dan partner Google, seperti developer Android, membuat aplikasi dan produk mereka menjadi lebih baik.</translation>
- <translation id="3837569373891539515">Anda dapat memilih semua yang sesuai. Anda juga dapat menemukan opsi ini di Setelan setelah selesai menyiapkan <ph name="DEVICE_TYPE" />.</translation>
--<translation id="3838085852053358637">Gagal memuat ekstensi</translation>
-+<translation id="3838085852053358637">Gagal memuatkan ekstensi</translation>
- <translation id="3838486795898716504"><ph name="PAGE_TITLE" /> Lainnya</translation>
- <translation id="383891835335927981">Tidak ada situs yang telah diperbesar atau diperkecil</translation>
- <translation id="3839516600093027468">Selalu blokir <ph name="HOST" /> dari melihat papan klip</translation>
- <translation id="3840096463915153852">Histori percakapan</translation>
- <translation id="3841282988425489367">Tidak dapat menyiapkan Steam untuk Chromebook (Beta)</translation>
 @@ -4428,10 +4436,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3974514184580396500">Gunakan “Berikutnya” untuk memindahkan fokus ke item berikutnya di layar</translation>
  <translation id="3975017815357433345">Jalan Raya</translation>
@@ -261,45 +209,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Atur tampilan terpisah</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Tidak dapat mengaktifkan proses debug ADB. Buka Setelan dan coba lagi.</translation>
-@@ -7835,11 +7851,11 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
- <translation id="6367853307713830174">Gemini menunjukkan langkah-langkahnya dan mencoba mengonfirmasi sebelum melakukan tindakan sensitif. Anda dapat menghentikan tugas atau mengambil alih kendali kapan saja.</translation>
- <translation id="6367985768157257101">Terima menggunakan Berbagi Langsung?</translation>
- <translation id="6368157733310917710">&amp;Alamat dan lainnya</translation>
- <translation id="6368276408895187373">Aktif – <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">Pendaftaran perusahaan</translation>
--<translation id="6370021412472292592">Tidak dapat memuat manifes.</translation>
-+<translation id="6370021412472292592">Tidak dapat memuatkan manifes.</translation>
- <translation id="6370551072524410110">penelusuran + shift + backspace</translation>
- <translation id="637135143619858508">Longgar</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">Coba Lagi</translation>
- <translation id="637642201764944055">Aplikasi Chrome versi lama tidak dapat dibuka di perangkat Linux setelah Desember 2022. Hubungi administrator untuk mengupdate ke versi baru atau hapus aplikasi ini.</translation>
-@@ -8230,11 +8246,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
- <translation id="665061930738760572">Buka di &amp;Jendela Baru</translation>
- <translation id="6651366126843599466">dapat menggunakan informasi Anda ketika Anda menjelajah</translation>
- <translation id="6651495917527016072">Sinkronkan jaringan Wi-Fi dengan ponsel. <ph name="LINK_BEGIN" />Pelajari lebih lanjut<ph name="LINK_END" /></translation>
- <translation id="6651762277693024112">Berjalan secara otomatis setiap kali Anda mengunjungi situs ini</translation>
- <translation id="6654509035557065241">Jadikan jaringan pilihan</translation>
--<translation id="6655190889273724601">Mode developer</translation>
-+<translation id="6655190889273724601">Mode Pengembang</translation>
- <translation id="6655458902729017087">Sembunyikan Akun</translation>
- <translation id="6657180931610302174">Tambahkan nama pengguna?</translation>
- <translation id="6657240842932274095">Izinkan layanan sistem menggunakan lokasi Anda?</translation>
- <translation id="6657585470893396449">Sandi</translation>
- <translation id="6659213950629089752">Halaman ini diperbesar/diperkecil oleh ekstensi "<ph name="NAME" />"</translation>
-@@ -8722,11 +8738,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
- <translation id="6983507711977005608">Putuskan koneksi jaringan Tethering Instan</translation>
- <translation id="6983783921975806247">OID terdaftar</translation>
- <translation id="6983890893900549383">escape</translation>
- <translation id="698428203349952091">Tambahkan situs ke daftar yang tidak diizinkan</translation>
- <translation id="6985235333261347343">Microsoft Key Recovery Agent</translation>
--<translation id="698524779381350301">Otomatis izinkan akses pada situs berikut</translation>
-+<translation id="698524779381350301">Otomatis izinkan akses di situs berikut</translation>
- <translation id="6985607387932385770">Printer</translation>
- <translation id="6988094684494323731">Memulai container Linux</translation>
- <translation id="6988403677482707277">Tab dipindahkan ke awal tabstrip</translation>
- <translation id="6988572888918530647">Kelola Akun Google Anda</translation>
- <translation id="6989274756151920076">Tetap di sini</translation>
 @@ -8776,11 +8792,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
  <translation id="7014174261166285193">Pemasangan gagal.</translation>
  <translation id="7014480873681694324">Hapus Sorotan</translation>

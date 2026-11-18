@@ -35,6 +35,8 @@ extensions_api_schema_files_ = [
   "webstore_private.json",
 ]
 
+extensions_api_schema_files_ext_ = []
+
 # Schemas that should be used only to auto-generate the C++ types.
 # In many cases, this includes schemas used to generate types used in manifest
 # parsing.
@@ -135,6 +137,28 @@ if (enable_desktop_android_extensions) {
     "virtual_keyboard_private.json",
     "virtual_keyboard.webidl",
   ]
+}
+
+# Take only schemas present in the current target's native registration list.
+if (enable_extensions) {
+  extensions_api_schema_files_ext_ = filter_include(extensions_api_schema_files_, [
+    "app_runtime.webidl",
+    "app_window.webidl",
+    "bluetooth_low_energy.webidl",
+    "bluetooth_socket.webidl",
+    "clipboard.webidl",
+    "file_system.webidl",
+    "hid.webidl",
+    "serial.webidl",
+    "socket.webidl",
+    "sockets_tcp.webidl",
+    "sockets_tcp_server.webidl",
+    "sockets_udp.webidl",
+    "system_network.webidl",
+    "system_storage.webidl",
+    "usb.webidl",
+    "virtual_keyboard.webidl",
+  ])
 }
 
 extensions_api_schema_files =

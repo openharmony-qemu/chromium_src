@@ -14,6 +14,14 @@ export function getHtml(this: ExtensionsItemListElement) {
 <div id="container">
   <managed-footnote ?hidden="${!!this.filter}"></managed-footnote>
   <div id="content-wrapper" .style="--max-columns: ${this.maxColumns_};">
+    ${this.showBlacklistReviewPanel_ ? html`
+      <div class="items-container panel">
+        <extensions-blacklist-review-panel
+            .extensions="${this.blacklistedExtensions_}"
+            .delegate="${this.delegate}">
+        </extensions-blacklist-review-panel>
+      </div>` : ''}
+
     ${this.showSafetyCheckReviewPanel_ ? html`
       <div class="items-container panel">
         <extensions-review-panel .extensions="${this.unsafeExtensions_}"

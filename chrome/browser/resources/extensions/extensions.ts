@@ -12,6 +12,7 @@ export {TooltipPosition} from 'chrome://resources/cr_elements/cr_tooltip/cr_tool
 export {PluralStringProxyImpl} from 'chrome://resources/js/plural_string_proxy.js';
 export {getTrustedHTML} from 'chrome://resources/js/static_types.js';
 export type {ActivityLogExtensionPlaceholder} from './activity_log/activity_log.js';
+export {ExtensionsBlacklistReviewPanelElement} from './blacklist_review_panel.js';
 export {ExtensionsActivityLogElement} from './activity_log/activity_log.js';
 export {ActivityLogHistoryElement, ActivityLogPageState} from './activity_log/activity_log_history.js';
 export type {ActivityGroup} from './activity_log/activity_log_history_item.js';

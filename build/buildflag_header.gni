@@ -148,10 +148,14 @@ template("buildflag_header") {
       "--definitions",
       "{{response_file_name}}",
     ]
+    if (defined(invoker.for_arkweb) && invoker.for_arkweb) {
+      args += [ "--for-arkweb" ]
+    }
 
     forward_variables_from(invoker,
                            [
                              "deps",
+                             "public_configs",
                              "testonly",
                              "visibility",
                            ])
@@ -160,6 +164,16 @@ template("buildflag_header") {
     if (defined(invoker.public_deps)) {
       public_deps += invoker.public_deps
     }
+  }
+
+  if (target_os == "ohos") {
+    build_metadata_filename = "$target_gen_dir/${target_name}.build_metadata"
+    build_metadata = {
+      target_name = target_name
+      label = get_label_info(":$target_name", "label_with_toolchain")
+      template_type = "buildflag_header"
+    }
+    write_file(build_metadata_filename, build_metadata, "json")
   }
 
   config("${target_name}_rust_cfg") {

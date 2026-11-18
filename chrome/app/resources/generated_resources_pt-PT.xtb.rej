@@ -81,32 +81,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="2871813825302180988">Esta conta já está a ser utilizada neste dispositivo móvel.</translation>
  <translation id="287205682142673348">Encaminhamento de porta</translation>
  <translation id="287286579981869940">Adicionar <ph name="PROVIDER_NAME" />...</translation>
-@@ -2845,11 +2850,11 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no
- <translation id="2912247081180973411">Fechar janelas</translation>
- <translation id="2915102088417824677">Ver o registo de atividade</translation>
- <translation id="2915873080513663243">Análise automática</translation>
- <translation id="2916067990491711240">Sair das sessões de convidado geridas</translation>
- <translation id="2916073183900451334">Premir Separador numa página Web realça links e campos de formulários</translation>
--<translation id="2916745397441987255">Pesquisar extensões</translation>
-+<translation id="2916745397441987255">Procurar extensões</translation>
- <translation id="2918484639460781603">Ir para definições</translation>
- <translation id="2918484644467055090">Não é possível inscrever este dispositivo na entidade a que pertence a sua conta, porque está marcado para gestão por uma entidade diferente.</translation>
- <translation id="2920346489891435227">Abrir link na vista direita</translation>
- <translation id="2920852127376356161">Sem autorização para processar protocolos</translation>
- <translation id="2921081876747860777">Crie uma palavra-passe para proteger os seus dados locais.</translation>
-@@ -3156,11 +3161,11 @@ Quer pará-lo?</translation>
- <translation id="3130863904455712965">Histórico e muito mais</translation>
- <translation id="313205617302240621">Esqueceu-se da palavra-passe?</translation>
- <translation id="3132277757485842847">Não foi possível manter uma ligação ao seu telemóvel. Certifique-se de que o telemóvel está próximo, desbloqueado e com o Bluetooth e o Wi-Fi ativados.</translation>
- <translation id="3132896062549112541">Regra</translation>
- <translation id="3132996321662585180">Atualizar diariamente</translation>
--<translation id="3134312457920437826">Não é possível instalar a extensão porque usa uma versão de manifesto incompatível.</translation>
-+<translation id="3134312457920437826">Não é possível instalar a extensão porque esta utiliza uma versão de manifesto não suportada.</translation>
- <translation id="3134393957315651797">Selecione o estado da experiência <ph name="EXPERIMENT_NAME" />. Descrição da experiência: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Avatar amarelo predefinido</translation>
- <translation id="3141093262818886744">Abrir mesmo assim</translation>
- <translation id="3141318088920353606">A ouvir…</translation>
- <translation id="3142562627629111859">Novo grupo</translation>
 @@ -3741,17 +3748,18 @@ Quer pará-lo?</translation>
  <translation id="3551320343578183772">Fechar Separador</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -239,58 +213,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="6170313103929479668">Organizar vista dividida</translation>
  <translation id="6170470584681422115">Sanduíche</translation>
  <translation id="6170498031581934115">Não foi possível ativar a depuração do adb. Aceda às Definições e tente novamente.</translation>
-@@ -7824,11 +7840,11 @@ Certifique-se de que não revela informações confidenciais.</translation>
- <translation id="6367853307713830174">O Gemini mostra os respetivos passos e tenta fazer a confirmação antes de realizar ações confidenciais. Pode parar ou assumir o controlo em qualquer altura.</translation>
- <translation id="6367985768157257101">Quer receber através da funcionalidade Partilhar na proximidade?</translation>
- <translation id="6368157733310917710">Endereços e mais</translation>
- <translation id="6368276408895187373">Ativado – <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">Inscrição empresarial</translation>
--<translation id="6370021412472292592">Não foi possível carregar manifesto.</translation>
-+<translation id="6370021412472292592">Não foi possível carregar o manifesto.</translation>
- <translation id="6370551072524410110">pesquisa + shift + retrocesso</translation>
- <translation id="637135143619858508">Espaçado</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">Tentar novamente</translation>
- <translation id="637642201764944055">As versões antigas das Apps do Chrome não vão abrir nos dispositivos Linux depois de dezembro de 2022. Contacte o seu administrador para atualizar para uma nova versão ou remover esta app.</translation>
-@@ -7935,11 +7951,11 @@ Certifique-se de que não revela informações confidenciais.</translation>
- <translation id="6452251728599530347"><ph name="PERCENT" /> concluído</translation>
- <translation id="6452961788130242735">Ocorreu um problema de rede ou o domínio é incorreto.</translation>
- <translation id="6453191633103419909">Qualidade de projeção do separador/ecrã</translation>
- <translation id="6453687572758515877">Agrupar todos os separadores</translation>
- <translation id="6453921811609336127">Para mudar para o método de introdução seguinte, prima <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />Espaço<ph name="END_SPACE" /><ph name="END_SHORTCUT" /></translation>
--<translation id="6455264371803474013">Em sites específicos</translation>
-+<translation id="6455264371803474013">Em páginas específicas</translation>
- <translation id="6455521402703088376">Desativada • A publicação desta extensão foi anulada pelo programador</translation>
- <translation id="6455894534188563617">&amp;Nova pasta</translation>
- <translation id="645705751491738698">Continuar a bloquear JavaScript</translation>
- <translation id="6457572529564180082">Não é possível iniciar a app <ph name="APP_NAME" /></translation>
- <translation id="6458701200018867744">O carregamento falhou (<ph name="WEBRTC_LOG_UPLOAD_TIME" />).</translation>
-@@ -8219,11 +8235,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
- <translation id="665061930738760572">Abrir numa &amp;Nova Janela</translation>
- <translation id="6651366126843599466">pode usar as suas informações enquanto navega</translation>
- <translation id="6651495917527016072">Sincronize redes Wi-Fi com o seu telemóvel. <ph name="LINK_BEGIN" />Saiba mais<ph name="LINK_END" /></translation>
- <translation id="6651762277693024112">É executada automaticamente sempre que visitar este site</translation>
- <translation id="6654509035557065241">Predefinir rede</translation>
--<translation id="6655190889273724601">Modo de programador</translation>
-+<translation id="6655190889273724601">Modo de desenvolvimento</translation>
- <translation id="6655458902729017087">Ocultar contas</translation>
- <translation id="6657180931610302174">Adicionar um nome de utilizador?</translation>
- <translation id="6657240842932274095">Permitir que os serviços do sistema usem a sua localização?</translation>
- <translation id="6657585470893396449">Palavra-passe</translation>
- <translation id="6659213950629089752">Foi aumentado o zoom nesta página pela extensão "<ph name="NAME" />"</translation>
-@@ -8711,11 +8727,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
- <translation id="6983507711977005608">Desligar rede de Ligação (à Internet) via telemóvel instantânea</translation>
- <translation id="6983783921975806247">OID registado</translation>
- <translation id="6983890893900549383">escape</translation>
- <translation id="698428203349952091">Adicionar site à lista de não permitidos</translation>
- <translation id="6985235333261347343">Microsoft Key Recovery Agent</translation>
--<translation id="698524779381350301">Autorizar automaticamente o acesso aos sites seguintes</translation>
-+<translation id="698524779381350301">Permitir automaticamente o acesso às seguintes páginas</translation>
- <translation id="6985607387932385770">Impressoras</translation>
- <translation id="6988094684494323731">A iniciar o contentor do Linux…</translation>
- <translation id="6988403677482707277">Separador movido para o início da faixa de separadores</translation>
- <translation id="6988572888918530647">Faça a gestão da sua Conta Google</translation>
- <translation id="6989274756151920076">Continuar aqui</translation>
 @@ -8933,11 +8949,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
  <translation id="714301620504747562">A navegação e a pesquisa são mais rápidas do que o pré-carregamento padrão</translation>
  <translation id="7143207342074048698">A ligar</translation>
@@ -316,32 +238,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="7267044199012331848">Não foi possível instalar a máquina virtual. Tente novamente ou contacte o administrador. Código de erro: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Vá levantando o dedo para adicionar as diferentes partes da sua impressão digital.</translation>
  <translation id="7267898843336437186">Selecione uma pasta que este site possa ver</translation>
-@@ -9392,11 +9410,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
- <translation id="7465635034594602553">Ocorreu um erro. Aguarde alguns minutos e execute app <ph name="APP_NAME" /> novamente.</translation>
- <translation id="7465777686629334728">Remover o ambiente de programação gerido (<ph name="SPECIFIC_NAME" />)</translation>
- <translation id="7465778193084373987">URL de revogação do certificado Netscape</translation>
- <translation id="7466431077154602932">Vista compacta</translation>
- <translation id="7466861475611330213">Estilo da pontuação</translation>
--<translation id="746861123368584540">Extensão carregada.</translation>
-+<translation id="746861123368584540">Extensão carregada</translation>
- <translation id="7470131554696493512">Impedir os acessórios Thunderbolt ou USB4 de acederem e partilharem a memória (RAM)</translation>
- <translation id="7470274830728993952">Adira ao grupo de separadores</translation>
- <translation id="7470284766345262333">Esta conta não está associada à Google. Por isso, certas funcionalidades, como a Sincronização do Chrome, não estão disponíveis</translation>
- <translation id="7470424110735398630">Com autorização para ver a sua área de transferência</translation>
- <translation id="747114903913869239">Erro: não foi possível descodificar a extensão</translation>
-@@ -9995,11 +10013,11 @@ Prima uma tecla ou um interruptor atribuído para remover a atribuição.</trans
- <translation id="787268756490971083">Desativado</translation>
- <translation id="7872758299142009420">Demasiados grupos aninhados: <ph name="ERROR_LINE" /></translation>
- <translation id="7873386145597434863">Steam para o Chromebook</translation>
- <translation id="7874257161694977650">Fundos do Chrome</translation>
- <translation id="7876027585589532670">Não é possível editar o atalho.</translation>
--<translation id="7876243839304621966">Remover tudo</translation>
-+<translation id="7876243839304621966">Eliminar tudo</translation>
- <translation id="7877126887274043657">Corrigir problema de &amp;sincronização</translation>
- <translation id="7877451762676714207">Erro de servidor desconhecido. Tente novamente ou contacte o gestor do servidor.</translation>
- <translation id="7879172417209159252">Não é possível usar a extensão</translation>
- <translation id="7879478708475862060">Seguir método de introdução</translation>
- <translation id="7879631849810108578">Atalho definido: <ph name="IDS_SHORT_SET_COMMAND" /></translation>
 @@ -10201,10 +10219,11 @@ Mantenha o seu ficheiro de chave num local seguro, pois irá precisar dele para
  <translation id="8004507136466386272">Palavras</translation>
  <translation id="8004582292198964060">Navegador</translation>

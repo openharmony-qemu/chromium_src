@@ -1586,7 +1586,7 @@
 <translation id="2204168219363024184">如要使用 Google 密碼管理工具建立這個密碼金鑰，請驗證身分</translation>
 <translation id="2204387456724731099">無法翻譯這個選取的項目</translation>
 <translation id="2204613850236199029">這項資訊已移除</translation>
-<translation id="2207116775853792104">保留這項擴充功能</translation>
+<translation id="2207116775853792104">保留此擴充程式</translation>
 <translation id="2208283860517704341">分享<ph name="CREDENTIAL_TYPE" /></translation>
 <translation id="2209841631181508629">如要繼續，<ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> 會將你的<ph name="FIELDS_STRING" />提供給這個網站。詳情請參閱這個網站的《<ph name="BEGIN_LINK" />服務條款<ph name="END_LINK" />》。</translation>
 <translation id="2211043920024403606">設定檔資訊</translation>
@@ -2536,7 +2536,7 @@
 <translation id="2915873080513663243">自動掃描</translation>
 <translation id="2916067990491711240">結束受管理的訪客工作階段</translation>
 <translation id="2916073183900451334">在網頁上按 Tab 鍵可反白顯示連結和表單欄位</translation>
-<translation id="2916745397441987255">搜尋擴充功能</translation>
+<translation id="2916745397441987255">搜尋延伸程式</translation>
 <translation id="2918484639460781603">前往設定</translation>
 <translation id="2920257489056757859">這個圖示表示此設定檔是由貴機構管理</translation>
 <translation id="2920346489891435227">在右側畫面開啟連結</translation>
@@ -2832,7 +2832,7 @@
 <translation id="3132277757485842847">無法與你的手機維持連線狀態。請確認你的手機在附近，且已解鎖及開啟藍牙和 Wi-Fi。</translation>
 <translation id="3132896062549112541">規則</translation>
 <translation id="3132996321662585180">每天更新</translation>
-<translation id="3134312457920437826">擴充功能使用不支援的資訊清單版本，因此無法安裝。</translation>
+<translation id="3134312457920437826">無法安裝擴充程式，因其使用不受支援的清單版本。</translation>
 <translation id="3134393957315651797">選取「<ph name="EXPERIMENT_NAME" />」的實驗狀態。實驗說明：<ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">允許其他 Gemini 應用程式從任何裝置遠端瀏覽</translation>
 <translation id="3139925690611372679">預設的黃色顯示圖片</translation>
@@ -3002,7 +3002,7 @@
 <translation id="3262336253311870293">這是由 <ph name="DOMAIN" /> 管理的帳戶，因此你將不會登出自己的 Google 帳戶。系統將不再同步書籤、歷史記錄、密碼和其他設定，但先前已同步的資料仍儲存在 Google 帳戶，你可以前往 <ph name="BEGIN_LINK" />Google 資訊主頁<ph name="END_LINK" />管理。</translation>
 <translation id="3262986719682892278">檔案過大</translation>
 <translation id="3264544094376351444">Sans-serif 字型</translation>
-<translation id="3264582393905923483">內容</translation>
+<translation id="3264582393905923483">上下文</translation>
 <translation id="3265303262625691029"><ph name="VERDICT_MESSAGE" />。管理員訊息：「<ph name="CUSTOM_MESSAGE" />」</translation>
 <translation id="3265459715026181080">關閉視窗</translation>
 <translation id="3266022278425892773">Linux 開發環境</translation>
@@ -3805,7 +3805,7 @@
 <translation id="3829765597456725595">SMB 檔案共用區</translation>
 <translation id="3830470485672984938">使用其他密碼金鑰</translation>
 <translation id="3834728400518755610">必須先關閉 Linux，麥克風設定的變更才會生效。請關閉 Linux 以繼續操作。</translation>
-<translation id="3838085852053358637">無法載入擴充功能</translation>
+<translation id="3838085852053358637">無法成功載入擴充程式</translation>
 <translation id="3838486795898716504">更多<ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">未針對任何網站設定縮放等級</translation>
 <translation id="3839108710633244251">如要存取其他裝置的歷史記錄，請登入帳戶，並將歷史記錄和分頁同步到 <ph name="EMAIL" />。這樣一來，儲存的資訊和其他資料也能同步到所有裝置。你隨時可以前往設定停止同步。Google 可能會根據你的歷史記錄，在 Google 搜尋和其他服務提供個人化體驗。</translation>
@@ -7041,7 +7041,7 @@
 <translation id="6367985768157257101">要使用鄰近分享功能接收資料嗎？</translation>
 <translation id="6368276408895187373">已啟用 - <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">功能和擴充功能的捷徑</translation>
-<translation id="6370021412472292592">無法載入資訊清單。</translation>
+<translation id="6370021412472292592">無法載入清單。</translation>
 <translation id="6370551072524410110">搜尋鍵 + Shift 鍵 + Backspace 鍵</translation>
 <translation id="637135143619858508">寬行距</translation>
 <translation id="6372413553057593904">「<ph name="WINDOW_TITLE" />」中的閒置分頁</translation>
@@ -7860,7 +7860,7 @@
 <translation id="6983890893900549383">Escape 鍵</translation>
 <translation id="698428203349952091">將網站加入封鎖清單</translation>
 <translation id="6985235333261347343">Microsoft 金鑰修復代理程式</translation>
-<translation id="698524779381350301">自動授予下列網站的存取權限</translation>
+<translation id="698524779381350301">自動允許存取以下網站</translation>
 <translation id="6985607387932385770">印表機</translation>
 <translation id="6986887242592019603">試著收合分頁列，騰出更多空間</translation>
 <translation id="6988403677482707277">分頁已移動到分頁列開頭</translation>
@@ -8493,7 +8493,7 @@
 <translation id="7466431077154602932">密集檢視</translation>
 <translation id="7466861475611330213">標點符號樣式</translation>
 <translation id="7467547999067230412">透過分頁、檔案或 AI 工具提升搜尋體驗</translation>
-<translation id="746861123368584540">已載入擴充功能</translation>
+<translation id="746861123368584540">擴充程式已載入完畢</translation>
 <translation id="7470131554696493512">禁止 Thunderbolt 或 USB4 配件存取及共享記憶體 (RAM)</translation>
 <translation id="7470274830728993952">加入分頁群組</translation>
 <translation id="7470284766345262333">這個帳戶未與 Google 建立關聯，因此無法使用 Chrome 同步等功能</translation>
@@ -9015,7 +9015,7 @@
 <translation id="7872758299142009420">巢狀群組過多：<ph name="ERROR_LINE" /></translation>
 <translation id="7875512939198436953">在我離開時更新</translation>
 <translation id="7876027585589532670">無法編輯捷徑</translation>
-<translation id="7876243839304621966">全部移除</translation>
+<translation id="7876243839304621966">全部刪除</translation>
 <translation id="7877126887274043657">修正同步功能問題(&amp;S)</translation>
 <translation id="7877212753140190672">詢問這張圖片的相關問題</translation>
 <translation id="7877451762676714207">不明的伺服器錯誤。請再試一次，或與伺服器管理員聯絡。</translation>

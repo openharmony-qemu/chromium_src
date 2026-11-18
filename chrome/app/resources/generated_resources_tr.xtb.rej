@@ -24,32 +24,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Bu ayar <ph name="OWNER_EMAIL" /> kullanıcısına aittir.</translation>
  <translation id="2224551243087462610">Klasör adını düzenle</translation>
  <translation id="2225927550500503913">Sanal kart etkin</translation>
-@@ -2843,11 +2848,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="2912247081180973411">Pencereleri kapat</translation>
- <translation id="2915102088417824677">Etkinlik günlüğünü göster</translation>
- <translation id="2915873080513663243">Otomatik tarama</translation>
- <translation id="2916067990491711240">Yönetilen misafir oturumlarından çık</translation>
- <translation id="2916073183900451334">Bir web sayfasında Sekme tuşuna basıldığında bağlantılar ve form alanları vurgulanır</translation>
--<translation id="2916745397441987255">Uzantılarda arayın</translation>
-+<translation id="2916745397441987255">Uzantı arayın</translation>
- <translation id="2918484639460781603">Ayarlara git</translation>
- <translation id="2918484644467055090">Bu cihaz, farklı bir kuruluş tarafından yönetilen cihaz olarak işaretlendiğinden hesabınızın ait olduğu kuruluşa kaydettirilemiyor.</translation>
- <translation id="2920346489891435227">Bağlantıyı sağ görünümde aç</translation>
- <translation id="2920852127376356161">Protokolleri işlemesine izin verilmeyenler</translation>
- <translation id="2921081876747860777">Yerel verilerinizi korumak için lütfen bir şifre oluşturun.</translation>
-@@ -3153,11 +3158,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="3130863904455712965">Geçmiş ve daha fazlası</translation>
- <translation id="313205617302240621">Şifrenizi mi unuttunuz?</translation>
- <translation id="3132277757485842847">Telefonunuzla bağlantıyı sürdüremedik. Telefonunuzun yakında bulunduğundan, kilidinin ve Bluetooth ile Kablosuz bağlantının da açık olduğundan emin olun.</translation>
- <translation id="3132896062549112541">Kural</translation>
- <translation id="3132996321662585180">Günlük olarak yenile</translation>
--<translation id="3134312457920437826">Uzantı desteklenmeyen bir manifest sürümü kullandığından yüklenemiyor.</translation>
-+<translation id="3134312457920437826">Desteklenmeyen bir manifest sürümü kullandığından uzantı yüklenemiyor.</translation>
- <translation id="3134393957315651797"><ph name="EXPERIMENT_NAME" /> denemesi için deneme durumu seçin. Deneme açıklaması: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Varsayılan sarı avatar</translation>
- <translation id="3141093262818886744">Yine de aç</translation>
- <translation id="3141318088920353606">Dinleniyor...</translation>
- <translation id="3142562627629111859">Yeni Grup</translation>
 @@ -3743,10 +3750,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS cihazların otomatik raporlar göndermesine izin vererek ChromeOS ile ilgili düzeltme ve iyileştirme çalışmalarımızda nelere öncelik verileceğini belirlememize yardımcı olursunuz. Bu raporlarda ChromeOS'in ne zaman kilitlendiği, hangi özelliklerin kullanıldığı ve genel olarak ne kadar bellek kullanıldığı gibi bilgiler yer alabilir.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Çocuğunuzun ChromeOS cihaz ayarlarından istediğiniz zaman bu raporlara izin verebilir veya izni iptal edebilirsiniz. Alan adı yöneticisiyseniz bu ayarı yönetici konsolunda değiştirebilirsiniz.<ph name="END_PARAGRAPH2" /></translation>
@@ -62,19 +36,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Bu işlem birkaç dakika sürebilir. Linux kapsayıcısı kuruluyor.</translation>
  <translation id="3562655211539199254">Son Chrome sekmelerini telefonunuzda görüntüleyin</translation>
  <translation id="356268274299520831">Sitede değiştir</translation>
-@@ -4245,11 +4253,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="3861977424605124250">Başlangıçta göster</translation>
- <translation id="386239283124269513">&amp;Grubu Geri Yükle</translation>
- <translation id="3863215163880213672"><ph name="CERT_GROUP" /> sertikalarını içe aktar ve bağla</translation>
- <translation id="3865414814144988605">Çözünürlük</translation>
- <translation id="3866142613641074814">Risk altında olan şifreleriniz var</translation>
--<translation id="3866249974567520381">Açıklama</translation>
-+<translation id="3866249974567520381">Açıklamalar</translation>
- <translation id="3867134342671430205">Bir ekranı taşımak için sürükleyin veya ok tuşlarını kullanın</translation>
- <translation id="3867831579565057323">Dokunmatik ekranınızı eşleyin</translation>
- <translation id="3867944738977021751">Sertifika Alanları</translation>
- <translation id="3869564880668247983">Tüm sekmeleri gruplandır</translation>
- <translation id="3869917919960562512">Yanlış dizin.</translation>
 @@ -4411,10 +4419,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="3974514184580396500">Ekrandaki odağınızı sonraki öğeye kaydırmak için "Sonraki" seçeneğini kullanın</translation>
  <translation id="3975017815357433345">Otoyol</translation>
@@ -149,19 +110,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Bölünmüş görünümü düzenle</translation>
  <translation id="6170470584681422115">Sandviç</translation>
  <translation id="6170498031581934115">ADB hata ayıklama işlevi etkinleştirilemedi. Ayarlar'a gidip tekrar deneyin.</translation>
-@@ -8705,11 +8721,11 @@ Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri h
- <translation id="6983507711977005608">Hızlı Tethering ağının bağlantısını kes</translation>
- <translation id="6983783921975806247">Kayıtlı OID</translation>
- <translation id="6983890893900549383">escape</translation>
- <translation id="698428203349952091">Siteyi izin verilmeyenler listesine ekle</translation>
- <translation id="6985235333261347343">Microsoft Anahtar Kurtarma Aracısı</translation>
--<translation id="698524779381350301">Aşağıdaki sitelerde erişime otomatik olarak izin ver</translation>
-+<translation id="698524779381350301">Aşağıdaki sitelere erişime otomatik olarak izin ver</translation>
- <translation id="6985607387932385770">Yazıcılar</translation>
- <translation id="6988094684494323731">Linux kapsayıcısı başlatılıyor</translation>
- <translation id="6988403677482707277">Sekme, sekme şeridinin başına taşındı</translation>
- <translation id="6988572888918530647">Google Hesabınızı Yönetin</translation>
- <translation id="6989274756151920076">Burada kal</translation>
 @@ -9087,10 +9103,11 @@ Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri h
  <translation id="7260206782629605806">Eşiği azaltırsanız daha hassas bir hareket kullanabilirsiniz. Eşiği artırırsanız daha abartılı bir hareket kullanmanız gerekebilir.</translation>
  <translation id="7260802376010589729">Bir fare düğmesini bırakmak için "c" tuşunu kullanın</translation>

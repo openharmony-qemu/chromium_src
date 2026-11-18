@@ -2529,7 +2529,7 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
 <translation id="2915873080513663243">Automatyczne skanowanie</translation>
 <translation id="2916067990491711240">Zakończ zarządzane sesje gościa</translation>
 <translation id="2916073183900451334">Naciśnięcie klawisza Tab na stronie internetowej powoduje podświetlenie linków, a także pól formularza</translation>
-<translation id="2916745397441987255">Szukaj w rozszerzeniach</translation>
+<translation id="2916745397441987255">Szukaj rozszerzeń</translation>
 <translation id="2918484639460781603">Przejdź do ustawień</translation>
 <translation id="2920257489056757859">Ikona wskazująca, że tym profilem zarządza Twoja organizacja</translation>
 <translation id="2920346489891435227">Otwórz link w widoku po prawej stronie</translation>
@@ -2825,7 +2825,7 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
 <translation id="3132277757485842847">Nie udało się utrzymać połączenia z Twoim telefonem. Sprawdź, czy telefon jest w pobliżu, jest odblokowany i ma włączone Bluetooth oraz Wi-Fi.</translation>
 <translation id="3132896062549112541">Reguła</translation>
 <translation id="3132996321662585180">Odświeżaj codziennie</translation>
-<translation id="3134312457920437826">Nie można zainstalować rozszerzenia, ponieważ używa ono nieobsługiwanej wersji pliku manifestu.</translation>
+<translation id="3134312457920437826">Nie można zainstalować rozszerzenia, ponieważ korzysta z nieobsługiwanej wersji manifestu.</translation>
 <translation id="3134393957315651797">Wybierz stan eksperymentu <ph name="EXPERIMENT_NAME" />. Opis eksperymentu: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">Pozwól innym aplikacjom Gemini na zdalne przeglądanie internetu z dowolnego urządzenia</translation>
 <translation id="3139925690611372679">Domyślny żółty awatar</translation>
@@ -7035,7 +7035,7 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
 <translation id="6367985768157257101">Odebrać przez Udostępnianie w pobliżu?</translation>
 <translation id="6368276408895187373">Włączono – <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">Skróty do funkcji i rozszerzeń</translation>
-<translation id="6370021412472292592">Nie można wczytać pliku manifestu.</translation>
+<translation id="6370021412472292592">Nie można załadować manifestu.</translation>
 <translation id="6370551072524410110">Klawisz wyszukiwania + Shift + Backspace</translation>
 <translation id="637135143619858508">Luźno</translation>
 <translation id="6372413553057593904">Nieaktywna karta w oknie „<ph name="WINDOW_TITLE" />”</translation>
@@ -7407,7 +7407,7 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
 <translation id="6651495917527016072">Zsynchronizuj sieci Wi-Fi z telefonem. <ph name="LINK_BEGIN" />Więcej informacji<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">Uruchamia się automatycznie przy każdej wizycie na tej stronie</translation>
 <translation id="6654509035557065241">Ustaw sieć jako preferowaną</translation>
-<translation id="6655190889273724601">Tryb dewelopera</translation>
+<translation id="6655190889273724601">Tryb programisty</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{Zaznacz kartę}few{Zaznacz karty}many{Zaznacz karty}other{Zaznacz karty}}</translation>
 <translation id="6657180931610302174">Dodać nazwę użytkownika?</translation>
 <translation id="6657240842932274095">Zezwolić usługom systemowym na korzystanie z Twojej lokalizacji?</translation>
@@ -7856,7 +7856,7 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
 <translation id="6983890893900549383">escape</translation>
 <translation id="698428203349952091">Dodaj witrynę do listy niedozwolonych</translation>
 <translation id="6985235333261347343">Agent odzyskiwania kluczy firmy Microsoft</translation>
-<translation id="698524779381350301">Automatycznie zezwól na dostęp na tych stronach</translation>
+<translation id="698524779381350301">Automatycznie zezwalaj na dostęp do następujących witryn</translation>
 <translation id="6985607387932385770">Drukarki</translation>
 <translation id="6986887242592019603">Spróbuj zwinąć pasek kart, aby uzyskać więcej miejsca</translation>
 <translation id="6988403677482707277">Karta została przeniesiona na początek paska kart</translation>
@@ -8488,7 +8488,7 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
 <translation id="7466431077154602932">Widok kompaktowy</translation>
 <translation id="7466861475611330213">Styl znaków przestankowych</translation>
 <translation id="7467547999067230412">Ulepsz wyszukiwanie za pomocą kart, plików lub narzędzia AI</translation>
-<translation id="746861123368584540">Rozszerzenie zostało załadowane</translation>
+<translation id="746861123368584540">Rozszerzenie załadowane</translation>
 <translation id="7470131554696493512">Nie zezwalaj akcesoriom Thunderbolt i USB4 na dostęp do pamięci RAM i jej udostępnianie</translation>
 <translation id="7470274830728993952">Dołącz do grupy kart</translation>
 <translation id="7470284766345262333">To konto nie jest powiązane z Google, więc funkcje takie jak synchronizacja Chrome są niedostępne</translation>
@@ -9714,7 +9714,7 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
 <translation id="8387157483437834731">Hasło zostało zmienione</translation>
 <translation id="8387361103813440603">Nie zezwolono na sprawdzanie lokalizacji</translation>
 <translation id="8387617938027387193">Potwierdź, że to Ty</translation>
-<translation id="8389492867173948260">Zezwól temu rozszerzeniu na odczytywanie i zmienianie wszystkich Twoich danych w witrynach, które otwierasz:</translation>
+<translation id="8389492867173948260">Zezwól temu rozszerzeniu na odczytywanie i zmienianie wszystkich Twoich danych w witrynach, które otwierasz:</translation>
 <translation id="8390449457866780408">Serwer jest niedostępny.</translation>
 <translation id="8391172837960094276">Aby wyświetlać hasła i nimi zarządzać, <ph name="BEGIN_LINK" />potwierdź swoją tożsamość<ph name="END_LINK" />.</translation>
 <translation id="8391218455464584335">Płyta winylowa</translation>

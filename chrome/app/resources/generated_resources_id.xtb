@@ -1594,7 +1594,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="2204168219363024184">Untuk membuat kunci sandi ini dengan Pengelola Sandi Google, verifikasi diri Anda</translation>
 <translation id="2204387456724731099">Pilihan ini tidak dapat diterjemahkan</translation>
 <translation id="2204613850236199029">Info dihapus</translation>
-<translation id="2207116775853792104">Simpan ekstensi ini</translation>
+<translation id="2207116775853792104">Pertahankan ekstensi ini</translation>
 <translation id="2208283860517704341">Bagikan <ph name="CREDENTIAL_TYPE" /></translation>
 <translation id="2209841631181508629">Untuk melanjutkan, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> akan membagikan <ph name="FIELDS_STRING" /> Anda ke situs ini. Lihat <ph name="BEGIN_LINK" />persyaratan layanan<ph name="END_LINK" /> situs ini.</translation>
 <translation id="2211043920024403606">Informasi profil</translation>
@@ -2547,7 +2547,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="2915873080513663243">Pemindaian otomatis</translation>
 <translation id="2916067990491711240">Keluar dari sesi tamu terkelola</translation>
 <translation id="2916073183900451334">Menekan Tab pada halaman web akan menyorot link, juga bidang formulir</translation>
-<translation id="2916745397441987255">Telusuri ekstensi</translation>
+<translation id="2916745397441987255">Cari ekstensi</translation>
 <translation id="2918484639460781603">Buka setelan</translation>
 <translation id="2920257489056757859">Ikon yang menunjukkan bahwa profil ini dikelola oleh organisasi Anda</translation>
 <translation id="2920346489891435227">Buka Link di Tampilan Kanan</translation>
@@ -2843,7 +2843,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="3132277757485842847">Kami tidak dapat mempertahankan koneksi dengan ponsel Anda. Pastikan ponsel berada di dekat Anda, tidak terkunci, serta Bluetooth dan Wi-Fi aktif.</translation>
 <translation id="3132896062549112541">Aturan</translation>
 <translation id="3132996321662585180">Perbarui tiap hari</translation>
-<translation id="3134312457920437826">Tidak dapat menginstal ekstensi karena ekstensi menggunakan versi manifes yang tidak didukung.</translation>
+<translation id="3134312457920437826">Tidak dapat memasang ekstensi karena menggunakan versi manifes yang tidak didukung.</translation>
 <translation id="3134393957315651797">Pilih status eksperimen untuk eksperimen <ph name="EXPERIMENT_NAME" />. Deskripsi eksperimen: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">Izinkan aplikasi Gemini lain menjelajah dari jarak jauh dari perangkat apa pun</translation>
 <translation id="3139925690611372679">Avatar kuning default</translation>
@@ -3818,7 +3818,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="3829765597456725595">Berbagi file SMB</translation>
 <translation id="3830470485672984938">Gunakan kunci sandi lain</translation>
 <translation id="3834728400518755610">Perubahan pada setelan mikrofon mengharuskan Linux dimatikan. Matikan Linux untuk melanjutkan.</translation>
-<translation id="3838085852053358637">Gagal memuat ekstensi</translation>
+<translation id="3838085852053358637">Gagal memuatkan ekstensi</translation>
 <translation id="3838486795898716504"><ph name="PAGE_TITLE" /> Lainnya</translation>
 <translation id="383891835335927981">Tidak ada situs yang telah diperbesar atau diperkecil</translation>
 <translation id="3839108710633244251">Untuk mengakses histori dari perangkat lain, login dan sinkronkan histori serta tab Anda ke <ph name="EMAIL" />. Anda juga akan mendapatkan info tersimpan dan data lainnya di semua perangkat Anda. Anda dapat berhenti menyinkronkan kapan saja di setelan. Google dapat mempersonalisasi Penelusuran dan layanan lainnya berdasarkan histori Anda.</translation>
@@ -7062,7 +7062,7 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
 <translation id="6367985768157257101">Terima menggunakan Berbagi Langsung?</translation>
 <translation id="6368276408895187373">Aktif – <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">Pintasan untuk fitur dan ekstensi</translation>
-<translation id="6370021412472292592">Tidak dapat memuat manifes.</translation>
+<translation id="6370021412472292592">Tidak dapat memuatkan manifes.</translation>
 <translation id="6370551072524410110">penelusuran + shift + backspace</translation>
 <translation id="637135143619858508">Longgar</translation>
 <translation id="6372413553057593904">Tab tidak aktif di "<ph name="WINDOW_TITLE" />"</translation>
@@ -7430,7 +7430,7 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
 <translation id="6651495917527016072">Sinkronkan jaringan Wi-Fi dengan ponsel. <ph name="LINK_BEGIN" />Pelajari lebih lanjut<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">Berjalan secara otomatis setiap kali Anda mengunjungi situs ini</translation>
 <translation id="6654509035557065241">Jadikan jaringan pilihan</translation>
-<translation id="6655190889273724601">Mode developer</translation>
+<translation id="6655190889273724601">Mode Pengembang</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{Fokuskan ke Tab}other{Fokuskan ke Tab}}</translation>
 <translation id="6657180931610302174">Tambahkan nama pengguna?</translation>
 <translation id="6657240842932274095">Izinkan layanan sistem menggunakan lokasi Anda?</translation>
@@ -7881,7 +7881,7 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
 <translation id="6983890893900549383">escape</translation>
 <translation id="698428203349952091">Tambahkan situs ke daftar yang tidak diizinkan</translation>
 <translation id="6985235333261347343">Microsoft Key Recovery Agent</translation>
-<translation id="698524779381350301">Otomatis izinkan akses pada situs berikut</translation>
+<translation id="698524779381350301">Otomatis izinkan akses di situs berikut</translation>
 <translation id="6985607387932385770">Printer</translation>
 <translation id="6986887242592019603">Coba ciutkan kolom tab untuk mendapatkan lebih banyak ruang</translation>
 <translation id="6988403677482707277">Tab dipindahkan ke awal tabstrip</translation>

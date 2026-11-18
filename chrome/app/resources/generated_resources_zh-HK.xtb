@@ -1116,7 +1116,7 @@
 <translation id="1834503245783133039"><ph name="FILE_NAME" /> 下載失敗</translation>
 <translation id="1837292628323740716">在 <ph name="DEVICE_TYPE" /> 上使用「強化安全瀏覽」功能</translation>
 <translation id="1837441256780906162">Microsoft OneDrive 已拒絕要求，請稍後再試。</translation>
-<translation id="1838374766361614909">清除搜尋</translation>
+<translation id="1838374766361614909">清除搜尋字詞</translation>
 <translation id="1839021455997460752">您的電郵地址</translation>
 <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> 已停用</translation>
 <translation id="184183613002882946">否，只使用 1 個按鈕裝置</translation>
@@ -4044,7 +4044,7 @@
 <translation id="3995138139523574647">USB-C 裝置 (右側後方連接埠)</translation>
 <translation id="3995963973192100066">播動畫</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{為保護你的資料，系統已移除你最近沒有瀏覽的網站權限}other{為保護你的資料，系統已移除你最近沒有瀏覽的網站權限}}</translation>
-<translation id="399788104667917863">固定至工具列</translation>
+<translation id="399788104667917863">固定到工具欄</translation>
 <translation id="3998431043924115701">瀏覽時提出問題</translation>
 <translation id="3998780825367526465">顯示分頁預覽圖片</translation>
 <translation id="3998976413398910035">管理打印機</translation>
@@ -4683,7 +4683,7 @@
 <translation id="4519935350946509010">連線錯誤。</translation>
 <translation id="4520385623207007473">使用中的 Cookie</translation>
 <translation id="452039078290142656">來自 <ph name="VENDOR_NAME" /> 的未知裝置</translation>
-<translation id="4522570452068850558">詳情</translation>
+<translation id="4522570452068850558">詳細資訊</translation>
 <translation id="4522600456902129422">繼續允許此網站查看剪貼簿</translation>
 <translation id="4523876148417776526">尚未擷取的 XML 網站清單。</translation>
 <translation id="4526051299161934899">已隱藏的已儲存分頁群組</translation>
@@ -7604,7 +7604,7 @@
 <translation id="6785915470941880363">反向捲動<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
 <translation id="67862343314499040">紫羅蘭色</translation>
 <translation id="6786480815699355166">只能翻譯支援的「即時字幕」語言</translation>
-<translation id="6786747875388722282">擴充功能</translation>
+<translation id="6786747875388722282">擴展程式</translation>
 <translation id="6786804673213172567">層級 3：高</translation>
 <translation id="6787531944787756058">使用者名稱 <ph name="USER_EMAIL" /> 淨係會儲存去呢部裝置。睇下詳細資料</translation>
 <translation id="6787839852456839824">鍵盤快速鍵</translation>
@@ -7934,7 +7934,7 @@
 <translation id="7014741021609395734">縮放比例</translation>
 <translation id="7015135594296285641">允許使用擴充程式</translation>
 <translation id="7016995776279438971">紅 - 綠、紅色弱 (紅色弱視)</translation>
-<translation id="7017219178341817193">新增網頁</translation>
+<translation id="7017219178341817193">新增新網頁</translation>
 <translation id="7017354871202642555">無法在視窗建立之後再設定模式。</translation>
 <translation id="7019805045859631636">快</translation>
 <translation id="7020810150082302220">你的預設瀏覽器已變更</translation>
@@ -9408,7 +9408,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">您所輸入的 PIN 不符</translation>
 <translation id="8137559199583651773">管理擴充程式</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{檢查 1 個可能不安全的擴充程式}other{檢查 {NUM_EXTENSIONS} 個可能不安全的擴充程式}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{檢視 {NUM_EXTENSIONS} 個可能不安全的擴展程式}}</translation>
 <translation id="8138217203226449454">您要變更搜尋服務供應商嗎？</translation>
 <translation id="813858113027420189">在頂端畫面中開啟連結</translation>
 <translation id="8139440916039659819">游標加速</translation>

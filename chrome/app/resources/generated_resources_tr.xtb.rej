@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/generated_resources_tr.xtb	(rejected hunks)
-@@ -1448,11 +1451,11 @@ Uygulamalara vermiş olduğunuz izinler bu hesap için geçerli olabilir. Androi
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">Hazırlanıyor</translation>
- <translation id="1969654639948595766">WebRTC metin günlükleri (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">Eklediğiniz siteler her zaman etkin kalır ve bu sitelerin kullandığı bellekte yer açılmaz. <ph name="BEGIN_LINK" />Belirli siteleri etkin tutma hakkında daha fazla bilgi<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">İçerik, mevcut web sayfası ziyaretinize göre proaktif olarak yüklendiğinden internette daha hızlı gezinebilirsiniz</translation>
--<translation id="197288927597451399">Sakla</translation>
-+<translation id="197288927597451399">Tut</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">CRL Dağıtım Noktaları</translation>
- <translation id="1974060860693918893">Gelişmiş</translation>
- <translation id="1974159333077206889">Tüm hoparlörlerden aynı ses</translation>
- <translation id="1975841812214822307">Kaldır...</translation>
 @@ -1810,10 +1814,11 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y
  <translation id="2219081237089444028">Oturum açmayı kolaylaştırmak için <ph name="DEVICE_TYPE" /> şifresi ayarlayın</translation>
  <translation id="2220529011494928058">Sorun bildir</translation>
@@ -122,19 +109,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Sekme Düzenleyici'yi kullandığınızda açık sekmelerinizin başlıkları ve URL'leri, önerilen sekme grupları oluşturmak için Google'a gönderilir.</translation>
  <translation id="8009225694047762179">Şifreleri Yönet</translation>
  <translation id="8010312870936510509">Veriler, <ph name="TIME" /> itibarıyla senkronizasyon parolanızla şifrelendi. Buna Google Pay'deki ödeme yöntemleri ve adresler dahil değildir.</translation>
-@@ -10389,11 +10408,11 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
- <translation id="8133297578569873332">Kabul Edilebilir Düzeyde-FM</translation>
- <translation id="8133676275609324831">Klasörde &amp;göster</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">Girdiğiniz PIN'ler eşleşmiyor</translation>
- <translation id="8137559199583651773">Uzantıları yönet</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Güvenli olmayabilecek 1 uzantıyı inceleyin}other{Güvenli olmayabilecek {NUM_EXTENSIONS} uzantıyı inceleyin}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Güvenli olmayabilecek {NUM_EXTENSIONS} uzantıyı gözden geçirin}other{Güvenli olmayabilecek {NUM_EXTENSIONS} uzantıyı gözden geçirin}}</translation>
- <translation id="8138217203226449454">Arama sağlayıcınızı değiştirmek mi istediniz?</translation>
- <translation id="8138997515734480534"><ph name="VM_NAME" /> durumu</translation>
- <translation id="8139440916039659819">İmleç hızlandırması</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BEGIN_LINK" />Tarayıcınız<ph name="END_LINK" /> <ph name="BROWSER_DOMAIN" /> ve <ph name="BEGIN_LINK" />profiliniz<ph name="END_LINK" /> <ph name="PROFILE_DOMAIN" /> tarafından yönetiliyor</translation>
 @@ -11258,10 +11279,11 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
  <translation id="8719665168401479425">İşlem yapmak için yüz hareketlerini kullan</translation>
  <translation id="8720200012906404956">Bir mobil ağ aranıyor. <ph name="BEGIN_LINK" />Daha fazla bilgi<ph name="END_LINK" /></translation>

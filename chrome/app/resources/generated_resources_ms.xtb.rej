@@ -1,30 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/generated_resources_ms.xtb	(rejected hunks)
-@@ -287,11 +289,11 @@ Semak kata laluan anda pada bila-bila masa dalam <ph name="GOOGLE_PASSWORD_MANAG
- <translation id="117916940443676133">Kunci keselamatan anda tidak dilindungi dengan PIN. Untuk mengurus data log masuk, buat PIN terlebih dahulu.</translation>
- <translation id="1179400851034021914">IBAN tidak sah</translation>
- <translation id="1179902906564467236">Ikut arahan pada telefon anda atau gunakan apl kamera</translation>
- <translation id="1180117276105724040">Memulihkan tetingkap daripada sesi anda sebelum ini...</translation>
- <translation id="118057123461613219">Penjimatan sangat besar</translation>
--<translation id="1181037720776840403">Alih keluar</translation>
-+<translation id="1181037720776840403">Keluarkan</translation>
- <translation id="1182876754474670069">home</translation>
- <translation id="1183237619868651138">Tidak boleh memasang <ph name="EXTERNAL_CRX_FILE" /> dalam cache tempatan.</translation>
- <translation id="1184037892196730210">Tidak dapat menghantar skrin</translation>
- <translation id="1185924365081634987">Anda boleh cuba <ph name="GUEST_SIGNIN_LINK_START" />semak imbas sebagai tetamu<ph name="GUEST_SIGNIN_LINK_END" /> untuk membetulkan ralat rangkaian ini juga.</translation>
- <translation id="1187214683155615962">Makluman Masalah Prestasi</translation>
-@@ -1458,11 +1461,11 @@ Kebenaran yang telah anda berikan kepada apl mungkin dikenakan pada akaun ini. A
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">Menyediakan</translation>
- <translation id="1969654639948595766">Log teks WebRTC (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">Laman yang anda tambahkan akan sentiasa aktif dan memori tidak akan dikosongkan daripada laman tersebut. <ph name="BEGIN_LINK" />Ketahui lebih lanjut tentang memastikan laman tertentu aktif<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">Anda akan menyemak imbas dengan lebih pantas kerana kandungan dimuatkan secara proaktif berdasarkan lawatan halaman web semasa anda</translation>
--<translation id="197288927597451399">Simpan</translation>
-+<translation id="197288927597451399">Kekalkan</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">Titik Pengedaran CRL</translation>
- <translation id="1974060860693918893">Lanjutan</translation>
- <translation id="1974159333077206889">Audio yang sama pada semua pembesar suara</translation>
- <translation id="1975841812214822307">Alih keluar...</translation>
 @@ -1821,10 +1825,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="2219081237089444028">Tetapkan kata laluan <ph name="DEVICE_TYPE" /> untuk lebih memudahkan log masuk</translation>
  <translation id="2220529011494928058">Laporkan isu</translation>
@@ -57,19 +31,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Proses ini mungkin mengambil masa beberapa minit. Menyediakan bekas Linux.</translation>
  <translation id="3562655211539199254">Lihat tab Chrome baru-baru ini daripada telefon anda</translation>
  <translation id="356268274299520831">Tukar Pada Laman</translation>
-@@ -4354,11 +4362,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="3924788966103416622">Aplikasi luar mahukan kawalan penuh bagi sesi Chrome ini untuk penyahpepijatan. Hal ini termasuk akses kepada data anda yang disimpan, kuki dan data laman serta keupayaan untuk menavigasi kepada mana-mana URL.</translation>
- <translation id="3925573269917483990">Kamera:</translation>
- <translation id="3925926055063465902">Pengguna lain pada peranti ini boleh menggunakan rangkaian ini juga</translation>
- <translation id="3926002189479431949">Telefon Smart Lock telah berubah</translation>
- <translation id="3926410220776569451">Akses kamera telah disekat</translation>
--<translation id="3927932062596804919">Nafikan</translation>
-+<translation id="3927932062596804919">Tolak</translation>
- <translation id="3928570707778085600">Simpan perubahan kepada <ph name="FILE_OR_FOLDER_NAME" />?</translation>
- <translation id="3928659086758780856">Dakwat hampir habis</translation>
- <translation id="3929426037718431833">Sambungan ini boleh melihat dan menukar maklumat di tapak ini.</translation>
- <translation id="3930155420525972941">Alihkan Kumpulan ke Tetingkap Baharu</translation>
- <translation id="3930602610362250897">Untuk memainkan kandungan yang dilindungi oleh hak cipta, laman mungkin perlu menggunakan perkhidmatan perlindungan kandungan</translation>
 @@ -4428,10 +4436,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="3974514184580396500">Gunakan “Seterusnya” untuk menggerakkan fokus anda ke hadapan pada skrin</translation>
  <translation id="3975017815357433345">Lebuh Raya</translation>
@@ -82,32 +43,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Kekunci lekit tidak tersedia apabila ChromeVox dihidupkan</translation>
  <translation id="3978732922947854545">Chrome menjadikan PDF lebih baik</translation>
  <translation id="3979093622823535817">Sertai mesyuarat <ph name="MEETING_TITLE" /></translation>
-@@ -4470,11 +4479,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="3994530503403062649">Cari butang pada tablet anda</translation>
- <translation id="3994708120330953242">Sesetengah kata laluan anda ditemukan dalam pelanggaran data. Untuk melindungi akaun anda, anda harus menukar kata laluan ini sekarang.</translation>
- <translation id="3994878504415702912">&amp;Zum</translation>
- <translation id="3995138139523574647">Peranti USB-C (port belakang sebelah kanan)</translation>
- <translation id="3995963973192100066">Mainkan animasi</translation>
--<translation id="399788104667917863">Semat pada bar alat</translation>
-+<translation id="399788104667917863">Pinkan kepada bar alat</translation>
- <translation id="3998780825367526465">Tunjukkan tab imej pratonton</translation>
- <translation id="3998976413398910035">Urus pencetak</translation>
- <translation id="4000360130639414007">Anda tidak akan dapat menggunakan apl Android atau Google Play Store</translation>
- <translation id="4001540981461989979">Serlahkan kursor tetikus semasa bergerak</translation>
- <translation id="4002347779798688515">Profil yang dimuat turun mungkin tidak boleh digunakan jika penyedia rangkaian mudah alih dikunci. Hubungi penyedia anda untuk mendapatkan sokongan.</translation>
-@@ -4764,11 +4775,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="4220157655212610908">Gunakan kunci keselamatan luaran</translation>
- <translation id="4220648711404560261">Ralat berlaku semasa pengaktifan.</translation>
- <translation id="4222917615373664617">Penjejakan harga didayakan. Harga ialah <ph name="CURRENT_PRICE" />.</translation>
- <translation id="4223404254440398437">Mikrofon tidak dibenarkan</translation>
- <translation id="4224541845943007092">Baca dan simpan input papan kekunci daripada bar alamat</translation>
--<translation id="4225397296022057997">Di semua tapak</translation>
-+<translation id="4225397296022057997">Pada semua tapak</translation>
- <translation id="4228071595943929139">Gunakan alamat e-mel organisasi anda</translation>
- <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{Sambungan ini tidak dibenarkan}other{Sesetengah sambungan tidak dibenarkan}}</translation>
- <translation id="4231053948789591973">Penghantaran dijeda pada masa ini. Anda boleh menyambung semula atau menghentikan penghantaran skrin anda pada bila-bila masa.</translation>
- <translation id="4231095370974836764">Pasang apl dan permainan daripada Google Play pada <ph name="DEVICE_TYPE" /> anda. <ph name="LINK_BEGIN" />Ketahui lebih lanjut<ph name="LINK_END" /></translation>
- <translation id="4231141543165771749">Tutup kawalan permainan</translation>
 @@ -5254,10 +5265,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="4562155266774382038">Ketepikan cadangan</translation>
  <translation id="4562364000855074606">Sekat apl yang dipasang pada <ph name="DEVICE_TYPE" /> ini. Untuk menyekat muat turun apl atau kandungan, akses Tetapan Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Ketahui lebih lanjut<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -171,32 +106,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Susun paparan terpisah</translation>
  <translation id="6170470584681422115">Sandwic</translation>
  <translation id="6170498031581934115">Tidak dapat mendayakan penyahpepijatan ADB. Buka Tetapan dan cuba lagi.</translation>
-@@ -8421,11 +8437,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
- <translation id="6785594991951195537">Gunakan <ph name="PASSWORD_DOMAIN" /> anda</translation>
- <translation id="6785739405821760313">Melihat meja yang disimpan. Tekan tab untuk menavigasi.</translation>
- <translation id="6785915470941880363">Penatalan songsang <ph name="LINK_BEGIN" />Ketahui lebih lanjut<ph name="LINK_END" /></translation>
- <translation id="67862343314499040">Ungu Lembayung</translation>
- <translation id="6786480815699355166">Hanya bahasa Sari Kata Langsung yang disokong boleh diterjemahkan</translation>
--<translation id="6786747875388722282">Pelanjutan</translation>
-+<translation id="6786747875388722282">Sambungan</translation>
- <translation id="6787531944787756058">nama pengguna <ph name="USER_EMAIL" /> disimpan pada peranti ini sahaja. Lihat butiran</translation>
- <translation id="6787839852456839824">Pintasan papan kekunci</translation>
- <translation id="6788210894632713004">Sambungan dinyahpek</translation>
- <translation id="6789592661892473991">Pisah Mendatar</translation>
- <translation id="6789665473250283877">Alih keluar <ph name="TOOL_NAME" /></translation>
-@@ -8776,11 +8792,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
- <translation id="7014174261166285193">Gagal pemasangan.</translation>
- <translation id="7014480873681694324">Alih Keluar Serlahan</translation>
- <translation id="7014741021609395734">Tahap zum</translation>
- <translation id="7015135594296285641">Benarkan sambungan</translation>
- <translation id="7016995776279438971">Merah-hijau, merah lemah (Protanomali)</translation>
--<translation id="7017219178341817193">Tambah halaman baharu</translation>
-+<translation id="7017219178341817193">Tambah halaman baru</translation>
- <translation id="7017354871202642555">Tidak dapat menetapkan mod selepas tetingkap ditetapkan.</translation>
- <translation id="7019546817926942979">Peranti anda perlu dipalamkan. Bateri anda akan habis dengan ketara jika anda meningkatkan Linux. Sambungkan peranti anda ke pengecas dan cuba lagi.</translation>
- <translation id="7019805045859631636">Cepat</translation>
- <translation id="7021524108486027008">Jalankan alatan, editor dan IDE dalam persekitaran yang diuruskan oleh perusahaan anda pada <ph name="DEVICE_TYPE" /> anda.</translation>
- <translation id="7022222879220069865">Semua pad sentuh telah diputuskan sambungan</translation>
 @@ -9104,10 +9120,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
  <translation id="7260206782629605806">Jika anda mengurangkan ambang, anda boleh menggunakan pergerakan halus. Jika anda meningkatkan ambang, anda mungkin perlu melakukan pergerakan yang lebih ketara.</translation>
  <translation id="7260802376010589729">Gunakan “c” untuk melepaskan butang tetikus</translation>
@@ -233,19 +142,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Apabila anda menggunakan tab atur, tajuk dan URL tab terbuka anda akan dihantar kepada Google untuk menjana kumpulan tab yang dicadangkan</translation>
  <translation id="8009225694047762179">Urus Kata Laluan</translation>
  <translation id="8010312870936510509">Data disulitkan dengan ungkapan laluan penyegerakan anda pada <ph name="TIME" />. Penyulitan ini tidak termasuk kaedah pembayaran dan alamat daripada Google Pay.</translation>
-@@ -10407,11 +10427,11 @@ Simpan fail kunci anda di tempat selamat. Anda akan memerlukannya untuk mencipta
- <translation id="8133297578569873332">Sederhana - FM</translation>
- <translation id="8133676275609324831">&amp;Paparkan dalam folder</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">PIN yang anda masukkan tidak sepadan</translation>
- <translation id="8137559199583651773">Uruskan sambungan...</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Semak 1 sambungan yang mungkin tidak selamat}other{Semak {NUM_EXTENSIONS} sambungan yang mungkin tidak selamat}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{Semak {NUM_EXTENSIONS} sambungan yang mungkin tidak selamat}}</translation>
- <translation id="8138217203226449454">Adakah anda bermaksud untuk menukar penyedia carian anda?</translation>
- <translation id="8138997515734480534">Status <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">Pecutan kursor</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BEGIN_LINK" />Penyemak imbas anda diuruskan<ph name="END_LINK" /> oleh <ph name="BROWSER_DOMAIN" /> dan <ph name="BEGIN_LINK" />profil anda diuruskan<ph name="END_LINK" /> oleh <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11277,10 +11299,11 @@ perubahan ini berlaku, anda mungkin tidak mahukannya.</translation>
  <translation id="8719665168401479425">Gunakan gerak isyarat wajah untuk melakukan tindakan</translation>
  <translation id="8720200012906404956">Mencari rangkaian mudah alih. <ph name="BEGIN_LINK" />Ketahui lebih lanjut<ph name="END_LINK" /></translation>

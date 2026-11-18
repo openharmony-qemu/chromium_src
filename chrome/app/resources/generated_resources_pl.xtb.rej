@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/generated_resources_pl.xtb	(rejected hunks)
-@@ -1258,11 +1261,11 @@ Na tym koncie mogą obowiązywać uprawnienia przyznane wcześniej aplikacjom. U
- <translation id="1833059747301212935">Łatwo wyświetlaj ostatnie dokumenty i nadchodzące wydarzenia w kalendarzu</translation>
- <translation id="183445248400150852">Witryny używają tej funkcji do zastępowania sygnałów z klawiatury, na przykład w grach lub aplikacjach pulpitu zdalnego</translation>
- <translation id="1834503245783133039">Nie udało się pobrać: <ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">Uaktualnianie Linuksa</translation>
- <translation id="1837441256780906162">Usługa Microsoft OneDrive odrzuciła prośbę. Spróbuj później.</translation>
--<translation id="1838374766361614909">Wyczyść wyszukiwanie</translation>
-+<translation id="1838374766361614909">Usuń wyszukiwanie</translation>
- <translation id="1839021455997460752">Twój adres e-mail</translation>
- <translation id="1839540115464516994">Pokaż w tej lokalizacji: <ph name="LOCATION" /></translation>
- <translation id="1841616161104323629">Brak rekordu urządzenia.</translation>
- <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> – wyłączono</translation>
- <translation id="184183613002882946">Nie, pozostaw 1 przełącznik</translation>
 @@ -1812,10 +1816,11 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
  <translation id="2219081237089444028">Aby ułatwić sobie logowanie, ustaw hasło urządzenia <ph name="DEVICE_TYPE" /></translation>
  <translation id="2220529011494928058">Zgłoś problem</translation>
@@ -54,19 +41,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Może to potrwać kilka minut. Konfiguruję kontener Linuxa.</translation>
  <translation id="3562655211539199254">Wyświetlaj ostatnio przeglądane karty Chrome z telefonu</translation>
  <translation id="356268274299520831">Zmień w witrynie</translation>
-@@ -4321,11 +4329,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="3924788966103416622">Aplikacja zewnętrzna chce mieć pełną kontrolę nad tą sesją Chrome, aby ją debugować. Obejmuje to dostęp do zapisanych danych, plików cookie i danych witryn oraz możliwość przejścia do dowolnego adresu URL.</translation>
- <translation id="3925573269917483990">Kamera:</translation>
- <translation id="3925926055063465902">Tej sieci mogą też używać inni użytkownicy tego urządzenia</translation>
- <translation id="3926002189479431949">Telefon z funkcją Smart Lock został zmieniony</translation>
- <translation id="3926410220776569451">Dostęp do aparatu jest zablokowany</translation>
--<translation id="3927932062596804919">Odmawiaj</translation>
-+<translation id="3927932062596804919">Odmów</translation>
- <translation id="3928570707778085600">Zapisać zmiany w: <ph name="FILE_OR_FOLDER_NAME" />?</translation>
- <translation id="3928659086758780856">Niski poziom tuszu</translation>
- <translation id="3929426037718431833">Te rozszerzenia mogą odczytywać i zmieniać informacje na tej stronie.</translation>
- <translation id="3930155420525972941">Przenieś grupę do nowego okna</translation>
- <translation id="3930602610362250897">W przypadku odtwarzania treści chronionych prawami autorskimi może być wymagane, aby strony korzystały z usługi ochrony treści</translation>
 @@ -4395,10 +4403,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="3974514184580396500">Kliknij „Dalej”, aby przejść do następnego elementu na ekranie</translation>
  <translation id="3975017815357433345">Autostrada</translation>
@@ -79,19 +53,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Gdy włączony jest ChromeVox, klawisze trwałe są niedostępne.</translation>
  <translation id="3978732922947854545">Chrome ułatwia korzystanie z plików PDF</translation>
  <translation id="3979093622823535817">Dołącz do spotkania <ph name="MEETING_TITLE" /></translation>
-@@ -4656,11 +4666,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="4158364720893025815">Sukces</translation>
- <translation id="4159784952369912983">Purpurowy</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{Udostępnienie wybranej karty spowoduje przekroczenie limitu udostępniania}few{Udostępnienie # kart spowoduje przekroczenie limitu udostępniania}many{Udostępnienie # kart spowoduje przekroczenie limitu udostępniania}other{Udostępnienie # karty spowoduje przekroczenie limitu udostępniania}}</translation>
- <translation id="4163560723127662357">Nieznana klawiatura</translation>
- <translation id="4165942112764990069"><ph name="USER_EMAIL" /> nie jest prawidłowym adresem w organizacji. Skontaktuj się z administratorem. Jeśli jesteś administratorem, możesz skonfigurować usługę dla swojej organizacji na stronie: g.co/ChromeEnterpriseAccount</translation>
--<translation id="4165986682804962316">Ustawienia witryn</translation>
-+<translation id="4165986682804962316">Ustawienia witryny</translation>
- <translation id="4167212649627589331">Aplikacja <ph name="APP_NAME" /> próbuje uzyskać dostęp do: <ph name="DEVICE_NAME" />. Aby na to zezwolić, wyłącz przełącznik prywatności urządzenia <ph name="DEVICE_NAME" />.</translation>
- <translation id="4167393659000039775">Google nie ponosi odpowiedzialności za utratę danych. System operacyjny <ph name="DEVICE_OS" /> może nie działać na urządzeniach bez certyfikatu. Więcej informacji znajdziesz na g.co/flex/InstallGuide</translation>
- <translation id="4167924027691268367">Więcej działań dotyczących skrótu <ph name="SHORTCUT_TITLE" /></translation>
- <translation id="4168015872538332605">Niektóre ustawienia należące do <ph name="PRIMARY_EMAIL" /> zostały Ci udostępnione. Mają one wpływ na Twoje konto, tylko jeśli korzystasz z wielokrotnego logowania.</translation>
- <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> – numer zakończony na: <ph name="LAST_FOUR_DIGITS" /></translation>
 @@ -5221,10 +5232,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="4562155266774382038">Odrzuć sugestię</translation>
  <translation id="4562364000855074606">Blokuj aplikacje zainstalowane na tym urządzeniu <ph name="DEVICE_TYPE" />. Aby ograniczyć pobieranie aplikacji lub treści, otwórz Ustawienia Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Więcej informacji<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -168,19 +129,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Uporządkuj widok podzielony</translation>
  <translation id="6170470584681422115">Kanapka</translation>
  <translation id="6170498031581934115">Nie udało sie włączyć debugowania ADB. Otwórz Ustawienia i spróbuj ponownie.</translation>
-@@ -8910,11 +8926,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
- <translation id="714301620504747562">Przeglądanie i wyszukiwanie jest szybsze niż standardowe wstępne wczytywanie</translation>
- <translation id="7143207342074048698">Łączenie</translation>
- <translation id="7143409552554575716">Flagi ChromeOS</translation>
- <translation id="7144363643182336710">Powiadomienia nie będą pojawiać się na ekranie. Nadal możesz je zobaczyć, klikając ikonę Nie przeszkadzać w prawym dolnym rogu ekranu.</translation>
- <translation id="7144856456372460176">&amp;Zainstaluj: <ph name="APP" />…</translation>
--<translation id="7144878232160441200">Spróbuj jeszcze raz</translation>
-+<translation id="7144878232160441200">Spróbuj ponownie</translation>
- <translation id="7145413760160421938">Nie można wznowić poprzedniej sesji</translation>
- <translation id="7146882055510146554">Microsoft 365 umożliwia otwieranie i edytowanie plików Worda, Excela i PowerPointa w usłudze OneDrive. Znajdziesz je w aplikacji Pliki w bocznym panelu nawigacyjnym o nazwie „Microsoft OneDrive”. Musisz zalogować się na swoje konto Microsoft. <ph name="LINK_BEGIN" />Więcej informacji<ph name="LINK_END" /></translation>
- <translation id="7148426638542880639">Strony mogą nie działać zgodnie z oczekiwaniami. Wybierz tę opcję, jeśli nie chcesz, aby na urządzeniu były zapisywane informacje o odwiedzanych stronach.</translation>
- <translation id="7148954254185728510">Większość witryn nie może używać plików cookie innych firm do śledzenia Twoich czynności związanych z przeglądaniem internetu. Witryny nie mogą używać plików cookie innych firm w trybie incognito.</translation>
- <translation id="7149839598364933473">Przekonwertuj to urządzenie na urządzenie z systemem operacyjnym <ph name="DEVICE_OS" />.</translation>
 @@ -9070,10 +9086,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
  <translation id="7260206782629605806">Po zmniejszeniu progu będzie można używać bardziej subtelnych ruchów. Po jego zwiększeniu konieczne może być wykonywanie bardziej wyrazistych ruchów.</translation>
  <translation id="7260802376010589729">Aby zwolnić przycisk myszy, użyj klawisza „C”</translation>
@@ -205,19 +153,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Gdy korzystasz z organizatora kart, tytuły i adresy URL otwartych kart są wysyłane do Google, aby można było wygenerować sugerowane grupy kart</translation>
  <translation id="8009225694047762179">Zarządzaj hasłami</translation>
  <translation id="8010312870936510509">Dane zostały zaszyfrowane za pomocą Twojego hasła wielowyrazowego do synchronizacji <ph name="TIME" />. Nie obejmuje to form płatności ani adresów w Google Pay.</translation>
-@@ -10372,11 +10391,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
- <translation id="8133297578569873332">Dostateczna – radiowa</translation>
- <translation id="8133676275609324831">&amp;Pokaż w folderze</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> KB</translation>
- <translation id="8136269678443988272">Wpisane kody PIN nie są jednakowe</translation>
- <translation id="8137559199583651773">Zarządzaj rozszerzeniami</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Sprawdź 1 rozszerzenie, które może być niebezpieczne}few{Sprawdź {NUM_EXTENSIONS} rozszerzenia, które mogą być niebezpieczne}many{Sprawdź {NUM_EXTENSIONS} rozszerzeń, które mogą być niebezpieczne}other{Sprawdź {NUM_EXTENSIONS} rozszerzenia, które mogą być niebezpieczne}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Sprawdź {NUM_EXTENSIONS} rozszerzenie, które może być niebezpieczne}few{Sprawdź {NUM_EXTENSIONS} rozszerzenia, które mogą być niebezpieczne}many{Sprawdź {NUM_EXTENSIONS} rozszerzeń, które mogą być niebezpieczne}other{Sprawdź {NUM_EXTENSIONS} rozszerzenia, które może być niebezpieczne}}</translation>
- <translation id="8138217203226449454">Czy chodziło o zmianę dostawcy wyszukiwania?</translation>
- <translation id="8138997515734480534">Stan maszyny wirtualnej <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">Przyspieszenie kursora</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923">Twoją <ph name="BEGIN_LINK" />przeglądarką zarządza<ph name="END_LINK" /> <ph name="BROWSER_DOMAIN" />, a Twoim <ph name="BEGIN_LINK" />profilem<ph name="END_LINK" /> <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11239,10 +11260,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
  <translation id="8719665168401479425">Wykonuj czynności za pomocą gestów z wykorzystaniem twarzy</translation>
  <translation id="8720200012906404956">Szukam sieci komórkowej. <ph name="BEGIN_LINK" />Więcej informacji<ph name="END_LINK" /></translation>

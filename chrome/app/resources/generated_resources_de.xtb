@@ -297,7 +297,7 @@ Du kannst deine Passwörter jederzeit im <ph name="GOOGLE_PASSWORD_MANAGER" /> p
 <translation id="11978075283960463">In App gespeicherte Daten: <ph name="APP_SIZE" /></translation>
 <translation id="1198066799963193307">Sprachausgabetools für Menschen mit eingeschränktem Sehvermögen</translation>
 <translation id="1198796216247697947">Stufe 0: UNBEKANNT</translation>
-<translation id="119944043368869598">Alle entfernen</translation>
+<translation id="119944043368869598">Alle löschen</translation>
 <translation id="1199814941632954229">Es werden Zertifikate für diese Zertifikatprofile bereitgestellt</translation>
 <translation id="120069043972472860">Ansehen nicht möglich</translation>
 <translation id="1201402288615127009">Weiter</translation>
@@ -3929,7 +3929,7 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
 <translation id="3925926055063465902">Andere Nutzer auf diesem Gerät können dieses Netzwerk ebenfalls verwenden</translation>
 <translation id="3925934852713265455">Fragen zu deinen Tabs stellen</translation>
 <translation id="3926410220776569451">Kamerazugriff blockiert</translation>
-<translation id="3927932062596804919">Ablehnen</translation>
+<translation id="3927932062596804919">Verweigern</translation>
 <translation id="3928570707778085600">Änderungen an "<ph name="FILE_OR_FOLDER_NAME" />" speichern?</translation>
 <translation id="3928659086758780856">Tinte fast leer</translation>
 <translation id="3929426037718431833">Diese Erweiterungen können Daten dieser Website abrufen und verändern.</translation>
@@ -4026,7 +4026,7 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
 <translation id="3995138139523574647">USB-C-Gerät (Port hinten rechts)</translation>
 <translation id="3995963973192100066">Animation abspielen</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{Zum Schutz deiner Daten wurden einer Website, die du in letzter Zeit nicht besucht hast, Berechtigungen entzogen}other{Zum Schutz deiner Daten wurden Websites, die du in letzter Zeit nicht besucht hast, Berechtigungen entzogen}}</translation>
-<translation id="399788104667917863">An Symbolleiste anpinnen</translation>
+<translation id="399788104667917863">An Symbolleiste fixieren</translation>
 <translation id="3998431043924115701">Beim Surfen Fragen stellen</translation>
 <translation id="3998780825367526465">Vorschaubilder auf Tabs anzeigen</translation>
 <translation id="3998976413398910035">Drucker verwalten</translation>
@@ -9389,7 +9389,7 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei, 
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> KB</translation>
 <translation id="8136269678443988272">Die eingegebenen PINs stimmen nicht überein</translation>
 <translation id="8137559199583651773">Erweiterungen verwalten</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Überprüfe 1 Erweiterung, die möglicherweise unsicher ist}other{Überprüfe {NUM_EXTENSIONS} Erweiterungen, die möglicherweise unsicher sind}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} Erweiterung überprüfen, die möglicherweise unsicher ist}other{{NUM_EXTENSIONS} Erweiterungen überprüfen, die möglicherweise unsicher sind}}</translation>
 <translation id="8138217203226449454">Möchtest du deinen Suchanbieter wechseln?</translation>
 <translation id="813858113027420189">Link in Ansicht oben öffnen</translation>
 <translation id="8139440916039659819">Cursorbeschleunigung</translation>

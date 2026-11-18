@@ -67,19 +67,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Masquer le mot de passe</translation>
  <translation id="4565917129334815774">Stocker les journaux système</translation>
  <translation id="4566170377336116390">Si vous voulez changer de mise à niveau après l'enregistrement, vous devrez rétablir la configuration d'usine (Powerwash) de votre appareil.</translation>
-@@ -5899,11 +5911,11 @@ Appuyez sur Ctrl+Alt+Baisser la luminosité pour faire un zoom arrière.</transl
- <translation id="5024992827689317672">Données supprimées</translation>
- <translation id="5026492829171796515">Se connecter pour ajouter un compte Google</translation>
- <translation id="5026806129670917316">Activer le Wi-Fi</translation>
- <translation id="5026874946691314267">Ne plus afficher ce message</translation>
- <translation id="5027550639139316293">Certificat de courrier électronique</translation>
--<translation id="5027562294707732951">Ajouter l'extension</translation>
-+<translation id="5027562294707732951">Ajouter une extension</translation>
- <translation id="5029287942302939687">Votre mot de passe est défini</translation>
- <translation id="5029873138381728058">Échec de la vérification des VM</translation>
- <translation id="503155457707535043">Téléchargement des applications</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Adresses}=1{Adresses ({SELECTED_ITEMS})}one{Adresses ({SELECTED_ITEMS})}other{Adresses ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">Impossible de créer le QR code</translation>
 @@ -6213,11 +6226,11 @@ Appuyez sur Ctrl+Alt+Baisser la luminosité pour faire un zoom arrière.</transl
  <translation id="5240931875940563122">Se connecter depuis un Android</translation>
  <translation id="5241689948221696942">Pour certains produits, des tableaux de comparaison résument les avis provenant du Web</translation>

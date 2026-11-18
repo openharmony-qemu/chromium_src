@@ -83,7 +83,7 @@
 <translation id="4988792151665380515">Не удалось экспортировать закрытый ключ.</translation>
 <translation id="501057610015570208">Приложения, у которых в манифесте есть атрибут kiosk_only, можно устанавливать только в режиме киоска Chrome OS Flex.</translation>
 <translation id="5026754133087629784">WebView: <ph name="WEBVIEW_TAG_NAME" /></translation>
-<translation id="5027562294707732951">Установить расширение</translation>
+<translation id="5027562294707732951">Добавить расширение</translation>
 <translation id="5039804452771397117">Разрешить</translation>
 <translation id="5098647635849512368">Не удается найти абсолютный путь к заданному каталогу.</translation>
 <translation id="5160071981665899014">Не удалось загрузить JavaScript (<ph name="RELATIVE_PATH" />) для скрипта.</translation>

@@ -73,19 +73,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">စကားဝှက်ကို ဖျောက်ရန်</translation>
  <translation id="4565917129334815774">စနစ် မှတ်တမ်းများ သိမ်းရန်</translation>
  <translation id="4566170377336116390">စာရင်းသွင်းပြီးနောက် သင်ပြောင်းလိုပါက သင့်စက်ကို စက်ရုံထုတ်အတိုင်း ပြင်ဆင်သတ်မှတ် (Powerwash) ရမည်ဖြစ်သည်။</translation>
-@@ -5912,11 +5924,11 @@
- <translation id="5024992827689317672">ဒေတာ ဖျက်ပြီးပြီ</translation>
- <translation id="5026492829171796515">Google အကောင့်ထည့်သွင်းရန် လက်မှတ်ထိုးဝင်ပါ</translation>
- <translation id="5026806129670917316">Wi-Fi ဖွင့်ရန်</translation>
- <translation id="5026874946691314267">ဤအရာအား နောက်မပြပါနှင့်</translation>
- <translation id="5027550639139316293">အီးမေးလ် လက်မှတ်</translation>
--<translation id="5027562294707732951">ပရိုဂရမ်အဆက် ပေါင်းထည့်ရန်</translation>
-+<translation id="5027562294707732951">Extension ထည့်ရန်</translation>
- <translation id="5029287942302939687">သင့်စကားဝှက်ကို စနစ်ထည့်သွင်းပြီးပြီ</translation>
- <translation id="5029873138381728058">VM များ စစ်ဆေး၍ မရပါ</translation>
- <translation id="503155457707535043">အက်ပ်များကို ဒေါင်းလုဒ်လုပ်နေသည်</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{လိပ်စာများ}=1{လိပ်စာများ ({SELECTED_ITEMS})}other{လိပ်စာများ ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">QR ကုဒ် ပြုလုပ်၍မရပါ</translation>
 @@ -6226,11 +6239,11 @@
  <translation id="5240931875940563122">Android ဖုန်းဖြင့် လက်မှတ်ထိုးဝင်ရန်</translation>
  <translation id="5241689948221696942">ကုန်ပစ္စည်းအချို့အတွက် နှိုင်းယှဉ်မှုပြဇယားများသည် ဝဘ်ပေါ်မှ သုံးသပ်ချက်များကို အကျဉ်းချုပ်ပေးသည်</translation>

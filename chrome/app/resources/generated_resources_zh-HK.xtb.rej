@@ -114,32 +114,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="4565377596337484307">隱藏密碼</translation>
  <translation id="4565917129334815774">儲存系統記錄</translation>
  <translation id="4566170377336116390">如果要在完成註冊後切換裝置，您需要將裝置回復原廠設定 (Powerwash)。</translation>
-@@ -5907,11 +5928,11 @@
- <translation id="5024992827689317672">資料已刪除</translation>
- <translation id="5026492829171796515">登入即可新增 Google 帳戶</translation>
- <translation id="5026806129670917316">開啟 Wi-Fi</translation>
- <translation id="5026874946691314267">不要再顯示這則通知</translation>
- <translation id="5027550639139316293">電郵憑證</translation>
--<translation id="5027562294707732951">新增擴充程式</translation>
-+<translation id="5027562294707732951">新增擴展程式</translation>
- <translation id="5029287942302939687">已設定密碼</translation>
- <translation id="5029873138381728058">無法檢查虛擬機器</translation>
- <translation id="503155457707535043">正在下載應用程式</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{地址}=1{地址 ({SELECTED_ITEMS})}other{地址 ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">無法建立 QR 碼</translation>
-@@ -6879,11 +6902,11 @@
- <translation id="5702749864074810610">閂咗建議</translation>
- <translation id="5703716265115423771">調低音量</translation>
- <translation id="5704875434923668958">同步至</translation>
- <translation id="5705005699929844214">一律顯示無障礙功能選項</translation>
- <translation id="5705882733397021510">返回</translation>
--<translation id="5707185214361380026">無法載入下列來源的擴充功能：</translation>
-+<translation id="5707185214361380026">無法載入以下來源的擴展程式：</translation>
- <translation id="5707674184620508665">你的機構 <ph name="ACCOUNT_MANAGER" /> 將無法查看或管理你現有的資料，資料會保留在現有設定檔中。</translation>
- <translation id="5708171344853220004">Microsoft 主要名稱</translation>
- <translation id="5711010025974903573">服務紀錄</translation>
- <translation id="5711983031544731014">無法解鎖，請輸入您的密碼。</translation>
- <translation id="5712153969432126546">網站有時會發佈文件、合約和表格等 PDF</translation>
 @@ -7174,11 +7197,11 @@
  
    公開指數  (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> 位元)：

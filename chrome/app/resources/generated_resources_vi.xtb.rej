@@ -68,19 +68,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Ẩn mật khẩu</translation>
  <translation id="4565917129334815774">Lưu trữ nhật ký hệ thống</translation>
  <translation id="4566170377336116390">Nếu muốn chuyển đổi sau khi đăng ký, bạn sẽ phải đặt lại thiết bị về trạng thái ban đầu (powerwash).</translation>
-@@ -5914,11 +5926,11 @@ Nhấn tổ hợp phím Ctrl + Alt + Giảm độ sáng để thu nhỏ.</transl
- <translation id="5024992827689317672">Đã xoá dữ liệu</translation>
- <translation id="5026492829171796515">Đăng nhập để thêm Tài khoản Google</translation>
- <translation id="5026806129670917316">Bật Wi-Fi</translation>
- <translation id="5026874946691314267">Không hiện lại thông báo này</translation>
- <translation id="5027550639139316293">Chứng chỉ Email</translation>
--<translation id="5027562294707732951">Thêm tiện ích</translation>
-+<translation id="5027562294707732951">Thêm tiện ích mở rộng</translation>
- <translation id="5029287942302939687">Đã đặt mật khẩu xong</translation>
- <translation id="5029873138381728058">Không kiểm tra được máy ảo</translation>
- <translation id="503155457707535043">Đang tải ứng dụng xuống</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Địa chỉ}=1{Địa chỉ ({SELECTED_ITEMS})}other{Địa chỉ ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">Không thể tạo mã QR</translation>
 @@ -6228,11 +6241,11 @@ Nhấn tổ hợp phím Ctrl + Alt + Giảm độ sáng để thu nhỏ.</transl
  <translation id="5240931875940563122">Đăng nhập bằng điện thoại Android</translation>
  <translation id="5241689948221696942">Đối với một số sản phẩm, bảng so sánh sẽ tổng hợp các bài đánh giá trên web</translation>

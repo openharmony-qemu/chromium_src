@@ -238,19 +238,31 @@ struct VIZ_COMMON_EXPORT TransferableResource {
 
   gfx::HDRMetadata hdr_metadata;
 
+#if BUILDFLAG(ARKWEB_WEBGL)
+  bool enable_defer_impl_invalidation_workaround = false;
+#endif
+
   // This defines when the display compositor returns resources. Clients may use
   // different synchronization types based on their needs.
   SynchronizationType synchronization_type = SynchronizationType::kSyncToken;
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   // YCbCr info for resources backed by YCbCr Vulkan images.
   std::optional<gpu::VulkanYCbCrInfo> ycbcr_info;
+#endif
 
+#if BUILDFLAG(IS_ANDROID)
   // Indicates whether this resource may be overlaid on Android via legacy
   // overlay flow, since it's backed by a SurfaceView. It's good to find this
   // out in advance, since one has no fallback path for displaying a
   // SurfaceView except via promoting it to an overlay.
   bool is_backed_by_surface_view = false;
+#endif
+
+#if BUILDFLAG(ARKWEB_AI_HDR)
+  // ArkWeb OHOS: when true, the video frame has been processed by VPE
+  // (Video Processing Engine) for AI HDR enhancement.
+  bool is_ai_hdr_active = false;
 #endif
 
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_WIN)

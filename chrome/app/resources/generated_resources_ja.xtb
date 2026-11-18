@@ -297,7 +297,7 @@
 <translation id="11978075283960463">アプリに保存されたデータ: <ph name="APP_SIZE" /></translation>
 <translation id="1198066799963193307">ロービジョン音声ツール</translation>
 <translation id="1198796216247697947">ティア 0: UNKNOWN</translation>
-<translation id="119944043368869598">すべて削除</translation>
+<translation id="119944043368869598">すべて消去</translation>
 <translation id="1199814941632954229">次の証明書プロファイルに対する証明書を準備しています</translation>
 <translation id="120069043972472860">視聴不能</translation>
 <translation id="1201402288615127009">次へ</translation>
@@ -1105,7 +1105,7 @@
 <translation id="1834503245783133039"><ph name="FILE_NAME" /> をダウンロードできませんでした</translation>
 <translation id="1837292628323740716"><ph name="DEVICE_TYPE" /> でセーフ ブラウジング保護強化機能を有効にする</translation>
 <translation id="1837441256780906162">Microsoft OneDrive でリクエストが拒否されました。しばらくしてからもう一度お試しください。</translation>
-<translation id="1838374766361614909">検索をクリア</translation>
+<translation id="1838374766361614909">検索を消去</translation>
 <translation id="1839021455997460752">メールアドレス</translation>
 <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> が無効になりました</translation>
 <translation id="184183613002882946">1 つのスイッチをそのまま使用する</translation>
@@ -1284,7 +1284,7 @@
 <translation id="1971710400942610577">{NUM_EXTENSIONS,plural, =1{安全でない可能性がある 1 件の拡張機能を確認する}other{安全でない可能性がある {NUM_EXTENSIONS} 件の拡張機能を確認する}}</translation>
 <translation id="1972313920920745320">追加したサイトは常にアクティブになり、メモリの解放は行われません。<ph name="BEGIN_LINK" />特定のサイトを常にアクティブにする方法について<ph name="END_LINK" /></translation>
 <translation id="1972325230031091483">表示中のウェブページに基づいてコンテンツが事前に読み込まれるので、すばやくブラウジングできます</translation>
-<translation id="197288927597451399">保存</translation>
+<translation id="197288927597451399">保持</translation>
 <translation id="1973886230221301399">ChromeVox</translation>
 <translation id="1974060860693918893">詳細設定</translation>
 <translation id="1974159333077206889">すべてのスピーカーで同じ音声を再生</translation>
@@ -2470,7 +2470,7 @@
 <translation id="2867768963760577682">固定されたタブとして開く</translation>
 <translation id="2868746137289129307">この拡張機能は古く、企業のポリシーによって無効にされました。新しいバージョンが利用可能になったときに自動的に有効になる可能性があります。</translation>
 <translation id="2869511363030898130"><ph name="APP_NAME" /> アプリで開く</translation>
-<translation id="2870560284913253234">ウェブサイト</translation>
+<translation id="2870560284913253234">サイト</translation>
 <translation id="2870909136778269686">更新しています...</translation>
 <translation id="2871029453856004998">このアプリは危険な可能性があるため、Google によってブロックされました</translation>
 <translation id="2871733351037274014">ページをプリロードする</translation>
@@ -4025,7 +4025,7 @@
 <translation id="3995138139523574647">USB-C デバイス（右奥のポート）</translation>
 <translation id="3995963973192100066">アニメーションを再生</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{データ保護のため、最近アクセスしていないサイトから権限を削除しました}other{データ保護のため、最近アクセスしていないサイトから権限を削除しました}}</translation>
-<translation id="399788104667917863">ツールバーに固定する</translation>
+<translation id="399788104667917863">ツールバーにピン留め</translation>
 <translation id="3998431043924115701">ブラウジング中に質問する</translation>
 <translation id="3998780825367526465">タブのプレビュー画像を表示する</translation>
 <translation id="3998976413398910035">プリンタを管理</translation>
@@ -8066,7 +8066,7 @@
 <translation id="7143207342074048698">接続中</translation>
 <translation id="7144363643182336710">画面に通知は表示されません。画面の右下にあるサイレント モード アイコンをクリックすると、通知を確認できます。</translation>
 <translation id="7144856456372460176"><ph name="APP" /> をインストール(&amp;I)...</translation>
-<translation id="7144878232160441200">再読み込み</translation>
+<translation id="7144878232160441200">再試行</translation>
 <translation id="7146882055510146554">Microsoft 365 では、Word、Excel、PowerPoint ファイルを開いて編集する際に OneDrive を使用します。これらのファイルは、ファイルアプリのサイド ナビゲーションの「Microsoft OneDrive」で確認できます。Microsoft アカウントにログインする必要があります。<ph name="LINK_BEGIN" />詳細<ph name="LINK_END" /></translation>
 <translation id="7148426638542880639">サイトが想定どおりに機能しない可能性があります。アクセスしたサイトに関する情報をデバイスに残したくない場合は、このオプションを選択します。</translation>
 <translation id="7149893636342594995">過去 24 時間</translation>
@@ -9388,7 +9388,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">入力した PIN が一致しません</translation>
 <translation id="8137559199583651773">拡張機能を管理</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{安全でない可能性がある 1 件の拡張機能を確認する}other{安全でない可能性がある {NUM_EXTENSIONS} 件の拡張機能を確認する}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{安全でない可能性のある{NUM_EXTENSIONS}個の拡張機能をレビュー}}</translation>
 <translation id="8138217203226449454">検索プロバイダを変更するつもりでしたか？</translation>
 <translation id="813858113027420189">上のビューでリンクを開く</translation>
 <translation id="8139440916039659819">カーソル アクセラレーション</translation>

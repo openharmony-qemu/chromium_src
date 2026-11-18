@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/generated_resources_de.xtb	(rejected hunks)
-@@ -312,11 +314,11 @@ Du kannst deine Passwörter jederzeit im <ph name="GOOGLE_PASSWORD_MANAGER" /> p
- <translation id="1195447618553298278">Unbekannter Fehler.</translation>
- <translation id="1195558154361252544">Benachrichtigungen werden automatisch für alle Websites blockiert, außer für diejenigen, die du zulässt</translation>
- <translation id="1197088940767939838">Orange</translation>
- <translation id="11978075283960463">In App gespeicherte Daten: <ph name="APP_SIZE" /></translation>
- <translation id="1198066799963193307">Sprachausgabetools für Menschen mit eingeschränktem Sehvermögen</translation>
--<translation id="119944043368869598">Alle entfernen</translation>
-+<translation id="119944043368869598">Alle löschen</translation>
- <translation id="1199814941632954229">Es werden Zertifikate für diese Zertifikatprofile bereitgestellt</translation>
- <translation id="120069043972472860">Ansehen nicht möglich</translation>
- <translation id="1201402288615127009">Weiter</translation>
- <translation id="1202116106683864634">Möchtest du diesen Passkey wirklich löschen?</translation>
- <translation id="1202596434010270079">Die Kiosk-App wurde aktualisiert. Bitte entferne den USB-Stick.</translation>
 @@ -1808,10 +1812,11 @@ Wenn du die Family Link App auf deinem Gerät installierst, kannst du die Einste
  <translation id="2219081237089444028"><ph name="DEVICE_TYPE" />-Passwort festlegen, um die Anmeldung zu vereinfachen</translation>
  <translation id="2220529011494928058">Problem melden</translation>
@@ -36,19 +23,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Der Vorgang kann einige Minuten dauern. Linux-Container wird eingerichtet.</translation>
  <translation id="3562655211539199254">Zuletzt geöffnete Chrome-Tabs von deinem Smartphone sehen</translation>
  <translation id="356268274299520831">Auf der Website ändern</translation>
-@@ -4336,11 +4344,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="3924788966103416622">Eine externe App möchte die vollständige Kontrolle über diese Chrome-Sitzung erhalten, um Fehler zu beheben. Dazu gehören der Zugriff auf deine gespeicherten Daten, Cookies und Websitedaten sowie die Möglichkeit, eine beliebige URL aufzurufen.</translation>
- <translation id="3925573269917483990">Kamera:</translation>
- <translation id="3925926055063465902">Andere Nutzer auf diesem Gerät können dieses Netzwerk ebenfalls verwenden</translation>
- <translation id="3926002189479431949">Telefon für Smart Lock geändert</translation>
- <translation id="3926410220776569451">Kamerazugriff blockiert</translation>
--<translation id="3927932062596804919">Ablehnen</translation>
-+<translation id="3927932062596804919">Verweigern</translation>
- <translation id="3928570707778085600">Änderungen an "<ph name="FILE_OR_FOLDER_NAME" />" speichern?</translation>
- <translation id="3928659086758780856">Tinte fast leer</translation>
- <translation id="3929426037718431833">Diese Erweiterungen können Daten dieser Website abrufen und verändern.</translation>
- <translation id="3930155420525972941">Gruppe in ein neues Fenster verschieben</translation>
- <translation id="3930602610362250897">Zum Wiedergeben urheberrechtlich geschützter Inhalte müssen Websites eventuell einen Dienst für den Schutz von Inhalten verwenden</translation>
 @@ -4410,10 +4418,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
  <translation id="3974514184580396500">Mit „Weiter“ bewegst du den Fokus auf dem Bildschirm nach vorn</translation>
  <translation id="3975017815357433345">Autobahn</translation>
@@ -61,19 +35,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Einfingerbedienung nicht verfügbar, wenn ChromeVox aktiviert ist</translation>
  <translation id="3978732922947854545">Chrome macht PDFs besser</translation>
  <translation id="3979093622823535817">An Besprechung „<ph name="MEETING_TITLE" />“ teilnehmen</translation>
-@@ -4452,11 +4461,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
- <translation id="3994530503403062649">Tasten an deinem Tablet erkennen</translation>
- <translation id="3994708120330953242">Einige deiner Passwörter wurden bei einer Datenpanne gefunden. Du solltest diese Passwörter umgehend ändern, um deine Konten zu schützen.</translation>
- <translation id="3994878504415702912">&amp;Zoom</translation>
- <translation id="3995138139523574647">USB-C-Gerät (Port hinten rechts)</translation>
- <translation id="3995963973192100066">Animation abspielen</translation>
--<translation id="399788104667917863">An Symbolleiste anpinnen</translation>
-+<translation id="399788104667917863">An Symbolleiste fixieren</translation>
- <translation id="3998780825367526465">Vorschaubilder auf Tabs anzeigen</translation>
- <translation id="3998976413398910035">Drucker verwalten</translation>
- <translation id="4000360130639414007">Du kannst weder Android-Apps noch den Google Play Store verwenden</translation>
- <translation id="4001540981461989979">Cursor beim Bewegen hervorheben</translation>
- <translation id="4002347779798688515">Das heruntergeladene Profil kann möglicherweise nicht verwendet werden, wenn der Mobilfunkanbieter gesperrt ist. Wende dich an deinen Anbieter, um Support zu erhalten.</translation>
 @@ -5236,10 +5247,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
  <translation id="4562155266774382038">Vorschlag ablehnen</translation>
  <translation id="4562364000855074606">Hier kannst du Apps blockieren, die auf diesem <ph name="DEVICE_TYPE" /> installiert sind. Wenn du das Herunterladen von Apps oder Inhalten einschränken möchtest, rufe die Google Play-Einstellungen auf. <ph name="BEGIN_LINK_LEARN_MORE" />Weitere Informationen<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -161,19 +122,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Wenn du „Tabs organisieren“ verwendest, werden die Titel und URLs deiner geöffneten Tabs an Google gesendet, um vorgeschlagene Tabgruppen zu generieren</translation>
  <translation id="8009225694047762179">Passwörter verwalten</translation>
  <translation id="8010312870936510509">Deine Daten wurden am <ph name="TIME" /> mit deiner Passphrase für die Synchronisierung verschlüsselt. Davon ausgenommen sind Zahlungsmethoden oder Adressen bei Google Pay.</translation>
-@@ -10384,11 +10403,11 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei,
- <translation id="8133297578569873332">Akzeptabel – UKW</translation>
- <translation id="8133676275609324831">&amp;In Ordner anzeigen</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> KB</translation>
- <translation id="8136269678443988272">Die eingegebenen PINs stimmen nicht überein</translation>
- <translation id="8137559199583651773">Erweiterungen verwalten</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Überprüfe 1 Erweiterung, die möglicherweise unsicher ist}other{Überprüfe {NUM_EXTENSIONS} Erweiterungen, die möglicherweise unsicher sind}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} Erweiterung überprüfen, die möglicherweise unsicher ist}other{{NUM_EXTENSIONS} Erweiterungen überprüfen, die möglicherweise unsicher sind}}</translation>
- <translation id="8138217203226449454">Möchtest du deinen Suchanbieter wechseln?</translation>
- <translation id="8138997515734480534"><ph name="VM_NAME" />-Status</translation>
- <translation id="8139440916039659819">Cursorbeschleunigung</translation>
- <translation id="8140070492745508800">„<ph name="FIRST_DEVICE" />“, „<ph name="SECOND_DEVICE" />“</translation>
- <translation id="8140108728130537923">Dein <ph name="BEGIN_LINK" />Browser wird verwaltet<ph name="END_LINK" /> von <ph name="BROWSER_DOMAIN" /> und dein <ph name="BEGIN_LINK" />Profil wird verwaltet<ph name="END_LINK" /> von <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11253,10 +11274,11 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei,
  <translation id="8719665168401479425">Aktionen mit Gesichtsbewegungen ausführen</translation>
  <translation id="8720200012906404956">Suche nach einem mobilen Netzwerk läuft. <ph name="BEGIN_LINK" />Weitere Informationen<ph name="END_LINK" /></translation>

@@ -24,58 +24,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Inhaber dieser Einstellung ist <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Ordnername bearbeiten</translation>
  <translation id="2225927550500503913">Virtuelle Karte aktiviert</translation>
-@@ -2009,11 +2014,11 @@ Wenn du die Family Link App auf deinem Gerät installierst, kannst du die Einste
- <translation id="2348176352564285430">App: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – Berechtigung angefordert. Drücke „Ctrl + Weiter“, um zu reagieren.</translation>
- <translation id="234889437187286781">Fehler beim Laden der Daten</translation>
- <translation id="2349610121459545414">Weiterhin zulassen, dass diese Website auf deinen Standort zugreifen kann</translation>
- <translation id="2349896577940037438">Wenn die Einstellung "Zusätzliche Web- &amp; App-Aktivitäten" aktiviert ist, werden diese Daten möglicherweise in deinem Google-Konto gespeichert. Unter account.google.com kannst du deine Daten sehen und löschen sowie deine Kontoeinstellungen ändern.</translation>
--<translation id="2350133097354918058">Neu geladen</translation>
-+<translation id="2350133097354918058">Erneut geladen</translation>
- <translation id="2350182423316644347">App wird gestartet...</translation>
- <translation id="235028206512346451">Wenn du dich von deinem Gerät entfernst, wird der Bildschirm automatisch gesperrt. Solange du dich vor deinem Gerät befindest, bleibt er länger aktiv. Wenn du keinen Sperrbildschirm verwendest, wird dein Gerät stattdessen in den Ruhemodus versetzt.</translation>
- <translation id="2351923523007389195">Zugelassen – <ph name="PERMISSION_DETAILS" />. Aktiviere den <ph name="LINK_BEGIN" />Standortzugriff für Systemdienste<ph name="LINK_END" />.</translation>
- <translation id="2352662711729498748">&lt; 1 MB</translation>
- <translation id="2353168619378866466">Gruppe öffnen</translation>
-@@ -2842,11 +2847,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="2912247081180973411">Fenster schließen</translation>
- <translation id="2915102088417824677">Aktivitätsprotokoll ansehen</translation>
- <translation id="2915873080513663243">Automatischer Scan</translation>
- <translation id="2916067990491711240">Verwaltete Gastsitzungen beenden</translation>
- <translation id="2916073183900451334">Links und Formularfelder auf Webseiten durch Drücken der Tab-Taste auswählen</translation>
--<translation id="2916745397441987255">In Erweiterungen suchen</translation>
-+<translation id="2916745397441987255">Erweiterungen suchen</translation>
- <translation id="2918484639460781603">Zu den Einstellungen wechseln</translation>
- <translation id="2918484644467055090">Dieses Gerät kann nicht in der Organisation registriert werden, zu der dein Konto gehört, weil die Geräteverwaltung einer anderen Organisation zugewiesen wurde.</translation>
- <translation id="2920346489891435227">Link in Ansicht rechts öffnen</translation>
- <translation id="2920852127376356161">Dürfen keine Protokolle verarbeiten</translation>
- <translation id="2921081876747860777">Erstelle ein Passwort, um deine lokalen Daten zu schützen.</translation>
-@@ -3152,11 +3157,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="3130863904455712965">Verlauf und mehr</translation>
- <translation id="313205617302240621">Passwort vergessen?</translation>
- <translation id="3132277757485842847">Die Verbindung zu deinem Smartphone konnte nicht aufrechterhalten werden. Dein Smartphone muss sich in der Nähe befinden, entsperrt sein und Bluetooth und WLAN müssen aktiviert sein.</translation>
- <translation id="3132896062549112541">Regel</translation>
- <translation id="3132996321662585180">Täglich aktualisieren</translation>
--<translation id="3134312457920437826">Die Erweiterung kann nicht installiert werden, da sie eine nicht unterstützte Manifestversion verwendet.</translation>
-+<translation id="3134312457920437826">Die Erweiterung kann nicht installiert werden, da sie eine nicht unterstützte Manifestversion nutzt.</translation>
- <translation id="3134393957315651797">Wähle den Teststatus für den Test „<ph name="EXPERIMENT_NAME" />“ aus. Testbeschreibung: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Gelber Standardavatar</translation>
- <translation id="3141093262818886744">Trotzdem öffnen</translation>
- <translation id="3141318088920353606">Jetzt sprechen…</translation>
- <translation id="3142562627629111859">Neue Gruppe</translation>
-@@ -3318,11 +3323,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="3261832505033014216">Passkey für <ph name="USER_EMAIL" /></translation>
- <translation id="3262261769033093854">Websites nicht erlauben, meine Mauseingaben zu erfassen und zu verwenden</translation>
- <translation id="3262336253311870293">Da dieses Konto von <ph name="DOMAIN" /> verwaltet wird, wirst du nicht von deinem Google-Konto abgemeldet. Lesezeichen, Verlauf, Passwörter und andere Einstellungen werden nicht mehr synchronisiert. Deine zuvor synchronisierten Daten bleiben jedoch in deinem Google-Konto gespeichert und können über das <ph name="BEGIN_LINK" />Google Dashboard<ph name="END_LINK" /> verwaltet werden.</translation>
- <translation id="3262986719682892278">Zu groß</translation>
- <translation id="3264544094376351444">Schriftart Sans-Serif</translation>
--<translation id="3264582393905923483">Kontext</translation>
-+<translation id="3264582393905923483">Hintergrundinformationen</translation>
- <translation id="3265459715026181080">Fenster schließen</translation>
- <translation id="3266022278425892773">Linux-Entwicklungsumgebung</translation>
- <translation id="3266030505377585301">Wenn du Browserdaten nur von diesem Gerät, aber nicht aus deinem Google-Konto löschen möchtest, <ph name="BEGIN_LINK" />melde dich ab<ph name="END_LINK" />.</translation>
- <translation id="3266688867683447361"><ph name="ITEM" /> ausgewählt. <ph name="INDEX" /> von <ph name="COUNT" />. Drücke zum Aufheben der Auswahl die Suchtaste + Leertaste.</translation>
- <translation id="3267726687589094446">Weiterhin automatisches Herunterladen mehrerer Dateien zulassen</translation>
 @@ -3742,10 +3749,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Wenn du zulässt, dass ChromeOS-Geräte automatisch erstellte Berichte an Google senden, hilfst du uns dabei, Probleme in ChromeOS zu beheben und das Betriebssystem zu verbessern. Diese Berichte können Informationen über ChromeOS-Abstürze und Angaben dazu enthalten, welche Funktionen verwendet wurden und wie viel Speicher in der Regel genutzt wurde.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Das Teilen dieser Berichte kannst du jederzeit in den Einstellungen des ChromeOS-Geräts deines Kindes aktivieren oder deaktivieren. Als Domainadmin kannst du diese Einstellungen auch in der Admin-Konsole ändern.<ph name="END_PARAGRAPH2" /></translation>
@@ -88,19 +36,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Der Vorgang kann einige Minuten dauern. Linux-Container wird eingerichtet.</translation>
  <translation id="3562655211539199254">Zuletzt geöffnete Chrome-Tabs von deinem Smartphone sehen</translation>
  <translation id="356268274299520831">Auf der Website ändern</translation>
-@@ -4199,11 +4207,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="3834728400518755610">Nach der Änderung der Mikrofoneinstellungen muss Linux heruntergefahren werden. Linux herunterfahren, um fortzufahren.</translation>
- <translation id="3834775135533257713">Die App „<ph name="TO_INSTALL_APP_NAME" />“ konnte nicht hinzugefügt werden, da sie mit „<ph name="INSTALLED_APP_NAME" />“ in Konflikt steht.</translation>
- <translation id="3835904559946595746">Fehler beim Wiederherstellen der Linux-Sicherung</translation>
- <translation id="383669374481694771">Dies sind allgemeine Informationen zu diesem Gerät und dessen Nutzung, zum Beispiel der Akkustand, System- und App-Aktivitäten und Fehler. Die Daten werden dazu verwendet, Android zu verbessern. Einige aggregierte Daten helfen auch Apps und Partnern von Google, beispielsweise Android-Entwicklern, ihre Apps und Produkte weiter zu verbessern.</translation>
- <translation id="3837569373891539515">Wähle alle zutreffenden Optionen aus. Du findest diese Optionen auch in den Einstellungen, wenn du die Einrichtung deines Geräts (<ph name="DEVICE_TYPE" />) fertiggestellt hast.</translation>
--<translation id="3838085852053358637">Fehler beim Laden der Erweiterung</translation>
-+<translation id="3838085852053358637">Erweiterung konnte nicht geladen werden</translation>
- <translation id="3838486795898716504">Weitere <ph name="PAGE_TITLE" /></translation>
- <translation id="383891835335927981">Keine Websites wurden vergrößert oder verkleinert</translation>
- <translation id="3839516600093027468">Immer verhindern, dass <ph name="HOST" /> die Zwischenablage abruft</translation>
- <translation id="3840096463915153852">Unterhaltungsverlauf</translation>
- <translation id="3841282988425489367">Steam für Chromebook (Beta) kann nicht eingerichtet werden</translation>
 @@ -4336,11 +4344,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
  <translation id="3924788966103416622">Eine externe App möchte die vollständige Kontrolle über diese Chrome-Sitzung erhalten, um Fehler zu beheben. Dazu gehören der Zugriff auf deine gespeicherten Daten, Cookies und Websitedaten sowie die Möglichkeit, eine beliebige URL aufzurufen.</translation>
  <translation id="3925573269917483990">Kamera:</translation>
@@ -214,19 +149,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Geteilte Ansicht anordnen</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Die ADB-Fehlerbehebung konnte nicht aktiviert werden. Öffne die Einstellungen und versuche es noch einmal.</translation>
-@@ -8699,11 +8715,11 @@ Du hast # weitere kompromittierte Passwörter. Der Google Passwortmanager empfi
- <translation id="6983507711977005608">Verbindung mit Instant Tethering-Netzwerk trennen</translation>
- <translation id="6983783921975806247">Registrierte OID</translation>
- <translation id="6983890893900549383">Esc-Taste</translation>
- <translation id="698428203349952091">Website zur Liste der gesperrten Websites hinzufügen</translation>
- <translation id="6985235333261347343">Microsoft Key Recovery Agent</translation>
--<translation id="698524779381350301">Automatisch Zugriff auf die folgenden Websites gewähren</translation>
-+<translation id="698524779381350301">Zugriff auf die folgenden Websites automatisch zulassen</translation>
- <translation id="6985607387932385770">Drucker</translation>
- <translation id="6988094684494323731">Der Linux-Container wird gestartet</translation>
- <translation id="6988403677482707277">Tab wurde zum Anfang der Tableiste verschoben</translation>
- <translation id="6988572888918530647">Google-Konto verwalten</translation>
- <translation id="6989274756151920076">Hier bleiben</translation>
 @@ -9081,10 +9097,11 @@ Du hast # weitere kompromittierte Passwörter. Der Google Passwortmanager empfi
  <translation id="7260206782629605806">Wenn du den Grenzwert verringerst, reicht eine sanfte Bewegung. Wenn du den Grenzwert erhöhst, musst du möglicherweise eine größere Bewegung ausführen.</translation>
  <translation id="7260802376010589729">Verwende „c“, um eine Maustaste loszulassen</translation>

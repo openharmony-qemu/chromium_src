@@ -1588,7 +1588,7 @@
 <translation id="2204168219363024184">‏لإنشاء مفتاح المرور هذا باستخدام "مدير كلمات المرور في Google"، يجب إثبات هويتك</translation>
 <translation id="2204387456724731099">تعذَّرت ترجمة هذا النص المحدد.</translation>
 <translation id="2204613850236199029">تمت إزالة المعلومات</translation>
-<translation id="2207116775853792104">إبقاء هذه الإضافة</translation>
+<translation id="2207116775853792104">الاحتفاظ بهذا الامتداد</translation>
 <translation id="2208283860517704341">مشاركة <ph name="CREDENTIAL_TYPE" /></translation>
 <translation id="2209841631181508629">للمتابعة، سيشارك <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> <ph name="FIELDS_STRING" /> مع هذا الموقع الإلكتروني. يُرجى الاطّلاع على <ph name="BEGIN_LINK" />بنود الخدمة<ph name="END_LINK" /> لهذا الموقع الإلكتروني.</translation>
 <translation id="2211043920024403606">معلومات الملف الشخصي</translation>
@@ -2538,7 +2538,7 @@
 <translation id="2915873080513663243">المسح التلقائي</translation>
 <translation id="2916067990491711240">الخروج من جلسات الضيف المُدارة</translation>
 <translation id="2916073183900451334">يؤدي الضغط على علامة تبويب في صفحة الويب إلى إبراز الروابط وكذلك حقول النماذج</translation>
-<translation id="2916745397441987255">بحث في الإضافات</translation>
+<translation id="2916745397441987255">البحث في الامتدادات</translation>
 <translation id="2918484639460781603">الانتقال إلى الإعدادات</translation>
 <translation id="2920257489056757859">رمز يشير إلى أنّ هذا الملف الشخصي تديره مؤسستك</translation>
 <translation id="2920346489891435227">فتح الرابط في النافذة اليمنى</translation>
@@ -2834,7 +2834,7 @@
 <translation id="3132277757485842847">‏تعذَّر علينا المحافظة على الاتصال بهاتفك. يُرجى التأكد من أن هاتفك قريب وغير مُقفل وتم تفعيل بلوتوث وWi-Fi فيه.</translation>
 <translation id="3132896062549112541">القاعدة</translation>
 <translation id="3132996321662585180">إعادة التحميل يوميًا</translation>
-<translation id="3134312457920437826">يتعذّر تثبيت الإضافة لأنّها تستخدم إصدار بيان غير متوافق.</translation>
+<translation id="3134312457920437826">يتعذر تثبيت الامتداد لأنه يستخدم إصدار ملف بيان غير مدعوم.</translation>
 <translation id="3134393957315651797">يمكنك اختيار حالة للتجربة <ph name="EXPERIMENT_NAME" />. وصف التجربة: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">‏السماح لتطبيقات Gemini الأخرى بالتصفّح عن بُعد من أي جهاز</translation>
 <translation id="3139925690611372679">الأفاتار التلقائي الأصفر</translation>
@@ -3810,7 +3810,7 @@
 <translation id="3829765597456725595">‏خادم مشاركة الملفات عبر بروتوكول SMB</translation>
 <translation id="3830470485672984938">استخدام مفتاح مرور آخر</translation>
 <translation id="3834728400518755610">‏يتطلب تغيير إعدادات الميكروفون إيقاف تشغيل نظام التشغيل Linux. ويجب إيقاف نظام التشغيل Linux للمتابعة.</translation>
-<translation id="3838085852053358637">فشل تحميل الإضافة</translation>
+<translation id="3838085852053358637">تعذر تحميل الامتداد</translation>
 <translation id="3838486795898716504">مزيد من <ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">لم يتم تكبير أو تصغير أي مواقع إلكترونية</translation>
 <translation id="3839108710633244251">‏للحصول على السجلّ من أجهزتك الأخرى، يُرجى تسجيل الدخول ومزامنة السجلّ وعلامات التبويب مع "<ph name="EMAIL" />". سيتيح لك ذلك أيضًا الوصول إلى معلوماتك المحفوظة وغيرها على جميع أجهزتك. ويمكنك إيقاف المزامنة في أي وقت من خلال الإعدادات. وقد تستخدم Google السجلّ لتخصيص "بحث Google" والخدمات الأخرى.</translation>
@@ -7154,7 +7154,7 @@
 <translation id="6453921811609336127">‏للتبديل إلى أسلوب الإدخال التالي، يمكنك الضغط على <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />مفتاح المسافة<ph name="END_SPACE" /><ph name="END_SHORTCUT" />.</translation>
 <translation id="645433497989692531">سيؤدي ذلك إلى حذف بيانات التصفُّح من هذا الجهاز نهائيًا. ولاسترداد البيانات، يُرجى تسجيل الدخول بالحساب</translation>
 <translation id="6454456397828627257">جنبًا إلى جنب</translation>
-<translation id="6455264371803474013">على مواقع إلكترونية محددة</translation>
+<translation id="6455264371803474013">على مواقع معينة</translation>
 <translation id="6455521402703088376">غير مفعَّلة • ألغى المطوِّر نشر هذه الإضافة.</translation>
 <translation id="6455894534188563617">&amp;مجلد جديد</translation>
 <translation id="6456162045957729200">أريد تفسيرًا لهذا الاختيار</translation>
@@ -7427,7 +7427,7 @@
 <translation id="6651495917527016072">‏يمكنك مزامنة شبكات Wi-Fi مع هاتفك. <ph name="LINK_BEGIN" />مزيد من المعلومات<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">تشغيل الإضافة تلقائيًا في كل مرة تزور فيها هذا الموقع الإلكتروني</translation>
 <translation id="6654509035557065241">اختيار الشبكة كمفضَّلة</translation>
-<translation id="6655190889273724601">وضع مطوّر البرامج</translation>
+<translation id="6655190889273724601">وضع المطوّر</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{التركيز على علامة التبويب}zero{التركيز على علامات التبويب}two{التركيز على علامَتي التبويب}few{التركيز على علامات التبويب}many{التركيز على علامات التبويب}other{التركيز على علامات التبويب}}</translation>
 <translation id="6657180931610302174">هل تريد إضافة اسم مستخدِم؟</translation>
 <translation id="6657240842932274095">هل تريد السماح لخدمات النظام باستخدام موقعك الجغرافي؟</translation>
@@ -7878,7 +7878,7 @@
 <translation id="6983890893900549383">Escape</translation>
 <translation id="698428203349952091">إضافة الموقع الإلكتروني إلى قائمة المواقع الإلكترونية غير المسموح بها</translation>
 <translation id="6985235333261347343">‏عامل استرداد مفتاح Microsoft</translation>
-<translation id="698524779381350301">السماح بالوصول إلى المواقع التالية تلقائيًا</translation>
+<translation id="698524779381350301">السماح تلقائيًا بالوصول على المواقع التالية</translation>
 <translation id="6985607387932385770">الطابعات</translation>
 <translation id="6986887242592019603">يمكنك تصغير شريط علامات التبويب للحصول على مساحة أكبر</translation>
 <translation id="6988403677482707277">تم نقل علامة التبويب إلى بداية شريط علامات التبويب.</translation>
@@ -8511,7 +8511,7 @@
 <translation id="7466431077154602932">العرض المكثّف</translation>
 <translation id="7466861475611330213">أسلوب الترقيم</translation>
 <translation id="7467547999067230412">لبحثٍ أفضل، يمكنك استخدام علامات تبويب أو ملفات أو إحدى أدوات الذكاء الاصطناعي</translation>
-<translation id="746861123368584540">تم تحميل الإضافة.</translation>
+<translation id="746861123368584540">تم تحميل الامتداد</translation>
 <translation id="7470131554696493512">‏حظْر وصول ملحقات Thunderbolt أو USB4 إلى الذاكرة (ذاكرة الوصول العشوائي) ومشاركتها</translation>
 <translation id="7470274830728993952">الانضمام إلى مجموعة علامات التبويب</translation>
 <translation id="7470284766345262333">‏هذا الحساب ليس من Google، لذا لا تتوفّر به ميزات مثل "مزامنة Chrome"</translation>

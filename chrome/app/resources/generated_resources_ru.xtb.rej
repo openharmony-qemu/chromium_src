@@ -12,19 +12,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="1841616161104323629">Устройство не зарегистрировано.</translation>
  <translation id="1841705068325380214">Расширение "<ph name="EXTENSION_NAME" />" отключено</translation>
  <translation id="184183613002882946">Нет, оставить один</translation>
-@@ -1794,11 +1798,11 @@
- <translation id="2204020417499639567">Адрес электронной почты указан.</translation>
- <translation id="2204034823255629767">Просмотр и изменение вводимого текста</translation>
- <translation id="2204168219363024184">Чтобы создать ключ доступа в Google Менеджере паролей, подтвердите свою личность</translation>
- <translation id="2204387456724731099">Не удалось перевести выбранный текст</translation>
- <translation id="2204613850236199029">Информация удалена</translation>
--<translation id="2207116775853792104">Оставить расширение</translation>
-+<translation id="2207116775853792104">Не удалять это расширение</translation>
- <translation id="2209841631181508629">Чтобы продолжить, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> передаст этому сайту ваши данные (<ph name="FIELDS_STRING" />). Ознакомьтесь с <ph name="BEGIN_LINK" />условиями использования<ph name="END_LINK" /> сайта.</translation>
- <translation id="2210462644007531147">Установка не выполнена</translation>
- <translation id="2211043920024403606">Данные профиля</translation>
- <translation id="221297410904507041">Удаление истории браузера, файлов cookie, кеша и других данных</translation>
- <translation id="2213410656650624348">Умеренная</translation>
 @@ -1813,10 +1817,11 @@
  <translation id="2219081237089444028">Установите пароль для <ph name="DEVICE_TYPE" /> и входите ещё быстрее</translation>
  <translation id="2220529011494928058">Сообщить о проблеме</translation>
@@ -37,19 +24,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Этот параметр установлен пользователем <ph name="OWNER_EMAIL" /></translation>
  <translation id="2224551243087462610">Изменить имя папки</translation>
  <translation id="2225927550500503913">Виртуальная карта включена</translation>
-@@ -2014,11 +2019,11 @@
- <translation id="2348176352564285430">Приложение: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – требуется разрешение. Нажмите Ctrl + Косая черта, чтобы ответить.</translation>
- <translation id="234889437187286781">При загрузке данных произошла ошибка.</translation>
- <translation id="2349610121459545414">По-прежнему предоставлять этому сайту доступ к моим геоданным</translation>
- <translation id="2349896577940037438">Если запись дополнительной истории приложений и веб-поиска включена, эта информация может сохраняться в вашем аккаунте. Чтобы посмотреть или удалить данные, а также изменить настройки аккаунта, перейдите на страницу account.google.com.</translation>
--<translation id="2350133097354918058">Перезапущено.</translation>
-+<translation id="2350133097354918058">Загружено повторно</translation>
- <translation id="2350182423316644347">Запуск приложения...</translation>
- <translation id="235028206512346451">Когда вы отходите от своего устройства, его экран автоматически блокируется. Если вы перед экраном, он остается включенным дольше. Если вы не используете блокировку экрана, устройство перейдет в спящий режим.</translation>
- <translation id="2351923523007389195">Разрешено (<ph name="PERMISSION_DETAILS" />). Предоставьте <ph name="LINK_BEGIN" />доступ к геоданным на уровне системы<ph name="LINK_END" />.</translation>
- <translation id="2352662711729498748">&lt; 1 МБ</translation>
- <translation id="2353168619378866466">Открыть группу</translation>
 @@ -2778,11 +2783,11 @@
  <translation id="286643536820867504">Субтитры для поддерживаемых языков создаются автоматически. Аудио с вашего устройства никуда не передается.</translation>
  <translation id="286674810810214575">Проверка источников питания…</translation>
@@ -63,19 +37,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="2871813825302180988">Аккаунт уже используется на этом мобильном устройстве.</translation>
  <translation id="287205682142673348">Переадресация портов</translation>
  <translation id="287286579981869940">Добавить сеть <ph name="PROVIDER_NAME" />...</translation>
-@@ -3157,11 +3162,11 @@
- <translation id="3130863904455712965">История и другие данные</translation>
- <translation id="313205617302240621">Забыли пароль?</translation>
- <translation id="3132277757485842847">Не удалось сохранить подключение к телефону. Убедитесь, что телефон находится рядом, он разблокирован и на нем включены Bluetooth и Wi-Fi.</translation>
- <translation id="3132896062549112541">Правило</translation>
- <translation id="3132996321662585180">Обновлять ежедневно</translation>
--<translation id="3134312457920437826">Не удалось установить расширение, так как в нем используется неподдерживаемая версия манифеста.</translation>
-+<translation id="3134312457920437826">Невозможно установить расширение, так как оно использует неподдерживаемую версию манифеста.</translation>
- <translation id="3134393957315651797">Выберите состояние для эксперимента "<ph name="EXPERIMENT_NAME" />". Описание эксперимента: <ph name="EXPERIMENT_DESCRIPTION" />.</translation>
- <translation id="3139925690611372679">Аватар по умолчанию (желтый)</translation>
- <translation id="3141093262818886744">Все равно открыть</translation>
- <translation id="3141318088920353606">Говорите</translation>
- <translation id="3142562627629111859">Новая группа</translation>
 @@ -3749,10 +3756,11 @@
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Если вы разрешите устройствам с ChromeOS отправлять автоматические отчеты в Google, это поможет нам определить, что нужно исправить и улучшить в первую очередь. Такие отчеты могут содержать данные о сбоях ChromeOS, используемых функциях и объеме памяти, который обычно задействован.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Разрешить или запретить отправку отчетов можно в любое время в настройках устройства ChromeOS вашего ребенка. Администратор домена может менять этот параметр в консоли администратора.<ph name="END_PARAGRAPH2" /></translation>
@@ -88,19 +49,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Выполняется настройка контейнера Linux. Это может занять несколько минут.</translation>
  <translation id="3562655211539199254">Просмотр последних вкладок, открытых на телефоне</translation>
  <translation id="356268274299520831">Сменить пароль вручную</translation>
-@@ -4206,11 +4214,11 @@
- <translation id="3834728400518755610">Настройки микрофона были изменены. Чтобы продолжить, завершите работу Linux.</translation>
- <translation id="3834775135533257713">Не удалось установить приложение "<ph name="TO_INSTALL_APP_NAME" />", так как оно конфликтует с приложением "<ph name="INSTALLED_APP_NAME" />".</translation>
- <translation id="3835904559946595746">Не удалось восстановить резервную копию Linux</translation>
- <translation id="383669374481694771">Мы будем получать общие сведения о работе устройства, например об уровне заряда батареи, ошибках и действиях в системе и приложениях. Они помогут нам усовершенствовать Android, а наши партнеры смогут использовать некоторые агрегированные данные, чтобы улучшать свои приложения и другие продукты.</translation>
- <translation id="3837569373891539515">Можно выбрать все подходящие варианты. После завершения настройки <ph name="DEVICE_TYPE" /> эти функции будут доступны в параметрах устройства.</translation>
--<translation id="3838085852053358637">Ошибка загрузки</translation>
-+<translation id="3838085852053358637">Не удалось загрузить расширение</translation>
- <translation id="3838486795898716504">Другие страницы с заголовком <ph name="PAGE_TITLE" /></translation>
- <translation id="383891835335927981">Нет сайтов с измененным масштабом</translation>
- <translation id="3839516600093027468">Никогда не открывать сайту <ph name="HOST" /> доступ к буферу обмена</translation>
- <translation id="3840096463915153852">История чата</translation>
- <translation id="3841282988425489367">Не удалось установить Steam для Chromebook (бета)</translation>
 @@ -4406,21 +4414,22 @@
  <translation id="3965984916551757611">Уведомления, Google Play</translation>
  <translation id="3966072572894326936">Выбрать другую папку...</translation>
@@ -265,45 +213,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Упорядочить параллельный просмотр</translation>
  <translation id="6170470584681422115">Сэндвич</translation>
  <translation id="6170498031581934115">Не удалось включить отладку с ADB. Перейдите в настройки и повторите попытку.</translation>
-@@ -7823,11 +7839,11 @@
- <translation id="6367853307713830174">Gemini показывает ход своих действий и запрашивает подтверждение, прежде чем работать с конфиденциальной информацией. Вы можете в любой момент остановить помощника или взять управление на себя.</translation>
- <translation id="6367985768157257101">Принять через Обмен с окружением?</translation>
- <translation id="6368157733310917710">Адреса и другие данные</translation>
- <translation id="6368276408895187373">Включен: <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">Регистрация в корпоративном домене</translation>
--<translation id="6370021412472292592">Не удалось загрузить манифест.</translation>
-+<translation id="6370021412472292592">Невозможно загрузить манифест.</translation>
- <translation id="6370551072524410110">Поиск + Shift + Backspace</translation>
- <translation id="637135143619858508">Большой межстрочный интервал</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">Повторить</translation>
- <translation id="637642201764944055">Старые версии приложений Chrome перестанут работать на устройствах с Linux после декабря 2022 года. Удалите это приложение или обратитесь к администратору, чтобы обновить его.</translation>
-@@ -7934,11 +7950,11 @@
- <translation id="6452251728599530347">Выполнено <ph name="PERCENT" /></translation>
- <translation id="6452961788130242735">Ошибка сети или неверная область.</translation>
- <translation id="6453191633103419909">Качество видео на вкладке или экране</translation>
- <translation id="6453687572758515877">Сгруппировать все вкладки</translation>
- <translation id="6453921811609336127">Чтобы переключиться на следующий способ ввода, нажмите <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />Пробел<ph name="END_SPACE" /><ph name="END_SHORTCUT" /></translation>
--<translation id="6455264371803474013">На выбранных сайтах</translation>
-+<translation id="6455264371803474013">Определенные веб-сайты</translation>
- <translation id="6455521402703088376">Отключено • Разработчик отменил публикацию этого расширения</translation>
- <translation id="6455894534188563617">&amp;Новая папка</translation>
- <translation id="645705751491738698">Всегда блокировать JavaScript</translation>
- <translation id="6457572529564180082">Не удалось запустить приложение "<ph name="APP_NAME" />"</translation>
- <translation id="6458701200018867744">Ошибка загрузки (<ph name="WEBRTC_LOG_UPLOAD_TIME" />).</translation>
-@@ -8716,11 +8732,11 @@
- <translation id="6983507711977005608">Отключиться от мгновенной точки доступа</translation>
- <translation id="6983783921975806247">Зарегистрированный OID</translation>
- <translation id="6983890893900549383">Esc</translation>
- <translation id="698428203349952091">Добавить сайты, которым запрещено показывать уведомления</translation>
- <translation id="6985235333261347343">Агент восстановления ключей Microsoft</translation>
--<translation id="698524779381350301">Автоматически разрешать доступ к следующим сайтам</translation>
-+<translation id="698524779381350301">Автоматически разрешать доступ к следующим веб-сайтам</translation>
- <translation id="6985607387932385770">Принтеры</translation>
- <translation id="6988094684494323731">Запуск контейнера Linux</translation>
- <translation id="6988403677482707277">Вкладка перемещена в начало панели</translation>
- <translation id="6988572888918530647">Управление аккаунтом Google</translation>
- <translation id="6989274756151920076">Остаться в этом</translation>
 @@ -8770,11 +8786,11 @@
  <translation id="7014174261166285193">Установка не выполнена.</translation>
  <translation id="7014480873681694324">Снять выделение</translation>
@@ -342,19 +251,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Не удалось установить виртуальную машину. Повторите попытку или обратитесь к администратору. Код ошибки: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Немного перемещайте палец, чтобы отсканировать его полностью.</translation>
  <translation id="7267898843336437186">Выберите папку, которая будет доступна этому сайту</translation>
-@@ -9396,11 +9414,11 @@
- <translation id="7465635034594602553">Произошла ошибка. Запустите <ph name="APP_NAME" /> снова через несколько минут.</translation>
- <translation id="7465777686629334728">Удалить управляемую среду разработки (<ph name="SPECIFIC_NAME" />)</translation>
- <translation id="7465778193084373987">URL отзыва сертификатов Netscape</translation>
- <translation id="7466431077154602932">Компактный вид</translation>
- <translation id="7466861475611330213">Стиль пунктуации</translation>
--<translation id="746861123368584540">Расширение загружено.</translation>
-+<translation id="746861123368584540">Расширение загружено</translation>
- <translation id="7470131554696493512">Запрещать аксессуарам Thunderbolt и USB4 доступ к оперативной памяти и ее совместное использование</translation>
- <translation id="7470274830728993952">Присоединиться к группе вкладок</translation>
- <translation id="7470284766345262333">Этот аккаунт не связан с Google, поэтому такие функции, как синхронизация Chrome, недоступны.</translation>
- <translation id="7470424110735398630">Разрешить сайтам просматривать буфер обмена</translation>
- <translation id="747114903913869239">Ошибка: не удается расшифровать расширение</translation>
 @@ -10205,10 +10223,11 @@
  <translation id="8004507136466386272">словами</translation>
  <translation id="8004582292198964060">Браузер</translation>

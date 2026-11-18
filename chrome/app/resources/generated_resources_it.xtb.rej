@@ -37,32 +37,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="2224337661447660594">Nessuna connessione a internet</translation>
  <translation id="2224444042887712269">Questa impostazione appartiene a <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Modifica nome cartella</translation>
-@@ -2845,11 +2850,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="2912247081180973411">Chiudi finestre</translation>
- <translation id="2915102088417824677">Apri log delle attività</translation>
- <translation id="2915873080513663243">Scansione automatica</translation>
- <translation id="2916067990491711240">Esci dalle sessioni Ospite gestite</translation>
- <translation id="2916073183900451334">I link e i campi dei moduli vengono evidenziati quando premi Tab in una pagina web</translation>
--<translation id="2916745397441987255">Cerca tra le estensioni</translation>
-+<translation id="2916745397441987255">Cerca estensioni</translation>
- <translation id="2918484639460781603">Passa alle impostazioni</translation>
- <translation id="2918484644467055090">Questo dispositivo non può essere registrato nell'organizzazione a cui appartiene il tuo account perché è contrassegnato per essere gestito da un'altra organizzazione.</translation>
- <translation id="2920346489891435227">Apri link nella visualizzazione a destra</translation>
- <translation id="2920852127376356161">Non autorizzati a gestire protocolli</translation>
- <translation id="2921081876747860777">Crea una password per proteggere i tuoi dati locali.</translation>
-@@ -3155,11 +3160,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="3130863904455712965">Cronologia e altro ancora</translation>
- <translation id="313205617302240621">Hai dimenticato la password?</translation>
- <translation id="3132277757485842847">Impossibile mantenere una connessione col telefono. Assicurati che il tuo telefono sia nelle vicinanze, sbloccato e che il Bluetooth e il Wi-Fi siano attivi.</translation>
- <translation id="3132896062549112541">Regola</translation>
- <translation id="3132996321662585180">Aggiorna ogni giorno</translation>
--<translation id="3134312457920437826">Impossibile installare l'estensione perché utilizza una versione del manifest non supportata.</translation>
-+<translation id="3134312457920437826">Impossibile installare l'estensione perché utilizza una versione manifest non supportata.</translation>
- <translation id="3134393957315651797">Seleziona lo stato dell'esperimento <ph name="EXPERIMENT_NAME" />. Descrizione dell'esperimento: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Avatar giallo predefinito</translation>
- <translation id="3141093262818886744">Apri comunque</translation>
- <translation id="3141318088920353606">In ascolto…</translation>
- <translation id="3142562627629111859">Nuovo gruppo</translation>
 @@ -3747,10 +3754,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Se consenti ai dispositivi ChromeOS di inviare i report automatici, ci aiuti a capire a quali problemi e miglioramenti dare la priorità in ChromeOS. Questi report possono includere, ad esempio, informazioni su quando ChromeOS ha un arresto anomalo, sulle funzionalità che sono state utilizzate o sulla quantità di memoria solitamente impiegata.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Puoi attivare o disattivare l'invio di questi report in qualsiasi momento nelle impostazioni del dispositivo ChromeOS di tuo figlio. Se sei un amministratore di dominio, puoi modificare questa impostazione nella Console di amministrazione.<ph name="END_PARAGRAPH2" /></translation>
@@ -75,19 +49,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Questa procedura potrebbe richiedere alcuni minuti. Configurazione del container Linux in corso.</translation>
  <translation id="3562655211539199254">Visualizza le schede recenti di Chrome dal tuo telefono</translation>
  <translation id="356268274299520831">Modifica sul sito</translation>
-@@ -4204,11 +4212,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="3834728400518755610">La modifica dell'impostazione del microfono richiede l'arresto di Linux. Arresta Linux per continuare.</translation>
- <translation id="3834775135533257713">Impossibile aggiungere l'applicazione "<ph name="TO_INSTALL_APP_NAME" />" perché è in conflitto con "<ph name="INSTALLED_APP_NAME" />".</translation>
- <translation id="3835904559946595746">Impossibile ripristinare la copia di backup di Linux</translation>
- <translation id="383669374481694771">Si tratta di informazioni generali su questo dispositivo e sulla relativa modalità di utilizzo, ad esempio il livello della batteria, l'attività nelle app e nel sistema e gli errori. I dati saranno utilizzati per migliorare Android e alcune informazioni aggregate saranno utili anche alle app e ai partner di Google, come ad esempio agli sviluppatori Android, che potranno migliorare i propri prodotti e le proprie app.</translation>
- <translation id="3837569373891539515">Puoi selezionare tutte le risposte pertinenti. Puoi trovare queste opzioni anche nelle Impostazioni al termine della configurazione di <ph name="DEVICE_TYPE" />.</translation>
--<translation id="3838085852053358637">Caricamento estensione non riuscito</translation>
-+<translation id="3838085852053358637">Impossibile caricare l'estensione</translation>
- <translation id="3838486795898716504">Altre <ph name="PAGE_TITLE" /></translation>
- <translation id="383891835335927981">Non è stato aumentato o diminuito lo zoom di alcun sito</translation>
- <translation id="3839516600093027468">Impedisci sempre a <ph name="HOST" /> di leggere gli appunti</translation>
- <translation id="3840096463915153852">Cronologia conversazione</translation>
- <translation id="3841282988425489367">Impossibile configurare Steam per Chromebook (beta)</translation>
 @@ -4341,11 +4349,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="3924788966103416622">Un'app esterna richiede il controllo completo di questa sessione di Chrome per eseguire il debug. Ciò include l'accesso ai dati salvati, ai cookie e ai dati dei siti, nonché la possibilità di visitare qualsiasi URL.</translation>
  <translation id="3925573269917483990">Fotocamera:</translation>
@@ -201,32 +162,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organizza visualizzazione divisa</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossibile attivare il debug ADB. Vai alle impostazioni e riprova.</translation>
-@@ -7818,11 +7834,11 @@ Puoi assegnare più sensori a questa azione.</translation>
- <translation id="6367853307713830174">Gemini mostra i passaggi che segue e ti chiede conferma prima di eseguire attività sensibili. Puoi interromperlo o assumere il controllo in qualsiasi momento.</translation>
- <translation id="6367985768157257101">Ricevere con Condivisione nelle vicinanze?</translation>
- <translation id="6368157733310917710">&amp;Indirizzi e altro</translation>
- <translation id="6368276408895187373">Attiva - <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">Registrazione aziendale</translation>
--<translation id="6370021412472292592">Impossibile caricare il file manifest.</translation>
-+<translation id="6370021412472292592">Impossibile caricare il manifesto.</translation>
- <translation id="6370551072524410110">Ricerca + Maiusc + Backspace</translation>
- <translation id="637135143619858508">Larga</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">Riprova</translation>
- <translation id="637642201764944055">Le versioni precedenti delle app di Chrome non si apriranno più sui dispositivi Linux dopo dicembre 2022. Contatta l'amministratore per eseguire l'aggiornamento a una nuova versione o per rimuovere questa app.</translation>
-@@ -8705,11 +8721,11 @@ Hai altre # password compromesse. Gestore delle password di Google consiglia di
- <translation id="6983507711977005608">Disconnetti rete con tethering istantaneo</translation>
- <translation id="6983783921975806247">OID registrato</translation>
- <translation id="6983890893900549383">esc</translation>
- <translation id="698428203349952091">Aggiungi sito all'elenco dei siti non consentiti</translation>
- <translation id="6985235333261347343">Agente di recupero chiavi Microsoft</translation>
--<translation id="698524779381350301">Consenti accesso automatico ai seguenti siti</translation>
-+<translation id="698524779381350301">Consenti automaticamente l'accesso ai seguenti siti</translation>
- <translation id="6985607387932385770">Stampanti</translation>
- <translation id="6988094684494323731">Avvio del container Linux</translation>
- <translation id="6988403677482707277">Scheda spostata all'inizio della tabstrip</translation>
- <translation id="6988572888918530647">Gestisci il tuo Account Google</translation>
- <translation id="6989274756151920076">Resta qui</translation>
 @@ -9087,10 +9103,11 @@ Hai altre # password compromesse. Gestore delle password di Google consiglia di
  <translation id="7260206782629605806">Se diminuisci la soglia, puoi usare un movimento impercettibile. Se aumenti la soglia, potresti aver bisogno di fare un movimento più esagerato.</translation>
  <translation id="7260802376010589729">Usa il tasto "C" per rilasciare un pulsante del mouse</translation>
@@ -239,19 +174,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Impossibile installare la macchina virtuale. Riprova o contatta l'amministratore. Codice di errore: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Solleva ripetutamente il dito per aggiungere le varie parti dell'impronta</translation>
  <translation id="7267898843336437186">Seleziona una cartella visibile da questo sito</translation>
-@@ -9989,11 +10007,11 @@ Premi un sensore o un tasto assegnato per rimuovere l'assegnazione.</translation
- <translation id="787268756490971083">Off</translation>
- <translation id="7872758299142009420">Troppi gruppi nidificati: <ph name="ERROR_LINE" /></translation>
- <translation id="7873386145597434863">Steam per Chromebook</translation>
- <translation id="7874257161694977650">Sfondi di Chrome</translation>
- <translation id="7876027585589532670">Impossibile modificare la scorciatoia</translation>
--<translation id="7876243839304621966">Rimuovi tutto</translation>
-+<translation id="7876243839304621966">Rimuovi tutte</translation>
- <translation id="7877126887274043657">Correggi il &amp;problema di sincronizzazione</translation>
- <translation id="7877451762676714207">Errore del server sconosciuto. Riprova o contatta l'amministratore del server.</translation>
- <translation id="7879172417209159252">Impossibile usare l'estensione</translation>
- <translation id="7879478708475862060">Segui modalità immissione</translation>
- <translation id="7879631849810108578">Scorciatoia impostata: <ph name="IDS_SHORT_SET_COMMAND" /></translation>
 @@ -10195,10 +10213,11 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
  <translation id="8004507136466386272">Parole</translation>
  <translation id="8004582292198964060">Browser</translation>

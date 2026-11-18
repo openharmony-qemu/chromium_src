@@ -1585,7 +1585,7 @@
 <translation id="2204168219363024184">Чтобы создать ключ доступа в Google Менеджере паролей, подтвердите свою личность</translation>
 <translation id="2204387456724731099">Не удалось перевести выбранный текст</translation>
 <translation id="2204613850236199029">Информация удалена</translation>
-<translation id="2207116775853792104">Оставить расширение</translation>
+<translation id="2207116775853792104">Не удалять это расширение</translation>
 <translation id="2208283860517704341">Поделиться учетными данными (<ph name="CREDENTIAL_TYPE" />)</translation>
 <translation id="2209841631181508629">Чтобы продолжить, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> передаст этому сайту ваши данные (<ph name="FIELDS_STRING" />). Ознакомьтесь с <ph name="BEGIN_LINK" />условиями использования<ph name="END_LINK" /> сайта.</translation>
 <translation id="2211043920024403606">Данные профиля</translation>
@@ -1766,7 +1766,7 @@
 <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – требуется разрешение. Нажмите Ctrl + Косая черта, чтобы ответить.</translation>
 <translation id="234889437187286781">При загрузке данных произошла ошибка.</translation>
 <translation id="2349610121459545414">По-прежнему предоставлять этому сайту доступ к моим геоданным</translation>
-<translation id="2350133097354918058">Перезапущено.</translation>
+<translation id="2350133097354918058">Загружено повторно</translation>
 <translation id="235028206512346451">Когда вы отходите от своего устройства, его экран автоматически блокируется. Если вы перед экраном, он остается включенным дольше. Если вы не используете блокировку экрана, устройство перейдет в спящий режим.</translation>
 <translation id="2351923523007389195">Разрешено (<ph name="PERMISSION_DETAILS" />). Предоставьте <ph name="LINK_BEGIN" />доступ к геоданным на уровне системы<ph name="LINK_END" />.</translation>
 <translation id="2352662711729498748">&lt; 1 МБ</translation>
@@ -2831,7 +2831,7 @@
 <translation id="3132277757485842847">Не удалось сохранить подключение к телефону. Убедитесь, что телефон находится рядом, он разблокирован и на нем включены Bluetooth и Wi-Fi.</translation>
 <translation id="3132896062549112541">Правило</translation>
 <translation id="3132996321662585180">Обновлять ежедневно</translation>
-<translation id="3134312457920437826">Не удалось установить расширение, так как в нем используется неподдерживаемая версия манифеста.</translation>
+<translation id="3134312457920437826">Невозможно установить расширение, так как оно использует неподдерживаемую версию манифеста.</translation>
 <translation id="3134393957315651797">Выберите состояние для эксперимента "<ph name="EXPERIMENT_NAME" />". Описание эксперимента: <ph name="EXPERIMENT_DESCRIPTION" />.</translation>
 <translation id="3134822828309700120">Разрешить другим приложениям Gemini искать информацию в интернете удаленно с любого устройства</translation>
 <translation id="3139925690611372679">Аватар по умолчанию (желтый)</translation>
@@ -3806,7 +3806,7 @@
 <translation id="3829765597456725595">Общая папка SMB</translation>
 <translation id="3830470485672984938">Использовать другой ключ доступа</translation>
 <translation id="3834728400518755610">Настройки микрофона были изменены. Чтобы продолжить, завершите работу Linux.</translation>
-<translation id="3838085852053358637">Ошибка загрузки</translation>
+<translation id="3838085852053358637">Не удалось загрузить расширение</translation>
 <translation id="3838486795898716504">Другие страницы с заголовком <ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">Нет сайтов с измененным масштабом</translation>
 <translation id="3839108710633244251">Чтобы видеть историю с других устройств, войдите в аккаунт <ph name="EMAIL" /> и синхронизируйте с ним историю и вкладки. Сохраненная информация и другие сведения также появятся на всех устройствах. Синхронизацию можно в любой момент отключить в настройках. Google может персонализировать Поиск и другие сервисы с учетом истории.</translation>
@@ -7049,7 +7049,7 @@
 <translation id="6367985768157257101">Принять через Обмен с окружением?</translation>
 <translation id="6368276408895187373">Включен: <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">Сочетания клавиш для функций и расширений</translation>
-<translation id="6370021412472292592">Не удалось загрузить манифест.</translation>
+<translation id="6370021412472292592">Невозможно загрузить манифест.</translation>
 <translation id="6370551072524410110">Поиск + Shift + Backspace</translation>
 <translation id="637135143619858508">Большой межстрочный интервал</translation>
 <translation id="6372413553057593904">Неактивная вкладка в окне "<ph name="WINDOW_TITLE" />"</translation>
@@ -7152,7 +7152,7 @@
 <translation id="6453921811609336127">Чтобы переключиться на следующий способ ввода, нажмите <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />Пробел<ph name="END_SPACE" /><ph name="END_SHORTCUT" /></translation>
 <translation id="645433497989692531">Все данные о работе в браузере будут удалены с устройства. Чтобы восстановить их, войдите в аккаунт</translation>
 <translation id="6454456397828627257">Параллельный</translation>
-<translation id="6455264371803474013">На выбранных сайтах</translation>
+<translation id="6455264371803474013">Определенные веб-сайты</translation>
 <translation id="6455521402703088376">Отключено • Разработчик отменил публикацию этого расширения</translation>
 <translation id="6455894534188563617">&amp;Новая папка</translation>
 <translation id="6456162045957729200">Объясни, что это значит</translation>
@@ -7874,7 +7874,7 @@
 <translation id="6983890893900549383">Esc</translation>
 <translation id="698428203349952091">Добавить сайты, которым запрещено показывать уведомления</translation>
 <translation id="6985235333261347343">Агент восстановления ключей Microsoft</translation>
-<translation id="698524779381350301">Автоматически разрешать доступ к следующим сайтам</translation>
+<translation id="698524779381350301">Автоматически разрешать доступ к следующим веб-сайтам</translation>
 <translation id="6985607387932385770">Принтеры</translation>
 <translation id="6986887242592019603">Попробуйте свернуть панель вкладок, чтобы освободить место.</translation>
 <translation id="6988403677482707277">Вкладка перемещена в начало панели</translation>
@@ -8506,7 +8506,7 @@
 <translation id="7466431077154602932">Компактный вид</translation>
 <translation id="7466861475611330213">Стиль пунктуации</translation>
 <translation id="7467547999067230412">Сделать поиск эффективнее с помощью вкладок, файлов или ИИ-инструмента</translation>
-<translation id="746861123368584540">Расширение загружено.</translation>
+<translation id="746861123368584540">Расширение загружено</translation>
 <translation id="7470131554696493512">Запрещать аксессуарам Thunderbolt и USB4 доступ к оперативной памяти и ее совместное использование</translation>
 <translation id="7470274830728993952">Присоединиться к группе вкладок</translation>
 <translation id="7470284766345262333">Этот аккаунт не связан с Google, поэтому такие функции, как синхронизация Chrome, недоступны.</translation>

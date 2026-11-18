@@ -40,15 +40,3 @@ diff a/chrome/app/resources/chromium_strings_en-GB.xtb b/chrome/app/resources/ch
  <translation id="3651803019964686660">To send a number from <ph name="ORIGIN" /> to your Android phone, sign in to Chromium on both devices.</translation>
  <translation id="3667616615096815454">Unable to install, the application is unknown to the server.</translation>
  <translation id="3675854891107786059">Use your <ph name="BEGIN_LINK" />own passphrase<ph name="END_LINK" /> to encrypt all the Chromium data in your Google Account. Payment methods and addresses from Google Pay won't be encrypted. Browsing history from Chromium won't sync.</translation>
-@@ -619,10 +627,11 @@ Google Chrome is unable to recover your settings.</translation>
- <translation id="8105840573057009683">Chromium needs location permission for this site</translation>
- <translation id="8118331347066725040">Send feedback for search with Lens</translation>
- <translation id="8133124826068723441">Chromium OS could not sync your data because sync is not available for your domain.</translation>
- <translation id="813913629614996137">Initialising...</translation>
- <translation id="81770708095080097">This file is dangerous, so Chromium has blocked it.</translation>
-+<translation id="8203309434113072810">Warning: Browser cannot prevent extensions from recording your browsing history. To disable this extension in Incognito mode, unselect this option.</translation>
- <translation id="8177472873527554730">Can't find content in page</translation>
- <translation id="8200109504272824693">Enter your passphrase to use and save Chromium data in your account, <ph name="USER_EMAIL" /></translation>
- <translation id="8221491193165283816">You usually block notifications. To let this site notify you, click here.</translation>
- <translation id="8223363452568144035">To use your camera, give Chromium access in <ph name="BEGIN_LINK" />system settings<ph name="END_LINK" /></translation>
- <translation id="8232193495299001329">Chromium can't verify where this extension comes from, and it might be unsafe. Remove it from Chromium so that it can no longer see and change your data on sites that you visit, including personal info.</translation>

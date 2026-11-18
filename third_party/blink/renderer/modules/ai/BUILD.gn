@@ -81,4 +81,9 @@ blink_modules_sources("ai") {
     "//third_party/blink/renderer/modules/canvas",
     "//third_party/blink/renderer/modules/webaudio",
   ]
+  if (arkweb_ai) {
+    sources += ["//arkweb/chromium_ext/third_party/blink/renderer/modules/ai/on_device_translation/language_detector_ohos.cc"]
+    sources += ["//arkweb/chromium_ext/third_party/blink/renderer/modules/ai/on_device_translation/language_detector_ohos.h"]
+  }
+
 }

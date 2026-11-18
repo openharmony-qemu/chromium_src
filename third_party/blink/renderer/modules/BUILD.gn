@@ -10,6 +10,10 @@ import("//testing/libfuzzer/fuzzer_test.gni")
 import("//third_party/blink/renderer/bindings/bindings.gni")
 import("//third_party/blink/renderer/build/scripts/scripts.gni")
 import("//third_party/blink/renderer/modules/modules.gni")
+
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
 import("//third_party/blink/renderer/platform/blink_fuzzer_test.gni")
 
 if (is_android) {
@@ -829,6 +833,10 @@ source_set("unit_tests") {
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
   # enable the diagnostic by removing this line.
   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
+  if (is_arkweb && arkweb_ai) {
+    sources += arkweb_third_party_blink_renderer_modules_unittest_sources
+  }
+
 }
 
 if (is_ios) {

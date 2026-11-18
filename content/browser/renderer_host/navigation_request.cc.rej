@@ -222,16 +222,3 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
  
    const PolicyContainerPolicies& policies =
        policy_container_builder_->FinalPolicies();
-@@ -9007,11 +9359,11 @@ NavigationRequest::GetOriginForURLLoaderFactoryAfterResponse() {
- void NavigationRequest::WriteIntoTrace(
-     perfetto::TracedProto<TraceProto> ctx) const {
-   ctx->set_navigation_id(navigation_id_);
-   ctx->set_has_committed(HasCommitted());
-   ctx->set_is_error_page(IsErrorPage());
--  ctx.Set(TraceProto::kFrameTreeNode, frame_tree_node_);
-+  ctx.Set(TraceProto::kFrameTreeNode, frame_tree_node());
-   if (state_ >= WILL_PROCESS_RESPONSE)
-     ctx.Set(TraceProto::kRenderFrameHost, GetRenderFrameHost());
- 
-   perfetto::TracedDictionary dict = std::move(ctx).AddDebugAnnotations();
-   dict.Add("url", common_params_->url);

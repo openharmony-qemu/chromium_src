@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">Ripara app</translation>
 <translation id="3908501907586732282">Attiva estensione</translation>
 <translation id="3927932062596804919">Non consentire</translation>
+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" ha richiesto autorizzazioni aggiuntive</translation>
 <translation id="3984413272403535372">Errore durante la firma dell'estensione.</translation>
 <translation id="4014432863917027322">Riparare "<ph name="EXTENSION_NAME" />"?</translation>
 <translation id="4061696872429826774">Un altro programma sul computer ha aggiunto un'estensione che potrebbe modificare il funzionamento di Chromium.
@@ -100,6 +101,7 @@
 <translation id="5972529113578162692">L'amministratore di questo computer richiede che l'estensione <ph name="EXTENSION_NAME" /> sia installata. Non è possibile disinstallarla.</translation>
 <translation id="6027032947578871493">Prodotto sconosciuto <ph name="PRODUCT_ID" /> di <ph name="VENDOR_NAME" /> (numero di serie <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> del fornitore <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">Potrebbe:</translation>
 <translation id="6204922163963157461">Un altro programma sul computer ha aggiunto un'app che potrebbe modificare il funzionamento di Chromium.
 
 <ph name="EXTENSION_NAME" /></translation>

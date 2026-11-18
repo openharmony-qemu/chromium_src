@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">Reparar aplicación</translation>
 <translation id="3908501907586732282">Habilitar extensión</translation>
 <translation id="3927932062596804919">Denegar</translation>
+<translation id="3976453919940566636">“<ph name="EXTENSION_NAME" />” ha solicitado permisos adicionales</translation>
 <translation id="3984413272403535372">Se ha producido un error al firmar la extensión.</translation>
 <translation id="4014432863917027322">¿Reparar "<ph name="EXTENSION_NAME" />"?</translation>
 <translation id="4061696872429826774">Otro programa de tu ordenador ha añadido una extensión que puede cambiar el funcionamiento de Chromium.
@@ -100,6 +101,7 @@
 <translation id="5972529113578162692"><ph name="EXTENSION_NAME" /> no se puede desinstalar porque el administrador de este ordenador requiere que esté instalado.</translation>
 <translation id="6027032947578871493">Producto <ph name="PRODUCT_ID" /> de <ph name="VENDOR_NAME" /> desconocido (número de serie <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> del proveedor <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">Podrá hacer lo siguiente:</translation>
 <translation id="6204922163963157461">Otro programa de tu ordenador ha añadido una aplicación que puede cambiar el funcionamiento de Chromium.
 
 <ph name="EXTENSION_NAME" /></translation>

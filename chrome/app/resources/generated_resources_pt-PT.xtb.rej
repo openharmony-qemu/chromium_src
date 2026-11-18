@@ -36,18 +36,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="5246282308050205996"><ph name="APP_NAME" /> falhou. Clique neste balão para reiniciar a aplicação.</translation>
  <translation id="5247051749037287028">Nome a apresentar (opcional)</translation>
  <translation id="5247243947166567755">Selecionar <ph name="BOOKMARK_TITLE" /></translation>
-@@ -7529,10 +7543,11 @@ Certifique-se de que não revela informações confidenciais.</translation>
- <translation id="6163376401832887457">Definições Kerberos</translation>
- <translation id="6163522313638838258">Expandir tudo...</translation>
- <translation id="6164393601566177235">Adicione sites</translation>
- <translation id="6164832038898943453">Adicionar idiomas à opção Traduzir automaticamente</translation>
- <translation id="6165508094623778733">Saiba mais</translation>
-+<translation id="6168969225840255250">Pode:</translation>
- <translation id="6169040057125497443">Verifique o microfone.</translation>
- <translation id="6169967265765719844">Pode gerir as autorizações de jogos e apps instalados através do Steam nas <ph name="LINK_BEGIN" />definições da app Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Organizar vista dividida</translation>
- <translation id="6170470584681422115">Sanduíche</translation>
- <translation id="6170498031581934115">Não foi possível ativar a depuração do adb. Aceda às Definições e tente novamente.</translation>
 @@ -10201,10 +10219,11 @@ Mantenha o seu ficheiro de chave num local seguro, pois irá precisar dele para
  <translation id="8004507136466386272">Palavras</translation>
  <translation id="8004582292198964060">Navegador</translation>

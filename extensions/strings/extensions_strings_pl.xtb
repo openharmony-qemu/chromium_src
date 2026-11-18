@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">Napraw aplikację</translation>
 <translation id="3908501907586732282">Włącz rozszerzenie</translation>
 <translation id="3927932062596804919">Odmawiaj</translation>
+<translation id="3976453919940566636"><ph name="EXTENSION_NAME" /> żąda dodatkowych uprawnień</translation>
 <translation id="3984413272403535372">Błąd podczas podpisywania rozszerzenia.</translation>
 <translation id="4014432863917027322">Naprawić „<ph name="EXTENSION_NAME" />”?</translation>
 <translation id="4061696872429826774">Inny program na Twoim komputerze dodał rozszerzenie, które może zmieniać sposób działania Chromium.
@@ -100,6 +101,7 @@
 <translation id="5972529113578162692">Administrator tego urządzenia wymaga, by było na nim zainstalowane rozszerzenie <ph name="EXTENSION_NAME" />. Nie można go odinstalować.</translation>
 <translation id="6027032947578871493">Nieznany produkt <ph name="PRODUCT_ID" /> firmy <ph name="VENDOR_NAME" /> (numer seryjny <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> wyprodukowany przez <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">Może:</translation>
 <translation id="6204922163963157461">Inny program na Twoim komputerze dodał aplikację, która może zmienić działanie Chromium.
 
 <ph name="EXTENSION_NAME" /></translation>

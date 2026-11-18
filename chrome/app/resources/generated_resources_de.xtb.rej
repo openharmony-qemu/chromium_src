@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/generated_resources_de.xtb	(rejected hunks)
-@@ -4410,10 +4418,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
- <translation id="3974514184580396500">Mit „Weiter“ bewegst du den Fokus auf dem Bildschirm nach vorn</translation>
- <translation id="3975017815357433345">Autobahn</translation>
- <translation id="3975201861340929143">Erklärung</translation>
- <translation id="3975565978598857337">Fehler bei Verbindungsaufbau mit Server für diesen Bereich</translation>
- <translation id="3976108569178263973">Es sind keine Drucker verfügbar.</translation>
-+<translation id="3976453919940566636">„<ph name="EXTENSION_NAME" />“ hat zusätzliche Berechtigungen angefordert</translation>
- <translation id="397703832102027365">Aktualisierung wird abgeschlossen...</translation>
- <translation id="3977886311744775419">Bei diesem Netzwerktyp werden keine automatischen Updates heruntergeladen. Du kannst aber manuell nach Updates suchen.</translation>
- <translation id="3978325380690188371">Einfingerbedienung nicht verfügbar, wenn ChromeVox aktiviert ist</translation>
- <translation id="3978732922947854545">Chrome macht PDFs besser</translation>
- <translation id="3979093622823535817">An Besprechung „<ph name="MEETING_TITLE" />“ teilnehmen</translation>
 @@ -6209,11 +6222,11 @@ Zum Herauszoomen drücke Strg + Alt + „Helligkeit verringern“.</translatio
  <translation id="5240931875940563122">Mit Android-Smartphone anmelden</translation>
  <translation id="5241689948221696942">Für einige Produkte werden Rezensionen aus dem Web in Vergleichstabellen zusammengefasst</translation>
@@ -50,15 +38,3 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">Firmware-Updates wurden von deinem Administrator deaktiviert.</translation>
  <translation id="5920543303088087579">Die Möglichkeit einer Verbindung zu diesem Netzwerk wurde von deinem Administrator deaktiviert</translation>
  <translation id="5922493635960054020">Blockiert den Zugriff auf den JavaScript-Optimierer auf Websites, die du zum ersten Mal aufrufst. Erfordert Safe Browsing.</translation>
-@@ -7517,10 +7531,11 @@ Du kannst dieser Aktion mehrere Schalter zuweisen.</translation>
- <translation id="6163376401832887457">Kerberos-Einstellungen</translation>
- <translation id="6163522313638838258">Alle maximieren...</translation>
- <translation id="6164393601566177235">Websites hinzufügen</translation>
- <translation id="6164832038898943453">Sprachen hinzufügen, die automatisch übersetzt werden sollen</translation>
- <translation id="6165508094623778733">Weitere Informationen</translation>
-+<translation id="6168969225840255250">Es könnte:</translation>
- <translation id="6169040057125497443">Überprüfe dein Mikrofon.</translation>
- <translation id="6169967265765719844">Berechtigungen für Spiele und Apps, die über Steam installiert wurden, können in den <ph name="LINK_BEGIN" />Einstellungen der Steam-App<ph name="LINK_END" /> verwaltet werden.</translation>
- <translation id="6170313103929479668">Geteilte Ansicht anordnen</translation>
- <translation id="6170470584681422115">Sandwich</translation>
- <translation id="6170498031581934115">Die ADB-Fehlerbehebung konnte nicht aktiviert werden. Öffne die Einstellungen und versuche es noch einmal.</translation>

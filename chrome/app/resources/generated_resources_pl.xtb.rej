@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/generated_resources_pl.xtb	(rejected hunks)
-@@ -4395,10 +4403,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="3974514184580396500">Kliknij „Dalej”, aby przejść do następnego elementu na ekranie</translation>
- <translation id="3975017815357433345">Autostrada</translation>
- <translation id="3975201861340929143">Objaśnienie</translation>
- <translation id="3975565978598857337">Nie udało się połączyć z serwerem obszaru</translation>
- <translation id="3976108569178263973">Brak dostępnych drukarek.</translation>
-+<translation id="3976453919940566636"><ph name="EXTENSION_NAME" /> żąda dodatkowych uprawnień</translation>
- <translation id="397703832102027365">Kończę...</translation>
- <translation id="3977886311744775419">W sieci tego typu aktualizacje nie są pobierane automatycznie, możesz jednak sprawdzić ręcznie, czy są dostępne.</translation>
- <translation id="3978325380690188371">Gdy włączony jest ChromeVox, klawisze trwałe są niedostępne.</translation>
- <translation id="3978732922947854545">Chrome ułatwia korzystanie z plików PDF</translation>
- <translation id="3979093622823535817">Dołącz do spotkania <ph name="MEETING_TITLE" /></translation>
 @@ -6194,11 +6207,11 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
  <translation id="5240931875940563122">Zaloguj się, używając telefonu</translation>
  <translation id="5241689948221696942">W przypadku niektórych produktów tabele porównawcze zawierają podsumowanie opinii z internetu</translation>
@@ -63,18 +51,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">Aktualizacje oprogramowania zostały wyłączone przez administratora.</translation>
  <translation id="5920543303088087579">Możliwość połączenia się z tą siecią została wyłączona przez administratora</translation>
  <translation id="5922493635960054020">Blokuj dostęp do optymalizatora JavaScriptu na nowo odwiedzanych stronach internetowych Wymaga Bezpiecznego przeglądania</translation>
-@@ -7504,10 +7518,11 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
- <translation id="6163376401832887457">Ustawienia Kerberos</translation>
- <translation id="6163522313638838258">Rozwiń wszystko...</translation>
- <translation id="6164393601566177235">Dodaj witryny</translation>
- <translation id="6164832038898943453">Dodaj języki, które mają być tłumaczone automatycznie</translation>
- <translation id="6165508094623778733">Dowiedz się więcej</translation>
-+<translation id="6168969225840255250">Może:</translation>
- <translation id="6169040057125497443">Sprawdź mikrofon.</translation>
- <translation id="6169967265765719844">Uprawnieniami gier i aplikacji zainstalowanych za pomocą aplikacji Steam można zarządzać w <ph name="LINK_BEGIN" />jej ustawieniach<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Uporządkuj widok podzielony</translation>
- <translation id="6170470584681422115">Kanapka</translation>
- <translation id="6170498031581934115">Nie udało sie włączyć debugowania ADB. Otwórz Ustawienia i spróbuj ponownie.</translation>
 @@ -11368,11 +11390,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="8807632654848257479">Stabilny</translation>
  <translation id="8808478386290700967">Chrome Web Store</translation>

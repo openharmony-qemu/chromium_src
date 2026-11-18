@@ -88,15 +88,3 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">Функция обновления встроенного ПО отключена администратором</translation>
  <translation id="5920543303088087579">Администратор запретил подключаться к этой сети</translation>
  <translation id="5922493635960054020">Блокировать доступ к оптимизатору JavaScript на сайтах, которые вы посещаете впервые. Необходимо включить Безопасный просмотр.</translation>
-@@ -7528,10 +7542,11 @@
- <translation id="6163376401832887457">Настройки Kerberos</translation>
- <translation id="6163522313638838258">Развернуть все...</translation>
- <translation id="6164393601566177235">Добавление сайтов</translation>
- <translation id="6164832038898943453">Добавить языки, страницы на которых будут автоматически переводиться</translation>
- <translation id="6165508094623778733">Подробнее</translation>
-+<translation id="6168969225840255250">Оно может:</translation>
- <translation id="6169040057125497443">Проверьте микрофон.</translation>
- <translation id="6169967265765719844">Вы можете управлять разрешениями для игр и приложений, установленных через Steam, <ph name="LINK_BEGIN" />в настройках этой платформы<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Упорядочить параллельный просмотр</translation>
- <translation id="6170470584681422115">Сэндвич</translation>
- <translation id="6170498031581934115">Не удалось включить отладку с ADB. Перейдите в настройки и повторите попытку.</translation>

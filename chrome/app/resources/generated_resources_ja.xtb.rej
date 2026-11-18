@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/generated_resources_ja.xtb	(rejected hunks)
-@@ -4407,10 +4415,11 @@
- <translation id="3974514184580396500">画面上のフォーカスを次に移動させるには [次へ] を使用します</translation>
- <translation id="3975017815357433345">高速道路</translation>
- <translation id="3975201861340929143">説明</translation>
- <translation id="3975565978598857337">レルムのサーバーに接続できませんでした</translation>
- <translation id="3976108569178263973">利用できるプリンタがありません。</translation>
-+<translation id="3976453919940566636">「<ph name="EXTENSION_NAME" />」が追加の権限を求めています</translation>
- <translation id="397703832102027365">最終処理中...</translation>
- <translation id="3977886311744775419">このネットワーク タイプでは自動更新はダウンロードされませんが、手動で更新を確認できます。</translation>
- <translation id="3978325380690188371">ChromeVox が有効になっている場合、固定キーは利用できません</translation>
- <translation id="3978732922947854545">Chrome で PDF が使いやすく</translation>
- <translation id="3979093622823535817">会議 <ph name="MEETING_TITLE" /> に参加</translation>
 @@ -6202,11 +6215,11 @@
  <translation id="5240931875940563122">Android スマートフォンでログイン</translation>
  <translation id="5241689948221696942">一部の商品について、ウェブから収集したレビューの概要が比較表に表示されます</translation>
@@ -24,18 +12,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> がクラッシュしました。このバルーンをクリックして再起動してください。</translation>
  <translation id="5247051749037287028">表示名（省略可）</translation>
  <translation id="5247243947166567755"><ph name="BOOKMARK_TITLE" /> を選択</translation>
-@@ -7512,10 +7526,11 @@
- <translation id="6163376401832887457">Kerberos 設定</translation>
- <translation id="6163522313638838258">すべてを展開...</translation>
- <translation id="6164393601566177235">サイトの追加</translation>
- <translation id="6164832038898943453">自動翻訳する言語を追加</translation>
- <translation id="6165508094623778733">詳細</translation>
-+<translation id="6168969225840255250">以下が可能になります。</translation>
- <translation id="6169040057125497443">マイクを確認してください。</translation>
- <translation id="6169967265765719844">Steam 経由でインストールしたゲームやアプリの権限は、<ph name="LINK_BEGIN" />Steam アプリの設定<ph name="LINK_END" />で管理できます。</translation>
- <translation id="6170313103929479668">分割表示を変更</translation>
- <translation id="6170470584681422115">サンドイッチ</translation>
- <translation id="6170498031581934115">ADB デバッグを有効にできませんでした。設定に移動して、もう一度お試しください。</translation>
 @@ -11374,11 +11396,11 @@
  <translation id="8807632654848257479">Stable</translation>
  <translation id="8808478386290700967">ウェブストア</translation>

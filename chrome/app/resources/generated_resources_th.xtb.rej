@@ -49,18 +49,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="5805697420284793859">ตัวจัดการหน้าต่าง</translation>
  <translation id="5806322307130093061"><ph name="FILE_NAME" /> กด Enter เพื่อลบไฟล์</translation>
  <translation id="5806447147478173900">พื้นที่เก็บข้อมูลทั้งหมดที่เว็บไซต์ต่างๆ ที่แสดงอยู่ใช้: <ph name="TOTAL_USAGE" /></translation>
-@@ -7520,10 +7534,11 @@
- <translation id="6163376401832887457">การตั้งค่า Kerberos</translation>
- <translation id="6163522313638838258">ขยายทั้งหมด...</translation>
- <translation id="6164393601566177235">เพิ่มเว็บไซต์</translation>
- <translation id="6164832038898943453">เพิ่มภาษาที่จะให้แปลโดยอัตโนมัติ</translation>
- <translation id="6165508094623778733">ดูข้อมูลเพิ่มเติม</translation>
-+<translation id="6168969225840255250">สามารถทำได้ดังนี้:</translation>
- <translation id="6169040057125497443">โปรดตรวจสอบไมโครโฟน</translation>
- <translation id="6169967265765719844">คุณสามารถจัดการสิทธิ์สำหรับเกมและแอปที่ติดตั้งผ่าน Steam ได้ใน<ph name="LINK_BEGIN" />การตั้งค่าแอป Steam<ph name="LINK_END" /></translation>
- <translation id="6170313103929479668">จัดเรียงมุมมองแบบแยก</translation>
- <translation id="6170470584681422115">แซนด์วิช</translation>
- <translation id="6170498031581934115">ปิดใช้การแก้ไขข้อบกพร่อง ADB ไม่ได้ ไปที่การตั้งค่าแล้วลองอีกครั้ง</translation>
 @@ -11384,11 +11406,11 @@
  <translation id="8807632654848257479">เสถียร</translation>
  <translation id="8808478386290700967">ร้านค้าบนเว็บ</translation>

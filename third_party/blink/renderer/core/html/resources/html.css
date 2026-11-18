@@ -1038,12 +1038,11 @@ option:-internal-spatial-navigation-focus {
     outline-offset: -1px;
 }
 
-input:not([type="range" i], [type="checkbox" i], [type="radio" i]) {
-  overflow: clip !important;
-  overflow-clip-margin: 0px !important;
-}
+/* ArkWeb not use Chromium's new input element default CSS style about "overflow:clip",
+   but still use "overflow:hidden". crbug.com/40877677 */
 
 input[type="image" i] {
+  overflow: clip !important;
   overflow-clip-margin: content-box !important;
 }
 

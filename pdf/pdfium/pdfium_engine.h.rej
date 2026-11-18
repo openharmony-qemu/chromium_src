@@ -1,18 +1,4 @@
 diff a/pdf/pdfium/pdfium_engine.h b/pdf/pdfium/pdfium_engine.h	(rejected hunks)
-@@ -896,11 +910,12 @@ class PDFiumEngine : public DocumentLoader::Client,
-   // Called once PDFium is finished rendering a page so that we draw our
-   // borders, highlighting etc.
-   void FinishPaint(size_t progressive_index, SkBitmap& image_data);
- 
-   // Stops any paints that are in progress.
--  void CancelPaints();
-+  // Returns the screen rects whose progressive paints were canceled.
-+  std::vector<gfx::Rect> CancelPaints();
- 
-   // Invalidates all pages. Use this when some global parameter, such as page
-   // orientation, has changed.
-   void InvalidateAllPages();
- 
 @@ -1402,15 +1435,24 @@ class PDFiumEngine : public DocumentLoader::Client,
    // Key: ID to identify a shape.
    // Value: The PDFium page object associated with the shape.

@@ -1639,6 +1639,9 @@ template("mojom") {
                        ":$output_target_name",
                        ":${target_name}_mojolpm",
                      ]
+        if (is_arkweb) {
+          visibility += [ "//arkweb/build:arkweb_prebuild_mojom" ]
+        }
         if (defined(invoker.testonly)) {
           testonly = invoker.testonly
         }

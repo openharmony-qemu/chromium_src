@@ -64,6 +64,9 @@ static_library("browser") {
     "utils.cc",
     "utils.h",
   ]
+  if (defined(arkweb_adblock) && arkweb_adblock) {
+    sources += arkweb_components_subresource_filter_content_browser_sources
+  }
   deps = [
     "//components/content_settings/browser",
     "//components/content_settings/core/browser",

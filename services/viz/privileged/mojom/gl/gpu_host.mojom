@@ -17,6 +17,44 @@ import "url/mojom/url.mojom";
 [EnableIf=is_win]
 import "ui/gfx/mojom/dxgi_info.mojom";
 
+[EnableIf=arkweb_blank_optimize]
+struct BlanklessSendInfo {
+  uint64 blankless_key;
+  uint32 nweb_id;
+  int32 lcp_time;
+  uint64 system_time;
+  int64 pref_hash;
+  int64 width;
+  int64 height;
+};
+
+[EnableIf=arkweb_blank_optimize]
+struct BlanklessBitmapMetadata {
+  int32 width;
+  int32 height;
+  int32 color_type;
+  int32 alpha_type;
+  uint64 size;
+};
+
+[EnableIf=arkweb_safebrowsing]
+struct SbBitmapMetadata {
+  int32 width;
+  int32 height;
+  int32 color_type;
+  int32 alpha_type;
+  uint64 size;
+};
+
+[EnableIf=arkweb_report_loss_frame]
+struct DynamicFrameDropData {
+  int64 start_time;
+  int32 duration;
+  int32 max_app_frame_time;
+  int32 web_id;
+};
+
+
 // Communication channel from the gpu process to the gpu host. This interface
 // should never have any sync function calls.
 interface GpuHost {
@@ -76,4 +114,21 @@ interface GpuHost {
 
   // Tells the GPU host to clear the shader disk cache.
   ClearGrShaderDiskCache();
+
+  // send snapshot to save
+  [EnableIf=arkweb_blank_optimize]
+  SendBlanklessSnapshotInfo(BlanklessSendInfo info, handle<shared_buffer> buffer, BlanklessBitmapMetadata metadata);
+
+  // clear snapshot
+  [EnableIf=arkweb_blank_optimize]
+  ClearBlanklessSnapshotInfo(uint64 blankless_key);
+
+  // send anti-fraud snapshot to browser
+  [EnableIf=arkweb_safebrowsing]
+  SendAntiFraudSnapshotInfo(handle<shared_buffer> buffer, SbBitmapMetadata metadata);
+
+
+  // report dynamic frame loss data from gpu process to browser process
+  [EnableIf=arkweb_report_loss_frame]
+  ReportDynamicFrameLoss(DynamicFrameDropData data);
 };

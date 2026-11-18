@@ -54,7 +54,7 @@ def filter_clang_args(clangargs):
                     i += 2
                     continue
 
-            if arg == '-ftime-trace':
+            if arg == '-ftime-trace' or arg.startswith('-fprofile-use='):
                 i += 1
                 continue
 

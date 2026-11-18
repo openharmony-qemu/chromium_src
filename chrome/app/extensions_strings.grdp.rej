@@ -1,33 +1,4 @@
 diff a/chrome/app/extensions_strings.grdp b/chrome/app/extensions_strings.grdp	(rejected hunks)
-@@ -26,19 +26,28 @@
-     Collect errors
-   </message>
-   <message name="IDS_EXTENSIONS_ENABLE_TOGGLE_TOOLTIP_DISABLED" desc="The tooltip for the enable extension toggle when the extension is disabled.">
-     This extension cannot read and change site information or run in the background
-   </message>
-+  <message name="IDS_EXTENSIONS_ENABLE_TOGGLE_TOOLTIP_DISABLED_V2" desc="The tooltip for the enable extension toggle when the extension is disabled.">
-+    This extension cannot read and modify site information or run in the background
-+  </message>
-   <message name="IDS_EXTENSIONS_ENABLE_TOGGLE_TOOLTIP_ENABLED" desc="The tooltip for the enable extension toggle when the extension is enabled but does not have host permissions.">
-     This extension may run in the background
-   </message>
-   <message name="IDS_EXTENSIONS_ENABLE_TOGGLE_TOOLTIP_ENABLED_WITH_SITE_ACCESS" desc="The tooltip for the enable extension toggle when the extension is enabled and has host permissions.">
-     This extension may read and change site information or run in the background
-   </message>
-+  <message name="IDS_EXTENSIONS_ENABLE_TOGGLE_TOOLTIP_ENABLED_WITH_SITE_ACCESS_V2" desc="The tooltip for the enable extension toggle when the extension is enabled and has host permissions.">
-+    This extension may read and modify site information or run in the background
-+  </message>
-   <message name="IDS_EXTENSIONS_ERROR_NO_ERRORS_CODE_MESSAGE" desc="The text displayed in the 'code' section when an extension has no errors.">
-     Nothing to see here, move along.
-   </message>
-+  <message name="IDS_EXTENSIONS_ERROR_NO_ERRORS_CODE_MESSAGE_V2" desc="The text displayed in the 'code' section when an extension has no errors.">
-+    Nothing here
-+  </message>
-   <message name="IDS_EXTENSIONS_INSTALL_DROP_TARGET" desc="Text on drop target for installing extensions.">
-     Drop to install
-   </message>
-   <message name="IDS_EXTENSIONS_INSTALL_WARNINGS" desc="The text which says that an extension has warnings when it was installed.">
-     There were warnings when trying to install this extension:
 @@ -281,10 +320,13 @@
      Description
    </message>

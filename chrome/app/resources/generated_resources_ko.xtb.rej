@@ -93,18 +93,6 @@ diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">분할 뷰 정렬</translation>
  <translation id="6170470584681422115">샌드위치</translation>
  <translation id="6170498031581934115">ADB 디버깅을 사용 설정할 수 없습니다. 설정으로 이동하여 다시 시도해 보세요.</translation>
-@@ -10213,10 +10231,11 @@ https://support.google.com/chromebook/?p=sm</translation>
- <translation id="8004507136466386272">단어</translation>
- <translation id="8004582292198964060">브라우저</translation>
- <translation id="8005600846065423578"><ph name="HOST" />에서 클립보드를 볼 수 있도록 항상 허용</translation>
- <translation id="8006630792898017994">스페이스바 또는 Tab</translation>
- <translation id="8006906484704059308">이 사이트에서 MIDI 기기를 제어하고 다시 프로그래밍하지 못하도록 계속 차단</translation>
-+<translation id="8008098599765575085">이 확장 프로그램은 사이트 정보를 읽고 수정할 수 있으며 백그라운드에서 실행할 수 있습니다</translation>
- <translation id="8008356846765065031">인터넷 연결이 끊겼습니다. 인터넷 연결을 확인하세요.</translation>
- <translation id="8008704580256716350">의심스러운 파일이 차단됨</translation>
- <translation id="8009196983040865987">탭 정리를 사용하면 추천 탭 그룹 생성을 위해 열린 탭의 제목과 URL이 Google로 전송됩니다.</translation>
- <translation id="8009225694047762179">비밀번호 관리</translation>
- <translation id="8010312870936510509"><ph name="TIME" />에 데이터가 동기화 암호로 암호화되었습니다. Google Pay의 결제 수단 및 주소는 암호화되지 않습니다.</translation>
 @@ -11406,11 +11428,11 @@ https://support.google.com/chromebook/?p=sm</translation>
  <translation id="8807632654848257479">안정</translation>
  <translation id="8808478386290700967">웹 스토어</translation>

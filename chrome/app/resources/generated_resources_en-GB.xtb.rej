@@ -60,18 +60,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="7395008140803590549">Unable to delete certificate</translation>
  <translation id="7395163818609347230">Resized windows to the right</translation>
  <translation id="7395774987022469191">Entire screen</translation>
-@@ -10212,10 +10247,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
- <translation id="8004507136466386272">Words</translation>
- <translation id="8004582292198964060">Browser</translation>
- <translation id="8005600846065423578">Always allow <ph name="HOST" /> to see the clipboard</translation>
- <translation id="8006630792898017994">Space or tab</translation>
- <translation id="8006906484704059308">Continue blocking this site from controlling and reprogramming your MIDI devices</translation>
-+<translation id="8008098599765575085">This extension may read and modify site information or run in the background</translation>
- <translation id="8008356846765065031">Internet disconnected. Please check your Internet connection.</translation>
- <translation id="8008704580256716350">Suspicious file blocked</translation>
- <translation id="8009196983040865987">When you use organise tabs, the titles and URLs of your open tabs are sent to Google to generate suggested tab groups</translation>
- <translation id="8009225694047762179">Manage passwords</translation>
- <translation id="8010312870936510509">Data was encrypted with your sync passphrase on <ph name="TIME" />. This doesn't include payment methods and addresses from Google Pay.</translation>
 @@ -10421,10 +10457,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
  <translation id="8141584439523427891">Opening in alternative browser now</translation>
  <translation id="8141725884565838206">Manage your passwords</translation>

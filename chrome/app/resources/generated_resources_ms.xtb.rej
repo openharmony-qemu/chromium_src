@@ -49,18 +49,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Susun paparan terpisah</translation>
  <translation id="6170470584681422115">Sandwic</translation>
  <translation id="6170498031581934115">Tidak dapat mendayakan penyahpepijatan ADB. Buka Tetapan dan cuba lagi.</translation>
-@@ -10212,10 +10231,11 @@ Simpan fail kunci anda di tempat selamat. Anda akan memerlukannya untuk mencipta
- <translation id="8004507136466386272">Perkataan</translation>
- <translation id="8004582292198964060">Penyemak Imbas</translation>
- <translation id="8005600846065423578">Sentiasa benarkan <ph name="HOST" /> untuk melihat papan keratan</translation>
- <translation id="8006630792898017994">Ruang atau Tab</translation>
- <translation id="8006906484704059308">Teruskan menyekat laman ini daripada mengawal dan mengatur cara semula peranti MIDI anda</translation>
-+<translation id="8008098599765575085">Sambungan ini mungkin membaca dan mengubah suai maklumat tapak atau berjalan dalam latar belakang</translation>
- <translation id="8008356846765065031">Internet terputus sambungan. Sila periksa sambungan internet anda.</translation>
- <translation id="8008704580256716350">Fail yang mencurigakan disekat</translation>
- <translation id="8009196983040865987">Apabila anda menggunakan tab atur, tajuk dan URL tab terbuka anda akan dihantar kepada Google untuk menjana kumpulan tab yang dicadangkan</translation>
- <translation id="8009225694047762179">Urus Kata Laluan</translation>
- <translation id="8010312870936510509">Data disulitkan dengan ungkapan laluan penyegerakan anda pada <ph name="TIME" />. Penyulitan ini tidak termasuk kaedah pembayaran dan alamat daripada Google Pay.</translation>
 @@ -11406,11 +11429,11 @@ Maklumat ini termasuk maklumat tentang perisian yang dipasang, fail, penyemak im
  <translation id="8807632654848257479">Stabil</translation>
  <translation id="8808478386290700967">Kedai Web</translation>

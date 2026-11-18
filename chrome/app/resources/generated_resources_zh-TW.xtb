@@ -9215,6 +9215,7 @@
 <translation id="8005600846065423578">一律允許 <ph name="HOST" /> 讀取剪貼簿</translation>
 <translation id="8006630792898017994">空格鍵或 Tab 鍵</translation>
 <translation id="8006906484704059308">繼續禁止這個網站控制 MIDI 裝置及重設程式</translation>
+<translation id="8008098599765575085">此擴充程式可能會讀取和變更網站資訊，或者在背景執行</translation>
 <translation id="8008704580256716350">已封鎖可疑檔案</translation>
 <translation id="8009225694047762179">管理密碼</translation>
 <translation id="8010312870936510509">資料已使用你在 <ph name="TIME" />設定的同步通關密語加密 (不包括 Google Pay 中的付款方式和地址)。</translation>

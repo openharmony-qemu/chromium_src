@@ -95,18 +95,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="6170313103929479668">調整分割畫面</translation>
  <translation id="6170470584681422115">三明治</translation>
  <translation id="6170498031581934115">無法啟用 ADB 偵錯。請前往「設定」，然後再試一次。</translation>
-@@ -10185,10 +10214,11 @@
- <translation id="8004507136466386272">字詞</translation>
- <translation id="8004582292198964060">瀏覽器</translation>
- <translation id="8005600846065423578">一律允許 <ph name="HOST" /> 讀取剪貼簿</translation>
- <translation id="8006630792898017994">空格鍵或 Tab 鍵</translation>
- <translation id="8006906484704059308">繼續禁止這個網站控制 MIDI 裝置及重設程式</translation>
-+<translation id="8008098599765575085">此擴充程式可能會讀取和變更網站資訊，或者在背景執行</translation>
- <translation id="8008356846765065031">網路連線中斷，請檢查你的網際網路連線。</translation>
- <translation id="8008704580256716350">已封鎖可疑檔案</translation>
- <translation id="8009196983040865987">使用分頁整理工具時，系統會將開啟的分頁標題和網址傳送給 Google，以產生建議的分頁群組</translation>
- <translation id="8009225694047762179">管理密碼</translation>
- <translation id="8010312870936510509">資料已使用你在 <ph name="TIME" />設定的同步通關密語加密 (不包括 Google Pay 中的付款方式和地址)。</translation>
 @@ -10394,10 +10424,11 @@
  <translation id="8141584439523427891">正在替代瀏覽器中開啟</translation>
  <translation id="8141725884565838206">管理你的密碼</translation>

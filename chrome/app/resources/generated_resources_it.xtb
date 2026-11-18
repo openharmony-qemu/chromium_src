@@ -9213,6 +9213,7 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
 <translation id="8005600846065423578">Consenti sempre a <ph name="HOST" /> di leggere gli appunti</translation>
 <translation id="8006630792898017994">Spazio o Tab</translation>
 <translation id="8006906484704059308">Continua a impedire a questo sito di controllare e riprogrammare i tuoi dispositivi MIDI</translation>
+<translation id="8008098599765575085">Questa estensione può leggere e modificare le informazioni del sito o essere eseguita in background</translation>
 <translation id="8008704580256716350">File sospetto bloccato</translation>
 <translation id="8009225694047762179">Gestisci password</translation>
 <translation id="8010312870936510509">I dati sono stati criptati con la tua passphrase di sincronizzazione il giorno <ph name="TIME" />. Non sono inclusi i metodi di pagamento e gli indirizzi di Google Pay.</translation>

@@ -93,18 +93,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Uporządkuj widok podzielony</translation>
  <translation id="6170470584681422115">Kanapka</translation>
  <translation id="6170498031581934115">Nie udało sie włączyć debugowania ADB. Otwórz Ustawienia i spróbuj ponownie.</translation>
-@@ -10177,10 +10195,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
- <translation id="8004507136466386272">Słowa</translation>
- <translation id="8004582292198964060">Przeglądarka</translation>
- <translation id="8005600846065423578">Zawsze zezwalaj stronie <ph name="HOST" /> na dostęp do schowka</translation>
- <translation id="8006630792898017994">Spacja lub Tab</translation>
- <translation id="8006906484704059308">Nadal nie zezwalaj tej stronie na sterowanie urządzeniami MIDI ani na ich przeprogramowywanie</translation>
-+<translation id="8008098599765575085">To rozszerzenie może odczytywać i modyfikować informacje o witrynie lub działać w tle</translation>
- <translation id="8008356846765065031">Brak łączności z internetem. Sprawdź połączenie.</translation>
- <translation id="8008704580256716350">Zablokowano podejrzany plik</translation>
- <translation id="8009196983040865987">Gdy korzystasz z organizatora kart, tytuły i adresy URL otwartych kart są wysyłane do Google, aby można było wygenerować sugerowane grupy kart</translation>
- <translation id="8009225694047762179">Zarządzaj hasłami</translation>
- <translation id="8010312870936510509">Dane zostały zaszyfrowane za pomocą Twojego hasła wielowyrazowego do synchronizacji <ph name="TIME" />. Nie obejmuje to form płatności ani adresów w Google Pay.</translation>
 @@ -11368,11 +11390,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="8807632654848257479">Stabilny</translation>
  <translation id="8808478386290700967">Chrome Web Store</translation>

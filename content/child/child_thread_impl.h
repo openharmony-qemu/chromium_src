@@ -176,6 +176,10 @@ class ChildThreadImpl : public IPC::Listener, virtual public ChildThread {
     return std::move(initial_gpu_channel_);
   }
 
+#if BUILDFLAG(ARKWEB_RENDERER_ANR_DUMP)
+  void SetWebkitInited();
+#endif
+
  private:
   class IOThreadState;
 

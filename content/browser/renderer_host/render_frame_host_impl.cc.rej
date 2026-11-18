@@ -41,21 +41,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
      // transient user activation and the delegated token are both inactive.
      CHECK(owner_);  // See `owner_` invariants about `IsActive()`.
      // Consume any transient user activation and delegated fullscreen token.
-@@ -9980,12 +10125,12 @@ void RenderFrameHostImpl::CreateNewWindow(
-   bool is_new_browsing_instance =
-       params->opener_suppressed || no_javascript_access;
- 
-   DCHECK(IsRenderFrameLive());
- 
--  // The non-owning pointer |new_frame_tree| is valid in this stack frame since
--  // nothing can delete it until this thread is freed up again.
-+  // The non-owning pointer |new_frame_tree| is valid in this stack frame at
-+  // least until the call to ShowCreatedWindow() below.
-   FrameTree* new_frame_tree =
-       delegate_->CreateNewWindow(this, *params, is_new_browsing_instance,
-                                  was_consumed, cloned_namespace.get());
- 
-   transient_allow_popup_.Deactivate();
 @@ -10064,29 +10209,38 @@ void RenderFrameHostImpl::CreateNewWindow(
        /*window_screen_rect=*/std::nullopt);
  

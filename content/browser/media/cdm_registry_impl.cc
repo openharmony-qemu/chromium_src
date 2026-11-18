@@ -685,6 +685,7 @@ void CdmRegistryImpl::UpdateAndNotifyKeySystemCapabilities() {
 absl::flat_hash_set<std::string> CdmRegistryImpl::GetSupportedKeySystems()
     const {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+  LOG(INFO) << "[DRM]" << __func__;
 
   absl::flat_hash_set<std::string> supported_key_systems;
   for (const auto& cdm : cdms_) {

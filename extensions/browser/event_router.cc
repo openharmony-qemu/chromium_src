@@ -20,6 +20,7 @@
 #include "base/feature_list.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
+#include "base/logging.h"
 #include "base/metrics/histogram_functions.h"
 #include "base/metrics/histogram_macros.h"
 #include "base/notreached.h"
@@ -633,6 +634,8 @@ void EventRouter::AddListenerForMainThread(
     return;
   }
 
+  LOG(INFO) << "EventRouter: AddListenerForMainThread: "
+            << event_listener->event_name;
   if (listener_owner.is_extension_id()) {
     AddEventListener(event_listener->event_name, process,
                      listener_owner.get_extension_id());
@@ -665,6 +668,8 @@ void EventRouter::AddListenerForServiceWorker(
     return;
   }
 
+  LOG(INFO) << "EventRouter: AddListenerForServiceWorker: "
+            << event_listener->event_name;
   AddServiceWorkerEventListener(extension_id, event_listener->event_name,
                                 *service_worker_context, process);
 }
@@ -792,6 +797,8 @@ void EventRouter::RemoveListenerForMainThread(
     return;
   }
 
+  LOG(INFO) << "EventRouter: RemoveListenerForMainThread: "
+            << event_listener->event_name;
   if (listener_owner.is_extension_id()) {
     RemoveEventListener(event_listener->event_name, process,
                         listener_owner.get_extension_id());
@@ -824,6 +831,8 @@ void EventRouter::RemoveListenerForServiceWorker(
     return;
   }
 
+  LOG(INFO) << "EventRouter: RemoveListenerForServiceWorker: "
+            << event_listener->event_name;
   RemoveServiceWorkerEventListener(extension_id, event_listener->event_name,
                                    *service_worker_context, process);
 }

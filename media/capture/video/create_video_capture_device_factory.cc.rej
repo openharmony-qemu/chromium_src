@@ -12,15 +12,3 @@ diff a/media/capture/video/create_video_capture_device_factory.cc b/media/captur
  #elif BUILDFLAG(IS_FUCHSIA)
    return std::make_unique<VideoCaptureDeviceFactoryFuchsia>();
  #elif BUILDFLAG(IS_IOS)
-@@ -95,10 +103,11 @@ std::unique_ptr<VideoCaptureDeviceFactory> CreateVideoCaptureDeviceFactory(
-   if (ShouldUseFakeVideoCaptureDeviceFactory()) {
-     return CreateFakeVideoCaptureDeviceFactory();
-   } else {
-     // |ui_task_runner| is needed for the Linux ChromeOS factory to retrieve
-     // screen rotations.
-+    LOG(INFO) << "CreateVideoCaptureDeviceFactory";
-     return CreatePlatformSpecificVideoCaptureDeviceFactory(ui_task_runner);
-   }
- }
- 
- }  // namespace media

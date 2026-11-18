@@ -346,7 +346,8 @@
 #include "chrome/browser/devtools/devtools_window.h"
 #endif  // BUILDFLAG(ENABLE_DEVTOOLS_FRONTEND)
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+    BUILDFLAG(ARKWEB_TEST)
 #include "chrome/browser/ui/webui/whats_new/whats_new_ui.h"
 #endif
 
@@ -1450,7 +1451,12 @@ void RegisterLocalState(PrefRegistrySimple* registry) {
   on_device_translation::RegisterLocalStatePrefs(registry);
 #endif  // BUILDFLAG(ENABLE_ON_DEVICE_TRANSLATION)
 
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX)
+// Keep in sync with the WhatsNewRegistry creation guard in
+// chrome/browser/global_features.cc: whenever the whats_new code can run
+// (including OHOS arkweb_test browser_tests builds), its local state prefs
+// must be registered, otherwise PrefService CHECKs with "unregistered pref".
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+    BUILDFLAG(ARKWEB_TEST)
   WhatsNewUI::RegisterLocalStatePrefs(registry);
 #endif
 

@@ -3133,7 +3133,8 @@ test("content_unittests") {
     sources += arkweb_content_browser_accessibility_resources
     sources += arkweb_content_browser_test_sources
     sources += [ "//arkweb/chromium_ext/media/audio/ohos/ohos_audio_focus_controller_unittest.cc" ]
-    sources += [ "../../arkweb/chromium_ext/content/browser/renderer_host/arkweb_render_process_host_impl_utils_unittest.cc" ]    
+    sources += [ "../../arkweb/chromium_ext/content/browser/renderer_host/arkweb_render_process_host_impl_utils_unittest.cc" ]
+    sources += [ "//arkweb/chromium_ext/content/browser/picture_in_picture/video_pip_for_include_unittest.cc" ]
   }
 
   if (arkweb_test) {

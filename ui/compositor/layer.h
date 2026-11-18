@@ -802,6 +802,10 @@ class COMPOSITOR_EXPORT Layer : public LayerAnimationDelegate,
   // applied to the main layer tree.
   bool main_side_scrolling_enabled_ = false;
 
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  float top_controls_height_ = 0;
+#endif
+
   base::WeakPtrFactory<Layer> weak_ptr_factory_{this};
 };
 

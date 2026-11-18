@@ -47,6 +47,10 @@
 #include "ui/gfx/video_types.h"
 #include "ui/gl/gl_implementation.h"
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+#include "arkweb/chromium_ext/components/viz/service/display/renderer_pixeltest_ext.h"
+#endif
+
 namespace viz {
 namespace {
 
@@ -651,9 +655,15 @@ TEST_P(VideoRendererPixelHiLoTest, SimpleYUVRect) {
   AggregatedRenderPassList pass_list;
   pass_list.push_back(std::move(copy_pass));
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  EXPECT_TRUE(this->RunPixelTest(
+      &pass_list, base::FilePath(FILE_PATH_LITERAL("yuv_stripes.png")),
+      ARKWEB_UNITTESTS_RUN_PIXEL_TEST_7()));
+#else
   EXPECT_TRUE(this->RunPixelTest(
       &pass_list, base::FilePath(FILE_PATH_LITERAL("yuv_stripes.png")),
       cc::AlphaDiscardingFuzzyPixelOffByOneComparator()));
+#endif
 }
 
 class VideoRendererPixelHiLoColorSpaceTest
@@ -795,9 +805,15 @@ TEST_P(VideoRendererPixelHiLoTest, MAYBE_ClippedYUVRect) {
   AggregatedRenderPassList pass_list;
   pass_list.push_back(std::move(copy_pass));
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  EXPECT_TRUE(this->RunPixelTest(
+      &pass_list, base::FilePath(FILE_PATH_LITERAL("yuv_stripes_clipped.png")),
+      ARKWEB_UNITTESTS_RUN_PIXEL_TEST_7()));
+#else
   EXPECT_TRUE(this->RunPixelTest(
       &pass_list, base::FilePath(FILE_PATH_LITERAL("yuv_stripes_clipped.png")),
       cc::AlphaDiscardingFuzzyPixelOffByOneComparator()));
+#endif
 }
 #endif  // #if BUILDFLAG(ENABLE_GL_BACKEND_TESTS)
 

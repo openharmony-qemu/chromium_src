@@ -55,6 +55,9 @@ enum class ImageType {
   kICO,
   kBMP,
   kAVIF,
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  kHEIF,
+#endif
   kJXL,
   kInvalid
 };

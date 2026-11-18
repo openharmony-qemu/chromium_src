@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/chromium_strings_pt-PT.xtb b/chrome/app/resources/chromium_strings_pt-PT.xtb	(rejected hunks)
-@@ -228,10 +229,11 @@
- <translation id="3509308970982693815">Feche todas as janelas do Chromium e tente novamente.</translation>
- <translation id="3522404737534491619">Para partilhar a sua janela, permita a gravação de ecrã para o Chromium nas Definições do sistema</translation>
- <translation id="3530103706039034513"><ph name="EXISTING_USER" /> já tem sessão iniciada.  Para manter a sua navegação separada, inicie sessão no Chromium no seu perfil como <ph name="USER_EMAIL_ADDRESS" />.</translation>
- <translation id="3561853857681580870">Para partilhar o ecrã, permita a gravação de ecrã para o Chromium nas Definições do sistema.</translation>
- <translation id="3597003331831379823">Falha ao executar a configuração com privilégios elevados. <ph name="METAINSTALLER_ERROR" /></translation>
-+<translation id="360610872308168435">O Navegador recomenda que reveja esta extensão</translation>
- <translation id="3639635944603682591">Os dados de navegação desta pessoa serão eliminados deste dispositivo. Para recuperar os dados, inicie sessão no Chromium como <ph name="USER_EMAIL" />.</translation>
- <translation id="364817392622123556">{COUNT,plural, =0{Está disponível uma atualização para o Chromium que será aplicada logo que o reinicie.}=1{Está disponível uma atualização para o Chromium que será aplicada logo que o reinicie. Não é possível reabrir a sua janela de navegação anónima.}other{Está disponível uma atualização para o Chromium que será aplicada logo que o reinicie. Não é possível reabrir as suas # janelas de navegação anónima.}}</translation>
- <translation id="3651803019964686660">Para enviar um número de <ph name="ORIGIN" /> para o seu telemóvel Android, inicie sessão no Chromium em ambos os dispositivos.</translation>
- <translation id="3667616615096815454">Não é possível instalar. O servidor não reconhece a aplicação.</translation>
- <translation id="3675854891107786059">Use a sua <ph name="BEGIN_LINK" />própria frase de acesso<ph name="END_LINK" /> para encriptar todos os dados do Chromium na sua Conta Google. Os métodos de pagamento e as moradas do Google Pay não são encriptados. O histórico de navegação do Chromium não é sincronizado.</translation>
-@@ -513,10 +516,11 @@ Algumas funcionalidades podem não estar disponíveis. Especifique um diretório
- <translation id="6857782730669500492">Chromium – <ph name="PAGE_TITLE" /></translation>
- <translation id="6859580922007887573">Toque para continuar</translation>
- <translation id="6862030660799253820">Pesquise esta imagem com a pesquisa de imagens</translation>
- <translation id="6873893289264747459">O Chromium encontrou software malicioso na extensão "<ph name="EXTENSION_NAME" />"</translation>
- <translation id="6877155553248388166">canto inferior direito da área de pesquisa: direita <ph name="RIGHT" />%, parte inferior <ph name="BOTTOM" />%</translation>
-+<translation id="6885534934768077023">Nota: o navegador não pode impedir que as extensões registem o histórico de navegação. Desative esta opção para desativar esta extensão no modo privado.</translation>
- <translation id="6896758677409633944">Copiar</translation>
- <translation id="6901631050894301805">Defina o Chromium como o navegador predefinido e afixe-o à barra de tarefas</translation>
- <translation id="6909503629704372277">&amp;Gerir perfis do Chromium</translation>
- <translation id="6934579572334859869">Pergunte à pesquisa de imagens acerca desta imagem</translation>
- <translation id="6964305034639999644">Abrir link numa janela de nave&amp;gação anónima do Chromium</translation>
 @@ -571,10 +575,11 @@ O Chromium não consegue recuperar as suas definições.</translation>
  <translation id="7517403744065880907">Vai guardar e usar palavras-passe e muito mais na sua Conta Google sempre que tiver sessão iniciada no Chromium. <ph name="LEARN_MORE" /></translation>
  <translation id="751935028865900641">É provável que os sites funcionem conforme esperado. A sua sessão é terminada na maioria dos sites quando fecha todas as janelas do Chromium, exceto na sua Conta Google se tiver sessão iniciada no Chromium.</translation>

@@ -569,6 +569,7 @@ Some features may be unavailable. Please specify a different profile directory o
 <translation id="6869568587896659271">Easy access to websites below the address bar</translation>
 <translation id="6873893289264747459">Chromium found that '<ph name="EXTENSION_NAME" />' contains malware</translation>
 <translation id="6877155553248388166">bottom-right corner of search area: right <ph name="RIGHT" />%, bottom <ph name="BOTTOM" />%</translation>
+<translation id="6885534934768077023">Note: Browser cannot prevent extensions from recording your browsing history. To disable this extension in Private mode, toggle off this option.</translation>
 <translation id="6896758677409633944">Copy</translation>
 <translation id="6898028264630240901">You can pin Contextual tasks to ask questions as you browse</translation>
 <translation id="6901631050894301805">Set Chromium as your default browser and pin it to your taskbar</translation>

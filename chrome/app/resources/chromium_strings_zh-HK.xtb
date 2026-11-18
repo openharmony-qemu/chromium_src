@@ -568,6 +568,7 @@
 <translation id="6869568587896659271">在網址列下方輕鬆存取網站</translation>
 <translation id="6873893289264747459">Chromium 發現「<ph name="EXTENSION_NAME" />」含有惡意軟件</translation>
 <translation id="6877155553248388166">搜尋區域嘅右下角：距右側 <ph name="RIGHT" />%，距底部 <ph name="BOTTOM" />%</translation>
+<translation id="6885534934768077023">警告：瀏覽器無法阻止擴展程式記錄您的瀏覽活動。若要在無痕模式下停用此擴展程式，請取消選取此項。</translation>
 <translation id="6896758677409633944">複製</translation>
 <translation id="6898028264630240901">你可固定「內容相關工作」以在瀏覽時提問</translation>
 <translation id="6901631050894301805">將 Chromium 設定為預設瀏覽器，並釘選到工作列</translation>

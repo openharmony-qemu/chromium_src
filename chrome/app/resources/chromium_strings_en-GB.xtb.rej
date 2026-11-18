@@ -52,18 +52,6 @@ diff a/chrome/app/resources/chromium_strings_en-GB.xtb b/chrome/app/resources/ch
  <translation id="3651803019964686660">To send a number from <ph name="ORIGIN" /> to your Android phone, sign in to Chromium on both devices.</translation>
  <translation id="3667616615096815454">Unable to install, the application is unknown to the server.</translation>
  <translation id="3675854891107786059">Use your <ph name="BEGIN_LINK" />own passphrase<ph name="END_LINK" /> to encrypt all the Chromium data in your Google Account. Payment methods and addresses from Google Pay won't be encrypted. Browsing history from Chromium won't sync.</translation>
-@@ -515,10 +521,11 @@ Some features may be unavailable. Please specify a different profile directory o
- <translation id="6857782730669500492">Chromium - <ph name="PAGE_TITLE" /></translation>
- <translation id="6859580922007887573">Tab to continue</translation>
- <translation id="6862030660799253820">Search this image with image search</translation>
- <translation id="6873893289264747459">Chromium found that '<ph name="EXTENSION_NAME" />' contains malware</translation>
- <translation id="6877155553248388166">bottom-right corner of search area: right <ph name="RIGHT" />%, bottom <ph name="BOTTOM" />%</translation>
-+<translation id="6885534934768077023">Note: Browser cannot prevent extensions from recording your browsing history. To disable this extension in Private mode, toggle off this option.</translation>
- <translation id="6896758677409633944">Copy</translation>
- <translation id="6901631050894301805">Set Chromium as your default browser and pin it to your taskbar</translation>
- <translation id="6909503629704372277">&amp;Manage Chromium profiles</translation>
- <translation id="6934579572334859869">Ask image search about this image</translation>
- <translation id="6964305034639999644">Open link in Chromium inco&amp;gnito window</translation>
 @@ -573,10 +580,11 @@ Google Chrome is unable to recover your settings.</translation>
  <translation id="7517403744065880907">You'll save and use passwords and more in your Google Account whenever you're signed in to Chromium. <ph name="LEARN_MORE" /></translation>
  <translation id="751935028865900641">Sites will probably work as expected. You'll be signed out of most sites when you close all Chromium windows, except your Google Account if you're signed in to Chromium.</translation>

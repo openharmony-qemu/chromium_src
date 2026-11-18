@@ -52,18 +52,6 @@ diff a/chrome/app/resources/chromium_strings_zh-TW.xtb b/chrome/app/resources/ch
  <translation id="3651803019964686660">如要將號碼從 <ph name="ORIGIN" /> 傳送到 Android 手機，請在這兩部裝置上登入 Chromium。</translation>
  <translation id="3667616615096815454">伺服器無法辨識應用程式，因此無法安裝。</translation>
  <translation id="3675854891107786059">使用<ph name="BEGIN_LINK" />通關密語<ph name="END_LINK" />加密 Google 帳戶中的所有 Chromium 資料。系統將不會加密你在 Google Pay 中的付款方式和地址，也不會同步 Chromium 中的瀏覽記錄。</translation>
-@@ -512,10 +518,11 @@
- <translation id="6857782730669500492">Chromium - <ph name="PAGE_TITLE" /></translation>
- <translation id="6859580922007887573">按下 Tab 鍵即可繼續</translation>
- <translation id="6862030660799253820">使用「圖片搜尋」搜尋這張圖片</translation>
- <translation id="6873893289264747459">Chromium 偵測到「<ph name="EXTENSION_NAME" />」含有惡意軟體</translation>
- <translation id="6877155553248388166">搜尋區域的右下角：右側 <ph name="RIGHT" />%，底部 <ph name="BOTTOM" />%</translation>
-+<translation id="6885534934768077023">警告：瀏覽器無法阻止延伸程式記錄您的瀏覽活動。若要在無痕模式下停用此延伸程式，請取消選取此項目。</translation>
- <translation id="6896758677409633944">複製</translation>
- <translation id="6901631050894301805">將 Chromium 設為預設瀏覽器，並釘選到工作列</translation>
- <translation id="6909503629704372277">管理 Chromium 設定檔(&amp;M)</translation>
- <translation id="6934579572334859869">向「圖片搜尋」詢問這張圖片的相關問題</translation>
- <translation id="6964305034639999644">在 Chromium 無痕視窗中開啟連結(&amp;G)</translation>
 @@ -570,10 +577,11 @@ Chromium 無法復原你的設定。</translation>
  <translation id="7517403744065880907">只要登入 Chromium，就能將密碼和其他資訊儲存到 Google 帳戶，方便你隨時取用。<ph name="LEARN_MORE" /></translation>
  <translation id="751935028865900641">網站可能會正常運作。關閉所有 Chromium 視窗後，系統會將你登出大部分網站，但如果你已登入 Chromium，Google 帳戶就會維持登入狀態。</translation>

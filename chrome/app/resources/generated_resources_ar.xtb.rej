@@ -125,18 +125,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">‏لن تتمكّن من استخدام تطبيقات Android أو "متجر Google Play"</translation>
  <translation id="4001540981461989979">تمييز مؤشر الماوس عند تحرّكه</translation>
  <translation id="4002347779798688515">قد يكون الملف الشخصي الذي تم تنزيله غير قابل للاستخدام في حال كان مزوّد شبكة الجوّال مقفلاً. يُرجى التواصل مع مزوِّد الخدمة للحصول على الدعم.</translation>
-@@ -4513,10 +4522,11 @@
- <translation id="4040041015953651705">لغة النص المطلوب ترجمته</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{الخروج من الصفحة}zero{الخروج من صفحة}two{الخروج من الصفحتين}few{الخروج من صفحات}many{الخروج من صفحة}other{الخروج من صفحة}}</translation>
- <translation id="4042941173059740150">المتابعة إلى <ph name="SITE_ETLD_PLUS_ONE" /> باستخدام <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">حجم مؤشر الماوس</translation>
- <translation id="4043620984511647481">إضافة طابعة يدويًا</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{تم اكتشاف ملحق مدرج في القائمة المحظورة}one{تم اكتشاف ملحق مدرج في القائمة المحظورة}zero{تم اكتشاف {NUM_EXTENSIONS} ملحقات مدرجة في القائمة المحظورة}two{تم اكتشاف ملحقين مدرجين في القائمة المحظورة}few{تم اكتشاف {NUM_EXTENSIONS} ملحقات مدرجة في القائمة المحظورة}many{تم اكتشاف {NUM_EXTENSIONS} ملحقًا مدرجًا في القائمة المحظورة}other{تم اكتشاف {NUM_EXTENSIONS} ملحق مدرج في القائمة المحظورة}}</translation>
- <translation id="4044708573046946214">كلمة مرور قفل الشاشة</translation>
- <translation id="4044883420905480380">‏تم الاتصال بشبكة Wi-Fi وتسجيل الدخول إلى <ph name="USER_EMAIL" /> باستخدام هاتف Android.</translation>
- <translation id="404493185430269859">محرك البحث التلقائي</translation>
- <translation id="4044964245574571633">‏يتم استخدام مساحة التخزين في Microsoft OneDrive.</translation>
- <translation id="4045196801416070837">أصوات الجهاز</translation>
 @@ -4679,11 +4689,11 @@
  <translation id="4158364720893025815">نجاح</translation>
  <translation id="4159784952369912983">أرجواني</translation>

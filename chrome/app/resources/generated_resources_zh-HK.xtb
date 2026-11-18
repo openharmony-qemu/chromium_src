@@ -1363,7 +1363,7 @@
 <translation id="202500043506723828">EID</translation>
 <translation id="2025123106058020990">精準點擊</translation>
 <translation id="2025130536872979378">檢視來源</translation>
-<translation id="2025632980034333559"><ph name="APP_NAME" /> 當機了，請按一下這個提示框來重新載入擴充功能。</translation>
+<translation id="2025632980034333559">「<ph name="APP_NAME" />」當機了。輕觸此資訊框，以重新載入該擴展程式</translation>
 <translation id="2026367923222947564">整頁</translation>
 <translation id="2026377162111110983">區域語音</translation>
 <translation id="2028449514182362831">需要動作感應器的功能將無法運作</translation>
@@ -1956,7 +1956,7 @@
 <translation id="2478176599153288112">「<ph name="EXTENSION" />」的媒體檔案權限</translation>
 <translation id="2479148705183875116">前往「設定」</translation>
 <translation id="2479541499757560845">無障礙鍵盤設定</translation>
-<translation id="2480868415629598489">修改您複製並貼上的資料</translation>
+<translation id="2480868415629598489">修改您複製和貼上的數據</translation>
 <translation id="2480881140544300950">目前管理新分頁的搜尋引擎</translation>
 <translation id="2482878487686419369">通知</translation>
 <translation id="2482895651873876648">分頁移咗去包含「<ph name="GROUP_CONTENTS" />」嘅「<ph name="GROUP_NAME" />」群組</translation>
@@ -2126,7 +2126,7 @@
 <translation id="2613535083491958306"><ph name="ORIGIN" /> 將可以編輯「<ph name="FILENAME" />」</translation>
 <translation id="2615159404909536465">{FILE_COUNT,plural, =1{在此擴充程式中開啟並編輯 <ph name="FILE1" />}other{在此應用程式中開啟並編輯 <ph name="FILE1" /> 和其他檔案}}</translation>
 <translation id="2615836333611528168">Windows 設定會按此空間調整大小。</translation>
-<translation id="2616366145935564096">讀取及變更您在 <ph name="WEBSITE_1" /> 網站上的資料</translation>
+<translation id="2616366145935564096">讀取和變更您在<ph name="WEBSITE_1" />上的數據</translation>
 <translation id="2618797463720777311">設定「咫尺共享」</translation>
 <translation id="2619305858360733464"><ph name="SHARED_STATE" />未命名嘅群組 - <ph name="OPENED_STATE" /></translation>
 <translation id="2619340799655338321">播放/暫停</translation>
@@ -2304,7 +2304,7 @@
 <translation id="2737916598897808047"><ph name="APP_NAME" /> 要求與 <ph name="TARGET_NAME" /> 分享螢幕內容。</translation>
 <translation id="2738030019664645674">不允許網站使用裝置上安裝的字型</translation>
 <translation id="2739191690716947896">偵錯</translation>
-<translation id="2739240477418971307">變更您的協助工具設定</translation>
+<translation id="2739240477418971307">變更您的無障礙設定</translation>
 <translation id="2739331588276254426">已經由 <ph name="HOST_DEVICE_NAME" /> 連接網絡</translation>
 <translation id="2739887572830526131">如果保留群組，你之後可新增分頁；如果不再使用，則可刪除群組。</translation>
 <translation id="2739917034504760471">取得定義或進一步瞭解主題</translation>
@@ -3892,7 +3892,7 @@
 <translation id="3890064827463908288">開啟 Chrome 同步功能以使用 Wi-Fi Sync</translation>
 <translation id="389313931326656921">指派代表「下一個」的按鈕裝置</translation>
 <translation id="3893268973182382220">目前無法載入此面板</translation>
-<translation id="3893536212201235195">讀取及變更您的協助工具設定</translation>
+<translation id="3893536212201235195">讀取和變更您的無障礙設定</translation>
 <translation id="3893630138897523026">ChromeVox (互動朗讀)</translation>
 <translation id="3893858854379998374">如要將書籤儲存至帳戶，請刪除未使用的書籤</translation>
 <translation id="3894427358181296146">新增資料夾</translation>
@@ -4087,6 +4087,7 @@
 <translation id="4042941173059740150">繼續使用 <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> 支付 <ph name="SITE_ETLD_PLUS_ONE" /> 費用</translation>
 <translation id="4043267180218562935">游標大小</translation>
 <translation id="4043620984511647481">手動新增打印機</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{偵測到 {NUM_EXTENSIONS} 個被黑名單禁用的擴展程式}other{偵測到 {NUM_EXTENSIONS} 個被黑名單禁用的擴展程式}}</translation>
 <translation id="4044708573046946214">螢幕鎖定密碼</translation>
 <translation id="404493185430269859">預設搜尋引擎</translation>
 <translation id="4044964245574571633">使用 Microsoft OneDrive 儲存空間</translation>
@@ -5637,7 +5638,7 @@
 <translation id="5233736638227740678">貼上(&amp;P)</translation>
 <translation id="5234764350956374838">關閉</translation>
 <translation id="5235050375939235066">要解除安裝應用程式嗎？</translation>
-<translation id="5235750401727657667">取代新分頁開啟時顯示的網頁</translation>
+<translation id="5235750401727657667">取代您在開啟新分頁時看到的頁面</translation>
 <translation id="5238301240406177137">儲存在帳戶中</translation>
 <translation id="523862956770478816">網站權限</translation>
 <translation id="5240247138804326767">調整分割檢視畫面</translation>
@@ -5715,7 +5716,7 @@
 <translation id="5298219193514155779">主題製作者</translation>
 <translation id="5298315677001348398">要繼續並允許此軟件變更裝置嗎？</translation>
 <translation id="5299109548848736476">不要追蹤</translation>
-<translation id="5299558715747014286">查看及管理分頁群組</translation>
+<translation id="5299558715747014286">檢視和管理您的分頁組</translation>
 <translation id="5300667117276823109">你與 Gemini 的對話或 <ph name="BEGIN_LINK_WORKSPACE_DATA_PRIVACY" />Google Workspace 資料<ph name="END_LINK_WORKSPACE_DATA_PRIVACY" />都不會送交審查，亦不會用於改善生成式 AI 模型。Gemini 是 AI 功能，可能會出錯。</translation>
 <translation id="5301398529256275325">你可以說「總結這一頁」，或提出自己的問題。</translation>
 <translation id="5301954838959518834">好，我知道了</translation>
@@ -5837,7 +5838,7 @@
 <translation id="5410889048775606433">紫紅色</translation>
 <translation id="54118879136097217">在 <ph name="DEVICE_TYPE" /> 上安裝應用程式</translation>
 <translation id="5414198321558177633">正在重新整理設定檔清單。這項操作可能需時數分鐘。</translation>
-<translation id="5414566801737831689">讀取您所瀏覽網站的圖示</translation>
+<translation id="5414566801737831689">讀取您存取過的網站對應的圖標</translation>
 <translation id="5414836363063783498">正在驗證…</translation>
 <translation id="5415497281076257439">詞句</translation>
 <translation id="5415871492522952905">所有已同步的裝置上都會有你的記錄和分頁，方便你繼續執行先前的工作</translation>
@@ -7072,7 +7073,7 @@
 <translation id="6380618366311601172">Gemini 將無法完成需要在 <ph name="DOMAIN" /> 登入的工作。</translation>
 <translation id="6383382161803538830">閱讀模式無法在此頁面上使用</translation>
 <translation id="638418309848716977">支援的連結</translation>
-<translation id="6384275966486438344">變更您的搜尋設定為：<ph name="SEARCH_HOST" /></translation>
+<translation id="6384275966486438344">將您的搜尋設定變更為：<ph name="SEARCH_HOST" /></translation>
 <translation id="6384512202164833048">{NUM_GROUPS,plural, =1{如果保留群組，你之後可新增分頁；如果不再使用，則可刪除群組。}other{如果保留群組，你之後可新增分頁；如果不再使用，則可刪除群組。}}</translation>
 <translation id="6385382178401976503">付款卡：<ph name="CARD" /></translation>
 <translation id="6385994920693662133">警告：已啟用詳細記錄功能；以下記錄可能包含網址或其他敏感資料。請審閱並確認您是否同意提交這些資料。</translation>
@@ -7103,7 +7104,7 @@
 <translation id="6406571339342621375">不要在選單列顯示 Gemini</translation>
 <translation id="6406708970972405507">設定 - <ph name="SECTION_TITLE" /></translation>
 <translation id="6407398811519202484">已允許在裝置上儲存資料</translation>
-<translation id="6408118934673775994">讀取及變更您在 <ph name="WEBSITE_1" />、<ph name="WEBSITE_2" /> 和 <ph name="WEBSITE_3" /> 網站上的資料</translation>
+<translation id="6408118934673775994">讀取和變更您在<ph name="WEBSITE_1" />、<ph name="WEBSITE_2" />和<ph name="WEBSITE_3" />上的數據</translation>
 <translation id="640980925764810750"><ph name="MENU_ITEM" />…</translation>
 <translation id="6410257289063177456">圖片檔</translation>
 <translation id="6410328738210026208">變更版本並執行 Powerwash</translation>
@@ -7149,7 +7150,7 @@
 <translation id="6445450263907939268">如果您不想套用這些變更，可以還原為先前的設定。</translation>
 <translation id="6446213738085045933">建立桌面捷徑</translation>
 <translation id="6447842834002726250">Cookie</translation>
-<translation id="6450876761651513209">變更私隱權相關設定</translation>
+<translation id="6450876761651513209">變更您的私隱相關設定</translation>
 <translation id="6451591602925140504">{NUM_PAGES,plural, =0{<ph name="PAGE_TITLE" />}=1{<ph name="PAGE_TITLE" /> 和另外 1 個分頁}other{<ph name="PAGE_TITLE" /> 和另外 # 個分頁}}</translation>
 <translation id="6451689256222386810">如果您忘記密碼短語，或要變更這項設定，請<ph name="BEGIN_LINK" />重設同步處理功能<ph name="END_LINK" />。</translation>
 <translation id="6451861213630784801">你已登出</translation>
@@ -8087,7 +8088,7 @@
 <translation id="7152478047064750137">這個擴充程式不需要任何特殊權限</translation>
 <translation id="7153101072880472645">開啟/關閉高對比模式</translation>
 <translation id="715396040729904728">啟動器 + Shift + <ph name="TOP_ROW_KEY" /> 鍵</translation>
-<translation id="7154130902455071009">將您的起始網頁變更為：<ph name="START_PAGE" /></translation>
+<translation id="7154130902455071009">將您的初始頁面變更為：<ph name="START_PAGE" /></translation>
 <translation id="7155161204362351654">取得更高畫質的影片並延長電池壽命。只能透過支援 Cast 的螢幕播放影片。</translation>
 <translation id="7159695867335480590">播放/暫停</translation>
 <translation id="7159953856712257647">預設已安裝</translation>
@@ -9165,7 +9166,7 @@
 <translation id="7967776604158229756">更多網絡應用程式設定和權限</translation>
 <translation id="7968072247663421402">供應商選項</translation>
 <translation id="7968576769959093306">正在下載語音…</translation>
-<translation id="7968742106503422125">讀取和修改您複製並貼上的資料</translation>
+<translation id="7968742106503422125">讀取和修改您複製和貼上的數據</translation>
 <translation id="7968833647796919681">啟用效能數據收集</translation>
 <translation id="7969046989155602842">Command 鍵</translation>
 <translation id="7969144945436590933">瞭解詳情</translation>
@@ -9263,7 +9264,7 @@
 <translation id="8036193484521570992">協助改善「自動填入」功能</translation>
 <translation id="803639495237134713">自訂鍵盤快速鍵</translation>
 <translation id="8036504271468642248">上一句</translation>
-<translation id="8037117027592400564">讀取使用合成語音朗讀的所有文字</translation>
+<translation id="8037117027592400564">讀取使用合成語音說出的所有文字</translation>
 <translation id="8037357227543935929">要求 (預設)</translation>
 <translation id="803771048473350947">檔案</translation>
 <translation id="8037801708772278989">剛檢查過</translation>
@@ -9466,7 +9467,7 @@
 <translation id="8188742492803591566">輸入顯示在 Chromecast 或電視上的存取碼，即可開始投放畫面。</translation>
 <translation id="8189257540098107776">無法連接「Google 密碼管理工具」</translation>
 <translation id="8189306097519446565">學校帳戶</translation>
-<translation id="8191230140820435481">管理您的應用程式、擴充功能和主題</translation>
+<translation id="8191230140820435481">管理您的應用程式、擴展程式和主題背景</translation>
 <translation id="8192944472786724289">「<ph name="APP_NAME" />」要求分享螢幕內容。</translation>
 <translation id="8193195501228940758">移除 <ph name="WEBSITE" /></translation>
 <translation id="8193953846147532858"><ph name="BEGIN_LINK" />您的裝置<ph name="END_LINK" /> · <ph name="EMAIL" /></translation>

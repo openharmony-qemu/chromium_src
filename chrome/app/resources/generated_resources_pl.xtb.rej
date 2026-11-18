@@ -79,18 +79,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Gdy włączony jest ChromeVox, klawisze trwałe są niedostępne.</translation>
  <translation id="3978732922947854545">Chrome ułatwia korzystanie z plików PDF</translation>
  <translation id="3979093622823535817">Dołącz do spotkania <ph name="MEETING_TITLE" /></translation>
-@@ -4490,10 +4499,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="4040041015953651705">Język źródłowy tłumaczenia</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Zamknij stronę}few{Zamknij strony}many{Zamknij strony}other{Zamknij strony}}</translation>
- <translation id="4042941173059740150">Przejdź do witryny <ph name="SITE_ETLD_PLUS_ONE" />, używając: <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Rozmiar kursora</translation>
- <translation id="4043620984511647481">Dodaj drukarkę ręcznie</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Wykryto {NUM_EXTENSIONS} rozszerzenie na liście zablokowanych}one{Wykryto {NUM_EXTENSIONS} rozszerzenie na liście zablokowanych}few{Wykryto {NUM_EXTENSIONS} rozszerzenia na liście zablokowanych}many{Wykryto {NUM_EXTENSIONS} rozszerzeń na liście zablokowanych}other{Wykryto {NUM_EXTENSIONS} rozszerzenia na liście zablokowanych}}</translation>
- <translation id="4044708573046946214">Hasło blokady ekranu</translation>
- <translation id="4044883420905480380">Masz połączenie z Wi-Fi i jesteś zalogowany(-a) na konto <ph name="USER_EMAIL" /> przy użyciu telefonu z Androidem</translation>
- <translation id="404493185430269859">Domyślna wyszukiwarka</translation>
- <translation id="4044964245574571633">Korzysta z miejsca na dane w Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Dźwięki urządzenia</translation>
 @@ -4656,11 +4666,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="4158364720893025815">Sukces</translation>
  <translation id="4159784952369912983">Purpurowy</translation>

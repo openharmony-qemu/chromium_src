@@ -4076,6 +4076,7 @@ Quer pará-lo?</translation>
 <translation id="4042941173059740150">Continue para o <ph name="SITE_ETLD_PLUS_ONE" /> com o fornecedor <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">Tamanho do cursor</translation>
 <translation id="4043620984511647481">Adicione a impressora manualmente</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Detetada {NUM_EXTENSIONS} extensão incluída na lista de bloqueio}other{Detetadas {NUM_EXTENSIONS} extensões incluídas na lista de bloqueio}}</translation>
 <translation id="4044708573046946214">Palavra-passe do bloqueio de ecrã</translation>
 <translation id="404493185430269859">Motor de pesquisa predefinido</translation>
 <translation id="4044964245574571633">Usa o armazenamento do Microsoft OneDrive</translation>

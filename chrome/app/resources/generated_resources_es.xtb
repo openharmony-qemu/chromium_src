@@ -4075,6 +4075,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="4042941173059740150">Sigue usando <ph name="SITE_ETLD_PLUS_ONE" /> con <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">Tamaño del cursor</translation>
 <translation id="4043620984511647481">Añadir impresora manualmente</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} extensión de la lista de bloqueo detectada}other{{NUM_EXTENSIONS} extensiones de la lista de bloqueo detectadas}}</translation>
 <translation id="4044708573046946214">Contraseña de bloqueo de pantalla</translation>
 <translation id="404493185430269859">Motor de búsqueda predeterminado</translation>
 <translation id="4044964245574571633">Usa el almacenamiento de Microsoft OneDrive</translation>

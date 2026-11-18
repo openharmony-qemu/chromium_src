@@ -4072,6 +4072,7 @@
 <translation id="4042941173059740150">引き続き <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> を使用して <ph name="SITE_ETLD_PLUS_ONE" /> を利用</translation>
 <translation id="4043267180218562935">カーソルのサイズ</translation>
 <translation id="4043620984511647481">プリンタを手動で追加</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が検出されました}other{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が検出されました}}</translation>
 <translation id="4044708573046946214">画面ロックのパスワード</translation>
 <translation id="404493185430269859">デフォルトの検索エンジン</translation>
 <translation id="4044964245574571633">Microsoft OneDrive のストレージを使用</translation>

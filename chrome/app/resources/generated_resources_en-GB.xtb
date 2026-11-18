@@ -1957,7 +1957,7 @@ You can manage this account’s settings by installing the Family Link app on yo
 <translation id="2478176599153288112">Media-File Permissions for "<ph name="EXTENSION" />"</translation>
 <translation id="2479148705183875116">Go to Settings</translation>
 <translation id="2479541499757560845">Accessibility keyboard settings</translation>
-<translation id="2480868415629598489">Modify data that you copy and paste</translation>
+<translation id="2480868415629598489">Modify data you copy and paste</translation>
 <translation id="2480881140544300950">Current search engine managing your new tab page</translation>
 <translation id="2482878487686419369">Notifications</translation>
 <translation id="2482895651873876648">Tab moved into group <ph name="GROUP_NAME" /> – <ph name="GROUP_CONTENTS" /></translation>
@@ -5641,7 +5641,7 @@ Use Ctrl + Alt + Brightness down to zoom out.</translation>
 <translation id="5233736638227740678">&amp;Paste</translation>
 <translation id="5234764350956374838">Dismiss</translation>
 <translation id="5235050375939235066">Uninstall app?</translation>
-<translation id="5235750401727657667">Replace the page that you see when opening a new tab</translation>
+<translation id="5235750401727657667">Replace the page you see when opening a new tab</translation>
 <translation id="5238301240406177137">Save in account</translation>
 <translation id="523862956770478816">Site permissions</translation>
 <translation id="5240247138804326767">Arrange Split View</translation>
@@ -5842,7 +5842,7 @@ You can assign multiple switches to this action.</translation>
 <translation id="5410889048775606433">Fuchsia</translation>
 <translation id="54118879136097217">Install app on your <ph name="DEVICE_TYPE" /></translation>
 <translation id="5414198321558177633">Refreshing profile list. This may take a few minutes.</translation>
-<translation id="5414566801737831689">Read the icons of the websites that you visit</translation>
+<translation id="5414566801737831689">Read the icons of the websites you visit</translation>
 <translation id="5414836363063783498">Verifying…</translation>
 <translation id="5415497281076257439">Phrase</translation>
 <translation id="5415871492522952905">You’ll have your history and tabs on all your devices so that you can continue what you were doing</translation>
@@ -9176,7 +9176,7 @@ Press an assigned switch or key to remove assignment.</translation>
 <translation id="7967776604158229756">More web app settings and permissions</translation>
 <translation id="7968072247663421402">Provider options</translation>
 <translation id="7968576769959093306">Downloading voices…</translation>
-<translation id="7968742106503422125">Read and modify data that you copy and paste</translation>
+<translation id="7968742106503422125">Read and modify data you copy and paste</translation>
 <translation id="7968833647796919681">Enable performance data collection</translation>
 <translation id="7969046989155602842">Command</translation>
 <translation id="7969144945436590933">Get more details</translation>
@@ -9274,7 +9274,7 @@ Keep your key file in a safe place. You will need it to create new versions of y
 <translation id="8036193484521570992">Help improve auto-fill</translation>
 <translation id="803639495237134713">Customise keyboard shortcut</translation>
 <translation id="8036504271468642248">Previous sentence</translation>
-<translation id="8037117027592400564">Read all text spoken using synthesised speech</translation>
+<translation id="8037117027592400564">Read all text spoken using synthesized speech</translation>
 <translation id="8037357227543935929">Ask (default)</translation>
 <translation id="803771048473350947">File</translation>
 <translation id="8037801708772278989">Checked just now</translation>

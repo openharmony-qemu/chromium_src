@@ -4073,6 +4073,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
 <translation id="4042941173059740150"><ph name="SITE_ETLD_PLUS_ONE" /> sitesinde <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> kimliğinizle devam edin</translation>
 <translation id="4043267180218562935">İmleç boyutu</translation>
 <translation id="4043620984511647481">Yazıcıyı manuel olarak ekleyin</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} engellenen uzantı tespit edildi}other{{NUM_EXTENSIONS} engellenen uzantı tespit edildi}}</translation>
 <translation id="4044708573046946214">Ekran kilidi şifresi</translation>
 <translation id="404493185430269859">Varsayılan arama motoru</translation>
 <translation id="4044964245574571633">Microsoft OneDrive depolama alanını kullanır</translation>

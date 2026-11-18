@@ -4089,6 +4089,7 @@
 <translation id="4042941173059740150"><ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" />(으)로 <ph name="SITE_ETLD_PLUS_ONE" /> 계속하기</translation>
 <translation id="4043267180218562935">커서 크기</translation>
 <translation id="4043620984511647481">수동으로 프린터 추가</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{차단 목록에 포함된 {NUM_EXTENSIONS}개의 확장 프로그램이 감지됨}other{차단 목록에 포함된 {NUM_EXTENSIONS}개의 확장 프로그램이 감지됨}}</translation>
 <translation id="4044708573046946214">화면 잠금 비밀번호</translation>
 <translation id="404493185430269859">기본 검색엔진</translation>
 <translation id="4044964245574571633">Microsoft OneDrive 스토리지 사용</translation>

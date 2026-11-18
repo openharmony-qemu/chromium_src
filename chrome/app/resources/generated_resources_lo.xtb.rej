@@ -147,18 +147,6 @@ diff a/chrome/app/resources/generated_resources_lo.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">ທ່ານຈະບໍ່ສາມາດໃຊ້ແອັບ Android ຫຼື Google Play Store ໄດ້</translation>
  <translation id="4001540981461989979">ໄຮໄລ້ເຄີເຊີເມົ້າໃນເວລາເຄື່ອນຍ້າຍ</translation>
  <translation id="4002347779798688515">ໂປຣໄຟລ໌ທີ່ດາວໂຫຼດມາອາດບໍ່ສາມາດໃຊ້ໄດ້ຫາກຜູ້ໃຫ້ບໍລິການເຄືອຂ່າຍມືຖືຖືກລັອກໄວ້. ກະລຸນາຕິດຕໍ່ຜູ້ໃຫ້ບໍລິການຂອງທ່ານເພື່ອຮັບການຊ່ວຍເຫຼືອ.</translation>
-@@ -4522,10 +4531,11 @@
- <translation id="4040041015953651705">ພາສາທີ່ຕ້ອງການແປ</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{ອອກຈາກໜ້າ}other{ອອກຈາກໜ້າ}}</translation>
- <translation id="4042941173059740150">ໃຊ້ <ph name="SITE_ETLD_PLUS_ONE" /> ດ້ວຍ <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> ຕໍ່ໄປ</translation>
- <translation id="4043267180218562935">ຂະໜາດເຄີເຊີ</translation>
- <translation id="4043620984511647481">ເພີ່ມເຄື່ອງພິມດ້ວຍຕົນເອງ</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{ກວດພົບ {NUM_EXTENSIONS} ສ່ວນຂະຫຍາຍທີ່ເປັນບັນຊີບລັອກແລ້ວ}other{ກວດພົບ {NUM_EXTENSIONS} ສ່ວນຂະຫຍາຍທີ່ເປັນບັນຊີບລັອກແລ້ວ}}</translation>
- <translation id="4044708573046946214">ລະຫັດຜ່ານລັອກໜ້າຈໍ</translation>
- <translation id="4044883420905480380">ທ່ານເຊື່ອມຕໍ່ຫາ Wi-Fi ແລະ ເຂົ້າສູ່ລະບົບຫາ <ph name="USER_EMAIL" /> ແລ້ວໂດຍໃຊ້ໂທລະສັບ Android ຂອງທ່ານ</translation>
- <translation id="404493185430269859">ເວັບໄຊຊອກຫາເລີ່ມຕົ້ນ</translation>
- <translation id="4044964245574571633">ໃຊ້ບ່ອນຈັດເກັບຂໍ້ມູນ Microsoft OneDrive</translation>
- <translation id="4045196801416070837">ສຽງອຸປະກອນ</translation>
 @@ -4763,11 +4774,11 @@
  <translation id="4220157655212610908">ໃຊ້ກະແຈຄວາມປອດໄພພາຍນອກ</translation>
  <translation id="4220648711404560261">ເກີດຄວາມຜິດພາດໃນລະຫວ່າງການເປີດນຳໃຊ້.</translation>

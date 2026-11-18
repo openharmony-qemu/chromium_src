@@ -95,18 +95,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Anda tidak akan dapat menggunakan aplikasi Android atau Google Play Store</translation>
  <translation id="4001540981461989979">Tandai kursor mouse saat bergerak</translation>
  <translation id="4002347779798688515">Profil yang didownload mungkin tidak dapat digunakan jika penyedia jaringan seluler terkunci. Hubungi penyedia Anda untuk mendapatkan dukungan.</translation>
-@@ -4523,10 +4532,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="4040041015953651705">Bahasa sumber</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Keluar dari Halaman}other{Keluar dari Halaman}}</translation>
- <translation id="4042941173059740150">Lanjutkan ke <ph name="SITE_ETLD_PLUS_ONE" /> dengan <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Ukuran kursor</translation>
- <translation id="4043620984511647481">Tambahkan printer secara manual</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} ekstensi yang ada dalam daftar blokir terdeteksi}other{{NUM_EXTENSIONS} ekstensi yang ada dalam daftar blokir terdeteksi}}</translation>
- <translation id="4044708573046946214">Sandi kunci layar</translation>
- <translation id="4044883420905480380">Anda terhubung ke Wi-Fi dan login ke <ph name="USER_EMAIL" /> menggunakan ponsel Android</translation>
- <translation id="404493185430269859">Mesin telusur default</translation>
- <translation id="4044964245574571633">Menggunakan penyimpanan Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Suara perangkat</translation>
 @@ -4689,11 +4699,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="4158364720893025815">Lulus</translation>
  <translation id="4159784952369912983">Ungu</translation>

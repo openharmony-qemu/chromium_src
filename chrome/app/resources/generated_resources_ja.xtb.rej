@@ -118,18 +118,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Android アプリや Google Play ストアはご利用いただけなくなります</translation>
  <translation id="4001540981461989979">移動中のマウスカーソルをハイライト表示する</translation>
  <translation id="4002347779798688515">モバイル ネットワーク プロバイダがロックされている場合は、ダウンロードしたプロファイルを使用できない可能性があります。サポートについてはプロバイダにお問い合わせください。</translation>
-@@ -4502,10 +4511,11 @@
- <translation id="4040041015953651705">翻訳元の言語</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{ページを離れる}other{ページを離れる}}</translation>
- <translation id="4042941173059740150">引き続き <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> を使用して <ph name="SITE_ETLD_PLUS_ONE" /> を利用</translation>
- <translation id="4043267180218562935">カーソルのサイズ</translation>
- <translation id="4043620984511647481">プリンタを手動で追加</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が検出されました}other{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が検出されました}}</translation>
- <translation id="4044708573046946214">画面ロックのパスワード</translation>
- <translation id="4044883420905480380">Wi-Fi に接続し、Android スマートフォンを使用して <ph name="USER_EMAIL" /> にログインしました</translation>
- <translation id="404493185430269859">デフォルトの検索エンジン</translation>
- <translation id="4044964245574571633">Microsoft OneDrive のストレージを使用</translation>
- <translation id="4045196801416070837">デバイスのサウンド</translation>
 @@ -5231,10 +5242,11 @@
  <translation id="4562155266774382038">候補を却下</translation>
  <translation id="4562364000855074606">この <ph name="DEVICE_TYPE" /> でアプリのインストールをブロックします。アプリやコンテンツのダウンロードを制限するには、Google Play の設定にアクセスしてください。<ph name="BEGIN_LINK_LEARN_MORE" />詳細<ph name="END_LINK_LEARN_MORE" /></translation>

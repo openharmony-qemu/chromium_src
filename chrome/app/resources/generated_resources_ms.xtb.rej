@@ -108,18 +108,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Anda tidak akan dapat menggunakan apl Android atau Google Play Store</translation>
  <translation id="4001540981461989979">Serlahkan kursor tetikus semasa bergerak</translation>
  <translation id="4002347779798688515">Profil yang dimuat turun mungkin tidak boleh digunakan jika penyedia rangkaian mudah alih dikunci. Hubungi penyedia anda untuk mendapatkan sokongan.</translation>
-@@ -4523,10 +4532,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="4040041015953651705">Bahasa sumber</translation>
- <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Keluar daripada Halaman}other{Keluar daripada Halaman}}</translation>
- <translation id="4042941173059740150">Terus kepada <ph name="SITE_ETLD_PLUS_ONE" /> dengan <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
- <translation id="4043267180218562935">Saiz kursor</translation>
- <translation id="4043620984511647481">Tambahkan pencetak secara manual</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} sambungan senarai sekatan dikesan}other{{NUM_EXTENSIONS} sambungan senarai sekatan dikesan}}</translation>
- <translation id="4044708573046946214">Kata laluan kunci skrin</translation>
- <translation id="4044883420905480380">Anda disambungkan kepada Wi-Fi dan dilog masuk ke <ph name="USER_EMAIL" /> menggunakan telefon Android anda</translation>
- <translation id="404493185430269859">Enjin carian lalai</translation>
- <translation id="4044964245574571633">Penggunaan storan Microsoft OneDrive</translation>
- <translation id="4045196801416070837">Bunyi peranti</translation>
 @@ -4764,11 +4775,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="4220157655212610908">Gunakan kunci keselamatan luaran</translation>
  <translation id="4220648711404560261">Ralat berlaku semasa pengaktifan.</translation>

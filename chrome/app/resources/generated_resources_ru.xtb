@@ -4075,6 +4075,7 @@
 <translation id="4042941173059740150">Продолжите на <ph name="SITE_ETLD_PLUS_ONE" /> с аккаунтом <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
 <translation id="4043267180218562935">Размер указателя</translation>
 <translation id="4043620984511647481">Добавить принтер вручную</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{Обнаружено {NUM_EXTENSIONS} расширение, добавленное в черный список}one{Обнаружено {NUM_EXTENSIONS} расширение, добавленное в черный список}few{Обнаружено {NUM_EXTENSIONS} расширения, добавленных в черный список}many{Обнаружено {NUM_EXTENSIONS} расширений, добавленных в черный список}other{Обнаружено {NUM_EXTENSIONS} расширения, добавленных в черный список}}</translation>
 <translation id="4044708573046946214">Пароль для блокировки экрана</translation>
 <translation id="404493185430269859">Поисковая система по умолчанию</translation>
 <translation id="4044964245574571633">Используется хранилище Microsoft OneDrive</translation>

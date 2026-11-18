@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">Baiki apl</translation>
 <translation id="3908501907586732282">Dayakan sambungan</translation>
 <translation id="3927932062596804919">Nafikan</translation>
+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" sudah meminta kebenaran tambahan</translation>
 <translation id="3984413272403535372">Ralat semasa menandatangani sambungan.</translation>
 <translation id="4014432863917027322">Baiki "<ph name="EXTENSION_NAME" />"?</translation>
 <translation id="4061696872429826774">Program lain pada komputer anda telah menambahkan sambungan yang boleh mengubah cara Chromium berfungsi.
@@ -100,6 +101,7 @@
 <translation id="5972529113578162692">Pentadbir mesin ini memerlukan <ph name="EXTENSION_NAME" /> dipasang. Sambungan ini tidak boleh dinyahpasang.</translation>
 <translation id="6027032947578871493">Produk <ph name="PRODUCT_ID" /> daripada <ph name="VENDOR_NAME" /> tidak diketahui (nombor siri <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> daripada vendor <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">Ia boleh:</translation>
 <translation id="6204922163963157461">Program lain pada komputer anda telah menambahkan apl yang boleh mengubah cara Chromium berfungsi.
 
 <ph name="EXTENSION_NAME" /></translation>

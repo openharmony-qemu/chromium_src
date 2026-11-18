@@ -11,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="3101126716313987672">Dim light</translation>
  <translation id="3101709781009526431">Date and time</translation>
  <translation id="3102309003841389927">Review logo update</translation>
-@@ -4428,10 +4445,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="3974514184580396500">Use 'Next' to move your focus forward on the screen</translation>
- <translation id="3975017815357433345">Main road</translation>
- <translation id="3975201861340929143">Explanation</translation>
- <translation id="3975565978598857337">Contacting server for realm failed</translation>
- <translation id="3976108569178263973">There are no available printers.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" has requested additional permissions</translation>
- <translation id="397703832102027365">Finalising...</translation>
- <translation id="3977886311744775419">Automatic updates don't download on this network type, but you can check for updates manually.</translation>
- <translation id="3978325380690188371">Sticky keys is not available when ChromeVox is on</translation>
- <translation id="3978732922947854545">Chrome makes PDFs better</translation>
- <translation id="3979093622823535817">Join meeting <ph name="MEETING_TITLE" /></translation>
 @@ -4523,10 +4541,12 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="4040041015953651705">Language to translate from</translation>
  <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Exit Page}other{Exit Pages}}</translation>
@@ -36,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="404493185430269859">Default search engine</translation>
  <translation id="4044964245574571633">Uses Microsoft OneDrive storage</translation>
  <translation id="4045196801416070837">Device sounds</translation>
-@@ -7540,10 +7568,11 @@ You can assign multiple switches to this action.</translation>
- <translation id="6163376401832887457">Kerberos settings</translation>
- <translation id="6163522313638838258">Expand all...</translation>
- <translation id="6164393601566177235">Add sites</translation>
- <translation id="6164832038898943453">Add languages to automatically translate</translation>
- <translation id="6165508094623778733">Learn more</translation>
-+<translation id="6168969225840255250">It could:</translation>
- <translation id="6169040057125497443">Please check your microphone.</translation>
- <translation id="6169967265765719844">Permissions for games and apps installed via Steam can be managed in the <ph name="LINK_BEGIN" />Steam app settings<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Arrange split view</translation>
- <translation id="6170470584681422115">Sandwich</translation>
- <translation id="6170498031581934115">Couldn't enable ADB debugging. Go to Settings and try again.</translation>
 @@ -9287,10 +9320,11 @@ You have # more compromised passwords. Google Password Manager recommends checki
  <translation id="7388615499319468910">Sites and advertisers can understand how ads perform. This setting is off.</translation>
  <translation id="738903649531469042">Add tab to reading list</translation>

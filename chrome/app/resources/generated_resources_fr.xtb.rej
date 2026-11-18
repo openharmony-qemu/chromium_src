@@ -49,15 +49,3 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="5558594314398017686">Valeur par défaut de l'OS (si disponible)</translation>
  <translation id="5559311991468302423">Supprimer l'adresse</translation>
  <translation id="555968128798542113">Ce site peut contrôler et reprogrammer vos appareils MIDI</translation>
-@@ -7525,10 +7539,11 @@ Assurez-vous de ne pas dévoiler d'informations sensibles.</translation>
- <translation id="6163376401832887457">Paramètres Kerberos</translation>
- <translation id="6163522313638838258">Tout développer...</translation>
- <translation id="6164393601566177235">Ajouter des sites</translation>
- <translation id="6164832038898943453">Ajoutez des langues à traduire automatiquement</translation>
- <translation id="6165508094623778733">En savoir plus</translation>
-+<translation id="6168969225840255250">Pour :</translation>
- <translation id="6169040057125497443">Veuillez vérifier votre micro.</translation>
- <translation id="6169967265765719844">Les autorisations pour les jeux et applis installés via Steam peuvent être gérées dans les <ph name="LINK_BEGIN" />paramètres de l'appli Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Organiser la vue fractionnée</translation>
- <translation id="6170470584681422115">Sandwich</translation>
- <translation id="6170498031581934115">Impossible d'activer le débogage ADB. Accédez aux paramètres et réessayez.</translation>

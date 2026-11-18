@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">ສ້ອມ​ແປງແອັບ</translation>
 <translation id="3908501907586732282">ເປີດໃຊ້ງານສ່ວນຂະຫຍາຍ</translation>
 <translation id="3927932062596804919">ປະຕິເສດ</translation>
+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" ໄດ້ຂໍການອະນຸຍາດເພີ່ມເຕີມແລ້ວ</translation>
 <translation id="3984413272403535372">ຜິດພາດໃນຂະນະທີ່ກໍາລັງເຊັນສ່ວນຂະຫຍາຍ.</translation>
 <translation id="4014432863917027322">ສ້ອມແປງ "<ph name="EXTENSION_NAME" />" ບໍ?</translation>
 <translation id="4061696872429826774">ໂປຣແກຣມອື່ນໃນຄອມພິວເຕີຂອງທ່ານໄດ້ເພີ່ມສ່ວນຂະຫຍາຍທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Chromium.
@@ -100,6 +101,7 @@
 <translation id="5972529113578162692">ຜູ້​ຄວບ​ຄຸມ​ອຸ​ປະ​ກອນ​ນີ້​ຕ້ອງ​ການ​ໃຫ້​ຕິດ​ຕັ້ງ <ph name="EXTENSION_NAME" />. ​ບໍ່​ສາ​ມາດ​ຖອນ​ຕິດ​ຕັ້ງມັນ​ໄດ້.</translation>
 <translation id="6027032947578871493">ຜະ​ລິດ​ຕະ​ພັນ​ບໍ່​ຮູ້​ຈັກ <ph name="PRODUCT_ID" /> ຈາກ <ph name="VENDOR_NAME" /> (ເລກ​ລຳ​ດັບ <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> ຈາກຜູ້​ຂາຍ<ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">ມັນອາດ:</translation>
 <translation id="6204922163963157461">ໂປຣແກຣມອື່ນໃນຄອມພິວເຕີຂອງທ່ານໄດ້ເພີ່ມແອັບທີ່ອາດປ່ຽນວິທີການເຮັດວຽກຂອງ Chromium.
 
 <ph name="EXTENSION_NAME" /></translation>

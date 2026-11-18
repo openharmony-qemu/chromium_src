@@ -62,18 +62,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">أوقَف المشرف تحديثات البرامج الثابتة.</translation>
  <translation id="5920543303088087579">تم إيقاف الربط بهذه الشبكة بواسطة المشرف</translation>
  <translation id="5922493635960054020">‏يؤدي ذلك إلى حظر الوصول إلى أداة تحسين JavaScript على المواقع الإلكترونية التي تتم زيارتها حديثًا. ويجب تفعيل ميزة "التصفّح الآمن" في هذه الحالة.</translation>
-@@ -7530,10 +7544,11 @@
- <translation id="6163376401832887457">‏إعدادات Kerberos</translation>
- <translation id="6163522313638838258">توسيع الكل...</translation>
- <translation id="6164393601566177235">إضافة المواقع الإلكترونية</translation>
- <translation id="6164832038898943453">إضافة اللغات إلى قائمة "لغات أريد ترجمتها تلقائيًا"</translation>
- <translation id="6165508094623778733">مزيد من المعلومات</translation>
-+<translation id="6168969225840255250">يمكنه:</translation>
- <translation id="6169040057125497443">الرجاء التحقق من الميكروفون.</translation>
- <translation id="6169967265765719844">‏يمكن إدارة الأذونات للألعاب والتطبيقات المثبَّتة عبر Steam في <ph name="LINK_BEGIN" />إعدادات تطبيق Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">ترتيب وضع "تقسيم العرض"</translation>
- <translation id="6170470584681422115">ساندويتش</translation>
- <translation id="6170498031581934115">‏يتعذّر تفعيل خيار "تصحيح الأخطاء عبر ADB". انتقِل إلى "الإعدادات" وأعِد المحاولة.</translation>
 @@ -11408,11 +11430,11 @@
  <translation id="8807632654848257479">ثابت</translation>
  <translation id="8808478386290700967">السوق الإلكتروني</translation>

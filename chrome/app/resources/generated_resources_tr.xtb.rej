@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/generated_resources_tr.xtb	(rejected hunks)
-@@ -4411,10 +4419,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="3974514184580396500">Ekrandaki odağınızı sonraki öğeye kaydırmak için "Sonraki" seçeneğini kullanın</translation>
- <translation id="3975017815357433345">Otoyol</translation>
- <translation id="3975201861340929143">Açıklama</translation>
- <translation id="3975565978598857337">Alanın sunucusuyla iletişim kurulamadı</translation>
- <translation id="3976108569178263973">Kullanılabilir yazıcı yok.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" ek izinler istedi</translation>
- <translation id="397703832102027365">Sonlandırılıyor...</translation>
- <translation id="3977886311744775419">Otomatik güncellemeler bu ağ türünde indirilmez ancak güncellemeleri manuel olarak kontrol edebilirsiniz.</translation>
- <translation id="3978325380690188371">ChromeVox açıkken yapışkan tuşlar kullanılamaz</translation>
- <translation id="3978732922947854545">Chrome, PDF'leri daha iyi hale getirir</translation>
- <translation id="3979093622823535817"><ph name="MEETING_TITLE" /> toplantısına katılın</translation>
 @@ -6211,11 +6224,11 @@ Uzaklaştırmak için Ctrl + Alt + Parlaklığı Azalt tuşlarını kullanın.</
  <translation id="5240931875940563122">Android telefonla oturum açın</translation>
  <translation id="5241689948221696942">Bazı ürünler için karşılaştırma tablolarında web'deki yorumlar özetlenir</translation>
@@ -37,15 +25,3 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="5558594314398017686">İşletim sistemi varsayılanı (kullanılabilir olduğunda)</translation>
  <translation id="5559311991468302423">Adresi sil</translation>
  <translation id="555968128798542113">Bu site, MIDI cihazlarınızı kontrol edebilir ve yeniden programlayabilir</translation>
-@@ -7523,10 +7537,11 @@ Hassas bilgileri vermediğinizden emin olun.</translation>
- <translation id="6163376401832887457">Kerberos ayarları</translation>
- <translation id="6163522313638838258">Tümünü genişlet...</translation>
- <translation id="6164393601566177235">Site ekle</translation>
- <translation id="6164832038898943453">Otomatik olarak çevir listesine dil ekleyin</translation>
- <translation id="6165508094623778733">Daha fazla bilgi</translation>
-+<translation id="6168969225840255250">Şunları yapabilir:</translation>
- <translation id="6169040057125497443">Lütfen mikrofonunuzu kontrol edin.</translation>
- <translation id="6169967265765719844">Steam aracılığıyla yüklenen oyunların ve uygulamaların izinleri, <ph name="LINK_BEGIN" />Steam uygulama ayarlarından<ph name="LINK_END" /> yönetilebilir.</translation>
- <translation id="6170313103929479668">Bölünmüş görünümü düzenle</translation>
- <translation id="6170470584681422115">Sandviç</translation>
- <translation id="6170498031581934115">ADB hata ayıklama işlevi etkinleştirilemedi. Ayarlar'a gidip tekrar deneyin.</translation>

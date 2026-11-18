@@ -100,6 +100,7 @@
 <translation id="5972529113578162692">ผู้ดูแลระบบของอุปกรณ์เครื่องนี้กำหนดให้ติดตั้ง <ph name="EXTENSION_NAME" /> ไม่สามารถถอนการติดตั้งส่วนขยายนี้ได้</translation>
 <translation id="6027032947578871493">ผลิตภัณฑ์ที่ไม่รู้จัก <ph name="PRODUCT_ID" /> จาก <ph name="VENDOR_NAME" /> (หมายเลขซีเรียล <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> จากผู้ขาย <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">สามารถทำได้ดังนี้:</translation>
 <translation id="6204922163963157461">โปรแกรมอื่นในคอมพิวเตอร์เพิ่มแอปที่อาจเปลี่ยนวิธีการทำงานของ Chromium
 
 <ph name="EXTENSION_NAME" /></translation>

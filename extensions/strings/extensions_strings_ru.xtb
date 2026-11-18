@@ -100,6 +100,7 @@
 <translation id="5972529113578162692">Удаление расширения "<ph name="EXTENSION_NAME" />" на этом компьютере запрещено администратором</translation>
 <translation id="6027032947578871493">Неизвестный продукт <ph name="PRODUCT_ID" /> от <ph name="VENDOR_NAME" /> (серийный номер <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> от поставщика <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">Оно может:</translation>
 <translation id="6204922163963157461">Одна из программ на вашем компьютере установила приложение, которое может влиять на работу Chromium.
 
 <ph name="EXTENSION_NAME" /></translation>

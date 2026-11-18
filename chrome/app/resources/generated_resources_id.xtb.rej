@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/generated_resources_id.xtb	(rejected hunks)
-@@ -4428,10 +4436,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3974514184580396500">Gunakan “Berikutnya” untuk memindahkan fokus ke item berikutnya di layar</translation>
- <translation id="3975017815357433345">Jalan Raya</translation>
- <translation id="3975201861340929143">Penjelasan</translation>
- <translation id="3975565978598857337">Menghubungi server untuk area yang gagal</translation>
- <translation id="3976108569178263973">Tidak ada printer yang tersedia.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" telah meminta izin tambahan</translation>
- <translation id="397703832102027365">Mengakhiri...</translation>
- <translation id="3977886311744775419">Update otomatis tidak didownload pada jenis jaringan ini, namun Anda dapat memeriksa update secara manual.</translation>
- <translation id="3978325380690188371">Tombol lekat tidak tersedia saat ChromeVox diaktifkan</translation>
- <translation id="3978732922947854545">Chrome menjadikan PDF lebih baik</translation>
- <translation id="3979093622823535817">Gabung ke rapat <ph name="MEETING_TITLE" /></translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangi kecerahan untuk memperkecil.</translation>
  <translation id="5240931875940563122">Login dengan ponsel Android</translation>
  <translation id="5241689948221696942">Untuk beberapa produk, tabel perbandingan akan meringkas ulasan dari seluruh web</translation>
@@ -63,15 +51,3 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">Update firmware dinonaktifkan oleh administrator.</translation>
  <translation id="5920543303088087579">Koneksi ke jaringan ini tidak diizinkan oleh administrator</translation>
  <translation id="5922493635960054020">Blokir akses ke pengoptimal JavaScript di situs yang baru dikunjungi. Memerlukan Safe Browsing</translation>
-@@ -7540,10 +7554,11 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
- <translation id="6163376401832887457">Setelan Kerberos</translation>
- <translation id="6163522313638838258">Luaskan semua...</translation>
- <translation id="6164393601566177235">Tambahkan situs</translation>
- <translation id="6164832038898943453">Tambahkan bahasa ke daftar bahasa yang otomatis diterjemahkan</translation>
- <translation id="6165508094623778733">Pelajari selengkapnya</translation>
-+<translation id="6168969225840255250">Ekstensi tersebut dapat:</translation>
- <translation id="6169040057125497443">Harap periksa mikrofon Anda.</translation>
- <translation id="6169967265765719844">Izin untuk game dan aplikasi yang diinstal melalui Steam dapat dikelola di <ph name="LINK_BEGIN" />setelan aplikasi Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Atur tampilan terpisah</translation>
- <translation id="6170470584681422115">Sandwich</translation>
- <translation id="6170498031581934115">Tidak dapat mengaktifkan proses debug ADB. Buka Setelan dan coba lagi.</translation>

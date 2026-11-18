@@ -12,18 +12,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">Không truyền được màn hình</translation>
  <translation id="1185924365081634987">Bạn cũng có thể thử <ph name="GUEST_SIGNIN_LINK_START" />duyệt với tư cách khách<ph name="GUEST_SIGNIN_LINK_END" /> để khắc phục lỗi mạng này.</translation>
  <translation id="1187214683155615962">Cảnh báo vấn đề về hiệu suất</translation>
-@@ -4428,10 +4436,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
- <translation id="3974514184580396500">Dùng nút “Tiếp theo” để di chuyển tâm điểm về phía trước trên màn hình</translation>
- <translation id="3975017815357433345">Đường cao tốc</translation>
- <translation id="3975201861340929143">Thông tin giải thích</translation>
- <translation id="3975565978598857337">Không kết nối được với máy chủ của vùng</translation>
- <translation id="3976108569178263973">Không có máy in nào.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" đã yêu cầu thêm quyền</translation>
- <translation id="397703832102027365">Đang hoàn tất...</translation>
- <translation id="3977886311744775419">Các bản cập nhật tự động không tải xuống trên loại mạng này, nhưng bạn có thể kiểm tra các bản cập nhật theo cách thủ công.</translation>
- <translation id="3978325380690188371">Bạn không thể sử dụng phím cố định khi đang bật ChromeVox</translation>
- <translation id="3978732922947854545">Chrome giúp cải thiện tệp PDF</translation>
- <translation id="3979093622823535817">Tham gia cuộc họp <ph name="MEETING_TITLE" /></translation>
 @@ -6228,11 +6241,11 @@ Nhấn tổ hợp phím Ctrl + Alt + Giảm độ sáng để thu nhỏ.</transl
  <translation id="5240931875940563122">Đăng nhập bằng điện thoại Android</translation>
  <translation id="5241689948221696942">Đối với một số sản phẩm, bảng so sánh sẽ tổng hợp các bài đánh giá trên web</translation>
@@ -50,18 +38,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">Quản trị viên của bạn đã tắt các bản cập nhật chương trình cơ sở.</translation>
  <translation id="5920543303088087579">Quản trị viên của bạn đã tắt tính năng kết nối với mạng này</translation>
  <translation id="5922493635960054020">Chặn quyền truy cập vào trình tối ưu hoá JavaScript trên các trang web mới truy cập. Cần bật tính năng Duyệt web an toàn</translation>
-@@ -7540,10 +7554,11 @@ Bạn có thể gán nhiều công tắc cho thao tác này.</translation>
- <translation id="6163376401832887457">Cài đặt Kerberos</translation>
- <translation id="6163522313638838258">Mở rộng tất cả...</translation>
- <translation id="6164393601566177235">Thêm trang web</translation>
- <translation id="6164832038898943453">Thêm ngôn ngữ cần tự động dịch</translation>
- <translation id="6165508094623778733">Tìm hiểu thêm</translation>
-+<translation id="6168969225840255250">Tiện ích mở rộng này có thể:</translation>
- <translation id="6169040057125497443">Vui lòng kiểm tra micrô của bạn.</translation>
- <translation id="6169967265765719844">Bạn có thể quản lý quyền cho trò chơi và ứng dụng cài đặt qua Steam trong phần <ph name="LINK_BEGIN" />cài đặt ứng dụng Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Sắp xếp chế độ xem chia đôi màn hình</translation>
- <translation id="6170470584681422115">Sandwich</translation>
- <translation id="6170498031581934115">Không thể bật tùy chọn gỡ lỗi ADB. Hãy chuyển đến phần Cài đặt rồi thử lại.</translation>
 @@ -11407,11 +11429,11 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
  <translation id="8807632654848257479">Ổn định</translation>
  <translation id="8808478386290700967">Web Store</translation>

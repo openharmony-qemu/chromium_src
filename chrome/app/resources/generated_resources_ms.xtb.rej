@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/generated_resources_ms.xtb	(rejected hunks)
-@@ -4428,10 +4436,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="3974514184580396500">Gunakan “Seterusnya” untuk menggerakkan fokus anda ke hadapan pada skrin</translation>
- <translation id="3975017815357433345">Lebuh Raya</translation>
- <translation id="3975201861340929143">Penjelasan</translation>
- <translation id="3975565978598857337">Gagal menghubungi pelayan untuk realma</translation>
- <translation id="3976108569178263973">Pencetak tidak tersedia.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" sudah meminta kebenaran tambahan</translation>
- <translation id="397703832102027365">Menyelesaikan...</translation>
- <translation id="3977886311744775419">Kemas kini automatik tidak memuat turun pada jenis rangkaian ini, tetapi anda boleh menyemak kemas kini secara manual.</translation>
- <translation id="3978325380690188371">Kekunci lekit tidak tersedia apabila ChromeVox dihidupkan</translation>
- <translation id="3978732922947854545">Chrome menjadikan PDF lebih baik</translation>
- <translation id="3979093622823535817">Sertai mesyuarat <ph name="MEETING_TITLE" /></translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangkan kecerahan untuk zum keluar.</translation>
  <translation id="5240931875940563122">Log masuk dengan telefon Android</translation>
  <translation id="5241689948221696942">Untuk sesetengah produk, jadual perbandingan meringkaskan ulasan daripada seluruh web</translation>
@@ -37,18 +25,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="5558594314398017686">Lalai OS (apabila tersedia)</translation>
  <translation id="5559311991468302423">Padamkan alamat</translation>
  <translation id="555968128798542113">Laman ini boleh mengawal dan mengatur cara semula peranti MIDI anda</translation>
-@@ -7540,10 +7554,11 @@ Anda boleh menetapkan berbilang suis kepada tindakan ini.</translation>
- <translation id="6163376401832887457">Tetapan Kerberos</translation>
- <translation id="6163522313638838258">Kembangkan semua...</translation>
- <translation id="6164393601566177235">Tambahkan laman</translation>
- <translation id="6164832038898943453">Tambahkan bahasa untuk diterjemahkan secara automatik</translation>
- <translation id="6165508094623778733">Ketahui lebih lanjut</translation>
-+<translation id="6168969225840255250">Ia boleh:</translation>
- <translation id="6169040057125497443">Sila periksa mikrofon anda.</translation>
- <translation id="6169967265765719844">Kebenaran untuk permainan dan apl yang dipasang melalui Steam boleh diurus dalam <ph name="LINK_BEGIN" />Tetapan apl Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Susun paparan terpisah</translation>
- <translation id="6170470584681422115">Sandwic</translation>
- <translation id="6170498031581934115">Tidak dapat mendayakan penyahpepijatan ADB. Buka Tetapan dan cuba lagi.</translation>
 @@ -11406,11 +11429,11 @@ Maklumat ini termasuk maklumat tentang perisian yang dipasang, fail, penyemak im
  <translation id="8807632654848257479">Stabil</translation>
  <translation id="8808478386290700967">Kedai Web</translation>

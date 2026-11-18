@@ -11,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="3101126716313987672">暗光</translation>
  <translation id="3101709781009526431">日期和时间</translation>
  <translation id="3102309003841389927">查看徽标更新</translation>
-@@ -4404,10 +4421,11 @@
- <translation id="3974514184580396500">使用“下一项”即可在屏幕上向前移动焦点</translation>
- <translation id="3975017815357433345">公路</translation>
- <translation id="3975201861340929143">说明</translation>
- <translation id="3975565978598857337">无法连接到指定领域的服务器</translation>
- <translation id="3976108569178263973">没有找到可用的打印机。</translation>
-+<translation id="3976453919940566636">“<ph name="EXTENSION_NAME" />”请求获得更多权限。</translation>
- <translation id="397703832102027365">正在完成...</translation>
- <translation id="3977886311744775419">使用此网络类型时无法下载自动更新，但您可以手动检查是否有更新。</translation>
- <translation id="3978325380690188371">开启 ChromeVox 后，无法使用粘滞键</translation>
- <translation id="3978732922947854545">Chrome 让 PDF 文件的使用体验更佳</translation>
- <translation id="3979093622823535817">加入会议“<ph name="MEETING_TITLE" />”</translation>
 @@ -4499,10 +4517,12 @@
  <translation id="4040041015953651705">原文语言</translation>
  <translation id="4042863763121826131">{NUM_PAGES,plural, =1{退出网页}other{退出网页}}</translation>
@@ -36,18 +24,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="404493185430269859">默认搜索引擎</translation>
  <translation id="4044964245574571633">使用 Microsoft OneDrive 存储空间</translation>
  <translation id="4045196801416070837">设备提示音</translation>
-@@ -7511,10 +7539,11 @@
- <translation id="6163376401832887457">Kerberos 设置</translation>
- <translation id="6163522313638838258">全部展开...</translation>
- <translation id="6164393601566177235">添加网站</translation>
- <translation id="6164832038898943453">添加可自动翻译的语言</translation>
- <translation id="6165508094623778733">了解详情</translation>
-+<translation id="6168969225840255250">该扩展程序想要：</translation>
- <translation id="6169040057125497443">请检查您的麦克风。</translation>
- <translation id="6169967265765719844">您可以在 <ph name="LINK_BEGIN" />Steam 应用设置<ph name="LINK_END" />中管理通过 Steam 安装的游戏和应用的权限。</translation>
- <translation id="6170313103929479668">调整拆分视图</translation>
- <translation id="6170470584681422115">三明治</translation>
- <translation id="6170498031581934115">无法启用 ADB 调试。请转到“设置”，然后重试。</translation>
 @@ -9258,10 +9291,11 @@
  <translation id="7388615499319468910">网站和广告主可以了解广告效果。此设置已关闭。</translation>
  <translation id="738903649531469042">向阅读清单中添加标签页</translation>

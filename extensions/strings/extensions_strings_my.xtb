@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">အက်ပ်ပြင်ဆင်ရန်</translation>
 <translation id="3908501907586732282">တိုးချဲ့မှုကို ဖွင့်ပေးရန်</translation>
 <translation id="3927932062596804919">ငြင်းပယ်</translation>
+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" က နောက်ထပ် ခွင့်ပြုချက်များကို တောင်းဆိုထားသည်</translation>
 <translation id="3984413272403535372">အိတ်စတန်းရှင်းအား လတ်မှတ်ထိုးစဉ် မှားယွင်းနေ</translation>
 <translation id="4014432863917027322">"<ph name="EXTENSION_NAME" />" အား ပြင်မည်လား?</translation>
 <translation id="4061696872429826774">သင့်ကွန်ပျူတာရှိ အခြားပရိုဂရမ်သည် Chromium အလုပ်လုပ်ပုံကို ပြောင်းလဲနိုင်သည့် နောက်ဆက်တွဲ ထည့်လိုက်ပါသည်
@@ -100,6 +101,7 @@
 <translation id="5972529113578162692">ဤကိရိယာကို စီမံသူသည် <ph name="EXTENSION_NAME" /> အား ရယူတပ်ဆင်ရန်လိုအပ်သည်။ တပ်ပြီးပါက ပြန်ဖြုတ်မရပါ။</translation>
 <translation id="6027032947578871493">အမည်မသိပစ္စည်း <ph name="PRODUCT_ID" /> သည် <ph name="VENDOR_NAME" /> မှဖြစ်၏ (နံပါတ်စဉ် <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> သည် <ph name="VENDOR_ID" /> ထံမှဖြစ်၏</translation>
+<translation id="6168969225840255250">၎င်းသည် အောက်ပါတို့ကို လုပ်ဆောင်နိုင်သည်-</translation>
 <translation id="6204922163963157461">သင့်ကွန်ပျူတာရှိ အခြားပရိုဂရမ်သည် Chromium အလုပ်လုပ်ပုံကို ပြောင်းလဲနိုင်သည့် အက်ပ် ထည့်လိုက်ပါသည်
 
 <ph name="EXTENSION_NAME" /></translation>

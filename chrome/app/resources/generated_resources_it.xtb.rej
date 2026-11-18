@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/generated_resources_it.xtb	(rejected hunks)
-@@ -4415,10 +4423,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="3974514184580396500">Usa "Avanti" per spostare lo stato attivo in avanti sullo schermo</translation>
- <translation id="3975017815357433345">Autostrada</translation>
- <translation id="3975201861340929143">Spiegazione</translation>
- <translation id="3975565978598857337">Tentativo di contatto del server per area di autenticazione non riuscito</translation>
- <translation id="3976108569178263973">Non ci sono stampanti disponibili.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" ha richiesto autorizzazioni aggiuntive</translation>
- <translation id="397703832102027365">Finalizzazione in corso...</translation>
- <translation id="3977886311744775419">Gli aggiornamenti automatici non vengono scaricati su questo tipo di rete, ma puoi verificare la presenza di aggiornamenti manualmente.</translation>
- <translation id="3978325380690188371">I tasti permanenti non sono disponibili quando è attivo ChromeVox</translation>
- <translation id="3978732922947854545">Chrome migliora i PDF</translation>
- <translation id="3979093622823535817">Partecipa alla riunione <ph name="MEETING_TITLE" /></translation>
 @@ -4457,11 +4466,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="3994530503403062649">Individua i pulsanti sul tablet</translation>
  <translation id="3994708120330953242">Alcune password potrebbero essere state compromesse nell'ambito di una violazione dei dati. Cambiale subito per proteggere i tuoi account.</translation>
@@ -50,18 +38,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="5919486630433391408">Gli aggiornamenti firmware sono stati disattivati dall'amministratore.</translation>
  <translation id="5920543303088087579">La connessione a questa rete è stata disattivata dall'amministratore</translation>
  <translation id="5922493635960054020">Blocca l'accesso allo strumento di ottimizzazione JavaScript sui nuovi siti visitati. Richiede Navigazione sicura.</translation>
-@@ -7523,10 +7537,11 @@ Puoi assegnare più sensori a questa azione.</translation>
- <translation id="6163376401832887457">Impostazioni Kerberos</translation>
- <translation id="6163522313638838258">Espandi tutto...</translation>
- <translation id="6164393601566177235">Aggiungi siti</translation>
- <translation id="6164832038898943453">Aggiungi lingue da tradurre automaticamente</translation>
- <translation id="6165508094623778733">Scopri di più</translation>
-+<translation id="6168969225840255250">Potrebbe:</translation>
- <translation id="6169040057125497443">Controlla il microfono.</translation>
- <translation id="6169967265765719844">È possibile gestire le autorizzazioni per app e giochi installati tramite Steam nelle <ph name="LINK_BEGIN" />impostazioni dell'app Steam<ph name="LINK_END" />.</translation>
- <translation id="6170313103929479668">Organizza visualizzazione divisa</translation>
- <translation id="6170470584681422115">Sandwich</translation>
- <translation id="6170498031581934115">Impossibile attivare il debug ADB. Vai alle impostazioni e riprova.</translation>
 @@ -11388,11 +11410,11 @@ Potrebbero essere incluse informazioni su software installati, file, browser, si
  <translation id="8807632654848257479">Stabile</translation>
  <translation id="8808478386290700967">Web Store</translation>

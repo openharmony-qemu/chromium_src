@@ -100,6 +100,7 @@
 <translation id="5972529113578162692">يتطلب مشرف هذا الجهاز تثبيت <ph name="EXTENSION_NAME" />. لا يمكن إلغاء تثبيته.</translation>
 <translation id="6027032947578871493">المنتج غير معروف <ph name="PRODUCT_ID" /> من <ph name="VENDOR_NAME" /> (الرقم التسلسلي <ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721"><ph name="PRODUCT_NAME" /> من المورّد <ph name="VENDOR_ID" /></translation>
+<translation id="6168969225840255250">يمكنه:</translation>
 <translation id="6204922163963157461">‏ثبَّتَ برنامج آخر على جهاز الكمبيوتر تطبيقًا قد يؤدي إلى تغيير طريقة عمل Chromium.
 
 <ph name="EXTENSION_NAME" /></translation>

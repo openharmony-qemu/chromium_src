@@ -3343,6 +3343,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3513563267917474897">Thanh trượt điều chỉnh màu sắc từ <ph name="MIN_VALUE" /> đến <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Bạn đang sử dụng biện pháp bảo mật tiêu chuẩn. Để tăng cường khả năng bảo vệ trước các trang web, nội dung tải xuống và tiện ích nguy hiểm, hãy bật tính năng Duyệt web an toàn có tăng cường bảo vệ trong phần cài đặt của Chrome.</translation>
 <translation id="3514681096978190000">Tệp lưu trữ này bao gồm các tệp khác có thể ẩn chứa phần mềm độc hại</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Đã gỡ {NUM_EXTENSIONS} tiện ích mở rộng nằm trong danh sách chặn}other{Đã gỡ {NUM_EXTENSIONS} tiện ích mở rộng nằm trong danh sách chặn}}</translation>
 <translation id="3515783508789430906">Đã có phiên bản mới (<ph name="VERSION" />). Hãy khởi động lại ứng dụng để áp dụng bản cập nhật. Dữ liệu chưa lưu có thể bị mất.</translation>
 <translation id="3515983984924808886">Chạm lại vào khóa bảo mật để xác nhận đặt lại. Thao tác này sẽ xóa toàn bộ thông tin lưu trữ trên khóa bảo mật, bao gồm cả mã PIN của khóa.</translation>
 <translation id="3518866566087677312">Đánh dấu các trang bạn muốn quay lại xem sau</translation>
@@ -6005,6 +6006,7 @@ Bạn có thể gán nhiều công tắc cho thao tác này.</translation>
 <translation id="5532223876348815659">Toàn cầu</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> muốn</translation>
 <translation id="5533343601674003130">Dịch vụ PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Các tiện ích mở rộng này đã tự động bị tắt và không thể được bật lại vì nằm trong danh sách chặn.}other{Các tiện ích mở rộng này đã tự động bị tắt và không thể được bật lại vì nằm trong danh sách chặn.}}</translation>
 <translation id="5535769176698670170">Hoán đổi với dạng xem trên cùng</translation>
 <translation id="5536642445914063887">Chuyển đổi hồ sơ</translation>
 <translation id="5537725057119320332">Truyền</translation>

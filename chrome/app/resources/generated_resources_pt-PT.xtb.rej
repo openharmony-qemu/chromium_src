@@ -131,18 +131,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="3282210178675490297">A partilhar um separador com <ph name="APP_NAME" />…</translation>
  <translation id="328265255303378234">Não é possível retomar a sessão</translation>
  <translation id="3283148363895519428">Siga as instruções no telemóvel para continuar a configuração. Confirme que o telemóvel está próximo e o Bluetooth está ativado.</translation>
-@@ -3689,10 +3695,11 @@ Quer pará-lo?</translation>
- <translation id="3513019849832307207">Aderir e abrir</translation>
- <translation id="3513563267917474897">Controlador de deslize da tonalidade de <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Controlo de jogos</translation>
- <translation id="3514647716686280777">Vai obter a proteção de segurança padrão. Para obter mais proteção contra Websites, transferências e extensões perigosos, ative a Navegação segura melhorada nas definições do Chrome.</translation>
- <translation id="3514681096978190000">Este ficheiro de arquivo inclui outros ficheiros que podem ocultar software malicioso</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Eliminada {NUM_EXTENSIONS} extensão na lista de bloqueio}other{Eliminadas {NUM_EXTENSIONS} extensões na lista de bloqueio}}</translation>
- <translation id="3515983984924808886">Toque novamente na chave de segurança para confirmar a reposição. Todas as informações armazenadas na chave de segurança, incluindo o respetivo PIN, serão eliminadas.</translation>
- <translation id="3518866566087677312">Adicione itens aos marcadores para acedê-los mais tarde</translation>
- <translation id="3519014757432845220">Ajude a melhorar a proteção contra spam partilhando o conteúdo da notificação e o URL do site com a Google. O conteúdo pode ser revisto por humanos.</translation>
- <translation id="3519382402703204668">Escolha um separador</translation>
- <translation id="3519564332031442870">Imprimir o serviço de back-end</translation>
 @@ -3741,17 +3748,18 @@ Quer pará-lo?</translation>
  <translation id="3551320343578183772">Fechar Separador</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -275,18 +263,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="5246282308050205996"><ph name="APP_NAME" /> falhou. Clique neste balão para reiniciar a aplicação.</translation>
  <translation id="5247051749037287028">Nome a apresentar (opcional)</translation>
  <translation id="5247243947166567755">Selecionar <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6634,10 +6647,11 @@ Pode atribuir vários interruptores a esta ação.</translation>
- <translation id="5529554942700688235">Resumo da poupança de memória, <ph name="MEMORY_VALUE" /> libertados</translation>
- <translation id="5530977410273748884">Para guardar a sua palavra-passe no Gestor de Palavras-passe da Google, clique na tecla</translation>
- <translation id="5532223876348815659">Global</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> quer</translation>
- <translation id="5533343601674003130">Serviço de PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Esta extensão foi desativada automaticamente e não é possível ativá-la novamente devido a estar na lista de bloqueio.}other{Estas extensões foram desativadas automaticamente e não é possível ativá-las novamente devido a estarem na lista de bloqueio.}}</translation>
- <translation id="5535769176698670170">Trocar com vista superior</translation>
- <translation id="5537725057119320332">Transmitir</translation>
- <translation id="5539070192556911367">Não é possível aceder ao Google</translation>
- <translation id="5541091577812545428">A palavra-passe não foi alterada</translation>
- <translation id="5542132724887566711">Perfil</translation>
 @@ -7529,10 +7543,11 @@ Certifique-se de que não revela informações confidenciais.</translation>
  <translation id="6163376401832887457">Definições Kerberos</translation>
  <translation id="6163522313638838258">Expandir tudo...</translation>

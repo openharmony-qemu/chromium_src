@@ -3342,6 +3342,7 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di 
 <translation id="3513563267917474897">Penggeser warna dari <ph name="MIN_VALUE" /> ke <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Anda mendapatkan perlindungan keamanan standar. Untuk mendapatkan perlindungan lebih terhadap situs, download, dan ekstensi berbahaya, aktifkan Safe Browsing yang Disempurnakan di setelan Chrome.</translation>
 <translation id="3514681096978190000">File arsip ini mencakup file lain yang dapat menyembunyikan malware</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Telah menghapus {NUM_EXTENSIONS} ekstensi yang ada dalam daftar blokir}other{Telah menghapus {NUM_EXTENSIONS} ekstensi yang ada dalam daftar blokir}}</translation>
 <translation id="3515783508789430906">Versi baru (<ph name="VERSION" />) sudah siap. Mulai ulang aplikasi untuk menerapkan update. Data yang belum disimpan mungkin hilang.</translation>
 <translation id="3515983984924808886">Sentuh kunci keamanan Anda sekali lagi untuk mengonfirmasi peresetan. Semua informasi yang tersimpan di kunci keamanan, termasuk PIN-nya, akan dihapus.</translation>
 <translation id="3518866566087677312">Bookmark halaman yang ingin Anda lihat lagi nanti</translation>
@@ -6004,6 +6005,7 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
 <translation id="5532223876348815659">Global</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> ingin</translation>
 <translation id="5533343601674003130">Layanan PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Ekstensi ini telah dinonaktifkan secara otomatis dan tidak dapat dihidupkan lagi karena ada di daftar blokir.}other{Ekstensi ini telah dinonaktifkan secara otomatis dan tidak dapat dihidupkan lagi karena ada di daftar blokir.}}</translation>
 <translation id="5535769176698670170">Tukar dengan tampilan atas</translation>
 <translation id="5536642445914063887">Ganti Profil</translation>
 <translation id="5537725057119320332">Transmisikan</translation>

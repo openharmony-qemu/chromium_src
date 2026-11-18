@@ -3328,6 +3328,7 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
 <translation id="3513563267917474897">Schieberegler für den Farbton von <ph name="MIN_VALUE" /> bis <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Du wirst durch die standardmäßigen Sicherheitsfunktionen geschützt. Wenn du das erweiterte Safe Browsing in den Chrome-Einstellungen aktivierst, profitierst du von noch umfangreicherem Schutz gegen schädliche Websites, Downloads und Erweiterungen.</translation>
 <translation id="3514681096978190000">Diese Archivdatei enthält weitere Dateien, die möglicherweise Malware verstecken</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} blockierte Erweiterung entfernt}other{{NUM_EXTENSIONS} blockierte Erweiterungen entfernt}}</translation>
 <translation id="3515783508789430906">Eine neue Version (<ph name="VERSION" />) ist verfügbar. Starte die App neu, um das Update anzuwenden. Nicht gespeicherte Daten können verloren gehen.</translation>
 <translation id="3515983984924808886">Tippe noch einmal auf deinen Sicherheitsschlüssel, um das Zurücksetzen zu bestätigen. Damit werden alle auf dem Sicherheitsschlüssel gespeicherten Informationen und die zugehörige PIN gelöscht.</translation>
 <translation id="3518866566087677312">Versehe Dinge mit Lesezeichen, auf die du später zurückkommen möchtest</translation>
@@ -5988,6 +5989,7 @@ Du kannst dieser Aktion mehrere Schalter zuweisen.</translation>
 <translation id="5532223876348815659">Global</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> möchte:</translation>
 <translation id="5533343601674003130">PDF-Dienst</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Diese Erweiterung wurde automatisch deaktiviert und kann nicht wieder aktiviert werden, da sie auf der Blockierungsliste steht.}other{Diese Erweiterungen wurden automatisch deaktiviert und können nicht wieder aktiviert werden, da sie auf der Blockierungsliste stehen.}}</translation>
 <translation id="5535769176698670170">Mit oberer Ansicht tauschen</translation>
 <translation id="5536642445914063887">Profil wechseln</translation>
 <translation id="5537725057119320332">Streamen</translation>

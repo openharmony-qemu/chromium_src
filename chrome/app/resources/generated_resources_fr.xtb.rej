@@ -126,18 +126,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Partage d'un onglet avec <ph name="APP_NAME" />…</translation>
  <translation id="328265255303378234">Impossible de reprendre la session</translation>
  <translation id="3283148363895519428">Suivez les instructions affichées sur le téléphone pour poursuivre la configuration. Vérifiez que votre téléphone est à proximité et que le Bluetooth est activé.</translation>
-@@ -3687,10 +3693,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="3513019849832307207">Rejoindre et ouvrir</translation>
- <translation id="3513563267917474897">Curseur de teinte de <ph name="MIN_VALUE" /> à <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Contrôle du jeu</translation>
- <translation id="3514647716686280777">Vous allez bénéficier de la protection standard. Pour une protection renforcée contre les téléchargements, les extensions et les sites Web dangereux, activez la navigation sécurisée avec protection renforcée dans les paramètres de Chrome.</translation>
- <translation id="3514681096978190000">Ce fichier d'archive contient d'autres fichiers susceptibles de dissimuler des logiciels malveillants</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} extension bloquée supprimée}other{{NUM_EXTENSIONS} extensions bloquées ont été supprimées}}</translation>
- <translation id="3515983984924808886">Appuyez à nouveau sur votre clé de sécurité pour confirmer la réinitialisation. Cette opération effacera toutes les informations stockées sur la clé de sécurité, y compris son code.</translation>
- <translation id="3518866566087677312">Ajoutez à vos favoris les contenus que vous souhaitez consulter plus tard</translation>
- <translation id="3519014757432845220">Contribuez à améliorer la protection contre le spam en partageant le contenu de la notification et l'URL du site avec Google. Le contenu pourra être examiné manuellement.</translation>
- <translation id="3519382402703204668">Sélectionner un onglet</translation>
- <translation id="3519564332031442870">Service d'impression backend</translation>
 @@ -3739,17 +3746,18 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="3551320343578183772">Fermer l'onglet</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -296,18 +284,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> a planté. Cliquez sur cette info-bulle pour redémarrer l'application.</translation>
  <translation id="5247051749037287028">Nom à afficher (facultatif)</translation>
  <translation id="5247243947166567755">Sélectionner <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6630,10 +6643,11 @@ Vous pouvez associer plusieurs contacteurs à cette action.</translation>
- <translation id="5529554942700688235">Récapitulatif des économies de mémoire, <ph name="MEMORY_VALUE" /> libérés</translation>
- <translation id="5530977410273748884">Pour enregistrer votre mot de passe dans le Gestionnaire de mots de passe de Google, cliquez sur la clé</translation>
- <translation id="5532223876348815659">Raccourcis globaux</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> souhaite</translation>
- <translation id="5533343601674003130">Service PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Cette extension a été automatiquement désactivée et ne peut pas être réactivée en raison de sa présence sur la liste de blocage.}other{Ces extensions ont été automatiquement désactivées et ne peuvent pas être réactivées en raison de leur présence sur la liste de blocage.}}</translation>
- <translation id="5535769176698670170">Remplacer par la vue du haut</translation>
- <translation id="5537725057119320332">Caster</translation>
- <translation id="5539070192556911367">Impossible de joindre Google</translation>
- <translation id="5541091577812545428">Le mot de passe n'a pas été modifié</translation>
- <translation id="5542132724887566711">Profil</translation>
 @@ -6661,11 +6675,11 @@ Vous pouvez associer plusieurs contacteurs à cette action.</translation>
  <translation id="5555363196923735206">Activer le mode selfie</translation>
  <translation id="5555525474779371165">Choisissez votre mode de navigation sécurisée</translation>

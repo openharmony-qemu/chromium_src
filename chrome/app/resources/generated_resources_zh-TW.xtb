@@ -3329,6 +3329,7 @@
 <translation id="3513563267917474897">色調滑桿，最小值為 <ph name="MIN_VALUE" />，最大值為 <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">你即將使用標準安全防護機制。如要進一步防範不安全的網站、下載內容和擴充功能，請在 Chrome 設定中啟用「安全瀏覽強化防護功能」。</translation>
 <translation id="3514681096978190000">這個封存檔案包含可能隱藏惡意軟體的其他檔案</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{已刪除 {NUM_EXTENSIONS} 個黑名單擴充程式}other{已刪除 {NUM_EXTENSIONS} 個黑名單擴充程式}}</translation>
 <translation id="3515783508789430906">新版本 (<ph name="VERSION" />) 已就緒。重新啟動應用程式即可套用更新。未儲存的資料可能會遺失。</translation>
 <translation id="3515983984924808886">請再次輕觸安全金鑰以確認重設。這個安全金鑰上儲存的所有資訊 (包括 PIN 碼) 都將遭到刪除。</translation>
 <translation id="3518866566087677312">將日後想回顧的內容加上書籤</translation>
@@ -5986,6 +5987,7 @@
 <translation id="5532223876348815659">通用</translation>
 <translation id="5533001281916885985">「<ph name="SITE_NAME" />」要求下列權限</translation>
 <translation id="5533343601674003130">PDF 服務</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{這些擴充程式已列入黑名單，系統已自動停用，且無法重新開啟。}other{這些擴充程式已列入黑名單，系統已自動停用，且無法重新開啟。}}</translation>
 <translation id="5535769176698670170">與上方畫面交換</translation>
 <translation id="5536642445914063887">切換設定檔</translation>
 <translation id="5537725057119320332">投放</translation>

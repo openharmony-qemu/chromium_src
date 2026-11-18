@@ -3328,6 +3328,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3513563267917474897">Curseur de teinte de <ph name="MIN_VALUE" /> à <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Vous allez bénéficier de la protection standard. Pour une protection renforcée contre les téléchargements, les extensions et les sites Web dangereux, activez la navigation sécurisée avec protection renforcée dans les paramètres de Chrome.</translation>
 <translation id="3514681096978190000">Ce fichier d'archive contient d'autres fichiers susceptibles de dissimuler des logiciels malveillants</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} extension bloquée supprimée}other{{NUM_EXTENSIONS} extensions bloquées ont été supprimées}}</translation>
 <translation id="3515783508789430906">Une nouvelle version (<ph name="VERSION" />) est prête. Redémarrez l'appli pour appliquer la mise à jour. Vous pourriez perdre les données non enregistrées.</translation>
 <translation id="3515983984924808886">Appuyez à nouveau sur votre clé de sécurité pour confirmer la réinitialisation. Cette opération effacera toutes les informations stockées sur la clé de sécurité, y compris son code.</translation>
 <translation id="3518866566087677312">Ajoutez à vos favoris les contenus que vous souhaitez consulter plus tard</translation>
@@ -5988,6 +5989,7 @@ Vous pouvez associer plusieurs contacteurs à cette action.</translation>
 <translation id="5532223876348815659">Raccourcis globaux</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> souhaite</translation>
 <translation id="5533343601674003130">Service PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Cette extension a été automatiquement désactivée et ne peut pas être réactivée en raison de sa présence sur la liste de blocage.}other{Ces extensions ont été automatiquement désactivées et ne peuvent pas être réactivées en raison de leur présence sur la liste de blocage.}}</translation>
 <translation id="5535769176698670170">Remplacer par la vue du haut</translation>
 <translation id="5536642445914063887">Changer de profil</translation>
 <translation id="5537725057119320332">Caster</translation>

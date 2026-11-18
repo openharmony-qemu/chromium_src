@@ -3328,6 +3328,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
 <translation id="3513563267917474897"><ph name="MIN_VALUE" />-<ph name="MAX_VALUE" /> arasında ton kaydırma çubuğu</translation>
 <translation id="3514647716686280777">Standart güvenlik korumasına sahipsiniz. Tehlikeli web siteleri, indirmeler ve uzantılara karşı daha fazla koruma elde etmek için Chrome ayarlarında Gelişmiş Güvenli Tarama'yı etkinleştirin.</translation>
 <translation id="3514681096978190000">Bu arşiv dosyası, kötü amaçlı yazılımın gizlenmiş olabileceği başka dosyalar içeriyor</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} engellenen uzantı kaldırıldı}other{{NUM_EXTENSIONS} engellenen uzantı kaldırıldı}}</translation>
 <translation id="3515783508789430906">Yeni bir sürüm (<ph name="VERSION" />) hazır. Güncellemeyi uygulamak için uygulamayı yeniden başlatın. Kaydedilmemiş veriler kaybolabilir.</translation>
 <translation id="3515983984924808886">Sıfırlamayı onaylamak için güvenlik anahtarınıza tekrar dokunun. PIN'i de dahil olmak üzere güvenlik anahtarında depolanan tüm bilgiler silinir.</translation>
 <translation id="3518866566087677312">Daha sonra geri dönmek istediğiniz öğelere yer işareti koyun</translation>
@@ -5989,6 +5990,7 @@ Bu işleme birden fazla anahtar atayabilirsiniz.</translation>
 <translation id="5532223876348815659">Evrensel</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> şunu yapmak istiyor:</translation>
 <translation id="5533343601674003130">PDF Hizmeti</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Bu uzantı otomatik olarak devre dışı bırakıldı ve engellenenler listesinde oldukları için tekrar açılamazlar.}other{Bu uzantılar otomatik olarak devre dışı bırakıldı ve engellenenler listesinde oldukları için tekrar açılamazlar.}}</translation>
 <translation id="5535769176698670170">Üst görünümle değiştir</translation>
 <translation id="5536642445914063887">Profili değiştir</translation>
 <translation id="5537725057119320332">Yayınla</translation>

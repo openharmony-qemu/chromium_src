@@ -1105,7 +1105,7 @@
 <translation id="1834503245783133039">Не удалось скачать файл <ph name="FILE_NAME" /></translation>
 <translation id="1837292628323740716">Используйте улучшенный Безопасный просмотр на <ph name="DEVICE_TYPE" /></translation>
 <translation id="1837441256780906162">Сервис Microsoft OneDrive отклонил запрос. Повторите попытку позже.</translation>
-<translation id="1838374766361614909">Удалить условия поиска</translation>
+<translation id="1838374766361614909">Очистить строку поиска</translation>
 <translation id="1839021455997460752">Ваш адрес электронной почты</translation>
 <translation id="1841705068325380214">Расширение "<ph name="EXTENSION_NAME" />" отключено</translation>
 <translation id="184183613002882946">Нет, оставить один</translation>
@@ -2471,7 +2471,7 @@
 <translation id="2867768963760577682">Открыть в закрепленной вкладке</translation>
 <translation id="2868746137289129307">Это устаревшее расширение отключено в соответствии с корпоративной политикой. Когда появится новая версия, оно может включиться автоматически.</translation>
 <translation id="2869511363030898130">Открыть в приложении "<ph name="APP_NAME" />"</translation>
-<translation id="2870560284913253234">Сайт</translation>
+<translation id="2870560284913253234">Веб-сайт</translation>
 <translation id="2870909136778269686">Обновление...</translation>
 <translation id="2871029453856004998">Это приложение может быть опасным, поэтому оно было заблокировано.</translation>
 <translation id="2871733351037274014">Предзагрузка страниц</translation>
@@ -4217,7 +4217,7 @@
 <translation id="4157869833395312646">Серверное шифрование Microsoft</translation>
 <translation id="4158315983204257156">Размер текста и шрифт на сайтах</translation>
 <translation id="4159784952369912983">Фиолетовый</translation>
-<translation id="4165986682804962316">Настройки сайтов</translation>
+<translation id="4165986682804962316">Настройки сайта</translation>
 <translation id="4167924027691268367">Другие действия для быстрой команды "<ph name="SHORTCUT_TITLE" />"</translation>
 <translation id="4168015872538332605">Некоторые настройки пользователя <ph name="PRIMARY_EMAIL" /> влияют на ваш аккаунт, когда используется система множественного входа.</translation>
 <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> (последние цифры номера: <ph name="LAST_FOUR_DIGITS" />)</translation>
@@ -4289,7 +4289,7 @@
 <translation id="4222917615373664617">Включено отслеживание цен. Цена: <ph name="CURRENT_PRICE" />.</translation>
 <translation id="4223404254440398437">Доступ к микрофону запрещен</translation>
 <translation id="4224541845943007092">Чтение и сохранение текста из адресной строки, который вы вводите с клавиатуры</translation>
-<translation id="4225397296022057997">На всех сайтах</translation>
+<translation id="4225397296022057997">Все веб-сайты</translation>
 <translation id="4225895483398857530">Кнопка на панели инструментов</translation>
 <translation id="4226303886821889519">Версия обновления: <ph name="VERSION" /></translation>
 <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{Это расширение запрещено}one{Некоторые расширения запрещены}few{Некоторые расширения запрещены}many{Некоторые расширения запрещены}other{Некоторые расширения запрещены}}</translation>
@@ -7926,7 +7926,7 @@
 <translation id="7014741021609395734">Масштаб</translation>
 <translation id="7015135594296285641">Разрешить расширения</translation>
 <translation id="7016995776279438971">Красно-зеленый, пониженное восприятие красного (протаномалия)</translation>
-<translation id="7017219178341817193">Добавить страницу</translation>
+<translation id="7017219178341817193">Добавить новую страницу</translation>
 <translation id="7017354871202642555">Нельзя настроить режим после настройки окна.</translation>
 <translation id="7019805045859631636">Быстро</translation>
 <translation id="7020810150082302220">Браузер по умолчанию изменен</translation>
@@ -8078,7 +8078,7 @@
 <translation id="7143207342074048698">Подключение</translation>
 <translation id="7144363643182336710">Уведомления не будут появляться на экране. Вы сможете их посмотреть, нажав на значок "Не беспокоить" в правом нижнем углу экрана.</translation>
 <translation id="7144856456372460176">&amp;Установить приложение "<ph name="APP" />"</translation>
-<translation id="7144878232160441200">Повторить</translation>
+<translation id="7144878232160441200">Повтор</translation>
 <translation id="7146882055510146554">В Microsoft 365 открывать и редактировать файлы Word, Excel и PowerPoint можно с помощью OneDrive. Они доступны в приложении "Файлы" в боковой панели Microsoft OneDrive (требуется войти в аккаунт Microsoft). <ph name="LINK_BEGIN" />Подробнее…<ph name="LINK_END" /></translation>
 <translation id="7148426638542880639">Сайты могут работать не так, как вы ожидаете. Выберите этот вариант, если не хотите, чтобы на вашем устройстве сохранялась информация о посещенных сайтах.</translation>
 <translation id="7149893636342594995">Последние 24 часа</translation>
@@ -9400,7 +9400,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">PIN-коды не совпадают.</translation>
 <translation id="8137559199583651773">Управление расширениями</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Проверьте расширение, которое может быть небезопасным}one{Проверьте {NUM_EXTENSIONS} расширение, которые могут быть небезопасными}few{Проверьте {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}many{Проверьте {NUM_EXTENSIONS} расширений, которые могут быть небезопасными}other{Проверьте {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Посмотрите {NUM_EXTENSIONS} расширение, которое может быть небезопасным}few{Посмотрите {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}many{Посмотрите {NUM_EXTENSIONS} расширений, которые могут быть небезопасными}other{Посмотрите {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}}</translation>
 <translation id="8138217203226449454">Вы хотели сменить поисковую систему?</translation>
 <translation id="813858113027420189">Открыть ссылку в верхнем окне</translation>
 <translation id="8139440916039659819">Ускорение указателя</translation>

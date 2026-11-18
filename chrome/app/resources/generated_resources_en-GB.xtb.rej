@@ -142,19 +142,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="8009196983040865987">When you use organise tabs, the titles and URLs of your open tabs are sent to Google to generate suggested tab groups</translation>
  <translation id="8009225694047762179">Manage passwords</translation>
  <translation id="8010312870936510509">Data was encrypted with your sync passphrase on <ph name="TIME" />. This doesn't include payment methods and addresses from Google Pay.</translation>
-@@ -10407,11 +10443,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
- <translation id="8133297578569873332">Acceptable – FM</translation>
- <translation id="8133676275609324831">&amp;Show in folder</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">The PINs that you entered don’t match</translation>
- <translation id="8137559199583651773">Manage extensions</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Review one extension that may be unsafe}other{Review {NUM_EXTENSIONS} extensions that may be unsafe}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Review {NUM_EXTENSIONS} extension that may be unsafe}other{Review {NUM_EXTENSIONS} extensions that may be unsafe}}</translation>
- <translation id="8138217203226449454">Did you mean to change your search provider?</translation>
- <translation id="8138997515734480534"><ph name="VM_NAME" /> status</translation>
- <translation id="8139440916039659819">Cursor acceleration</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923">Your <ph name="BEGIN_LINK" />browser is managed<ph name="END_LINK" /> by <ph name="BROWSER_DOMAIN" /> and your <ph name="BEGIN_LINK" />profile is managed<ph name="END_LINK" /> by <ph name="PROFILE_DOMAIN" /></translation>
 @@ -10421,10 +10457,11 @@ Keep your key file in a safe place. You will need it to create new versions of y
  <translation id="8141584439523427891">Opening in alternative browser now</translation>
  <translation id="8141725884565838206">Manage your passwords</translation>

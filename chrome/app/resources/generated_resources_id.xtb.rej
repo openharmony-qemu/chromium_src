@@ -1,43 +1,4 @@
 diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/generated_resources_id.xtb	(rejected hunks)
-@@ -312,11 +314,11 @@ Periksa sandi Anda kapan saja di <ph name="GOOGLE_PASSWORD_MANAGER" />.</transla
- <translation id="1195447618553298278">Kesalahan tak dikenal.</translation>
- <translation id="1195558154361252544">Notifikasi otomatis diblokir untuk semua situs kecuali situs yang Anda izinkan</translation>
- <translation id="1197088940767939838">Oranye</translation>
- <translation id="11978075283960463">Data yang disimpan di aplikasi: <ph name="APP_SIZE" /></translation>
- <translation id="1198066799963193307">Alat ucapan bagi pengguna dengan gangguan penglihatan</translation>
--<translation id="119944043368869598">Hapus semua</translation>
-+<translation id="119944043368869598">Bersihkan semua</translation>
- <translation id="1199814941632954229">Sertifikat disediakan untuk profil sertifikat ini</translation>
- <translation id="120069043972472860">Tidak dapat ditonton</translation>
- <translation id="1201402288615127009">Berikutnya</translation>
- <translation id="1202116106683864634">Yakin ingin menghapus kunci sandi ini?</translation>
- <translation id="1202596434010270079">Aplikasi Kios telah diperbarui. Lepaskan stik USB.</translation>
-@@ -1265,11 +1268,11 @@ Izin yang telah Anda berikan ke aplikasi dapat berlaku untuk akun ini. Anda dapa
- <translation id="1833059747301212935">Akses dokumen terbaru dan acara kalender mendatang dengan mudah</translation>
- <translation id="183445248400150852">Situs menggunakan fitur ini untuk mengganti input keyboard Anda, seperti untuk game atau aplikasi desktop jarak jauh</translation>
- <translation id="1834503245783133039">Download tidak berhasil: <ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">Mengupgrade Linux</translation>
- <translation id="1837441256780906162">Microsoft OneDrive menolak permintaan tersebut. Coba lagi nanti.</translation>
--<translation id="1838374766361614909">Hapus penelusuran</translation>
-+<translation id="1838374766361614909">Bersihkan pencarian</translation>
- <translation id="1839021455997460752">Alamat email Anda</translation>
- <translation id="1839540115464516994">Tampilkan di <ph name="LOCATION" /></translation>
- <translation id="1841616161104323629">Data perangkat hilang.</translation>
- <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> nonaktif</translation>
- <translation id="184183613002882946">Tidak, tetap gunakan 1 tombol akses</translation>
-@@ -1458,11 +1461,11 @@ Izin yang telah Anda berikan ke aplikasi dapat berlaku untuk akun ini. Anda dapa
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">Bersiap</translation>
- <translation id="1969654639948595766">Log teks WebRTC (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">Situs yang Anda tambahkan akan selalu aktif dan memori tidak akan dikosongkan dari situs tersebut. <ph name="BEGIN_LINK" />Pelajari lebih lanjut cara membuat situs tertentu tetap aktif<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">Anda akan menjelajah lebih cepat karena konten dimuat secara proaktif berdasarkan halaman web yang sedang Anda buka</translation>
--<translation id="197288927597451399">Tetap Download</translation>
-+<translation id="197288927597451399">Simpan</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">Titik Distribusi CRL</translation>
- <translation id="1974060860693918893">Lanjutan</translation>
- <translation id="1974159333077206889">Audio yang sama di semua speaker</translation>
- <translation id="1975841812214822307">Buang...</translation>
 @@ -1821,10 +1825,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="2219081237089444028">Setel sandi <ph name="DEVICE_TYPE" /> untuk memudahkan proses login</translation>
  <translation id="2220529011494928058">Laporkan masalah</translation>
@@ -82,32 +43,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Tombol lekat tidak tersedia saat ChromeVox diaktifkan</translation>
  <translation id="3978732922947854545">Chrome menjadikan PDF lebih baik</translation>
  <translation id="3979093622823535817">Gabung ke rapat <ph name="MEETING_TITLE" /></translation>
-@@ -4470,11 +4479,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3994530503403062649">Temukan tombol di tablet Anda</translation>
- <translation id="3994708120330953242">Beberapa sandi Anda terekspos dalam pelanggaran data. Untuk mengamankan akun Anda, Anda harus mengubah sandi ini sekarang.</translation>
- <translation id="3994878504415702912">&amp;Zum</translation>
- <translation id="3995138139523574647">Perangkat USB-C (port belakang sebelah kanan)</translation>
- <translation id="3995963973192100066">Putar animasi</translation>
--<translation id="399788104667917863">Sematkan ke toolbar</translation>
-+<translation id="399788104667917863">Sematkan ke bilah alat</translation>
- <translation id="3998780825367526465">Tampilkan gambar pratinjau tab</translation>
- <translation id="3998976413398910035">Kelola printer</translation>
- <translation id="4000360130639414007">Anda tidak akan dapat menggunakan aplikasi Android atau Google Play Store</translation>
- <translation id="4001540981461989979">Tandai kursor mouse saat bergerak</translation>
- <translation id="4002347779798688515">Profil yang didownload mungkin tidak dapat digunakan jika penyedia jaringan seluler terkunci. Hubungi penyedia Anda untuk mendapatkan dukungan.</translation>
-@@ -4689,11 +4699,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="4158364720893025815">Lulus</translation>
- <translation id="4159784952369912983">Ungu</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{Membagikan tab yang dipilih akan melebihi batas berbagi}other{Membagikan # tab akan melebihi batas berbagi}}</translation>
- <translation id="4163560723127662357">Keyboard tidak dikenal</translation>
- <translation id="4165942112764990069"><ph name="USER_EMAIL" /> bukan milik organisasi yang valid. Hubungi administrator Anda. Jika Anda adalah administrator, Anda dapat menyiapkan organisasi dengan membuka: g.co/ChromeEnterpriseAccount</translation>
--<translation id="4165986682804962316">Setelan situs</translation>
-+<translation id="4165986682804962316">Pengaturan situs</translation>
- <translation id="4167212649627589331"><ph name="APP_NAME" /> sedang mencoba mengakses <ph name="DEVICE_NAME" />. Nonaktifkan tombol privasi <ph name="DEVICE_NAME" /> untuk mengizinkan akses.</translation>
- <translation id="4167393659000039775">Google tidak bertanggung jawab atas hilangnya data apa pun, dan <ph name="DEVICE_OS" /> mungkin tidak akan berfungsi di model yang tidak tersertifikasi. Pelajari lebih lanjut di g.co/flex/InstallGuide.</translation>
- <translation id="4167924027691268367">Tindakan lainnya untuk pintasan <ph name="SHORTCUT_TITLE" /></translation>
- <translation id="4168015872538332605">Beberapa setelan milik <ph name="PRIMARY_EMAIL" /> digunakan bersama dengan Anda. Setelan ini akan memengaruhi akun Anda hanya jika memakai fitur masuk banyak akun.</translation>
- <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> diakhiri dengan <ph name="LAST_FOUR_DIGITS" /></translation>
 @@ -5254,10 +5265,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="4562155266774382038">Tutup saran</translation>
  <translation id="4562364000855074606">Blokir aplikasi yang diinstal di <ph name="DEVICE_TYPE" /> ini. Untuk membatasi download aplikasi atau konten, buka Setelan Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Pelajari lebih lanjut<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -197,19 +132,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Atur tampilan terpisah</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Tidak dapat mengaktifkan proses debug ADB. Buka Setelan dan coba lagi.</translation>
-@@ -8776,11 +8792,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
- <translation id="7014174261166285193">Pemasangan gagal.</translation>
- <translation id="7014480873681694324">Hapus Sorotan</translation>
- <translation id="7014741021609395734">Tingkat zoom</translation>
- <translation id="7015135594296285641">Izinkan ekstensi</translation>
- <translation id="7016995776279438971">Merah-hijau, lemah terhadap merah (Protanomali)</translation>
--<translation id="7017219178341817193">Tambahkan halaman baru</translation>
-+<translation id="7017219178341817193">Tambah halaman baru</translation>
- <translation id="7017354871202642555">Tidak dapat menyetel mode setelah jendela ditetapkan.</translation>
- <translation id="7019546817926942979">Perangkat Anda perlu dicolokkan ke sumber listrik. Mengupgrade Linux dapat menghabiskan daya baterai lebih cepat. Hubungkan perangkat Anda ke pengisi daya dan coba lagi.</translation>
- <translation id="7019805045859631636">Cepat</translation>
- <translation id="7021524108486027008">Jalankan alat, editor, dan IDE di lingkungan yang dikelola oleh perusahaan Anda di <ph name="DEVICE_TYPE" />.</translation>
- <translation id="7022222879220069865">Semua touchpad telah terputus</translation>
 @@ -9104,10 +9120,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
  <translation id="7260206782629605806">Jika Anda menurunkan batas, Anda dapat menggunakan gerakan ringan. Jika Anda meningkatkan batas, Anda mungkin perlu melakukan gerakan yang lebih keras.</translation>
  <translation id="7260802376010589729">Gunakan “c” untuk melepaskan tombol mouse</translation>
@@ -234,19 +156,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Saat Anda menggunakan fitur Pengelola tab, judul dan URL tab yang terbuka akan dikirim ke Google untuk membuat grup tab yang disarankan</translation>
  <translation id="8009225694047762179">Kelola Kata sandi</translation>
  <translation id="8010312870936510509">Data dienkripsi dengan frasa sandi sinkronisasi Anda pada <ph name="TIME" />. Data ini tidak mencakup metode pembayaran dan alamat dari Google Pay.</translation>
-@@ -10406,11 +10425,11 @@ Simpan file kunci Anda di tempat yang aman. Anda akan membutuhkannya untuk membu
- <translation id="8133297578569873332">Dapat diterima - FM</translation>
- <translation id="8133676275609324831">&amp;Tampilkan dalam folder</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />ribu</translation>
- <translation id="8136269678443988272">PIN yang Anda masukkan tidak cocok</translation>
- <translation id="8137559199583651773">Kelola ekstensi</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Tinjau 1 ekstensi yang mungkin tidak aman}other{Tinjau {NUM_EXTENSIONS} ekstensi yang mungkin tidak aman}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{Tinjau {NUM_EXTENSIONS} ekstensi yang mungkin tidak aman}}</translation>
- <translation id="8138217203226449454">Apakah Anda bermaksud mengubah penyedia penelusuran?</translation>
- <translation id="8138997515734480534">Status <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">Akselerasi kursor</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BEGIN_LINK" />Browser Anda dikelola<ph name="END_LINK" /> oleh <ph name="BROWSER_DOMAIN" /> dan <ph name="BEGIN_LINK" />profil Anda dikelola<ph name="END_LINK" /> oleh <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11275,10 +11296,11 @@ Simpan file kunci Anda di tempat yang aman. Anda akan membutuhkannya untuk membu
  <translation id="8719665168401479425">Gunakan gestur wajah untuk melakukan tindakan</translation>
  <translation id="8720200012906404956">Mencari jaringan seluler. <ph name="BEGIN_LINK" />Pelajari lebih lanjut<ph name="END_LINK" /></translation>

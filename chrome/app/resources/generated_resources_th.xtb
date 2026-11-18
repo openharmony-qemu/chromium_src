@@ -276,7 +276,7 @@
 <translation id="117916940443676133">คีย์ความปลอดภัยไม่มีการป้องกันด้วย PIN หากต้องการจัดการข้อมูลการลงชื่อเข้าใช้ ให้สร้าง PIN ขึ้นมาก่อน</translation>
 <translation id="1179400851034021914">IBAN ไม่ถูกต้อง</translation>
 <translation id="118057123461613219">ประหยัดหน่วยความจำได้มากเป็นอย่างยิ่ง</translation>
-<translation id="1181037720776840403">นำออก</translation>
+<translation id="1181037720776840403">ลบออก</translation>
 <translation id="1182876754474670069">Home</translation>
 <translation id="1184037892196730210">แคสต์หน้าจอไม่ได้</translation>
 <translation id="1187214683155615962">การแจ้งเตือนปัญหาด้านประสิทธิภาพ</translation>
@@ -2471,7 +2471,7 @@
 <translation id="2867768963760577682">เปิดเป็นแท็บที่ถูกปักหมุด</translation>
 <translation id="2868746137289129307">ส่วนขยายนี้ล้าสมัยแล้วและปิดใช้อยู่โดยนโยบายองค์กร แต่อาจเปิดใช้โดยอัตโนมัติได้เมื่อมีเวอร์ชันใหม่</translation>
 <translation id="2869511363030898130">เปิดในแอป <ph name="APP_NAME" /></translation>
-<translation id="2870560284913253234">เว็บไซต์</translation>
+<translation id="2870560284913253234">ไซต์</translation>
 <translation id="2870909136778269686">กำลังอัปเดต...</translation>
 <translation id="2871029453856004998">แอปนี้อาจเป็นอันตรายและถูก Google บล็อกแล้ว</translation>
 <translation id="2871733351037274014">โหลดหน้าเว็บล่วงหน้า</translation>
@@ -4026,7 +4026,7 @@
 <translation id="3995138139523574647">อุปกรณ์ USB-C (พอร์ตด้านหลังขวา)</translation>
 <translation id="3995963973192100066">เล่นภาพเคลื่อนไหว</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{ระบบได้นำสิทธิ์ออกจาก 1 เว็บไซต์ที่คุณไม่ได้เข้าชมเมื่อเร็วๆ นี้เพื่อปกป้องข้อมูลของคุณ}other{ระบบได้นำสิทธิ์ออกจากหลายเว็บไซต์ที่คุณไม่ได้เข้าชมเมื่อเร็วๆ นี้เพื่อปกป้องข้อมูลของคุณ}}</translation>
-<translation id="399788104667917863">ปักหมุดไว้บนแถบเครื่องมือ</translation>
+<translation id="399788104667917863">ปักหมุดไว้ที่แถบเครื่องมือ</translation>
 <translation id="3998431043924115701">ถามคำถามขณะท่องเว็บ</translation>
 <translation id="3998780825367526465">แสดงรูปภาพตัวอย่างแท็บ</translation>
 <translation id="3998976413398910035">จัดการเครื่องพิมพ์</translation>
@@ -4287,7 +4287,7 @@
 <translation id="4222917615373664617">เปิดใช้การติดตามราคาอยู่ ตอนนี้ราคาเท่ากับ <ph name="CURRENT_PRICE" /></translation>
 <translation id="4223404254440398437">ไม่อนุญาตให้ใช้ไมโครโฟน</translation>
 <translation id="4224541845943007092">อ่านและบันทึกการป้อนข้อมูลด้วยแป้นพิมพ์จากแถบที่อยู่</translation>
-<translation id="4225397296022057997">ในเว็บไซต์ทั้งหมด</translation>
+<translation id="4225397296022057997">บนเว็บไซต์ทั้งหมด</translation>
 <translation id="4225895483398857530">ทางลัดแถบเครื่องมือ</translation>
 <translation id="4226303886821889519">เวอร์ชันโปรแกรมอัปเดต: <ph name="VERSION" /></translation>
 <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{ไม่อนุญาตส่วนขยายนี้}other{ไม่อนุญาตส่วนขยายบางรายการ}}</translation>
@@ -9388,7 +9388,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">PIN ที่คุณป้อนไม่ตรงกัน</translation>
 <translation id="8137559199583651773">จัดการส่วนขยาย</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{ตรวจสอบส่วนขยาย 1 รายการที่อาจไม่ปลอดภัย}other{ตรวจสอบส่วนขยาย {NUM_EXTENSIONS} รายการที่อาจไม่ปลอดภัย}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{ตรวจสอบ {NUM_EXTENSIONS} ส่วนขยายที่อาจไม่ปลอดภัย}}</translation>
 <translation id="8138217203226449454">คุณตั้งใจที่จะเปลี่ยนผู้ให้บริการการค้นหาใช่ไหม</translation>
 <translation id="813858113027420189">เปิดลิงก์ในมุมมองด้านบน</translation>
 <translation id="8139440916039659819">การเร่งความเร็วของเคอร์เซอร์</translation>

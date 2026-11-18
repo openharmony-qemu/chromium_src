@@ -1,17 +1,4 @@
 diff a/cc/layers/layer_impl.cc b/cc/layers/layer_impl.cc	(rejected hunks)
-@@ -115,10 +115,12 @@ LayerImpl::LayerImpl(LayerTreeImpl* tree_impl, int id)
-   DCHECK_GT(stable_id_for_shared_quad_state_, 0);
- 
-   DCHECK(layer_tree_impl_);
-   layer_tree_impl_->RegisterLayer(this);
- 
-+  layer_impl_utils_ = std::make_unique<LayerImplUtils>(this);
-+
-   SetNeedsPushProperties(LayerImpl::kChangedAllProperties);
- }
- 
- LayerImpl::~LayerImpl() {
-   layer_tree_impl_->UnregisterLayer(this);
 @@ -474,18 +480,29 @@ void LayerImpl::PushPropertiesTo(LayerImpl* layer) {
      layer->SetNeedsPushProperties(changed_properties_);
    }

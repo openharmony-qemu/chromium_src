@@ -230,4 +230,8 @@ source_set("unit_tests") {
     "//testing/gmock",
     "//testing/gtest",
   ]
+
+  if (is_arkweb) {
+    sources += arkweb_components_download_internal_common_test_sources
+  }
 }

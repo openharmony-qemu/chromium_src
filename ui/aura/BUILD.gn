@@ -176,6 +176,10 @@ component("aura") {
     sources += [ "screen_ozone.cc" ]
   }
   check_includes_strict = CHECK_INCLUDES_STRICT_PUBLIC_INCLUDES_PRIVATE
+
+  if (is_ohos) {
+    deps += [ "//services/viz/privileged/mojom" ]
+  }
 }
 
 static_library("test_support") {

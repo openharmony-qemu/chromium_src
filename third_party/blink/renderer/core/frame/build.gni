@@ -302,3 +302,19 @@ blink_core_tests_frame = [
   "web_frame_widget_test.cc",
   "web_local_frame_client_test.cc",
 ]
+
+if (is_arkweb) {
+  if (arkweb_scrollbar_avoid_area) {
+    blink_core_sources_frame += [
+      "//arkweb/chromium_ext/third_party/blink/renderer/core/frame/ark_web.cc",
+      "//arkweb/chromium_ext/third_party/blink/renderer/core/frame/ark_web.h",
+    ]
+  }
+
+  if (defined(arkweb_test) && arkweb_test && defined(enable_arkweb_ext) &&
+      enable_arkweb_ext) {
+    blink_core_tests_frame += [
+      "//arkweb/chromium_ext/third_party/blink/renderer/platform/media/video_url_loader_manager_unittest.cc",
+    ]
+  }
+}

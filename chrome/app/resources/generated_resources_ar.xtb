@@ -251,6 +251,7 @@
 <translation id="1168799042879144934">‏طرح سؤال على Google حول الصفحة السابقة</translation>
 <translation id="116896278675803795">تغيير اللغة تلقائيًا للتوافق مع المحتوى المحدَّد</translation>
 <translation id="1169496364218149825">{NUM_SITES,plural, =1{اكتملت مراجعة موقع إلكتروني واحد}zero{اكتملت مراجعة {NUM_SITES} موقع إلكتروني}two{اكتملت مراجعة موقعَين إلكترونيَّين ({NUM_SITES})}few{اكتملت مراجعة {NUM_SITES} مواقع إلكترونية}many{اكتملت مراجعة {NUM_SITES} موقعًا إلكترونيًا}other{اكتملت مراجعة {NUM_SITES} موقع إلكتروني}}</translation>
+<translation id="1171126916421636890">لا يتوفر وصف</translation>
 <translation id="1171515578268894665">‏يريد <ph name="ORIGIN" /> الاتصال بجهاز HID</translation>
 <translation id="1172750555846831341">القلب عند الحافة القصيرة</translation>
 <translation id="1173036203040243666">علامة التبويب هذه متصلة بجهاز يتضمّن بلوتوث.</translation>
@@ -3024,6 +3025,7 @@
 <translation id="3275778913554317645">فتح كنافذة</translation>
 <translation id="3277214528693754078">التنقُّل في الصفحة باستخدام مؤشر النص (ميزة "التصفُّح النصي بالمؤشر")</translation>
 <translation id="3279092821516760512">يمكن لجهات الاتصال المحدَّدة القريبة منك مشاركة الوسائط معك. ولن تبدأ عمليات النقل إلا عند موافقتك.</translation>
+<translation id="3280172912113104877">لا يمكن لهذا الامتداد الوصول إلى مواقع أخرى.</translation>
 <translation id="3280237271814976245">الحفظ &amp;باسم...</translation>
 <translation id="3280243678470289153">‏الاستمرار في استخدام Chrome</translation>
 <translation id="3282210178675490297">مشاركة علامة تبويب مع <ph name="APP_NAME" /></translation>
@@ -4248,6 +4250,7 @@
 <translation id="4193251682249731404">مرجع تصديق موثوق به</translation>
 <translation id="4193575319002689239">عرض البطاقات</translation>
 <translation id="419427585139779713">إدخال مقطع تلو الآخر</translation>
+<translation id="4194329256130969655">السماح في وضع التصفح الخفي</translation>
 <translation id="4195643157523330669">الفتح في علامة تبويب جديدة</translation>
 <translation id="4195814663415092787">المتابعة من حيث توقفت</translation>
 <translation id="4198268995694216131">المواقع الإلكترونية الإضافية</translation>
@@ -6877,6 +6880,7 @@
 <translation id="6234108445915742946">‏بنود خدمة Chrome ستتغيّر في 31 آذار (مارس)</translation>
 <translation id="6235208551686043831">‏تم تشغيل كاميرا الجهاز. يُرجى وضع رمز الاستجابة السريعة لشريحة eSIM أمام الكاميرا.</translation>
 <translation id="6237342324375264347">مجموعة <ph name="GROUP_NAME" /> <ph name="SHARE_STATE" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
+<translation id="623736835601262897">لا يتطلب هذا الامتداد أذونات خاصة.</translation>
 <translation id="6237474966939441970">تطبيق تدوين الملاحظات باستخدام قلم الشاشة</translation>
 <translation id="6237481151388361546">اتصِل بشبكة إنترنت أخرى واختَر "إعادة المحاولة" أو "الفتح في المحرِّر الأساسي" لاستخدام خيارات العرض والتعديل المحدودة.</translation>
 <translation id="623755660902014047">وضع القراءة</translation>
@@ -8338,6 +8342,7 @@
 <translation id="7348920948593871738">‏تم إيقاف الكاميرا في إعدادات نظام Mac</translation>
 <translation id="7349010927677336670">سلاسة الفيديو</translation>
 <translation id="7350327333026851413">{COUNT,plural, =1{تم حفظ كلمة مرور واحدة ({COUNT}) على هذا الجهاز فقط.}zero{تم حفظ {COUNT} كلمة مرور على هذا الجهاز فقط.}two{تم حفظ كلمتَي مرور ({COUNT}) على هذا الجهاز فقط.}few{تم حفظ {COUNT} كلمات مرور على هذا الجهاز فقط.}many{تم حفظ {COUNT} كلمة مرور على هذا الجهاز فقط.}other{تم حفظ {COUNT} كلمة مرور على هذا الجهاز فقط.}}</translation>
+<translation id="7351036311845404642">تتبع الرزمة</translation>
 <translation id="7352651011704765696">حدث خطأ</translation>
 <translation id="735288298862560236">{COUNT,plural, =0{ما مِن كلمات مرور}=1{جارٍ التحقّق من كلمة مرور واحدة ({COUNT})…}two{جارٍ التحقّق من كلمتَي مرور ({COUNT})…}few{جارٍ التحقّق من {COUNT} كلمات مرور…}many{جارٍ التحقّق من {COUNT} كلمة مرور…}other{جارٍ التحقّق من {COUNT} كلمة مرور…}}</translation>
 <translation id="7353261921908507769">يمكن لجهات الاتصال القريبة منك مشاركة الوسائط معك. ولن تبدأ عمليات النقل إلا عند موافقتك.</translation>

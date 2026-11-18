@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/generated_resources_es.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Comprueba tus contraseñas en cualquier momento en el <ph name="GOOGLE_PASSWORD_
- <translation id="1168704243733734901">Tema reciente generado por IA n.º <ph name="INDEX" /> de <ph name="SUBJECT" />, con el estilo <ph name="STYLE" /> y el estado de ánimo <ph name="MOOD" /></translation>
- <translation id="1168799042879144934">Preguntar a Google sobre la página anterior</translation>
- <translation id="116896278675803795">Cambiar automáticamente el idioma para que coincida con el contenido seleccionado</translation>
- <translation id="1169266963600477608">Controles del juego</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> contiene datos sensibles o peligrosos. Mensaje de tu administrador: "<ph name="CUSTOM_MESSAGE" />"</translation>
-+<translation id="1171126916421636890">No hay ninguna descripción disponible</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> solicita conectarse a un dispositivo HID</translation>
- <translation id="1172750555846831341">Cambiar a borde corto</translation>
- <translation id="1173036203040243666">Esta pestaña está conectada a un dispositivo Bluetooth</translation>
- <translation id="1173332155861271669">Datos del proveedor de Passpoint</translation>
- <translation id="1173894706177603556">Cambiar nombre</translation>
 @@ -287,11 +289,11 @@ Comprueba tus contraseñas en cualquier momento en el <ph name="GOOGLE_PASSWORD_
  <translation id="117916940443676133">Tu llave de seguridad no está protegida mediante un PIN. Para gestionar los datos de inicio de sesión, primero debes crear un PIN.</translation>
  <translation id="1179400851034021914">El IBAN no es válido</translation>
@@ -93,18 +81,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Abrir de todos modos</translation>
  <translation id="3141318088920353606">Escuchando...</translation>
  <translation id="3142562627629111859">Nuevo grupo</translation>
-@@ -3346,10 +3351,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="3277214528693754078">Desplazarse con el cursor de texto (navegación por cursor de texto)</translation>
- <translation id="3277594800340743211">Sombra grande</translation>
- <translation id="3278001907972365362">Parece que hay algún problema con tus cuentas de Google</translation>
- <translation id="3279092821516760512">Determinados contactos pueden compartir archivos contigo cuando estéis cerca. Las transferencias no se iniciarán hasta que las aceptes.</translation>
- <translation id="3279230909244266691">Iniciando la máquina virtual. Este proceso puede tardar unos minutos.</translation>
-+<translation id="3280172912113104877">Esta extensión no puede acceder a otros sitios.</translation>
- <translation id="3280237271814976245">Gu&amp;ardar como...</translation>
- <translation id="3280243678470289153">Permanecer en Chrome</translation>
- <translation id="3282210178675490297">Compartiendo una pestaña con <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">No se puede reanudar la sesión</translation>
- <translation id="3283148363895519428">Sigue las instrucciones de tu teléfono para continuar con la configuración. Asegúrate de que tu teléfono esté cerca y tenga el Bluetooth activado.</translation>
 @@ -3748,10 +3755,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Si permites que los dispositivos ChromeOS nos envíen informes de forma automática, nos ayudarás a priorizar qué debemos arreglar y mejorar en ChromeOS. Estos informes pueden incluir información como cuándo ha fallado ChromeOS, qué funciones se han utilizado y cuánta memoria se ha usado habitualmente.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Puedes activar o desactivar la opción para permitir que se generen estos informes en cualquier momento en los ajustes del dispositivo ChromeOS de tu hijo/a. Si eres el administrador de un dominio, puedes cambiar esta opción en la consola de administración.<ph name="END_PARAGRAPH2" /></translation>
@@ -167,18 +143,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">Más acciones del acceso directo de <ph name="SHORTCUT_TITLE" /></translation>
  <translation id="4168015872538332605">Algunas opciones que pertenecen a <ph name="PRIMARY_EMAIL" /> se están compartiendo contigo. Estas opciones solo se aplican a tu cuenta cuando utilizas el inicio de sesión múltiple.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> que termina en <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -4709,10 +4719,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Solo disponible en <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />La IA generativa es experimental, se encuentra en sus primeras fases de desarrollo y, por el momento, tiene una disponibilidad limitada.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Autoridad de certificación de confianza</translation>
- <translation id="4193575319002689239">Mostrar tarjetas</translation>
- <translation id="419427585139779713">Introducir una sola sílaba a la vez</translation>
-+<translation id="4194329256130969655">Permitir en modo Privado</translation>
- <translation id="4195001808989442226">No se puede abrir Steam para Chromebook (beta)</translation>
- <translation id="4195378859392041564">Haz clic en cualquier tecla con el ratón y, a continuación, pulsa una tecla del teclado para personalizarla</translation>
- <translation id="4195643157523330669">Abrir en una pestaña nueva</translation>
- <translation id="4195814663415092787">Continuar por donde lo dejaste</translation>
- <translation id="4198268995694216131">Más sitios</translation>
 @@ -5241,10 +5252,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="4562155266774382038">Rechazar sugerencia</translation>
  <translation id="4562364000855074606">Bloquea las aplicaciones instaladas en este <ph name="DEVICE_TYPE" />. Para restringir la descarga de aplicaciones o contenido, ve a Ajustes en Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Más información<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -242,18 +206,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Disponer vista dividida</translation>
  <translation id="6170470584681422115">Bocadillo</translation>
  <translation id="6170498031581934115">No se ha podido habilitar la depuración ADB. Ve a Ajustes y vuelve a intentarlo.</translation>
-@@ -7626,10 +7641,11 @@ Exponente público (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> bits):
- <translation id="6234108445915742946">Los Términos del Servicio de Chrome cambiarán el 31 de marzo</translation>
- <translation id="6234474535228214774">Instalación pendiente</translation>
- <translation id="6235208551686043831">La cámara del dispositivo se ha encendido. Coloca el código QR de tu eSIM frente a la cámara.</translation>
- <translation id="6237256594069101884">Revisar actualización de URL</translation>
- <translation id="6237342324375264347">Grupo <ph name="SHARE_STATE" /> <ph name="GROUP_NAME" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Esta extensión no requiere permisos especiales.</translation>
- <translation id="6237474966939441970">Aplicación para tomar notas con lápiz óptico</translation>
- <translation id="6237481151388361546">Cambia tu conexión a Internet y elige Reintentar, o bien, para usar opciones limitadas de edición y visualización, selecciona Abrir en el editor básico.</translation>
- <translation id="623755660902014047">Modo Lectura</translation>
- <translation id="6238767809035845642">Texto compartido desde otro dispositivo</translation>
- <translation id="6238923052227198598">Mantener la última nota en la pantalla de bloqueo</translation>
 @@ -7820,11 +7836,11 @@ Exponente público (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> bits):
  <translation id="6367853307713830174">Gemini te enseña los pasos que sigue e intenta recibir tu confirmación antes de realizar acciones delicadas. Puedes detenerlo o tomar el control en cualquier momento.</translation>
  <translation id="6367985768157257101">¿Recibir a través de Compartir con Nearby?</translation>
@@ -305,18 +257,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">No se ha podido instalar la máquina virtual. Vuelve a intentarlo o ponte en contacto con el administrador. Código de error: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Sigue levantando el dedo para añadir diferentes partes de tu huella digital</translation>
  <translation id="7267898843336437186">Selecciona una carpeta que este sitio pueda ver</translation>
-@@ -9210,10 +9227,11 @@ Tienes # contraseñas vulneradas más. El Gestor de contraseñas de Google te re
- <translation id="7348093485538360975">Teclado en pantalla</translation>
- <translation id="734813941605705678">La sincronización es necesaria</translation>
- <translation id="7348920948593871738">La cámara está desactivada en los Ajustes del Sistema del Mac</translation>
- <translation id="7349010927677336670">Fluidez del vídeo</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} contraseña está guardada solo en este dispositivo}other{{COUNT} contraseñas están guardadas solo en este dispositivo}}</translation>
-+<translation id="7351036311845404642">Rastreo de pila</translation>
- <translation id="7352651011704765696">Se ha producido un problema</translation>
- <translation id="7353261921908507769">Tus contactos pueden compartir archivos contigo cuando estén cerca de ti. Las transferencias no se iniciarán hasta que las aceptes.</translation>
- <translation id="7353432112255316844">Demuestra que eres tú</translation>
- <translation id="735361434055555355">Instalando Linux...</translation>
- <translation id="7356506068433555887">Palmera</translation>
 @@ -9991,11 +10009,11 @@ Pulsa un interruptor o una tecla con una acción asignada para quitársela.</tra
  <translation id="787268756490971083">Desactivado</translation>
  <translation id="7872758299142009420">Demasiados grupos anidados: <ph name="ERROR_LINE" /></translation>

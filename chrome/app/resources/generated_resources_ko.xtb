@@ -251,6 +251,7 @@
 <translation id="1168799042879144934">Google에 이전 페이지 알아보기 요청</translation>
 <translation id="116896278675803795">선택한 콘텐츠와 일치하도록 언어를 자동으로 변경합니다.</translation>
 <translation id="1169496364218149825">{NUM_SITES,plural, =1{사이트 1개 검토 완료}other{사이트 {NUM_SITES}개 검토 완료}}</translation>
+<translation id="1171126916421636890">사용 가능한 설명 없음</translation>
 <translation id="1171515578268894665"><ph name="ORIGIN" />에서 HID 기기에 연결하려고 합니다.</translation>
 <translation id="1172750555846831341">위로 넘김</translation>
 <translation id="1173036203040243666">이 탭이 블루투스 기기에 연결되었습니다</translation>
@@ -3035,6 +3036,7 @@
 <translation id="3275778913554317645">창으로 열기</translation>
 <translation id="3277214528693754078">텍스트 커서로 이동(캐럿 브라우징)</translation>
 <translation id="3279092821516760512">선택한 연락처의 사용자가 근처에 있는 경우 나와 공유할 수 있습니다. 내가 수락하지 않으면 전송이 시작되지 않습니다.</translation>
+<translation id="3280172912113104877">이 확장 프로그램은 다른 사이트에 액세스할 수 없습니다.</translation>
 <translation id="3280237271814976245">다른 이름으로 저장(&amp;A)...</translation>
 <translation id="3280243678470289153">Chrome 사용 계속하기</translation>
 <translation id="3282210178675490297"><ph name="APP_NAME" /> 앱과 탭을 공유하는 중</translation>
@@ -4259,6 +4261,7 @@
 <translation id="4193251682249731404">신뢰할 수 있는 CA</translation>
 <translation id="4193575319002689239">카드 표시</translation>
 <translation id="419427585139779713">한 번에 한 음절 입력</translation>
+<translation id="4194329256130969655">비공개 모드에서 허용</translation>
 <translation id="4195643157523330669">새 탭에서 열기</translation>
 <translation id="4195814663415092787">중단한 위치에서 계속하기</translation>
 <translation id="4198268995694216131">추가 사이트</translation>
@@ -6888,6 +6891,7 @@
 <translation id="6234108445915742946">3월 31일부터 Chrome의 서비스 약관이 변경됩니다</translation>
 <translation id="6235208551686043831">기기 카메라가 켜졌습니다. 카메라 앞에 eSIM QR 코드를 두세요.</translation>
 <translation id="6237342324375264347"><ph name="SHARE_STATE" /> 그룹 <ph name="GROUP_NAME" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
+<translation id="623736835601262897">이 확장 프로그램에는 특수 권한이 필요하지 않습니다.</translation>
 <translation id="6237474966939441970">스타일러스 메모 앱</translation>
 <translation id="6237481151388361546">인터넷 연결을 변경하고 '다시 시도'를 선택하거나 '기본 편집기에서 열기'를 선택하여 제한된 보기 및 수정 옵션을 사용하세요.</translation>
 <translation id="623755660902014047">읽기 모드</translation>
@@ -8340,6 +8344,7 @@
 <translation id="7348920948593871738">Mac 시스템 설정에서 카메라가 사용 중지됨</translation>
 <translation id="7349010927677336670">동영상 화질</translation>
 <translation id="7350327333026851413">{COUNT,plural, =1{비밀번호 {COUNT}개가 이 기기에만 저장됩니다}other{비밀번호 {COUNT}개가 이 기기에만 저장됩니다}}</translation>
+<translation id="7351036311845404642">스택 추적</translation>
 <translation id="7352651011704765696">문제가 발생했습니다</translation>
 <translation id="735288298862560236">{COUNT,plural, =0{비밀번호 없음}=1{비밀번호 {COUNT}개 확인 중…}other{비밀번호 {COUNT}개 확인 중…}}</translation>
 <translation id="7353261921908507769">연락처에 있는 사용자가 근처에 있는 경우 나와 공유할 수 있습니다. 내가 수락하지 않으면 전송이 시작되지 않습니다.</translation>

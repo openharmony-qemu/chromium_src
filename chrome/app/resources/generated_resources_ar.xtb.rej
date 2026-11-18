@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/generated_resources_ar.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@
- <translation id="1168704243733734901">تم مؤخرًا إنشاء المظهر رقم <ph name="INDEX" /> بالعنوان "<ph name="SUBJECT" />" والنمط "<ph name="STYLE" />" والحالة "<ph name="MOOD" />" باستخدام الذكاء الاصطناعي.</translation>
- <translation id="1168799042879144934">‏طرح سؤال على Google حول الصفحة السابقة</translation>
- <translation id="116896278675803795">تغيير اللغة تلقائيًا للتوافق مع المحتوى المحدَّد</translation>
- <translation id="1169266963600477608">عناصر التحكم في اللعبة</translation>
- <translation id="1169435433292653700">يتضمّن الملف <ph name="FILE_NAME" /> بيانات حساسة أو خطيرة. أرسَل المشرف الرسالة "<ph name="CUSTOM_MESSAGE" />".</translation>
-+<translation id="1171126916421636890">لا يتوفر وصف</translation>
- <translation id="1171515578268894665">‏يريد <ph name="ORIGIN" /> الاتصال بجهاز HID</translation>
- <translation id="1172750555846831341">القلب عند الحافة القصيرة</translation>
- <translation id="1173036203040243666">علامة التبويب هذه متصلة بجهاز يتضمّن بلوتوث.</translation>
- <translation id="1173332155861271669">تفاصيل موفِّر نقطة المرور</translation>
- <translation id="1173894706177603556">إعادة تسمية</translation>
 @@ -316,11 +318,11 @@
  <translation id="1195447618553298278">خطأ  غير محدّد.</translation>
  <translation id="1195558154361252544">يتم حظر الإشعارات تلقائيًا لجميع المواقع الإلكترونية باستثناء المواقع التي تسمح بها.</translation>
@@ -119,18 +107,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">الفتح على أي حال</translation>
  <translation id="3141318088920353606">جارٍ الاستماع…</translation>
  <translation id="3142562627629111859">مجموعة جديدة</translation>
-@@ -3350,10 +3355,11 @@
- <translation id="3277214528693754078">التنقُّل في الصفحة باستخدام مؤشر النص (ميزة "التصفُّح النصي بالمؤشر")</translation>
- <translation id="3277594800340743211">ظل كبير</translation>
- <translation id="3278001907972365362">‏حسابك (حساباتك) على Google تتطلب الانتباه</translation>
- <translation id="3279092821516760512">يمكن لجهات الاتصال المحدَّدة القريبة منك مشاركة الوسائط معك. ولن تبدأ عمليات النقل إلا عند موافقتك.</translation>
- <translation id="3279230909244266691">قد تستغرق هذه العملية بضع دقائق. جارٍ بدء الآلة الافتراضية.</translation>
-+<translation id="3280172912113104877">لا يمكن لهذا الامتداد الوصول إلى مواقع أخرى.</translation>
- <translation id="3280237271814976245">الحفظ &amp;باسم...</translation>
- <translation id="3280243678470289153">‏الاستمرار في استخدام Chrome</translation>
- <translation id="3282210178675490297">مشاركة علامة تبويب مع <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">يتعذَّر استئناف الجلسة</translation>
- <translation id="3283148363895519428">اتّبِع التعليمات التي تظهر على هاتفك لمواصلة عملية الإعداد. يُرجى تفعيل البلوتوث ووضع هاتفك بالقرب من الجهاز.</translation>
 @@ -3745,17 +3752,18 @@
  <translation id="3551320343578183772">إغلاق علامة التبويب</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -226,18 +202,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">مزيد من الإجراءات لاختصار "<ph name="SHORTCUT_TITLE" />"</translation>
  <translation id="4168015872538332605">تتم مشاركة بعض الإعدادات التي تنتمي إلى <ph name="PRIMARY_EMAIL" /> معك. لن تؤثر هذه الإعدادات في حسابك إلا عند استخدامك الدخول المتعدد.</translation>
  <translation id="4168651806173792090">بطاقة ائتمان من النوع <ph name="NETWORK_NAME" /> تنتهي بالرقم <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -4712,10 +4722,11 @@
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />هذه ميزة حصرية لـ <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />ما زال الذكاء الاصطناعي التوليدي في المرحلة التجريبية وأولي مراحل التطوير، ويتوفّر حاليًا بشكل محدود.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">مرجع تصديق موثوق به</translation>
- <translation id="4193575319002689239">عرض البطاقات</translation>
- <translation id="419427585139779713">إدخال مقطع تلو الآخر</translation>
-+<translation id="4194329256130969655">السماح في وضع التصفح الخفي</translation>
- <translation id="4195001808989442226">‏يتعذّر فتح تطبيق "Steam لأجهزة Chromebook" (الإصدار التجريبي)</translation>
- <translation id="4195378859392041564">انقر على أي مفتاح باستخدام الماوس، ثم اضغط على مفاتيح في لوحة المفاتيح لتخصيصه.</translation>
- <translation id="4195643157523330669">الفتح في علامة تبويب جديدة</translation>
- <translation id="4195814663415092787">المتابعة من حيث توقفت</translation>
- <translation id="4198268995694216131">المواقع الإلكترونية الإضافية</translation>
 @@ -5244,10 +5255,11 @@
  <translation id="4562155266774382038">إغلاق الاقتراح</translation>
  <translation id="4562364000855074606">‏يتم حظر التطبيقات المثبَّتة على جهاز <ph name="DEVICE_TYPE" /> هذا. ولفرض قيود على تنزيل التطبيقات أو المحتوى، يُرجى الانتقال إلى إعدادات Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />مزيد من المعلومات<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -314,18 +278,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">ترتيب وضع "تقسيم العرض"</translation>
  <translation id="6170470584681422115">ساندويتش</translation>
  <translation id="6170498031581934115">‏يتعذّر تفعيل خيار "تصحيح الأخطاء عبر ADB". انتقِل إلى "الإعدادات" وأعِد المحاولة.</translation>
-@@ -7631,10 +7646,11 @@
- <translation id="6234108445915742946">‏بنود خدمة Chrome ستتغيّر في 31 آذار (مارس)</translation>
- <translation id="6234474535228214774">التثبيت معلّق</translation>
- <translation id="6235208551686043831">‏تم تشغيل كاميرا الجهاز. يُرجى وضع رمز الاستجابة السريعة لشريحة eSIM أمام الكاميرا.</translation>
- <translation id="6237256594069101884">‏مراجعة تعديل عنوان URL</translation>
- <translation id="6237342324375264347">مجموعة <ph name="GROUP_NAME" /> <ph name="SHARE_STATE" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">لا يتطلب هذا الامتداد أذونات خاصة.</translation>
- <translation id="6237474966939441970">تطبيق تدوين الملاحظات باستخدام قلم الشاشة</translation>
- <translation id="6237481151388361546">اتصِل بشبكة إنترنت أخرى واختَر "إعادة المحاولة" أو "الفتح في المحرِّر الأساسي" لاستخدام خيارات العرض والتعديل المحدودة.</translation>
- <translation id="623755660902014047">وضع القراءة</translation>
- <translation id="6238767809035845642">‏النص الذي تمت مشاركته من Other Device (جهاز آخر)</translation>
- <translation id="6238923052227198598">إبقاء آخر ملاحظة على شاشة القفل</translation>
 @@ -7936,11 +7952,11 @@
  <translation id="6452251728599530347">اكتمل <ph name="PERCENT" /></translation>
  <translation id="6452961788130242735">مشكلة في الشبكة أو نطاق غير صالح</translation>
@@ -390,18 +342,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">تعذّر تثبيت الآلة الافتراضية. يُرجى إعادة المحاولة أو التواصل مع المشرف. رمز الخطأ: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">يُرجى تكرار اللمس بالإصبع لإضافة الأجزاء المختلفة من بصمته.</translation>
  <translation id="7267898843336437186">اختيار مجلد يمكن أن يعرضه هذا الموقع الإلكتروني</translation>
-@@ -9224,10 +9241,11 @@
- <translation id="7348093485538360975">لوحة المفاتيح على الشاشة</translation>
- <translation id="734813941605705678">يجب تفعيل المزامنة</translation>
- <translation id="7348920948593871738">‏تم إيقاف الكاميرا في إعدادات نظام Mac</translation>
- <translation id="7349010927677336670">سلاسة الفيديو</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{تم حفظ كلمة مرور واحدة ({COUNT}) على هذا الجهاز فقط.}zero{تم حفظ {COUNT} كلمة مرور على هذا الجهاز فقط.}two{تم حفظ كلمتَي مرور ({COUNT}) على هذا الجهاز فقط.}few{تم حفظ {COUNT} كلمات مرور على هذا الجهاز فقط.}many{تم حفظ {COUNT} كلمة مرور على هذا الجهاز فقط.}other{تم حفظ {COUNT} كلمة مرور على هذا الجهاز فقط.}}</translation>
-+<translation id="7351036311845404642">تتبع الرزمة</translation>
- <translation id="7352651011704765696">حدث خطأ</translation>
- <translation id="7353261921908507769">يمكن لجهات الاتصال القريبة منك مشاركة الوسائط معك. ولن تبدأ عمليات النقل إلا عند موافقتك.</translation>
- <translation id="7353432112255316844">إثبات هويّتك</translation>
- <translation id="735361434055555355">‏جارٍ تثبيت نظام التشغيل Linux...</translation>
- <translation id="7356506068433555887">نخلة</translation>
 @@ -9401,11 +9419,11 @@
  <translation id="7465635034594602553">حدث خطأ. يُرجى الانتظار بضع دقائق، ثم إعادة تشغيل <ph name="APP_NAME" />.</translation>
  <translation id="7465777686629334728">إزالة بيئة التطوير المُدارة (<ph name="SPECIFIC_NAME" />)</translation>

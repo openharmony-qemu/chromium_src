@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/generated_resources_id.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Periksa sandi Anda kapan saja di <ph name="GOOGLE_PASSWORD_MANAGER" />.</transla
- <translation id="1168704243733734901">Tema AI terbaru <ph name="INDEX" /> dari <ph name="SUBJECT" />, dalam gaya <ph name="STYLE" />, dengan mood <ph name="MOOD" />.</translation>
- <translation id="1168799042879144934">Tanya Google tentang halaman sebelumnya</translation>
- <translation id="116896278675803795">Ubah bahasa secara otomatis agar cocok dengan konten yang dipilih</translation>
- <translation id="1169266963600477608">Kontrol game</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> berisi data sensitif atau berbahaya. Administrator Anda menyatakan: "<ph name="CUSTOM_MESSAGE" />"</translation>
-+<translation id="1171126916421636890">Tidak ada deskripsi yang tersedia</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> ingin terhubung ke perangkat HID</translation>
- <translation id="1172750555846831341">Balik di sisi pendek</translation>
- <translation id="1173036203040243666">Tab ini terhubung ke perangkat Bluetooth</translation>
- <translation id="1173332155861271669">Detail penyedia Passpoint</translation>
- <translation id="1173894706177603556">Ganti nama</translation>
 @@ -312,11 +314,11 @@ Periksa sandi Anda kapan saja di <ph name="GOOGLE_PASSWORD_MANAGER" />.</transla
  <translation id="1195447618553298278">Kesalahan tak dikenal.</translation>
  <translation id="1195558154361252544">Notifikasi otomatis diblokir untuk semua situs kecuali situs yang Anda izinkan</translation>
@@ -101,18 +89,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Tetap buka</translation>
  <translation id="3141318088920353606">Mendengarkan...</translation>
  <translation id="3142562627629111859">Grup Baru</translation>
-@@ -3358,10 +3363,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3277214528693754078">Navigasi dengan kursor teks (penjelajahan dengan keyboard)</translation>
- <translation id="3277594800340743211">Bayangan besar</translation>
- <translation id="3278001907972365362">Ada yang perlu diperhatikan di Akun Google Anda</translation>
- <translation id="3279092821516760512">Kontak yang dipilih dapat berbagi dengan Anda saat berada di sekitar. Transfer tidak akan dimulai sampai Anda menerimanya.</translation>
- <translation id="3279230909244266691">Proses ini dapat memerlukan waktu beberapa menit. Memulai mesin virtual.</translation>
-+<translation id="3280172912113104877">Ekstensi ini tidak dapat mengakses situs lainnya.</translation>
- <translation id="3280237271814976245">Simp&amp;an sebagai...</translation>
- <translation id="3280243678470289153">Tetap di Chrome</translation>
- <translation id="3282210178675490297">Membagikan tab ke <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">Tidak dapat melanjutkan sesi</translation>
- <translation id="3283148363895519428">Ikuti petunjuk di ponsel Anda untuk melanjutkan penyiapan. Pastikan ponsel berada di sekitar dan Bluetooth diaktifkan.</translation>
 @@ -3753,17 +3760,18 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -196,18 +172,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">Tindakan lainnya untuk pintasan <ph name="SHORTCUT_TITLE" /></translation>
  <translation id="4168015872538332605">Beberapa setelan milik <ph name="PRIMARY_EMAIL" /> digunakan bersama dengan Anda. Setelan ini akan memengaruhi akun Anda hanya jika memakai fitur masuk banyak akun.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> diakhiri dengan <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -4722,10 +4732,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Eksklusif untuk <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />AI generatif bersifat eksperimental, dalam pengembangan awal, dan saat ini memiliki ketersediaan terbatas.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">CA Tepercaya</translation>
- <translation id="4193575319002689239">Tampilkan kartu</translation>
- <translation id="419427585139779713">Masukkan satu suku kata dalam satu waktu</translation>
-+<translation id="4194329256130969655">Izinkan dalam Mode pribadi</translation>
- <translation id="4195001808989442226">Tidak dapat membuka Steam untuk Chromebook (Beta)</translation>
- <translation id="4195378859392041564">Klik tombol mana pun dengan mouse, lalu tekan tombol keyboard untuk menyesuaikan</translation>
- <translation id="4195643157523330669">Buka di tab baru</translation>
- <translation id="4195814663415092787">Lanjutkan dari halaman terakhir yang dibuka</translation>
- <translation id="4198268995694216131">Situs tambahan</translation>
 @@ -5254,10 +5265,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="4562155266774382038">Tutup saran</translation>
  <translation id="4562364000855074606">Blokir aplikasi yang diinstal di <ph name="DEVICE_TYPE" /> ini. Untuk membatasi download aplikasi atau konten, buka Setelan Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Pelajari lebih lanjut<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -297,18 +261,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Atur tampilan terpisah</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Tidak dapat mengaktifkan proses debug ADB. Buka Setelan dan coba lagi.</translation>
-@@ -7641,10 +7656,11 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
- <translation id="6234108445915742946">Persyaratan Layanan Chrome akan berubah pada 31 Maret</translation>
- <translation id="6234474535228214774">Penginstalan menunggu antrean</translation>
- <translation id="6235208551686043831">Kamera perangkat telah diaktifkan. Letakkan Kode QR eSIM Anda di depan kamera.</translation>
- <translation id="6237256594069101884">Tinjau pembaruan URL</translation>
- <translation id="6237342324375264347">Grup <ph name="SHARE_STATE" /> <ph name="GROUP_NAME" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Ekstensi ini tidak membutuhkan izin khusus.</translation>
- <translation id="6237474966939441970">Aplikasi mencatat dengan stilus</translation>
- <translation id="6237481151388361546">Ubah koneksi internet Anda, lalu pilih "Coba lagi", atau pilih "Buka di editor dasar" untuk menggunakan opsi pengeditan dan tampilan terbatas.</translation>
- <translation id="623755660902014047">Mode baca</translation>
- <translation id="6238767809035845642">Teks yang dibagikan dari Perangkat Lain</translation>
- <translation id="6238923052227198598">Tampilkan catatan terbaru di layar kunci</translation>
 @@ -7835,11 +7851,11 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
  <translation id="6367853307713830174">Gemini menunjukkan langkah-langkahnya dan mencoba mengonfirmasi sebelum melakukan tindakan sensitif. Anda dapat menghentikan tugas atau mengambil alih kendali kapan saja.</translation>
  <translation id="6367985768157257101">Terima menggunakan Berbagi Langsung?</translation>
@@ -373,18 +325,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Tidak dapat menginstal mesin virtual. Coba lagi atau hubungi administrator Anda. Kode error: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Angkat dan sentuhkan jari secara berulang untuk menambahkan bagian lain dari sidik jari Anda</translation>
  <translation id="7267898843336437186">Pilih folder yang dapat dilihat oleh situs ini</translation>
-@@ -9225,10 +9242,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
- <translation id="7348093485538360975">Keyboard di layar</translation>
- <translation id="734813941605705678">Perlu Sinkronisasi</translation>
- <translation id="7348920948593871738">Kamera dinonaktifkan di Setelan Sistem Mac</translation>
- <translation id="7349010927677336670">Kelancaran Video</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} sandi hanya disimpan ke perangkat ini}other{{COUNT} sandi hanya disimpan ke perangkat ini}}</translation>
-+<translation id="7351036311845404642">Jejak tumpukan</translation>
- <translation id="7352651011704765696">Terjadi error</translation>
- <translation id="7353261921908507769">Kontak dapat berbagi dengan Anda saat mereka berada di sekitar. Transfer tidak akan dimulai sampai Anda menerimanya.</translation>
- <translation id="7353432112255316844">Verifikasi Diri Anda</translation>
- <translation id="735361434055555355">Menginstal Linux...</translation>
- <translation id="7356506068433555887">Pohon palem</translation>
 @@ -10211,10 +10229,11 @@ Simpan file kunci Anda di tempat yang aman. Anda akan membutuhkannya untuk membu
  <translation id="8004507136466386272">Kata</translation>
  <translation id="8004582292198964060">Browser</translation>

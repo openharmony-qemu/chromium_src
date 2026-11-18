@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/generated_resources_de.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Du kannst deine Passwörter jederzeit im <ph name="GOOGLE_PASSWORD_MANAGER" /> p
- <translation id="1168704243733734901">Aktuelles KI-Design <ph name="INDEX" /> von <ph name="SUBJECT" /> im Stil „<ph name="STYLE" />“ und mit der Stimmung „<ph name="MOOD" />“.</translation>
- <translation id="1168799042879144934">Google Fragen zur vorherigen Seite stellen</translation>
- <translation id="116896278675803795">Sprache automatisch an ausgewählte Inhalte anpassen</translation>
- <translation id="1169266963600477608">Spielsteuerung</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> enthält vertrauliche oder schädliche Daten. Dein Administrator sagt „<ph name="CUSTOM_MESSAGE" />“.</translation>
-+<translation id="1171126916421636890">Keine Beschreibung verfügbar</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> möchte eine Verbindung mit einem HID-Gerät herstellen</translation>
- <translation id="1172750555846831341">Entlang der kurzen Seite wenden</translation>
- <translation id="1173036203040243666">Dieser Tab ist mit einem Bluetooth-Gerät verbunden</translation>
- <translation id="1173332155861271669">Details zum Passpoint-Anbieter</translation>
- <translation id="1173894706177603556">Umbenennen</translation>
 @@ -312,11 +314,11 @@ Du kannst deine Passwörter jederzeit im <ph name="GOOGLE_PASSWORD_MANAGER" /> p
  <translation id="1195447618553298278">Unbekannter Fehler.</translation>
  <translation id="1195558154361252544">Benachrichtigungen werden automatisch für alle Websites blockiert, außer für diejenigen, die du zulässt</translation>
@@ -88,18 +76,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="3266030505377585301">Wenn du Browserdaten nur von diesem Gerät, aber nicht aus deinem Google-Konto löschen möchtest, <ph name="BEGIN_LINK" />melde dich ab<ph name="END_LINK" />.</translation>
  <translation id="3266688867683447361"><ph name="ITEM" /> ausgewählt. <ph name="INDEX" /> von <ph name="COUNT" />. Drücke zum Aufheben der Auswahl die Suchtaste + Leertaste.</translation>
  <translation id="3267726687589094446">Weiterhin automatisches Herunterladen mehrerer Dateien zulassen</translation>
-@@ -3340,10 +3345,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="3277214528693754078">Textcursor verwenden (Tastaturnavigation)</translation>
- <translation id="3277594800340743211">Großer Schatten</translation>
- <translation id="3278001907972365362">Deine Google-Konten erfordern Aufmerksamkeit</translation>
- <translation id="3279092821516760512">Ausgewählte Kontakte können Daten mit dir teilen, wenn du in der Nähe bist. Die Übertragung beginnt erst, nachdem du die Einladung angenommen hast.</translation>
- <translation id="3279230909244266691">Der Vorgang kann einige Minuten dauern. Virtuelle Maschine wird gestartet.</translation>
-+<translation id="3280172912113104877">Diese Erweiterung kann nicht auf andere Websites zugreifen.</translation>
- <translation id="3280237271814976245">Speichern &amp;unter...</translation>
- <translation id="3280243678470289153">In Chrome bleiben</translation>
- <translation id="3282210178675490297">Tab wird mit <ph name="APP_NAME" /> geteilt</translation>
- <translation id="328265255303378234">Sitzung kann nicht fortgesetzt werden</translation>
- <translation id="3283148363895519428">Folge der Anleitung auf dem Smartphone, um mit der Einrichtung fortzufahren. Dein Smartphone muss sich in der Nähe befinden und Bluetooth muss aktiviert sein.</translation>
 @@ -3742,10 +3749,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Wenn du zulässt, dass ChromeOS-Geräte automatisch erstellte Berichte an Google senden, hilfst du uns dabei, Probleme in ChromeOS zu beheben und das Betriebssystem zu verbessern. Diese Berichte können Informationen über ChromeOS-Abstürze und Angaben dazu enthalten, welche Funktionen verwendet wurden und wie viel Speicher in der Regel genutzt wurde.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Das Teilen dieser Berichte kannst du jederzeit in den Einstellungen des ChromeOS-Geräts deines Kindes aktivieren oder deaktivieren. Als Domainadmin kannst du diese Einstellungen auch in der Admin-Konsole ändern.<ph name="END_PARAGRAPH2" /></translation>
@@ -175,18 +151,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">Standardsuchmaschine</translation>
  <translation id="4044964245574571633">Verwendet Microsoft OneDrive-Speicherplatz</translation>
  <translation id="4045196801416070837">Gerätetöne</translation>
-@@ -4704,10 +4714,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Exklusiv für: <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Generative KI ist experimentell, befindet sich noch in einem frühen Entwicklungsstadium und ist derzeit nur eingeschränkt verfügbar.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Vertrauenswürdige Zertifizierungsstelle</translation>
- <translation id="4193575319002689239">Karten anzeigen</translation>
- <translation id="419427585139779713">Jeweils eine Silbe eingeben</translation>
-+<translation id="4194329256130969655">Im Privatmodus zulassen</translation>
- <translation id="4195001808989442226">Steam for Chromebook (Beta) kann nicht geöffnet werden</translation>
- <translation id="4195378859392041564">Klicke mit der Maus auf eine Taste und drücke dann zum Anpassen eine Taste auf der Tastatur</translation>
- <translation id="4195643157523330669">In neuem Tab öffnen</translation>
- <translation id="4195814663415092787">Zuletzt angesehene Seiten öffnen</translation>
- <translation id="4198268995694216131">Zusätzliche Websites</translation>
 @@ -5236,10 +5247,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
  <translation id="4562155266774382038">Vorschlag ablehnen</translation>
  <translation id="4562364000855074606">Hier kannst du Apps blockieren, die auf diesem <ph name="DEVICE_TYPE" /> installiert sind. Wenn du das Herunterladen von Apps oder Inhalten einschränken möchtest, rufe die Google Play-Einstellungen auf. <ph name="BEGIN_LINK_LEARN_MORE" />Weitere Informationen<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -250,18 +214,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Geteilte Ansicht anordnen</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Die ADB-Fehlerbehebung konnte nicht aktiviert werden. Öffne die Einstellungen und versuche es noch einmal.</translation>
-@@ -7618,10 +7633,11 @@ Du kannst dieser Aktion mehrere Schalter zuweisen.</translation>
- <translation id="6234108445915742946">Neue Nutzungsbedingungen für Chrome ab dem 31. März</translation>
- <translation id="6234474535228214774">Installation ausstehend</translation>
- <translation id="6235208551686043831">Die Gerätekamera wurde aktiviert. Bitte halte deinen eSIM-QR-Code in die Kamera.</translation>
- <translation id="6237256594069101884">Aktualisierung der URL überprüfen</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> Gruppe „<ph name="GROUP_NAME" />“ – <ph name="GROUP_CONTENTS" /> – <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Diese Erweiterung erfordert keine besonderen Berechtigungen.</translation>
- <translation id="6237474966939441970">Notizen-App für Eingabestift</translation>
- <translation id="6237481151388361546">Verbinde dich mit einem anderen Netzwerk und wähle „Noch einmal versuchen“ aus. Du kannst auch „Im Basiseditor öffnen“ auswählen, um eingeschränkte Optionen zum Ansehen und Bearbeiten zu verwenden.</translation>
- <translation id="623755660902014047">Lesemodus</translation>
- <translation id="6238767809035845642">Text, der über ein anderes Gerät geteilt wurde</translation>
- <translation id="6238923052227198598">Neueste Notiz auf Sperrbildschirm anzeigen</translation>
 @@ -8699,11 +8715,11 @@ Du hast # weitere kompromittierte Passwörter. Der Google Passwortmanager empfi
  <translation id="6983507711977005608">Verbindung mit Instant Tethering-Netzwerk trennen</translation>
  <translation id="6983783921975806247">Registrierte OID</translation>
@@ -287,18 +239,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Die virtuelle Maschine konnte nicht installiert werden. Versuche es noch einmal oder wende dich an deinen Administrator. Fehlercode: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Lege den Finger immer wieder in leicht geänderter Position auf, bis der Abdruck vollständig erfasst ist</translation>
  <translation id="7267898843336437186">Ordner auswählen, der von dieser Website aufgerufen werden kann</translation>
-@@ -9202,10 +9219,11 @@ Du hast # weitere kompromittierte Passwörter. Der Google Passwortmanager empfi
- <translation id="7348093485538360975">Bildschirmtastatur</translation>
- <translation id="734813941605705678">Synchronisierung erforderlich</translation>
- <translation id="7348920948593871738">Kamera wurde in den Mac-Systemeinstellungen deaktiviert</translation>
- <translation id="7349010927677336670">Flüssige Wiedergabe</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} Passwort ist nur auf diesem Gerät gespeichert}other{{COUNT} Passwörter sind nur auf diesem Gerät gespeichert}}</translation>
-+<translation id="7351036311845404642">Stapelverfolgung</translation>
- <translation id="7352651011704765696">Ein Problem ist aufgetreten</translation>
- <translation id="7353261921908507769">Deine Kontakte können Daten mit dir teilen, wenn sie in der Nähe sind. Die Übertragung beginnt erst, nachdem du die Einladung angenommen hast.</translation>
- <translation id="7353432112255316844">Identität bestätigen</translation>
- <translation id="735361434055555355">Linux wird installiert…</translation>
- <translation id="7356506068433555887">Palme</translation>
 @@ -10189,10 +10207,11 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei,
  <translation id="8004507136466386272">Wörter</translation>
  <translation id="8004582292198964060">Browser</translation>

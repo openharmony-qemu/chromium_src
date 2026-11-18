@@ -535,7 +535,7 @@ class Node:
       elif name == 'is_posix':
         value = (
           target_platform
-          in ('linux', 'darwin', 'sunos5', 'android', 'ios', 'chromeos')
+          in ('linux', 'darwin', 'sunos5', 'android', 'ios', 'chromeos', 'ohos')
           or 'bsd' in target_platform
         )
 

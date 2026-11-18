@@ -43,6 +43,7 @@ def _RepackMain(args):
     args.allowlist,
     args.suppress_removed_key_output,
     output_info_filepath=output_info_filepath,
+    rejectlist_file=args.rejectlist,
   )
   if args.compress:
     with open(args.output_pak_file, 'wb') as out:
@@ -213,6 +214,10 @@ def main():
     action='store_true',
     default=False,
     help='Compress output_pak_file using gzip.',
+  )
+  sub_parser.add_argument(
+    '--rejectlist',
+    help='Path to a rejectlist used to filter output pak file resource IDs.',
   )
   sub_parser.set_defaults(func=_RepackMain)
 

@@ -12,6 +12,12 @@ grit_strings("strings") {
           [ "translations/blink_strings_{{source_name_part}}.xtb" ])
   outputs = [ "grit/blink_strings.h" ]
   output_prefix = "blink_strings_"
+
+  if (is_arkweb && defined(arkweb_i18n) && arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+    inputs += process_file_template(
+        extra_locales, [ "translations/blink_strings_{{source_name_part}}.xtb" ])
+  }
 }
 
 # The base strings for the permission element.
@@ -21,6 +27,12 @@ grit_strings("permission_element_strings") {
           xtb_locales,
           [ "translations/permission_element_strings_{{source_name_part}}.xtb" ])
   outputs = [ "grit/permission_element_strings.h" ]
+
+  if (is_arkweb && defined(arkweb_i18n) && arkweb_i18n) {
+    locales = all_chrome_locales + extra_locales
+    inputs += process_file_template(
+        extra_locales, [ "translations/permission_element_strings_{{source_name_part}}.xtb" ])
+  }
 }
 
 action("generate_permission_element_strings_mono_grd") {

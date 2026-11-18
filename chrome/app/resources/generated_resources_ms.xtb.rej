@@ -118,18 +118,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Tidak dapat memasang mesin maya. Sila cuba lagi atau hubungi pentadbir anda. Kod ralat: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Angkat jari berulang kali untuk menambahkan beberapa bahagian cap jari anda</translation>
  <translation id="7267898843336437186">Pilih folder yang boleh dilihat oleh laman ini</translation>
-@@ -9582,10 +9600,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
- <translation id="7592060599656252486">Sedikit</translation>
- <translation id="7593653750169415785">Disekat secara automatik kerana anda telah menolak pemberitahuan beberapa kali</translation>
- <translation id="7594725637786616550">Lakukan Powerwash untuk menetapkan semula <ph name="DEVICE_TYPE" /> anda agar menjadi seperti baharu.</translation>
- <translation id="7595453277607160340">Untuk menggunakan apl Android dan memastikan <ph name="DEVICE_TYPE" /> anda berfungsi dengan betul, log masuk semula dan kemas kini.</translation>
- <translation id="7595547011743502844"><ph name="ERROR" /> (kod ralat <ph name="ERROR_CODE" />).</translation>
-+<translation id="7597668698051545254">Dimatikan • Sumber sambungan tidak dapat disahkan</translation>
- <translation id="7600054753482800821">&amp;Urus enjin carian dan carian laman</translation>
- <translation id="7600218158048761260">Google Drive dilumpuhkan untuk jenis akaun ini.</translation>
- <translation id="7600965453749440009">Jangan sekali-kali terjemahkan <ph name="LANGUAGE" /></translation>
- <translation id="760197030861754408">Pergi ke <ph name="LANDING_PAGE" /> untuk menyambung.</translation>
- <translation id="7602079150116086782">Tiada tab dari peranti lain</translation>
 @@ -10212,10 +10231,11 @@ Simpan fail kunci anda di tempat selamat. Anda akan memerlukannya untuk mencipta
  <translation id="8004507136466386272">Perkataan</translation>
  <translation id="8004582292198964060">Penyemak Imbas</translation>

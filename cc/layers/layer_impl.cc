@@ -117,6 +117,10 @@ LayerImpl::LayerImpl(LayerTreeImpl* tree_impl, int id)
   DCHECK_GT(stable_id_for_shared_quad_state_, 0);
   DCHECK(layer_tree_impl_);
 
+#if BUILDFLAG(IS_ARKWEB)
+  layer_impl_utils_ = std::make_unique<LayerImplUtils>(this);
+#endif
+
   if (!layer_tree_impl()->IsActiveTree() ||
       !layer_tree_impl()->settings().TreesInVizInClientProcess()) {
     changed_properties_ = LayerImpl::kChangedAllProperties;

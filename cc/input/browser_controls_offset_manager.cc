@@ -801,8 +801,15 @@ gfx::Vector2dF BrowserControlsOffsetManager::ScrollByPrecise(
   // and bottom controls can be different, they share the same
   // relative/normalized ratio to keep them in sync.
   client_->SetCurrentBrowserControlsShownRatio(
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+      TopControlsMinShownRatio() == 1.0f
+          ? 1.0f
+          : TopControlsMinShownRatio() +
+                normalized_shown_ratio * (1.0f - TopControlsMinShownRatio()),
+#else
       TopControlsMinShownRatio() +
           normalized_shown_ratio * (1.0f - TopControlsMinShownRatio()),
+#endif
       BottomControlsMinShownRatio() +
           normalized_shown_ratio * (1.0f - BottomControlsMinShownRatio()));
 
@@ -1081,7 +1088,14 @@ void BrowserControlsOffsetManager::ScrollEnd(
   // See if we should animate the top bar in, in case there was a race between
   // chrome showing the controls and the user performing a scroll. We only need
   // to animate the top control if it's not fully shown.
+#if BUILDFLAG(ARKWEB_EXT_TOPCONTROLS)
+  if (show_controls_when_scroll_completes_ &&
+      (TopControlsShownRatio() != 1.0f ||
+       (BottomControlsHeight() && BottomControlsShownRatio() != 1.0f &&
+        BottomControlsMinShownRatio() < 1.0f))) {
+#else
   if (show_controls_when_scroll_completes_ && TopControlsShownRatio() != 1.0f) {
+#endif
     SetupAnimation(AnimationDirection::kShowingControls,
                    kShowHideMaxDurationMs);
     return;

@@ -175,6 +175,14 @@ class VIZ_SERVICE_EXPORT CompositorFrameSinkSupport
   // is called.
   void SetThrottleInterval(base::TimeDelta interval);
 
+#if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
+  void ApplyPreferredFrameRate();
+  void InitializeCompositorFrameSinkType(mojom::CompositorFrameSinkType type);
+  mojom::CompositorFrameSinkType frame_sink_type() const {
+    return frame_sink_type_;
+  }
+#endif
+
   // If |allowed| is false, the begin frame interval will be base::TimeDelta()
   // regardless of any other throttling.
   void SetAllowThrottling(bool allowed);

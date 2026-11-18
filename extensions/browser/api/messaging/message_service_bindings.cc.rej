@@ -1,16 +1,4 @@
 diff a/extensions/browser/api/messaging/message_service_bindings.cc b/extensions/browser/api/messaging/message_service_bindings.cc	(rejected hunks)
-@@ -15,10 +15,11 @@
- #include "extensions/browser/api/messaging/channel_endpoint.h"
- #include "extensions/browser/api/messaging/extension_message_port.h"
- #include "extensions/browser/api/messaging/message_service.h"
- #include "extensions/browser/bad_message.h"
- #include "extensions/browser/extension_util.h"
-+#include "extensions/browser/process_map.h"
- #include "extensions/browser/script_injection_tracker.h"
- #include "extensions/common/constants.h"
- #include "extensions/common/extension.h"
- #include "extensions/common/extension_features.h"
- #include "extensions/common/trace_util.h"
 @@ -295,18 +283,51 @@ bool IsValidSourceUrl(content::RenderProcessHost& process,
          &process,
          bad_message::EMF_INVALID_OPEN_CHANNEL_TO_EXTENSION_FROM_NATIVE_HOST);

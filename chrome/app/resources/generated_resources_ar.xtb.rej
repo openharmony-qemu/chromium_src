@@ -38,19 +38,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">الإعدادات المتقدّمة</translation>
  <translation id="1974159333077206889">الصوت نفسه لمختلف مكبرات الصوت</translation>
  <translation id="1975841812214822307">إزالة...</translation>
-@@ -1797,11 +1801,11 @@
- <translation id="2204020417499639567">تم ملء حقل البريد الإلكتروني.</translation>
- <translation id="2204034823255629767">قراءة وتغيير أي شيء تكتبه</translation>
- <translation id="2204168219363024184">‏لإنشاء مفتاح المرور هذا باستخدام "مدير كلمات المرور في Google"، يجب إثبات هويتك</translation>
- <translation id="2204387456724731099">تعذَّرت ترجمة هذا النص المحدد.</translation>
- <translation id="2204613850236199029">تمت إزالة المعلومات</translation>
--<translation id="2207116775853792104">إبقاء هذه الإضافة</translation>
-+<translation id="2207116775853792104">الاحتفاظ بهذا الامتداد</translation>
- <translation id="2209841631181508629">للمتابعة، سيشارك <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> <ph name="FIELDS_STRING" /> مع هذا الموقع الإلكتروني. يُرجى الاطّلاع على <ph name="BEGIN_LINK" />بنود الخدمة<ph name="END_LINK" /> لهذا الموقع الإلكتروني.</translation>
- <translation id="2210462644007531147">تعذّر إكمال التثبيت</translation>
- <translation id="2211043920024403606">معلومات الملف الشخصي</translation>
- <translation id="221297410904507041">حذف السجلّ وملفات تعريف الارتباط وذاكرة التخزين المؤقت وغير ذلك</translation>
- <translation id="2213410656650624348">متوسط</translation>
 @@ -1816,10 +1820,11 @@
  <translation id="2219081237089444028">ضبط كلمة مرور <ph name="DEVICE_TYPE" /> لتسهيل تسجيل الدخول</translation>
  <translation id="2220529011494928058">الإبلاغ عن مشكلة</translation>
@@ -81,32 +68,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">تم التصدير بنجاح.</translation>
  <translation id="2355314311311231464">تعذَّرت عملية الإعداد بسبب عدم التمكّن من استرداد تفاصيل حسابك. يُرجى إعادة المحاولة. رمز الخطأ: <ph name="ERROR_CODE" /></translation>
  <translation id="2355477091455974894">خيارات توفير الطاقة</translation>
-@@ -2850,11 +2855,11 @@
- <translation id="2912247081180973411">إغلاق النوافذ</translation>
- <translation id="2915102088417824677">عرض سِجلّ الأنشطة</translation>
- <translation id="2915873080513663243">المسح التلقائي</translation>
- <translation id="2916067990491711240">الخروج من جلسات الضيف المُدارة</translation>
- <translation id="2916073183900451334">يؤدي الضغط على علامة تبويب في صفحة الويب إلى إبراز الروابط وكذلك حقول النماذج</translation>
--<translation id="2916745397441987255">بحث في الإضافات</translation>
-+<translation id="2916745397441987255">البحث في الامتدادات</translation>
- <translation id="2918484639460781603">الانتقال إلى الإعدادات</translation>
- <translation id="2918484644467055090">لا يمكن تسجيل هذا الجهاز في المؤسّسة التي ينتمي إليها حسابك لإنه ستتم إدارة الجهاز من قِبَل مؤسّسة أخرى.</translation>
- <translation id="2920346489891435227">فتح الرابط في النافذة اليمنى</translation>
- <translation id="2920852127376356161">المواقع الإلكترونية التي لا يُسمح لها بمعالجة البروتوكولات</translation>
- <translation id="2921081876747860777">يُرجى إنشاء كلمة مرور لحماية بياناتك المحلية.</translation>
-@@ -3160,11 +3165,11 @@
- <translation id="3130863904455712965">السجلّ وغير ذلك</translation>
- <translation id="313205617302240621">هل نسيت كلمة المرور؟</translation>
- <translation id="3132277757485842847">‏تعذَّر علينا المحافظة على الاتصال بهاتفك. يُرجى التأكد من أن هاتفك قريب وغير مُقفل وتم تفعيل بلوتوث وWi-Fi فيه.</translation>
- <translation id="3132896062549112541">القاعدة</translation>
- <translation id="3132996321662585180">إعادة التحميل يوميًا</translation>
--<translation id="3134312457920437826">يتعذّر تثبيت الإضافة لأنّها تستخدم إصدار بيان غير متوافق.</translation>
-+<translation id="3134312457920437826">يتعذر تثبيت الامتداد لأنه يستخدم إصدار ملف بيان غير مدعوم.</translation>
- <translation id="3134393957315651797">يمكنك اختيار حالة للتجربة <ph name="EXPERIMENT_NAME" />. وصف التجربة: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">الأفاتار التلقائي الأصفر</translation>
- <translation id="3141093262818886744">الفتح على أي حال</translation>
- <translation id="3141318088920353606">جارٍ الاستماع…</translation>
- <translation id="3142562627629111859">مجموعة جديدة</translation>
 @@ -3745,17 +3752,18 @@
  <translation id="3551320343578183772">إغلاق علامة التبويب</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -127,19 +88,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">‏قد تستغرق هذه العملية بضع دقائق. جارٍ إعداد حاوية نظام التشغيل Linux.</translation>
  <translation id="3562655211539199254">‏يمكنك عرض علامات تبويب Chrome الأخيرة من هاتفك.</translation>
  <translation id="356268274299520831">تغييرها على الموقع الإلكتروني</translation>
-@@ -4210,11 +4218,11 @@
- <translation id="3834728400518755610">‏يتطلب تغيير إعدادات الميكروفون إيقاف تشغيل نظام التشغيل Linux. ويجب إيقاف نظام التشغيل Linux للمتابعة.</translation>
- <translation id="3834775135533257713">تتعذر إضافة التطبيق "<ph name="TO_INSTALL_APP_NAME" />" نظرًا لأنه يتعارض مع "<ph name="INSTALLED_APP_NAME" />".</translation>
- <translation id="3835904559946595746">‏تعذَّرت استعادة النسخة الاحتياطية من نظام التشغيل Linux</translation>
- <translation id="383669374481694771">‏هذه معلومات عامة حول هذا الجهاز وطريقة استخدامه (مثل مستوى البطارية، ونشاط النظام والتطبيقات، والأخطاء). وسيتم استخدام هذه البيانات في تحسين Android، كما ستساعد بعض المعلومات المجمّعة في تحسين تطبيقات Google والتطبيقات والمنتجات الخاصة بشركائها، مثل مطوّري البرامج المتوافقة مع Android.</translation>
- <translation id="3837569373891539515">يمكنك اختيار كلّ ما ينطبق. يمكنك أيضًا الوصول إلى هذه الخيارات في "الإعدادات" بعد الانتهاء من عملية إعداد جهاز <ph name="DEVICE_TYPE" />.</translation>
--<translation id="3838085852053358637">فشل تحميل الإضافة</translation>
-+<translation id="3838085852053358637">تعذر تحميل الامتداد</translation>
- <translation id="3838486795898716504">مزيد من <ph name="PAGE_TITLE" /></translation>
- <translation id="383891835335927981">لم يتم تكبير أو تصغير أي مواقع إلكترونية</translation>
- <translation id="3839516600093027468">حظر <ph name="HOST" /> دائمًا من الاطلاع على الحافظة</translation>
- <translation id="3840096463915153852">سجلّ المحادثات</translation>
- <translation id="3841282988425489367">‏يتعذّر إعداد تطبيق "Steam لأجهزة Chromebook" (الإصدار التجريبي)</translation>
 @@ -4407,21 +4415,22 @@
  <translation id="3965984916551757611">‏الإشعارات، Google Play</translation>
  <translation id="3966072572894326936">اختيار مجلد آخر...</translation>
@@ -278,32 +226,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">ترتيب وضع "تقسيم العرض"</translation>
  <translation id="6170470584681422115">ساندويتش</translation>
  <translation id="6170498031581934115">‏يتعذّر تفعيل خيار "تصحيح الأخطاء عبر ADB". انتقِل إلى "الإعدادات" وأعِد المحاولة.</translation>
-@@ -7936,11 +7952,11 @@
- <translation id="6452251728599530347">اكتمل <ph name="PERCENT" /></translation>
- <translation id="6452961788130242735">مشكلة في الشبكة أو نطاق غير صالح</translation>
- <translation id="6453191633103419909">جودة عرض علامة التبويب/الشاشة</translation>
- <translation id="6453687572758515877">تجميع كل علامات التبويب</translation>
- <translation id="6453921811609336127">‏للتبديل إلى أسلوب الإدخال التالي، يمكنك الضغط على <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />مفتاح المسافة<ph name="END_SPACE" /><ph name="END_SHORTCUT" />.</translation>
--<translation id="6455264371803474013">على مواقع إلكترونية محددة</translation>
-+<translation id="6455264371803474013">على مواقع معينة</translation>
- <translation id="6455521402703088376">غير مفعَّلة • ألغى المطوِّر نشر هذه الإضافة.</translation>
- <translation id="6455894534188563617">&amp;مجلد جديد</translation>
- <translation id="645705751491738698">‏متابعة منع تشغيل JavaScript</translation>
- <translation id="6457572529564180082">لا يمكن تشغيل "<ph name="APP_NAME" />"</translation>
- <translation id="6458701200018867744">تعذَّر التحميل (<ph name="WEBRTC_LOG_UPLOAD_TIME" />).</translation>
-@@ -8228,11 +8244,11 @@
- <translation id="665061930738760572">فتح في &amp;نافذة جديدة</translation>
- <translation id="6651366126843599466">يمكنه استخدام معلوماتك أثناء التصفُّح</translation>
- <translation id="6651495917527016072">‏يمكنك مزامنة شبكات Wi-Fi مع هاتفك. <ph name="LINK_BEGIN" />مزيد من المعلومات<ph name="LINK_END" /></translation>
- <translation id="6651762277693024112">تشغيل الإضافة تلقائيًا في كل مرة تزور فيها هذا الموقع الإلكتروني</translation>
- <translation id="6654509035557065241">اختيار الشبكة كمفضَّلة</translation>
--<translation id="6655190889273724601">وضع مطوّر البرامج</translation>
-+<translation id="6655190889273724601">وضع المطوّر</translation>
- <translation id="6655458902729017087">إخفاء الحسابات</translation>
- <translation id="6657180931610302174">هل تريد إضافة اسم مستخدِم؟</translation>
- <translation id="6657240842932274095">هل تريد السماح لخدمات النظام باستخدام موقعك الجغرافي؟</translation>
- <translation id="6657585470893396449">كلمة المرور</translation>
- <translation id="6659213950629089752">تم تكبير/تصغير هذه الصفحة عبر إضافة "<ph name="NAME" />"</translation>
 @@ -8419,11 +8435,11 @@
  <translation id="6785594991951195537">هل تريد استخدام كلمة المرور الخاصة بـ <ph name="PASSWORD_DOMAIN" />؟</translation>
  <translation id="6785739405821760313">‏يتم عرض أسطح المكتب المحفوظة. اضغط على مفتاح التبويب (Tab) للتنقّل بينها.</translation>
@@ -317,19 +239,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="6788210894632713004">إضافة تم فك حزمتها</translation>
  <translation id="6789592661892473991">تقسيم أفقي</translation>
  <translation id="6789665473250283877">إزالة "<ph name="TOOL_NAME" />"</translation>
-@@ -8720,11 +8736,11 @@
- <translation id="6983507711977005608">قطع الاتصال بشبكة "التوصيل الفوري"</translation>
- <translation id="6983783921975806247">‏معرّف الكائنات (OID) المسجل</translation>
- <translation id="6983890893900549383">Escape</translation>
- <translation id="698428203349952091">إضافة الموقع الإلكتروني إلى قائمة المواقع الإلكترونية غير المسموح بها</translation>
- <translation id="6985235333261347343">‏عامل استرداد مفتاح Microsoft</translation>
--<translation id="698524779381350301">السماح بالوصول إلى المواقع التالية تلقائيًا</translation>
-+<translation id="698524779381350301">السماح تلقائيًا بالوصول على المواقع التالية</translation>
- <translation id="6985607387932385770">الطابعات</translation>
- <translation id="6988094684494323731">‏جارٍ بدء تشغيل حاوية نظام التشغيل Linux</translation>
- <translation id="6988403677482707277">تم نقل علامة التبويب إلى بداية شريط علامات التبويب.</translation>
- <translation id="6988572888918530647">‏إدارة حسابك على Google</translation>
- <translation id="6989274756151920076">البقاء هنا</translation>
 @@ -9103,10 +9119,11 @@
  <translation id="7260206782629605806">إذا خفضت الحدّ، يمكنك استخدام حركة خفيفة. أمّا إذا رفعته، فقد تحتاج إلى حركة أقوى.</translation>
  <translation id="7260802376010589729">‏لتحرير زر الماوس، يجب استخدام مفتاح "c"</translation>
@@ -342,19 +251,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">تعذّر تثبيت الآلة الافتراضية. يُرجى إعادة المحاولة أو التواصل مع المشرف. رمز الخطأ: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">يُرجى تكرار اللمس بالإصبع لإضافة الأجزاء المختلفة من بصمته.</translation>
  <translation id="7267898843336437186">اختيار مجلد يمكن أن يعرضه هذا الموقع الإلكتروني</translation>
-@@ -9401,11 +9419,11 @@
- <translation id="7465635034594602553">حدث خطأ. يُرجى الانتظار بضع دقائق، ثم إعادة تشغيل <ph name="APP_NAME" />.</translation>
- <translation id="7465777686629334728">إزالة بيئة التطوير المُدارة (<ph name="SPECIFIC_NAME" />)</translation>
- <translation id="7465778193084373987">‏عنوان URL لإبطال شهادة Netscape</translation>
- <translation id="7466431077154602932">العرض المكثّف</translation>
- <translation id="7466861475611330213">أسلوب الترقيم</translation>
--<translation id="746861123368584540">تم تحميل الإضافة.</translation>
-+<translation id="746861123368584540">تم تحميل الامتداد</translation>
- <translation id="7470131554696493512">‏حظْر وصول ملحقات Thunderbolt أو USB4 إلى الذاكرة (ذاكرة الوصول العشوائي) ومشاركتها</translation>
- <translation id="7470274830728993952">الانضمام إلى مجموعة علامات التبويب</translation>
- <translation id="7470284766345262333">‏هذا الحساب ليس من Google، لذا لا تتوفّر به ميزات مثل "مزامنة Chrome"</translation>
- <translation id="7470424110735398630">المواقع الإلكترونية التي يُسمح لها بالاطّلاع على الحافظة</translation>
- <translation id="747114903913869239">خطأ: تعذر فك ترميز الإضافة</translation>
 @@ -10210,10 +10228,11 @@
  <translation id="8004507136466386272">كلمات</translation>
  <translation id="8004582292198964060">المتصفّح</translation>

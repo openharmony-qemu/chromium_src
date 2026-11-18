@@ -1584,7 +1584,7 @@
 <translation id="2204168219363024184">Google パスワード マネージャーでこのパスキーを作成するには、本人確認を行ってください</translation>
 <translation id="2204387456724731099">このテキストを翻訳できませんでした</translation>
 <translation id="2204613850236199029">情報を削除しました</translation>
-<translation id="2207116775853792104">この拡張機能を残す</translation>
+<translation id="2207116775853792104">この拡張機能を維持</translation>
 <translation id="2208283860517704341"><ph name="CREDENTIAL_TYPE" /> を共有</translation>
 <translation id="2209841631181508629">続行すると、<ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> からこのサイトに <ph name="FIELDS_STRING" /> が共有されます。このサイトの<ph name="BEGIN_LINK" />利用規約<ph name="END_LINK" />を確認してください。</translation>
 <translation id="2211043920024403606">プロファイル情報</translation>
@@ -2534,7 +2534,7 @@
 <translation id="2915873080513663243">自動スキャン</translation>
 <translation id="2916067990491711240">管理対象ゲスト セッションを終了する</translation>
 <translation id="2916073183900451334">ウェブページで Tab キーを押すと、リンクやフォーム欄がハイライト表示されます</translation>
-<translation id="2916745397441987255">拡張機能を検索</translation>
+<translation id="2916745397441987255">検索拡張機能</translation>
 <translation id="2918484639460781603">設定に移動</translation>
 <translation id="2920257489056757859">このプロフィールが組織によって管理されていることを示すアイコン</translation>
 <translation id="2920346489891435227">右側のビューでリンクを開く</translation>
@@ -2830,7 +2830,7 @@
 <translation id="3132277757485842847">スマートフォンとの接続を維持できませんでした。Bluetooth 搭載のスマートフォンが近くにあり、Wi-Fi がオンになっていて、ロックも解除されていることを確認してください。</translation>
 <translation id="3132896062549112541">ルール</translation>
 <translation id="3132996321662585180">毎日更新する</translation>
-<translation id="3134312457920437826">サポートされていないマニフェスト バージョンを使用しているため、拡張機能をインストールできません。</translation>
+<translation id="3134312457920437826">拡張機能はサポートされていないマニフェストバージョンを使用しているため、インストールできません。</translation>
 <translation id="3134393957315651797"><ph name="EXPERIMENT_NAME" /> テストの試験運用機能の状態を選択します。テストの説明: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">他の Gemini アプリが任意のデバイスからリモートでブラウジングできるようにする</translation>
 <translation id="3139925690611372679">デフォルトの黄のアバター</translation>
@@ -3001,7 +3001,7 @@
 <translation id="3262336253311870293">このアカウントは <ph name="DOMAIN" /> で管理されているため、Google アカウントからはログアウトされません。ブックマーク、履歴、パスワード、その他の設定は同期されなくなります。ただし、これまでに同期したデータは引き続き Google アカウントに保存され、<ph name="BEGIN_LINK" />Google ダッシュボード<ph name="END_LINK" />で管理できます。</translation>
 <translation id="3262986719682892278">ファイルが大きすぎます</translation>
 <translation id="3264544094376351444">Sans Serif フォント</translation>
-<translation id="3264582393905923483">コンテキスト</translation>
+<translation id="3264582393905923483">背景</translation>
 <translation id="3265303262625691029"><ph name="VERDICT_MESSAGE" />。管理者からのメッセージ:「<ph name="CUSTOM_MESSAGE" />」</translation>
 <translation id="3265459715026181080">ウインドウを閉じる</translation>
 <translation id="3266022278425892773">Linux 開発環境</translation>
@@ -3803,7 +3803,7 @@
 <translation id="3829765597456725595">SMB ファイル共有</translation>
 <translation id="3830470485672984938">別のパスキーを使用する</translation>
 <translation id="3834728400518755610">マイクの設定を変更するには、Linux をシャットダウンする必要があります。続行するには Linux をシャットダウンしてください。</translation>
-<translation id="3838085852053358637">拡張機能を読み込めませんでした</translation>
+<translation id="3838085852053358637">拡張機能の読み込みに失敗しました</translation>
 <translation id="3838486795898716504"><ph name="PAGE_TITLE" /> をもっと見る</translation>
 <translation id="383891835335927981">拡大縮小値を設定したサイトはありません</translation>
 <translation id="3839108710633244251">他のデバイスの履歴にアクセスできるようにするには、ログインして履歴とタブを <ph name="EMAIL" /> に同期します。同期すると、保存した情報などもすべてのデバイスで使用できるようになります。同期は [設定] でいつでも停止できます。Google では、履歴に基づいて検索やその他のサービスをカスタマイズすることがあります。</translation>
@@ -7043,7 +7043,7 @@
 <translation id="6367985768157257101">ニアバイシェアで受信しますか？</translation>
 <translation id="6368276408895187373">有効 – <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">機能と拡張機能のショートカット</translation>
-<translation id="6370021412472292592">マニフェストを読み込めませんでした。</translation>
+<translation id="6370021412472292592">マニフェストを読み込むことができませんでした。</translation>
 <translation id="6370551072524410110">検索+Shift+Backspace</translation>
 <translation id="637135143619858508">広くする</translation>
 <translation id="6372413553057593904">「<ph name="WINDOW_TITLE" />」のアクティブでないタブ</translation>
@@ -7411,7 +7411,7 @@
 <translation id="6651495917527016072">Wi-Fi ネットワークをスマートフォンと同期します。<ph name="LINK_BEGIN" />詳細<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">このサイトにアクセスするたび自動的に実行します</translation>
 <translation id="6654509035557065241">優先するネットワーク</translation>
-<translation id="6655190889273724601">デベロッパー モード</translation>
+<translation id="6655190889273724601">開発者モード</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{タブにフォーカス}other{タブにフォーカス}}</translation>
 <translation id="6657180931610302174">ユーザー名を追加しますか？</translation>
 <translation id="6657240842932274095">システム サービスによる位置情報の使用を許可しますか？</translation>
@@ -7862,7 +7862,7 @@
 <translation id="6983890893900549383">Esc</translation>
 <translation id="698428203349952091">サイトをブロックリストに追加します</translation>
 <translation id="6985235333261347343">Microsoft キー回復エージェント</translation>
-<translation id="698524779381350301">以下のサイトで自動的にアクセスを許可する</translation>
+<translation id="698524779381350301">以下のサイトへのアクセスを自動的に許可する</translation>
 <translation id="6985607387932385770">プリンタ</translation>
 <translation id="6986887242592019603">スペースを広げるには、タブバーを閉じてみてください</translation>
 <translation id="6988403677482707277">タブをタブバーの左端に移動しました</translation>
@@ -8495,7 +8495,7 @@
 <translation id="7466431077154602932">コンパクト表示</translation>
 <translation id="7466861475611330213">句読点のスタイル</translation>
 <translation id="7467547999067230412">タブ、ファイル、AI ツールを使用して検索機能を強化する</translation>
-<translation id="746861123368584540">拡張機能を読み込みました</translation>
+<translation id="746861123368584540">拡張機能が読み込まれました</translation>
 <translation id="7470131554696493512">Thunderbolt または USB4 アクセサリーによるメモリ（RAM）へのアクセスとメモリの共有をブロックする</translation>
 <translation id="7470274830728993952">タブグループに参加</translation>
 <translation id="7470284766345262333">このアカウントは Google に関連付けられていないため、Chrome 同期などの機能は使用できません</translation>

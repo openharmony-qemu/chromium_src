@@ -38,19 +38,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="1974060860693918893">詳細設定</translation>
  <translation id="1974159333077206889">すべてのスピーカーで同じ音声を再生</translation>
  <translation id="1975841812214822307">削除...</translation>
-@@ -1789,11 +1793,11 @@
- <translation id="2204020417499639567">メールを入力しました。</translation>
- <translation id="2204034823255629767">すべての入力内容の読み取りと変更</translation>
- <translation id="2204168219363024184">Google パスワード マネージャーでこのパスキーを作成するには、本人確認を行ってください</translation>
- <translation id="2204387456724731099">このテキストを翻訳できませんでした</translation>
- <translation id="2204613850236199029">情報を削除しました</translation>
--<translation id="2207116775853792104">この拡張機能を残す</translation>
-+<translation id="2207116775853792104">この拡張機能を維持</translation>
- <translation id="2209841631181508629">続行すると、<ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> からこのサイトに <ph name="FIELDS_STRING" /> が共有されます。このサイトの<ph name="BEGIN_LINK" />利用規約<ph name="END_LINK" />を確認してください。</translation>
- <translation id="2210462644007531147">インストールを完了できませんでした</translation>
- <translation id="2211043920024403606">プロファイル情報</translation>
- <translation id="221297410904507041">履歴、Cookie、キャッシュなどを削除します</translation>
- <translation id="2213410656650624348">適度</translation>
 @@ -1808,10 +1812,11 @@
  <translation id="2219081237089444028"><ph name="DEVICE_TYPE" /> のパスワードを設定して簡単にログイン</translation>
  <translation id="2220529011494928058">問題を報告</translation>
@@ -94,45 +81,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="2871813825302180988">このアカウントは既にこのデバイスで使用されています。</translation>
  <translation id="287205682142673348">ポート転送</translation>
  <translation id="287286579981869940"><ph name="PROVIDER_NAME" /> を追加...</translation>
-@@ -2840,11 +2845,11 @@
- <translation id="2912247081180973411">ウィンドウを閉じる</translation>
- <translation id="2915102088417824677">アクティビティ ログを表示</translation>
- <translation id="2915873080513663243">自動スキャン</translation>
- <translation id="2916067990491711240">管理対象ゲスト セッションを終了する</translation>
- <translation id="2916073183900451334">ウェブページで Tab キーを押すと、リンクやフォーム欄がハイライト表示されます</translation>
--<translation id="2916745397441987255">拡張機能を検索</translation>
-+<translation id="2916745397441987255">検索拡張機能</translation>
- <translation id="2918484639460781603">設定に移動</translation>
- <translation id="2918484644467055090">このデバイスは、別の組織の管理対象として指定されているため、現在のアカウントの所属先組織に登録することはできません。</translation>
- <translation id="2920346489891435227">右側のビューでリンクを開く</translation>
- <translation id="2920852127376356161">プロトコルの処理を許可しないサイト</translation>
- <translation id="2921081876747860777">ローカルデータを保護するパスワードを作成してください。</translation>
-@@ -3150,11 +3155,11 @@
- <translation id="3130863904455712965">履歴、その他</translation>
- <translation id="313205617302240621">パスワードを忘れた場合</translation>
- <translation id="3132277757485842847">スマートフォンとの接続を維持できませんでした。Bluetooth 搭載のスマートフォンが近くにあり、Wi-Fi がオンになっていて、ロックも解除されていることを確認してください。</translation>
- <translation id="3132896062549112541">ルール</translation>
- <translation id="3132996321662585180">毎日更新する</translation>
--<translation id="3134312457920437826">サポートされていないマニフェスト バージョンを使用しているため、拡張機能をインストールできません。</translation>
-+<translation id="3134312457920437826">拡張機能はサポートされていないマニフェストバージョンを使用しているため、インストールできません。</translation>
- <translation id="3134393957315651797"><ph name="EXPERIMENT_NAME" /> テストの試験運用機能の状態を選択します。テストの説明: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">デフォルトの黄のアバター</translation>
- <translation id="3141093262818886744">開く</translation>
- <translation id="3141318088920353606">お話しください...</translation>
- <translation id="3142562627629111859">新しいグループ</translation>
-@@ -3316,11 +3321,11 @@
- <translation id="3261832505033014216"><ph name="USER_EMAIL" /> のパスキー</translation>
- <translation id="3262261769033093854">サイトにマウス入力の取得と使用を許可しない</translation>
- <translation id="3262336253311870293">このアカウントは <ph name="DOMAIN" /> で管理されているため、Google アカウントからはログアウトされません。ブックマーク、履歴、パスワード、その他の設定は同期されなくなります。ただし、これまでに同期したデータは引き続き Google アカウントに保存され、<ph name="BEGIN_LINK" />Google ダッシュボード<ph name="END_LINK" />で管理できます。</translation>
- <translation id="3262986719682892278">ファイルが大きすぎます</translation>
- <translation id="3264544094376351444">Sans Serif フォント</translation>
--<translation id="3264582393905923483">コンテキスト</translation>
-+<translation id="3264582393905923483">背景</translation>
- <translation id="3265459715026181080">ウインドウを閉じる</translation>
- <translation id="3266022278425892773">Linux 開発環境</translation>
- <translation id="3266030505377585301">このデバイスからのみ閲覧履歴データを削除して Google アカウントにはデータを残しておく場合は、<ph name="BEGIN_LINK" />ログアウト<ph name="END_LINK" />してください。</translation>
- <translation id="3266688867683447361"><ph name="ITEM" /> を選択しました。全 <ph name="COUNT" /> 件のうち、<ph name="INDEX" /> 番目です。選択を解除するには検索+Space キーを押してください。</translation>
- <translation id="3267726687589094446">複数ファイルの自動ダウンロードを今後も許可する</translation>
 @@ -3739,10 +3746,11 @@
  <translation id="3557101512409028104">ファミリー リンクでウェブサイトの制限と利用時間の上限を設定します</translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS デバイスが自動レポートを送信することを許可して、Google が優先度の高い順に ChromeOS を修正および改善する取り組みにご協力ください。障害レポートでは、ChromeOS がクラッシュした時間や使用された機能、通常のメモリ使用量などが送信されます。<ph name="END_PARAGRAPH1" /><ph name="BEGIN_PARAGRAPH2" />これらのレポートの送信は、お子様の ChromeOS デバイスの設定でいつでも開始および停止できます。あなたがドメイン管理者である場合は、管理コンソールでこの設定を変更できます。<ph name="END_PARAGRAPH2" /></translation>
@@ -145,19 +93,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">この処理には数分かかることがあります。Linux コンテナを設定します。</translation>
  <translation id="3562655211539199254">スマートフォンで最近使った Chrome タブを表示します</translation>
  <translation id="356268274299520831">サイトで変更</translation>
-@@ -4196,11 +4204,11 @@
- <translation id="3834728400518755610">マイクの設定を変更するには、Linux をシャットダウンする必要があります。続行するには Linux をシャットダウンしてください。</translation>
- <translation id="3834775135533257713">「<ph name="INSTALLED_APP_NAME" />」と競合するため、アプリケーション「<ph name="TO_INSTALL_APP_NAME" />」を追加できませんでした。</translation>
- <translation id="3835904559946595746">Linux バックアップを復元できませんでした</translation>
- <translation id="383669374481694771">このデバイスと使用状況に関する一般的な情報（電池残量、システムやアプリのアクティビティ、エラーなど）です。このデータは、Android の機能向上に使用されます。また、統計情報の一部は、Google のアプリのほか、Android デベロッパーなどのパートナーが開発するアプリやサービスの品質改善にも役立てられます。</translation>
- <translation id="3837569373891539515">該当するものをすべて選択できます。これらのオプションは、<ph name="DEVICE_TYPE" /> の設定完了後に [設定] でも確認できます。</translation>
--<translation id="3838085852053358637">拡張機能を読み込めませんでした</translation>
-+<translation id="3838085852053358637">拡張機能の読み込みに失敗しました</translation>
- <translation id="3838486795898716504"><ph name="PAGE_TITLE" /> をもっと見る</translation>
- <translation id="383891835335927981">拡大縮小値を設定したサイトはありません</translation>
- <translation id="3839516600093027468"><ph name="HOST" /> によるクリップボードへのアクセスを常にブロックする</translation>
- <translation id="3840096463915153852">会話の履歴</translation>
- <translation id="3841282988425489367">Steam for Chromebook（ベータ版）を設定できません</translation>
 @@ -4407,10 +4415,11 @@
  <translation id="3974514184580396500">画面上のフォーカスを次に移動させるには [次へ] を使用します</translation>
  <translation id="3975017815357433345">高速道路</translation>
@@ -232,45 +167,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">分割表示を変更</translation>
  <translation id="6170470584681422115">サンドイッチ</translation>
  <translation id="6170498031581934115">ADB デバッグを有効にできませんでした。設定に移動して、もう一度お試しください。</translation>
-@@ -7807,11 +7823,11 @@
- <translation id="6367853307713830174">Gemini が行うタスクの手順を表示し、機密情報を含む手順の前にはユーザーに確認します。ユーザーはいつでもタスクを停止したり、手動に切り替えたりできます。</translation>
- <translation id="6367985768157257101">ニアバイシェアで受信しますか？</translation>
- <translation id="6368157733310917710">住所など(&amp;A)</translation>
- <translation id="6368276408895187373">有効 – <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">企業の登録</translation>
--<translation id="6370021412472292592">マニフェストを読み込めませんでした。</translation>
-+<translation id="6370021412472292592">マニフェストを読み込むことができませんでした。</translation>
- <translation id="6370551072524410110">検索+Shift+Backspace</translation>
- <translation id="637135143619858508">広くする</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">再試行</translation>
- <translation id="637642201764944055">古いバージョンの Chrome アプリを Linux デバイスで使用できるのは、2022 年 12 月までです。管理者にお問い合わせのうえ、新しいバージョンに更新するか、アプリを削除してください。</translation>
-@@ -8201,11 +8217,11 @@
- <translation id="665061930738760572">新しいウィンドウで開く(&amp;N)</translation>
- <translation id="6651366126843599466">は次のサイトの閲覧時にあなたの情報を使用できます</translation>
- <translation id="6651495917527016072">Wi-Fi ネットワークをスマートフォンと同期します。<ph name="LINK_BEGIN" />詳細<ph name="LINK_END" /></translation>
- <translation id="6651762277693024112">このサイトにアクセスするたび自動的に実行します</translation>
- <translation id="6654509035557065241">優先するネットワーク</translation>
--<translation id="6655190889273724601">デベロッパー モード</translation>
-+<translation id="6655190889273724601">開発者モード</translation>
- <translation id="6655458902729017087">アカウントを非表示にする</translation>
- <translation id="6657180931610302174">ユーザー名を追加しますか？</translation>
- <translation id="6657240842932274095">システム サービスによる位置情報の使用を許可しますか？</translation>
- <translation id="6657585470893396449">パスワード</translation>
- <translation id="6659213950629089752">このページには「<ph name="NAME" />」拡張機能によるズームが適用されています</translation>
-@@ -8692,11 +8708,11 @@
- <translation id="6983507711977005608">インスタント テザリング ネットワークとの接続を切断する</translation>
- <translation id="6983783921975806247">登録されている OID</translation>
- <translation id="6983890893900549383">Esc</translation>
- <translation id="698428203349952091">サイトをブロックリストに追加します</translation>
- <translation id="6985235333261347343">Microsoft キー回復エージェント</translation>
--<translation id="698524779381350301">以下のサイトで自動的にアクセスを許可する</translation>
-+<translation id="698524779381350301">以下のサイトへのアクセスを自動的に許可する</translation>
- <translation id="6985607387932385770">プリンタ</translation>
- <translation id="6988094684494323731">Linux コンテナを起動しています</translation>
- <translation id="6988403677482707277">タブをタブバーの左端に移動しました</translation>
- <translation id="6988572888918530647">Google アカウントを管理する</translation>
- <translation id="6989274756151920076">このまま続行</translation>
 @@ -8914,11 +8930,11 @@
  <translation id="714301620504747562">ブラウジングと検索が標準のプリロードよりも高速になります</translation>
  <translation id="7143207342074048698">接続中</translation>
@@ -296,19 +192,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">仮想マシンをインストールできませんでした。もう一度お試しいただくか、管理者にお問い合わせください。エラーコード: <ph name="ERROR_CODE" />。</translation>
  <translation id="7267875682732693301">指を何度か離して、あらゆる角度から指紋を登録します</translation>
  <translation id="7267898843336437186">このサイトに表示を許可するフォルダを選択してください</translation>
-@@ -9373,11 +9391,11 @@
- <translation id="7465635034594602553">エラーが発生しました。数分後にもう一度 <ph name="APP_NAME" /> を実行してください。</translation>
- <translation id="7465777686629334728">管理対象の開発環境（<ph name="SPECIFIC_NAME" />）を削除</translation>
- <translation id="7465778193084373987">Netscape 証明書取り消し URL</translation>
- <translation id="7466431077154602932">コンパクト表示</translation>
- <translation id="7466861475611330213">句読点のスタイル</translation>
--<translation id="746861123368584540">拡張機能を読み込みました</translation>
-+<translation id="746861123368584540">拡張機能が読み込まれました</translation>
- <translation id="7470131554696493512">Thunderbolt または USB4 アクセサリーによるメモリ（RAM）へのアクセスとメモリの共有をブロックする</translation>
- <translation id="7470274830728993952">タブグループに参加</translation>
- <translation id="7470284766345262333">このアカウントは Google に関連付けられていないため、Chrome 同期などの機能は使用できません</translation>
- <translation id="7470424110735398630">クリップボードの読み取りを許可するサイト</translation>
- <translation id="747114903913869239">エラー: 拡張機能をデコードできません</translation>
 @@ -10181,10 +10199,11 @@
  <translation id="8004507136466386272">1 つの数値として</translation>
  <translation id="8004582292198964060">ブラウザ</translation>

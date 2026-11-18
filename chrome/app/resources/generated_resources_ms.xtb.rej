@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/generated_resources_ms.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Semak kata laluan anda pada bila-bila masa dalam <ph name="GOOGLE_PASSWORD_MANAG
- <translation id="1168704243733734901">Tema AI <ph name="INDEX" /> terbaharu daripada <ph name="SUBJECT" />, dalam gaya <ph name="STYLE" /> dengan perasaan <ph name="MOOD" />.</translation>
- <translation id="1168799042879144934">Tanya Google tentang halaman sebelumnya</translation>
- <translation id="116896278675803795">Tukar bahasa secara automatik untuk memadankan kandungan yang dipilih</translation>
- <translation id="1169266963600477608">Kawalan permainan</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> mengandungi data sensitif atau berbahaya. Pentadbir anda berkata: "<ph name="CUSTOM_MESSAGE" />"</translation>
-+<translation id="1171126916421636890">Tiada penerangan tersedia</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> mahu menyambung ke peranti HID</translation>
- <translation id="1172750555846831341">Terbalikkan pada tepi pendek</translation>
- <translation id="1173036203040243666">Tab ini disambungkan kepada peranti Bluetooth</translation>
- <translation id="1173332155861271669">Butiran penyedia Passpoint</translation>
- <translation id="1173894706177603556">Namakan semula</translation>
 @@ -287,11 +289,11 @@ Semak kata laluan anda pada bila-bila masa dalam <ph name="GOOGLE_PASSWORD_MANAG
  <translation id="117916940443676133">Kunci keselamatan anda tidak dilindungi dengan PIN. Untuk mengurus data log masuk, buat PIN terlebih dahulu.</translation>
  <translation id="1179400851034021914">IBAN tidak sah</translation>
@@ -75,18 +63,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Buka juga</translation>
  <translation id="3141318088920353606">Mendengar...</translation>
  <translation id="3142562627629111859">Kumpulan Baharu</translation>
-@@ -3358,10 +3363,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="3277214528693754078">Navigasi dengan kursor teks (penyemakan imbas karet)</translation>
- <translation id="3277594800340743211">Bebayang besar</translation>
- <translation id="3278001907972365362">Google Account anda memerlukan perhatian</translation>
- <translation id="3279092821516760512">Kenalan yang dipilih boleh berkongsi dengan anda apabila mereka berada berdekatan. Pemindahan tidak akan bermula sehinggalah anda menerima perkongsian.</translation>
- <translation id="3279230909244266691">Proses ini mungkin mengambil masa beberapa minit. Memulakan mesin maya.</translation>
-+<translation id="3280172912113104877">Sambungan ini tidak boleh mengakses tapak lain.</translation>
- <translation id="3280237271814976245">Simpan &amp;sebagai...</translation>
- <translation id="3280243678470289153">Kekal dalam Chrome</translation>
- <translation id="3282210178675490297">Berkongsi tab kepada <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">Tidak dapat menyambung semula sesi</translation>
- <translation id="3283148363895519428">Ikut arahan pada telefon anda untuk meneruskan persediaan. Pastikan telefon anda berada berdekatan dan Bluetooth dihidupkan.</translation>
 @@ -3753,17 +3760,18 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -170,18 +146,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">Enjin carian lalai</translation>
  <translation id="4044964245574571633">Penggunaan storan Microsoft OneDrive</translation>
  <translation id="4045196801416070837">Bunyi peranti</translation>
-@@ -4722,10 +4732,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Eksklusif untuk <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />AI generatif ialah percubaan, dalam pembangunan awal dengan ketersediaan terhad pada masa ini.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">CA yang Dipercayai</translation>
- <translation id="4193575319002689239">Tunjukkan kad</translation>
- <translation id="419427585139779713">Masukkan satu suku kata pada satu-satu masa</translation>
-+<translation id="4194329256130969655">Benarkan dalam Mod peribadi</translation>
- <translation id="4195001808989442226">Tidak boleh membuka Steam untuk Chromebook (Beta)</translation>
- <translation id="4195378859392041564">Klik pada mana-mana kekunci dengan tetikus anda, kemudian tekan kekunci papan kekunci untuk menyesuaikan</translation>
- <translation id="4195643157523330669">Buka dalam tab baharu</translation>
- <translation id="4195814663415092787">Sambung semula dari tempat anda berhenti</translation>
- <translation id="4198268995694216131">Laman tambahan</translation>
 @@ -4764,11 +4775,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="4220157655212610908">Gunakan kunci keselamatan luaran</translation>
  <translation id="4220648711404560261">Ralat berlaku semasa pengaktifan.</translation>
@@ -258,18 +222,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Susun paparan terpisah</translation>
  <translation id="6170470584681422115">Sandwic</translation>
  <translation id="6170498031581934115">Tidak dapat mendayakan penyahpepijatan ADB. Buka Tetapan dan cuba lagi.</translation>
-@@ -7641,10 +7656,11 @@ Anda boleh menetapkan berbilang suis kepada tindakan ini.</translation>
- <translation id="6234108445915742946">Syarat Perkhidmatan Chrome akan berubah pada 31 Mac</translation>
- <translation id="6234474535228214774">Pemasangan belum selesai</translation>
- <translation id="6235208551686043831">Kamera peranti telah dihidupkan. Sila letakkan Kod QR eSIM anda di hadapan kamera.</translation>
- <translation id="6237256594069101884">Semak kemaskinian URL</translation>
- <translation id="6237342324375264347">Kumpulan <ph name="GROUP_NAME" /> <ph name="SHARE_STATE" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Sambungan ini tidak memerlukan kebenaran khas.</translation>
- <translation id="6237474966939441970">Apl pengambilan nota stilus</translation>
- <translation id="6237481151388361546">Ubah sambungan Internet anda dan pilih "Cuba lagi" atau pilih "Buka dalam editor asas" untuk menggunakan pilihan paparan dan pengeditan terhad.</translation>
- <translation id="623755660902014047">Mod membaca</translation>
- <translation id="6238767809035845642">Teks yang dikongsi daripada Peranti Lain</translation>
- <translation id="6238923052227198598">Simpan nota terkini pada skrin kunci</translation>
 @@ -7946,11 +7962,11 @@ Anda boleh menetapkan berbilang suis kepada tindakan ini.</translation>
  <translation id="6452251728599530347"><ph name="PERCENT" /> selesai</translation>
  <translation id="6452961788130242735">Masalah rangkaian atau realma teruk</translation>
@@ -347,18 +299,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Tidak dapat memasang mesin maya. Sila cuba lagi atau hubungi pentadbir anda. Kod ralat: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Angkat jari berulang kali untuk menambahkan beberapa bahagian cap jari anda</translation>
  <translation id="7267898843336437186">Pilih folder yang boleh dilihat oleh laman ini</translation>
-@@ -9225,10 +9242,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
- <translation id="7348093485538360975">Papan kekunci pada skrin</translation>
- <translation id="734813941605705678">Penyegerakan Diperlukan</translation>
- <translation id="7348920948593871738">Kamera dimatikan dalam Tetapan Sistem Mac</translation>
- <translation id="7349010927677336670">Kelancaran Video</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} kata laluan disimpan pada peranti ini sahaja}other{{COUNT} kata laluan disimpan pada peranti ini sahaja}}</translation>
-+<translation id="7351036311845404642">Jejak longgokan</translation>
- <translation id="7352651011704765696">Kesilapan telah berlaku</translation>
- <translation id="7353261921908507769">Kenalan anda boleh berkongsi dengan anda apabila mereka berada berdekatan. Pemindahan tidak akan bermula sehinggalah anda menerima perkongsian.</translation>
- <translation id="7353432112255316844">Sahkan Orang Itu Ialah Anda</translation>
- <translation id="735361434055555355">Memasang Linux...</translation>
- <translation id="7356506068433555887">Pokok palma</translation>
 @@ -9582,10 +9600,11 @@ Anda mempunyai # lagi kata laluan yang terjejas. Google Password Manager mengesy
  <translation id="7592060599656252486">Sedikit</translation>
  <translation id="7593653750169415785">Disekat secara automatik kerana anda telah menolak pemberitahuan beberapa kali</translation>

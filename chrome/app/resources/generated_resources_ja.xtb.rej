@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/generated_resources_ja.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@
- <translation id="1168704243733734901">最近の AI テーマ <ph name="INDEX" />/<ph name="SUBJECT" />、スタイル: <ph name="STYLE" />、ムード: <ph name="MOOD" />。</translation>
- <translation id="1168799042879144934">前のページについて Google に質問する</translation>
- <translation id="116896278675803795">選択したコンテンツに合わせて言語を自動的に変更する</translation>
- <translation id="1169266963600477608">ゲーム操作キー</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> には機密データまたは危険なデータが含まれています。管理者からのメッセージ:「<ph name="CUSTOM_MESSAGE" />」</translation>
-+<translation id="1171126916421636890">説明はありません</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> が HID デバイスへの接続を要求しています</translation>
- <translation id="1172750555846831341">短辺とじ</translation>
- <translation id="1173036203040243666">このタブは Bluetooth デバイスに接続されています</translation>
- <translation id="1173332155861271669">Passpoint プロバイダの詳細</translation>
- <translation id="1173894706177603556">名前を変更</translation>
 @@ -312,11 +314,11 @@
  <translation id="1195447618553298278">不明なエラーです。</translation>
  <translation id="1195558154361252544">許可したサイトを除くすべてのサイトで通知を自動的にブロックします</translation>
@@ -145,18 +133,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="3266030505377585301">このデバイスからのみ閲覧履歴データを削除して Google アカウントにはデータを残しておく場合は、<ph name="BEGIN_LINK" />ログアウト<ph name="END_LINK" />してください。</translation>
  <translation id="3266688867683447361"><ph name="ITEM" /> を選択しました。全 <ph name="COUNT" /> 件のうち、<ph name="INDEX" /> 番目です。選択を解除するには検索+Space キーを押してください。</translation>
  <translation id="3267726687589094446">複数ファイルの自動ダウンロードを今後も許可する</translation>
-@@ -3338,10 +3343,11 @@
- <translation id="3277214528693754078">テキスト カーソルを使って移動する（カーソル ブラウジング）</translation>
- <translation id="3277594800340743211">大きいシャドウ</translation>
- <translation id="3278001907972365362">お使いの Google アカウントは対応が必要です</translation>
- <translation id="3279092821516760512">近くにいる連絡先のうち、選択した人があなたと共有できます。許可するまで転送は行われません。</translation>
- <translation id="3279230909244266691">この処理には数分かかることがあります。仮想マシンを起動します。</translation>
-+<translation id="3280172912113104877">この拡張機能は他のサイトにアクセスできません。</translation>
- <translation id="3280237271814976245">名前を付けて保存(&amp;A)...</translation>
- <translation id="3280243678470289153">Chrome に留まる</translation>
- <translation id="3282210178675490297">タブを <ph name="APP_NAME" /> と共有します</translation>
- <translation id="328265255303378234">セッションを再開できません</translation>
- <translation id="3283148363895519428">スマートフォンの指示に沿って設定を続けます。スマートフォンが近くにあり、Bluetooth がオンになっていることをご確認ください。</translation>
 @@ -3739,10 +3746,11 @@
  <translation id="3557101512409028104">ファミリー リンクでウェブサイトの制限と利用時間の上限を設定します</translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS デバイスが自動レポートを送信することを許可して、Google が優先度の高い順に ChromeOS を修正および改善する取り組みにご協力ください。障害レポートでは、ChromeOS がクラッシュした時間や使用された機能、通常のメモリ使用量などが送信されます。<ph name="END_PARAGRAPH1" /><ph name="BEGIN_PARAGRAPH2" />これらのレポートの送信は、お子様の ChromeOS デバイスの設定でいつでも開始および停止できます。あなたがドメイン管理者である場合は、管理コンソールでこの設定を変更できます。<ph name="END_PARAGRAPH2" /></translation>
@@ -219,18 +195,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">デフォルトの検索エンジン</translation>
  <translation id="4044964245574571633">Microsoft OneDrive のストレージを使用</translation>
  <translation id="4045196801416070837">デバイスのサウンド</translation>
-@@ -4700,10 +4710,11 @@
- <translation id="4191892134568599822"><ph name="FEATURE_NAME" /> で受信しますか？</translation>
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" /><ph name="DEVICE_TYPE" /> 限定です。<ph name="END_PARAGRAPH1" /><ph name="BEGIN_PARAGRAPH2" />生成 AI は試験運用版で開発の初期段階のため、現時点では利用が制限されています。<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">信頼できる CA</translation>
- <translation id="4193575319002689239">カードを表示</translation>
- <translation id="419427585139779713">音節単位で入力</translation>
-+<translation id="4194329256130969655">プライベートモードで許可</translation>
- <translation id="4195001808989442226">Steam for Chromebook（ベータ版）を開けません</translation>
- <translation id="4195378859392041564">カスタマイズするには、マウスで任意のキーをクリックしてから、キーボードのキーを押してください</translation>
- <translation id="4195643157523330669">新しいタブで開く</translation>
- <translation id="4195814663415092787">前回開いていたページを開く</translation>
- <translation id="4198268995694216131">追加のサイト</translation>
 @@ -5231,10 +5242,11 @@
  <translation id="4562155266774382038">候補を却下</translation>
  <translation id="4562364000855074606">この <ph name="DEVICE_TYPE" /> でアプリのインストールをブロックします。アプリやコンテンツのダウンロードを制限するには、Google Play の設定にアクセスしてください。<ph name="BEGIN_LINK_LEARN_MORE" />詳細<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -268,18 +232,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">分割表示を変更</translation>
  <translation id="6170470584681422115">サンドイッチ</translation>
  <translation id="6170498031581934115">ADB デバッグを有効にできませんでした。設定に移動して、もう一度お試しください。</translation>
-@@ -7613,10 +7628,11 @@
- <translation id="6234108445915742946">Chrome の利用規約が 3 月 31 日に更新されます</translation>
- <translation id="6234474535228214774">インストールを準備しています</translation>
- <translation id="6235208551686043831">デバイスのカメラはオンです。eSIM の QR コードをカメラの前にかざしてください。</translation>
- <translation id="6237256594069101884">URL の更新内容を確認</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> グループ「<ph name="GROUP_NAME" />」 - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">この拡張機能は特別な権限を必要としません。</translation>
- <translation id="6237474966939441970">タッチペンのメモアプリ</translation>
- <translation id="6237481151388361546">インターネット接続を変更して、[再試行] または [基本エディタで開く] を選択すると、制限付きで表示、編集できます。</translation>
- <translation id="623755660902014047">リーディング モード</translation>
- <translation id="6238767809035845642">他のデバイスから共有されたテキスト</translation>
- <translation id="6238923052227198598">ロック画面に最新のメモを表示する</translation>
 @@ -7807,11 +7823,11 @@
  <translation id="6367853307713830174">Gemini が行うタスクの手順を表示し、機密情報を含む手順の前にはユーザーに確認します。ユーザーはいつでもタスクを停止したり、手動に切り替えたりできます。</translation>
  <translation id="6367985768157257101">ニアバイシェアで受信しますか？</translation>
@@ -344,18 +296,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">仮想マシンをインストールできませんでした。もう一度お試しいただくか、管理者にお問い合わせください。エラーコード: <ph name="ERROR_CODE" />。</translation>
  <translation id="7267875682732693301">指を何度か離して、あらゆる角度から指紋を登録します</translation>
  <translation id="7267898843336437186">このサイトに表示を許可するフォルダを選択してください</translation>
-@@ -9195,10 +9212,11 @@
- <translation id="7348093485538360975">画面キーボード</translation>
- <translation id="734813941605705678">同期が必要です</translation>
- <translation id="7348920948593871738">Mac のシステム設定でカメラがオフになっています</translation>
- <translation id="7349010927677336670">動画の滑らかさ</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} 件のパスワードがこのデバイスのみに保存されています}other{{COUNT} 件のパスワードがこのデバイスのみに保存されています}}</translation>
-+<translation id="7351036311845404642">スタックトレース</translation>
- <translation id="7352651011704765696">問題が発生しました</translation>
- <translation id="7353261921908507769">近くにいる連絡先から共有を受けられます。許可するまで転送は行われません。</translation>
- <translation id="7353432112255316844">本人確認</translation>
- <translation id="735361434055555355">Linux をインストールしています...</translation>
- <translation id="7356506068433555887">ヤシの木</translation>
 @@ -9373,11 +9391,11 @@
  <translation id="7465635034594602553">エラーが発生しました。数分後にもう一度 <ph name="APP_NAME" /> を実行してください。</translation>
  <translation id="7465777686629334728">管理対象の開発環境（<ph name="SPECIFIC_NAME" />）を削除</translation>

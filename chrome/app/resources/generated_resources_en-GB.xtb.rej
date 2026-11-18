@@ -11,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="1102759278139578486">Can't download main node annotation files. Please try again later.</translation>
  <translation id="1103523840287552314">Always translate <ph name="LANGUAGE" /></translation>
  <translation id="1104098698795583187">You'll immediately lose access to this tab group, and it will be deleted from all your devices</translation>
-@@ -261,10 +263,11 @@ Check your passwords at any time in <ph name="GOOGLE_PASSWORD_MANAGER" />.</tran
- <translation id="1168704243733734901">Recent AI theme <ph name="INDEX" /> of <ph name="SUBJECT" />, in <ph name="STYLE" /> style, with <ph name="MOOD" /> mood.</translation>
- <translation id="1168799042879144934">Ask Google about previous page</translation>
- <translation id="116896278675803795">Automatically change language to match selected content</translation>
- <translation id="1169266963600477608">Game controls</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> has sensitive or dangerous data. Your administrator says: '<ph name="CUSTOM_MESSAGE" />'</translation>
-+<translation id="1171126916421636890">No description available</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> wants to connect to a HID device</translation>
- <translation id="1172750555846831341">Flip on short edge</translation>
- <translation id="1173036203040243666">This tab is connected to a Bluetooth device</translation>
- <translation id="1173332155861271669">Passpoint provider details</translation>
- <translation id="1173894706177603556">Rename</translation>
 @@ -603,10 +607,11 @@ Check your passwords at any time in <ph name="GOOGLE_PASSWORD_MANAGER" />.</tran
  <translation id="1405779994569073824">Crashed.</translation>
  <translation id="1406500794671479665">Verifying...</translation>
@@ -108,18 +96,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="3101126716313987672">Dim light</translation>
  <translation id="3101709781009526431">Date and time</translation>
  <translation id="3102309003841389927">Review logo update</translation>
-@@ -3358,10 +3370,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="3277214528693754078">Navigate with text cursor (Caret Browsing)</translation>
- <translation id="3277594800340743211">Large shadow</translation>
- <translation id="3278001907972365362">Your Google Account(s) need attention</translation>
- <translation id="3279092821516760512">Selected contacts can share with you when nearby. Transfers won't start until you accept.</translation>
- <translation id="3279230909244266691">This process may take a few minutes. Starting the virtual machine.</translation>
-+<translation id="3280172912113104877">This extension cannot access other sites.</translation>
- <translation id="3280237271814976245">Save &amp;as...</translation>
- <translation id="3280243678470289153">Stay in Chrome</translation>
- <translation id="3282210178675490297">Sharing a tab to <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">Can't resume session</translation>
- <translation id="3283148363895519428">Follow the instructions on your phone to continue setup. Make sure your phone is nearby and Bluetooth is turned on</translation>
 @@ -3760,10 +3775,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Allowing ChromeOS devices to send automatic reports helps us prioritise what to fix and improve in ChromeOS. These reports can include things like when ChromeOS crashes, which features were enabled and how much memory was typically used.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />You can start or stop allowing these reports at any time in your child's ChromeOS device settings. If you're a domain administrator, you can change this setting in the Admin console.<ph name="END_PARAGRAPH2" /></translation>
@@ -181,18 +157,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="4190446002599583608">History search, powered by AI</translation>
  <translation id="4190492351494485814">For initial setup, you need to connect to the Internet so that files can sync to your Chromebook</translation>
  <translation id="4190828427319282529">Highlight keyboard focus</translation>
-@@ -4722,10 +4743,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Exclusive for <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Generative AI is experimental, in early development and currently has limited availability.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Trusted CA</translation>
- <translation id="4193575319002689239">Show cards</translation>
- <translation id="419427585139779713">Input a syllable at a time</translation>
-+<translation id="4194329256130969655">Allow in Private mode</translation>
- <translation id="4195001808989442226">Can’t open Steam for Chromebook (Beta)</translation>
- <translation id="4195378859392041564">Click on any key with your mouse, then press a keyboard key to customise</translation>
- <translation id="4195643157523330669">Open in new tab</translation>
- <translation id="4195814663415092787">Continue where you left off</translation>
- <translation id="4198268995694216131">Additional sites</translation>
 @@ -4866,10 +4888,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="4286409554022318832"><ph name="NUM_OF_APPS" /> installed apps will be removed</translation>
  <translation id="4287099557599763816">Screen reader</translation>
@@ -267,18 +231,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="6170313103929479668">Arrange split view</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Couldn't enable ADB debugging. Go to Settings and try again.</translation>
-@@ -7641,10 +7670,11 @@ You can assign multiple switches to this action.</translation>
- <translation id="6234108445915742946">Chrome's Terms of Service are changing on 31 March</translation>
- <translation id="6234474535228214774">Install pending</translation>
- <translation id="6235208551686043831">Device camera has turned on. Please place your eSIM QR code in front of the camera.</translation>
- <translation id="6237256594069101884">Review URL update</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> group <ph name="GROUP_NAME" /> – <ph name="GROUP_CONTENTS" /> – <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">This extension requires no special permissions.</translation>
- <translation id="6237474966939441970">Stylus note-taking app</translation>
- <translation id="6237481151388361546">Change your Internet connection and choose 'Try again', or choose 'Open in basic editor' to use limited view and editing options.</translation>
- <translation id="623755660902014047">Reading mode</translation>
- <translation id="6238767809035845642">Text shared from other device</translation>
- <translation id="6238923052227198598">Keep latest note on lock screen</translation>
 @@ -9095,19 +9125,20 @@ You have # more compromised passwords. Google Password Manager recommends checki
  <translation id="7256069762010468647">Site is using your camera</translation>
  <translation id="7256634071279256947">Rear microphone</translation>
@@ -301,18 +253,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="7267044199012331848">Couldn't install the virtual machine. Please try again, or contact your administrator. Error code: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Keep lifting your finger to add the different parts of your fingerprint</translation>
  <translation id="7267898843336437186">Select a folder that this site can view</translation>
-@@ -9225,10 +9257,11 @@ You have # more compromised passwords. Google Password Manager recommends checki
- <translation id="7348093485538360975">On-Screen Keyboard</translation>
- <translation id="734813941605705678">Sync is needed</translation>
- <translation id="7348920948593871738">Camera is turned off in Mac system settings</translation>
- <translation id="7349010927677336670">Video smoothness</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} password is saved only to this device}other{{COUNT} passwords are saved only to this device}}</translation>
-+<translation id="7351036311845404642">Stack trace</translation>
- <translation id="7352651011704765696">Something went wrong</translation>
- <translation id="7353261921908507769">Your contacts can share with you when they are nearby. Transfers won't start until you accept.</translation>
- <translation id="7353432112255316844">Verify that it's you</translation>
- <translation id="735361434055555355">Installing Linux...</translation>
- <translation id="7356506068433555887">Palm tree</translation>
 @@ -9287,10 +9320,11 @@ You have # more compromised passwords. Google Password Manager recommends checki
  <translation id="7388615499319468910">Sites and advertisers can understand how ads perform. This setting is off.</translation>
  <translation id="738903649531469042">Add tab to reading list</translation>

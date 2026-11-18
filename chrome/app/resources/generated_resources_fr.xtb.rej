@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/generated_resources_fr.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
- <translation id="1168704243733734901">Thème IA récent <ph name="INDEX" /> sur <ph name="SUBJECT" />, style <ph name="STYLE" /> et humeur <ph name="MOOD" />.</translation>
- <translation id="1168799042879144934">Poser une question à Google concernant la page précédente</translation>
- <translation id="116896278675803795">Passer automatiquement à la langue du contenu sélectionné</translation>
- <translation id="1169266963600477608">Commandes de jeu</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> contient des données sensibles ou dangereuses. Message de votre administrateur : "<ph name="CUSTOM_MESSAGE" />"</translation>
-+<translation id="1171126916421636890">Aucune description n'est disponible</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> tente de se connecter à un appareil HID</translation>
- <translation id="1172750555846831341">Retourner sur les bords courts</translation>
- <translation id="1173036203040243666">Cet onglet est associé à un appareil Bluetooth</translation>
- <translation id="1173332155861271669">Détails du fournisseur Passpoint</translation>
- <translation id="1173894706177603556">Renommer</translation>
 @@ -287,11 +289,11 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
  <translation id="117916940443676133">Votre clé de sécurité n'est pas protégée par un code. Pour gérer vos données de connexion, commencez par créer un code.</translation>
  <translation id="1179400851034021914">L'IBAN n'est pas valide</translation>
@@ -114,18 +102,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Ouvrir quand même</translation>
  <translation id="3141318088920353606">Écoute…</translation>
  <translation id="3142562627629111859">Nouveau groupe</translation>
-@@ -3344,10 +3349,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="3277214528693754078">Parcourir avec le curseur de texte (navigation au clavier)</translation>
- <translation id="3277594800340743211">Ombre large</translation>
- <translation id="3278001907972365362">Vos comptes Google nécessitent votre attention</translation>
- <translation id="3279092821516760512">Certains contacts peuvent partager du contenu avec vous lorsqu'ils sont à proximité. Les transferts ne démarreront pas tant que vous ne les aurez pas acceptés.</translation>
- <translation id="3279230909244266691">Cette opération peut prendre quelques minutes. Démarrage de la machine virtuelle…</translation>
-+<translation id="3280172912113104877">Cette extension ne peut pas accéder à d'autres sites.</translation>
- <translation id="3280237271814976245">Enregistrer &amp;sous...</translation>
- <translation id="3280243678470289153">Rester dans Chrome</translation>
- <translation id="3282210178675490297">Partage d'un onglet avec <ph name="APP_NAME" />…</translation>
- <translation id="328265255303378234">Impossible de reprendre la session</translation>
- <translation id="3283148363895519428">Suivez les instructions affichées sur le téléphone pour poursuivre la configuration. Vérifiez que votre téléphone est à proximité et que le Bluetooth est activé.</translation>
 @@ -3739,17 +3746,18 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="3551320343578183772">Fermer l'onglet</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -221,18 +197,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">Plus d'actions pour le raccourci <ph name="SHORTCUT_TITLE" /></translation>
  <translation id="4168015872538332605">Certains paramètres appartenant à <ph name="PRIMARY_EMAIL" /> sont partagés avec vous. Ces paramètres n'ont une influence sur votre compte que lorsque vous utilisez une connexion multicompte.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> se terminant par <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -4708,10 +4718,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Exclusivement sur <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />L'IA générative est expérimentale, en cours de développement, et sa disponibilité est actuellement limitée.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Certificat d'autorité fiable</translation>
- <translation id="4193575319002689239">Afficher les cartes</translation>
- <translation id="419427585139779713">Saisir une syllabe à la fois</translation>
-+<translation id="4194329256130969655">Autorisation en Mode privé</translation>
- <translation id="4195001808989442226">Impossible d'ouvrir Steam pour Chromebook (bêta)</translation>
- <translation id="4195378859392041564">Cliquez sur une touche avec la souris, puis appuyez sur une touche du clavier pour la personnaliser</translation>
- <translation id="4195643157523330669">Ouvrir dans un nouvel onglet</translation>
- <translation id="4195814663415092787">Reprendre où vous avez arrêté</translation>
- <translation id="4198268995694216131">Autres sites</translation>
 @@ -4750,11 +4761,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
  <translation id="4220157655212610908">Utiliser une clé de sécurité externe</translation>
  <translation id="4220648711404560261">Une erreur s'est produite lors de l'activation.</translation>
@@ -309,18 +273,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organiser la vue fractionnée</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossible d'activer le débogage ADB. Accédez aux paramètres et réessayez.</translation>
-@@ -7626,10 +7641,11 @@ Assurez-vous de ne pas dévoiler d'informations sensibles.</translation>
- <translation id="6234108445915742946">Les conditions d'utilisation de Chrome vont changer le 31 mars</translation>
- <translation id="6234474535228214774">Installation en attente</translation>
- <translation id="6235208551686043831">La caméra de l'appareil est activée. Veuillez placer le QR code de votre eSIM face à la caméra.</translation>
- <translation id="6237256594069101884">Examiner les modifications apportées à l'URL</translation>
- <translation id="6237342324375264347">Groupe <ph name="SHARE_STATE" /> <ph name="GROUP_NAME" /> – <ph name="GROUP_CONTENTS" /> – <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Cette extension ne nécessite aucune autorisation spéciale.</translation>
- <translation id="6237474966939441970">Application de prise de notes avec le stylet</translation>
- <translation id="6237481151388361546">Modifiez votre connexion Internet et sélectionnez "Réessayer", ou choisissez "Ouvrir dans l'éditeur de base" pour utiliser des options d'affichage et de modification limitées.</translation>
- <translation id="623755660902014047">Mode Lecture</translation>
- <translation id="6238767809035845642">Texte partagé depuis un autre appareil</translation>
- <translation id="6238923052227198598">Conserver la dernière note sur l'écran de verrouillage</translation>
 @@ -7820,11 +7836,11 @@ Assurez-vous de ne pas dévoiler d'informations sensibles.</translation>
  <translation id="6367853307713830174">Gemini affiche ses étapes et tente d'obtenir une confirmation avant d'effectuer des actions sensibles. Vous pouvez l'arrêter ou reprendre le contrôle à tout moment.</translation>
  <translation id="6367985768157257101">Recevoir via le Partage à proximité ?</translation>
@@ -372,18 +324,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Impossible d'installer la machine virtuelle. Veuillez réessayer ou contacter votre administrateur. Code d'erreur : <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Répétez cette opération pour ajouter les différentes parties de votre empreinte</translation>
  <translation id="7267898843336437186">Sélectionnez un dossier visible par ce site</translation>
-@@ -9212,10 +9229,11 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
- <translation id="7348093485538360975">Clavier à l'écran</translation>
- <translation id="734813941605705678">Synchronisation requise</translation>
- <translation id="7348920948593871738">L'appareil photo est désactivé dans les préférences système Mac</translation>
- <translation id="7349010927677336670">Fluidité de la vidéo</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} mot de passe n'est enregistré que sur cet appareil}one{{COUNT} mot de passe n'est enregistré que sur cet appareil}other{{COUNT} mots de passe ne sont enregistrés que sur cet appareil}}</translation>
-+<translation id="7351036311845404642">Trace de pile</translation>
- <translation id="7352651011704765696">Un problème est survenu</translation>
- <translation id="7353261921908507769">Vos contacts peuvent partager du contenu avec vous lorsqu'ils sont à proximité. Les transferts ne démarreront pas tant que vous ne les aurez pas acceptés.</translation>
- <translation id="7353432112255316844">Confirmer votre identité</translation>
- <translation id="735361434055555355">Installation de Linux…</translation>
- <translation id="7356506068433555887">Palmier</translation>
 @@ -9993,11 +10011,11 @@ Appuyez sur un contacteur ou une touche associé(e) pour supprimer l'association
  <translation id="787268756490971083">Désactivé</translation>
  <translation id="7872758299142009420">Trop de groupes imbriqués : <ph name="ERROR_LINE" /></translation>

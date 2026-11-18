@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/generated_resources_th.xtb	(rejected hunks)
-@@ -287,11 +289,11 @@
- <translation id="117916940443676133">คีย์ความปลอดภัยไม่มีการป้องกันด้วย PIN หากต้องการจัดการข้อมูลการลงชื่อเข้าใช้ ให้สร้าง PIN ขึ้นมาก่อน</translation>
- <translation id="1179400851034021914">IBAN ไม่ถูกต้อง</translation>
- <translation id="1179902906564467236">ทำตามวิธีการในโทรศัพท์หรือใช้แอปกล้อง</translation>
- <translation id="1180117276105724040">กำลังคืนค่าหน้าต่างจากเซสชันก่อนหน้า...</translation>
- <translation id="118057123461613219">ประหยัดหน่วยความจำได้มากเป็นอย่างยิ่ง</translation>
--<translation id="1181037720776840403">นำออก</translation>
-+<translation id="1181037720776840403">ลบออก</translation>
- <translation id="1182876754474670069">Home</translation>
- <translation id="1183237619868651138">ไม่สามารถติดตั้ง <ph name="EXTERNAL_CRX_FILE" /> ในแคชในเครื่อง</translation>
- <translation id="1184037892196730210">แคสต์หน้าจอไม่ได้</translation>
- <translation id="1185924365081634987">คุณสามารถลอง<ph name="GUEST_SIGNIN_LINK_START" />เรียกดูในฐานะผู้เยี่ยมชม<ph name="GUEST_SIGNIN_LINK_END" /> เพื่อแก้ไขข้อผิดพลาดของเครือข่าย</translation>
- <translation id="1187214683155615962">การแจ้งเตือนปัญหาด้านประสิทธิภาพ</translation>
 @@ -1811,10 +1815,11 @@
  <translation id="2219081237089444028">ตั้งรหัสผ่าน <ph name="DEVICE_TYPE" /> เพื่อให้ลงชื่อเข้าใช้ได้ง่ายขึ้น</translation>
  <translation id="2220529011494928058">รายงานปัญหา</translation>
@@ -24,19 +11,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">การตั้งค่านี้เป็นของ <ph name="OWNER_EMAIL" /></translation>
  <translation id="2224551243087462610">แก้ไขชื่อโฟลเดอร์</translation>
  <translation id="2225927550500503913">เปิดบัตรเสมือนแล้ว</translation>
-@@ -2776,11 +2781,11 @@
- <translation id="286643536820867504">สร้างคำบรรยายสำหรับภาษาที่รองรับโดยอัตโนมัติ โดยระบบจะไม่ส่งเสียงของคุณออกไปที่อื่น</translation>
- <translation id="286674810810214575">กำลังตรวจสอบแหล่งจ่ายไฟ...</translation>
- <translation id="2867768963760577682">เปิดเป็นแท็บที่ถูกปักหมุด</translation>
- <translation id="2868746137289129307">ส่วนขยายนี้ล้าสมัยแล้วและปิดใช้อยู่โดยนโยบายองค์กร แต่อาจเปิดใช้โดยอัตโนมัติได้เมื่อมีเวอร์ชันใหม่</translation>
- <translation id="2869511363030898130">เปิดในแอป <ph name="APP_NAME" /></translation>
--<translation id="2870560284913253234">เว็บไซต์</translation>
-+<translation id="2870560284913253234">ไซต์</translation>
- <translation id="2870909136778269686">กำลังอัปเดต...</translation>
- <translation id="2871733351037274014">โหลดหน้าเว็บล่วงหน้า</translation>
- <translation id="2871813825302180988">มีการใช้บัญชีนี้กับอุปกรณ์นี้อยู่แล้ว</translation>
- <translation id="287205682142673348">การส่งต่อพอร์ต</translation>
- <translation id="287286579981869940">เพิ่ม <ph name="PROVIDER_NAME" />...</translation>
 @@ -3738,17 +3745,18 @@
  <translation id="3551320343578183772">ปิดแท็บ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -94,32 +68,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">คีย์ติดหนึบไม่พร้อมใช้งานเมื่อ ChromeVox เปิดอยู่</translation>
  <translation id="3978732922947854545">Chrome ช่วยปรับปรุง PDF ให้ดีขึ้น</translation>
  <translation id="3979093622823535817">เข้าร่วมการประชุม <ph name="MEETING_TITLE" /></translation>
-@@ -4455,11 +4464,11 @@
- <translation id="3994530503403062649">ค้นหาปุ่มบนแท็บเล็ต</translation>
- <translation id="3994708120330953242">พบรหัสผ่านบางรายการของคุณในการละเมิดข้อมูล คุณควรเปลี่ยนรหัสผ่านเหล่านี้ทันทีเพื่อรักษาบัญชีให้ปลอดภัย</translation>
- <translation id="3994878504415702912">ซู&amp;ม</translation>
- <translation id="3995138139523574647">อุปกรณ์ USB-C (พอร์ตด้านหลังขวา)</translation>
- <translation id="3995963973192100066">เล่นภาพเคลื่อนไหว</translation>
--<translation id="399788104667917863">ปักหมุดไว้บนแถบเครื่องมือ</translation>
-+<translation id="399788104667917863">ปักหมุดไว้ที่แถบเครื่องมือ</translation>
- <translation id="3998780825367526465">แสดงรูปภาพตัวอย่างแท็บ</translation>
- <translation id="3998976413398910035">จัดการเครื่องพิมพ์</translation>
- <translation id="4000360130639414007">คุณจะไม่สามารถใช้งานแอป Android หรือ Google Play Store</translation>
- <translation id="4001540981461989979">ไฮไลต์เคอร์เซอร์เมาส์เมื่อเคลื่อนไหว</translation>
- <translation id="4002347779798688515">โปรไฟล์ที่ดาวน์โหลดอาจใช้ไม่ได้หากผู้ให้บริการมือถือล็อกอยู่ โปรดติดต่อผู้ให้บริการเพื่อขอรับการสนับสนุน</translation>
-@@ -4749,11 +4760,11 @@
- <translation id="4220157655212610908">ใช้คีย์ความปลอดภัยภายนอก</translation>
- <translation id="4220648711404560261">เกิดข้อผิดพลาดขณะเปิดใช้งาน</translation>
- <translation id="4222917615373664617">เปิดใช้การติดตามราคาอยู่ ตอนนี้ราคาเท่ากับ <ph name="CURRENT_PRICE" /></translation>
- <translation id="4223404254440398437">ไม่อนุญาตให้ใช้ไมโครโฟน</translation>
- <translation id="4224541845943007092">อ่านและบันทึกการป้อนข้อมูลด้วยแป้นพิมพ์จากแถบที่อยู่</translation>
--<translation id="4225397296022057997">ในเว็บไซต์ทั้งหมด</translation>
-+<translation id="4225397296022057997">บนเว็บไซต์ทั้งหมด</translation>
- <translation id="4228071595943929139">ใช้อีเมลขององค์กร</translation>
- <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{ไม่อนุญาตส่วนขยายนี้}other{ไม่อนุญาตส่วนขยายบางรายการ}}</translation>
- <translation id="4231053948789591973">การแคสต์หยุดอยู่ชั่วคราวในขณะนี้ คุณแคสต์ต่อหรือหยุดการแคสต์หน้าจอได้ทุกเมื่อ</translation>
- <translation id="4231095370974836764">ติดตั้งแอปและเกมจาก Google Play ใน <ph name="DEVICE_TYPE" /> <ph name="LINK_BEGIN" />ดูข้อมูลเพิ่มเติม<ph name="LINK_END" /></translation>
- <translation id="4231141543165771749">ปิดการควบคุมเกม</translation>
 @@ -5239,10 +5250,11 @@
  <translation id="4562155266774382038">ปิดคำแนะนำ</translation>
  <translation id="4562364000855074606">บล็อกแอปที่ติดตั้งใน <ph name="DEVICE_TYPE" /> เครื่องนี้ หากต้องการจำกัดการดาวน์โหลดแอปหรือเนื้อหา ให้ไปที่การตั้งค่า Google Play <ph name="BEGIN_LINK_LEARN_MORE" />ดูข้อมูลเพิ่มเติม<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -181,19 +129,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">เมื่อคุณใช้การจัดระเบียบแท็บ ระบบจะส่งชื่อและ URL ของแท็บที่เปิดอยู่ไปยัง Google เพื่อสร้างกลุ่มแท็บที่แนะนำ</translation>
  <translation id="8009225694047762179">จัดการรหัสผ่าน</translation>
  <translation id="8010312870936510509">มีการเข้ารหัสข้อมูลด้วยรหัสผ่านการซิงค์เมื่อ <ph name="TIME" /> ข้อมูลนี้ไม่รวมถึงวิธีการชำระเงินและที่อยู่จาก Google Pay</translation>
-@@ -10386,11 +10405,11 @@
- <translation id="8133297578569873332">พอใช้ - FM</translation>
- <translation id="8133676275609324831">แ&amp;สดงในโฟลเดอร์</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">PIN ที่คุณป้อนไม่ตรงกัน</translation>
- <translation id="8137559199583651773">จัดการส่วนขยาย</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{ตรวจสอบส่วนขยาย 1 รายการที่อาจไม่ปลอดภัย}other{ตรวจสอบส่วนขยาย {NUM_EXTENSIONS} รายการที่อาจไม่ปลอดภัย}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{ตรวจสอบ {NUM_EXTENSIONS} ส่วนขยายที่อาจไม่ปลอดภัย}}</translation>
- <translation id="8138217203226449454">คุณตั้งใจที่จะเปลี่ยนผู้ให้บริการการค้นหาใช่ไหม</translation>
- <translation id="8138997515734480534">สถานะ <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">การเร่งความเร็วของเคอร์เซอร์</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BEGIN_LINK" />เบราว์เซอร์ได้รับการจัดการ<ph name="END_LINK" />โดย <ph name="BROWSER_DOMAIN" /> และ<ph name="BEGIN_LINK" />โปรไฟล์ของคุณได้รับการจัดการ<ph name="END_LINK" />โดย <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11255,10 +11276,11 @@
  <translation id="8719665168401479425">ใช้การแสดงสีหน้าเพื่อดำเนินการต่างๆ</translation>
  <translation id="8720200012906404956">กำลังมองหาเครือข่ายมือถือ <ph name="BEGIN_LINK" />ดูข้อมูลเพิ่มเติม<ph name="END_LINK" /></translation>

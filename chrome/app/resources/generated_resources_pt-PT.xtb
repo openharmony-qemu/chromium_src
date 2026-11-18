@@ -276,7 +276,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="117916940443676133">A sua chave de segurança não está protegida com um PIN. Para gerir os dados de início de sessão, crie primeiro um PIN.</translation>
 <translation id="1179400851034021914">O IBAN é inválido</translation>
 <translation id="118057123461613219">Enormes poupanças</translation>
-<translation id="1181037720776840403">Remover</translation>
+<translation id="1181037720776840403">Eliminar</translation>
 <translation id="1182876754474670069">início</translation>
 <translation id="1184037892196730210">Não é possível transmitir o ecrã</translation>
 <translation id="1187214683155615962">Alerta de problema de desempenho</translation>
@@ -297,7 +297,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="11978075283960463">Dados armazenados na app: <ph name="APP_SIZE" /></translation>
 <translation id="1198066799963193307">Ferramentas de voz para visão reduzida</translation>
 <translation id="1198796216247697947">Nível 0: DESCONHECIDO</translation>
-<translation id="119944043368869598">Limpar tudo</translation>
+<translation id="119944043368869598">Eliminar tudo</translation>
 <translation id="1199814941632954229">Estão a ser aprovisionados certificados para estes perfis de certificado</translation>
 <translation id="120069043972472860">Impossível de visualizar</translation>
 <translation id="1201402288615127009">Seguinte</translation>
@@ -1105,7 +1105,7 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
 <translation id="1834503245783133039">Transferência sem êxito: <ph name="FILE_NAME" /></translation>
 <translation id="1837292628323740716">Melhore a Navegação segura no seu <ph name="DEVICE_TYPE" /></translation>
 <translation id="1837441256780906162">O Microsoft OneDrive rejeitou o pedido. Tente mais tarde.</translation>
-<translation id="1838374766361614909">Limpar pesquisa</translation>
+<translation id="1838374766361614909">Eliminar</translation>
 <translation id="1839021455997460752">O seu endereço de email</translation>
 <translation id="1841705068325380214">A extensão <ph name="EXTENSION_NAME" /> está desativada</translation>
 <translation id="184183613002882946">Não, manter 1 interruptor</translation>
@@ -2471,7 +2471,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="2867768963760577682">Abrir como Separador Fixo</translation>
 <translation id="2868746137289129307">Esta extensão está desatualizada e foi desativada por uma política empresarial; pode ser ativada automaticamente quando estiver disponível uma versão mais recente.</translation>
 <translation id="2869511363030898130">Abrir na app <ph name="APP_NAME" /></translation>
-<translation id="2870560284913253234">Site</translation>
+<translation id="2870560284913253234">Página de Internet</translation>
 <translation id="2870909136778269686">A atualizar...</translation>
 <translation id="2871029453856004998">Esta app é potencialmente perigosa e foi bloqueada pela Google</translation>
 <translation id="2871733351037274014">Pré-carregar páginas</translation>
@@ -3932,7 +3932,7 @@ Quer pará-lo?</translation>
 <translation id="3925926055063465902">Os outros utilizadores deste dispositivo também podem usar esta rede</translation>
 <translation id="3925934852713265455">Fazer perguntas sobre os seus separadores</translation>
 <translation id="3926410220776569451">O acesso à câmara está bloqueado</translation>
-<translation id="3927932062596804919">Recusar</translation>
+<translation id="3927932062596804919">Negar</translation>
 <translation id="3928570707778085600">Quer guardar as alterações a <ph name="FILE_OR_FOLDER_NAME" />?</translation>
 <translation id="3928659086758780856">Pouca tinta.</translation>
 <translation id="3929426037718431833">Estas extensões podem ver e alterar as informações neste site.</translation>
@@ -4218,7 +4218,7 @@ Quer pará-lo?</translation>
 <translation id="4157869833395312646">Microsoft Server Gated Cryptography</translation>
 <translation id="4158315983204257156">Tipo de letra e tamanho do texto do Website</translation>
 <translation id="4159784952369912983">Roxo</translation>
-<translation id="4165986682804962316">Definições de sites</translation>
+<translation id="4165986682804962316">Definições das páginas de Internet</translation>
 <translation id="4167924027691268367">Mais ações para o atalho <ph name="SHORTCUT_TITLE" /></translation>
 <translation id="4168015872538332605">Algumas definições pertencentes a <ph name="PRIMARY_EMAIL" /> estão a ser partilhadas consigo. Estas definições afetam apenas a sua conta quando utilizar o início de sessão integrado.</translation>
 <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> terminado em <ph name="LAST_FOUR_DIGITS" />.</translation>
@@ -4290,7 +4290,7 @@ Quer pará-lo?</translation>
 <translation id="4222917615373664617">O acompanhamento de preços está ativado. O preço é <ph name="CURRENT_PRICE" />.</translation>
 <translation id="4223404254440398437">Acesso ao microfone não permitido</translation>
 <translation id="4224541845943007092">Ler e guardar a entrada do teclado da barra de endereço</translation>
-<translation id="4225397296022057997">Em todos os sites</translation>
+<translation id="4225397296022057997">Em todas as páginas</translation>
 <translation id="4225895483398857530">Atalho da barra de ferramentas</translation>
 <translation id="4226303886821889519">Versão do atualizador: <ph name="VERSION" /></translation>
 <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{Esta extensão não é permitida}other{Estas extensões não são permitidas}}</translation>
@@ -8075,7 +8075,7 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
 <translation id="7143207342074048698">A ligar</translation>
 <translation id="7144363643182336710">As notificações não aparecem no ecrã. Clique no ícone Não incomodar na parte inferior direita do ecrã para continuar a ver as notificações.</translation>
 <translation id="7144856456372460176">&amp;Instalar <ph name="APP" />…</translation>
-<translation id="7144878232160441200">Tentar novamente</translation>
+<translation id="7144878232160441200">Repetir</translation>
 <translation id="7146882055510146554">O Microsoft 365 usa o OneDrive para abrir e editar ficheiros do Word, Excel e PowerPoint. Estes ficheiros encontram-se na navegação lateral da app Files denominada "Microsoft OneDrive". Tem de iniciar sessão com a sua conta Microsoft. <ph name="LINK_BEGIN" />Saiba mais<ph name="LINK_END" /></translation>
 <translation id="7148426638542880639">Os sites podem não funcionar como esperado. Escolha esta opção se não quiser deixar informações no seu dispositivo sobre os sites que visita.</translation>
 <translation id="7149893636342594995">Últimas 24 horas</translation>
@@ -9398,7 +9398,7 @@ Mantenha o seu ficheiro de chave num local seguro, pois irá precisar dele para 
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">Os PINs introduzidos não coincidem.</translation>
 <translation id="8137559199583651773">Gerir extensões</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Reveja 1 extensão que pode não ser segura}other{Reveja {NUM_EXTENSIONS} extensões que pode( não ser seguras}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Rever {NUM_EXTENSIONS} extensão que pode não ser segura}other{Rever {NUM_EXTENSIONS} extensões que podem não ser seguras}}</translation>
 <translation id="8138217203226449454">Pretendia alterar o seu fornecedor de pesquisas?</translation>
 <translation id="813858113027420189">Abrir link na vista superior</translation>
 <translation id="8139440916039659819">Aceleração do cursor</translation>

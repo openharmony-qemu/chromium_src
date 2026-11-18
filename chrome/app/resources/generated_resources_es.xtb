@@ -276,7 +276,7 @@ Comprueba tus contraseñas en cualquier momento en el <ph name="GOOGLE_PASSWORD_
 <translation id="117916940443676133">Tu llave de seguridad no está protegida mediante un PIN. Para gestionar los datos de inicio de sesión, primero debes crear un PIN.</translation>
 <translation id="1179400851034021914">El IBAN no es válido</translation>
 <translation id="118057123461613219">Ahorro muy elevado</translation>
-<translation id="1181037720776840403">Quitar</translation>
+<translation id="1181037720776840403">Eliminar</translation>
 <translation id="1182876754474670069">Inicio</translation>
 <translation id="1184037892196730210">No se puede enviar la pantalla</translation>
 <translation id="1187214683155615962">Alerta de problema de rendimiento</translation>
@@ -1285,7 +1285,7 @@ Comprueba tus contraseñas en cualquier momento en el <ph name="GOOGLE_PASSWORD_
 <translation id="1971710400942610577">{NUM_EXTENSIONS,plural, =1{Revisa 1 extensión que podría no ser segura}other{Revisa {NUM_EXTENSIONS} extensiones que podrían no ser seguras}}</translation>
 <translation id="1972313920920745320">Los sitios que añadas siempre permanecerán activos y no se liberará memoria de ellos. <ph name="BEGIN_LINK" />Más información sobre cómo mantener activos determinados sitios<ph name="END_LINK" /></translation>
 <translation id="1972325230031091483">Navegarás más rápido porque el contenido se carga de forma proactiva en función de la página web en la que estás</translation>
-<translation id="197288927597451399">Descargar</translation>
+<translation id="197288927597451399">Conservar</translation>
 <translation id="1973886230221301399">ChromeVox</translation>
 <translation id="1974060860693918893">Avanzado</translation>
 <translation id="1974159333077206889">Mismo audio para todos los altavoces</translation>
@@ -7919,7 +7919,7 @@ Tienes # contraseñas vulneradas más. El Gestor de contraseñas de Google te re
 <translation id="7014741021609395734">Nivel de zoom</translation>
 <translation id="7015135594296285641">Permitir extensiones</translation>
 <translation id="7016995776279438971">Rojo-verde, rojo débil (protanomalía)</translation>
-<translation id="7017219178341817193">Añadir una nueva página</translation>
+<translation id="7017219178341817193">Añadir un sitio web nuevo</translation>
 <translation id="7017354871202642555">No se puede establecer un modo después de crear una ventana.</translation>
 <translation id="7019805045859631636">Rápida</translation>
 <translation id="7020810150082302220">Tu navegador predeterminado ha cambiado</translation>
@@ -9394,7 +9394,7 @@ Guarda tu archivo de clave en un lugar seguro, ya que lo necesitarás para crear
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> K</translation>
 <translation id="8136269678443988272">Los PIN que has introducido no coinciden</translation>
 <translation id="8137559199583651773">Gestionar extensiones</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Revisa 1 extensión que podría no ser segura}other{Revisa {NUM_EXTENSIONS} extensiones que podrían no ser seguras}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Hay {NUM_EXTENSIONS} extensión que puede no ser segura}other{Hay {NUM_EXTENSIONS} extensiones que pueden no ser seguras}}</translation>
 <translation id="8138217203226449454">¿Tal vez quieres cambiar tu proveedor de búsquedas?</translation>
 <translation id="813858113027420189">Abrir enlace en la vista superior</translation>
 <translation id="8139440916039659819">Aceleración de cursor</translation>

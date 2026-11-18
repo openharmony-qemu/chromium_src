@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/generated_resources_ru.xtb	(rejected hunks)
-@@ -1258,11 +1261,11 @@
- <translation id="1833059747301212935">Быстро находите предстоящие мероприятия из календаря и недавние документы.</translation>
- <translation id="183445248400150852">Вы можете разрешить или запретить сайтам переопределять клавиши, например в играх и приложениях на удаленном рабочем столе.</translation>
- <translation id="1834503245783133039">Не удалось скачать файл <ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">Обновление Linux</translation>
- <translation id="1837441256780906162">Сервис Microsoft OneDrive отклонил запрос. Повторите попытку позже.</translation>
--<translation id="1838374766361614909">Удалить условия поиска</translation>
-+<translation id="1838374766361614909">Очистить строку поиска</translation>
- <translation id="1839021455997460752">Ваш адрес электронной почты</translation>
- <translation id="1839540115464516994">Показать в сервисе "<ph name="LOCATION" />"</translation>
- <translation id="1841616161104323629">Устройство не зарегистрировано.</translation>
- <translation id="1841705068325380214">Расширение "<ph name="EXTENSION_NAME" />" отключено</translation>
- <translation id="184183613002882946">Нет, оставить один</translation>
 @@ -1813,10 +1817,11 @@
  <translation id="2219081237089444028">Установите пароль для <ph name="DEVICE_TYPE" /> и входите ещё быстрее</translation>
  <translation id="2220529011494928058">Сообщить о проблеме</translation>
@@ -24,19 +11,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Этот параметр установлен пользователем <ph name="OWNER_EMAIL" /></translation>
  <translation id="2224551243087462610">Изменить имя папки</translation>
  <translation id="2225927550500503913">Виртуальная карта включена</translation>
-@@ -2778,11 +2783,11 @@
- <translation id="286643536820867504">Субтитры для поддерживаемых языков создаются автоматически. Аудио с вашего устройства никуда не передается.</translation>
- <translation id="286674810810214575">Проверка источников питания…</translation>
- <translation id="2867768963760577682">Открыть в закрепленной вкладке</translation>
- <translation id="2868746137289129307">Это устаревшее расширение отключено в соответствии с корпоративной политикой. Когда появится новая версия, оно может включиться автоматически.</translation>
- <translation id="2869511363030898130">Открыть в приложении "<ph name="APP_NAME" />"</translation>
--<translation id="2870560284913253234">Сайт</translation>
-+<translation id="2870560284913253234">Веб-сайт</translation>
- <translation id="2870909136778269686">Обновление...</translation>
- <translation id="2871733351037274014">Предзагрузка страниц</translation>
- <translation id="2871813825302180988">Аккаунт уже используется на этом мобильном устройстве.</translation>
- <translation id="287205682142673348">Переадресация портов</translation>
- <translation id="287286579981869940">Добавить сеть <ph name="PROVIDER_NAME" />...</translation>
 @@ -3749,10 +3756,11 @@
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Если вы разрешите устройствам с ChromeOS отправлять автоматические отчеты в Google, это поможет нам определить, что нужно исправить и улучшить в первую очередь. Такие отчеты могут содержать данные о сбоях ChromeOS, используемых функциях и объеме памяти, который обычно задействован.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Разрешить или запретить отправку отчетов можно в любое время в настройках устройства ChromeOS вашего ребенка. Администратор домена может менять этот параметр в консоли администратора.<ph name="END_PARAGRAPH2" /></translation>
@@ -73,32 +47,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Режим залипания клавиш недоступен при включенной программе ChromeVox</translation>
  <translation id="3978732922947854545">Chrome делает PDF-файлы лучше</translation>
  <translation id="3979093622823535817">Присоединиться к встрече "<ph name="MEETING_TITLE" />"</translation>
-@@ -4678,11 +4688,11 @@
- <translation id="4158364720893025815">Проверка пройдена</translation>
- <translation id="4159784952369912983">Фиолетовый</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{Невозможно поделиться выбранной вкладкой, так как будет превышен лимит}one{Невозможно поделиться # вкладкой, так как будет превышен лимит}few{Невозможно поделиться # вкладками, так как будет превышен лимит}many{Невозможно поделиться # вкладками, так как будет превышен лимит}other{Невозможно поделиться # вкладки, так как будет превышен лимит}}</translation>
- <translation id="4163560723127662357">Неизвестная клавиатура</translation>
- <translation id="4165942112764990069">Адрес <ph name="USER_EMAIL" /> не принадлежит действительной организации. Обратитесь к администратору. Если вы администратор, перейдите на страницу g.co/ChromeEnterpriseAccount и настройте аккаунт организации.</translation>
--<translation id="4165986682804962316">Настройки сайтов</translation>
-+<translation id="4165986682804962316">Настройки сайта</translation>
- <translation id="4167212649627589331">Приложение "<ph name="APP_NAME" />" пытается получить доступ к устройству "<ph name="DEVICE_NAME" />". Чтобы предоставить его, переведите в выключенное положение переключатель, позволяющий управлять настройками конфиденциальности устройства "<ph name="DEVICE_NAME" />".</translation>
- <translation id="4167393659000039775">Google не несет ответственности за потерю данных. Операционная система <ph name="DEVICE_OS" /> может не работать на несертифицированных моделях устройств. Подробная информация доступна на странице g.co/flex/InstallGuide.</translation>
- <translation id="4167924027691268367">Другие действия для быстрой команды "<ph name="SHORTCUT_TITLE" />"</translation>
- <translation id="4168015872538332605">Некоторые настройки пользователя <ph name="PRIMARY_EMAIL" /> влияют на ваш аккаунт, когда используется система множественного входа.</translation>
- <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> (последние цифры номера: <ph name="LAST_FOUR_DIGITS" />)</translation>
-@@ -4753,11 +4764,11 @@
- <translation id="4220157655212610908">Использовать внешний электронный ключ</translation>
- <translation id="4220648711404560261">При активации произошла ошибка.</translation>
- <translation id="4222917615373664617">Включено отслеживание цен. Цена: <ph name="CURRENT_PRICE" />.</translation>
- <translation id="4223404254440398437">Доступ к микрофону запрещен</translation>
- <translation id="4224541845943007092">Чтение и сохранение текста из адресной строки, который вы вводите с клавиатуры</translation>
--<translation id="4225397296022057997">На всех сайтах</translation>
-+<translation id="4225397296022057997">Все веб-сайты</translation>
- <translation id="4228071595943929139">Использовать адрес электронной почты организации</translation>
- <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{Это расширение запрещено}one{Некоторые расширения запрещены}few{Некоторые расширения запрещены}many{Некоторые расширения запрещены}other{Некоторые расширения запрещены}}</translation>
- <translation id="4231053948789591973">Трансляция экрана приостановлена. Ее можно в любое время возобновить или завершить.</translation>
- <translation id="4231095370974836764">Устанавливать приложения и игры из Google Play на устройство <ph name="DEVICE_TYPE" />. <ph name="LINK_BEGIN" />Подробнее…<ph name="LINK_END" /></translation>
- <translation id="4231141543165771749">Закрыть настройки игры</translation>
 @@ -5243,10 +5254,11 @@
  <translation id="4562155266774382038">Закрыть рекомендацию</translation>
  <translation id="4562364000855074606">Вы можете блокировать приложения, установленные на этом устройстве (<ph name="DEVICE_TYPE" />). Чтобы ограничить скачивание приложений или контента, перейдите в настройки Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Подробнее…<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -201,32 +149,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Упорядочить параллельный просмотр</translation>
  <translation id="6170470584681422115">Сэндвич</translation>
  <translation id="6170498031581934115">Не удалось включить отладку с ADB. Перейдите в настройки и повторите попытку.</translation>
-@@ -8770,11 +8786,11 @@
- <translation id="7014174261166285193">Установка не выполнена.</translation>
- <translation id="7014480873681694324">Снять выделение</translation>
- <translation id="7014741021609395734">Масштаб</translation>
- <translation id="7015135594296285641">Разрешить расширения</translation>
- <translation id="7016995776279438971">Красно-зеленый, пониженное восприятие красного (протаномалия)</translation>
--<translation id="7017219178341817193">Добавить страницу</translation>
-+<translation id="7017219178341817193">Добавить новую страницу</translation>
- <translation id="7017354871202642555">Нельзя настроить режим после настройки окна.</translation>
- <translation id="7019546817926942979">Зарядите устройство. Обновление Linux может быстро разрядить батарею. Подключите устройство к источнику питания и повторите попытку.</translation>
- <translation id="7019805045859631636">Быстро</translation>
- <translation id="7021524108486027008">Запускайте инструменты, редакторы и интегрированные среды разработки на устройстве <ph name="DEVICE_TYPE" /> в среде, управляемой вашей организацией.</translation>
- <translation id="7022222879220069865">Все сенсорные панели отключены</translation>
-@@ -8938,11 +8954,11 @@
- <translation id="714301620504747562">Скорость работы браузера и поиска выше, чем со стандартной предзагрузкой.</translation>
- <translation id="7143207342074048698">Подключение</translation>
- <translation id="7143409552554575716">Экспериментальные параметры ChromeOS</translation>
- <translation id="7144363643182336710">Уведомления не будут появляться на экране. Вы сможете их посмотреть, нажав на значок "Не беспокоить" в правом нижнем углу экрана.</translation>
- <translation id="7144856456372460176">&amp;Установить приложение "<ph name="APP" />"</translation>
--<translation id="7144878232160441200">Повторить</translation>
-+<translation id="7144878232160441200">Повтор</translation>
- <translation id="7145413760160421938">Невозможно возобновить предыдущий сеанс</translation>
- <translation id="7146882055510146554">В Microsoft 365 открывать и редактировать файлы Word, Excel и PowerPoint можно с помощью OneDrive. Они доступны в приложении "Файлы" в боковой панели Microsoft OneDrive (требуется войти в аккаунт Microsoft). <ph name="LINK_BEGIN" />Подробнее…<ph name="LINK_END" /></translation>
- <translation id="7148426638542880639">Сайты могут работать не так, как вы ожидаете. Выберите этот вариант, если не хотите, чтобы на вашем устройстве сохранялась информация о посещенных сайтах.</translation>
- <translation id="7148954254185728510">Сторонние файлы cookie нельзя использовать в режиме инкогнито, и большинству сайтов запрещено с их помощью отслеживать ваши действия в интернете.</translation>
- <translation id="7149839598364933473">Установить <ph name="DEVICE_OS" /> на устройстве</translation>
 @@ -9098,10 +9114,11 @@
  <translation id="7260206782629605806">Чем ниже порог распознавания, тем менее выраженным должен быть жест. И наоборот: чем выше этот порог, тем выразительнее должен быть жест.</translation>
  <translation id="7260802376010589729">Чтобы отпустить кнопку мыши, используйте клавишу C.</translation>
@@ -251,19 +173,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">При использовании функции "Объединить вкладки" заголовки и URL открытых вкладок отправляются в Google для создания вариантов групп.</translation>
  <translation id="8009225694047762179">Управление паролями</translation>
  <translation id="8010312870936510509">Данные зашифрованы <ph name="TIME" /> с помощью кодовой фразы. К способам оплаты и адресам из Google Pay шифрование не применяется.</translation>
-@@ -10400,11 +10419,11 @@
- <translation id="8133297578569873332">Приемлемое – FM</translation>
- <translation id="8133676275609324831">Показать в папке</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">PIN-коды не совпадают.</translation>
- <translation id="8137559199583651773">Управление расширениями</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Проверьте расширение, которое может быть небезопасным}one{Проверьте {NUM_EXTENSIONS} расширение, которые могут быть небезопасными}few{Проверьте {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}many{Проверьте {NUM_EXTENSIONS} расширений, которые могут быть небезопасными}other{Проверьте {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Посмотрите {NUM_EXTENSIONS} расширение, которое может быть небезопасным}few{Посмотрите {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}many{Посмотрите {NUM_EXTENSIONS} расширений, которые могут быть небезопасными}other{Посмотрите {NUM_EXTENSIONS} расширения, которые могут быть небезопасными}}</translation>
- <translation id="8138217203226449454">Вы хотели сменить поисковую систему?</translation>
- <translation id="8138997515734480534">Статус ВМ "<ph name="VM_NAME" />"</translation>
- <translation id="8139440916039659819">Ускорение указателя</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923">Вашим <ph name="BEGIN_LINK" />браузером управляет<ph name="END_LINK" /> <ph name="BROWSER_DOMAIN" />, а <ph name="BEGIN_LINK" />профилем<ph name="END_LINK" /> – <ph name="PROFILE_DOMAIN" />.</translation>
 @@ -11269,10 +11290,11 @@
  <translation id="8719665168401479425">Использовать мимические жесты для выполнения действий на экране</translation>
  <translation id="8720200012906404956">Идет поиск мобильной сети. <ph name="BEGIN_LINK" />Подробнее…<ph name="END_LINK" /></translation>

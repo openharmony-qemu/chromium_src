@@ -1,43 +1,4 @@
 diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/generated_resources_fr.xtb	(rejected hunks)
-@@ -287,11 +289,11 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
- <translation id="117916940443676133">Votre clé de sécurité n'est pas protégée par un code. Pour gérer vos données de connexion, commencez par créer un code.</translation>
- <translation id="1179400851034021914">L'IBAN n'est pas valide</translation>
- <translation id="1179902906564467236">Suivez les instructions sur votre téléphone ou utilisez l'appli Appareil photo</translation>
- <translation id="1180117276105724040">Restauration des fenêtres de votre session précédente...</translation>
- <translation id="118057123461613219">Économies considérables</translation>
--<translation id="1181037720776840403">Supprimer</translation>
-+<translation id="1181037720776840403">Retirer</translation>
- <translation id="1182876754474670069">Accueil</translation>
- <translation id="1183237619868651138">Impossible d'installer le fichier <ph name="EXTERNAL_CRX_FILE" /> dans le cache local.</translation>
- <translation id="1184037892196730210">Impossible de caster l'écran</translation>
- <translation id="1185924365081634987">Vous pouvez également essayer de <ph name="GUEST_SIGNIN_LINK_START" />naviguer en tant qu'invité<ph name="GUEST_SIGNIN_LINK_END" /> pour corriger cette erreur réseau.</translation>
- <translation id="1187214683155615962">Alerte liée à un problème de performances</translation>
-@@ -313,11 +315,11 @@ Vérifiez vos mots de passe à tout moment dans le <ph name="GOOGLE_PASSWORD_MAN
- <translation id="1195447618553298278">Erreur inconnue</translation>
- <translation id="1195558154361252544">Les notifications sont bloquées automatiquement pour tous les sites, sauf ceux que vous autorisez</translation>
- <translation id="1197088940767939838">Orange</translation>
- <translation id="11978075283960463">Données stockées dans l'appli : <ph name="APP_SIZE" /></translation>
- <translation id="1198066799963193307">Outils de synthèse vocale pour personnes malvoyantes</translation>
--<translation id="119944043368869598">Tout effacer</translation>
-+<translation id="119944043368869598">Effacer tout</translation>
- <translation id="1199814941632954229">Les certificats sont en cours de préparation pour ces profils</translation>
- <translation id="120069043972472860">Impossible à regarder</translation>
- <translation id="1201402288615127009">Suivant</translation>
- <translation id="1202116106683864634">Voulez-vous vraiment supprimer cette clé d'accès ?</translation>
- <translation id="1202596434010270079">L'application kiosque a été mise à jour. Veuillez débrancher la clé USB.</translation>
-@@ -1449,11 +1452,11 @@ Les autorisations que vous avez déjà accordées aux applis peuvent s'appliquer
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">Préparation…</translation>
- <translation id="1969654639948595766">Journaux texte WebRTC (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">Les sites que vous ajoutez restent toujours actifs et ne sont pas libérés de la mémoire. <ph name="BEGIN_LINK" />Découvrez comment maintenir des sites spécifiques actifs<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">Vous naviguerez plus rapidement, car le contenu sera chargé de manière proactive en fonction de la page Web que vous êtes en train de consulter</translation>
--<translation id="197288927597451399">Enregistrer</translation>
-+<translation id="197288927597451399">Conserver</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">Points de distribution de listes de révocation des certificats</translation>
- <translation id="1974060860693918893">Paramètres avancés</translation>
- <translation id="1974159333077206889">Même son sur toutes les enceintes</translation>
- <translation id="1975841812214822307">Supprimer…</translation>
 @@ -1812,10 +1816,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="2219081237089444028">Définissez un mot de passe pour vous connecter plus facilement à cet appareil <ph name="DEVICE_TYPE" /></translation>
  <translation id="2220529011494928058">Signaler un problème</translation>
@@ -50,19 +11,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Ce paramètre appartient à <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Modifier le nom du dossier</translation>
  <translation id="2225927550500503913">Carte virtuelle activée</translation>
-@@ -2777,11 +2782,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="286643536820867504">Crée automatiquement des sous-titres pour les langues prises en charge. L'audio ne quitte jamais votre appareil.</translation>
- <translation id="286674810810214575">Vérification des sources d'alimentation…</translation>
- <translation id="2867768963760577682">Ouvrir dans un onglet épinglé</translation>
- <translation id="2868746137289129307">Cette extension est obsolète et désactivée par une stratégie d'entreprise. Il se peut qu'elle soit activée automatiquement lors de la publication d'une version plus récente.</translation>
- <translation id="2869511363030898130">Ouvrir dans l'appli <ph name="APP_NAME" /></translation>
--<translation id="2870560284913253234">Site</translation>
-+<translation id="2870560284913253234">Site Internet</translation>
- <translation id="2870909136778269686">Mise à jour en cours…</translation>
- <translation id="2871733351037274014">Précharger les pages</translation>
- <translation id="2871813825302180988">Ce compte est déjà utilisé sur cet appareil.</translation>
- <translation id="287205682142673348">Transfert de port</translation>
- <translation id="287286579981869940">Ajouter <ph name="PROVIDER_NAME" />…</translation>
 @@ -3739,17 +3746,18 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="3551320343578183772">Fermer l'onglet</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -107,45 +55,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Touches rémanentes non disponibles quand ChromeVox est activé</translation>
  <translation id="3978732922947854545">Chrome améliore les PDF</translation>
  <translation id="3979093622823535817">Rejoindre la réunion <ph name="MEETING_TITLE" /></translation>
-@@ -4456,11 +4465,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="3994530503403062649">Localisez les boutons de votre tablette</translation>
- <translation id="3994708120330953242">Certains de vos mots de passe ont été exposés lors d'une violation de données. Changez-les maintenant pour protéger vos comptes.</translation>
- <translation id="3994878504415702912">&amp;Zoom</translation>
- <translation id="3995138139523574647">Appareil USB de type C (port situé sur la droite de l'appareil, à l'arrière)</translation>
- <translation id="3995963973192100066">Lire l'animation</translation>
--<translation id="399788104667917863">Épingler à la barre d'outils</translation>
-+<translation id="399788104667917863">Épinglage à la barre d'outils</translation>
- <translation id="3998780825367526465">Afficher les aperçus des onglets</translation>
- <translation id="3998976413398910035">Gérer les imprimantes</translation>
- <translation id="4000360130639414007">Vous ne pourrez pas utiliser les applis Android ni le Google Play Store</translation>
- <translation id="4001540981461989979">Mettre le curseur de la souris en surbrillance lors du déplacement</translation>
- <translation id="4002347779798688515">Si le fournisseur de réseau mobile est verrouillé, il se peut que le profil téléchargé ne soit pas utilisable. Contactez votre fournisseur pour obtenir de l'aide.</translation>
-@@ -4675,11 +4685,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="4158364720893025815">Succès</translation>
- <translation id="4159784952369912983">Violet</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{Le partage de l'onglet sélectionné dépasserait la limite de partage}one{Le partage de # onglet dépasserait la limite de partage}other{Le partage de # onglets dépasserait la limite de partage}}</translation>
- <translation id="4163560723127662357">Clavier inconnu</translation>
- <translation id="4165942112764990069"><ph name="USER_EMAIL" /> n'appartient pas à une organisation valide. Contactez votre administrateur. Si vous avez ce rôle, vous pouvez configurer votre organisation sur g.co/ChromeEnterpriseAccount</translation>
--<translation id="4165986682804962316">Paramètres des sites</translation>
-+<translation id="4165986682804962316">Paramètres du site</translation>
- <translation id="4167212649627589331"><ph name="APP_NAME" /> tente d'accéder à la <ph name="DEVICE_NAME" />. Désactivez l'option de confidentialité de la <ph name="DEVICE_NAME" /> pour accorder l'accès.</translation>
- <translation id="4167393659000039775">Google n'est pas responsable des pertes de données. <ph name="DEVICE_OS" /> peut ne pas fonctionner sur les modèles non certifiés. En savoir plus : g.co/flex/InstallGuide.</translation>
- <translation id="4167924027691268367">Plus d'actions pour le raccourci <ph name="SHORTCUT_TITLE" /></translation>
- <translation id="4168015872538332605">Certains paramètres appartenant à <ph name="PRIMARY_EMAIL" /> sont partagés avec vous. Ces paramètres n'ont une influence sur votre compte que lorsque vous utilisez une connexion multicompte.</translation>
- <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> se terminant par <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -4750,11 +4761,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="4220157655212610908">Utiliser une clé de sécurité externe</translation>
- <translation id="4220648711404560261">Une erreur s'est produite lors de l'activation.</translation>
- <translation id="4222917615373664617">Le suivi des prix est activé. Le prix est de <ph name="CURRENT_PRICE" />.</translation>
- <translation id="4223404254440398437">Micro non autorisé</translation>
- <translation id="4224541845943007092">Lire et enregistrer la saisie au clavier à partir de la barre d'adresse</translation>
--<translation id="4225397296022057997">Sur tous les sites</translation>
-+<translation id="4225397296022057997">Sur tous les sites Internet</translation>
- <translation id="4228071595943929139">Utiliser l'adresse e-mail de votre organisation</translation>
- <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{Cette extension n'est pas autorisée}one{Cette extension n'est pas autorisée}other{Certaines extensions ne sont pas autorisées}}</translation>
- <translation id="4231053948789591973">La diffusion est actuellement suspendue. Vous pouvez la reprendre ou l'arrêter à tout moment.</translation>
- <translation id="4231095370974836764">Installez des applications et des jeux Google Play sur votre <ph name="DEVICE_TYPE" />. <ph name="LINK_BEGIN" />En savoir plus<ph name="LINK_END" /></translation>
- <translation id="4231141543165771749">Fermer les commandes de jeu</translation>
 @@ -5240,10 +5251,11 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
  <translation id="4562155266774382038">Fermer la suggestion</translation>
  <translation id="4562364000855074606">Bloquer les applis installées sur ce <ph name="DEVICE_TYPE" />. Pour limiter le téléchargement d'applis ou de contenu, accédez aux paramètres Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />En savoir plus<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -209,19 +118,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organiser la vue fractionnée</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossible d'activer le débogage ADB. Accédez aux paramètres et réessayez.</translation>
-@@ -8763,11 +8779,11 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
- <translation id="7014174261166285193">Échec de l'installation</translation>
- <translation id="7014480873681694324">Supprimer la surbrillance</translation>
- <translation id="7014741021609395734">Niveau de zoom</translation>
- <translation id="7015135594296285641">Autoriser les extensions</translation>
- <translation id="7016995776279438971">Rouge-vert, rouge faible (protanomalie)</translation>
--<translation id="7017219178341817193">Ajouter une page</translation>
-+<translation id="7017219178341817193">Ajouter une nouvelle page</translation>
- <translation id="7017354871202642555">Impossible de définir le mode une fois la fenêtre créée.</translation>
- <translation id="7019546817926942979">Votre appareil doit être branché. La mise à niveau Linux peut décharger considérablement la batterie. Raccordez l'appareil à un chargeur, puis réessayez.</translation>
- <translation id="7019805045859631636">Rapide</translation>
- <translation id="7021524108486027008">Exécutez des outils, des éditeurs et des IDE dans un environnement géré par votre entreprise sur votre <ph name="DEVICE_TYPE" />.</translation>
- <translation id="7022222879220069865">Tous les pavés tactiles ont été déconnectés</translation>
 @@ -9091,10 +9107,11 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
  <translation id="7260206782629605806">Si vous diminuez le seuil, vous pouvez effectuer un mouvement subtil. Si vous augmentez le seuil, vous devrez peut-être effectuer un mouvement plus prononcé.</translation>
  <translation id="7260802376010589729">Utiliser "C" pour relâcher un bouton de la souris</translation>
@@ -246,19 +142,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Lorsque vous utilisez l'organisateur d'onglets, les titres et les URL de vos onglets ouverts sont envoyés à Google pour générer des groupes d'onglets suggérés</translation>
  <translation id="8009225694047762179">Gérer les mots de passe</translation>
  <translation id="8010312870936510509">Les données ont été chiffrées avec votre phrase secrète de synchronisation le <ph name="TIME" /> Cela ne s'applique pas aux modes de paiement ni aux adresses Google Pay.</translation>
-@@ -10394,11 +10413,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
- <translation id="8133297578569873332">Acceptable – FM</translation>
- <translation id="8133676275609324831">&amp;Afficher dans le dossier</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> Ko</translation>
- <translation id="8136269678443988272">Les codes saisis ne correspondent pas</translation>
- <translation id="8137559199583651773">Gérer les extensions</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Examiner 1 extension potentiellement dangereuse}one{Examiner {NUM_EXTENSIONS} extension potentiellement dangereuse}other{Examiner {NUM_EXTENSIONS} extensions potentiellement dangereuses}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Vérifier l'extension qui pourrait ne pas être sûre}other{Vérifier les {NUM_EXTENSIONS} extensions qui pourraient ne pas être sûres}}</translation>
- <translation id="8138217203226449454">Vouliez-vous modifier votre moteur de recherche ?</translation>
- <translation id="8138997515734480534">État de <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">Accélération du curseur</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923">Votre <ph name="BEGIN_LINK" />navigateur est géré<ph name="END_LINK" /> par <ph name="BROWSER_DOMAIN" /> et votre <ph name="BEGIN_LINK" />profil est géré<ph name="END_LINK" /> par <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11263,10 +11284,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
  <translation id="8719665168401479425">Utiliser des expressions faciales pour effectuer des actions</translation>
  <translation id="8720200012906404956">Recherche d'un réseau mobile… <ph name="BEGIN_LINK" />En savoir plus<ph name="END_LINK" /></translation>

@@ -1,16 +1,4 @@
 diff a/tools/metrics/histograms/metadata/stability/enums.xml b/tools/metrics/histograms/metadata/stability/enums.xml	(rejected hunks)
-@@ -126,10 +126,11 @@ Called by update_bad_message_reasons.py.-->
-   <int value="6" label="MSFD_MULTIPLE_EXPLICIT_CALLS_TO_FOCUS"/>
-   <int value="7" label="PVM_SCRIPTED_PRINT_FENCED_FRAME"/>
-   <int value="8" label="PVMB_SCRIPTED_PRINT_FENCED_FRAME"/>
-   <int value="9" label="SSI_CREATE_FENCED_FRAME"/>
-   <int value="10" label="CCU_SUPERFLUOUS_BIND"/>
-+  <int value="11" label="RFH_INVALID_WEB_FRAME_URL"/>
-   <int value="12" label="PVM_PRINT_FENCED_FRAME"/>
- </enum>
- 
- <enum name="BadMessageReasonContent">
- <!-- Generated from content/browser/bad_message.h.
 @@ -497,10 +498,29 @@ Called by update_bad_message_reasons.py.-->
    <int value="328" label="RFH_SAME_DOC_INSECURE_NAV_SET_CHANGE"/>
    <int value="329" label="RFH_ORIGIN_TO_COMMIT_MISMATCH"/>

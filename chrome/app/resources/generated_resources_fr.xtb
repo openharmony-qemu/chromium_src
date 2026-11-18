@@ -1766,7 +1766,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> : autorisation demandée, appuyez sur Ctrl+Suivant pour répondre</translation>
 <translation id="234889437187286781">Erreur lors du chargement des données.</translation>
 <translation id="2349610121459545414">Continuer à autoriser l'accès à votre position pour ce site</translation>
-<translation id="2350133097354918058">Extension actualisée</translation>
+<translation id="2350133097354918058">Rechargé</translation>
 <translation id="235028206512346451">Si vous vous éloignez de votre appareil, votre écran se verrouillera automatiquement. Lorsque vous serez face à votre écran, celui-ci restera activé plus longtemps. Si vous n'utilisez pas d'écran de verrouillage, votre appareil se mettra en veille au lieu de se verrouiller.</translation>
 <translation id="2351923523007389195">Accordée – <ph name="PERMISSION_DETAILS" />. Activez l'<ph name="LINK_BEGIN" />accès à la position du système<ph name="LINK_END" />.</translation>
 <translation id="2352662711729498748">&lt; 1 Mo</translation>
@@ -2535,7 +2535,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="2915873080513663243">Exploration automatique</translation>
 <translation id="2916067990491711240">Quitter les sessions Invité gérées</translation>
 <translation id="2916073183900451334">La touche TAB permet de sélectionner des liens et d'accéder à des champs de formulaire sur une page Web.</translation>
-<translation id="2916745397441987255">Rechercher dans les extensions</translation>
+<translation id="2916745397441987255">Extensions à rechercher</translation>
 <translation id="2918484639460781603">Accéder aux paramètres</translation>
 <translation id="2920257489056757859">Icône indiquant que ce profil est géré par votre organisation</translation>
 <translation id="2920346489891435227">Ouvrir le lien dans la vue de droite</translation>
@@ -2831,7 +2831,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3132277757485842847">Nous n'avons pas pu maintenir la connexion avec votre téléphone. Vérifiez qu'il est déverrouillé et à proximité, et que le Bluetooth et le Wi-Fi sont activés.</translation>
 <translation id="3132896062549112541">Règle</translation>
 <translation id="3132996321662585180">Actualiser quotidiennement</translation>
-<translation id="3134312457920437826">Impossible d'installer l'extension, car elle utilise une version de fichier manifeste non compatible.</translation>
+<translation id="3134312457920437826">L'installation de l'extension a échoué car elle utilise une version de manifeste non prise en charge.</translation>
 <translation id="3134393957315651797">Sélectionnez l'état du test pour <ph name="EXPERIMENT_NAME" />. Description du test : <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">Autoriser d'autres applis Gemini à naviguer à distance depuis n'importe quel appareil</translation>
 <translation id="3139925690611372679">Avatar jaune par défaut</translation>
@@ -3804,7 +3804,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="3829765597456725595">Partage de fichiers SMB</translation>
 <translation id="3830470485672984938">Utiliser une autre clé d'accès</translation>
 <translation id="3834728400518755610">La modification des paramètres du micro nécessite l'arrêt de Linux. Arrêtez Linux pour continuer.</translation>
-<translation id="3838085852053358637">Échec du chargement de l'extension</translation>
+<translation id="3838085852053358637">Le chargement de l'extension a échoué</translation>
 <translation id="3838486795898716504">Plus de pages <ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">Vous n'avez fait de zoom avant ou arrière sur aucun site</translation>
 <translation id="3839108710633244251">Pour accéder à votre historique sur vos autres appareils, connectez-vous et synchronisez votre historique et vos onglets avec <ph name="EMAIL" />. Vous pourrez aussi accéder à vos informations enregistrées et à d'autres données sur tous vos appareils. Vous pouvez arrêter la synchronisation à tout moment dans les paramètres. Google peut personnaliser la Recherche et d'autres services en fonction de votre historique.</translation>
@@ -7047,7 +7047,7 @@ Assurez-vous de ne pas dévoiler d'informations sensibles.</translation>
 <translation id="6367985768157257101">Recevoir via le Partage à proximité ?</translation>
 <translation id="6368276408895187373">Activé - <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">Raccourcis de fonctionnalités et d'extensions</translation>
-<translation id="6370021412472292592">Impossible de charger le fichier manifeste.</translation>
+<translation id="6370021412472292592">Le chargement du manifeste a échoué.</translation>
 <translation id="6370551072524410110">Recherche+Maj+Retour arrière</translation>
 <translation id="637135143619858508">Grand</translation>
 <translation id="6372413553057593904">Onglet inactif dans "<ph name="WINDOW_TITLE" />"</translation>
@@ -7868,7 +7868,7 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
 <translation id="6983890893900549383">échap</translation>
 <translation id="698428203349952091">Ajouter le site à la liste des sites non autorisés</translation>
 <translation id="6985235333261347343">Agent de récupération de clé Microsoft</translation>
-<translation id="698524779381350301">Autoriser automatiquement l'accès aux sites suivants</translation>
+<translation id="698524779381350301">Autorisation automatique d'accès aux sites suivants</translation>
 <translation id="6985607387932385770">Imprimantes</translation>
 <translation id="6986887242592019603">Essayez de réduire la barre d'onglets pour gagner de l'espace</translation>
 <translation id="6988403677482707277">Onglet déplacé au début de la barre d'onglets</translation>
@@ -9023,7 +9023,7 @@ Appuyez sur un contacteur ou une touche associé(e) pour supprimer l'association
 <translation id="7872758299142009420">Trop de groupes imbriqués : <ph name="ERROR_LINE" /></translation>
 <translation id="7875512939198436953">Mettre à jour quand je m'absente</translation>
 <translation id="7876027585589532670">Impossible de modifier le raccourci</translation>
-<translation id="7876243839304621966">Tout supprimer</translation>
+<translation id="7876243839304621966">Retirer tous les éléments</translation>
 <translation id="7877126887274043657">Résoudre le problème de &amp;synchronisation</translation>
 <translation id="7877212753140190672">Demander des infos sur cette image</translation>
 <translation id="7877451762676714207">Erreur serveur inconnue. Veuillez réessayer ou contacter l'administrateur du serveur.</translation>
@@ -9727,7 +9727,7 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
 <translation id="8387157483437834731">Le mot de passe a bien été modifié</translation>
 <translation id="8387361103813440603">Non autorisé à connaître votre position</translation>
 <translation id="8387617938027387193">Confirmez votre identité</translation>
-<translation id="8389492867173948260">Autorisez cette extension à lire et à modifier toutes vos données sur les sites Web que vous consultez :</translation>
+<translation id="8389492867173948260">Autorisez cette extension à lire et à modifier toutes vos données sur les sites Web que vous consultez :</translation>
 <translation id="8390449457866780408">Serveur indisponible.</translation>
 <translation id="8391172837960094276">Pour afficher et gérer vos mots de passe, <ph name="BEGIN_LINK" />confirmez votre identité<ph name="END_LINK" />.</translation>
 <translation id="8391218455464584335">Vinyle</translation>

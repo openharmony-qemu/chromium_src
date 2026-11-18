@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/generated_resources_tr.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@
- <translation id="1168704243733734901"><ph name="STYLE" /> stilini ve <ph name="MOOD" /> ruh halini içeren son <ph name="SUBJECT" /> yapay zeka temasından <ph name="INDEX" />.</translation>
- <translation id="1168799042879144934">Google'a önceki sayfa hakkında soru sor</translation>
- <translation id="116896278675803795">Dili, seçilen içerikle eşleşecek şekilde otomatik olarak değiştir</translation>
- <translation id="1169266963600477608">Oyun denetimleri</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> adlı dosya, hassas veya tehlikeli veriler içeriyor. Yöneticinizin mesajı: "<ph name="CUSTOM_MESSAGE" />"</translation>
-+<translation id="1171126916421636890">Açıklama yok</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> bir HID cihazına bağlanmak istiyor</translation>
- <translation id="1172750555846831341">Kısa kenardan çevir</translation>
- <translation id="1173036203040243666">Bu sekme bir Bluetooth Cihazına bağlı</translation>
- <translation id="1173332155861271669">Passpoint sağlayıcısı ile ilgili ayrıntılar</translation>
- <translation id="1173894706177603556">Yeniden adlandır</translation>
 @@ -1448,11 +1451,11 @@ Uygulamalara vermiş olduğunuz izinler bu hesap için geçerli olabilir. Androi
  <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
  <translation id="1969550816138571473">Hazırlanıyor</translation>
@@ -62,18 +50,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Yine de aç</translation>
  <translation id="3141318088920353606">Dinleniyor...</translation>
  <translation id="3142562627629111859">Yeni Grup</translation>
-@@ -3341,10 +3346,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="3277214528693754078">Metin imleciyle gezinin (klavyeyle göz atma)</translation>
- <translation id="3277594800340743211">Büyük gölge</translation>
- <translation id="3278001907972365362">Google Hesabınız/Hesaplarınız işlem gerektiriyor</translation>
- <translation id="3279092821516760512">Seçili kişiler yakındayken sizinle içerik paylaşabilirler. Siz kabul edene kadar aktarım başlamaz.</translation>
- <translation id="3279230909244266691">Bu işlem birkaç dakika sürebilir. Sanal makine başlatılıyor.</translation>
-+<translation id="3280172912113104877">Bu uzantı diğer sitelere erişemez.</translation>
- <translation id="3280237271814976245">Farklı k&amp;aydet...</translation>
- <translation id="3280243678470289153">Chrome'da Kal</translation>
- <translation id="3282210178675490297"><ph name="APP_NAME" /> ile bir sekme paylaşılıyor</translation>
- <translation id="328265255303378234">Oturum devam ettirilemiyor</translation>
- <translation id="3283148363895519428">Kuruluma devam etmek için telefonunuzdaki talimatları uygulayın. Telefonunuzun yakında ve Bluetooth'un açık olduğundan emin olun.</translation>
 @@ -3743,10 +3750,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS cihazların otomatik raporlar göndermesine izin vererek ChromeOS ile ilgili düzeltme ve iyileştirme çalışmalarımızda nelere öncelik verileceğini belirlememize yardımcı olursunuz. Bu raporlarda ChromeOS'in ne zaman kilitlendiği, hangi özelliklerin kullanıldığı ve genel olarak ne kadar bellek kullanıldığı gibi bilgiler yer alabilir.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Çocuğunuzun ChromeOS cihaz ayarlarından istediğiniz zaman bu raporlara izin verebilir veya izni iptal edebilirsiniz. Alan adı yöneticisiyseniz bu ayarı yönetici konsolunda değiştirebilirsiniz.<ph name="END_PARAGRAPH2" /></translation>
@@ -123,18 +99,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="404493185430269859">Varsayılan arama motoru</translation>
  <translation id="4044964245574571633">Microsoft OneDrive depolama alanını kullanır</translation>
  <translation id="4045196801416070837">Cihaz sesleri</translation>
-@@ -4705,10 +4715,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" /><ph name="DEVICE_TYPE" /> cihazlara özel.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Üretken yapay zeka henüz geliştirme aşamasındaki deneysel bir çalışma olup şu anda kullanılabilirliği sınırlıdır.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Güvenilir CA</translation>
- <translation id="4193575319002689239">Kartları göster</translation>
- <translation id="419427585139779713">Her seferde tek hece gir</translation>
-+<translation id="4194329256130969655">Gizli modda izin ver</translation>
- <translation id="4195001808989442226">Chromebook için Steam (Beta) açılamıyor</translation>
- <translation id="4195378859392041564">Farenizle herhangi bir tuşu tıklayın ve ardından özelleştirmek istediğiniz klavye tuşuna basın</translation>
- <translation id="4195643157523330669">Yeni sekmede aç</translation>
- <translation id="4195814663415092787">Kaldığım yerden devam et</translation>
- <translation id="4198268995694216131">Ek siteler</translation>
 @@ -5237,10 +5248,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="4562155266774382038">Öneriyi reddet</translation>
  <translation id="4562364000855074606">Bu <ph name="DEVICE_TYPE" /> cihazda yüklü uygulamaları engelleyin. Uygulama veya içerik indirmeyi kısıtlamak için Google Play Ayarları'na gidin. <ph name="BEGIN_LINK_LEARN_MORE" />Daha fazla bilgi edinin<ph name="END_LINK_LEARN_MORE" />.</translation>
@@ -185,18 +149,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Bölünmüş görünümü düzenle</translation>
  <translation id="6170470584681422115">Sandviç</translation>
  <translation id="6170498031581934115">ADB hata ayıklama işlevi etkinleştirilemedi. Ayarlar'a gidip tekrar deneyin.</translation>
-@@ -7624,10 +7639,11 @@ Hassas bilgileri vermediğinizden emin olun.</translation>
- <translation id="6234108445915742946">Chrome'un Hizmet Şartları 31 Mart'ta değişiyor</translation>
- <translation id="6234474535228214774">Yükleme bekleniyor</translation>
- <translation id="6235208551686043831">Cihaz kamerası açıldı. Lütfen eSIM QR Kodunuzu kameranın önüne yerleştirin.</translation>
- <translation id="6237256594069101884">URL güncellemesini inceleyin</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> grup <ph name="GROUP_NAME" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Bu uzantının özel izinlere ihtiyacı yok.</translation>
- <translation id="6237474966939441970">Ekran kalemiyle not alma uygulaması</translation>
- <translation id="6237481151388361546">Farklı bir ağa bağlanarak internet bağlantınızı değiştirip "Tekrar dene"yi seçin veya sınırlı görüntüleme ve düzenleme seçeneklerini kullanmak için "Temel düzenleyicide aç"ı seçin.</translation>
- <translation id="623755660902014047">Okuma Modu</translation>
- <translation id="6238767809035845642">Metin diğer cihazdan paylaşıldı</translation>
- <translation id="6238923052227198598">En son notu kilit ekranında tut</translation>
 @@ -8705,11 +8721,11 @@ Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri h
  <translation id="6983507711977005608">Hızlı Tethering ağının bağlantısını kes</translation>
  <translation id="6983783921975806247">Kayıtlı OID</translation>
@@ -222,18 +174,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Sanal makine yüklenemedi. Lütfen tekrar deneyin veya yöneticinizle iletişime geçin. Hata kodu: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Parmak izinizin tüm farklı noktalarını eklemek için parmağınızı kaldırıp dokundurmaya devam edin</translation>
  <translation id="7267898843336437186">Bu sitenin görüntüleyebileceği bir klasör seçin</translation>
-@@ -9208,10 +9225,11 @@ Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri h
- <translation id="7348093485538360975">Dokunmatik klavye</translation>
- <translation id="734813941605705678">Senkronizasyon gerekiyor</translation>
- <translation id="7348920948593871738">Kamera, Mac Sistem Ayarları'nda kapatıldı</translation>
- <translation id="7349010927677336670">Videonun Düzgün Oynatılması</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} şifre yalnızca bu cihaza kaydedilir}other{{COUNT} şifre yalnızca bu cihaza kaydedilir}}</translation>
-+<translation id="7351036311845404642">Yığın izi</translation>
- <translation id="7352651011704765696">Bir hata oluştu</translation>
- <translation id="7353261921908507769">Kişileriniz yakındayken sizinle içerik paylaşabilirler. Siz kabul edene kadar aktarım başlamaz.</translation>
- <translation id="7353432112255316844">Kimliğinizi Doğrulayın</translation>
- <translation id="735361434055555355">Linux yükleniyor...</translation>
- <translation id="7356506068433555887">Palmiye ağacı</translation>
 @@ -10194,10 +10212,11 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
  <translation id="8004507136466386272">Kelime</translation>
  <translation id="8004582292198964060">Tarayıcı</translation>

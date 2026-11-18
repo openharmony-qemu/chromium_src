@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/generated_resources_pl.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Twoje hasła przechowuje <ph name="GOOGLE_PASSWORD_MANAGER" />. Możesz je spraw
- <translation id="1168704243733734901">Ostatni motyw AI: <ph name="INDEX" />, temat: <ph name="SUBJECT" />, styl: <ph name="STYLE" />, nastrój: <ph name="MOOD" />.</translation>
- <translation id="1168799042879144934">Zapytaj Google o poprzednią stronę</translation>
- <translation id="116896278675803795">Automatycznie zmieniaj język, aby pasował do wybranych treści</translation>
- <translation id="1169266963600477608">Sterowanie grą</translation>
- <translation id="1169435433292653700">Plik <ph name="FILE_NAME" /> zawiera dane poufne lub niebezpieczne. Wiadomość od Twojego administratora: „<ph name="CUSTOM_MESSAGE" />”</translation>
-+<translation id="1171126916421636890">Żaden opis nie jest dostępny</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> chce się połączyć z urządzeniem HID</translation>
- <translation id="1172750555846831341">Odwróć wzdłuż krótszej krawędzi</translation>
- <translation id="1173036203040243666">Ta karta jest połączona z urządzeniem Bluetooth</translation>
- <translation id="1173332155861271669">Szczegóły dostawcy protokołu Passpoint</translation>
- <translation id="1173894706177603556">Zmień nazwę</translation>
 @@ -1258,11 +1261,11 @@ Na tym koncie mogą obowiązywać uprawnienia przyznane wcześniej aplikacjom. U
  <translation id="1833059747301212935">Łatwo wyświetlaj ostatnie dokumenty i nadchodzące wydarzenia w kalendarzu</translation>
  <translation id="183445248400150852">Witryny używają tej funkcji do zastępowania sygnałów z klawiatury, na przykład w grach lub aplikacjach pulpitu zdalnego</translation>
@@ -80,18 +68,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Otwórz mimo to</translation>
  <translation id="3141318088920353606">Słucham…</translation>
  <translation id="3142562627629111859">Nowa grupa</translation>
-@@ -3329,10 +3334,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="3277214528693754078">Nawigacja za pomocą kursora tekstowego (przeglądanie przy użyciu kursora)</translation>
- <translation id="3277594800340743211">Duży cień</translation>
- <translation id="3278001907972365362">Musisz się zająć swoimi kontami Google</translation>
- <translation id="3279092821516760512">Wybrane kontakty mogą udostępniać Ci dane, gdy znajdują się w pobliżu. Przesyłanie danych nie rozpocznie się bez Twojej zgody.</translation>
- <translation id="3279230909244266691">Może to potrwać kilka minut. Uruchamiam maszynę wirtualną.</translation>
-+<translation id="3280172912113104877">To rozszerzenie nie ma dostępu do innych witryn.</translation>
- <translation id="3280237271814976245">Zapisz &amp;jako...</translation>
- <translation id="3280243678470289153">Zostań w Chrome</translation>
- <translation id="3282210178675490297">Udostępniam kartę aplikacji <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">Nie udało się wznowić sesji</translation>
- <translation id="3283148363895519428">Aby kontynuować konfigurację, postępuj zgodnie z instrukcjami na telefonie. Upewnij się, że telefon jest w pobliżu i ma włączony Bluetooth.</translation>
 @@ -3729,10 +3736,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Jeśli pozwolisz na wysyłanie automatycznych raportów z urządzeń z ChromeOS, pomożesz nam w ustalaniu, co przede wszystkim należy naprawić i ulepszyć w tym systemie operacyjnym. Raporty mogą zawierać na przykład informacje o czasie wystąpienia awarii ChromeOS, używanych funkcjach i typowym wykorzystaniu pamięci.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Wysyłanie raportów możesz rozpocząć lub zatrzymać w dowolnym momencie w ustawieniach używanego przez dziecko urządzenia z ChromeOS. Jeśli jesteś administratorem domeny, możesz zmienić to ustawienie w konsoli administracyjnej.<ph name="END_PARAGRAPH2" /></translation>
@@ -154,18 +130,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">Więcej działań dotyczących skrótu <ph name="SHORTCUT_TITLE" /></translation>
  <translation id="4168015872538332605">Niektóre ustawienia należące do <ph name="PRIMARY_EMAIL" /> zostały Ci udostępnione. Mają one wpływ na Twoje konto, tylko jeśli korzystasz z wielokrotnego logowania.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> – numer zakończony na: <ph name="LAST_FOUR_DIGITS" /></translation>
-@@ -4689,10 +4699,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Tylko na urządzeniu <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Generatywna AI to funkcja eksperymentalna, która znajduje się we wczesnej fazie rozwoju i obecnie jest dostępna z ograniczeniami.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Zaufany urząd certyfikacji</translation>
- <translation id="4193575319002689239">Pokaż karty</translation>
- <translation id="419427585139779713">Wpisywanie całych sylab</translation>
-+<translation id="4194329256130969655">Zezwalaj w Trybie prywatnym</translation>
- <translation id="4195001808989442226">Nie można otworzyć aplikacji Steam na Chromebooka (beta)</translation>
- <translation id="4195378859392041564">Kliknij myszą dowolny klawisz, a następnie naciśnij klawisz na klawiaturze, aby go dostosować</translation>
- <translation id="4195643157523330669">Otwórz w nowej karcie</translation>
- <translation id="4195814663415092787">Kontynuuj od tego samego miejsca</translation>
- <translation id="4198268995694216131">Dodatkowe witryny</translation>
 @@ -5221,10 +5232,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="4562155266774382038">Odrzuć sugestię</translation>
  <translation id="4562364000855074606">Blokuj aplikacje zainstalowane na tym urządzeniu <ph name="DEVICE_TYPE" />. Aby ograniczyć pobieranie aplikacji lub treści, otwórz Ustawienia Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Więcej informacji<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -242,18 +206,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Uporządkuj widok podzielony</translation>
  <translation id="6170470584681422115">Kanapka</translation>
  <translation id="6170498031581934115">Nie udało sie włączyć debugowania ADB. Otwórz Ustawienia i spróbuj ponownie.</translation>
-@@ -7605,10 +7620,11 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
- <translation id="6234108445915742946">31 marca zmienią się Warunki korzystania z Chrome</translation>
- <translation id="6234474535228214774">Oczekiwanie na instalację</translation>
- <translation id="6235208551686043831">Aparat urządzenia został włączony. Umieść kod QR eSIM przed jego obiektywem.</translation>
- <translation id="6237256594069101884">Sprawdź aktualizację adresu URL</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> grupa <ph name="GROUP_NAME" /> – <ph name="GROUP_CONTENTS" /> – <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">To rozszerzenie nie wymaga żadnych szczególnych uprawnień.</translation>
- <translation id="6237474966939441970">Aplikacja do robienia notatek rysikiem</translation>
- <translation id="6237481151388361546">Sprawdź połączenie z internetem i wybierz „Spróbuj ponownie”. Możesz też kliknąć „Otwórz w podstawowym edytorze”, aby skorzystać z ograniczonych opcji wyświetlania i edytowania.</translation>
- <translation id="623755660902014047">Tryb czytania</translation>
- <translation id="6238767809035845642">Tekst udostępniany przez inne urządzenie</translation>
- <translation id="6238923052227198598">Wyświetlaj najnowszą notatkę na ekranie blokady</translation>
 @@ -7799,11 +7815,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="6367853307713830174">Gemini wyświetla swoje działania i próbuje je potwierdzić, zanim skorzysta z informacji poufnych. W każdej chwili możesz przerwać działanie lub przejąć pełną kontrolę.</translation>
  <translation id="6367985768157257101">Odebrać przez Udostępnianie w pobliżu?</translation>
@@ -318,18 +270,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Nie udało się zainstalować maszyny wirtualnej. Spróbuj jeszcze raz lub skontaktuj się z administratorem. Kod błędu: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Unoś palec, by odcisk był dokładniejszy</translation>
  <translation id="7267898843336437186">Wybierz folder, który może widzieć ta witryna</translation>
-@@ -9191,10 +9208,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
- <translation id="7348093485538360975">Klawiatura ekranowa</translation>
- <translation id="734813941605705678">Wymagana jest synchronizacja</translation>
- <translation id="7348920948593871738">Kamera jest wyłączona w ustawieniach systemowych Maca</translation>
- <translation id="7349010927677336670">Płynność obrazu</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} hasło zostało zapisane tylko na tym urządzeniu}few{{COUNT} hasła zostały zapisane tylko na tym urządzeniu}many{{COUNT} haseł zostało zapisanych tylko na tym urządzeniu}other{{COUNT} hasła zostało zapisane tylko na tym urządzeniu}}</translation>
-+<translation id="7351036311845404642">Ślad stosu</translation>
- <translation id="7352651011704765696">Coś poszło nie tak</translation>
- <translation id="7353261921908507769">Twoje kontakty mogą udostępniać Ci dane, gdy znajdują się w pobliżu. Przesyłanie danych nie rozpocznie się bez Twojej zgody.</translation>
- <translation id="7353432112255316844">Potwierdź, że to Ty</translation>
- <translation id="735361434055555355">Instaluję Linuksa...</translation>
- <translation id="7356506068433555887">Palma</translation>
 @@ -9368,11 +9386,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
  <translation id="7465635034594602553">Coś poszło nie tak. Zaczekaj kilka minut, a potem uruchom <ph name="APP_NAME" /> ponownie.</translation>
  <translation id="7465777686629334728">Usuń zarządzane środowisko programistyczne (<ph name="SPECIFIC_NAME" />)</translation>

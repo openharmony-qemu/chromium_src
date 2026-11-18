@@ -251,6 +251,7 @@
 <translation id="1168799042879144934">問 Google 有關上一個頁面的問題</translation>
 <translation id="116896278675803795">根據所選內容自動變更為相符的語言</translation>
 <translation id="1169496364218149825">{NUM_SITES,plural, =1{已完成 1 個網站的審核}other{已完成 {NUM_SITES} 個網站的審核}}</translation>
+<translation id="1171126916421636890">未提供說明</translation>
 <translation id="1171515578268894665"><ph name="ORIGIN" /> 要求連接 HID 裝置</translation>
 <translation id="1172750555846831341">短邊翻頁</translation>
 <translation id="1173036203040243666">此分頁已連線至藍牙裝置</translation>
@@ -3032,6 +3033,7 @@
 <translation id="3275778913554317645">在視窗中開啟</translation>
 <translation id="3277214528693754078">透過文字游標導覽 (鍵盤瀏覽)</translation>
 <translation id="3279092821516760512">所選聯絡人在附近時可與您分享內容。您必須選擇接受，系統才能傳送檔案。</translation>
+<translation id="3280172912113104877">此擴展程式無權瀏覽其他網站</translation>
 <translation id="3280237271814976245">另存為(&amp;A)…</translation>
 <translation id="3280243678470289153">繼續使用 Chrome</translation>
 <translation id="3282210178675490297">正在與 <ph name="APP_NAME" /> 共用此標籤</translation>
@@ -4259,6 +4261,7 @@
 <translation id="4193251682249731404">可信任的 CA</translation>
 <translation id="4193575319002689239">顯示資訊卡</translation>
 <translation id="419427585139779713">每次輸入一個音節</translation>
+<translation id="4194329256130969655">在無痕模式下啟用</translation>
 <translation id="4195643157523330669">在新分頁中開啟</translation>
 <translation id="4195814663415092787">開啟上次瀏覽的內容</translation>
 <translation id="4198268995694216131">其他網站</translation>
@@ -6884,6 +6887,7 @@
 <translation id="6234108445915742946">Chrome 的《服務條款》將於 3 月 31 日變更</translation>
 <translation id="6235208551686043831">開咗裝置相機。請將相機鏡頭對準 eSIM 卡嘅 QR 碼。</translation>
 <translation id="6237342324375264347"><ph name="SHARE_STATE" />群組「<ph name="GROUP_NAME" />」- <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
+<translation id="623736835601262897">此擴展程式無需任何特殊權限</translation>
 <translation id="6237474966939441970">觸控筆筆記應用程式</translation>
 <translation id="6237481151388361546">請變更互聯網連線並選擇「再試一次」。你亦能選擇「在基本編輯器中開啟」以使用有限的查看和編輯選項。</translation>
 <translation id="623755660902014047">閱讀模式</translation>
@@ -8337,6 +8341,7 @@
 <translation id="7348920948593871738">已關閉 Mac 系統設定中的攝錄機</translation>
 <translation id="7349010927677336670">影片流暢度</translation>
 <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} 個密碼只會儲存至此裝置。}other{{COUNT} 個密碼只會儲存至此裝置。}}</translation>
+<translation id="7351036311845404642">堆疊追蹤</translation>
 <translation id="7352651011704765696">發生問題</translation>
 <translation id="735288298862560236">{COUNT,plural, =0{無任何密碼}=1{正在檢查 {COUNT} 個密碼…}other{正在檢查 {COUNT} 個密碼…}}</translation>
 <translation id="7353261921908507769">聯絡人在附近時可與您分享內容。您必須選擇接受，系統才能傳送檔案。</translation>

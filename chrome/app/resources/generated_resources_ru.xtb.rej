@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/generated_resources_ru.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@
- <translation id="1168704243733734901">Недавняя тема, созданная искусственным интеллектом: <ph name="INDEX" />. Объект: <ph name="SUBJECT" />. Стиль: <ph name="STYLE" />. Настроение: <ph name="MOOD" />.</translation>
- <translation id="1168799042879144934">Спросить Google о предыдущей странице</translation>
- <translation id="116896278675803795">Автоматически устанавливать язык, соответствующий выбранному контенту</translation>
- <translation id="1169266963600477608">Настройки игры</translation>
- <translation id="1169435433292653700">В файле "<ph name="FILE_NAME" />" содержатся конфиденциальные или опасные данные. Сообщение от администратора: "<ph name="CUSTOM_MESSAGE" />".</translation>
-+<translation id="1171126916421636890">Нет описания</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> запрашивает разрешение на подключение к HID-устройству</translation>
- <translation id="1172750555846831341">Переплет по короткому краю</translation>
- <translation id="1173036203040243666">Эта вкладка подключена к устройству Bluetooth</translation>
- <translation id="1173332155861271669">Сведения о поставщиках Passpoint</translation>
- <translation id="1173894706177603556">Переименовать</translation>
 @@ -1258,11 +1261,11 @@
  <translation id="1833059747301212935">Быстро находите предстоящие мероприятия из календаря и недавние документы.</translation>
  <translation id="183445248400150852">Вы можете разрешить или запретить сайтам переопределять клавиши, например в играх и приложениях на удаленном рабочем столе.</translation>
@@ -88,18 +76,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="3141093262818886744">Все равно открыть</translation>
  <translation id="3141318088920353606">Говорите</translation>
  <translation id="3142562627629111859">Новая группа</translation>
-@@ -3347,10 +3352,11 @@
- <translation id="3277214528693754078">Навигация с помощью курсора (режим активного курсора)</translation>
- <translation id="3277594800340743211">Крупная тень</translation>
- <translation id="3278001907972365362">Требуются действия в аккаунте Google.</translation>
- <translation id="3279092821516760512">Выбранные контакты могут обмениваться с вами контентом, когда находятся поблизости. Передача данных не начинается без вашего согласия.</translation>
- <translation id="3279230909244266691">Подождите несколько минут. Запуск виртуальной машины…</translation>
-+<translation id="3280172912113104877">У этого расширения нет доступа к другим сайтам.</translation>
- <translation id="3280237271814976245">Сохранить &amp;как...</translation>
- <translation id="3280243678470289153">Продолжить в Chrome</translation>
- <translation id="3282210178675490297">Демонстрация вкладки здесь: <ph name="APP_NAME" /></translation>
- <translation id="328265255303378234">Невозможно возобновить сеанс</translation>
- <translation id="3283148363895519428">Чтобы продолжить настройку, следуйте инструкциям на экране телефона. Убедитесь, что устройство находится рядом и функция Bluetooth включена.</translation>
 @@ -3749,10 +3756,11 @@
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Если вы разрешите устройствам с ChromeOS отправлять автоматические отчеты в Google, это поможет нам определить, что нужно исправить и улучшить в первую очередь. Такие отчеты могут содержать данные о сбоях ChromeOS, используемых функциях и объеме памяти, который обычно задействован.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Разрешить или запретить отправку отчетов можно в любое время в настройках устройства ChromeOS вашего ребенка. Администратор домена может менять этот параметр в консоли администратора.<ph name="END_PARAGRAPH2" /></translation>
@@ -174,18 +150,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367">Другие действия для быстрой команды "<ph name="SHORTCUT_TITLE" />"</translation>
  <translation id="4168015872538332605">Некоторые настройки пользователя <ph name="PRIMARY_EMAIL" /> влияют на ваш аккаунт, когда используется система множественного входа.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> (последние цифры номера: <ph name="LAST_FOUR_DIGITS" />)</translation>
-@@ -4711,10 +4721,11 @@
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Только для <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Генеративный искусственный интеллект – экспериментальная технология, которая находится на раннем этапе разработки и пока доступна с ограничениями.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">Доверенные центры сертификации</translation>
- <translation id="4193575319002689239">Показывать карточки</translation>
- <translation id="419427585139779713">Вводить по слогам</translation>
-+<translation id="4194329256130969655">Разрешить в режиме Инкогнито</translation>
- <translation id="4195001808989442226">Не удается открыть Steam для Chromebook (бета-версия)</translation>
- <translation id="4195378859392041564">Выберите любую клавишу с помощью мыши. Затем нажмите клавишу на клавиатуре, чтобы выполнить настройку.</translation>
- <translation id="4195643157523330669">Открыть в новой вкладке</translation>
- <translation id="4195814663415092787">Ранее открытые вкладки</translation>
- <translation id="4198268995694216131">Другие сайты</translation>
 @@ -4753,11 +4764,11 @@
  <translation id="4220157655212610908">Использовать внешний электронный ключ</translation>
  <translation id="4220648711404560261">При активации произошла ошибка.</translation>
@@ -301,18 +265,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Упорядочить параллельный просмотр</translation>
  <translation id="6170470584681422115">Сэндвич</translation>
  <translation id="6170498031581934115">Не удалось включить отладку с ADB. Перейдите в настройки и повторите попытку.</translation>
-@@ -7629,10 +7644,11 @@
- <translation id="6234108445915742946">Условия использования Chrome будут обновлены 31 марта</translation>
- <translation id="6234474535228214774">Ожидание установки…</translation>
- <translation id="6235208551686043831">Камера устройства включена. Разместите QR-код eSIM перед объективом.</translation>
- <translation id="6237256594069101884">Проверьте новый URL</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> группа "<ph name="GROUP_NAME" />": <ph name="GROUP_CONTENTS" />. <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Этому расширению не нужны специальные права.</translation>
- <translation id="6237474966939441970">Приложение для создания заметок с помощью стилуса</translation>
- <translation id="6237481151388361546">Измените подключение к интернету и выберите "Повторить". Если вам достаточно ограниченных возможностей просмотра и редактирования, нажмите "Открыть в базовом редакторе".</translation>
- <translation id="623755660902014047">Режим чтения</translation>
- <translation id="6238767809035845642">Текст, полученный с другого устройства</translation>
- <translation id="6238923052227198598">Показывать последнюю заметку на заблокированном экране</translation>
 @@ -7823,11 +7839,11 @@
  <translation id="6367853307713830174">Gemini показывает ход своих действий и запрашивает подтверждение, прежде чем работать с конфиденциальной информацией. Вы можете в любой момент остановить помощника или взять управление на себя.</translation>
  <translation id="6367985768157257101">Принять через Обмен с окружением?</translation>
@@ -390,18 +342,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Не удалось установить виртуальную машину. Повторите попытку или обратитесь к администратору. Код ошибки: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Немного перемещайте палец, чтобы отсканировать его полностью.</translation>
  <translation id="7267898843336437186">Выберите папку, которая будет доступна этому сайту</translation>
-@@ -9219,10 +9236,11 @@
- <translation id="7348093485538360975">Экранная клавиатура</translation>
- <translation id="734813941605705678">Включите синхронизацию</translation>
- <translation id="7348920948593871738">Камера отключена в системных настройках macOS</translation>
- <translation id="7349010927677336670">Воспроизведение видео</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} пароль сохранен только на этом устройстве}one{{COUNT} пароль сохранен только на этом устройстве}few{{COUNT} пароля сохранено только на этом устройстве}many{{COUNT} паролей сохранено только на этом устройстве}other{{COUNT} пароля сохранено только на этом устройстве}}</translation>
-+<translation id="7351036311845404642">Трассировка стека</translation>
- <translation id="7352651011704765696">Ошибка</translation>
- <translation id="7353261921908507769">Ваши контакты могут обмениваться с вами контентом, когда находятся поблизости. Передача данных не начинается без вашего согласия.</translation>
- <translation id="7353432112255316844">Подтвердить личность</translation>
- <translation id="735361434055555355">Установка Linux...</translation>
- <translation id="7356506068433555887">Пальма</translation>
 @@ -9396,11 +9414,11 @@
  <translation id="7465635034594602553">Произошла ошибка. Запустите <ph name="APP_NAME" /> снова через несколько минут.</translation>
  <translation id="7465777686629334728">Удалить управляемую среду разработки (<ph name="SPECIFIC_NAME" />)</translation>

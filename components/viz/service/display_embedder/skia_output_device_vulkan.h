@@ -25,6 +25,8 @@ class VulkanContextProvider;
 
 namespace viz {
 
+class SkiaOutputDeviceVulkanUtils;
+
 class SkiaOutputDeviceVulkan final : public SkiaOutputDevice {
  public:
   SkiaOutputDeviceVulkan(
@@ -65,6 +67,8 @@ class SkiaOutputDeviceVulkan final : public SkiaOutputDevice {
 #endif
 
  private:
+  friend class SkiaOutputDeviceVulkanUtils;
+
   struct SkSurfaceSizePair {
    public:
     SkSurfaceSizePair();

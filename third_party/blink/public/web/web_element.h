@@ -53,6 +53,7 @@ namespace blink {
 class Element;
 class Image;
 class LayoutBox;
+class WebElementUtils;
 class WebLabelElement;
 
 enum class WebElementInteractionDisallowedReason {

@@ -106,6 +106,8 @@ class WatchTimeReporter;
 class WebAudioSourceProviderImpl;
 class WebContentDecryptionModule;
 class WebMediaPlayerEncryptedMediaClient;
+class WebMediaPlayerImplExt;
+class WebMediaPlayerImplUtils;
 class WebString;
 class WebURL;
 

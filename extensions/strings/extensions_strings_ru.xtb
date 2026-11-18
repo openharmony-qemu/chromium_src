@@ -65,6 +65,7 @@
 <translation id="3905761538810670789">Восстановить приложение</translation>
 <translation id="3908501907586732282">Включить расширение</translation>
 <translation id="3927932062596804919">Запретить</translation>
+<translation id="3976453919940566636">Расширение "<ph name="EXTENSION_NAME" />" запрашивает дополнительные права</translation>
 <translation id="3984413272403535372">Ошибка при подписи расширения.</translation>
 <translation id="4014432863917027322">Восстановить "<ph name="EXTENSION_NAME" />"?</translation>
 <translation id="4061696872429826774">Одна из программ на вашем компьютере установила расширение, которое может влиять на работу Chromium.

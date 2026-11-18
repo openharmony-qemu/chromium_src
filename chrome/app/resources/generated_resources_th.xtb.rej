@@ -12,30 +12,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="3799128412641261490">การตั้งค่าการเข้าถึงด้วยสวิตช์</translation>
  <translation id="3800764353337460026">รูปแบบของสัญลักษณ์</translation>
  <translation id="3800828618615365228">ข้อกำหนดเพิ่มเติมของ Google Chrome และ Chrome OS</translation>
-@@ -4402,21 +4410,22 @@
- <translation id="3965984916551757611">การแจ้งเตือน, Google Play</translation>
- <translation id="3966072572894326936">เลือกโฟลเดอร์อื่น...</translation>
- <translation id="3966094581547899417">รายละเอียดของฮอตสปอต</translation>
- <translation id="3967822245660637423">ดาวน์โหลดเสร็จสมบูรณ์</translation>
- <translation id="3968739731834770921">คะนะ</translation>
--<translation id="3970114302595058915">รหัส</translation>
-+<translation id="3970114302595058915">ID</translation>
- <translation id="397105322502079400">กำลังคำนวณ...</translation>
- <translation id="3971355433478412726">คำสั่งสำหรับ Gemini</translation>
- <translation id="3971764089670057203">ลายนิ้วมือที่ลงทะเบียนในคีย์ความปลอดภัยนี้</translation>
- <translation id="3973005893595042880">ไม่อนุญาตผู้ใช้รายนี้</translation>
- <translation id="3973660817924297510">กำลังตรวจสอบรหัสผ่าน (<ph name="CHECKED_PASSWORDS" /> จาก <ph name="TOTAL_PASSWORDS" />)…</translation>
- <translation id="3974514184580396500">ใช้ปุ่ม “ถัดไป” เพื่อเลื่อนโฟกัสไปข้างหน้าบนหน้าจอ</translation>
- <translation id="3975017815357433345">ทางหลวง</translation>
- <translation id="3975201861340929143">คำอธิบาย</translation>
- <translation id="3975565978598857337">ติดต่อเซิร์ฟเวอร์ของขอบเขตไม่สำเร็จ</translation>
- <translation id="3976108569178263973">ไม่มีเครื่องพิมพ์พร้อมใช้งาน</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" ได้ขอการอนุญาตเพิ่มเติม</translation>
- <translation id="397703832102027365">กำลังสิ้นสุดการทำงาน...</translation>
- <translation id="3977886311744775419">เครือข่ายประเภทนี้จะไม่ดาวน์โหลดอัปเดตอัตโนมัติ แต่คุณตรวจหาอัปเดตได้ด้วยตนเอง</translation>
- <translation id="3978325380690188371">คีย์ติดหนึบไม่พร้อมใช้งานเมื่อ ChromeVox เปิดอยู่</translation>
- <translation id="3978732922947854545">Chrome ช่วยปรับปรุง PDF ให้ดีขึ้น</translation>
- <translation id="3979093622823535817">เข้าร่วมการประชุม <ph name="MEETING_TITLE" /></translation>
 @@ -6999,11 +7013,11 @@
  <translation id="5801051031414037185">ตั้งค่าโทรศัพท์</translation>
  <translation id="5801568494490449797">ค่ากำหนด</translation>

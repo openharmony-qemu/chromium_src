@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/generated_resources_fr.xtb	(rejected hunks)
-@@ -4403,21 +4411,22 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
- <translation id="3965984916551757611">Notifications, Google Play</translation>
- <translation id="3966072572894326936">Choisir un autre dossier...</translation>
- <translation id="3966094581547899417">Détails du point d'accès</translation>
- <translation id="3967822245660637423">Téléchargement terminé</translation>
- <translation id="3968739731834770921">Kana</translation>
--<translation id="3970114302595058915">Identifiant</translation>
-+<translation id="3970114302595058915">ID</translation>
- <translation id="397105322502079400">Calcul en cours…</translation>
- <translation id="3971355433478412726">Instructions pour Gemini</translation>
- <translation id="3971764089670057203">Empreintes sur cette clé de sécurité</translation>
- <translation id="3973005893595042880">Utilisateur non autorisé</translation>
- <translation id="3973660817924297510">Vérification des mots de passe (<ph name="CHECKED_PASSWORDS" /> sur <ph name="TOTAL_PASSWORDS" />)…</translation>
- <translation id="3974514184580396500">Utilisez "Suivant" pour sélectionner l'élément suivant à l'écran</translation>
- <translation id="3975017815357433345">Autoroute</translation>
- <translation id="3975201861340929143">Explication</translation>
- <translation id="3975565978598857337">Échec de la tentative de contact du serveur correspondant à ce domaine</translation>
- <translation id="3976108569178263973">Aucune imprimante n'est disponible.</translation>
-+<translation id="3976453919940566636">"<ph name="EXTENSION_NAME" />" a demandé des autorisations supplémentaires</translation>
- <translation id="397703832102027365">Finalisation en cours…</translation>
- <translation id="3977886311744775419">Les mises à jour automatiques ne sont pas téléchargées sur ce type de réseau. Cependant, vous pouvez rechercher les mises à jour manuellement.</translation>
- <translation id="3978325380690188371">Touches rémanentes non disponibles quand ChromeVox est activé</translation>
- <translation id="3978732922947854545">Chrome améliore les PDF</translation>
- <translation id="3979093622823535817">Rejoindre la réunion <ph name="MEETING_TITLE" /></translation>
 @@ -6213,11 +6226,11 @@ Appuyez sur Ctrl+Alt+Baisser la luminosité pour faire un zoom arrière.</transl
  <translation id="5240931875940563122">Se connecter depuis un Android</translation>
  <translation id="5241689948221696942">Pour certains produits, des tableaux de comparaison résument les avis provenant du Web</translation>

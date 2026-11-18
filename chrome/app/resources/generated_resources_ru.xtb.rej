@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/generated_resources_ru.xtb	(rejected hunks)
-@@ -4406,21 +4414,22 @@
- <translation id="3965984916551757611">Уведомления, Google Play</translation>
- <translation id="3966072572894326936">Выбрать другую папку...</translation>
- <translation id="3966094581547899417">Сведения о точке доступа</translation>
- <translation id="3967822245660637423">Скачивание завершено.</translation>
- <translation id="3968739731834770921">Кана</translation>
--<translation id="3970114302595058915">Идентификатор</translation>
-+<translation id="3970114302595058915">ID</translation>
- <translation id="397105322502079400">Вычисление…</translation>
- <translation id="3971355433478412726">Инструкции для Gemini</translation>
- <translation id="3971764089670057203">Цифровые отпечатки на этом электронном ключе</translation>
- <translation id="3973005893595042880">Пользователю не разрешено выполнять ВМ.</translation>
- <translation id="3973660817924297510">Проверка паролей (<ph name="CHECKED_PASSWORDS" /> из <ph name="TOTAL_PASSWORDS" />)…</translation>
- <translation id="3974514184580396500">Нажмите "Далее", чтобы перейти к следующему элементу.</translation>
- <translation id="3975017815357433345">Шоссе</translation>
- <translation id="3975201861340929143">Описание</translation>
- <translation id="3975565978598857337">Не удалось связаться с областью сервера.</translation>
- <translation id="3976108569178263973">Нет доступных принтеров.</translation>
-+<translation id="3976453919940566636">Расширение "<ph name="EXTENSION_NAME" />" запрашивает дополнительные права</translation>
- <translation id="397703832102027365">Завершение…</translation>
- <translation id="3977886311744775419">Скачать обновления в вашей сети можно только вручную.</translation>
- <translation id="3978325380690188371">Режим залипания клавиш недоступен при включенной программе ChromeVox</translation>
- <translation id="3978732922947854545">Chrome делает PDF-файлы лучше</translation>
- <translation id="3979093622823535817">Присоединиться к встрече "<ph name="MEETING_TITLE" />"</translation>
 @@ -6216,11 +6229,11 @@
  <translation id="5240931875940563122">Войти с помощью телефона Android</translation>
  <translation id="5241689948221696942">Для некоторых товаров есть сравнительные таблицы, в которых собраны отзывы из интернета.</translation>

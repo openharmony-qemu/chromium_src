@@ -178,6 +178,7 @@ NoStatePrefetchContents::NoStatePrefetchContents(
       process_pid_(base::kNullProcessId),
       origin_(origin) {
   switch (origin) {
+    case ORIGIN_OMNIBOX:
     case ORIGIN_NAVIGATION_PREDICTOR:
       DCHECK(!initiator_origin_.has_value());
       break;

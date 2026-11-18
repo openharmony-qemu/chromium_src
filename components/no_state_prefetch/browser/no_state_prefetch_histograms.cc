@@ -36,6 +36,8 @@ std::string NoStatePrefetchHistograms::GetHistogramPrefix(Origin origin) {
       return "webcross";
     case ORIGIN_LINK_REL_NEXT:
       return "webnext";
+    case ORIGIN_OMNIBOX:
+      return "omnibox";
     case ORIGIN_NAVIGATION_PREDICTOR:
       return "navigationpredictor";
     case ORIGIN_MAX:

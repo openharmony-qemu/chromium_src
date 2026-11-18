@@ -28,28 +28,3 @@ diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/tou
  
  gfx::Vector2dF ComputeLineOffsetFromBottom(const gfx::SelectionBound& bound) {
    gfx::Vector2dF line_offset =
-@@ -637,16 +743,24 @@ void TouchSelectionController::OnSelectionChanged() {
- 
- bool TouchSelectionController::ActivateInsertionIfNecessary() {
-   DCHECK_NE(SELECTION_ACTIVE, active_status_);
- 
-   if (!insertion_handle_) {
-+#if BUILDFLAG(ARKWEB_MENU)
-+    insertion_handle_ = std::make_unique<TouchHandleExt>(
-+#else
-     insertion_handle_ = std::make_unique<TouchHandle>(
-+#endif
-         this, TouchHandleOrientation::CENTER, viewport_rect_);
-   }
- 
-+#if BUILDFLAG(ARKWEB_MENU)
-+  if (active_status_ == INACTIVE || response_pending_input_event_ == LONG_PRESS) {
-+#else
-   if (active_status_ == INACTIVE || response_pending_input_event_ == TAP ||
-       response_pending_input_event_ == LONG_PRESS) {
-+#endif
-     active_status_ = INSERTION_ACTIVE;
-     insertion_handle_->SetEnabled(true);
-     insertion_handle_->SetViewportRect(viewport_rect_);
-     response_pending_input_event_ = INPUT_EVENT_TYPE_NONE;
-     return true;

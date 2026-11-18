@@ -756,13 +756,22 @@ bool TouchSelectionController::ActivateInsertionIfNecessary() {
   DCHECK_NE(ActiveStatus::kSelectionActive, active_status_);
 
   if (!insertion_handle_) {
+#if BUILDFLAG(ARKWEB_MENU)
+    insertion_handle_ = std::make_unique<TouchHandleExt>(
+#else
     insertion_handle_ = std::make_unique<TouchHandle>(
+#endif
         this, TouchHandleOrientation::CENTER, viewport_rect_);
   }
 
+#if BUILDFLAG(ARKWEB_MENU)
+  if (active_status_ == ActiveStatus::kInactive ||
+      response_pending_input_event_ == InputEventType::kLongPress) {
+#else
   if (active_status_ == ActiveStatus::kInactive ||
       response_pending_input_event_ == InputEventType::kTap ||
       response_pending_input_event_ == InputEventType::kLongPress) {
+#endif
     active_status_ = ActiveStatus::kInsertionActive;
     insertion_handle_->SetEnabled(true);
     insertion_handle_->SetViewportRect(viewport_rect_);

@@ -579,6 +579,9 @@ void LocalFrame::Trace(Visitor* visitor) const {
   visitor->Trace(browser_interface_broker_proxy_);
   visitor->Trace(frame_visibility_observers_);
   visitor->Trace(window_controls_overlay_changed_delegate_);
+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
+  visitor->Trace(blank_screen_detector_);
+#endif
   Frame::Trace(visitor);
   Supplementable<LocalFrame>::Trace(visitor);
 }

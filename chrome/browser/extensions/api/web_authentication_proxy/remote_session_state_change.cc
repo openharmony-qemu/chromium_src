@@ -20,6 +20,10 @@
 #include "chrome/common/extensions/api/web_authentication_proxy.h"
 #include "extensions/browser/event_router.h"
 
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "chrome/common/chrome_paths.h"
+#endif
+
 namespace extensions {
 
 namespace {

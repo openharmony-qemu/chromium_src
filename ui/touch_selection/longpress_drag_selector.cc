@@ -19,7 +19,11 @@ LongPressDragSelector::LongPressDragSelector(
     LongPressDragSelectorClient* client)
     : client_(client),
       state_(SelectionState::kInactive),
-      has_longpress_drag_start_anchor_(false) {}
+      has_longpress_drag_start_anchor_(false) {
+#if BUILDFLAG(IS_ARKWEB)
+  utils_ = std::make_unique<LongPressDragSelectorUtils>(this);
+#endif
+}
 
 LongPressDragSelector::~LongPressDragSelector() {
 }

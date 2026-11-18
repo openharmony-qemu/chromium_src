@@ -184,4 +184,10 @@ interface ChromeRenderFrame {
   PdfPageCaptured(mojo_base.mojom.String16 contents,
                   string pdf_lang,
                   url.mojom.Url page_url);
+
+  // ArkWeb: request the renderer to re-run CapturePageText for translate
+  // language detection. Used by GetWebLanguageAsync when the browser-side
+  // cache is empty.
+  [EnableIf=arkweb_composite_render]
+  CapturePageTextForTranslate();
 };

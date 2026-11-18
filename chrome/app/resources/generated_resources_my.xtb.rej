@@ -17,26 +17,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">ထုတ်ယူပြီးပါပြီ</translation>
  <translation id="2355314311311231464">သင့်အကောင့် အသေးစိတ်များကို မရယူနိုင်သည့်အတွက် Provisioning မအောင်မြင်ပါ။ ထပ်စမ်းကြည့်ပါ။ အမှားကုဒ် - <ph name="ERROR_CODE" />။</translation>
  <translation id="2355477091455974894">စွမ်းအင်ချွေတာစနစ် ရွေးစရာများ</translation>
-@@ -3752,17 +3759,18 @@
- <translation id="3551320343578183772">တဘ် ပိတ်ရန်</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">ထွက်သည့်အခါ ဖယ်ရှားထားသည်</translation>
- <translation id="3553442438687311630">Microsoft အထောက်အထားစိစစ်ခြင်း</translation>
- <translation id="3554493885489666172">သင့်စက်ပစ္စည်းကို <ph name="PROFILE_NAME" /> က စီမံခန့်ခွဲသည်။ စီမံခန့်ခွဲသူများက ဤစက်ပေါ်ရှိ ပရိုဖိုင်အားလုံးမှ ဒေတာများကို ဝင်ကြည့်နိုင်သည်။</translation>
--<translation id="3555812735919707620">တိုးချဲ့မှုကို ဖယ်ရှားရန်</translation>
-+<translation id="3555812735919707620">Extension ကို ဖယ်ရှားရန်</translation>
- <translation id="3557101512409028104">Family Link ဖြင့် ဝဘ်ဆိုက် ကန့်သတ်ချက်များနှင့် အသုံးပြုချိန် ကန့်သတ်ချက်များ သတ်မှတ်ရန်</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS စက်များအား အလိုအလျောက် အစီရင်ခံစာများ ပို့ခွင့်ပြုခြင်းသည် ChromeOS တွင် ပြုပြင်နိုင်မည့်၊ ပိုမိုကောင်းမွန်နိုင်မည့်အရာများကို ဦးစားပေးလုပ်ဆောင်ရန် ကူညီပေးသည်။ ဤအစီရင်ခံစာများတွင် ChromeOS ရပ်တန့်သွားချိန်၊ အသုံးပြုထားသော ဝန်ဆောင်မှုများနှင့် ပုံမှန်အားဖြင့် အသုံးပြုထားသော မှတ်ဉာဏ်ပမာဏတို့ကဲ့သို့ အချက်များ ပါဝင်နိုင်ပါသည်။<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />သင့်ကလေး၏ ChromeOS စက် ဆက်တင်တွင် ဤအစီရင်ခံစာများ ခွင့်ပြုခြင်းကို အချိန်မရွေး စတင်နိုင်သည် (သို့) ရပ်တန့်နိုင်သည်။ သင်သည် ဒိုမိန်း စီမံခန့်ခွဲသူဖြစ်ပါက ဤဆက်တင်ကို စီမံခန့်ခွဲသူ ကွန်ဆိုးလ်တွင် ပြောင်းနိုင်သည်။<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">စခရင်ကို <ph name="DEVICE_NAME" /> သို့ ကာစ်လုပ်ခြင်း ရပ်ရန်</translation>
- <translation id="3559262020195162408">ဤစက်ပစ္စည်းပေါ်တွင် မူဝါဒကို ထည့်သွင်း၍မရပါ။</translation>
- <translation id="3559533181353831840"><ph name="TIME_LEFT" /> ခန့် ကျန်သည်</translation>
-+<translation id="3559702738171272112">ဝက်ဘ်ဆိုက် ထည့်ရန်</translation>
- <translation id="3560034655160545939">&amp;စာလုံးပေါင်းစစ်ဆေးခြင်း</translation>
- <translation id="3561201631376780358">လိပ်စာအားလုံး ကြည့်ရန်အတွက် ဘေးအကန့် ဖွင့်ရန်</translation>
- <translation id="3562423906127931518">ဤလုပ်ဆောင်ချက်သည် မိနစ်အနည်းငယ်ကြာနိုင်သည်။ Linux ကွန်တိန်နာကို စနစ်ထည့်သွင်းနေသည်။</translation>
- <translation id="3562655211539199254">သင့်ဖုန်းမှ လတ်တလော Chrome တဘ်များကို ကြည့်နိုင်သည်</translation>
- <translation id="356268274299520831">ဝဘ်ဆိုက်တွင် ပြောင်းရန်</translation>
 @@ -4426,10 +4434,11 @@
  <translation id="3974514184580396500">ဖန်သားပြင်တွင် သင့်အထူးပြသမှုကို အရှေ့သို့ရွှေ့ရန် “ရှေ့သို့” ခလုတ်ကိုသုံးပါ</translation>
  <translation id="3975017815357433345">အဝေးပြေးလမ်း</translation>

@@ -1,24 +1,4 @@
 diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/generated_resources_id.xtb	(rejected hunks)
-@@ -3753,17 +3760,18 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3551320343578183772">Tutup Tab</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">Dihapus saat Keluar</translation>
- <translation id="3553442438687311630">Microsoft Authentication</translation>
- <translation id="3554493885489666172">Perangkat Anda dikelola oleh <ph name="PROFILE_NAME" />. Administrator dapat mengakses data di profil mana pun di perangkat ini.</translation>
--<translation id="3555812735919707620">Buang ekstensi</translation>
-+<translation id="3555812735919707620">Hapus ekstensi</translation>
- <translation id="3557101512409028104">Setel pembatasan situs dan batas waktu pemakaian perangkat dengan Family Link</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Mengizinkan perangkat ChromeOS mengirim laporan otomatis akan membantu kami memprioritaskan hal-hal yang harus diperbaiki dan ditingkatkan di ChromeOS. Laporan tersebut dapat mencakup informasi seperti kapan ChromeOS mengalami error, fitur mana yang digunakan, dan berapa banyak memori yang biasanya digunakan.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Anda dapat mulai atau berhenti mengizinkan laporan ini kapan saja di setelan perangkat ChromeOS anak Anda. Jika Anda merupakan administrator domain, Anda dapat mengubah setelan ini di konsol admin.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Hentikan transmisi layar ke <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Gagal menginstal kebijakan di perangkat.</translation>
- <translation id="3559533181353831840">Sekitar <ph name="TIME_LEFT" /> lagi</translation>
-+<translation id="3559702738171272112">Tambah situs</translation>
- <translation id="3560034655160545939">&amp;Periksa ejaan</translation>
- <translation id="3561201631376780358">Buka Panel Samping untuk melihat Semua Bookmark</translation>
- <translation id="3562423906127931518">Proses ini dapat memerlukan waktu beberapa menit. Menyiapkan container Linux.</translation>
- <translation id="3562655211539199254">Lihat tab Chrome terbaru dari ponsel</translation>
- <translation id="356268274299520831">Ubah di Situs</translation>
 @@ -4428,10 +4436,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3974514184580396500">Gunakan “Berikutnya” untuk memindahkan fokus ke item berikutnya di layar</translation>
  <translation id="3975017815357433345">Jalan Raya</translation>

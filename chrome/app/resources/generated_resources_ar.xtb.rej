@@ -17,26 +17,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">تم التصدير بنجاح.</translation>
  <translation id="2355314311311231464">تعذَّرت عملية الإعداد بسبب عدم التمكّن من استرداد تفاصيل حسابك. يُرجى إعادة المحاولة. رمز الخطأ: <ph name="ERROR_CODE" /></translation>
  <translation id="2355477091455974894">خيارات توفير الطاقة</translation>
-@@ -3745,17 +3752,18 @@
- <translation id="3551320343578183772">إغلاق علامة التبويب</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">تم المحو عند الخروج</translation>
- <translation id="3553442438687311630">Microsoft Authentication</translation>
- <translation id="3554493885489666172">تتم إدارة جهازك من قِبل <ph name="PROFILE_NAME" />. يمكن للمشرفين الوصول إلى البيانات في أي ملف شخصي على هذا الجهاز.</translation>
--<translation id="3555812735919707620">إزالة الإضافة</translation>
-+<translation id="3555812735919707620">إزالة الامتداد</translation>
- <translation id="3557101512409028104">‏ضبط الحدود القصوى المسموح بها للقيود على المواقع الإلكترونية ووقت النظر إلى الشاشة باستخدام Family Link</translation>
- <translation id="3557267430539505890">‏<ph name="BEGIN_PARAGRAPH1" />إنّ السماح لأجهزة ChromeOS بإرسال تقارير تلقائية إلينا يساعدنا في التركيز على ما يجب إصلاحه وتحسينه في ChromeOS. يمكن أن تتضمّن هذه التقارير بيانات، مثل أوقات تعطُّل ChromeOS والميزات التي تتوقّف نتيجة للأعطال وحجم الذاكرة المستخدَم عادةً عند حدوث تلك الأعطال.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />من خلال إعدادات جهاز ChromeOS المخصَّص لطفلك، يمكنك في أي وقت السماح بإرسال هذه التقارير أو إيقاف إرسالها. وإذا كنت مشرفًا لنطاق، يمكنك تغيير هذا الإعداد من وحدة تحكُّم المشرف.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">إيقاف بث محتوى الشاشة على "<ph name="DEVICE_NAME" />"</translation>
- <translation id="3559262020195162408">تعذَّر تثبيت السياسة على الجهاز.</translation>
- <translation id="3559533181353831840">يتبقى <ph name="TIME_LEFT" /> تقريبًا</translation>
-+<translation id="3559702738171272112">إضافة موقع</translation>
- <translation id="3560034655160545939">&amp;التدقيق الإملائي</translation>
- <translation id="3561201631376780358">فتح اللوحة الجانبية للاطّلاع على جميع الإشارات المرجعية</translation>
- <translation id="3562423906127931518">‏قد تستغرق هذه العملية بضع دقائق. جارٍ إعداد حاوية نظام التشغيل Linux.</translation>
- <translation id="3562655211539199254">‏يمكنك عرض علامات تبويب Chrome الأخيرة من هاتفك.</translation>
- <translation id="356268274299520831">تغييرها على الموقع الإلكتروني</translation>
 @@ -4407,21 +4415,22 @@
  <translation id="3965984916551757611">‏الإشعارات، Google Play</translation>
  <translation id="3966072572894326936">اختيار مجلد آخر...</translation>

@@ -17,26 +17,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="2353910600995338714">Exportação com êxito</translation>
  <translation id="2355314311311231464">A Administração de contas falhou porque não foi possível obter os detalhes da sua conta. Tente novamente. Código de erro: <ph name="ERROR_CODE" />.</translation>
  <translation id="2355477091455974894">Opções de poupança de energia</translation>
-@@ -3741,17 +3748,18 @@ Quer pará-lo?</translation>
- <translation id="3551320343578183772">Fechar Separador</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">Apagar à saída</translation>
- <translation id="3553442438687311630">Autenticação da Microsoft</translation>
- <translation id="3554493885489666172">O seu dispositivo é gerido por <ph name="PROFILE_NAME" />. Os administradores conseguem aceder aos dados em qualquer perfil neste dispositivo.</translation>
--<translation id="3555812735919707620">Remover extensão</translation>
-+<translation id="3555812735919707620">Eliminar extensão</translation>
- <translation id="3557101512409028104">Defina restrições de Websites e limites de tempo de utilização com o Family Link</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Ao permitir que os dispositivos com ChromeOS enviem relatórios automáticos, ajuda-nos a dar prioridade ao que deve ser corrigido e melhorado no ChromeOS. Estes relatórios podem incluir informações como a altura em que o ChromeOS falha, que funcionalidades foram usadas e a quantidade de memória habitualmente usada.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Pode iniciar ou parar a autorização destes relatórios em qualquer altura nas definições do dispositivo com ChromeOS da criança. Se for um administrador de domínio, pode alterar esta definição na consola do administrador.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Parar transmissão do ecrã para <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Falha ao instalar a política no dispositivo.</translation>
- <translation id="3559533181353831840">Resta(m) cerca de <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Adicionar página de Internet</translation>
- <translation id="3560034655160545939">&amp;Verificação ortográfica</translation>
- <translation id="3561201631376780358">Abrir painel lateral para ver todos os marcadores</translation>
- <translation id="3562423906127931518">Este processo pode demorar alguns minutos. A configurar o contentor do Linux…</translation>
- <translation id="3562655211539199254">Veja os separadores recentes do Chrome do telemóvel.</translation>
- <translation id="356268274299520831">Alterar no site</translation>
 @@ -4405,21 +4413,22 @@ Quer pará-lo?</translation>
  <translation id="3965984916551757611">Notificações, Google Play</translation>
  <translation id="3966072572894326936">Escolher outra pasta...</translation>

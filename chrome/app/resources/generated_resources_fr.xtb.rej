@@ -1,24 +1,4 @@
 diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/generated_resources_fr.xtb	(rejected hunks)
-@@ -3739,17 +3746,18 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="3551320343578183772">Fermer l'onglet</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">Effacé en fin de session</translation>
- <translation id="3553442438687311630">Authentification Microsoft</translation>
- <translation id="3554493885489666172">Votre appareil est géré par <ph name="PROFILE_NAME" />. Les administrateurs ont accès aux données de tous les profils de cet appareil.</translation>
--<translation id="3555812735919707620">Supprimer l'extension</translation>
-+<translation id="3555812735919707620">Retirer l'extension</translation>
- <translation id="3557101512409028104">Définissez des restrictions liées aux sites Web et des limites de temps d'utilisation avec Family Link</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Autoriser les appareils ChromeOS à envoyer automatiquement des rapports nous aide à prioriser ce qu'il faut corriger et améliorer dans ChromeOS. Ces rapports peuvent inclure diverses informations (plantages de ChromeOS, fonctionnalités utilisées, quantité de mémoire généralement utilisée, etc.).<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Vous pouvez autoriser ou suspendre l'envoi de ces rapports à tout moment dans les paramètres de l'appareil ChromeOS de votre enfant. Si vous êtes administrateur de domaine, vous pouvez modifier ce paramètre dans la console d'administration.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Arrêter de caster l'écran sur <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Échec de l'installation de la règle sur l'appareil.</translation>
- <translation id="3559533181353831840">Il reste environ <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Ajouter un site Internet</translation>
- <translation id="3560034655160545939">&amp;Correcteur orthographique</translation>
- <translation id="3561201631376780358">Ouvrir le panneau latéral pour voir tous les favoris</translation>
- <translation id="3562423906127931518">Cette opération peut prendre quelques minutes. Configuration du conteneur Linux…</translation>
- <translation id="3562655211539199254">Affichez les onglets Chrome récents de votre téléphone</translation>
- <translation id="356268274299520831">Le modifier sur le site</translation>
 @@ -4403,21 +4411,22 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
  <translation id="3965984916551757611">Notifications, Google Play</translation>
  <translation id="3966072572894326936">Choisir un autre dossier...</translation>

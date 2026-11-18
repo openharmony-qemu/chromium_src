@@ -12,26 +12,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">Không truyền được màn hình</translation>
  <translation id="1185924365081634987">Bạn cũng có thể thử <ph name="GUEST_SIGNIN_LINK_START" />duyệt với tư cách khách<ph name="GUEST_SIGNIN_LINK_END" /> để khắc phục lỗi mạng này.</translation>
  <translation id="1187214683155615962">Cảnh báo vấn đề về hiệu suất</translation>
-@@ -3753,17 +3760,18 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
- <translation id="3551320343578183772">Đóng Thẻ</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">Xóa khi thoát</translation>
- <translation id="3553442438687311630">Xác thực Microsoft</translation>
- <translation id="3554493885489666172">Thiết bị của bạn do <ph name="PROFILE_NAME" /> quản lý. Quản trị viên có thể truy cập vào dữ liệu trong bất kỳ hồ sơ nào trên thiết bị này.</translation>
--<translation id="3555812735919707620">Xóa tiện ích</translation>
-+<translation id="3555812735919707620">Gỡ tiện ích mở rộng</translation>
- <translation id="3557101512409028104">Đặt các hạn chế về trang web và giới hạn thời gian sử dụng thiết bị bằng Family Link</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Việc bạn cho phép các thiết bị ChromeOS gửi báo cáo tự động sẽ giúp chúng tôi sắp xếp thứ tự ưu tiên cho những vấn đề cần khắc phục và cải thiện trong ChromeOS. Nội dung báo cáo có thể bao gồm thời điểm ChromeOS gặp sự cố, danh sách các tính năng bạn đã sử dụng và mức bộ nhớ thường được sử dụng.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Bạn có thể bắt đầu hoặc dừng cho phép các báo cáo này bất cứ lúc nào trong phần cài đặt thiết bị Chrome OS của con bạn. Nếu là quản trị viên miền, bạn có thể thay đổi chế độ cài đặt này trong bảng điều khiển dành cho quản trị viên.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Dừng truyền màn hình tới <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Không cài đặt được chính sách trên thiết bị.</translation>
- <translation id="3559533181353831840">Còn khoảng <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Thêm trang web</translation>
- <translation id="3560034655160545939">&amp;Kiểm tra chính tả</translation>
- <translation id="3561201631376780358">Mở Bảng điều khiển bên để xem Tất cả dấu trang</translation>
- <translation id="3562423906127931518">Quá trình này có thể mất vài phút. Đang thiết lập vùng chứa Linux.</translation>
- <translation id="3562655211539199254">Xem các thẻ Chrome mở gần đây trên điện thoại</translation>
- <translation id="356268274299520831">Đổi mật khẩu trên trang web</translation>
 @@ -4428,10 +4436,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
  <translation id="3974514184580396500">Dùng nút “Tiếp theo” để di chuyển tâm điểm về phía trước trên màn hình</translation>
  <translation id="3975017815357433345">Đường cao tốc</translation>

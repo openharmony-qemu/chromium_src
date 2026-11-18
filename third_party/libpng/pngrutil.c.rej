@@ -18,18 +18,3 @@ diff a/third_party/libpng/pngrutil.c b/third_party/libpng/pngrutil.c	(rejected h
     /* The three chunks, bKGD, hIST and tRNS *must* appear after PLTE and before
      * IDAT.  Prior to 1.6.0 this was not checked; instead the code merely
      * checked the apparent validity of a tRNS chunk inserted before PLTE on a
-@@ -1903,14 +1895,10 @@ png_handle_tRNS(png_structrp png_ptr, png_inforp info_ptr, png_uint_32 length)
-    {
-       png_ptr->num_trans = 0;
-       return;
-    }
- 
--   /* TODO: this is a horrible side effect in the palette case because the
--    * png_struct ends up with a pointer to the tRNS buffer owned by the
--    * png_info.  Fix this.
--    */
-    png_set_tRNS(png_ptr, info_ptr, readbuf, png_ptr->num_trans,
-        &(png_ptr->trans_color));
- }
- #endif
- 

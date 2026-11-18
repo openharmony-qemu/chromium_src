@@ -85,19 +85,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">إخفاء كلمة المرور</translation>
  <translation id="4565917129334815774">تخزين سجلّات النظام</translation>
  <translation id="4566170377336116390">‏إذا أردت التبديل بعد إتمام التسجيل، عليك إعادة ضبط جهازك على الإعدادات الأصلية (Powerwash).</translation>
-@@ -5904,11 +5916,11 @@
- <translation id="5024992827689317672">تم حذف البيانات</translation>
- <translation id="5026492829171796515">‏تسجيل الدخول لإضافة حساب Google</translation>
- <translation id="5026806129670917316">‏تفعيل شبكة Wi-Fi</translation>
- <translation id="5026874946691314267">عدم إظهار هذه الإشعارات مرة أخرى</translation>
- <translation id="5027550639139316293">شهادة البريد الإلكتروني</translation>
--<translation id="5027562294707732951">تثبيت الإضافة</translation>
-+<translation id="5027562294707732951">إضافة الملحق</translation>
- <translation id="5029287942302939687">تم ضبط كلمة المرور</translation>
- <translation id="5029873138381728058">‏تعذّر التحقّق من الأجهزة الافتراضية (VM).</translation>
- <translation id="503155457707535043">تنزيل التطبيقات</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{العناوين}=1{العناوين ({SELECTED_ITEMS})}two{العناوين ({SELECTED_ITEMS})}few{العناوين ({SELECTED_ITEMS})}many{العناوين ({SELECTED_ITEMS})}other{العناوين ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">يتعذّر إنشاء رمز الاستجابة السريعة.</translation>
 @@ -6218,11 +6231,11 @@
  <translation id="5240931875940563122">‏تسجيل الدخول باستخدام هاتف Android</translation>
  <translation id="5241689948221696942">تلخِّص جداول المقارنة المراجعات المنشورة على الويب لبعض المنتجات</translation>

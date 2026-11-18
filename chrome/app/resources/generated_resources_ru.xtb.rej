@@ -59,19 +59,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Скрыть пароль</translation>
  <translation id="4565917129334815774">Сохранить системные журналы</translation>
  <translation id="4566170377336116390">Чтобы сменить режим после регистрации, необходимо сбросить устройство до заводских настроек (Powerwash).</translation>
-@@ -5902,11 +5914,11 @@
- <translation id="5024992827689317672">Данные удалены.</translation>
- <translation id="5026492829171796515">Чтобы добавить аккаунт Google, войдите в него</translation>
- <translation id="5026806129670917316">Включить Wi-Fi</translation>
- <translation id="5026874946691314267">Больше не показывать это сообщение</translation>
- <translation id="5027550639139316293">Сертификат электронной почты</translation>
--<translation id="5027562294707732951">Установить расширение</translation>
-+<translation id="5027562294707732951">Добавить расширение</translation>
- <translation id="5029287942302939687">Пароль установлен</translation>
- <translation id="5029873138381728058">Не удалось проверить виртуальные машины.</translation>
- <translation id="503155457707535043">Скачивание приложений</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Адреса}=1{{SELECTED_ITEMS} адрес}one{{SELECTED_ITEMS} адрес}few{{SELECTED_ITEMS} адреса}many{{SELECTED_ITEMS} адресов}other{{SELECTED_ITEMS} адреса}}</translation>
- <translation id="5032430150487044192">Не удалось создать QR-код.</translation>
 @@ -6216,11 +6229,11 @@
  <translation id="5240931875940563122">Войти с помощью телефона Android</translation>
  <translation id="5241689948221696942">Для некоторых товаров есть сравнительные таблицы, в которых собраны отзывы из интернета.</translation>

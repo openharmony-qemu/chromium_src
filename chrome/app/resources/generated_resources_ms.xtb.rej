@@ -55,19 +55,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">Sembunyikan kata laluan</translation>
  <translation id="4565917129334815774">Simpan log sistem</translation>
  <translation id="4566170377336116390">Jika anda ingin menukar selepas pendaftaran, anda perlu membuat tetapan semula kilang (powerwash) peranti anda.</translation>
-@@ -5914,11 +5926,11 @@ Gunakan Ctrl + Alt + Kurangkan kecerahan untuk zum keluar.</translation>
- <translation id="5024992827689317672">Data dipadamkan</translation>
- <translation id="5026492829171796515">Log masuk untuk menambah Google Account</translation>
- <translation id="5026806129670917316">Hidupkan Wi-Fi</translation>
- <translation id="5026874946691314267">Jangan tunjukkannya lagi</translation>
- <translation id="5027550639139316293">Sijil E-mel</translation>
--<translation id="5027562294707732951">Tambahkan sambungan</translation>
-+<translation id="5027562294707732951">Tambah sambungan</translation>
- <translation id="5029287942302939687">Kata laluan anda telah ditetapkan</translation>
- <translation id="5029873138381728058">Gagal menyemak VM</translation>
- <translation id="503155457707535043">Apl sedang dimuat turun</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{Alamat}=1{Alamat ({SELECTED_ITEMS})}other{Alamat ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">Tidak dapat membuat Kod QR</translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangkan kecerahan untuk zum keluar.</translation>
  <translation id="5240931875940563122">Log masuk dengan telefon Android</translation>
  <translation id="5241689948221696942">Untuk sesetengah produk, jadual perbandingan meringkaskan ulasan daripada seluruh web</translation>

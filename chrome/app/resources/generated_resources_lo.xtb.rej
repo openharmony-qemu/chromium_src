@@ -68,19 +68,6 @@ diff a/chrome/app/resources/generated_resources_lo.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">ເຊື່ອງລະຫັດຜ່ານ</translation>
  <translation id="4565917129334815774">ເກັບຮັກສາບັນທຶກລະບົບໄວ້</translation>
  <translation id="4566170377336116390">ຫາກທ່ານຕ້ອງການສະຫຼັບຫຼັງຈາກການລົງທະບຽນ, ທ່ານຈະຕ້ອງຣີເຊັດອຸປະກອນຂອງທ່ານເປັນຄ່າຈາກໂຮງງານ (powerwash) ກ່ອນ.</translation>
-@@ -5913,11 +5925,11 @@
- <translation id="5024992827689317672">ລຶບຂໍ້ມູນແລ້ວ</translation>
- <translation id="5026492829171796515">ເຂົ້າສູ່ລະບົບເພື່ອເພີ່ມບັນຊີ Google</translation>
- <translation id="5026806129670917316">ເປີດ Wi-Fi</translation>
- <translation id="5026874946691314267">ຢ່າສະແດງອັນນີ້ອີກ</translation>
- <translation id="5027550639139316293">ໃບ​ຢັ້ງ​ຢືນອີເມວ</translation>
--<translation id="5027562294707732951">ເພີ່ມ​ສ່ວນ​ຂະ​ຫຍາຍ</translation>
-+<translation id="5027562294707732951">ເພີ່ມສ່ວນຂະຫຍາຍ</translation>
- <translation id="5029287942302939687">ຕັ້ງລະຫັດຜ່ານຂອງທ່ານແລ້ວ</translation>
- <translation id="5029873138381728058">ກວດສອບ VM ບໍ່ສຳເລັດ</translation>
- <translation id="503155457707535043">ກຳລັງດາວໂຫຼດແອັບ</translation>
- <translation id="5031769842769721381">{SELECTED_ITEMS,plural, =0{ທີ່ຢູ່}=1{ທີ່ຢູ່ ({SELECTED_ITEMS})}other{ທີ່ຢູ່ ({SELECTED_ITEMS})}}</translation>
- <translation id="5032430150487044192">ບໍ່ສາມາດສ້າງລະຫັດ QR ໄດ້</translation>
 @@ -6227,11 +6240,11 @@
  <translation id="5240931875940563122">ເຂົ້າສູ່ລະບົບດ້ວຍໂທລະສັບ Android</translation>
  <translation id="5241689948221696942">ສໍາລັບບາງຜະລິດຕະພັນ, ຕາຕະລາງການປຽບທຽບສະຫຼຸບຄຳຕິຊົມຈາກທົ່ວເວັບ</translation>

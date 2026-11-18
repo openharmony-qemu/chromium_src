@@ -83,7 +83,7 @@
 <translation id="4988792151665380515">匯出公開金鑰失敗。</translation>
 <translation id="501057610015570208">含有「kiosk_only」資訊清單屬性的應用程式只能在 ChromeOS Flex Kiosk 模式中安裝</translation>
 <translation id="5026754133087629784">Webview：<ph name="WEBVIEW_TAG_NAME" /></translation>
-<translation id="5027562294707732951">新增擴充功能</translation>
+<translation id="5027562294707732951">新增擴充程式</translation>
 <translation id="5039804452771397117">允許</translation>
 <translation id="5098647635849512368">找不到封裝使用的目錄絕對路徑。</translation>
 <translation id="5160071981665899014">無法載入指令碼的 JavaScript「<ph name="RELATIVE_PATH" />」。</translation>
@@ -96,7 +96,7 @@
 <translation id="5486326529110362464">私密金鑰必須存在輸入項目值。</translation>
 <translation id="5527463195266282916">試圖降級外掛程式。</translation>
 <translation id="5588033542900357244">(<ph name="RATING_COUNT" />)</translation>
-<translation id="5707185214361380026">無法載入下列來源的擴充功能：</translation>
+<translation id="5707185214361380026">無法載入以下來源的擴充程式：</translation>
 <translation id="5972529113578162692">這個裝置的管理員要求安裝「<ph name="EXTENSION_NAME" />」，因此無法解除安裝這個擴充功能。</translation>
 <translation id="6027032947578871493"><ph name="VENDOR_NAME" /> 提供的不明產品 <ph name="PRODUCT_ID" /> (序號：<ph name="SERIAL_NUMBER" />)</translation>
 <translation id="6068932090455285721">供應商 <ph name="VENDOR_ID" /> 提供的 <ph name="PRODUCT_NAME" /></translation>

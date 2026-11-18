@@ -1,24 +1,4 @@
 diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/generated_resources_th.xtb	(rejected hunks)
-@@ -3738,17 +3745,18 @@
- <translation id="3551320343578183772">ปิดแท็บ</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">ล้างเมื่อออก</translation>
- <translation id="3553442438687311630">การตรวจสอบสิทธิ์ของ Microsoft</translation>
- <translation id="3554493885489666172">อุปกรณ์ของคุณจัดการโดย <ph name="PROFILE_NAME" /> ผู้ดูแลระบบจะเข้าถึงข้อมูลของโปรไฟล์ใดก็ได้ในอุปกรณ์นี้</translation>
--<translation id="3555812735919707620">นำส่วนขยายออก</translation>
-+<translation id="3555812735919707620">ลบส่วนขยายออก</translation>
- <translation id="3557101512409028104">ตั้งค่าการจำกัดเว็บไซต์และจำกัดเวลาอยู่หน้าจอด้วย Family Link</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />การอนุญาตให้อุปกรณ์ Chrome OS ส่งรายงานอัตโนมัติจะช่วยให้เราจัดลำดับความสำคัญของสิ่งที่ต้องแก้ไขและปรับปรุงใน Chrome OS ได้ รายงานเหล่านี้ประกอบด้วยข้อมูลต่างๆ เช่น เวลาที่ ChromeOS ขัดข้อง ฟีเจอร์ที่ใช้ และจำนวนหน่วยความจำที่ใช้โดยปกติ<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />คุณเริ่มหรือหยุดการอนุญาตรายงานเหล่านี้ได้ทุกเมื่อในการตั้งค่าอุปกรณ์ Chrome OS ของบุตรหลาน หากเป็นผู้ดูแลระบบโดเมน คุณเปลี่ยนการตั้งค่านี้ได้ในคอนโซลผู้ดูแลระบบ<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">หยุดแคสต์หน้าจอไปยัง <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">ติดตั้งนโยบายในอุปกรณ์นี้ไม่สำเร็จ</translation>
- <translation id="3559533181353831840">ใช้เวลาอีก <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">เพิ่มไซต์</translation>
- <translation id="3560034655160545939">&amp;ตรวจตัวสะกด</translation>
- <translation id="3561201631376780358">เปิดแผงด้านข้างเพื่อดูบุ๊กมาร์กทั้งหมด</translation>
- <translation id="3562423906127931518">ขั้นตอนนี้อาจใช้เวลาสักครู่ กำลังตั้งค่าคอนเทนเนอร์ Linux</translation>
- <translation id="3562655211539199254">ดูแท็บ Chrome ล่าสุดจากโทรศัพท์ของคุณ</translation>
- <translation id="356268274299520831">เปลี่ยนในเว็บไซต์</translation>
 @@ -4127,11 +4135,11 @@
  <translation id="3796421550129770366"><ph name="LANGUAGE" /> ใช้ปุ่มลูกศรขวาเพื่อฟังตัวอย่างเสียง</translation>
  <translation id="3796648294839530037">เครือข่ายที่ชื่นชอบ:</translation>

@@ -1,24 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/generated_resources_ms.xtb	(rejected hunks)
-@@ -3753,17 +3760,18 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
- <translation id="3551320343578183772">Tutup Tab</translation>
- <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
- <translation id="3552780134252864554">Dikosongkan semasa Keluar</translation>
- <translation id="3553442438687311630">Pengesahan Microsoft</translation>
- <translation id="3554493885489666172">Peranti anda diurus oleh <ph name="PROFILE_NAME" />. Pentadbir dapat mengakses data dalam mana-mana profil pada peranti ini.</translation>
--<translation id="3555812735919707620">Alih keluar pelanjutan</translation>
-+<translation id="3555812735919707620">Keluarkan sambungan</translation>
- <translation id="3557101512409028104">Tetapkan sekatan laman web &amp; had masa skrin menggunakan Family Link</translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Tindakan membenarkan peranti ChromeOS menghantar laporan automatik dapat membantu kami memberikan keutamaan terhadap perkara yang perlu dibetulkan dan diperbaik pada ChromeOS. Laporan ini boleh mengandungi maklumat seperti waktu ranap sistem OS Chrome, ciri yang digunakan dan jumlah memori yang biasanya digunakan.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Anda boleh memulakan atau menghentikan tindakan membenarkan laporan ini pada bila-bila masa dalam tetapan peranti ChromeOS anak anda. Jika anda seorang pentadbir domain, anda boleh menukar tetapan ini dalam konsol pentadbiran.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Hentikan penghantaran skrin pada <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Gagal memasang dasar pada peranti.</translation>
- <translation id="3559533181353831840">Kira-kira <ph name="TIME_LEFT" /> lagi</translation>
-+<translation id="3559702738171272112">Tambahkan tapak</translation>
- <translation id="3560034655160545939">&amp;Semak ejaan</translation>
- <translation id="3561201631376780358">Buka Panel Sisi untuk melihat Semua Penanda Halaman</translation>
- <translation id="3562423906127931518">Proses ini mungkin mengambil masa beberapa minit. Menyediakan bekas Linux.</translation>
- <translation id="3562655211539199254">Lihat tab Chrome baru-baru ini daripada telefon anda</translation>
- <translation id="356268274299520831">Tukar Pada Laman</translation>
 @@ -4428,10 +4436,11 @@ Anda boleh mengurus tetapan akaun ini dengan memasang apl Family Link pada peran
  <translation id="3974514184580396500">Gunakan “Seterusnya” untuk menggerakkan fokus anda ke hadapan pada skrin</translation>
  <translation id="3975017815357433345">Lebuh Raya</translation>

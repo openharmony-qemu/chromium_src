@@ -3384,10 +3384,11 @@
 <translation id="3552780134252864554">結束時將遭到清除</translation>
 <translation id="3553442438687311630">Microsoft 驗證</translation>
 <translation id="3554493885489666172">你的裝置是由 <ph name="PROFILE_NAME" /> 管理。管理員可以存取此裝置上任一設定檔中的資料。</translation>
-<translation id="3555812735919707620">移除擴充功能</translation>
+<translation id="3555812735919707620">解除安裝延伸程式</translation>
 <translation id="3557101512409028104">透過 Family Link 設定網站限制和螢幕時間限制</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" /> - Gemini 正在處理你的工作...</translation>
 <translation id="3559079791149580653">停止將畫面投放到「<ph name="DEVICE_NAME" />」</translation>
+<translation id="3559702738171272112">新增網站</translation>
 <translation id="3560034655160545939">拼字檢查(&amp;S)</translation>
 <translation id="3561201631376780358">開啟側邊面板可查看所有書籤</translation>
 <translation id="356178838783806371">搜尋「<ph name="SEARCH_TERMS" />」</translation>
@@ -8209,7 +8210,7 @@
 <translation id="7256710573727326513">在分頁中開啟</translation>
 <translation id="7257173066616499747">Wi-Fi 網路</translation>
 <translation id="725758059478686223">列印服務</translation>
-<translation id="7257666756905341374">讀取你複製和貼上的資料</translation>
+<translation id="7257666756905341374">讀取您複製和貼上的資料</translation>
 <translation id="7258192266780953209">轉換</translation>
 <translation id="7260206782629605806">如果降低門檻，就能使用細微的動作；如果提高門檻，動作就可能要誇張一點。</translation>
 <translation id="7260802376010589729">按下「c」表示放開滑鼠按鍵</translation>
@@ -8217,6 +8218,7 @@
 <translation id="7262004276116528033">這是由 <ph name="SAML_DOMAIN" /> 代管的登入服務。</translation>
 <translation id="7262162806583378242">瀏覽時選取畫面內容，即可使用 AI 購物、翻譯及搜尋</translation>
 <translation id="7262564444061174264">進一步瞭解導覽捷徑</translation>
+<translation id="7262594386509694692">存取<ph name="BEGIN_LINK"/>瀏覽器工具箱<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">這個設定檔是由 <ph name="PROFILE_MANAGER" /> 管理，對方可查看部分資訊，包括：</translation>
 <translation id="7264695323040866038">一律使用 <ph name="APP" /> 應用程式開啟支援的網頁連結嗎？</translation>
 <translation id="7267898843336437186">選取這個網站能夠查看的資料夾</translation>

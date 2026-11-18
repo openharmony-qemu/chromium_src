@@ -188,6 +188,15 @@ test("native_theme_unittests") {
   if (is_android) {
     sources += [ "os_settings_provider_android_unittest.cc" ]
   }
+
+  if (is_arkweb && defined(arkweb_test) && arkweb_test) {
+    sources += [ "//arkweb/chromium_ext/ui/native_theme/native_theme_aura_utils_unittest.cc" ]
+    deps += [
+      "//arkweb/ohos_adapter_ndk/mock_ndk_api:mock_base_ohos",
+      "//content/public/child",
+      "//testing/gmock",
+    ]
+  }
 }
 
 if (is_android) {

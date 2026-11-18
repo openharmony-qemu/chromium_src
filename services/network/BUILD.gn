@@ -9,6 +9,10 @@ import("//net/features.gni")
 import("//services/network/public/cpp/features.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
+
 component("network_service") {
   sources = [
     "accept_ch_frame_interceptor.cc",

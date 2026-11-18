@@ -1032,6 +1032,10 @@ MockEGLInterface::GetGLProcAddress(const char* name) {
   if (name_view == "eglSetBlobCacheFuncsANDROID")
     return reinterpret_cast<GLFunctionPointerType>(
         Mock_eglSetBlobCacheFuncsANDROID);
+#if BUILDFLAG(IS_ARKWEB)
+  if (name_view == "eglSetDamageRegionKHR")
+    return reinterpret_cast<GLFunctionPointerType>(Mock_eglSetDamageRegionKHR);
+#endif
   if (name_view == "eglSetValidationEnabledANGLE")
     return reinterpret_cast<GLFunctionPointerType>(
         Mock_eglSetValidationEnabledANGLE);

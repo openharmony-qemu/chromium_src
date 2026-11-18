@@ -3609,6 +3609,12 @@ EGL_FUNCTIONS = [
     ],
     'arguments': 'EGLDisplay dpy, EGLSetBlobFuncANDROID set, EGLGetBlobFuncANDROID get',
   },
+  # ArkWeb partial damage.
+  {
+    'return_type': 'EGLBoolean',
+    'names': ['eglSetDamageRegionKHR'],
+    'arguments': 'EGLDisplay dpy, EGLSurface surface, EGLint* rects, EGLint n_rects',
+  },
   {
     'return_type': 'void',
     'versions': [

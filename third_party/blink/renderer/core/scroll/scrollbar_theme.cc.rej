@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/scroll/scrollbar_theme.cc b/third_party/blink/renderer/core/scroll/scrollbar_theme.cc	(rejected hunks)
-@@ -29,10 +29,11 @@
- 
- #include "build/build_config.h"
- #include "cc/input/scroll_utils.h"
- #include "cc/input/scrollbar.h"
- #include "third_party/blink/public/common/input/web_mouse_event.h"
-+#include "third_party/blink/renderer/core/paint/paint_info.h"
- #include "third_party/blink/renderer/core/scroll/scrollable_area.h"
- #include "third_party/blink/renderer/core/scroll/scrollbar.h"
- #include "third_party/blink/renderer/core/scroll/scrollbar_theme_overlay_mock.h"
- #include "third_party/blink/renderer/platform/graphics/color.h"
- #include "third_party/blink/renderer/platform/graphics/graphics_context.h"
 @@ -305,31 +315,36 @@ void ScrollbarTheme::PaintTrackBackgroundAndButtons(GraphicsContext& context,
                             DisplayItem::kScrollbarTrackAndButtons, rect);
  

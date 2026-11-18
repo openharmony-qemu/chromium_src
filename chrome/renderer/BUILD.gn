@@ -18,6 +18,10 @@ import("//pdf/features.gni")
 import("//testing/libfuzzer/fuzzer_test.gni")
 import("//third_party/widevine/cdm/widevine.gni")
 import("//tools/grit/grit_rule.gni")
+
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
 import("//ui/webui/webui_features.gni")
 
 assert(enable_supervised_users)
@@ -448,6 +452,10 @@ static_library("renderer") {
       "searchbox/searchbox_extension.cc",
       "searchbox/searchbox_extension.h",
     ]
+  }
+
+  if (is_arkweb && arkweb_js_on_document_end) {
+    deps += [ "//components/js_injection/renderer" ]
   }
 }
 

@@ -37,6 +37,7 @@ component("service") {
     "gpu_config.h",
     "gpu_init.cc",
     "gpu_init.h",
+    "//arkweb/chromium_ext/gpu/ipc/service/gpu_init_ext.h",
     "gpu_init_2.cc",
     "gpu_init_2.h",
     "gpu_watchdog_thread.cc",

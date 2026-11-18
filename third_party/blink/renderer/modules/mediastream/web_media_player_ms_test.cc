@@ -423,6 +423,7 @@ class MockWebVideoFrameSubmitter : public WebVideoFrameSubmitter {
   MOCK_METHOD1(SetForceSubmit, void(bool));
   MOCK_METHOD1(SetForceBeginFrames, void(bool));
   MOCK_CONST_METHOD0(IsDrivingFrameUpdates, bool());
+  MOCK_METHOD(void, ResetDroppedFrameMetrics, (), (override));
   MOCK_CONST_METHOD0(GetExpectedDisplayTime, std::optional<base::TimeTicks>());
 
   void Initialize(cc::VideoFrameProvider* provider,
@@ -593,6 +594,7 @@ class TestMediaPlayerClient final
   bool CouldPlayIfEnoughData() const override;
   void OnRequestVideoFrameCallback() override;
   void OnPictureInPictureStateChange() override {}
+  void UpdatePictureInPictureSurface() override {}
   void Detach() { test_ = nullptr; }
 
  private:

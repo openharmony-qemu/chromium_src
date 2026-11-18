@@ -32,6 +32,8 @@
 
 namespace blink {
 
+class DelayUtils;
+
 // Implementation of a generic delay line with no dependencies.  It does not
 // have any thread affinity and there is no consideration on thread safety.
 class PLATFORM_EXPORT Delay final {
@@ -39,6 +41,8 @@ class PLATFORM_EXPORT Delay final {
   Delay(double max_delay_time,
         float sample_rate,
         unsigned render_quantum_frames);
+
+  friend class DelayUtils;
 
   // Handles k-rate processing.  Call `SetDelayFrames()` or `SetDelayTime()` to
   // set the delay before calling this function.

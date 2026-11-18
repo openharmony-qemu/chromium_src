@@ -155,6 +155,7 @@ Some features may be unavailable and changes to preferences won't be saved.</tra
 <translation id="2587622539943955767">Scan the QR code with your phone to download Chromium and sign in to your Google Account.</translation>
 <translation id="2587885422541096572">to search with Chromium.</translation>
 <translation id="2592940277904433508">Continue using Chromium</translation>
+<translation id="259482898795437589">{NUM_EXTENSIONS,plural, =1{Browser recommends that you remove it}other {Browser recommends that you remove them}}</translation>
 <translation id="259935314519650377">Failed to cache the downloaded installer. Error: <ph name="UNPACK_CACHING_ERROR_CODE" />.</translation>
 <translation id="2620436844016719705">System</translation>
 <translation id="2629740064077610681">Your organisation can see and manage browsing data, such as your bookmarks, history and passwords. It can't see browsing data in other Chromium profiles</translation>

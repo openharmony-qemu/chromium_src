@@ -1,52 +1,4 @@
 diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources/generated_resources_zh-CN.xtb	(rejected hunks)
-@@ -157,10 +158,11 @@
- <translation id="1094219634413363886">如果系统在此受管设备上开始录制，您会看到通知</translation>
- <translation id="1095879482467973146">网页版 Google 密码管理工具</translation>
- <translation id="109647177154844434">卸载 Parallels Desktop 会删除您的 Windows 映像，包括其所有应用、设置和数据。确定要继续吗？</translation>
- <translation id="1097016918605049747">无法翻译此网页</translation>
- <translation id="1097658378307015415">登录前，请先以访客身份进入，以便激活“<ph name="NETWORK_ID" />”网络。</translation>
-+<translation id="1098777419082098167">读取和更改您在所有登录过的设备上的浏览记录</translation>
- <translation id="1099962274138857708">从“<ph name="DEVICE_NAME" />”复制的图片</translation>
- <translation id="1100504063505580045">当前图标</translation>
- <translation id="1102759278139578486">无法下载主要节点标注文件。请稍后再试。</translation>
- <translation id="1103523840287552314">一律翻译<ph name="LANGUAGE" /></translation>
- <translation id="1104098698795583187">您将立即失去对此标签页分组的访问权限，并且该分组将从您的所有设备中删除</translation>
-@@ -603,10 +607,11 @@
- <translation id="1405779994569073824">已崩溃。</translation>
- <translation id="1406500794671479665">正在验证...</translation>
- <translation id="1407069428457324124">深色主题</translation>
- <translation id="1407135791313364759">全部打开</translation>
- <translation id="140723521119632973">移动网络激活</translation>
-+<translation id="1407865659932107504">截取您屏幕上的内容</translation>
- <translation id="1407970155431887387">点击即可打开<ph name="SEARCH_ENGINE_NAME" />的“修改”对话框</translation>
- <translation id="1408504635543854729">在“文件”应用中浏览此设备上的内容。相关内容受到管理员的限制，无法修改。</translation>
- <translation id="1408980562518920698">管理个人信息</translation>
- <translation id="1410197035576869800">应用图标</translation>
- <translation id="1410616244180625362">继续允许 <ph name="HOST" /> 使用您的摄像头</translation>
-@@ -1549,10 +1555,11 @@
- <translation id="2039464276165755892">当系统检测到有人在窥视时隐藏通知内容</translation>
- <translation id="2040460856718599782">糟糕！尝试验证您的身份时出现错误。请仔细检查您的登录凭据，然后重试。</translation>
- <translation id="2040822390690632244">更新、帮助、开发者选项</translation>
- <translation id="2040894699575719559">已阻止获取位置信息</translation>
- <translation id="2041246176170574368">安全更新即将终止。升级为新款 Chromebook 至少可节省 50 美元。</translation>
-+<translation id="2041681409552851212">此扩展程序将能够运行未经浏览器审核的代码。这可能不安全，仅在您清楚了解相关风险并确认操作安全的情况下，才应启用此功能。</translation>
- <translation id="2042279886444479655">使用中的配置文件</translation>
- <translation id="2044014337866019681">请确保您验证的账号是 <ph name="ACCOUNT" /> 以解锁会话。</translation>
- <translation id="2044750031738659219">{0,plural, =1{关闭访客模式}other{关闭访客模式（# 个窗口）}}</translation>
- <translation id="204497730941176055">Microsoft 证书模板名称</translation>
- <translation id="2045211794962848221">系统不会再显示这条特定消息</translation>
-@@ -1595,10 +1602,11 @@
- <translation id="2076672359661571384">中（推荐）</translation>
- <translation id="2078019350989722914">退出前先发提醒信息 (<ph name="KEY_EQUIVALENT" />)</translation>
- <translation id="2079053412993822885">如果您删除了自己的某个证书，则不能再用该证书标识自己的身份。</translation>
- <translation id="2079495302726689071">在新的<ph name="APP" />标签页中打开链接</translation>
- <translation id="2079545284768500474">撤消</translation>
-+<translation id="2079825939263178885">访问和控制您的浏览数据，包括浏览历史、下载历史、Cookie、表单数据、密码等</translation>
- <translation id="2079553700504470326">使用您的精确位置信息，而非基于 IP 地址的估计位置信息，以便获得最准确的 Gemini 结果。</translation>
- <translation id="2080070583977670716">更多设置</translation>
- <translation id="2081816110395725788">使用电池时让电源闲置</translation>
- <translation id="2082187087049518845">为标签页建组</translation>
- <translation id="2082510809738716738">选择一种主题背景颜色</translation>
 @@ -1804,10 +1813,11 @@
  <translation id="2219081237089444028">设置 <ph name="DEVICE_TYPE" /> 密码，以便更轻松地登录</translation>
  <translation id="2220529011494928058">报告问题</translation>
@@ -59,19 +11,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="2224444042887712269">此设置属于<ph name="OWNER_EMAIL" />。</translation>
  <translation id="2224551243087462610">修改文件夹名</translation>
  <translation id="2225927550500503913">虚拟卡已开启</translation>
-@@ -2009,11 +2019,11 @@
- <translation id="2349896577940037438">如果您已开启“其他网络与应用活动记录”设置，这些数据可能会被保存到您的 Google 账号中。您可在 account.google.com 上查看和删除您的数据以及更改您的账号设置。</translation>
- <translation id="2350133097354918058">已重新加载</translation>
- <translation id="2350182423316644347">正在初始化应用…</translation>
- <translation id="235028206512346451">如果您离开设备，设备屏幕就会自动锁定。当您位于设备前时，设备屏幕将会维持解锁状态更长时间。如果您没有设置屏幕锁定方式，您的设备将进入休眠状态，而不是锁定状态。</translation>
- <translation id="2351923523007389195">已允许 - <ph name="PERMISSION_DETAILS" />。请开启<ph name="LINK_BEGIN" />系统位置信息使用权<ph name="LINK_END" />。</translation>
--<translation id="2352662711729498748">&lt; 1MB</translation>
-+<translation id="2352662711729498748">&lt; 1 MB</translation>
- <translation id="2353168619378866466">打开分组</translation>
- <translation id="2353297238722298836">已允许使用摄像头和麦克风</translation>
- <translation id="2353910600995338714">已成功导出</translation>
- <translation id="2355314311311231464">未能成功配置，因为检索不到您的账号详情。请重试。错误代码：<ph name="ERROR_CODE" />。</translation>
- <translation id="2355477091455974894">节能模式选项</translation>
 @@ -2299,10 +2309,11 @@
  <translation id="2541002089857695151">优化全屏投放？</translation>
  <translation id="2541343621592284735">不允许使用摄像头和麦克风</translation>
@@ -108,18 +47,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="3562423906127931518">此过程可能需要几分钟的时间。正在设置 Linux 容器。</translation>
  <translation id="3562655211539199254">查看您手机中最近打开的 Chrome 标签页</translation>
  <translation id="356268274299520831">在网站上更改</translation>
-@@ -4291,10 +4307,11 @@
- <translation id="389901847090970821">选择键盘</translation>
- <translation id="3899457911440165602">删除证书时出错</translation>
- <translation id="3900966090527141178">导出密码</translation>
- <translation id="3903187154317825986">内置键盘</translation>
- <translation id="3903696968689283281">Wi-Fi 直连所有者信息：</translation>
-+<translation id="3903882377278268878">访问和操作您浏览器中的 Cookies</translation>
- <translation id="3904326018476041253">位置信息服务</translation>
- <translation id="3904572359926093799">拆分视图下大小调整手柄（可拖动）</translation>
- <translation id="3905761538810670789">修复应用</translation>
- <translation id="3906096710440765802">登录 Chrome 即可在所有设备上获取密码、书签等信息</translation>
- <translation id="3908501907586732282">启用扩展程序</translation>
 @@ -4404,10 +4421,11 @@
  <translation id="3974514184580396500">使用“下一项”即可在屏幕上向前移动焦点</translation>
  <translation id="3975017815357433345">公路</translation>
@@ -145,42 +72,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="404493185430269859">默认搜索引擎</translation>
  <translation id="4044964245574571633">使用 Microsoft OneDrive 存储空间</translation>
  <translation id="4045196801416070837">设备提示音</translation>
-@@ -4687,10 +4707,11 @@
- <translation id="4181602000363099176">20 倍</translation>
- <translation id="4181841719683918333">语言</translation>
- <translation id="4182339886482390129">“增强型安全浏览”功能有助于保护您免受危险的网站、下载内容和扩展程序的侵害</translation>
- <translation id="4184803915913850597">HID 设备 (<ph name="VENDOR_ID" />:<ph name="PRODUCT_ID" />)</translation>
- <translation id="418527077671811642"><ph name="WEBSITE" /> 将了解安全密钥的品牌和型号</translation>
-+<translation id="4186370088425159562">与协作的本机应用通信</translation>
- <translation id="4186749321808907788"><ph name="QUERY_NAME" /> - <ph name="DEFAULT_SEARCH_ENGINE_NAME" />搜索</translation>
- <translation id="4187424053537113647">正在设置 <ph name="APP_NAME" />…</translation>
- <translation id="4190446002599583608">利用 AI 搜索历史记录</translation>
- <translation id="4190492351494485814">在进行初始设置时，您需要连接到互联网才能将文件同步到 Chromebook</translation>
- <translation id="4190828427319282529">突出显示键盘焦点</translation>
-@@ -4842,10 +4864,11 @@
- <translation id="4286409554022318832"><ph name="NUM_OF_APPS" /> 个已安装的应用将被移除</translation>
- <translation id="4287099557599763816">屏幕阅读器</translation>
- <translation id="428715201724021596">正在连接到配置文件。这可能需要几分钟的时间。</translation>
- <translation id="4287157641315808225">是，启用 ChromeVox</translation>
- <translation id="4287502603002637393">{MUTED_NOTIFICATIONS_COUNT,plural, =1{显示}other{全部显示}}</translation>
-+<translation id="4289004521405268796">开启开发者模式即可使用此扩展程序，但请注意，此扩展程序无法被审核。</translation>
- <translation id="4289540628985791613">概述</translation>
- <translation id="428963538941819373">这些网站可以使用它们在您浏览 <ph name="HOST" /> 时保存的与您相关的信息</translation>
- <translation id="4289732974614035569">选择 PIN 码</translation>
- <translation id="4290791284969893584">关闭网页后，您已启动的任务可能会无法完成</translation>
- <translation id="4290826901752066702"><ph name="NUM" /> 位成员</translation>
-@@ -4985,10 +5008,11 @@
- <translation id="438503109373656455">小马</translation>
- <translation id="4385146930797718821">屏幕截图已复制到剪贴板</translation>
- <translation id="4385905942116811558">正在搜索蓝牙设备和 USB 设备</translation>
- <translation id="4385985255515673508">{NUM_EXTENSIONS,plural, =1{此扩展程序不再受支持，因此已停用}other{这些扩展程序不再受支持，因此已停用}}</translation>
- <translation id="4386604394450371010">概览</translation>
-+<translation id="4386813704801763616">开启开发者模式即可使用此扩展程序，但请务必确认您信任此扩展程序。它可能包含实验性功能，且尚未经过审核。</translation>
- <translation id="4387890294700445764">已泄露的密码</translation>
- <translation id="4388650384344483842">请输入至少 8 个字符</translation>
- <translation id="4390396490617716185"><ph name="FIRST_SWITCH" />、<ph name="SECOND_SWITCH" />、<ph name="THIRD_SWITCH" /> 和另外 <ph name="NUMBER_OF_OTHER_SWITCHES" /> 个开关键</translation>
- <translation id="439266289085815679">蓝牙配置由 <ph name="USER_EMAIL" /> 控制。</translation>
- <translation id="4392896746540753732">修改配置文件</translation>
 @@ -5230,10 +5254,11 @@
  <translation id="4562155266774382038">忽略建议</translation>
  <translation id="4562364000855074606">屏蔽在此 <ph name="DEVICE_TYPE" /> 上安装的应用。如要限制下载应用或内容，请前往 Google Play 设置。<ph name="BEGIN_LINK_LEARN_MORE" />了解详情<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -229,18 +120,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="7395008140803590549">无法删除证书</translation>
  <translation id="7395163818609347230">往右侧调整窗口大小</translation>
  <translation id="7395774987022469191">整个屏幕</translation>
-@@ -9896,10 +9930,11 @@
- <translation id="7814857791038398352">Microsoft OneDrive</translation>
- <translation id="7815583197273433531">修改“<ph name="EXTENSION_NAME" />”的快捷方式 <ph name="SHORTCUT" /></translation>
- <translation id="7815680994978050279">已屏蔽危险的下载内容</translation>
- <translation id="7817361223956157679">Linux 应用目前不支持屏幕键盘</translation>
- <translation id="7818135753970109980">已添加新主题背景（<ph name="EXTENSION_NAME" />）</translation>
-+<translation id="7819259957768717567">读取和更改您在一些网站上的数据</translation>
- <translation id="7819839686707222575">扩展程序是 Chrome 的插件，可帮助您事半功倍</translation>
- <translation id="7820400255539998692">请删除“<ph name="FILENAME" />”，以免使用此设备的他人看到您的密码</translation>
- <translation id="7820561748632634942">分配更多开关？</translation>
- <translation id="782057141565633384">复制视频地址(&amp;O)</translation>
- <translation id="7824665136384946951">您的组织已关闭“安全浏览”功能</translation>
 @@ -10183,10 +10218,11 @@
  <translation id="8004507136466386272">文字</translation>
  <translation id="8004582292198964060">浏览器</translation>
@@ -278,30 +157,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="8146177459103116374">如果您已在此设备上注册，就能<ph name="LINK2_START" />以现有用户的身份登录<ph name="LINK2_END" />。</translation>
  <translation id="8146287226035613638">添加您的首选语言并为它们排序。网站会尽可能以您的首选语言显示。这些偏好设置会与您的浏览器设置同步。<ph name="BEGIN_LINK_LEARN_MORE" />了解详情<ph name="END_LINK_LEARN_MORE" /></translation>
  <translation id="8146793085009540321">登录失败，请与管理员联系或重试。</translation>
-@@ -10614,10 +10651,11 @@
- <translation id="8289128870594824098">磁盘大小</translation>
- <translation id="8289509909262565712">欢迎使用 <ph name="DEVICE_OS" /></translation>
- <translation id="8291415872436043161">下载 Chrome</translation>
- <translation id="8291942417224950075">个人使用</translation>
- <translation id="8293206222192510085">添加书签</translation>
-+<translation id="8294282569826134620">读取您在所有登录过的设备上的浏览记录</translation>
- <translation id="8293957715257389063">深度搜索标签页中的内容</translation>
- <translation id="8294431847097064396">来源</translation>
- <translation id="8294476140219241086">标签页整理工具</translation>
- <translation id="8295449579927246485">实时翻译</translation>
- <translation id="8295450130892483256">安装 Microsoft 365</translation>
-@@ -10700,10 +10740,11 @@
- <translation id="8349826889576450703">启动器</translation>
- <translation id="8350789879725387295">在 Dock 中显示触控笔工具</translation>
- <translation id="8351316842353540018">始终显示无障碍设置选项</translation>
- <translation id="8351419472474436977">此扩展程序控制了您的代理设置，也就是说，它可以更改、破坏或窃听您在网上执行的任何操作。如果您不确定出现这种变化的原因，那么这种变化可能并不是您所希望的。</translation>
- <translation id="8351630282875799764">电池无法充电</translation>
-+<translation id="8351835748080111909">扩展程序</translation>
- <translation id="8352287103893778223">标签页分组标题</translation>
- <translation id="835238322900896202">卸载时出错。请通过终端进行卸载。</translation>
- <translation id="8353420862507374944">投放、保存和分享</translation>
- <translation id="8353683614194668312">该程序可以：</translation>
- <translation id="8354034204605718473">您孩子的 PIN 码已添加完毕</translation>
 @@ -11247,10 +11288,11 @@
  <translation id="8719665168401479425">使用面部动作执行操作</translation>
  <translation id="8720200012906404956">正在查找移动网络。<ph name="BEGIN_LINK" />了解详情<ph name="END_LINK" /></translation>

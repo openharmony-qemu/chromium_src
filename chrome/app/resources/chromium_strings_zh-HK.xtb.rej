@@ -18,18 +18,6 @@ diff a/chrome/app/resources/chromium_strings_zh-HK.xtb b/chrome/app/resources/ch
             • 重設部分 Chromium 設定及 Chromium 快速鍵
             <ph name="LINE_BREAK" />
             • 停用擴充程式
-@@ -143,10 +145,11 @@
- <translation id="2560420686485554789">Chromium 需要儲存空間的存取權才能下載檔案</translation>
- <translation id="2572494885440352020">Chromium 輔助工具</translation>
- <translation id="2575822587468774919">選取要使用「圖片搜尋」尋找的內容</translation>
- <translation id="2576118232315942160">如要在你的所有裝置上存取密碼和其他資料，請登入 Chromium</translation>
- <translation id="2592940277904433508">繼續使用 Chromium</translation>
-+<translation id="259482898795437589">{NUM_EXTENSIONS,plural, =1{建議您移除它}other {建議您移除它們}}</translation>
- <translation id="259935314519650377">無法快取已下載的安裝程式。錯誤代碼：<ph name="UNPACK_CACHING_ERROR_CODE" />。</translation>
- <translation id="2620436844016719705">系統</translation>
- <translation id="2629740064077610681">機構可查看和管理瀏覽資料 (例如書籤、記錄和密碼)，但無法查看其他 Chromium 設定檔中的瀏覽資料</translation>
- <translation id="2635452620547538388">請驗證你的身分，以在帳戶 <ph name="ACCOUNT_EMAIL" /> 中使用及儲存 Chromium 資料</translation>
- <translation id="2637732208198500597">{COUNT,plural, =0{「進階保護功能」要求你重新啟動 Chromium 以套用更新}=1{「進階保護功能」要求你重新啟動 Chromium 以套用更新。無痕式視窗不會重新開啟。}other{「進階保護功能」要求你重新啟動 Chromium 以套用更新。# 個無痕式視窗不會重新開啟。}}</translation>
 @@ -220,19 +223,21 @@
  <translation id="3366305173356742781">帳戶中的 Chromium 資料</translation>
  <translation id="3369405342922656244">使用「圖片搜尋」搜尋此頁面</translation>

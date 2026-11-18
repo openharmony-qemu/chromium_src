@@ -149,6 +149,7 @@
 <translation id="1095398697303758108">按兩下 Ctrl 鍵以使用加強版自動填入功能</translation>
 <translation id="1095879482467973146">網上 Google 密碼管理工具</translation>
 <translation id="1097016918605049747">翻譯唔到呢個頁面</translation>
+<translation id="1098777419082098167">讀取和變更您在所有登入過的裝置上的瀏覽記錄</translation>
 <translation id="1099962274138857708">從「<ph name="DEVICE_NAME" />」複製的圖片</translation>
 <translation id="1100040363679327583">檢視工作。問 Gemini</translation>
 <translation id="1100504063505580045">目前圖示</translation>
@@ -545,6 +546,7 @@
 <translation id="1407069428457324124">深色主題</translation>
 <translation id="1407135791313364759">全部開啟</translation>
 <translation id="140723521119632973">啟用流動網絡</translation>
+<translation id="1407865659932107504">截取您屏幕上的內容</translation>
 <translation id="1407970155431887387">㩒一下就可以打開 <ph name="SEARCH_ENGINE_NAME" /> 嘅編輯對話框</translation>
 <translation id="1410197035576869800">應用程式圖示</translation>
 <translation id="1410616244180625362">繼續允許 <ph name="HOST" /> 存取您的相機</translation>
@@ -1426,6 +1428,7 @@
 <translation id="2079053412993822885">如果您刪除了擁有的憑證之一，您將無法透過該憑證識別身分。</translation>
 <translation id="2079495302726689071">在新 <ph name="APP" />分頁中開啟連結</translation>
 <translation id="2079545284768500474">復原</translation>
+<translation id="2079825939263178885">存取和控制您的瀏覽數據，包括瀏覽記錄、下載記錄、Cookie、表單數據、密碼等</translation>
 <translation id="2080070583977670716">顯示更多設定</translation>
 <translation id="2081816110395725788">使用電池時閒置電源</translation>
 <translation id="2082187087049518845">將分頁分組</translation>
@@ -3910,6 +3913,7 @@
 <translation id="3900966090527141178">匯出密碼</translation>
 <translation id="3903187154317825986">內置鍵盤</translation>
 <translation id="3903696968689283281">Wi-Fi Direct 擁有者資料：</translation>
+<translation id="3903882377278268878">存取和操作您瀏覽器中的 Cookies</translation>
 <translation id="3904572359926093799">分割檢視嘅調整大小控點 (可以拖曳)</translation>
 <translation id="3909456989251621103">刪除伺服器憑證後，Chrome 就不會再用該憑證識別伺服器。</translation>
 <translation id="3909701002594999354">顯示所有控制項(&amp;C)</translation>
@@ -4255,6 +4259,7 @@
 <translation id="4182339886482390129">「強化安全瀏覽」可進一步保護您免受危險網站、下載檔案和擴充程式威脅</translation>
 <translation id="4184803915913850597">HID 裝置 (<ph name="VENDOR_ID" />：<ph name="PRODUCT_ID" />)</translation>
 <translation id="418527077671811642"><ph name="WEBSITE" /> 將會得知安全密鑰的製造商和型號</translation>
+<translation id="4186370088425159562">與協作的本機應用程式通訊</translation>
 <translation id="4190446002599583608">利用 AI 技術搜尋記錄</translation>
 <translation id="4190492351494485814">進行初始設定時，你需要連接互聯網才能將檔案同步至 Chromebook</translation>
 <translation id="4190828427319282529">突顯鍵盤焦點</translation>
@@ -8968,6 +8973,7 @@
 <translation id="7815583197273433531">編輯「<ph name="EXTENSION_NAME" />」的快速鍵 <ph name="SHORTCUT" /></translation>
 <translation id="7815680994978050279">已封鎖危險的下載項目</translation>
 <translation id="7818135753970109980">已新增以下主題背景：<ph name="EXTENSION_NAME" /></translation>
+<translation id="7819259957768717567">讀取和變更您在一些網站上的數據</translation>
 <translation id="7819839686707222575">擴充程式是 Chrome 的外掛程式，可助你事半功倍</translation>
 <translation id="7819968103441522596">&amp;還原</translation>
 <translation id="7820400255539998692">請刪除「<ph name="FILENAME" />」，讓此裝置的其他使用者無法查看您的密碼</translation>
@@ -9608,6 +9614,7 @@
 <translation id="8291415872436043161">下載 Chrome</translation>
 <translation id="8293206222192510085">新增書籤</translation>
 <translation id="8293957715257389063">在分頁中深入搜尋</translation>
+<translation id="8294282569826134620">讀取您在所有登入過的裝置上的瀏覽記錄</translation>
 <translation id="8294431847097064396">來源</translation>
 <translation id="8295449579927246485">即時翻譯</translation>
 <translation id="8295450130892483256">安裝 Microsoft 365</translation>

@@ -152,6 +152,7 @@
 <translation id="2587622539943955767">使用手机扫描二维码下载 Chromium，并登录您的 Google 账号。</translation>
 <translation id="2587885422541096572">即可使用 Chromium 搜索。</translation>
 <translation id="2592940277904433508">继续使用 Chromium</translation>
+<translation id="259482898795437589">{NUM_EXTENSIONS,plural, =1{建议您移除它}other {建议您移除它们}}</translation>
 <translation id="259935314519650377">未能缓存所下载的安装程序。错误：<ph name="UNPACK_CACHING_ERROR_CODE" />。</translation>
 <translation id="2620436844016719705">系统</translation>
 <translation id="2629740064077610681">您的组织可以查看和管理浏览数据，例如您的书签、历史记录和密码，但无法查看其他 Chromium 资料中的浏览数据</translation>

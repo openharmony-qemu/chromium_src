@@ -1108,7 +1108,7 @@
 <translation id="1834503245783133039">下載失敗：<ph name="FILE_NAME" /></translation>
 <translation id="1837292628323740716">在 <ph name="DEVICE_TYPE" /> 上啟用安全瀏覽強化防護功能</translation>
 <translation id="1837441256780906162">Microsoft OneDrive 已拒絕要求，請稍後再試。</translation>
-<translation id="1838374766361614909">清除搜尋</translation>
+<translation id="1838374766361614909">清除搜尋字詞</translation>
 <translation id="1839021455997460752">你的電子郵件地址</translation>
 <translation id="1841705068325380214">「<ph name="EXTENSION_NAME" />」已停用</translation>
 <translation id="184183613002882946">否，只使用 1 個切換工具</translation>
@@ -4030,7 +4030,7 @@
 <translation id="3995138139523574647">USB-C 裝置 (右後方連接埠)</translation>
 <translation id="3995963973192100066">播放動畫</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{為保護你的資料，系統已將權限從近期未造訪的一個網站移除}other{為保護你的資料，系統已將權限從近期未造訪的多個網站移除}}</translation>
-<translation id="399788104667917863">在工具列中固定</translation>
+<translation id="399788104667917863">釘選到工具列</translation>
 <translation id="3998431043924115701">瀏覽時提問</translation>
 <translation id="3998780825367526465">顯示分頁預覽圖片</translation>
 <translation id="3998976413398910035">管理印表機</translation>
@@ -7587,7 +7587,7 @@
 <translation id="6785915470941880363">反向捲動。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
 <translation id="67862343314499040">紫羅蘭色</translation>
 <translation id="6786480815699355166">只能翻譯支援的即時字幕語言</translation>
-<translation id="6786747875388722282">擴充功能</translation>
+<translation id="6786747875388722282">延伸程式</translation>
 <translation id="6786804673213172567">第 3 級：高</translation>
 <translation id="6787531944787756058">使用者名稱 <ph name="USER_EMAIL" /> 只會儲存到這部裝置。查看詳細資料</translation>
 <translation id="6787839852456839824">鍵盤快速鍵</translation>
@@ -9393,7 +9393,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">你輸入的 PIN 碼不相符</translation>
 <translation id="8137559199583651773">管理擴充功能</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{檢查 1 個可能不安全的擴充功能}other{檢查 {NUM_EXTENSIONS} 個可能不安全的擴充功能}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{查看 {NUM_EXTENSIONS} 個可能不安全的擴充程式}}</translation>
 <translation id="8138217203226449454">你要變更搜尋引擎嗎？</translation>
 <translation id="813858113027420189">在上方畫面開啟連結</translation>
 <translation id="8139440916039659819">游標加速</translation>

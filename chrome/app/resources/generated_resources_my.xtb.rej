@@ -1,56 +1,4 @@
 diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/generated_resources_my.xtb	(rejected hunks)
-@@ -249,11 +250,11 @@
- <translation id="1162213688509394031">ခေါင်းစဉ်ဘား ဖျောက်ရန်</translation>
- <translation id="1162479191445552288">စတင်ချိန်တွင် ဖွင့်ရန်</translation>
- <translation id="1163931534039071049">ဖရိန် အရင်းမြစ်အား ကြည့်ရန်</translation>
- <translation id="1164015913575846413">Alt + ကလစ်</translation>
- <translation id="1164891049599601209">လှည့်စားတတ်သော ဝဘ်ဆိုက်တွင် ထည့်ခဲ့သည်</translation>
--<translation id="1165039591588034296">အမှား</translation>
-+<translation id="1165039591588034296">ချို့ယွင်းချက်</translation>
- <translation id="1166212789817575481">ညာဘက်ရှိ တဲဘ်များကို ပိတ်ရန်</translation>
- <translation id="1166457390969131095">သင့် Google Account မှ စကားဝှက်နှင့် လျှို့ဝှက်ကီးများကို သုံးပြီး သိမ်းရန်</translation>
- <translation id="1166583374608765787">အမည်အပ်ဒိတ် ပြန်စိစစ်ရန်</translation>
- <translation id="1166596238782048887"><ph name="TAB_TITLE" /> သည် <ph name="DESK_TITLE" /> မျက်နှာပြင်တွင် ပါဝင်သည်</translation>
- <translation id="1167008614036441342">ကတ်ကို လတ်တလော အသုံးမပြုသဖြင့် ဖယ်ရှားထားသည်</translation>
-@@ -312,11 +314,11 @@
- <translation id="1195447618553298278">မှားရသည့်အကြောင်း မသိပါ။</translation>
- <translation id="1195558154361252544">သင်ခွင့်ပြုထားသည့် ဝဘ်ဆိုက်များအတွက်မှလွဲ၍ အကြောင်းကြားချက်များကို အလိုအလျောက် ပိတ်ထားသည်</translation>
- <translation id="1197088940767939838">လိမ္မော်ရောင်</translation>
- <translation id="11978075283960463">အက်ပ်တွင် သိမ်းထားသော ဒေတာ- <ph name="APP_SIZE" /></translation>
- <translation id="1198066799963193307">အမြင်ချို့တဲ့မှု စကားပြော တူးလ်များ</translation>
--<translation id="119944043368869598">အားလုံးထုတ်ပစ်ရန်</translation>
-+<translation id="119944043368869598">အားလုံး ရှင်းရန်</translation>
- <translation id="1199814941632954229">ဤအသိအမှတ်ပြုလက်မှတ် ပရိုဖိုင်များအတွက် အသိအမှတ်ပြုလက်မှတ်များကို ပေးနေသည်</translation>
- <translation id="120069043972472860">ကြည့်ရှု၍မရပါ</translation>
- <translation id="1201402288615127009">ရှေ့သို့</translation>
- <translation id="1202116106683864634">ဤလျှို့ဝှက်ကီးကို ဖျက်လိုသည်မှာ သေချာပါသလား။</translation>
- <translation id="1202596434010270079">Kiosk အက်ပ်ကို မွမ်းမံခဲ့သည်။ ကျေးဇူးပြုပြီး USB အချောင်းကို ဖယ်ရှားလိုက်ပါ။</translation>
-@@ -1264,11 +1267,11 @@
- <translation id="1833059747301212935">လတ်တလော မှတ်တမ်းများနှင့် နောင်လာမည့် ပြက္ခဒိန်အစီအစဉ်များကို အလွယ်တကူ ဝင်သုံးနိုင်သည်</translation>
- <translation id="183445248400150852">ဝဘ်ဆိုက်များသည် ဂိမ်းများ (သို့) အဝေးထိန်း ဒက်စ်တော့အက်ပ်များအတွက်ကဲ့သို့ သင့်ကီးဘုတ်၏ ဖြည့်သွင်းချက်ကို အစားထိုးရန် ဤဝန်ဆောင်မှုကို အသုံးပြုသည်</translation>
- <translation id="1834503245783133039">ဒေါင်းလုဒ်လုပ်ခြင်း မအောင်မြင်ပါ− <ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">Linux ကို အဆင့်မြှင့်နေသည်</translation>
- <translation id="1837441256780906162">Microsoft OneDrive က တောင်းဆိုချက်ကို ငြင်းပယ်လိုက်သည်။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</translation>
--<translation id="1838374766361614909">ရှာဖွေမှုကို ရှင်းပါ</translation>
-+<translation id="1838374766361614909">ရှာဖွေမှုကို ရှင်းရန်</translation>
- <translation id="1839021455997460752">သင့်အီးမေးလ်လိပ်စာ</translation>
- <translation id="1839540115464516994"><ph name="LOCATION" /> တွင် ပြပါ</translation>
- <translation id="1841616161104323629">ပျောက်ဆုံးနေသည့် စက်ပစ္စည်းမှတ်တမ်း။</translation>
- <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> ကို ပိတ်ထားပါသည်</translation>
- <translation id="184183613002882946">အသွင်တူခလုတ် 1 ခုသာ သုံးရန်</translation>
-@@ -1456,11 +1459,11 @@
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">ရပါတော့မည်</translation>
- <translation id="1969654639948595766">WebRTC စာသားမှတ်တမ်းများ (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">သင်ထည့်သည့် ဝဘ်ဆိုက်များသည် အမြဲပွင့်နေမည်ဖြစ်ပြီး ၎င်းတို့၏ မှတ်ဉာဏ်ကို ရှင်းမည်မဟုတ်ပါ။ <ph name="BEGIN_LINK" />သတ်မှတ်ထားသောဝဘ်ဆိုင်များ ဆက်ဖွင့်ထားခြင်းနှင့် ပတ်သက်ပြီး ပိုမိုလေ့လာရန်<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">လက်ရှိဝဘ်စာမျက်နှာ ဝင်ကြည့်ခြင်းအပေါ် အခြေခံပြီး အကြောင်းအရာကို ကြိုတင်ဖန်တီးထားသောကြောင့် ကြည့်ရှုရာတွင် ပိုမြန်ပါမည်</translation>
--<translation id="197288927597451399">သိမ်းမည်</translation>
-+<translation id="197288927597451399">ဆက်ထားရန်</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">CRL ဖြန့်ချိရေး အမှတ်များ</translation>
- <translation id="1974060860693918893">အဆင့်မြင့်</translation>
- <translation id="1974159333077206889">စပီကာအားလုံးနှင့် အသံတူသည်</translation>
- <translation id="1975841812214822307">ဖယ်ရှားရန်</translation>
 @@ -1819,10 +1823,11 @@
  <translation id="2219081237089444028">အလွယ်တကူ လက်မှတ်ထိုးဝင်နိုင်ရန် <ph name="DEVICE_TYPE" /> စကားဝှက် သတ်မှတ်ပါ</translation>
  <translation id="2220529011494928058">ပြဿနာ အစီရင်ခံရန်</translation>
@@ -81,19 +29,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">ထုတ်ယူပြီးပါပြီ</translation>
  <translation id="2355314311311231464">သင့်အကောင့် အသေးစိတ်များကို မရယူနိုင်သည့်အတွက် Provisioning မအောင်မြင်ပါ။ ထပ်စမ်းကြည့်ပါ။ အမှားကုဒ် - <ph name="ERROR_CODE" />။</translation>
  <translation id="2355477091455974894">စွမ်းအင်ချွေတာစနစ် ရွေးစရာများ</translation>
-@@ -2788,11 +2793,11 @@
- <translation id="286643536820867504">ပံ့ပိုးထားသော ဘာသာစကားများအတွက် စာတန်းများ အလိုအလျောက်ပြုလုပ်သည်။ အသံဖိုင်ကို စက်အတွင်း၌သာ ထားပါမည်။</translation>
- <translation id="286674810810214575">ပါဝါအရင်းအမြစ်ကို စစ်ဆေးနေသည်...</translation>
- <translation id="2867768963760577682">ပင်တွဲထားသည့် တဲပ်အဖြစ် ဖွင့်ရန်</translation>
- <translation id="2868746137289129307">ဤ ပရိုဂရမ်အဆက် ခေတ်နောက်ကျနေပြီး  လုပ်ငန်းမူဝါဒမှလုပ်ဆောင်မှုအားရပ်တန့်ထားပြီဖြစ်သည်။ဗားရှင်းအသစ်ရရှိနိုင်ပါက ၄င်းအား အလိုလျောက်လုပ်ဆောင်လာပါလိမ့်မည်။</translation>
- <translation id="2869511363030898130"><ph name="APP_NAME" /> အက်ပ်တွင် ဖွင့်ရန်</translation>
--<translation id="2870560284913253234">ဆိုက်</translation>
-+<translation id="2870560284913253234">ဝက်ဘ်ဆိုက်</translation>
- <translation id="2870909136778269686">အပ်ဒိတ်လုပ်နေသည်...</translation>
- <translation id="2871733351037274014">စာမျက်နှာများကို ကြိုဖွင့်ခြင်း</translation>
- <translation id="2871813825302180988">ဤအကောင့်သည် ဤစက်ပစ္စည်းပေါ်တွင် သုံးပြီးဖြစ်သည်။</translation>
- <translation id="287205682142673348">ပို့တ် ထပ်ဆင့်ပို့ခြင်း</translation>
- <translation id="287286579981869940"><ph name="PROVIDER_NAME" /> ထပ်ထည့်ရန်...</translation>
 @@ -3752,17 +3759,18 @@
  <translation id="3551320343578183772">တဘ် ပိတ်ရန်</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -114,19 +49,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">ဤလုပ်ဆောင်ချက်သည် မိနစ်အနည်းငယ်ကြာနိုင်သည်။ Linux ကွန်တိန်နာကို စနစ်ထည့်သွင်းနေသည်။</translation>
  <translation id="3562655211539199254">သင့်ဖုန်းမှ လတ်တလော Chrome တဘ်များကို ကြည့်နိုင်သည်</translation>
  <translation id="356268274299520831">ဝဘ်ဆိုက်တွင် ပြောင်းရန်</translation>
-@@ -4353,11 +4361,11 @@
- <translation id="3924788966103416622">ပြင်ပအက်ပ်သည် ဤ Chrome စက်ရှင်ကို အမှားရှာပြင်ရန်အတွက် အပြည့်အဝထိန်းချုပ်လိုသည်။ ၎င်းတွင် သင်သိမ်းထားသော ဒေတာ၊ ကွတ်ကီးနှင့် ဝဘ်ဆိုက်ဒေတာတို့ကို သုံးခွင့်နှင့် မည်သည့် URL သို့မဆို သွားနိုင်စွမ်းတို့ ပါဝင်သည်။</translation>
- <translation id="3925573269917483990">ကင်မရာ:</translation>
- <translation id="3925926055063465902">ဤစက်ပေါ်ရှိ အခြားအသုံးပြုသူများကလည်း ဤကွန်ရက်ကို သုံးနိုင်ပါသည်</translation>
- <translation id="3926002189479431949">Smart Lock ဖုန်း ပြောင်းသွားပြီ</translation>
- <translation id="3926410220776569451">ကင်မရာသုံးခွင့် ပိတ်ထားသည်</translation>
--<translation id="3927932062596804919">ငြင်းပယ်</translation>
-+<translation id="3927932062596804919">ပိတ်ပင်ရန်</translation>
- <translation id="3928570707778085600">ပြောင်းလဲမှုများကို <ph name="FILE_OR_FOLDER_NAME" /> သို့ သိမ်းလိုပါသလား။</translation>
- <translation id="3928659086758780856">မင်နည်းနေသည်</translation>
- <translation id="3929426037718431833">ဤနောက်ဆက်တွဲများက ယခုဝဘ်ဆိုက်ပေါ်ရှိ အချက်အလက်များကို ကြည့်ရှုပြီး ပြောင်းလဲနိုင်သည်။</translation>
- <translation id="3930155420525972941">အုပ်စုကို ဝင်းဒိုးအသစ်သို့ ရွှေ့ခြင်း</translation>
- <translation id="3930602610362250897">မူပိုင်ခွင့်ဖြင့် ကာကွယ်ထားသည့် အကြောင်းအရာကို ဖွင့်ရန်အတွက် ဝဘ်ဆိုက်များသည် အကြောင်းအရာ ကာကွယ်ရေးဝန်ဆောင်မှု သုံးရန် လိုအပ်နိုင်သည်</translation>
 @@ -4426,10 +4434,11 @@
  <translation id="3974514184580396500">ဖန်သားပြင်တွင် သင့်အထူးပြသမှုကို အရှေ့သို့ရွှေ့ရန် “ရှေ့သို့” ခလုတ်ကိုသုံးပါ</translation>
  <translation id="3975017815357433345">အဝေးပြေးလမ်း</translation>
@@ -139,58 +61,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">ChromeVox ဖွင့်ထားစဉ် ကပ်ခွာကီးများ မရနိုင်ပါ</translation>
  <translation id="3978732922947854545">Chrome သည် PDF များကို ပိုကောင်းစေသည်</translation>
  <translation id="3979093622823535817"><ph name="MEETING_TITLE" /> အစည်းအဝေးတက်ရန်</translation>
-@@ -4468,11 +4477,11 @@
- <translation id="3994530503403062649">သင့်တက်ဘလက်တွင် ခလုတ်များကို ရှာပါ</translation>
- <translation id="3994708120330953242">သင့်စကားဝှက်အချို့ကို ဒေတာကျိုးပေါက်မှုတွင် တွေ့သည်။ အကောင့်များလုံခြုံစေရန် ၎င်းတို့ကို ယခုပြောင်းပါ။</translation>
- <translation id="3994878504415702912">&amp;ဇူးမ်</translation>
- <translation id="3995138139523574647">USB-C ကိရိယာ (ညာဘက် နောက်ပိုင်း ပို့တ်)</translation>
- <translation id="3995963973192100066">လှုပ်ရှားသက်ဝင်ပုံများ ဖွင့်ရန်</translation>
--<translation id="399788104667917863">ကိရိယာဘားတွင် ပင်ထိုးရန်</translation>
-+<translation id="399788104667917863">တူးလ်ဘားတွင် မှတ်သားရန်</translation>
- <translation id="3998780825367526465">တဘ်၏ အစမ်းကြည့်ရှုသည့်ပုံများ ပြပါ</translation>
- <translation id="3998976413398910035">ပရင်တာများကို စီမံခန့်ခွဲရန်</translation>
- <translation id="4000360130639414007">Android အက်ပ်များ (သို့) Google Play Store ကို သုံးနိုင်မည်မဟုတ်ပါ</translation>
- <translation id="4001540981461989979">ရွှေ့သည့်အခါ မောက်စ်ကာဆာကို မြင်သာစေရန်</translation>
- <translation id="4002347779798688515">မိုဘိုင်းကွန်ရက်ဝန်ဆောင်မှုပေးသူကို လော့ခ်ပိတ်ထားပါက ဒေါင်းလုဒ်လုပ်ထားသော ပရိုဖိုင်ကို သုံးနိုင်မည်မဟုတ်ပါ။ အကူအညီအတွက် သင့်ဝန်ဆောင်မှုပေးသူထံ ဆက်သွယ်ပါ။</translation>
-@@ -4687,11 +4697,11 @@
- <translation id="4158364720893025815">အောင်မြင်သည်</translation>
- <translation id="4159784952369912983">ခရမ်း</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{ရွေးထားသောတဘ်ကို မျှဝေခြင်းသည် မျှဝေမှုကန့်သတ်ချက်ကို ကျော်လွန်ပါမည်}other{တဘ် # ခုကို မျှဝေခြင်းသည် မျှဝေမှုကန့်သတ်ချက်ကို ကျော်လွန်ပါမည်}}</translation>
- <translation id="4163560723127662357">အမည်မသိ ကီးဘုတ်</translation>
- <translation id="4165942112764990069"><ph name="USER_EMAIL" /> သည် ခိုင်မာသော အဖွဲ့အစည်းတွင် ရှိမနေပါ။ သင့်စီမံခန့်ခွဲသူထံ ဆက်သွယ်ပါ။ သင်သည် စီမံခန့်ခွဲသူဖြစ်ပါက ဤနေရာသို့ ဝင်ကြည့်ပြီး သင့်အဖွဲ့အစည်းကို စနစ်ထည့်သွင်းနိုင်သည်- g.co/ChromeEnterpriseAccount</translation>
--<translation id="4165986682804962316">ဝက်ဆိုက် ဆက်တင်များ</translation>
-+<translation id="4165986682804962316">ဝက်ဘ်ဆိုက် ဆက်တင်</translation>
- <translation id="4167212649627589331"><ph name="APP_NAME" /> က <ph name="DEVICE_NAME" /> ကို သုံးရန် ကြိုးစားနေသည်။ သုံးခွင့်ပြုရန် <ph name="DEVICE_NAME" /> ကိုယ်ရေးအချက်အလက်လုံခြုံမှု ခလုတ်ကို ပိတ်ပါ။</translation>
- <translation id="4167393659000039775">ဒေတာဆုံးရှုံးမှုများအတွက် Google တွင် တာဝန်မရှိပါ။ အသိအမှတ်မပြုထားသော မော်ဒယ်များတွင် <ph name="DEVICE_OS" /> လုပ်ဆောင်နိုင်မည်မဟုတ်ပါ။ g.co/flex/InstallGuide တွင် ပိုမိုလေ့လာပါ။</translation>
- <translation id="4167924027691268367"><ph name="SHORTCUT_TITLE" /> ဖြတ်လမ်းလင့်ခ်အတွက် နောက်ထပ်လုပ်ဆောင်ချက်များ</translation>
- <translation id="4168015872538332605"><ph name="PRIMARY_EMAIL" /> နှင့်သက်ဆိုင်သည့် အချို့ဆက်တင်များအား သင်နှင့် မျှဝေထားသည်။ များစွာဝင်ရောက်ခြင်း အသုံးပြုနေစဉ်သာ ဤဆက်တင်များ သင့်အကောင့်ကို အကျိုးသက်ရောက်မှု ရှိသည်။</translation>
- <translation id="4168651806173792090"><ph name="LAST_FOUR_DIGITS" /> ဖြင့်ဆုံးသော <ph name="NETWORK_NAME" /></translation>
-@@ -4762,11 +4773,11 @@
- <translation id="4220157655212610908">ပြင်ပလုံခြုံရေးကီး သုံးရန်</translation>
- <translation id="4220648711404560261">စတင်နေစဉ်အတွင်း အမှားဖြစ်သွားသည်။</translation>
- <translation id="4222917615373664617">ဈေးနှုန်းစောင့်ကြည့်ခြင်း ဖွင့်ထားသည်။ ဈေးနှုန်းမှာ <ph name="CURRENT_PRICE" /> ဖြစ်သည်။</translation>
- <translation id="4223404254440398437">မိုက်ခရိုဖုန်း ခွင့်ပြုမထားပါ</translation>
- <translation id="4224541845943007092">လိပ်စာဘားမှ ကီးဘုတ်ထည့်သွင်းချက်ကို ဖတ်ပြီး သိမ်းနိုင်သည်</translation>
--<translation id="4225397296022057997">ဝဘ်ဆိုက်များ အားလုံးတွင်</translation>
-+<translation id="4225397296022057997">ဝက်ဘ်ဆိုက်အားလုံးတွင်</translation>
- <translation id="4228071595943929139">သင့်အဖွဲ့အစည်း၏ အီးမေးလ်လိပ်စာ သုံးရန်</translation>
- <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{ဤနောက်ဆက်တွဲကို ခွင့်မပြုပါ}other{နောက်ဆက်တွဲအချို့ကို ခွင့်မပြုပါ}}</translation>
- <translation id="4231053948789591973">ကာစ်လုပ်ခြင်းကို လောလောဆယ် ခဏရပ်ထားသည်။ ဖန်သားပြင် ကာစ်လုပ်ခြင်းကို အချိန်မရွေး ဆက်လုပ်နိုင်သည် (သို့) ရပ်နိုင်သည်။</translation>
- <translation id="4231095370974836764">သင်၏ <ph name="DEVICE_TYPE" /> တွင် Google Play မှ အက်ပ်နှင့် ဂိမ်းများ ထည့်သွင်းပါ။ <ph name="LINK_BEGIN" />ပိုမိုလေ့လာရန်<ph name="LINK_END" /></translation>
- <translation id="4231141543165771749">ဂိမ်းထိန်းချုပ်ခလုတ်များ ပိတ်ရန်</translation>
-@@ -5192,11 +5203,11 @@
- <translation id="4519331665958994620">ဝဘ်ဆိုက်များက သင့်ကင်မရာအသုံးပြုလိုပါက ခွင့်တောင်းနိုင်သည်</translation>
- <translation id="4519605771716872386">ဖိုင်စင့်ခ်လုပ်ခြင်း ဖွင့်ထားသည်</translation>
- <translation id="4519935350946509010">ကွန်ရက်ချိတ်ဆက်မှု ပြဿနာ။</translation>
- <translation id="4520385623207007473">အသုံးပြုနေသော ကွတ်ကီးများ</translation>
- <translation id="452039078290142656"><ph name="VENDOR_NAME" /> မှ အမည်မသိ စက်ပစ္စည်းများ</translation>
--<translation id="4522570452068850558">အသေးစိတ်များ</translation>
-+<translation id="4522570452068850558">အသေးစိတ်အချက်အလက်များ</translation>
- <translation id="4522600456902129422">ဤဝဘ်ဆိုက်အား ကလစ်ဘုတ်ကို ဆက်လက်ကြည့်ခွင့်ပြုရန်</translation>
- <translation id="4522890784888918985">ကလေးအကောင့်များကို ပံ့ပိုးမထားပါ</translation>
- <translation id="4523876148417776526">XML ဝဘ်ဆိုက်စာရင်းများကို မရယူရသေးပါ။</translation>
- <translation id="4524832533047962394">အသုံးပြုထားသည့် စာရင်းသွင်းခြင်းမုဒ်ကို ဤလည်ပတ်မှုစနစ်ဗားရှင်းက ပံ့ပိုးမထားပါ။ နောက်ဆုံးဗားရှင်းကို အသုံးပြုနေခြင်းရှိမရှိ သေချာစစ်ဆေးပါ။</translation>
- <translation id="4526051299161934899">ဖျောက်ထားသည့် သိမ်းထားသော တဘ်အုပ်စုများ</translation>
 @@ -5252,10 +5263,11 @@
  <translation id="4562155266774382038">အကြံပြုချက်ကို ပယ်ရန်</translation>
  <translation id="4562364000855074606">ဤ <ph name="DEVICE_TYPE" /> တွင် ထည့်သွင်းထားသော အက်ပ်များကို ပိတ်ထားနိုင်သည်။ အက်ပ်များ (သို့) အကြောင်းအရာ ဒေါင်းလုဒ်လုပ်ခြင်းကို ကန့်သတ်ရန် Google Play ဆက်တင်များသို့ သွားပါ။ <ph name="BEGIN_LINK_LEARN_MORE" />ပိုမိုလေ့လာရန်<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -293,45 +163,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">မျက်နှာပြင်ခွဲ၍ ပြသခြင်းကို စီစဉ်ရန်</translation>
  <translation id="6170470584681422115">အသားညှပ်ပေါင်မုန့်</translation>
  <translation id="6170498031581934115">ADB အမှားရှာပြင်ခြင်းကို ဖွင့်၍မရပါ။ 'ဆက်တင်များ' သို့ သွားပြီး ထပ်စမ်းကြည့်ပါ။</translation>
-@@ -8417,11 +8433,11 @@
- <translation id="6785594991951195537">သင့် <ph name="PASSWORD_DOMAIN" /> သုံးခြင်း</translation>
- <translation id="6785739405821760313">သိမ်းထားသော မျက်နှာပြင်များ ကြည့်နေသည်။ ရွှေ့ရန် တဘ်ကိုနှိပ်ပါ။</translation>
- <translation id="6785915470941880363">ပြောင်းပြန်လှိမ့်ခြင်း <ph name="LINK_BEGIN" />ပိုမိုလေ့လာရန်<ph name="LINK_END" /></translation>
- <translation id="67862343314499040">ခရမ်းပြာ</translation>
- <translation id="6786480815699355166">ပံ့ပိုးထားသော တိုက်ရိုက်စာတန်း ဘာသာစကားများကိုသာ ပြန်ဆိုနိုင်သည်</translation>
--<translation id="6786747875388722282">အိတ်စတန်းရှင်းများ</translation>
-+<translation id="6786747875388722282">Extensions</translation>
- <translation id="6787531944787756058">အသုံးပြုသူအမည် <ph name="USER_EMAIL" /> ကို ဤစက်တွင်သာ သိမ်းသည်။ အသေးစိတ်ကြည့်ရန်</translation>
- <translation id="6787839852456839824">ကီးဘုတ် ဖြတ်လမ်းများ</translation>
- <translation id="6788210894632713004">နောက်ဆက်တွဲကို အထုပ်ဖြေထားသည်</translation>
- <translation id="6789592661892473991">အလျားလိုက် ခွဲရန်</translation>
- <translation id="6789665473250283877"><ph name="TOOL_NAME" /> ကို ဖယ်ရှားရန်</translation>
-@@ -8772,11 +8788,11 @@
- <translation id="7014174261166285193">ထည့်သွင်းခြင်း မအောင်မြင်ပါ။</translation>
- <translation id="7014480873681694324">မြင်သာအောင်လုပ်ထားသည်ကို ဖယ်ရှားရန်</translation>
- <translation id="7014741021609395734">ဇူးမ်အဆင့်</translation>
- <translation id="7015135594296285641">နောက်ဆက်တွဲများ ခွင့်ပြုရန်</translation>
- <translation id="7016995776279438971">အနီ-အစိမ်း၊ အနီအားနည်း (အနီ မမြင်ရခြင်း)</translation>
--<translation id="7017219178341817193">စာမျက်နှာ အသစ် တစ်ခုကို ထည့်ရန်</translation>
-+<translation id="7017219178341817193">စာမျက်နှာအသစ် ထည့်ရန်</translation>
- <translation id="7017354871202642555">ဝင်းဒိုးသတ်မှတ်ပြီးလျှင် မုဒ်သတ်မှတ်လို့မရပါ။</translation>
- <translation id="7019546817926942979">သင့်စက်ကို ပလတ်ထိုးထားရမည်။ Linux အဆင့်မြှင့်ခြင်းက ဘက်ထရီ သိသာစွာကုန်စေသည်။ သင့်စက်ကို အားသွင်းကိရိယာနှင့် ချိတ်ဆက်ပြီး ထပ်စမ်းကြည့်ပါ။</translation>
- <translation id="7019805045859631636">မြန်</translation>
- <translation id="7021524108486027008"><ph name="DEVICE_TYPE" /> ပေါ်၌ သင့်လုပ်ငန်းက စီမံခန့်ခွဲထားသော ပတ်ဝန်းကျင်တွင် တူးလ်၊ တည်းဖြတ်စနစ်နှင့် IDE များကို ဖွင့်သည်။</translation>
- <translation id="7022222879220069865">တာ့ချ်ပက်အားလုံး ချိတ်ဆက်မှုဖြုတ်လိုက်သည်</translation>
-@@ -8939,11 +8955,11 @@
- <translation id="714301620504747562">ကြည့်ရှုရှာဖွေရာ၌ ပုံမှန်ကြိုဖွင့်ခြင်းထက် ပိုမိုမြန်ဆန်သည်</translation>
- <translation id="7143207342074048698">ချိတ်ဆက်နေသည်</translation>
- <translation id="7143409552554575716">ChromeOS အလံများ</translation>
- <translation id="7144363643182336710">အကြောင်းကြားချက်များသည် ဖန်သားပြင်တွင် ပေါ်လာမည်မဟုတ်ပါ။ သင့်ဖန်သားပြင် ညာဘက်အောက်ခြေရှိ ‘မနှောင့်ယှက်ရ’ သင်္ကေတကို နှိပ်ခြင်းဖြင့် အကြောင်းကြားချက်များကို ကြည့်နိုင်သေးသည်။</translation>
- <translation id="7144856456372460176"><ph name="APP" /> &amp;ထည့်သွင်းရန်...</translation>
--<translation id="7144878232160441200">ထပ်စမ်းရန်</translation>
-+<translation id="7144878232160441200">ပြန်ကြိုးစားရန်</translation>
- <translation id="7145413760160421938">ယခင်စက်ရှင်ကို ဆက်လုပ်၍မရပါ</translation>
- <translation id="7146882055510146554">Microsoft 365 သည် Word၊ Excel နှင့် PowerPoint ဖိုင်များကို ဖွင့်ရန်နှင့် တည်းဖြတ်ရန် OneDrive အသုံးပြုသည်။ ဤဖိုင်များအား Files အက်ပ်ဘေးဘက်လမ်းညွှန်၌ “Microsoft OneDrive” အဖြစ် အညွှန်းတပ်ထားသည်ကို တွေ့နိုင်သည်။ သင့် Microsoft အကောင့်ဖြင့် လက်မှတ်ထိုးဝင်ရမည်။ <ph name="LINK_BEGIN" />ပိုမိုလေ့လာရန်<ph name="LINK_END" /></translation>
- <translation id="7148426638542880639">ဝဘ်ဆိုက်များက သင်မျှော်မှန်းထားသည့်အတိုင်း လုပ်ဆောင်နိုင်မည်မဟုတ်ပါ။ စက်တွင် သင်ဝင်ကြည့်သည့် ဝဘ်ဆိုက်အကြောင်း အချက်အလက် မချန်ထားစေလိုပါက ၎င်းကိုရွေးပါ။</translation>
- <translation id="7148954254185728510">သင်ဘရောက်စ်လုပ်သည်နှင့်အမျှ သင့်အားခြေရာခံရန်အတွက် ဝဘ်ဆိုက်အများစုက ပြင်ပကုမ္ပဏီ၏ကွတ်ကီးများကို အသုံးမပြုနိုင်ပါ။ ဝဘ်ဆိုက်များက ရုပ်ဖျက်မုဒ်တွင် ပြင်ပကုမ္ပဏီ၏ကွတ်ကီးများကို အသုံးမပြုနိုင်ပါ။</translation>
- <translation id="7149839598364933473">ဤစက်ကို <ph name="DEVICE_OS" /> စက်တစ်ခုအဖြစ် ပြောင်းလဲပါ။</translation>
 @@ -9099,10 +9115,11 @@
  <translation id="7260206782629605806">သတ်မှတ်ချက်လျှော့ပါက သိမ်မွေ့သော လှုပ်ရှားမှုကို သုံးနိုင်သည်။ သတ်မှတ်ချက်တိုးပါက ပိုမိုပြင်းထန်သော လှုပ်ရှားမှုကို လိုအပ်နိုင်သည်။</translation>
  <translation id="7260802376010589729">မောက်စ်ခလုတ် လွှတ်ရန် “c” ကိုသုံးပါ</translation>
@@ -356,19 +187,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">‘တဘ်များစီစဉ်ရန်’ ကို သုံးသည့်အခါ ဖွင့်ထားသော သင့်တဘ်များ၏ ခေါင်းစဉ်နှင့် URL များကို အကြံပြုထားသော တဘ်အုပ်စုများ ထုတ်လုပ်ရန်အတွက် Google သို့ ပို့သည်</translation>
  <translation id="8009225694047762179">စကားဝှက်များကို စီမံခြင်း</translation>
  <translation id="8010312870936510509"><ph name="TIME" /> တွင် ဒေတာကို သင်၏စင့်ခ်စကားဝှက်စာဖြင့် အသွင်ဝှက်ထားသည်။ ၎င်းတွင် Google Pay ရှိ ငွေပေးချေနည်းလမ်းများနှင့် လိပ်စာများ မပါဝင်ပါ။</translation>
-@@ -10401,11 +10420,11 @@
- <translation id="8133297578569873332">လက်ခံနိုင်ဖွယ်ရှိသည် - FM</translation>
- <translation id="8133676275609324831">&amp;ဖိုလ်ဒါ ထဲမှာ ပြရန်</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">သင်ထည့်ထားသော ပင်နံပါတ်များ တူညီမှုမရှိပါ</translation>
- <translation id="8137559199583651773">တိုးချဲ့လိုင်းများအား စီမံခန့်ခွဲရန်</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{လုံခြုံမှုမရှိနိုင်သော နောက်ဆက်တွဲ ၁ ခုကို စစ်ဆေးပါ}other{လုံခြုံမှုမရှိနိုင်သော နောက်ဆက်တွဲ {NUM_EXTENSIONS} ခုကို စစ်ဆေးပါ}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{လုံခြုံမှု မရှိနိုင်သည့် Extension {NUM_EXTENSIONS} ခုကို စိစစ်သုံးသပ်ပါ}}</translation>
- <translation id="8138217203226449454">သင်၏ ရှာဖွေရေး ဝန်ဆောင်မှုစနစ်ကို ပြောင်းလိုသလား။</translation>
- <translation id="8138997515734480534"><ph name="VM_NAME" /> အခြေအနေ</translation>
- <translation id="8139440916039659819">ကာဆာ အရှိန်</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />၊ <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BROWSER_DOMAIN" /> က သင့် <ph name="BEGIN_LINK" />ဘရောင်ဇာကို စီမံခန့်ခွဲ<ph name="END_LINK" /> ပြီး <ph name="PROFILE_DOMAIN" /> က သင့် <ph name="BEGIN_LINK" />ပရိုဖိုင်ကို စီမံခန့်ခွဲသည်<ph name="END_LINK" /></translation>
 @@ -11270,10 +11291,11 @@
  <translation id="8719665168401479425">လုပ်ဆောင်ချက်များ ဆောင်ရွက်ရန်အတွက် မျက်နှာအမူအရာများ သုံးရန်</translation>
  <translation id="8720200012906404956">မိုဘိုင်းကွန်ရက် ရှာဖွေနေသည်။ <ph name="BEGIN_LINK" />ပိုမိုလေ့လာရန်<ph name="END_LINK" /></translation>

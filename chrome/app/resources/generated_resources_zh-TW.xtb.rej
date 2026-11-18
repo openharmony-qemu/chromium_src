@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources/generated_resources_zh-TW.xtb	(rejected hunks)
-@@ -1256,11 +1262,11 @@
- <translation id="1833059747301212935">輕鬆存取最近使用的文件和近期日曆活動</translation>
- <translation id="183445248400150852">網站會使用這項功能覆寫鍵盤輸入內容，例如用於遊戲或遠端桌面應用程式</translation>
- <translation id="1834503245783133039">下載失敗：<ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">正在升級 Linux</translation>
- <translation id="1837441256780906162">Microsoft OneDrive 已拒絕要求，請稍後再試。</translation>
--<translation id="1838374766361614909">清除搜尋</translation>
-+<translation id="1838374766361614909">清除搜尋字詞</translation>
- <translation id="1839021455997460752">你的電子郵件地址</translation>
- <translation id="1839540115464516994">在「<ph name="LOCATION" />」中顯示</translation>
- <translation id="1841616161104323629">沒有裝置記錄。</translation>
- <translation id="1841705068325380214">「<ph name="EXTENSION_NAME" />」已停用</translation>
- <translation id="184183613002882946">否，只使用 1 個切換工具</translation>
 @@ -1415,20 +1421,20 @@
  <translation id="1941410638996203291">開始時間 <ph name="TIME" /></translation>
  <translation id="1941553344801134989">版本：<ph name="APP_VERSION" /></translation>
@@ -115,19 +102,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="3978325380690188371">ChromeVox 開啟時無法使用相黏鍵</translation>
  <translation id="3978732922947854545">Chrome 讓 PDF 檔案更容易閱讀</translation>
  <translation id="3979093622823535817">加入這場會議：<ph name="MEETING_TITLE" /></translation>
-@@ -4453,11 +4469,11 @@
- <translation id="3994530503403062649">點選平板電腦上的按鈕</translation>
- <translation id="3994708120330953242">你有一些密碼在資料侵害事件中外洩。為保護你的帳戶，建議立即變更這些密碼。</translation>
- <translation id="3994878504415702912">縮放(&amp;Z)</translation>
- <translation id="3995138139523574647">USB-C 裝置 (右後方連接埠)</translation>
- <translation id="3995963973192100066">播放動畫</translation>
--<translation id="399788104667917863">在工具列中固定</translation>
-+<translation id="399788104667917863">釘選到工具列</translation>
- <translation id="3998780825367526465">顯示分頁預覽圖片</translation>
- <translation id="3998976413398910035">管理印表機</translation>
- <translation id="4000360130639414007">你將無法使用 Android 應用程式或 Google Play 商店</translation>
- <translation id="4001540981461989979">移動時醒目顯示滑鼠游標</translation>
- <translation id="4002347779798688515">如果行動網路供應商處於鎖定狀態，你可能無法使用已下載的設定檔。請向供應商尋求支援。</translation>
 @@ -5234,10 +5253,11 @@
  <translation id="4562155266774382038">關閉建議</translation>
  <translation id="4562364000855074606">禁止在這部 <ph name="DEVICE_TYPE" /> 上安裝應用程式。如要限制下載應用程式或內容，請前往 Google Play 設定。<ph name="BEGIN_LINK_LEARN_MORE" />瞭解詳情<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -191,19 +165,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="6170313103929479668">調整分割畫面</translation>
  <translation id="6170470584681422115">三明治</translation>
  <translation id="6170498031581934115">無法啟用 ADB 偵錯。請前往「設定」，然後再試一次。</translation>
-@@ -8395,11 +8420,11 @@
- <translation id="6785594991951195537">使用 <ph name="PASSWORD_DOMAIN" /> 的密碼</translation>
- <translation id="6785739405821760313">正在查看已儲存的桌面，按下 Tab 鍵即可瀏覽。</translation>
- <translation id="6785915470941880363">反向捲動。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
- <translation id="67862343314499040">紫羅蘭色</translation>
- <translation id="6786480815699355166">只能翻譯支援的即時字幕語言</translation>
--<translation id="6786747875388722282">擴充功能</translation>
-+<translation id="6786747875388722282">延伸程式</translation>
- <translation id="6787531944787756058">使用者名稱 <ph name="USER_EMAIL" /> 只會儲存到這部裝置。查看詳細資料</translation>
- <translation id="6787839852456839824">鍵盤快速鍵</translation>
- <translation id="6788210894632713004">未封裝擴充功能</translation>
- <translation id="6789592661892473991">水平分割</translation>
- <translation id="6789665473250283877">移除「<ph name="TOOL_NAME" />」</translation>
 @@ -9068,19 +9093,20 @@
  <translation id="7256069762010468647">網站正在使用你的攝影機</translation>
  <translation id="7256634071279256947">後置麥克風</translation>
@@ -238,19 +199,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="8009196983040865987">使用分頁整理工具時，系統會將開啟的分頁標題和網址傳送給 Google，以產生建議的分頁群組</translation>
  <translation id="8009225694047762179">管理密碼</translation>
  <translation id="8010312870936510509">資料已使用你在 <ph name="TIME" />設定的同步通關密語加密 (不包括 Google Pay 中的付款方式和地址)。</translation>
-@@ -10380,11 +10410,11 @@
- <translation id="8133297578569873332">可以接受 - FM</translation>
- <translation id="8133676275609324831">在資料夾中顯示(&amp;S)</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">你輸入的 PIN 碼不相符</translation>
- <translation id="8137559199583651773">管理擴充功能</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{檢查 1 個可能不安全的擴充功能}other{檢查 {NUM_EXTENSIONS} 個可能不安全的擴充功能}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{查看 {NUM_EXTENSIONS} 個可能不安全的擴充程式}}</translation>
- <translation id="8138217203226449454">你要變更搜尋引擎嗎？</translation>
- <translation id="8138997515734480534">「<ph name="VM_NAME" />」狀態</translation>
- <translation id="8139440916039659819">游標加速</translation>
- <translation id="8140070492745508800">「<ph name="FIRST_DEVICE" />」、「<ph name="SECOND_DEVICE" />」</translation>
- <translation id="8140108728130537923">你的<ph name="BEGIN_LINK" />瀏覽器是由 <ph name="BROWSER_DOMAIN" /> 管理<ph name="END_LINK" />，<ph name="BEGIN_LINK" />設定檔則是由 <ph name="PROFILE_DOMAIN" /> 管理<ph name="END_LINK" /></translation>
 @@ -10394,10 +10424,11 @@
  <translation id="8141584439523427891">正在替代瀏覽器中開啟</translation>
  <translation id="8141725884565838206">管理你的密碼</translation>

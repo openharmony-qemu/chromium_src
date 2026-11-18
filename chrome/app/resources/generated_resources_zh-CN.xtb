@@ -9400,7 +9400,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">您输入的 PIN 码不一致</translation>
 <translation id="8137559199583651773">管理扩展程序</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{查看 1 个可能不安全的扩展程序}other{查看 {NUM_EXTENSIONS} 个可能不安全的扩展程序}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{查看 {NUM_EXTENSIONS} 个可能不安全的扩展程序}}</translation>
 <translation id="8138217203226449454">更改搜索服务提供商是您的本意吗？</translation>
 <translation id="813858113027420189">在顶部视图中打开链接</translation>
 <translation id="8139440916039659819">光标加速</translation>

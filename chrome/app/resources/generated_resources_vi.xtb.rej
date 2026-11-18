@@ -12,32 +12,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">Không truyền được màn hình</translation>
  <translation id="1185924365081634987">Bạn cũng có thể thử <ph name="GUEST_SIGNIN_LINK_START" />duyệt với tư cách khách<ph name="GUEST_SIGNIN_LINK_END" /> để khắc phục lỗi mạng này.</translation>
  <translation id="1187214683155615962">Cảnh báo vấn đề về hiệu suất</translation>
-@@ -1265,11 +1268,11 @@ Các quyền bạn từng cấp cho ứng dụng có thể áp dụng cho cả t
- <translation id="1833059747301212935">Dễ dàng truy cập vào các tài liệu gần đây và sự kiện sắp tới trên lịch</translation>
- <translation id="183445248400150852">Các trang web dùng tính năng này để ghi đè thông tin nhập bằng bàn phím, chẳng hạn như trong trò chơi hoặc ứng dụng máy tính từ xa</translation>
- <translation id="1834503245783133039">Tải xuống không thành công: <ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">Đang nâng cấp Linux</translation>
- <translation id="1837441256780906162">Microsoft OneDrive đã từ chối yêu cầu này. Vui lòng thử lại sau.</translation>
--<translation id="1838374766361614909">Xóa tìm kiếm</translation>
-+<translation id="1838374766361614909">Xóa cụm từ tìm kiếm</translation>
- <translation id="1839021455997460752">Địa chỉ email của bạn</translation>
- <translation id="1839540115464516994">Hiện trong <ph name="LOCATION" /></translation>
- <translation id="1841616161104323629">Thiếu hồ sơ thiết bị.</translation>
- <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> đã bị vô hiệu hóa</translation>
- <translation id="184183613002882946">Không, chỉ dùng 1 công tắc</translation>
-@@ -1458,11 +1461,11 @@ Các quyền bạn từng cấp cho ứng dụng có thể áp dụng cho cả t
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">Chuẩn bị sẵn sàng</translation>
- <translation id="1969654639948595766">Nhật ký văn bản WebRTC (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">Các trang web bạn thêm sẽ luôn hoạt động và trình tiết kiệm bộ nhớ sẽ không giải phóng bộ nhớ khỏi các trang web này. <ph name="BEGIN_LINK" />Tìm hiểu thêm về cách duy trì trạng thái hoạt động của các trang web cụ thể<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">Bạn sẽ duyệt web nhanh hơn vì nội dung được tải chủ động dựa trên trang web bạn đang truy cập</translation>
--<translation id="197288927597451399">Giữ lại</translation>
-+<translation id="197288927597451399">Giữ</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">Điểm Phân phối CRL</translation>
- <translation id="1974060860693918893">Nâng cao</translation>
- <translation id="1974159333077206889">Cùng một âm thanh ở tất cả các loa</translation>
- <translation id="1975841812214822307">Xóa...</translation>
 @@ -1821,10 +1825,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
  <translation id="2219081237089444028">Đặt mật khẩu cho <ph name="DEVICE_TYPE" /> để đăng nhập dễ dàng hơn</translation>
  <translation id="2220529011494928058">Báo cáo sự cố</translation>
@@ -82,19 +56,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Bạn không thể sử dụng phím cố định khi đang bật ChromeVox</translation>
  <translation id="3978732922947854545">Chrome giúp cải thiện tệp PDF</translation>
  <translation id="3979093622823535817">Tham gia cuộc họp <ph name="MEETING_TITLE" /></translation>
-@@ -4764,11 +4775,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
- <translation id="4220157655212610908">Dùng khoá bảo mật bên ngoài</translation>
- <translation id="4220648711404560261">Đã xảy ra lỗi trong quá trình kích hoạt.</translation>
- <translation id="4222917615373664617">Tính năng theo dõi giá đang bật. Giá là <ph name="CURRENT_PRICE" />.</translation>
- <translation id="4223404254440398437">Không cho phép truy cập micrô</translation>
- <translation id="4224541845943007092">Đọc và lưu nội dung nhập bằng bàn phím trên thanh địa chỉ</translation>
--<translation id="4225397296022057997">Trên tất cả các trang web</translation>
-+<translation id="4225397296022057997">Trên tất cả trang web</translation>
- <translation id="4228071595943929139">Sử dụng địa chỉ email của tổ chức bạn</translation>
- <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{Không được phép dùng tiện ích này}other{Không được phép dùng một số tiện ích}}</translation>
- <translation id="4231053948789591973">Quá trình truyền đang tạm dừng. Bạn có thể tiếp tục hoặc ngừng truyền màn hình của mình bất cứ lúc nào.</translation>
- <translation id="4231095370974836764">Cài đặt ứng dụng và trò chơi từ Google Play trên <ph name="DEVICE_TYPE" />. <ph name="LINK_BEGIN" />Tìm hiểu thêm<ph name="LINK_END" /></translation>
- <translation id="4231141543165771749">Đóng chế độ điều khiển trò chơi</translation>
 @@ -5254,10 +5265,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
  <translation id="4562155266774382038">Đóng đề xuất</translation>
  <translation id="4562364000855074606">Chặn các ứng dụng được cài đặt trên <ph name="DEVICE_TYPE" /> này. Để hạn chế việc tải ứng dụng hoặc nội dung xuống, hãy chuyển đến phần Cài đặt Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Tìm hiểu thêm<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -158,19 +119,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Sắp xếp chế độ xem chia đôi màn hình</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Không thể bật tùy chọn gỡ lỗi ADB. Hãy chuyển đến phần Cài đặt rồi thử lại.</translation>
-@@ -8421,11 +8437,11 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của
- <translation id="6785594991951195537">Sử dụng <ph name="PASSWORD_DOMAIN" /> của bạn</translation>
- <translation id="6785739405821760313">Đang xem không gian làm việc đã lưu. Hãy nhấn phím tab để di chuyển.</translation>
- <translation id="6785915470941880363">Cuộn ngược <ph name="LINK_BEGIN" />Tìm hiểu thêm<ph name="LINK_END" /></translation>
- <translation id="67862343314499040">Tím vi-ô-lét</translation>
- <translation id="6786480815699355166">Chỉ có thể dịch các ngôn ngữ được hỗ trợ cho tính năng Phụ đề trực tiếp</translation>
--<translation id="6786747875388722282">Tiện ích</translation>
-+<translation id="6786747875388722282">Tiện ích mở rộng</translation>
- <translation id="6787531944787756058">tên người dùng <ph name="USER_EMAIL" /> chỉ được lưu trên thiết bị này. Xem chi tiết</translation>
- <translation id="6787839852456839824">Phím tắt</translation>
- <translation id="6788210894632713004">Tiện ích đã giải nén</translation>
- <translation id="6789592661892473991">Chia ngang</translation>
- <translation id="6789665473250283877">Xoá <ph name="TOOL_NAME" /></translation>
 @@ -9106,10 +9122,11 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của
  <translation id="7260206782629605806">Khi giảm ngưỡng, bạn có thể thực hiện cử chỉ nhẹ nhàng. Khi tăng ngưỡng, bạn có thể cần phải thực hiện cử chỉ mạnh hơn.</translation>
  <translation id="7260802376010589729">Dùng phím "c" để nhả nút chuột</translation>
@@ -195,19 +143,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Khi bạn sử dụng tính năng sắp xếp thẻ, tiêu đề và URL của các thẻ đang mở sẽ được gửi đến Google để tạo nhóm thẻ đề xuất</translation>
  <translation id="8009225694047762179">Quản lý mật khẩu</translation>
  <translation id="8010312870936510509">Dữ liệu đã được mã hoá bằng cụm mật khẩu đồng bộ hoá của bạn vào <ph name="TIME" />. Dữ liệu này không bao gồm địa chỉ và phương thức thanh toán trên Google Pay.</translation>
-@@ -10409,11 +10428,11 @@ Giữ tệp khóa của bạn ở nơi an toàn. Bạn sẽ cần tệp khóa đ
- <translation id="8133297578569873332">Chấp nhận được – FM</translation>
- <translation id="8133676275609324831">&amp;Hiển thị trong thư mục</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">Mã PIN bạn nhập không khớp</translation>
- <translation id="8137559199583651773">Quản lý tiện ích</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Xem xét 1 tiện ích có thể không an toàn}other{Xem xét {NUM_EXTENSIONS} tiện ích có thể không an toàn}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{Xem lại {NUM_EXTENSIONS} tiện ích mở rộng có thể không an toàn}}</translation>
- <translation id="8138217203226449454">Có phải bạn muốn thay đổi nhà cung cấp dịch vụ tìm kiếm không?</translation>
- <translation id="8138997515734480534">Trạng thái của <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">Tăng tốc độ của con trỏ</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BEGIN_LINK" />Trình duyệt của bạn<ph name="END_LINK" /> do <ph name="BROWSER_DOMAIN" /> quản lý, còn <ph name="BEGIN_LINK" />hồ sơ của bạn<ph name="END_LINK" /> do <ph name="PROFILE_DOMAIN" /> quản lý</translation>
 @@ -11278,10 +11299,11 @@ Giữ tệp khóa của bạn ở nơi an toàn. Bạn sẽ cần tệp khóa đ
  <translation id="8719665168401479425">Sử dụng cử chỉ khuôn mặt để thực hiện các thao tác</translation>
  <translation id="8720200012906404956">Đang tìm mạng di động. <ph name="BEGIN_LINK" />Tìm hiểu thêm<ph name="END_LINK" /></translation>

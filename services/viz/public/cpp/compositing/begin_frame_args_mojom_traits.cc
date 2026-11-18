@@ -83,7 +83,7 @@ StructTraits<viz::mojom::BeginFrameArgsDataView, viz::BeginFrameArgs>::Read(
 #endif // BUILDFLAG(ARKWEB_INPUT_EVENTS)
 #if BUILDFLAG(ARKWEB_SYNC_RENDER)
   if (!data.ReadDrawRect(&out->draw_rect)) {
-    return false;
+    return base::unexpected(DeserializationError());
   }
 #endif
   return base::ok();
@@ -104,12 +104,12 @@ StructTraits<viz::mojom::BeginFrameAckDataView, viz::BeginFrameAck>::Read(
 
 #if BUILDFLAG(ARKWEB_THROTTLE_FRAME)
   if (!data.ReadPreferredFrameInterval(&out->preferred_frame_interval)) {
-    return false;
+    return base::unexpected(DeserializationError());
   }
   // Preferred_frame_interval must be nullopt or non-negative.
   if (out->preferred_frame_interval &&
       out->preferred_frame_interval->is_negative()) {
-    return false;
+    return base::unexpected(DeserializationError());
   }
 #endif
   return base::ok();

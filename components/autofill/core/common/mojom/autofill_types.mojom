@@ -544,6 +544,10 @@ enum FieldActionType {
   kReplaceSelectionForAtMemory,
   // Selects all the text within this field.
   kSelectAll,
+  [EnableIf=arkweb_password_autofill]
+  kNotSmartReplaceSelection,  // For PASTER_REQUEST_TRIGGER_TYPE
+  [EnableIf=arkweb_password_autofill]
+  kManualReplaceSelection,    // For MANUAL_REQUEST_TRIGGER_TYPE
 };
 
 // LINT.IfChange(AutofillSuggestionTriggerSource)

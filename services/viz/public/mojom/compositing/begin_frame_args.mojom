@@ -35,6 +35,10 @@ struct BeginFrameArgs {
   // If omitted/null, defaults to the value of `interval`.
   mojo_base.mojom.TimeDelta? unthrottled_interval;
   mojo_base.mojom.TimeDelta? deadline_derived_interval;
+  [EnableIf=arkweb_sync_render]
+  gfx.mojom.Rect draw_rect;
+  [EnableIf=arkweb_input_events]
+  bool internal_frame;
 };
 
 // See components/viz/common/frame_sinks/begin_frame_args.h.
@@ -43,6 +47,9 @@ struct BeginFrameAck {
   uint64 sequence_number;
   int64 trace_id;
   bool has_damage;
+  // ArkWeb: preferred frame interval for throttling.
+  [EnableIf=arkweb_throttle_frame]
+  mojo_base.mojom.TimeDelta? preferred_frame_interval;
 };
 
 // See components/viz/common/frame_sinks/begin_frame_args.h.

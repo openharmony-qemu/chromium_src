@@ -77,6 +77,12 @@ mojom("mojom") {
   } else {
     enabled_features += [ "thread_id_is_32_bit" ]
   }
+  if (arkweb_input_events) {
+    enabled_features += [ "arkweb_input_events" ]
+  }
+  if (arkweb_sync_render) {
+    enabled_features += [ "arkweb_sync_render" ]
+  }
   if (arkweb_throttle_frame) {
     enabled_features += ["arkweb_throttle_frame"]
   }

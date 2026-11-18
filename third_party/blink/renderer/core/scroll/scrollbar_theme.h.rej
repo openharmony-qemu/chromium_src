@@ -36,24 +36,6 @@ diff a/third_party/blink/renderer/core/scroll/scrollbar_theme.h b/third_party/bl
    virtual ~ScrollbarTheme() = default;
  
    // If true, then scrollbars with this theme will be painted every time
-@@ -104,15 +114,15 @@ class CORE_EXPORT ScrollbarTheme {
-       float old_position,
-       float new_position) const {
-     return kAllParts;
-   }
- 
--  virtual void PaintScrollCorner(GraphicsContext&,
-+  virtual void PaintScrollCorner(const PaintInfo&,
-                                  const ScrollableArea&,
-                                  const DisplayItemClient&,
-                                  const gfx::Rect& corner_rect);
--  virtual void PaintTickmarks(GraphicsContext&,
-+  virtual void PaintTickmarks(const PaintInfo&,
-                               const Scrollbar&,
-                               const gfx::Rect&);
-   virtual SkColor4f ThumbColor(const Scrollbar&) const { NOTREACHED(); }
- 
-   virtual bool ShouldCenterOnThumb(const Scrollbar&,
 @@ -238,26 +248,29 @@ class CORE_EXPORT ScrollbarTheme {
                                                       float scale) const {
      NOTREACHED();

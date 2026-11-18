@@ -1,18 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/web_frame_test.cc b/third_party/blink/renderer/core/frame/web_frame_test.cc	(rejected hunks)
-@@ -7650,12 +7654,12 @@ class TestNewWindowWebFrameClient
-   TestNewWindowWebFrameClient() : begin_navigation_call_count_(0) {}
-   ~TestNewWindowWebFrameClient() override = default;
- 
-   // frame_test_helpers::TestWebFrameClient:
-   void BeginNavigation(std::unique_ptr<WebNavigationInfo> info) override {
-+    begin_navigation_call_count_++;
-     if (ignore_navigations_) {
--      begin_navigation_call_count_++;
-       return;
-     }
-     TestWebFrameClient::BeginNavigation(std::move(info));
-   }
- 
 @@ -14842,7 +14846,58 @@ TEST_F(WebFrameTest, IframeMoveBeforeConnectedSubframeCount) {
    new_parent->moveBefore(iframe, nullptr, ASSERT_NO_EXCEPTION);
    EXPECT_EQ(body->ConnectedSubframeCount(), 1u);

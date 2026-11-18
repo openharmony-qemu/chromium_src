@@ -220,6 +220,10 @@ class VIZ_SERVICE_EXPORT DisplayScheduler
 
   FrameDeadlineDecider decider_;
 
+#if !defined(COMPONENT_BUILD) // FIXME
+  std::unique_ptr<DisplaySchedulerUtils> display_scheduler_utils_;
+#endif
+
   base::WeakPtrFactory<DisplayScheduler> weak_ptr_factory_{this};
 };
 

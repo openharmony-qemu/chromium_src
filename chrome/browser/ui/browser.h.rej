@@ -15,20 +15,6 @@ diff a/chrome/browser/ui/browser.h b/chrome/browser/ui/browser.h	(rejected hunks
    int GetVirtualKeyboardHeight(content::WebContents* contents) override;
    void SetTopControlsGestureScrollInProgress(bool in_progress) override;
    bool CanOverscrollContent() override;
-@@ -960,10 +969,13 @@ class Browser : public TabStripModelObserver,
-   void CanDownload(const GURL& url,
-                    const std::string& request_method,
-                    base::OnceCallback<void(bool)> callback) override;
-   bool DidAddMessageToConsole(content::WebContents* source,
-                               blink::mojom::ConsoleMessageLevel log_level,
-+#if BUILDFLAG(ARKWEB_CONSOLE_LOGGING)
-+                              blink::mojom::ConsoleMessageSource log_source,
-+#endif 
-                               const std::u16string& message,
-                               int32_t line_no,
-                               const std::u16string& source_id) override;
-   void BeforeUnloadFired(content::WebContents* source,
-                          bool proceed,
 @@ -991,14 +1003,18 @@ class Browser : public TabStripModelObserver,
                            int opener_render_process_id,
                            int opener_render_frame_id,

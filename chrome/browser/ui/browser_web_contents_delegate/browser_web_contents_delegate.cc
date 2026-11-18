@@ -845,6 +845,9 @@ bool BrowserWebContentsDelegate::TakeFocus(content::WebContents* source,
 bool BrowserWebContentsDelegate::DidAddMessageToConsole(
     content::WebContents* source,
     blink::mojom::ConsoleMessageLevel log_level,
+#if BUILDFLAG(ARKWEB_CONSOLE_LOGGING)
+    blink::mojom::ConsoleMessageSource /*log_source*/,
+#endif
     const std::u16string& message,
     int32_t line_no,
     const std::u16string& source_id) {

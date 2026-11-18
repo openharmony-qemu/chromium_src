@@ -67,30 +67,6 @@ diff a/chrome/browser/ui/browser.cc b/chrome/browser/ui/browser.cc	(rejected hun
  bool Browser::ShouldShowStaleContentOnEviction(content::WebContents* source) {
  #if BUILDFLAG(IS_CHROMEOS)
    return source == tab_strip_model_->GetActiveWebContents();
-@@ -2388,15 +2390,23 @@ void Browser::CanDownload(const GURL& url,
- }
- 
- bool Browser::DidAddMessageToConsole(
-     content::WebContents* source,
-     blink::mojom::ConsoleMessageLevel log_level,
-+#if BUILDFLAG(ARKWEB_CONSOLE_LOGGING)
-+    blink::mojom::ConsoleMessageSource log_source,
-+#endif    
-     const std::u16string& message,
-     int32_t line_no,
-     const std::u16string& source_id) {
-+#if BUILDFLAG(ARKWEB_CONSOLE_LOGGING)
-+  CALL_CEF_DELEGATE_RETURN(DidAddMessageToConsole, source, log_level, log_source, message,
-+                           line_no, source_id);
-+#else      
-   CALL_CEF_DELEGATE_RETURN(DidAddMessageToConsole, source, log_level, message,
-                            line_no, source_id);
-+#endif                           
-   static bool is_headless_mode = headless::IsHeadlessMode();
-   if (is_headless_mode) {
-     const bool is_builtin_component = !!source->GetWebUI();
-     headless::LogConsoleMessage(log_level, message, line_no,
-                                 is_builtin_component, source_id);
 @@ -2555,11 +2565,16 @@ void Browser::WebContentsCreated(WebContents* source_contents,
  }
  

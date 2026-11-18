@@ -251,6 +251,7 @@
 <translation id="1168799042879144934">向 Google 询问与上一个页面有关的问题</translation>
 <translation id="116896278675803795">自动更改语言以匹配所选内容</translation>
 <translation id="1169496364218149825">{NUM_SITES,plural, =1{1 个网站已完成审核}other{{NUM_SITES} 个网站已完成审核}}</translation>
+<translation id="1171126916421636890">未提供说明</translation>
 <translation id="1171515578268894665"><ph name="ORIGIN" /> 想连接到 HID 设备</translation>
 <translation id="1172750555846831341">短边翻转</translation>
 <translation id="1173036203040243666">此标签页已连接到蓝牙设备</translation>
@@ -3020,6 +3021,7 @@
 <translation id="3275778913554317645">在窗口中打开</translation>
 <translation id="3277214528693754078">使用文本光标（光标浏览模式）进行导航</translation>
 <translation id="3279092821516760512">附近的所选联系人可与您分享内容。仅当您接受后，系统才会开始传输内容。</translation>
+<translation id="3280172912113104877">此扩展程序无权访问其他网站</translation>
 <translation id="3280237271814976245">另存为(&amp;A)...</translation>
 <translation id="3280243678470289153">继续使用 Chrome</translation>
 <translation id="3282210178675490297">正在与 <ph name="APP_NAME" /> 分享某个标签页</translation>
@@ -4246,6 +4248,7 @@
 <translation id="4193251682249731404">可信 CA</translation>
 <translation id="4193575319002689239">显示卡片</translation>
 <translation id="419427585139779713">一次输入 1 个音节</translation>
+<translation id="4194329256130969655">在无痕模式下启用</translation>
 <translation id="4195643157523330669">在新标签页中打开</translation>
 <translation id="4195814663415092787">继续浏览上次打开的网页</translation>
 <translation id="4198268995694216131">更多网站</translation>
@@ -6871,6 +6874,7 @@
 <translation id="6234108445915742946">Chrome 的《服务条款》将于 3 月 31 日变更</translation>
 <translation id="6235208551686043831">设备的摄像头已开启。请将摄像头对准您的 eSIM 卡二维码。</translation>
 <translation id="6237342324375264347"><ph name="SHARE_STATE" />分组“<ph name="GROUP_NAME" />”- <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
+<translation id="623736835601262897">此扩展程序无需任何特殊权限</translation>
 <translation id="6237474966939441970">触控笔记事应用</translation>
 <translation id="6237481151388361546">请更改互联网连接并选择“重试”，或者选择“在基本编辑器中打开”以便使用有限的查看和编辑选项。</translation>
 <translation id="623755660902014047">朗读模式</translation>
@@ -8324,6 +8328,7 @@
 <translation id="7348920948593871738">已在 Mac 系统设置中关闭摄像头</translation>
 <translation id="7349010927677336670">视频流畅性</translation>
 <translation id="7350327333026851413">{COUNT,plural, =1{有 {COUNT} 个密码仅保存在此设备上}other{有 {COUNT} 个密码仅保存在此设备上}}</translation>
+<translation id="7351036311845404642">堆叠追踪</translation>
 <translation id="7352651011704765696">出了点问题</translation>
 <translation id="735288298862560236">{COUNT,plural, =0{没有密码}=1{正在检查 {COUNT} 个密码…}other{正在检查 {COUNT} 个密码…}}</translation>
 <translation id="7353261921908507769">附近的所有联系人都可与您分享内容。仅当您接受后，系统才会开始传输内容。</translation>

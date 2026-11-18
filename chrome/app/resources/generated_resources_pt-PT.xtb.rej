@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources/generated_resources_pt-PT.xtb	(rejected hunks)
-@@ -261,10 +262,11 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
- <translation id="1168704243733734901">Tema de IA recente <ph name="INDEX" /> de <ph name="SUBJECT" />, no estilo <ph name="STYLE" />, com o estado de espírito <ph name="MOOD" />.</translation>
- <translation id="1168799042879144934">Perguntar ao Google acerca da página anterior</translation>
- <translation id="116896278675803795">Alterar automaticamente o idioma para corresponder ao conteúdo selecionado</translation>
- <translation id="1169266963600477608">Controlos do jogo</translation>
- <translation id="1169435433292653700">O ficheiro <ph name="FILE_NAME" /> tem dados confidenciais ou perigosos. O administrador diz "<ph name="CUSTOM_MESSAGE" />"</translation>
-+<translation id="1171126916421636890">Sem descrição disponível</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> quer estabelecer ligação a um dispositivo HID</translation>
- <translation id="1172750555846831341">Virar pela margem mais estreita</translation>
- <translation id="1173036203040243666">Este separador está associado a um dispositivo Bluetooth</translation>
- <translation id="1173332155861271669">Detalhes do fornecedor do Passpoint</translation>
- <translation id="1173894706177603556">Mudar nome</translation>
 @@ -287,11 +289,11 @@ Verifique as suas palavras-passe em qualquer altura no <ph name="GOOGLE_PASSWORD
  <translation id="117916940443676133">A sua chave de segurança não está protegida com um PIN. Para gerir os dados de início de sessão, crie primeiro um PIN.</translation>
  <translation id="1179400851034021914">O IBAN é inválido</translation>
@@ -119,18 +107,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="3141093262818886744">Abrir mesmo assim</translation>
  <translation id="3141318088920353606">A ouvir…</translation>
  <translation id="3142562627629111859">Novo grupo</translation>
-@@ -3346,10 +3351,11 @@ Quer pará-lo?</translation>
- <translation id="3277214528693754078">Navegar com o cursor de texto (Navegação por cursor)</translation>
- <translation id="3277594800340743211">Sombra grande</translation>
- <translation id="3278001907972365362">A(s) sua(s) Conta(s) Google necessita(m) de atenção</translation>
- <translation id="3279092821516760512">Os contactos selecionados podem partilhar consigo quando estiverem nas proximidades. As transferências só irão começar quando aceitar.</translation>
- <translation id="3279230909244266691">Este processo pode demorar alguns minutos. A iniciar a máquina virtual…</translation>
-+<translation id="3280172912113104877">Esta extensão não pode aceder a outras páginas.</translation>
- <translation id="3280237271814976245">Guard&amp;ar como...</translation>
- <translation id="3280243678470289153">Permanecer no Chrome</translation>
- <translation id="3282210178675490297">A partilhar um separador com <ph name="APP_NAME" />…</translation>
- <translation id="328265255303378234">Não é possível retomar a sessão</translation>
- <translation id="3283148363895519428">Siga as instruções no telemóvel para continuar a configuração. Confirme que o telemóvel está próximo e o Bluetooth está ativado.</translation>
 @@ -3741,17 +3748,18 @@ Quer pará-lo?</translation>
  <translation id="3551320343578183772">Fechar Separador</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -213,18 +189,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="4167924027691268367">Mais ações para o atalho <ph name="SHORTCUT_TITLE" /></translation>
  <translation id="4168015872538332605">Algumas definições pertencentes a <ph name="PRIMARY_EMAIL" /> estão a ser partilhadas consigo. Estas definições afetam apenas a sua conta quando utilizar o início de sessão integrado.</translation>
  <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> terminado em <ph name="LAST_FOUR_DIGITS" />.</translation>
-@@ -4710,10 +4720,11 @@ Quer pará-lo?</translation>
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />Exclusivo para <ph name="DEVICE_TYPE" />.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />A IA generativa é experimental, está em desenvolvimento inicial e tem atualmente disponibilidade limitada.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">AC fidedigna</translation>
- <translation id="4193575319002689239">Mostrar cartões</translation>
- <translation id="419427585139779713">Introduzir uma sílaba de cada vez</translation>
-+<translation id="4194329256130969655">Permitir no modo privado</translation>
- <translation id="4195001808989442226">Não é possível abrir o Steam para Chromebook (Beta)</translation>
- <translation id="4195378859392041564">Clique em qualquer tecla com o rato e, de seguida, prima uma tecla do teclado para personalizar</translation>
- <translation id="4195643157523330669">Abrir num novo separador</translation>
- <translation id="4195814663415092787">Continuar onde deixou</translation>
- <translation id="4198268995694216131">Sites adicionais</translation>
 @@ -4752,11 +4763,11 @@ Quer pará-lo?</translation>
  <translation id="4220157655212610908">Usar uma chave de segurança externa</translation>
  <translation id="4220648711404560261">Ocorreu um erro durante a ativação.</translation>
@@ -275,18 +239,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="6170313103929479668">Organizar vista dividida</translation>
  <translation id="6170470584681422115">Sanduíche</translation>
  <translation id="6170498031581934115">Não foi possível ativar a depuração do adb. Aceda às Definições e tente novamente.</translation>
-@@ -7630,10 +7645,11 @@ Certifique-se de que não revela informações confidenciais.</translation>
- <translation id="6234108445915742946">Os Termos de Utilização do Chrome vão ser alterados a 31 de março</translation>
- <translation id="6234474535228214774">Instalação pendente</translation>
- <translation id="6235208551686043831">A câmara do dispositivo foi ativada. Coloque o código QR do seu eSIM à frente da câmara.</translation>
- <translation id="6237256594069101884">Reveja a atualização do URL</translation>
- <translation id="6237342324375264347">Grupo <ph name="SHARE_STATE" /> <ph name="GROUP_NAME" /> - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">Esta extensão não necessita de permissões especiais.</translation>
- <translation id="6237474966939441970">App para tirar notas com a caneta stylus</translation>
- <translation id="6237481151388361546">Altere a sua ligação à Internet e escolha "Tentar novamente" ou "Abrir no editor básico" para usar as opções de visualização e edição limitadas.</translation>
- <translation id="623755660902014047">Modo de leitura</translation>
- <translation id="6238767809035845642">Texto partilhado de outro dispositivo</translation>
- <translation id="6238923052227198598">Manter a nota mais recente no ecrã de bloqueio</translation>
 @@ -7824,11 +7840,11 @@ Certifique-se de que não revela informações confidenciais.</translation>
  <translation id="6367853307713830174">O Gemini mostra os respetivos passos e tenta fazer a confirmação antes de realizar ações confidenciais. Pode parar ou assumir o controlo em qualquer altura.</translation>
  <translation id="6367985768157257101">Quer receber através da funcionalidade Partilhar na proximidade?</translation>
@@ -364,18 +316,6 @@ diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources
  <translation id="7267044199012331848">Não foi possível instalar a máquina virtual. Tente novamente ou contacte o administrador. Código de erro: <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Vá levantando o dedo para adicionar as diferentes partes da sua impressão digital.</translation>
  <translation id="7267898843336437186">Selecione uma pasta que este site possa ver</translation>
-@@ -9214,10 +9231,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
- <translation id="7348093485538360975">Teclado no ecrã</translation>
- <translation id="734813941605705678">Precisa de sincronizar</translation>
- <translation id="7348920948593871738">A câmara está desativada nas Definições do sistema no Mac</translation>
- <translation id="7349010927677336670">Fluidez de vídeo</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{{COUNT} palavra-passe está guardada apenas neste dispositivo}other{{COUNT} palavras-passe estão guardadas apenas neste dispositivo}}</translation>
-+<translation id="7351036311845404642">Stack trace</translation>
- <translation id="7352651011704765696">Algo correu mal</translation>
- <translation id="7353261921908507769">Os seus contactos podem partilhar consigo quando estiver nas proximidades. As transferências só irão começar quando aceitar.</translation>
- <translation id="7353432112255316844">Validar identidade</translation>
- <translation id="735361434055555355">A instalar o Linux…</translation>
- <translation id="7356506068433555887">Palmeira</translation>
 @@ -9392,11 +9410,11 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
  <translation id="7465635034594602553">Ocorreu um erro. Aguarde alguns minutos e execute app <ph name="APP_NAME" /> novamente.</translation>
  <translation id="7465777686629334728">Remover o ambiente de programação gerido (<ph name="SPECIFIC_NAME" />)</translation>

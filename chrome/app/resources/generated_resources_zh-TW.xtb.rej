@@ -11,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="1102759278139578486">無法下載主節點註解檔案，請稍後再試。</translation>
  <translation id="1103523840287552314">一律翻譯<ph name="LANGUAGE" /></translation>
  <translation id="1104098698795583187">你將立即失去這個分頁群組的存取權，且該群組會從你的所有裝置中刪除</translation>
-@@ -261,10 +263,11 @@
- <translation id="1168704243733734901">最近的<ph name="SUBJECT" /> AI 主題 <ph name="INDEX" />，風格為<ph name="STYLE" />，情境為<ph name="MOOD" />。</translation>
- <translation id="1168799042879144934">向 Google 詢問與上一個網頁相關的資訊</translation>
- <translation id="116896278675803795">根據所選內容自動變更為相符的語言</translation>
- <translation id="1169266963600477608">遊戲控制項</translation>
- <translation id="1169435433292653700">「<ph name="FILE_NAME" />」含有機密或危險的資料。管理員訊息：「<ph name="CUSTOM_MESSAGE" />」</translation>
-+<translation id="1171126916421636890">未提供說明</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> 要求與 HID 裝置連線</translation>
- <translation id="1172750555846831341">短邊翻頁</translation>
- <translation id="1173036203040243666">這個分頁已連線至藍牙裝置</translation>
- <translation id="1173332155861271669">Passpoint 供應商詳細資料</translation>
- <translation id="1173894706177603556">重新命名</translation>
 @@ -603,10 +607,11 @@
  <translation id="1405779994569073824">已停止運作。</translation>
  <translation id="1406500794671479665">驗證中...</translation>
@@ -248,18 +236,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="3266030505377585301">如果只要刪除這部裝置上的瀏覽資料，但保留 Google 帳戶中的資料，請先<ph name="BEGIN_LINK" />登出<ph name="END_LINK" />。</translation>
  <translation id="3266688867683447361">已選取<ph name="ITEM" />。第 <ph name="INDEX" /> 個，共 <ph name="COUNT" /> 個。按下搜尋鍵加空白鍵即可取消選取。</translation>
  <translation id="3267726687589094446">繼續允許自動下載多個檔案</translation>
-@@ -3342,10 +3352,11 @@
- <translation id="3277214528693754078">使用文字游標進行瀏覽 (鍵盤瀏覽)</translation>
- <translation id="3277594800340743211">大型陰影</translation>
- <translation id="3278001907972365362">你的 Google 帳戶有狀況需處理</translation>
- <translation id="3279092821516760512">指定聯絡人在附近時可與你分享內容。系統會先確認你是否同意，然後才會開始進行資料傳輸作業。</translation>
- <translation id="3279230909244266691">正在啟動虛擬機器，過程可能需要幾分鐘。</translation>
-+<translation id="3280172912113104877">此延伸程式無權存取其他網站</translation>
- <translation id="3280237271814976245">另存新檔(&amp;A)...</translation>
- <translation id="3280243678470289153">繼續使用 Chrome</translation>
- <translation id="3282210178675490297">正在與 <ph name="APP_NAME" /> 共用這個分頁</translation>
- <translation id="328265255303378234">無法繼續執行工作階段</translation>
- <translation id="3283148363895519428">按照手機上的操作說明繼續設定。請確認手機在附近且已開啟藍牙。</translation>
 @@ -3737,17 +3750,18 @@
  <translation id="3551320343578183772">關閉分頁</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -380,18 +356,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="4190446002599583608">採用 AI 技術的記錄搜尋功能</translation>
  <translation id="4190492351494485814">如要進行初始設定，請先連上網際網路，才能將檔案同步至 Chromebook</translation>
  <translation id="4190828427319282529">醒目顯示鍵盤焦點</translation>
-@@ -4705,10 +4723,11 @@
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" />「<ph name="DEVICE_TYPE" />」專屬功能。<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />生成式 AI 為實驗功能，處於初期開發階段，目前並未全面開放。<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">信任的 CA</translation>
- <translation id="4193575319002689239">顯示資訊卡</translation>
- <translation id="419427585139779713">一次輸入一個音節</translation>
-+<translation id="4194329256130969655">在無痕模式下啟用</translation>
- <translation id="4195001808989442226">無法開啟 Steam for Chromebook (Beta 版)</translation>
- <translation id="4195378859392041564">使用滑鼠點選任何按鍵，然後按下鍵盤按鍵即可自訂</translation>
- <translation id="4195643157523330669">在新分頁中開啟</translation>
- <translation id="4195814663415092787">繼續瀏覽上次開啟的網頁</translation>
- <translation id="4198268995694216131">其他網站</translation>
 @@ -4968,11 +4987,11 @@
  <translation id="4370759810292068807">這些功能採用 AI 技術，目前處於早期開發階段，因此提供的內容不一定符合需求</translation>
  <translation id="4370975561335139969">您所輸入的電子郵件和密碼不相符</translation>
@@ -507,18 +471,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="6170313103929479668">調整分割畫面</translation>
  <translation id="6170470584681422115">三明治</translation>
  <translation id="6170498031581934115">無法啟用 ADB 偵錯。請前往「設定」，然後再試一次。</translation>
-@@ -7615,10 +7639,11 @@
- <translation id="6234108445915742946">Chrome《服務條款》將於 3 月 31 日變更</translation>
- <translation id="6234474535228214774">等待安裝中</translation>
- <translation id="6235208551686043831">已開啟裝置攝影機。請將攝影機鏡頭對準 eSIM 的 QR 圖碼。</translation>
- <translation id="6237256594069101884">查看網址更新</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" />群組「<ph name="GROUP_NAME" />」- <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">此延伸程式無需任何特殊權限</translation>
- <translation id="6237474966939441970">觸控筆做筆記應用程式</translation>
- <translation id="6237481151388361546">請變更網際網路連線並選擇「再試一次」。你也可以選擇「在基本編輯器中開啟」，使用功能有限的檢視和編輯選項。</translation>
- <translation id="623755660902014047">閱讀模式</translation>
- <translation id="6238767809035845642">從其他裝置分享的文字</translation>
- <translation id="6238923052227198598">在鎖定畫面上顯示最新記事</translation>
 @@ -7809,11 +7834,11 @@
  <translation id="6367853307713830174">Gemini 會顯示步驟，並在執行敏感操作前請你確認。你隨時可以停止或接手操作。</translation>
  <translation id="6367985768157257101">要使用鄰近分享功能接收資料嗎？</translation>
@@ -632,18 +584,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="7267044199012331848">無法安裝虛擬機器。請再試一次，或是與系統管理員聯絡。錯誤代碼：<ph name="ERROR_CODE" />。</translation>
  <translation id="7267875682732693301">重複按壓指紋感應器，建立完整的指紋檔案</translation>
  <translation id="7267898843336437186">選取這個網站能夠查看的資料夾</translation>
-@@ -9198,10 +9225,11 @@
- <translation id="7348093485538360975">螢幕小鍵盤</translation>
- <translation id="734813941605705678">需要同步處理</translation>
- <translation id="7348920948593871738">Mac 系統設定中已關閉攝影機</translation>
- <translation id="7349010927677336670">視訊流暢度</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{這 {COUNT} 個密碼只會儲存到這部裝置}other{這 {COUNT} 個密碼只會儲存到這部裝置}}</translation>
-+<translation id="7351036311845404642">堆疊追蹤</translation>
- <translation id="7352651011704765696">發生錯誤</translation>
- <translation id="7353261921908507769">聯絡人在附近時可與你分享內容。系統會先確認你是否同意，然後才會開始進行資料傳輸作業。</translation>
- <translation id="7353432112255316844">驗證身分</translation>
- <translation id="735361434055555355">正在安裝 Linux...</translation>
- <translation id="7356506068433555887">棕櫚樹</translation>
 @@ -9376,11 +9404,11 @@
  <translation id="7465635034594602553">發生錯誤，請過幾分鐘後再重新執行「<ph name="APP_NAME" />」。</translation>
  <translation id="7465777686629334728">移除受管理的開發環境 (<ph name="SPECIFIC_NAME" />)</translation>

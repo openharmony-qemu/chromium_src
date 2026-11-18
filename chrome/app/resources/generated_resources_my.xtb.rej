@@ -12,18 +12,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="1166583374608765787">အမည်အပ်ဒိတ် ပြန်စိစစ်ရန်</translation>
  <translation id="1166596238782048887"><ph name="TAB_TITLE" /> သည် <ph name="DESK_TITLE" /> မျက်နှာပြင်တွင် ပါဝင်သည်</translation>
  <translation id="1167008614036441342">ကတ်ကို လတ်တလော အသုံးမပြုသဖြင့် ဖယ်ရှားထားသည်</translation>
-@@ -261,10 +262,11 @@
- <translation id="1168704243733734901">လတ်တလော AI အပြင်အဆင် <ph name="SUBJECT" /> အနက် <ph name="INDEX" />၊ <ph name="STYLE" /> ပုံစံ၊ <ph name="MOOD" /> ခံစားချက်ဟန်ဖြင့်။</translation>
- <translation id="1168799042879144934">ယခင်စာမျက်နှာအကြောင်း Google ကို မေးရန်</translation>
- <translation id="116896278675803795">ရွေးထားသောအကြောင်းအရာနှင့် ကိုက်ညီရန် ဘာသာစကားကို အလိုအလျောက်ပြောင်းနိုင်သည်</translation>
- <translation id="1169266963600477608">ဂိမ်းထိန်းချုပ်ခလုတ်များ</translation>
- <translation id="1169435433292653700"><ph name="FILE_NAME" /> တွင် သတိထားရမည့် (သို့) အန္တရာယ်ရှိသည့် အချက်အလက် ပါဝင်သည်။ သင့်စီမံခန့်ခွဲသူ ပြောသည်မှာ- “<ph name="CUSTOM_MESSAGE" />”</translation>
-+<translation id="1171126916421636890">ရှင်းလင်းဖော်ပြချက် မရရှိနိုင်ပါ</translation>
- <translation id="1171515578268894665"><ph name="ORIGIN" /> က HID ကိရိယာနှင့် ချိတ်ဆက်လိုသည်</translation>
- <translation id="1172750555846831341">အပေါ်အောက် လှန်ရန်</translation>
- <translation id="1173036203040243666">ဤတဘ်ကို ဘလူးတုသ်သုံးစက်နှင့် ချိတ်ဆက်ထားသည်</translation>
- <translation id="1173332155861271669">ဖြတ်သန်းခွင့်ပြုမှတ် ပံ့ပိုးသူအသေးစိတ်</translation>
- <translation id="1173894706177603556">အမည်ပြောင်းရန်</translation>
 @@ -312,11 +314,11 @@
  <translation id="1195447618553298278">မှားရသည့်အကြောင်း မသိပါ။</translation>
  <translation id="1195558154361252544">သင်ခွင့်ပြုထားသည့် ဝဘ်ဆိုက်များအတွက်မှလွဲ၍ အကြောင်းကြားချက်များကို အလိုအလျောက် ပိတ်ထားသည်</translation>
@@ -158,18 +146,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="3266030505377585301">ဖွင့်ကြည့်ထားသည့်မှတ်တမ်းဒေတာကို ဤစက်မှသာ ဖျက်ပြီး သင့် Google Account တွင် သိမ်းထားရန် <ph name="BEGIN_LINK" />အကောင့်မှ ထွက်ပါ<ph name="END_LINK" />။</translation>
  <translation id="3266688867683447361"><ph name="ITEM" /> ကို ရွေးချယ်ထားသည်။ <ph name="COUNT" /> ခုအနက် <ph name="INDEX" /> ခု။ ပြန်ဖြုတ်ရန် 'ရှာဖွေရန်' နှင့် Space ကိုနှိပ်ပါ။</translation>
  <translation id="3267726687589094446">ဖိုင်များစွာ တပြိုင်နက် အလိုအလျောက် ဒေါင်းလုဒ် ပြုလုပ်မှုကို ဆက်လက် ခွင့်ပြုမည်</translation>
-@@ -3357,10 +3362,11 @@
- <translation id="3277214528693754078">စာသားကာဆာဖြင့် ရွှေ့ကြည့်ခြင်း (Caret ဖြင့် ဖွင့်ကြည့်ခြင်း)</translation>
- <translation id="3277594800340743211">အရိပ်ကြီး</translation>
- <translation id="3278001907972365362">သင့် Google အကောင့်(များ)တွင် ပြင်ဆင်စရာ ရှိနေပါသည်</translation>
- <translation id="3279092821516760512">ရွေးချယ်ထားသော အဆက်အသွယ်များသည် အနီးတွင်ရှိသောအခါ သင်နှင့်မျှဝေနိုင်သည်။ သင်လက်မခံမချင်း လွှဲပြောင်းမှုကို စတင်မည်မဟုတ်ပါ။</translation>
- <translation id="3279230909244266691">ဤလုပ်ဆောင်ချက်သည် မိနစ်အနည်းငယ်ကြာနိုင်ပါသည်။ ပကတိအသွင်စက်ကို စတင်နေသည်။</translation>
-+<translation id="3280172912113104877">ဤ Extension သည် အခြားဝက်ဘ်ဆိုက်များကို ဝင်ရောက် သုံးစွဲ၍ မရနိုင်ပါ။</translation>
- <translation id="3280237271814976245">&amp;အဖြစ် သိမ်းရန်...</translation>
- <translation id="3280243678470289153">Chrome ကို ဆက်သုံးရန်</translation>
- <translation id="3282210178675490297">တဘ်ကို <ph name="APP_NAME" /> သို့ မျှဝေနေသည်</translation>
- <translation id="328265255303378234">စက်ရှင်ကို ဆက်လုပ်၍မရပါ</translation>
- <translation id="3283148363895519428">ဆက်လက်စနစ်ထည့်သွင်းရန် သင့်ဖုန်းရှိ လမ်းညွှန်ချက်များအတိုင်း ဆောင်ရွက်ပါ။ သင့်ဖုန်းက အနီးတွင်ရှိပြီး ဘလူးတုသ်ဖွင့်ထားကြောင်း သေချာပါစေ။</translation>
 @@ -3752,17 +3759,18 @@
  <translation id="3551320343578183772">တဘ် ပိတ်ရန်</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -266,18 +242,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="4167924027691268367"><ph name="SHORTCUT_TITLE" /> ဖြတ်လမ်းလင့်ခ်အတွက် နောက်ထပ်လုပ်ဆောင်ချက်များ</translation>
  <translation id="4168015872538332605"><ph name="PRIMARY_EMAIL" /> နှင့်သက်ဆိုင်သည့် အချို့ဆက်တင်များအား သင်နှင့် မျှဝေထားသည်။ များစွာဝင်ရောက်ခြင်း အသုံးပြုနေစဉ်သာ ဤဆက်တင်များ သင့်အကောင့်ကို အကျိုးသက်ရောက်မှု ရှိသည်။</translation>
  <translation id="4168651806173792090"><ph name="LAST_FOUR_DIGITS" /> ဖြင့်ဆုံးသော <ph name="NETWORK_NAME" /></translation>
-@@ -4720,10 +4730,11 @@
- <translation id="4192850928807059784"><ph name="BEGIN_PARAGRAPH1" /><ph name="DEVICE_TYPE" /> အတွက် အထူးသီးသန့်။<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />ထုတ်လုပ်မှု AI ကို ကနဦးစမ်းသပ်ရေးဆွဲနေဆဲဖြစ်ပြီး လောလောဆယ်တွင် ရနိုင်မှုကို ကန့်သတ်ထားသည်။<ph name="END_PARAGRAPH2" /></translation>
- <translation id="4193251682249731404">ယုံကြည်ရသော CA</translation>
- <translation id="4193575319002689239">ကတ်များကို ပြရန်</translation>
- <translation id="419427585139779713">တစ်ကြိမ်လျှင် ဝဏ္ဏသံတစ်ခု ထည့်ရန်</translation>
-+<translation id="4194329256130969655">သီးသန့်ကိုယ်ပိုင် စနစ်တွင် ခွင့်ပြုရန်</translation>
- <translation id="4195001808989442226">Chromebook အတွက် Steam (စမ်းသပ်) ကို ဖွင့်၍မရပါ</translation>
- <translation id="4195378859392041564">မောက်စ်ဖြင့် မည်သည့်ကီးပေါ်မဆို နှိပ်ပြီး စိတ်ကြိုက်လုပ်ရန် ကီးဘုတ်ကီးတစ်ခုကို နှိပ်ပါ</translation>
- <translation id="4195643157523330669">တဘ်အသစ်တွင် ဖွင့်ရန်</translation>
- <translation id="4195814663415092787">သင်ချန်ထားသည့်နေရာမှ ဆက်မည်</translation>
- <translation id="4198268995694216131">နောက်ထပ် ဝဘ်ဆိုက်များ</translation>
 @@ -4762,11 +4773,11 @@
  <translation id="4220157655212610908">ပြင်ပလုံခြုံရေးကီး သုံးရန်</translation>
  <translation id="4220648711404560261">စတင်နေစဉ်အတွင်း အမှားဖြစ်သွားသည်။</translation>
@@ -406,18 +370,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">မျက်နှာပြင်ခွဲ၍ ပြသခြင်းကို စီစဉ်ရန်</translation>
  <translation id="6170470584681422115">အသားညှပ်ပေါင်မုန့်</translation>
  <translation id="6170498031581934115">ADB အမှားရှာပြင်ခြင်းကို ဖွင့်၍မရပါ။ 'ဆက်တင်များ' သို့ သွားပြီး ထပ်စမ်းကြည့်ပါ။</translation>
-@@ -7639,10 +7654,11 @@
- <translation id="6234108445915742946">‘Chrome ၏ ဝန်ဆောင်မှုစည်းမျဉ်းများ’ ကို မတ် ၃၁ တွင် ပြောင်းပါမည်</translation>
- <translation id="6234474535228214774">ထည့်သွင်းမှု ဆိုင်းငံ့နေသည်</translation>
- <translation id="6235208551686043831">စက်ကင်မရာကို ဖွင့်လိုက်သည်။ သင့် eSIM QR ကုဒ်ကို ကင်မရာရှေ့တွင် ထားပါ။</translation>
- <translation id="6237256594069101884">URL အပ်ဒိတ်ကို ပြန်ကြည့်ခြင်း</translation>
- <translation id="6237342324375264347"><ph name="SHARE_STATE" /> <ph name="GROUP_NAME" /> အုပ်စု - <ph name="GROUP_CONTENTS" /> - <ph name="COLLAPSED_STATE" /></translation>
-+<translation id="623736835601262897">ဤ Extension က မည်သည့်အထူးခွင့်ပြုချက်ကိုမျှ မလိုအပ်ပါ။</translation>
- <translation id="6237474966939441970">စတိုင်လပ်စ် မှတ်စုရေးသည့်အက်ပ်</translation>
- <translation id="6237481151388361546">သင့်အင်တာနက်ချိတ်ဆက်မှုကို ပြောင်းပြီး “ထပ်စမ်းကြည့်ရန်” ကိုရွေးပါ (သို့) ကန့်သတ်ထားသည့် ကြည့်ရှုခြင်းနှင့် တည်းဖြတ်ခြင်း ရွေးစရာများသုံးရန်အတွက် “အခြေခံတည်းဖြတ်စနစ်တွင် ဖွင့်ရန်” ကိုရွေးပါ။</translation>
- <translation id="623755660902014047">ဖတ်ရှုမုဒ်</translation>
- <translation id="6238767809035845642">အခြားစက်ပစ္စည်းမှ မျှဝေထားသော စာတို</translation>
- <translation id="6238923052227198598">လော့ခ်ချမျက်နှာပြင်တွင် နောက်ဆုံးမှတ်စုကို သိမ်းရန်</translation>
 @@ -7833,11 +7849,11 @@
  <translation id="6367853307713830174">Gemini သည် အရေးကြီးသော အဆင့်များ မလုပ်ဆောင်မီ အဆင့်များကို ပြပြီး အတည်ပြုရန် ကြိုးစားသည်။ အချိန်မရွေး ရပ်နိုင် (သို့) လွှဲယူနိုင်သည်။</translation>
  <translation id="6367985768157257101">'အနီးတစ်ဝိုက် မျှဝေခြင်း' ဖြင့် လက်ခံမလား။</translation>
@@ -521,18 +473,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">ပကတိအသွင်စက်ကို ထည့်သွင်း၍မရပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် သင့်စီမံခန့်ခွဲသူထံ ဆက်သွယ်ပါ။ အမှားကုဒ်- <ph name="ERROR_CODE" />။</translation>
  <translation id="7267875682732693301">လက်ဗွေ၏ အစိတ်အပိုင်းအမျိုးမျိုးကို ထည့်ရန်အတွက် သင့်လက်ချောင်းကို အကြိမ်ကြိမ်ပြန်ကြွပါ</translation>
  <translation id="7267898843336437186">ဤဝဘ်ဆိုက်က ကြည့်၍ရသောဖိုင်တွဲ ရွေးရန်</translation>
-@@ -9220,10 +9237,11 @@
- <translation id="7348093485538360975">ဖန်သားပြင်လက်ကွက်</translation>
- <translation id="734813941605705678">စင့်ခ်လုပ်ခြင်း လိုအပ်သည်</translation>
- <translation id="7348920948593871738">‘Mac စနစ်ဆက်တင်များ’ တွင် ကင်မရာကို ပိတ်ထားသည်</translation>
- <translation id="7349010927677336670">ဗီဒီယို ပြေပြစ်မှု</translation>
- <translation id="7350327333026851413">{COUNT,plural, =1{စကားဝှက် {COUNT} ခုကို ဤစက်တွင်သာ သိမ်းသည်}other{စကားဝှက် {COUNT} ခုကို ဤစက်တွင်သာ သိမ်းသည်}}</translation>
-+<translation id="7351036311845404642">Stack Trace</translation>
- <translation id="7352651011704765696">တစ်ခုခု မှားသွားသည်</translation>
- <translation id="7353261921908507769">အနီးတစ်ဝိုက်ရှိ အဆက်အသွယ်များက သင်နှင့်မျှဝေနိုင်သည်။ သင်လက်မခံမချင်း လွှဲပြောင်းမှုကို စတင်မည်မဟုတ်ပါ။</translation>
- <translation id="7353432112255316844">သင်ဖြစ်ကြောင်း အတည်ပြုရန်</translation>
- <translation id="735361434055555355">Linux ကို ထည့်သွင်းနေသည်...</translation>
- <translation id="7356506068433555887">အုန်းပင်</translation>
 @@ -9398,11 +9416,11 @@
  <translation id="7465635034594602553">တစ်ခုခုမှားသွားသည်။ မိနစ်အနည်းငယ်စောင့်ပြီး <ph name="APP_NAME" /> ကို ထပ်ဖွင့်ကြည့်ပါ။</translation>
  <translation id="7465777686629334728">စီမံခန့်ခွဲထားသော ဆော့ဖ်ဝဲရေးဆွဲမှု ပတ်ဝန်းကျင် (<ph name="SPECIFIC_NAME" />) ကို ဖယ်ရှားရန်</translation>

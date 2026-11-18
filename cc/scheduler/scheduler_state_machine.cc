@@ -1191,12 +1191,22 @@ bool SchedulerStateMachine::BeginFrameNeeded() const {
 bool SchedulerStateMachine::ShouldSubscribeToBeginFrames() const {
   // We can't handle BeginFrames when output surface isn't initialized.
   // TODO(brianderson): Support output surface creation inside a BeginFrame.
-  if (!HasInitializedLayerTreeFrameSink())
+  if (!HasInitializedLayerTreeFrameSink()) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    TRACE_EVENT0("cc", "SchedulerStateMachine::ShouldSubscribeToBeginFrames"
+                       "not HasInitializedLayerTreeFrameSink");
+#endif
     return false;
+  }
 
   // If we are not visible, we don't need BeginFrame messages.
-  if (!visible_)
+  if (!visible_) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    TRACE_EVENT0("cc", "SchedulerStateMachine::ShouldSubscribeToBeginFrames"
+                       "visible_ false");
+#endif
     return false;
+  }
 
   return BeginFrameRequiredForAction() || BeginFrameNeededForVideo() ||
          ProactiveBeginFrameWanted();

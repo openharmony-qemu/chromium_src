@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pt-PT.xtb b/chrome/app/resources/generated_resources_pt-PT.xtb	(rejected hunks)
-@@ -4405,21 +4413,22 @@ Quer pará-lo?</translation>
- <translation id="3965984916551757611">Notificações, Google Play</translation>
- <translation id="3966072572894326936">Escolher outra pasta...</translation>
- <translation id="3966094581547899417">Detalhes da zona Wi-Fi</translation>
- <translation id="3967822245660637423">Transferência concluída</translation>
- <translation id="3968739731834770921">Kana</translation>
--<translation id="3970114302595058915">ID</translation>
-+<translation id="3970114302595058915">Identificação</translation>
- <translation id="397105322502079400">A calcular...</translation>
- <translation id="3971355433478412726">Instruções para o Gemini</translation>
- <translation id="3971764089670057203">Impressões digitais nesta chave de segurança</translation>
- <translation id="3973005893595042880">O utilizador não é permitido</translation>
- <translation id="3973660817924297510">A verificar palavras-passe (<ph name="CHECKED_PASSWORDS" /> de <ph name="TOTAL_PASSWORDS" />)…</translation>
- <translation id="3974514184580396500">Use "Seguinte" para mover o foco para a frente no ecrã</translation>
- <translation id="3975017815357433345">Autoestrada</translation>
- <translation id="3975201861340929143">Explicação</translation>
- <translation id="3975565978598857337">Falha ao contactar o servidor do domínio.</translation>
- <translation id="3976108569178263973">Não existem impressoras disponíveis.</translation>
-+<translation id="3976453919940566636"><ph name="EXTENSION_NAME" /> solicitou permissões adicionais</translation>
- <translation id="397703832102027365">A finalizar...</translation>
- <translation id="3977886311744775419">As atualizações automáticas não são transferidas neste tipo de rede, mas pode verificar se existem atualizações manualmente.</translation>
- <translation id="3978325380690188371">As teclas aderentes não estão disponíveis quando o ChromeVox está ativado</translation>
- <translation id="3978732922947854545">O Chrome melhora os PDFs</translation>
- <translation id="3979093622823535817">Participar na reunião <ph name="MEETING_TITLE" /></translation>
 @@ -6216,11 +6229,11 @@ Use Ctrl + Alt + Diminuir o brilho para diminuir o zoom.</translation>
  <translation id="5240931875940563122">Iniciar sessão com telemóvel Android</translation>
  <translation id="5241689948221696942">Para alguns produtos, as tabelas de comparação resumem as críticas de toda a Web</translation>

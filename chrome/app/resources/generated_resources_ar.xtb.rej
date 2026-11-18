@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/generated_resources_ar.xtb	(rejected hunks)
-@@ -4407,21 +4415,22 @@
- <translation id="3965984916551757611">‏الإشعارات، Google Play</translation>
- <translation id="3966072572894326936">اختيار مجلد آخر...</translation>
- <translation id="3966094581547899417">تفاصيل نقطة الاتصال</translation>
- <translation id="3967822245660637423">اكتمل التنزيل</translation>
- <translation id="3968739731834770921">كانا</translation>
--<translation id="3970114302595058915">رقم التعريف</translation>
-+<translation id="3970114302595058915">المعرّف</translation>
- <translation id="397105322502079400">جارٍ الحساب...</translation>
- <translation id="3971355433478412726">‏تعليمات استخدام Gemini</translation>
- <translation id="3971764089670057203">بصمات الأصابع المُسجلة في مفتاح الأمان هذا</translation>
- <translation id="3973005893595042880">المستخدم الحالي غير مسموح به.</translation>
- <translation id="3973660817924297510">جارٍ التحقّق من كلمات المرور (<ph name="CHECKED_PASSWORDS" /> من <ph name="TOTAL_PASSWORDS" />)…</translation>
- <translation id="3974514184580396500">استخدِم "التالي" لنقل تركيزك إلى العنصر التالي على الشاشة.</translation>
- <translation id="3975017815357433345">طريق سريع</translation>
- <translation id="3975201861340929143">الشرح</translation>
- <translation id="3975565978598857337">تعذّر الاتصال بخادم النطاق</translation>
- <translation id="3976108569178263973">لا تتوفر أي طابعات.</translation>
-+<translation id="3976453919940566636">طلب "<ph name="EXTENSION_NAME" />" أذونات إضافية</translation>
- <translation id="397703832102027365">جارٍ الإنهاء...</translation>
- <translation id="3977886311744775419">لا يتم تنزيل التحديثات التلقائية على نوع الشبكة هذا، ولكن يمكنك التحقق من التحديثات يدويًا.</translation>
- <translation id="3978325380690188371">‏لا يمكن تفعيل ميزة "تثبيت المفاتيح" عندما يكون ChromeVox مفعَّلاً.</translation>
- <translation id="3978732922947854545">‏تحسين ملفات PDF في Chrome</translation>
- <translation id="3979093622823535817">الانضمام إلى اجتماع "<ph name="MEETING_TITLE" />"</translation>
 @@ -6218,11 +6231,11 @@
  <translation id="5240931875940563122">‏تسجيل الدخول باستخدام هاتف Android</translation>
  <translation id="5241689948221696942">تلخِّص جداول المقارنة المراجعات المنشورة على الويب لبعض المنتجات</translation>

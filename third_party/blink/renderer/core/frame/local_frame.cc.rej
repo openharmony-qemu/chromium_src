@@ -1,18 +1,4 @@
 diff a/third_party/blink/renderer/core/frame/local_frame.cc b/third_party/blink/renderer/core/frame/local_frame.cc	(rejected hunks)
-@@ -534,10 +549,13 @@ void LocalFrame::Trace(Visitor* visitor) const {
-   visitor->Trace(window_controls_overlay_changed_delegate_);
-   visitor->Trace(image_downloader_impl_);
-   visitor->Trace(remote_object_gateway_factory_impl_);
-   visitor->Trace(remote_object_gateway_impl_);
-   visitor->Trace(text_suggestion_backend_impl_);
-+#if BUILDFLAG(ARKWEB_BLANK_SCREEN_DETECTION)
-+  visitor->Trace(blank_screen_detector_);
-+#endif
-   Frame::Trace(visitor);
-   visitor->Trace(dev_tools_frontend_impl_);
- }
- 
- bool LocalFrame::IsLocalRoot() const {
 @@ -1697,19 +1723,27 @@ void LocalFrame::SetCssZoomFactor(float factor) {
  }
  

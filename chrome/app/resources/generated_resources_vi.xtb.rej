@@ -118,18 +118,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Khi bạn sử dụng tính năng sắp xếp thẻ, tiêu đề và URL của các thẻ đang mở sẽ được gửi đến Google để tạo nhóm thẻ đề xuất</translation>
  <translation id="8009225694047762179">Quản lý mật khẩu</translation>
  <translation id="8010312870936510509">Dữ liệu đã được mã hoá bằng cụm mật khẩu đồng bộ hoá của bạn vào <ph name="TIME" />. Dữ liệu này không bao gồm địa chỉ và phương thức thanh toán trên Google Pay.</translation>
-@@ -11278,10 +11299,11 @@ Giữ tệp khóa của bạn ở nơi an toàn. Bạn sẽ cần tệp khóa đ
- <translation id="8719665168401479425">Sử dụng cử chỉ khuôn mặt để thực hiện các thao tác</translation>
- <translation id="8720200012906404956">Đang tìm mạng di động. <ph name="BEGIN_LINK" />Tìm hiểu thêm<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Lưu giữ tách biệt dấu trang, mật khẩu và chế độ cài đặt. Thêm hồ sơ mới ngay.</translation>
- <translation id="8720816553731218127">Đã hết thời gian khởi động thuộc tính thời gian cài đặt.</translation>
- <translation id="8721093493695533465">Thao tác này sẽ xoá <ph name="TOTAL_USAGE" /> dữ liệu do các trang web hiển thị và ứng dụng đã cài đặt lưu trữ</translation>
-+<translation id="8722605400356471529">Kiểm tra an toàn</translation>
- <translation id="8724405322205516354">Khi nhìn thấy biểu tượng này, hãy sử dụng vân tay của bạn để nhận dạng hoặc phê duyệt giao dịch mua hàng.</translation>
- <translation id="8724409975248965964">Đã thêm vân tay</translation>
- <translation id="8724859055372736596">&amp;Hiển thị trong Thư mục</translation>
- <translation id="8725066075913043281">Thử lại</translation>
- <translation id="8725178340343806893">Mục ưa thích/Dấu trang</translation>
 @@ -11407,11 +11429,11 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
  <translation id="8807632654848257479">Ổn định</translation>
  <translation id="8808478386290700967">Web Store</translation>

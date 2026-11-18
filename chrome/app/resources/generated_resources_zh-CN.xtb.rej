@@ -120,18 +120,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="8146177459103116374">如果您已在此设备上注册，就能<ph name="LINK2_START" />以现有用户的身份登录<ph name="LINK2_END" />。</translation>
  <translation id="8146287226035613638">添加您的首选语言并为它们排序。网站会尽可能以您的首选语言显示。这些偏好设置会与您的浏览器设置同步。<ph name="BEGIN_LINK_LEARN_MORE" />了解详情<ph name="END_LINK_LEARN_MORE" /></translation>
  <translation id="8146793085009540321">登录失败，请与管理员联系或重试。</translation>
-@@ -11247,10 +11288,11 @@
- <translation id="8719665168401479425">使用面部动作执行操作</translation>
- <translation id="8720200012906404956">正在查找移动网络。<ph name="BEGIN_LINK" />了解详情<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">将书签、密码和设置分开保存。立即添加新的资料。</translation>
- <translation id="8720816553731218127">安装时间属性的初始化已超时。</translation>
- <translation id="8721093493695533465">此操作会删除由显示的网站和安装的应用存储的 <ph name="TOTAL_USAGE" /> 数据</translation>
-+<translation id="8722605400356471529">安全检查</translation>
- <translation id="8724405322205516354">当您看见此图标时，请使用您的指纹进行身份验证或批准购买交易。</translation>
- <translation id="8724409975248965964">已添加指纹</translation>
- <translation id="8724859055372736596">在文件夹中显示(&amp;S)</translation>
- <translation id="8725066075913043281">重试</translation>
- <translation id="8725178340343806893">收藏夹/书签</translation>
 @@ -11436,10 +11478,12 @@
  <translation id="8848709220963126773">使用 Shift 键进行模式切换</translation>
  <translation id="8849001918648564819">已隐藏</translation>

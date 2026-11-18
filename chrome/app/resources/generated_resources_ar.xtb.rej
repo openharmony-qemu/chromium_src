@@ -148,18 +148,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">‏عند استخدام ميزة "تنظيم علامات التبويب"، يتم إرسال عناوين علامات التبويب وعناوين URL الخاصة بعلامات التبويب المفتوحة إلى Google لإنشاء مجموعات علامات تبويب مقترَحة</translation>
  <translation id="8009225694047762179">إدارة كلمات المرور</translation>
  <translation id="8010312870936510509">‏تم تشفير البيانات باستخدام عبارة مرور المزامنة في <ph name="TIME" />. ولا يتضمَّن ذلك طرق الدفع والعناوين من Google Pay.</translation>
-@@ -11275,10 +11296,11 @@
- <translation id="8719665168401479425">استخدام إيماءات الوجه لتنفيذ الإجراءات</translation>
- <translation id="8720200012906404956">البحث عن شبكة جوال <ph name="BEGIN_LINK" />مزيد من المعلومات<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">يمكنك الفصل بين الإشارات المرجعية وكلمات المرور والإعدادات. بإمكانك إضافة ملف شخصي جديد الآن.</translation>
- <translation id="8720816553731218127">لقد انتهت مهلة إعداد سمات وقت التثبيت.</translation>
- <translation id="8721093493695533465">سيؤدي هذا الإجراء إلى حذف <ph name="TOTAL_USAGE" /> من البيانات التي خزّنتها المواقع الإلكترونية المُدرَجة والتطبيقات المُثبَّتة.</translation>
-+<translation id="8722605400356471529">فحص السلامة</translation>
- <translation id="8724405322205516354">عندما ترى هذا الرمز، استخدم بصمة الإصبع لتحديد الهوية أو للموافقة على عمليات الشراء.</translation>
- <translation id="8724409975248965964">تمت إضافة بصمة الإصبع</translation>
- <translation id="8724859055372736596">&amp;عرض في المجلد</translation>
- <translation id="8725066075913043281">إعادة المحاولة</translation>
- <translation id="8725178340343806893">المفضّلة/الإشارات</translation>
 @@ -11408,11 +11430,11 @@
  <translation id="8807632654848257479">ثابت</translation>
  <translation id="8808478386290700967">السوق الإلكتروني</translation>

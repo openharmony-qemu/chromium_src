@@ -40,17 +40,3 @@ diff a/chrome/app/generated_resources.grd b/chrome/app/generated_resources.grd	(
            See device information, such as its serial number or asset ID
          </message>
          <message name="IDS_EXTENSION_PROMPT_WARNING_ENTERPRISE_KIOSK_INPUT" desc="Permission string for enterprise kiosk input permission.">
-@@ -6421,10 +6447,13 @@ Keep your key file in a safe place. You will need it to create new versions of y
-         This extension is not listed in the <ph name="IDS_EXTENSION_WEB_STORE_TITLE">$1<ex>Chrome Web Store</ex></ph> and may have been added without your knowledge.
-       </message>
-       <message name="IDS_EXTENSIONS_ADDED_WITHOUT_KNOWLEDGE_LEARN_MORE" desc="Text read by screen readers for a link labeled 'Learn more' that links to a Help article about disabled extensions.">
-         Learn more about disabled extensions.
-       </message>
-+      <message name="IDS_EXTENSIONS_NO_PASSED_SECURITY_COMPLIANCE_VERIFICATION" desc="Text shown in the extensions settings is used to notify the user that the extension has been automatically disabled due to failing the security compliance check.">
-+        This extension failed the security compliance check and has been automatically disabled.
-+      </message>
- 
-       <!-- Manifest V2 Deprecation Dialogs -->
-       <message name="IDS_EXTENSIONS_MANIFEST_V2_DEPRECATION_KEEP_DIALOG_TITLE" desc="The title of the dialog asking the user if they want to keep the extension installed, which is affected by the Manifest V2 deprecation">
-         Keep "<ph name="EXTENSION_NAME">$1<ex>Google Translate</ex></ph>"?
-       </message>

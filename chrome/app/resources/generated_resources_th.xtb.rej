@@ -117,18 +117,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">เมื่อคุณใช้การจัดระเบียบแท็บ ระบบจะส่งชื่อและ URL ของแท็บที่เปิดอยู่ไปยัง Google เพื่อสร้างกลุ่มแท็บที่แนะนำ</translation>
  <translation id="8009225694047762179">จัดการรหัสผ่าน</translation>
  <translation id="8010312870936510509">มีการเข้ารหัสข้อมูลด้วยรหัสผ่านการซิงค์เมื่อ <ph name="TIME" /> ข้อมูลนี้ไม่รวมถึงวิธีการชำระเงินและที่อยู่จาก Google Pay</translation>
-@@ -11255,10 +11276,11 @@
- <translation id="8719665168401479425">ใช้การแสดงสีหน้าเพื่อดำเนินการต่างๆ</translation>
- <translation id="8720200012906404956">กำลังมองหาเครือข่ายมือถือ <ph name="BEGIN_LINK" />ดูข้อมูลเพิ่มเติม<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">เก็บบุ๊กมาร์ก รหัสผ่าน และการตั้งค่าแยกกัน เพิ่มโปรไฟล์ใหม่เลย</translation>
- <translation id="8720816553731218127">การเริ่มต้นแอตทริบิวต์เวลาการติดตั้งหมดเวลาแล้ว</translation>
- <translation id="8721093493695533465">การดำเนินการนี้จะลบข้อมูลซึ่งจัดเก็บโดยเว็บไซต์ที่แสดงและแอปที่ติดตั้งไว้รวมทั้งสิ้น <ph name="TOTAL_USAGE" /></translation>
-+<translation id="8722605400356471529">การตรวจสอบความปลอดภัย</translation>
- <translation id="8724405322205516354">เมื่อเห็นไอคอนนี้ ให้ใช้ลายนิ้วมือเพื่อระบุตัวตนหรือเพื่ออนุมัติการซื้อ</translation>
- <translation id="8724409975248965964">เพิ่มลายนิ้วมือแล้ว</translation>
- <translation id="8724859055372736596">&amp;แสดงในโฟลเดอร์</translation>
- <translation id="8725066075913043281">ลองอีกครั้ง</translation>
- <translation id="8725178340343806893">รายการโปรด/บุ๊กมาร์ก</translation>
 @@ -11384,11 +11406,11 @@
  <translation id="8807632654848257479">เสถียร</translation>
  <translation id="8808478386290700967">ร้านค้าบนเว็บ</translation>

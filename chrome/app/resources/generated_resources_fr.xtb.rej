@@ -117,15 +117,3 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Lorsque vous utilisez l'organisateur d'onglets, les titres et les URL de vos onglets ouverts sont envoyés à Google pour générer des groupes d'onglets suggérés</translation>
  <translation id="8009225694047762179">Gérer les mots de passe</translation>
  <translation id="8010312870936510509">Les données ont été chiffrées avec votre phrase secrète de synchronisation le <ph name="TIME" /> Cela ne s'applique pas aux modes de paiement ni aux adresses Google Pay.</translation>
-@@ -11263,10 +11284,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
- <translation id="8719665168401479425">Utiliser des expressions faciales pour effectuer des actions</translation>
- <translation id="8720200012906404956">Recherche d'un réseau mobile… <ph name="BEGIN_LINK" />En savoir plus<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Séparez vos favoris, mots de passe et paramètres. Ajoutez un profil maintenant.</translation>
- <translation id="8720816553731218127">Le délai alloué à l'initialisation des attributs de temps d'installation a expiré.</translation>
- <translation id="8721093493695533465">Cela effacera <ph name="TOTAL_USAGE" /> des données stockées par les sites affichés et les applis installées</translation>
-+<translation id="8722605400356471529">Contrôle de sécurité</translation>
- <translation id="8724405322205516354">Quand vous verrez cette icône, utilisez votre empreinte pour vous identifier ou approuver des achats.</translation>
- <translation id="8724409975248965964">Empreinte digitale ajoutée</translation>
- <translation id="8724859055372736596">&amp;Afficher dans le dossier</translation>
- <translation id="8725066075913043281">Réessayer</translation>
- <translation id="8725178340343806893">Favoris</translation>

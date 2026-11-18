@@ -141,18 +141,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Cuando usas Organizador de pestañas, los títulos y las URLs de tus pestañas abiertas se envían a Google para generar grupos de pestañas sugeridos</translation>
  <translation id="8009225694047762179">Gestionar contraseñas</translation>
  <translation id="8010312870936510509">Los datos se cifraron con tu frase de contraseña de sincronización el <ph name="TIME" />. El cifrado no incluye los métodos de pago ni las direcciones de Google Pay.</translation>
-@@ -11261,10 +11282,11 @@ Guarda tu archivo de clave en un lugar seguro, ya que lo necesitarás para crear
- <translation id="8719665168401479425">Usa gestos faciales para realizar acciones</translation>
- <translation id="8720200012906404956">Se está buscando una red móvil. <ph name="BEGIN_LINK" />Más información<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Mantén tus marcadores, contraseñas y ajustes separados. Añade un perfil nuevo ahora.</translation>
- <translation id="8720816553731218127">Se ha agotado el tiempo de la inicialización de los atributos de tiempo de instalación.</translation>
- <translation id="8721093493695533465">Esta acción eliminará <ph name="TOTAL_USAGE" /> de datos almacenados por sitios mostrados y aplicaciones instaladas</translation>
-+<translation id="8722605400356471529">Comprobación de seguridad</translation>
- <translation id="8724405322205516354">Cuando veas este icono, utiliza tu huella digital para identificarte o aprobar compras.</translation>
- <translation id="8724409975248965964">Huella digital añadida</translation>
- <translation id="8724859055372736596">&amp;Mostrar en carpeta</translation>
- <translation id="8725066075913043281">Reintentar</translation>
- <translation id="8725178340343806893">Favoritos/Marcadores</translation>
 @@ -11390,11 +11412,11 @@ Puede tratarse de información sobre el software instalado, los archivos, el nav
  <translation id="8807632654848257479">Estable</translation>
  <translation id="8808478386290700967">Chrome Web Store</translation>

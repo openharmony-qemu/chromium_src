@@ -110,15 +110,3 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Wenn du „Tabs organisieren“ verwendest, werden die Titel und URLs deiner geöffneten Tabs an Google gesendet, um vorgeschlagene Tabgruppen zu generieren</translation>
  <translation id="8009225694047762179">Passwörter verwalten</translation>
  <translation id="8010312870936510509">Deine Daten wurden am <ph name="TIME" /> mit deiner Passphrase für die Synchronisierung verschlüsselt. Davon ausgenommen sind Zahlungsmethoden oder Adressen bei Google Pay.</translation>
-@@ -11253,10 +11274,11 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei,
- <translation id="8719665168401479425">Aktionen mit Gesichtsbewegungen ausführen</translation>
- <translation id="8720200012906404956">Suche nach einem mobilen Netzwerk läuft. <ph name="BEGIN_LINK" />Weitere Informationen<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Du kannst Lesezeichen, Passwörter und Einstellungen getrennt halten. Füge jetzt ein neues Profil hinzu.</translation>
- <translation id="8720816553731218127">Zeitüberschreitung bei der Initialisierung der Attribute für die Installationszeit.</translation>
- <translation id="8721093493695533465">Dadurch werden <ph name="TOTAL_USAGE" /> an von angezeigten Websites oder installierten Apps gespeicherten Daten gelöscht</translation>
-+<translation id="8722605400356471529">Sicherheitsüberprüfung</translation>
- <translation id="8724405322205516354">Wenn du dieses Symbol siehst, kannst du deinen Fingerabdruck zur Identifizierung oder zur Autorisierung eines Kaufs verwenden.</translation>
- <translation id="8724409975248965964">Fingerabdruck hinzugefügt</translation>
- <translation id="8724859055372736596">&amp;In Ordner anzeigen</translation>
- <translation id="8725066075913043281">Erneut versuchen</translation>
- <translation id="8725178340343806893">Favoriten/Lesezeichen</translation>

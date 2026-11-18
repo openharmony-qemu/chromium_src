@@ -102,18 +102,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">タブの整理機能を使用すると、開いているタブのタイトルと URL が Google に送信され、タブグループの候補が生成されます</translation>
  <translation id="8009225694047762179">パスワードを管理</translation>
  <translation id="8010312870936510509">データは <ph name="TIME" /> に同期パスフレーズで暗号化されています。暗号化の対象に Google Pay のお支払い方法と住所は含まれません。</translation>
-@@ -11245,10 +11266,11 @@
- <translation id="8719665168401479425">顔の動きで操作する</translation>
- <translation id="8720200012906404956">モバイル ネットワークを検出しています。<ph name="BEGIN_LINK" />詳細<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">ブックマーク、パスワード、設定を個別に管理できます。新しいプロフィールを今すぐ追加しましょう。</translation>
- <translation id="8720816553731218127">installation-time 属性の初期化がタイムアウトしました。</translation>
- <translation id="8721093493695533465">表示中のサイトにより保存された <ph name="TOTAL_USAGE" /> のデータとインストールされたアプリが削除されます</translation>
-+<translation id="8722605400356471529">安全チェック</translation>
- <translation id="8724405322205516354">このアイコンが表示されているときは、本人確認や購入の承認に指紋認証を使用します。</translation>
- <translation id="8724409975248965964">指紋の登録完了</translation>
- <translation id="8724859055372736596">フォルダを開く(&amp;S)</translation>
- <translation id="8725066075913043281">もう一度試す</translation>
- <translation id="8725178340343806893">お気に入り/ブックマーク</translation>
 @@ -11374,11 +11396,11 @@
  <translation id="8807632654848257479">Stable</translation>
  <translation id="8808478386290700967">ウェブストア</translation>

@@ -133,6 +133,7 @@
 <translation id="8353683614194668312">次の権限にアクセス可能:</translation>
 <translation id="8517576857589387417">マニフェスト ファイルが見つからないか読み取れません</translation>
 <translation id="8565650234829130278">アプリのダウングレードが試行されました。</translation>
+<translation id="8602184400052594090">マニフェストファイルが存在しないか、読み取れません。</translation>
 <translation id="8621383749470166852">コンテンツ スクリプトのファイル「<ph name="RELATIVE_PATH" />」を読み込めませんでした。コンテンツ スクリプトは、.js ファイルなどのサポートされている JavaScript ファイルからのみ読み込むことができます。</translation>
 <translation id="8636666366616799973">パッケージが無効です。詳細: <ph name="ERROR_MESSAGE" /></translation>
 <translation id="8746654918629346731">「<ph name="EXTENSION_NAME" />」はリクエスト済みです</translation>

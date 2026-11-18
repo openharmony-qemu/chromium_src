@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/generated_resources_th.xtb	(rejected hunks)
-@@ -1811,10 +1815,11 @@
- <translation id="2219081237089444028">ตั้งรหัสผ่าน <ph name="DEVICE_TYPE" /> เพื่อให้ลงชื่อเข้าใช้ได้ง่ายขึ้น</translation>
- <translation id="2220529011494928058">รายงานปัญหา</translation>
- <translation id="2220572644011485463">PIN หรือรหัสผ่าน</translation>
- <translation id="222115440608612541">เปลี่ยนธีมตอนพระอาทิตย์ขึ้นและพระอาทิตย์ตก</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL ไม่ถูกต้อง</translation>
- <translation id="222201875806112242">แหล่งที่มาของสื่อซึ่งไม่มีชื่อ</translation>
- <translation id="2224337661447660594">ไม่มีอินเทอร์เน็ต</translation>
- <translation id="2224444042887712269">การตั้งค่านี้เป็นของ <ph name="OWNER_EMAIL" /></translation>
- <translation id="2224551243087462610">แก้ไขชื่อโฟลเดอร์</translation>
- <translation id="2225927550500503913">เปิดบัตรเสมือนแล้ว</translation>
 @@ -3738,17 +3745,18 @@
  <translation id="3551320343578183772">ปิดแท็บ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -93,18 +81,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">จัดเรียงมุมมองแบบแยก</translation>
  <translation id="6170470584681422115">แซนด์วิช</translation>
  <translation id="6170498031581934115">ปิดใช้การแก้ไขข้อบกพร่อง ADB ไม่ได้ ไปที่การตั้งค่าแล้วลองอีกครั้ง</translation>
-@@ -9084,10 +9100,11 @@
- <translation id="7260206782629605806">หากลดเกณฑ์ลง คุณก็จะเคลื่อนไหวเพียงเล็กน้อยได้ หากเพิ่มเกณฑ์ คุณอาจต้องเคลื่อนไหวมากกว่าปกติ</translation>
- <translation id="7260802376010589729">ใช้ปุ่ม "c" เพื่อปล่อยปุ่มเมาส์</translation>
- <translation id="7261217796641151584">แชร์กลุ่ม</translation>
- <translation id="7261612856573623172">เสียงการอ่านออกเสียงข้อความของระบบ</translation>
- <translation id="7262004276116528033">บริการลงชื่อเข้าใช้นี้โฮสต์โดย <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">ไปยัง<ph name="BEGIN_LINK"/>ร้านเครื่องมือเบราว์เซอร์<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">โปรไฟล์ของคุณจัดการโดย <ph name="PROFILE_MANAGER" /> ซึ่งสามารถดูข้อมูลบางส่วนได้ รวมถึง</translation>
- <translation id="7264695323040866038">ใช้แอป <ph name="APP" /> เพื่อเปิดลิงก์เว็บที่รองรับทุกครั้งไหม</translation>
- <translation id="7267044199012331848">ติดตั้งเครื่องเสมือนไม่ได้ โปรดลองอีกครั้งหรือติดต่อผู้ดูแลระบบ รหัสข้อผิดพลาด: <ph name="ERROR_CODE" /></translation>
- <translation id="7267875682732693301">ยกนิ้วมือเรื่อยๆ เพื่อเพิ่มส่วนอื่นๆ ของลายนิ้วมือ</translation>
- <translation id="7267898843336437186">เลือกโฟลเดอร์ที่เว็บไซต์นี้ดูได้</translation>
 @@ -10191,10 +10209,11 @@
  <translation id="8004507136466386272">คำ</translation>
  <translation id="8004582292198964060">เบราว์เซอร์</translation>

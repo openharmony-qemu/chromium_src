@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_lo.xtb b/chrome/app/resources/generated_resources_lo.xtb	(rejected hunks)
-@@ -1819,10 +1823,11 @@
- <translation id="2219081237089444028">ຕັ້ງລະຫັດຜ່ານ <ph name="DEVICE_TYPE" /> ເພື່ອເຂົ້າສູ່ລະບົບໄດ້ງ່າຍຂຶ້ນ</translation>
- <translation id="2220529011494928058">ລາຍ​ງານ​ບັນ​ຫາ</translation>
- <translation id="2220572644011485463">PIN ຫຼື ລະຫັດຜ່ານ</translation>
- <translation id="222115440608612541">ສະຫຼັບຮູບແບບສີສັນໃນຕອນຕາເວັນຂຶ້ນ ແລະ ຕາເວັນຕົກ</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL ໃຊ້ບໍ່ໄດ້</translation>
- <translation id="222201875806112242">ແຫຼ່ງທີ່ມາມີເດຍທີ່ບໍ່ມີຊື່</translation>
- <translation id="2224337661447660594">ບໍ່ມີອິນເຕີເນັດ</translation>
- <translation id="2224444042887712269">ການຕັ້ງຄ່ານີ້ເປັນຂອງ <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">ແກ້ໄຂຊື່ໂຟລເດີ</translation>
- <translation id="2225927550500503913">ເປີດໃຊ້ບັດສະເໝືອນແລ້ວ</translation>
 @@ -3752,17 +3759,18 @@
  <translation id="3551320343578183772">ປິດແຖບ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -94,18 +82,6 @@ diff a/chrome/app/resources/generated_resources_lo.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">ຈັດຮຽງມຸມມອງແຍກ</translation>
  <translation id="6170470584681422115">ແຊນວິດ</translation>
  <translation id="6170498031581934115">ບໍ່ສາມາດເປີດນຳໃຊ້ການດີບັກ ADB ໄດ້. ໄປທີ່ການຕັ້ງຄ່າ ແລະ ລອງໃໝ່.</translation>
-@@ -9101,10 +9117,11 @@
- <translation id="7260206782629605806">ຫາກທ່ານຫຼຸດເກນລົງ, ທ່ານກໍຈະສາມາດເຄື່ອນໄຫວພຽງເລັກນ້ອຍໄດ້. ຫາກທ່ານເພີ່ມເກນ, ທ່ານອາດຕ້ອງເຄື່ອນໄຫວຫຼາຍກວ່າປົກກະຕິ.</translation>
- <translation id="7260802376010589729">ໃຊ້ປຸ່ມ “c” ເພື່ອປ່ອຍປຸ່ມເມົ້າ</translation>
- <translation id="7261217796641151584">ແບ່ງປັນກຸ່ມ</translation>
- <translation id="7261612856573623172">ການປ່ຽນຂໍ້ຄວາມເປັນສຽງເວົ້າຂອງລະບົບ</translation>
- <translation id="7262004276116528033">ບໍລິການເຂົ້າສູ່ລະບົບນີ້ຖືກຝາກໄວ້ໂດຍ <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">ເຂົ້າໄປ <ph name="BEGIN_LINK"/>ຮ້ານຄ້າເຄື່ອງມືບຣາວເຊີ<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042"><ph name="PROFILE_MANAGER" /> ເປັນຜູ້ຈັດການໂປຣໄຟລ໌ຂອງທ່ານ, ເຊິ່ງສາມາດເບິ່ງຂໍ້ມູນບາງສ່ວນໄດ້, ຮວມທັງ</translation>
- <translation id="7264695323040866038">ໃຊ້ແອັບ <ph name="APP" /> ເພື່ອເປີດລິ້ງເວັບທີ່ຮອງຮັບທຸກເທື່ອບໍ?</translation>
- <translation id="7267044199012331848">ບໍ່ສາມາດຕິດຕັ້ງເຄື່ອງສະເໝືອນໄດ້. ກະລຸນາລອງໃໝ່ ຫຼື ຕິດຕໍ່ຜູ້ເບິ່ງແຍງລະບົບຂອງທ່ານ. ລະຫັດຂໍ້ຜິດພາດ: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">ຍົກນິ້ວຂອງທ່ານຂຶ້ນເພື່ອເພີ່ມສ່ວນຕ່າງໆຂອງລາຍນິ້ວມືທ່ານ</translation>
- <translation id="7267898843336437186">ເລືອກໂຟນເດີໃດໜຶ່ງທີ່ເວັບໄຊນີ້ສາມາດເບິ່ງໄດ້</translation>
 @@ -10208,10 +10226,11 @@
  <translation id="8004507136466386272">ຄຳສັບ</translation>
  <translation id="8004582292198964060">ບຣາວ​ເຊີ</translation>

@@ -1611,6 +1611,7 @@
 <translation id="2220529011494928058">ລາຍ​ງານ​ບັນ​ຫາ</translation>
 <translation id="2220572644011485463">PIN ຫຼື ລະຫັດຜ່ານ</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">URL ໃຊ້ບໍ່ໄດ້</translation>
 <translation id="222201875806112242">ແຫຼ່ງທີ່ມາມີເດຍທີ່ບໍ່ມີຊື່</translation>
 <translation id="2224337661447660594">ບໍ່ມີອິນເຕີເນັດ</translation>
 <translation id="2224444042887712269">ການຕັ້ງຄ່ານີ້ເປັນຂອງ <ph name="OWNER_EMAIL" />.</translation>
@@ -8231,6 +8232,7 @@
 <translation id="7262004276116528033">ບໍລິການເຂົ້າສູ່ລະບົບນີ້ຖືກຝາກໄວ້ໂດຍ <ph name="SAML_DOMAIN" /></translation>
 <translation id="7262162806583378242">ເລືອກສິ່ງໃດກໍໄດ້ຢູ່ໜ້າຈໍຂອງທ່ານໃນລະຫວ່າງທີ່ທ່ານທ່ອງເວັບເພື່ອເລືອກຊື້, ແປພາສາ ແລະ ຊອກຫາໂດຍໃຊ້ AI</translation>
 <translation id="7262564444061174264">ສຶກສາເພີ່ມເຕີມກ່ຽວກັບທາງລັດສຳລັບການນຳທາງໄປຫາພາກສ່ວນຕ່າງໆ</translation>
+<translation id="7262594386509694692">ເຂົ້າໄປ <ph name="BEGIN_LINK"/>ຮ້ານຄ້າເຄື່ອງມືບຣາວເຊີ<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042"><ph name="PROFILE_MANAGER" /> ເປັນຜູ້ຈັດການໂປຣໄຟລ໌ຂອງທ່ານ, ເຊິ່ງສາມາດເບິ່ງຂໍ້ມູນບາງສ່ວນໄດ້, ຮວມທັງ</translation>
 <translation id="7264695323040866038">ໃຊ້ແອັບ <ph name="APP" /> ເພື່ອເປີດລິ້ງເວັບທີ່ຮອງຮັບທຸກເທື່ອບໍ?</translation>
 <translation id="7267898843336437186">ເລືອກໂຟນເດີໃດໜຶ່ງທີ່ເວັບໄຊນີ້ສາມາດເບິ່ງໄດ້</translation>

@@ -46,18 +46,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="2190069059097339078">WiFi 憑證取得工具</translation>
  <translation id="2190355936436201913">(空白)</translation>
  <translation id="2190967441465539539">無法使用攝錄機和麥克風</translation>
-@@ -1821,10 +1829,11 @@
- <translation id="2219081237089444028">設定 <ph name="DEVICE_TYPE" /> 密碼可簡化登入程序</translation>
- <translation id="2220529011494928058">報告問題</translation>
- <translation id="2220572644011485463">PIN 或密碼</translation>
- <translation id="222115440608612541">在日出和日落時切換主題</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />、<ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">網址無效</translation>
- <translation id="222201875806112242">未命名嘅媒體來源</translation>
- <translation id="2224337661447660594">沒有互聯網</translation>
- <translation id="2224444042887712269">這項設定屬於 <ph name="OWNER_EMAIL" />。</translation>
- <translation id="2224551243087462610">編輯資料夾名稱</translation>
- <translation id="2225927550500503913">虛擬卡已啟用</translation>
 @@ -3117,10 +3126,11 @@
  <translation id="3093714882666365141">不允許網站安裝付款處理常式</translation>
  <translation id="3094080575472025333">封鎖應用程式</translation>

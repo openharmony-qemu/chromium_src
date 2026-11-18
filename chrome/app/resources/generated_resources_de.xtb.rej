@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/generated_resources_de.xtb	(rejected hunks)
-@@ -1808,10 +1812,11 @@ Wenn du die Family Link App auf deinem Gerät installierst, kannst du die Einste
- <translation id="2219081237089444028"><ph name="DEVICE_TYPE" />-Passwort festlegen, um die Anmeldung zu vereinfachen</translation>
- <translation id="2220529011494928058">Problem melden</translation>
- <translation id="2220572644011485463">PIN oder Passwort</translation>
- <translation id="222115440608612541">Designs bei Sonnenauf- und -untergang wechseln</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">Ungültige URL</translation>
- <translation id="222201875806112242">Unbenannte Medienquelle</translation>
- <translation id="2224337661447660594">Kein Internet</translation>
- <translation id="2224444042887712269">Inhaber dieser Einstellung ist <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Ordnername bearbeiten</translation>
- <translation id="2225927550500503913">Virtuelle Karte aktiviert</translation>
-@@ -3742,10 +3749,11 @@ Servernachricht: <ph name="SERVER_MSG" /></translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Wenn du zulässt, dass ChromeOS-Geräte automatisch erstellte Berichte an Google senden, hilfst du uns dabei, Probleme in ChromeOS zu beheben und das Betriebssystem zu verbessern. Diese Berichte können Informationen über ChromeOS-Abstürze und Angaben dazu enthalten, welche Funktionen verwendet wurden und wie viel Speicher in der Regel genutzt wurde.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Das Teilen dieser Berichte kannst du jederzeit in den Einstellungen des ChromeOS-Geräts deines Kindes aktivieren oder deaktivieren. Als Domainadmin kannst du diese Einstellungen auch in der Admin-Konsole ändern.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Streamen des Bildschirms an „<ph name="DEVICE_NAME" />“ beenden</translation>
- <translation id="3559262020195162408">Fehler beim Installieren der Richtlinie auf dem Gerät.</translation>
- <translation id="3559533181353831840">Noch <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Website hinzufügen</translation>
- <translation id="3560034655160545939">&amp;Rechtschreibprüfung</translation>
- <translation id="3561201631376780358">Seitenleiste öffnen, um alle Lesezeichen zu sehen</translation>
- <translation id="3562423906127931518">Der Vorgang kann einige Minuten dauern. Linux-Container wird eingerichtet.</translation>
- <translation id="3562655211539199254">Zuletzt geöffnete Chrome-Tabs von deinem Smartphone sehen</translation>
- <translation id="356268274299520831">Auf der Website ändern</translation>
 @@ -4410,10 +4418,11 @@ Möchtest du <ph name="CONTROL_PANEL_APPLET_NAME" /> starten?</translation>
  <translation id="3974514184580396500">Mit „Weiter“ bewegst du den Fokus auf dem Bildschirm nach vorn</translation>
  <translation id="3975017815357433345">Autobahn</translation>
@@ -86,18 +62,6 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Geteilte Ansicht anordnen</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Die ADB-Fehlerbehebung konnte nicht aktiviert werden. Öffne die Einstellungen und versuche es noch einmal.</translation>
-@@ -9081,10 +9097,11 @@ Du hast # weitere kompromittierte Passwörter. Der Google Passwortmanager empfi
- <translation id="7260206782629605806">Wenn du den Grenzwert verringerst, reicht eine sanfte Bewegung. Wenn du den Grenzwert erhöhst, musst du möglicherweise eine größere Bewegung ausführen.</translation>
- <translation id="7260802376010589729">Verwende „c“, um eine Maustaste loszulassen</translation>
- <translation id="7261217796641151584">Gruppe freigeben</translation>
- <translation id="7261612856573623172">Sprachausgabe-Stimme des Systems</translation>
- <translation id="7262004276116528033">Dieser Anmeldedienst wird von <ph name="SAML_DOMAIN" /> gehostet.</translation>
-+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>Browser-Werkzeuggeschäft<ph name="END_LINK"/> besuchen</translation>
- <translation id="7262919421769447042">Dieses Profil wird von <ph name="PROFILE_MANAGER" /> verwaltet. Daher können andere Personen als du bestimmte Informationen in deinem Profil einsehen, wie z. B.:</translation>
- <translation id="7264695323040866038">Immer die <ph name="APP" /> App verwenden, um unterstützte Weblinks zu öffnen?</translation>
- <translation id="7267044199012331848">Die virtuelle Maschine konnte nicht installiert werden. Versuche es noch einmal oder wende dich an deinen Administrator. Fehlercode: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Lege den Finger immer wieder in leicht geänderter Position auf, bis der Abdruck vollständig erfasst ist</translation>
- <translation id="7267898843336437186">Ordner auswählen, der von dieser Website aufgerufen werden kann</translation>
 @@ -10189,10 +10207,11 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei,
  <translation id="8004507136466386272">Wörter</translation>
  <translation id="8004582292198964060">Browser</translation>

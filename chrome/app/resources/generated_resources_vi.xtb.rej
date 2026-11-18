@@ -12,18 +12,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="1184037892196730210">Không truyền được màn hình</translation>
  <translation id="1185924365081634987">Bạn cũng có thể thử <ph name="GUEST_SIGNIN_LINK_START" />duyệt với tư cách khách<ph name="GUEST_SIGNIN_LINK_END" /> để khắc phục lỗi mạng này.</translation>
  <translation id="1187214683155615962">Cảnh báo vấn đề về hiệu suất</translation>
-@@ -1821,10 +1825,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
- <translation id="2219081237089444028">Đặt mật khẩu cho <ph name="DEVICE_TYPE" /> để đăng nhập dễ dàng hơn</translation>
- <translation id="2220529011494928058">Báo cáo sự cố</translation>
- <translation id="2220572644011485463">Mã PIN hoặc mật khẩu</translation>
- <translation id="222115440608612541">Chuyển đổi giao diện lúc bình minh và hoàng hôn</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL không hợp lệ</translation>
- <translation id="222201875806112242">Nguồn phương tiện nghe nhìn chưa đặt tên</translation>
- <translation id="2224337661447660594">Không có Internet</translation>
- <translation id="2224444042887712269">Cài đặt này thuộc về <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Chỉnh sửa tên thư mục</translation>
- <translation id="2225927550500503913">Đã bật thẻ ảo</translation>
 @@ -3753,17 +3760,18 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
  <translation id="3551320343578183772">Đóng Thẻ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -94,18 +82,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Sắp xếp chế độ xem chia đôi màn hình</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Không thể bật tùy chọn gỡ lỗi ADB. Hãy chuyển đến phần Cài đặt rồi thử lại.</translation>
-@@ -9106,10 +9122,11 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của
- <translation id="7260206782629605806">Khi giảm ngưỡng, bạn có thể thực hiện cử chỉ nhẹ nhàng. Khi tăng ngưỡng, bạn có thể cần phải thực hiện cử chỉ mạnh hơn.</translation>
- <translation id="7260802376010589729">Dùng phím "c" để nhả nút chuột</translation>
- <translation id="7261217796641151584">Chia sẻ nhóm</translation>
- <translation id="7261612856573623172">Giọng nói của tính năng chuyển văn bản sang lời nói trong hệ thống</translation>
- <translation id="7262004276116528033">Dịch vụ đăng nhập này do <ph name="SAML_DOMAIN" /> lưu trữ</translation>
-+<translation id="7262594386509694692">Truy cập <ph name="BEGIN_LINK"/>Cửa hàng công cụ trình duyệt<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Hồ sơ của bạn do <ph name="PROFILE_MANAGER" /> quản lý. Họ có thể xem một số thông tin, trong đó có:</translation>
- <translation id="7264695323040866038">Luôn sử dụng ứng dụng <ph name="APP" /> để mở đường liên kết trang web được hỗ trợ?</translation>
- <translation id="7267044199012331848">Không cài đặt được máy ảo này. Hãy thử lại hoặc liên hệ với quản trị viên. Mã lỗi: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Tiếp tục nhấc ngón tay để thêm các phần khác của vân tay</translation>
- <translation id="7267898843336437186">Chọn một thư mục mà trang web này có thể xem</translation>
 @@ -10214,10 +10232,11 @@ Giữ tệp khóa của bạn ở nơi an toàn. Bạn sẽ cần tệp khóa đ
  <translation id="8004507136466386272">Từ</translation>
  <translation id="8004582292198964060">Trình duyệt</translation>

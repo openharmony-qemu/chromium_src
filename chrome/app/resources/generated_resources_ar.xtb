@@ -1605,6 +1605,7 @@
 <translation id="2220529011494928058">الإبلاغ عن مشكلة</translation>
 <translation id="2220572644011485463">رقم التعريف الشخصي أو كلمة المرور</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" /> و<ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">‏الرابط غير صالح</translation>
 <translation id="222201875806112242">مصدر وسائط بلا اسم</translation>
 <translation id="2224337661447660594">لا يتوفّر اتصال بالإنترنت</translation>
 <translation id="2224444042887712269">ينتمي هذا الإعداد إلى <ph name="OWNER_EMAIL" />.</translation>
@@ -8231,6 +8232,7 @@
 <translation id="7262004276116528033">يستضيف <ph name="SAML_DOMAIN" /> خدمة تسجيل الدخول هذه.</translation>
 <translation id="7262162806583378242">يمكنك اختيار أي محتوى على الشاشة أثناء التصفّح للتسوّق وترجمة النصوص والبحث باستخدام الذكاء الاصطناعي</translation>
 <translation id="7262564444061174264">مزيد من المعلومات حول اختصار التنقّل</translation>
+<translation id="7262594386509694692">زيارة <ph name="BEGIN_LINK"/>متجر أدوات المتصفح<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">يتولّى الحساب <ph name="PROFILE_MANAGER" /> إدارة ملفك الشخصي، وبالتالي يمكنه الاطّلاع على بعض المعلومات، بما في ذلك:</translation>
 <translation id="7264695323040866038">هل تريد استخدام التطبيق <ph name="APP" /> دائمًا لفتح روابط الويب المتوافقة؟</translation>
 <translation id="7267898843336437186">اختيار مجلد يمكن أن يعرضه هذا الموقع الإلكتروني</translation>

@@ -1602,6 +1602,7 @@
 <translation id="2220529011494928058">รายงานปัญหา</translation>
 <translation id="2220572644011485463">PIN หรือรหัสผ่าน</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">URL ไม่ถูกต้อง</translation>
 <translation id="222201875806112242">แหล่งที่มาของสื่อซึ่งไม่มีชื่อ</translation>
 <translation id="2224337661447660594">ไม่มีอินเทอร์เน็ต</translation>
 <translation id="2224444042887712269">การตั้งค่านี้เป็นของ <ph name="OWNER_EMAIL" /></translation>
@@ -8214,6 +8215,7 @@
 <translation id="7262004276116528033">บริการลงชื่อเข้าใช้นี้โฮสต์โดย <ph name="SAML_DOMAIN" /></translation>
 <translation id="7262162806583378242">เลือกอะไรก็ได้บนหน้าจอขณะท่องเว็บเพื่อเลือกซื้อ แปล และค้นหาโดยใช้ AI</translation>
 <translation id="7262564444061174264">ดูข้อมูลเพิ่มเติมเกี่ยวกับแป้นพิมพ์ลัดสำหรับการไปยังส่วนต่างๆ</translation>
+<translation id="7262594386509694692">ไปยัง<ph name="BEGIN_LINK"/>ร้านเครื่องมือเบราว์เซอร์<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">โปรไฟล์ของคุณจัดการโดย <ph name="PROFILE_MANAGER" /> ซึ่งสามารถดูข้อมูลบางส่วนได้ รวมถึง</translation>
 <translation id="7264695323040866038">ใช้แอป <ph name="APP" /> เพื่อเปิดลิงก์เว็บที่รองรับทุกครั้งไหม</translation>
 <translation id="7267898843336437186">เลือกโฟลเดอร์ที่เว็บไซต์นี้ดูได้</translation>

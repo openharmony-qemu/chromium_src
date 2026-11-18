@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/generated_resources_tr.xtb	(rejected hunks)
-@@ -1810,10 +1814,11 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y
- <translation id="2219081237089444028">Oturum açmayı kolaylaştırmak için <ph name="DEVICE_TYPE" /> şifresi ayarlayın</translation>
- <translation id="2220529011494928058">Sorun bildir</translation>
- <translation id="2220572644011485463">PIN veya şifre</translation>
- <translation id="222115440608612541">Gün doğunca ve gün batınca tema değiştirin</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">Geçersiz URL</translation>
- <translation id="222201875806112242">Adsız medya kaynağı</translation>
- <translation id="2224337661447660594">İnternet bağlantısı yok</translation>
- <translation id="2224444042887712269">Bu ayar <ph name="OWNER_EMAIL" /> kullanıcısına aittir.</translation>
- <translation id="2224551243087462610">Klasör adını düzenle</translation>
- <translation id="2225927550500503913">Sanal kart etkin</translation>
-@@ -3743,10 +3750,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS cihazların otomatik raporlar göndermesine izin vererek ChromeOS ile ilgili düzeltme ve iyileştirme çalışmalarımızda nelere öncelik verileceğini belirlememize yardımcı olursunuz. Bu raporlarda ChromeOS'in ne zaman kilitlendiği, hangi özelliklerin kullanıldığı ve genel olarak ne kadar bellek kullanıldığı gibi bilgiler yer alabilir.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Çocuğunuzun ChromeOS cihaz ayarlarından istediğiniz zaman bu raporlara izin verebilir veya izni iptal edebilirsiniz. Alan adı yöneticisiyseniz bu ayarı yönetici konsolunda değiştirebilirsiniz.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Ekranı <ph name="DEVICE_NAME" /> adlı cihazda yayınlamayı durdur</translation>
- <translation id="3559262020195162408">Politika cihaza yüklenemedi.</translation>
- <translation id="3559533181353831840">Yaklaşık <ph name="TIME_LEFT" /> kaldı</translation>
-+<translation id="3559702738171272112">Site ekleme</translation>
- <translation id="3560034655160545939">&amp;Yazım denetimi</translation>
- <translation id="3561201631376780358">Tüm yer işaretlerini görmek için yan paneli aç</translation>
- <translation id="3562423906127931518">Bu işlem birkaç dakika sürebilir. Linux kapsayıcısı kuruluyor.</translation>
- <translation id="3562655211539199254">Son Chrome sekmelerini telefonunuzda görüntüleyin</translation>
- <translation id="356268274299520831">Sitede değiştir</translation>
 @@ -4411,10 +4419,11 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
  <translation id="3974514184580396500">Ekrandaki odağınızı sonraki öğeye kaydırmak için "Sonraki" seçeneğini kullanın</translation>
  <translation id="3975017815357433345">Otoyol</translation>
@@ -73,18 +49,6 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Bölünmüş görünümü düzenle</translation>
  <translation id="6170470584681422115">Sandviç</translation>
  <translation id="6170498031581934115">ADB hata ayıklama işlevi etkinleştirilemedi. Ayarlar'a gidip tekrar deneyin.</translation>
-@@ -9087,10 +9103,11 @@ Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri h
- <translation id="7260206782629605806">Eşiği azaltırsanız daha hassas bir hareket kullanabilirsiniz. Eşiği artırırsanız daha abartılı bir hareket kullanmanız gerekebilir.</translation>
- <translation id="7260802376010589729">Bir fare düğmesini bırakmak için "c" tuşunu kullanın</translation>
- <translation id="7261217796641151584">Grubu Paylaş</translation>
- <translation id="7261612856573623172">Sistem Metin Okuma sesi</translation>
- <translation id="7262004276116528033">Bu oturum açma hizmeti, <ph name="SAML_DOMAIN" /> tarafından barındırılıyor.</translation>
-+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>Tarayıcı Araçları Mağazası<ph name="END_LINK"/> bölümüne gidin</translation>
- <translation id="7262919421769447042">Profiliniz, <ph name="PROFILE_MANAGER" /> tarafından yönetiliyor. Kuruluşunuz aşağıdakiler de dahil olmak üzere bazı bilgileri görüntüleyebilir</translation>
- <translation id="7264695323040866038">Desteklenen web bağlantılarını açmak için her zaman <ph name="APP" /> uygulaması kullanılsın mı?</translation>
- <translation id="7267044199012331848">Sanal makine yüklenemedi. Lütfen tekrar deneyin veya yöneticinizle iletişime geçin. Hata kodu: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Parmak izinizin tüm farklı noktalarını eklemek için parmağınızı kaldırıp dokundurmaya devam edin</translation>
- <translation id="7267898843336437186">Bu sitenin görüntüleyebileceği bir klasör seçin</translation>
 @@ -10194,10 +10212,11 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
  <translation id="8004507136466386272">Kelime</translation>
  <translation id="8004582292198964060">Tarayıcı</translation>

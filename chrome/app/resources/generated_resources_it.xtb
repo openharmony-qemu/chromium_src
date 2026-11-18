@@ -1601,6 +1601,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="2220529011494928058">Segnala un problema</translation>
 <translation id="2220572644011485463">PIN o password</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" /> e <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">URL non valido</translation>
 <translation id="222201875806112242">Origine di contenuti multimediali senza nome</translation>
 <translation id="2224337661447660594">Nessuna connessione a internet</translation>
 <translation id="2224444042887712269">Questa impostazione appartiene a <ph name="OWNER_EMAIL" />.</translation>
@@ -3384,6 +3385,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="3557101512409028104">Imposta limitazioni relative ai siti web e limiti per il tempo di utilizzo con Family Link</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" />: Gemini sta lavorando alla tua attività…</translation>
 <translation id="3559079791149580653">Interrompi la trasmissione dello schermo su <ph name="DEVICE_NAME" /></translation>
+<translation id="3559702738171272112">Aggiungi sito</translation>
 <translation id="3560034655160545939">&amp;Controllo ortografico</translation>
 <translation id="3561201631376780358">Apri il riquadro laterale per vedere tutti i preferiti</translation>
 <translation id="356178838783806371">Cerca "<ph name="SEARCH_TERMS" />"</translation>
@@ -8216,6 +8218,7 @@ Hai altre # password compromesse. Gestore delle password di Google consiglia di 
 <translation id="7262004276116528033">Questo servizio di accesso è in hosting su <ph name="SAML_DOMAIN" /></translation>
 <translation id="7262162806583378242">Seleziona qualsiasi cosa sullo schermo mentre navighi per fare acquisti, tradurre e cercare con l'aiuto dell'AI</translation>
 <translation id="7262564444061174264">Scopri di più sulla scorciatoia di navigazione</translation>
+<translation id="7262594386509694692">Visita il <ph name="BEGIN_LINK"/>negozio di strumenti per il browser<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">Il tuo profilo è gestito da <ph name="PROFILE_MANAGER" />, che può visualizzare alcune informazioni, tra cui:</translation>
 <translation id="7264695323040866038">Vuoi sempre usare l'app <ph name="APP" /> per aprire i link web supportati?</translation>
 <translation id="7267898843336437186">Seleziona una cartella visibile da questo sito</translation>

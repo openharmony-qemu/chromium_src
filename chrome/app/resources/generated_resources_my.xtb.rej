@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/generated_resources_my.xtb	(rejected hunks)
-@@ -1819,10 +1823,11 @@
- <translation id="2219081237089444028">အလွယ်တကူ လက်မှတ်ထိုးဝင်နိုင်ရန် <ph name="DEVICE_TYPE" /> စကားဝှက် သတ်မှတ်ပါ</translation>
- <translation id="2220529011494928058">ပြဿနာ အစီရင်ခံရန်</translation>
- <translation id="2220572644011485463">ပင်နံပါတ် သို့မဟုတ် စကားဝှက်</translation>
- <translation id="222115440608612541">ရောင်နီနှင့် ဆည်းဆာတွင် အပြင်အဆင် ချိန်းရန်</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />၊ <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">မှားယွင်းသော URL</translation>
- <translation id="222201875806112242">အမည်မပါသော မီဒီယာရင်းမြစ်</translation>
- <translation id="2224337661447660594">အင်တာနက် မရှိပါ</translation>
- <translation id="2224444042887712269">ဒီဆက်တင် <ph name="OWNER_EMAIL" />က ပိုင်ဆိုင်သည်။</translation>
- <translation id="2224551243087462610">ဖိုလ်ဒါ အမည်ကို တည်းဖြတ်ရန်</translation>
- <translation id="2225927550500503913">ပကတိအသွင်ကတ် ဖွင့်ထားသည်</translation>
 @@ -2023,15 +2028,15 @@
  <translation id="2348176352564285430">အက်ပ် − <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> - ခွင့်ပြုချက်တောင်းထားသည်၊ တုံ့ပြန်ရန် 'Ctrl + ညာညွှန်မြား' ကို နှိပ်ပါ</translation>
@@ -138,18 +126,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">မျက်နှာပြင်ခွဲ၍ ပြသခြင်းကို စီစဉ်ရန်</translation>
  <translation id="6170470584681422115">အသားညှပ်ပေါင်မုန့်</translation>
  <translation id="6170498031581934115">ADB အမှားရှာပြင်ခြင်းကို ဖွင့်၍မရပါ။ 'ဆက်တင်များ' သို့ သွားပြီး ထပ်စမ်းကြည့်ပါ။</translation>
-@@ -9099,10 +9115,11 @@
- <translation id="7260206782629605806">သတ်မှတ်ချက်လျှော့ပါက သိမ်မွေ့သော လှုပ်ရှားမှုကို သုံးနိုင်သည်။ သတ်မှတ်ချက်တိုးပါက ပိုမိုပြင်းထန်သော လှုပ်ရှားမှုကို လိုအပ်နိုင်သည်။</translation>
- <translation id="7260802376010589729">မောက်စ်ခလုတ် လွှတ်ရန် “c” ကိုသုံးပါ</translation>
- <translation id="7261217796641151584">အုပ်စုကို မျှဝေရန်</translation>
- <translation id="7261612856573623172">စနစ် 'စာ-မှ-စကား' အသံ</translation>
- <translation id="7262004276116528033">ဤ လက်မှတ်ထိုး ဝင်ရေး ဝန်ဆောင်မှုကို <ph name="SAML_DOMAIN" />မှ စီမံပေးပါသည်</translation>
-+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>Browser တူးလ်စတိုး<ph name="END_LINK"/> သို့ သွားပါ</translation>
- <translation id="7262919421769447042">သင့်ပရိုဖိုင်ကို <ph name="PROFILE_MANAGER" /> က စီမံပြီး ၎င်းက အောက်ပါတို့အပါအဝင် အချက်အလက်အချို့ကို ကြည့်နိုင်သည်</translation>
- <translation id="7264695323040866038">ပံ့ပိုးထားသော ဝဘ်လင့်ခ်များဖွင့်ရန် <ph name="APP" /> အက်ပ်ကို အမြဲတမ်းသုံးမလား။</translation>
- <translation id="7267044199012331848">ပကတိအသွင်စက်ကို ထည့်သွင်း၍မရပါ။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် သင့်စီမံခန့်ခွဲသူထံ ဆက်သွယ်ပါ။ အမှားကုဒ်- <ph name="ERROR_CODE" />။</translation>
- <translation id="7267875682732693301">လက်ဗွေ၏ အစိတ်အပိုင်းအမျိုးမျိုးကို ထည့်ရန်အတွက် သင့်လက်ချောင်းကို အကြိမ်ကြိမ်ပြန်ကြွပါ</translation>
- <translation id="7267898843336437186">ဤဝဘ်ဆိုက်က ကြည့်၍ရသောဖိုင်တွဲ ရွေးရန်</translation>
 @@ -10207,10 +10225,11 @@
  <translation id="8004507136466386272">စကားလုံးများ</translation>
  <translation id="8004582292198964060">ဘရောင်ဇာ</translation>

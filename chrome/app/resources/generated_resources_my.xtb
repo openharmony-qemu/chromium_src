@@ -1610,6 +1610,7 @@
 <translation id="2220529011494928058">ပြဿနာ အစီရင်ခံရန်</translation>
 <translation id="2220572644011485463">ပင်နံပါတ် သို့မဟုတ် စကားဝှက်</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />၊ <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">မှားယွင်းသော URL</translation>
 <translation id="222201875806112242">အမည်မပါသော မီဒီယာရင်းမြစ်</translation>
 <translation id="2224337661447660594">အင်တာနက် မရှိပါ</translation>
 <translation id="2224444042887712269">ဒီဆက်တင် <ph name="OWNER_EMAIL" />က ပိုင်ဆိုင်သည်။</translation>
@@ -8231,6 +8232,7 @@
 <translation id="7262004276116528033">ဤ လက်မှတ်ထိုး ဝင်ရေး ဝန်ဆောင်မှုကို <ph name="SAML_DOMAIN" />မှ စီမံပေးပါသည်</translation>
 <translation id="7262162806583378242">AI သုံးပြီး ဈေးဝယ်ရန်၊ ဘာသာပြန်ရန်နှင့် ရှာဖွေရန် ဘရောက်စ်လုပ်နေစဉ် သင့်စခရင်ပေါ်ရှိ တစ်ခုခုကို ရွေးပါ</translation>
 <translation id="7262564444061174264">လမ်းညွှန်မှု ဖြတ်လမ်းလင့်ခ်အကြောင်း ပိုလေ့လာရန်</translation>
+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>Browser တူးလ်စတိုး<ph name="END_LINK"/> သို့ သွားပါ</translation>
 <translation id="7262919421769447042">သင့်ပရိုဖိုင်ကို <ph name="PROFILE_MANAGER" /> က စီမံပြီး ၎င်းက အောက်ပါတို့အပါအဝင် အချက်အလက်အချို့ကို ကြည့်နိုင်သည်</translation>
 <translation id="7264695323040866038">ပံ့ပိုးထားသော ဝဘ်လင့်ခ်များဖွင့်ရန် <ph name="APP" /> အက်ပ်ကို အမြဲတမ်းသုံးမလား။</translation>
 <translation id="7267898843336437186">ဤဝဘ်ဆိုက်က ကြည့်၍ရသောဖိုင်တွဲ ရွေးရန်</translation>

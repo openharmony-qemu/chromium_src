@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/generated_resources_id.xtb	(rejected hunks)
-@@ -1821,10 +1825,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="2219081237089444028">Setel sandi <ph name="DEVICE_TYPE" /> untuk memudahkan proses login</translation>
- <translation id="2220529011494928058">Laporkan masalah</translation>
- <translation id="2220572644011485463">PIN atau sandi</translation>
- <translation id="222115440608612541">Beralih tema saat matahari terbit dan terbenam</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL tidak valid</translation>
- <translation id="222201875806112242">Sumber media tidak bernama</translation>
- <translation id="2224337661447660594">Tidak ada internet</translation>
- <translation id="2224444042887712269">Setelan ini adalah milik <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Edit nama folder</translation>
- <translation id="2225927550500503913">Kartu virtual diaktifkan</translation>
 @@ -3753,17 +3760,18 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -107,18 +95,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Atur tampilan terpisah</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Tidak dapat mengaktifkan proses debug ADB. Buka Setelan dan coba lagi.</translation>
-@@ -9104,10 +9120,11 @@ Anda memiliki # sandi lainnya yang telah dibobol. Pengelola Sandi Google merekom
- <translation id="7260206782629605806">Jika Anda menurunkan batas, Anda dapat menggunakan gerakan ringan. Jika Anda meningkatkan batas, Anda mungkin perlu melakukan gerakan yang lebih keras.</translation>
- <translation id="7260802376010589729">Gunakan “c” untuk melepaskan tombol mouse</translation>
- <translation id="7261217796641151584">Bagikan Grup</translation>
- <translation id="7261612856573623172">Suara Text-to-Speech sistem</translation>
- <translation id="7262004276116528033">Layanan masuk ini dihosting oleh <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Kunjungi <ph name="BEGIN_LINK"/>Toko Alat Browser<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Profil Anda dikelola oleh <ph name="PROFILE_MANAGER" />, yang dapat melihat beberapa informasi, termasuk</translation>
- <translation id="7264695323040866038">Selalu gunakan aplikasi <ph name="APP" /> untuk membuka link web yang didukung?</translation>
- <translation id="7267044199012331848">Tidak dapat menginstal mesin virtual. Coba lagi atau hubungi administrator Anda. Kode error: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Angkat dan sentuhkan jari secara berulang untuk menambahkan bagian lain dari sidik jari Anda</translation>
- <translation id="7267898843336437186">Pilih folder yang dapat dilihat oleh situs ini</translation>
 @@ -10211,10 +10229,11 @@ Simpan file kunci Anda di tempat yang aman. Anda akan membutuhkannya untuk membu
  <translation id="8004507136466386272">Kata</translation>
  <translation id="8004582292198964060">Browser</translation>

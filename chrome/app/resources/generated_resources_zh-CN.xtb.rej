@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources/generated_resources_zh-CN.xtb	(rejected hunks)
-@@ -1804,10 +1813,11 @@
- <translation id="2219081237089444028">设置 <ph name="DEVICE_TYPE" /> 密码，以便更轻松地登录</translation>
- <translation id="2220529011494928058">报告问题</translation>
- <translation id="2220572644011485463">PIN 码或密码</translation>
- <translation id="222115440608612541">在日出和日落时切换主题</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />、<ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">网址无效</translation>
- <translation id="222201875806112242">未命名的媒体来源</translation>
- <translation id="2224337661447660594">未连接到互联网</translation>
- <translation id="2224444042887712269">此设置属于<ph name="OWNER_EMAIL" />。</translation>
- <translation id="2224551243087462610">修改文件夹名</translation>
- <translation id="2225927550500503913">虚拟卡已开启</translation>
 @@ -3097,10 +3108,11 @@
  <translation id="3093714882666365141">不允许网站安装付款处理程序</translation>
  <translation id="3094080575472025333">屏蔽应用</translation>
@@ -23,18 +11,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="3101126716313987672">暗光</translation>
  <translation id="3101709781009526431">日期和时间</translation>
  <translation id="3102309003841389927">查看徽标更新</translation>
-@@ -3737,10 +3752,11 @@
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />如果您允许 ChromeOS 设备自动发送报告，则可帮助我们确定 ChromeOS 中需要优先解决的问题和优先改进的方面。这些报告可能包含的内容有：ChromeOS 的崩溃时间、使用的功能、通常占用的内存量，等等。<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />您随时可在孩子的 ChromeOS 设备的设置中开始或停止发送这些报告。如果您是网域管理员，可在管理控制台中更改这一设置。<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">停止将屏幕投放到“<ph name="DEVICE_NAME" />”</translation>
- <translation id="3559262020195162408">未能在此设备上安装政策。</translation>
- <translation id="3559533181353831840">还需大约 <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">添加网站</translation>
- <translation id="3560034655160545939">拼写检查(&amp;S)</translation>
- <translation id="3561201631376780358">打开侧边栏即可查看所有书签</translation>
- <translation id="3562423906127931518">此过程可能需要几分钟的时间。正在设置 Linux 容器。</translation>
- <translation id="3562655211539199254">查看您手机中最近打开的 Chrome 标签页</translation>
- <translation id="356268274299520831">在网站上更改</translation>
 @@ -4404,10 +4421,11 @@
  <translation id="3974514184580396500">使用“下一项”即可在屏幕上向前移动焦点</translation>
  <translation id="3975017815357433345">公路</translation>
@@ -72,18 +48,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="6170313103929479668">调整拆分视图</translation>
  <translation id="6170470584681422115">三明治</translation>
  <translation id="6170498031581934115">无法启用 ADB 调试。请转到“设置”，然后重试。</translation>
-@@ -9075,10 +9105,11 @@
- <translation id="7260206782629605806">如果您降低阈值，就可以做出轻微的动作。如果您提高阈值，可能需要做出更夸张的动作。</translation>
- <translation id="7260802376010589729">按下“c”键表示松开鼠标按键</translation>
- <translation id="7261217796641151584">分享分组</translation>
- <translation id="7261612856573623172">系统默认文字转语音声音</translation>
- <translation id="7262004276116528033">此登录服务由 <ph name="SAML_DOMAIN" /> 托管</translation>
-+<translation id="7262594386509694692">访问<ph name="BEGIN_LINK"/>浏览器工具箱<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">您的资料由 <ph name="PROFILE_MANAGER" /> 管理，管理方可以查看某些信息，包括：</translation>
- <translation id="7264695323040866038">始终使用<ph name="APP" />应用打开受支持的网站链接？</translation>
- <translation id="7267044199012331848">无法安装此虚拟机。请重试，或与您的管理员联系。错误代码：<ph name="ERROR_CODE" />。</translation>
- <translation id="7267875682732693301">不时地移开手指，以便传感器更完整地记录您的指纹</translation>
- <translation id="7267898843336437186">选择允许此网站查看的文件夹</translation>
 @@ -9258,10 +9291,11 @@
  <translation id="7388615499319468910">网站和广告主可以了解广告效果。此设置已关闭。</translation>
  <translation id="738903649531469042">向阅读清单中添加标签页</translation>

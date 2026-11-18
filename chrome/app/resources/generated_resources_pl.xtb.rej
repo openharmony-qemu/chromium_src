@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/generated_resources_pl.xtb	(rejected hunks)
-@@ -1812,10 +1816,11 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
- <translation id="2219081237089444028">Aby ułatwić sobie logowanie, ustaw hasło urządzenia <ph name="DEVICE_TYPE" /></translation>
- <translation id="2220529011494928058">Zgłoś problem</translation>
- <translation id="2220572644011485463">Kod PIN lub hasło</translation>
- <translation id="222115440608612541">Zmieniaj motywy o wschodzie i zachodzie słońca</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">Nieprawidłowy adres URL</translation>
- <translation id="222201875806112242">Źródło multimedialne bez nazwy</translation>
- <translation id="2224337661447660594">Brak internetu</translation>
- <translation id="2224444042887712269">To ustawienie należy do <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Edytuj nazwę folderu</translation>
- <translation id="2225927550500503913">Karta wirtualna została włączona</translation>
 @@ -2002,15 +2007,15 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
  <translation id="2348176352564285430">Aplikacja: <ph name="ARC_PROCESS_NAME" /></translation>
  <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> – zgłoszono prośbę o uprawnienia. Aby odpowiedzieć, naciśnij Ctrl + Dalej.</translation>
@@ -29,18 +17,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="2353910600995338714">Wyeksportowano</translation>
  <translation id="2355314311311231464">Wystąpił błąd obsługi administracyjnej, ponieważ nie udało się pobrać szczegółów konta. Spróbuj jeszcze raz. Kod błędu: <ph name="ERROR_CODE" />.</translation>
  <translation id="2355477091455974894">Opcje oszczędzania energii</translation>
-@@ -3729,10 +3736,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Jeśli pozwolisz na wysyłanie automatycznych raportów z urządzeń z ChromeOS, pomożesz nam w ustalaniu, co przede wszystkim należy naprawić i ulepszyć w tym systemie operacyjnym. Raporty mogą zawierać na przykład informacje o czasie wystąpienia awarii ChromeOS, używanych funkcjach i typowym wykorzystaniu pamięci.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Wysyłanie raportów możesz rozpocząć lub zatrzymać w dowolnym momencie w ustawieniach używanego przez dziecko urządzenia z ChromeOS. Jeśli jesteś administratorem domeny, możesz zmienić to ustawienie w konsoli administracyjnej.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Zakończ przesyłanie ekranu na urządzenie <ph name="DEVICE_NAME" /></translation>
- <translation id="3559262020195162408">Nie udało się zainstalować zasad na urządzeniu.</translation>
- <translation id="3559533181353831840">Jeszcze około <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Dodaj witrynę</translation>
- <translation id="3560034655160545939">&amp;Sprawdzanie pisowni</translation>
- <translation id="3561201631376780358">Otwórz panel boczny, aby zobaczyć wszystkie zakładki</translation>
- <translation id="3562423906127931518">Może to potrwać kilka minut. Konfiguruję kontener Linuxa.</translation>
- <translation id="3562655211539199254">Wyświetlaj ostatnio przeglądane karty Chrome z telefonu</translation>
- <translation id="356268274299520831">Zmień w witrynie</translation>
 @@ -4395,10 +4403,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="3974514184580396500">Kliknij „Dalej”, aby przejść do następnego elementu na ekranie</translation>
  <translation id="3975017815357433345">Autostrada</translation>
@@ -117,18 +93,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Uporządkuj widok podzielony</translation>
  <translation id="6170470584681422115">Kanapka</translation>
  <translation id="6170498031581934115">Nie udało sie włączyć debugowania ADB. Otwórz Ustawienia i spróbuj ponownie.</translation>
-@@ -9070,10 +9086,11 @@ Masz jeszcze # przejętego hasła. Menedżer haseł Google zaleca, aby jak najs
- <translation id="7260206782629605806">Po zmniejszeniu progu będzie można używać bardziej subtelnych ruchów. Po jego zwiększeniu konieczne może być wykonywanie bardziej wyrazistych ruchów.</translation>
- <translation id="7260802376010589729">Aby zwolnić przycisk myszy, użyj klawisza „C”</translation>
- <translation id="7261217796641151584">Udostępnij grupę</translation>
- <translation id="7261612856573623172">Systemowy głos zamiany tekstu na mowę</translation>
- <translation id="7262004276116528033">Ta usługa logowania pochodzi z domeny <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Odwiedź <ph name="BEGIN_LINK"/>Sklep z narzędziami przeglądarki<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Twoim profilem zarządza organizacja <ph name="PROFILE_MANAGER" />, która może wyświetlać niektóre informacje, takie jak</translation>
- <translation id="7264695323040866038">Czy chcesz zawsze używać aplikacji <ph name="APP" /> do otwierania obsługiwanych linków internetowych?</translation>
- <translation id="7267044199012331848">Nie udało się zainstalować maszyny wirtualnej. Spróbuj jeszcze raz lub skontaktuj się z administratorem. Kod błędu: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Unoś palec, by odcisk był dokładniejszy</translation>
- <translation id="7267898843336437186">Wybierz folder, który może widzieć ta witryna</translation>
 @@ -10177,10 +10195,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
  <translation id="8004507136466386272">Słowa</translation>
  <translation id="8004582292198964060">Przeglądarka</translation>

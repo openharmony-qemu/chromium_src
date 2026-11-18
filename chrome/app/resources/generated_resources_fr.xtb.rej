@@ -1,16 +1,4 @@
 diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/generated_resources_fr.xtb	(rejected hunks)
-@@ -1812,10 +1816,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="2219081237089444028">Définissez un mot de passe pour vous connecter plus facilement à cet appareil <ph name="DEVICE_TYPE" /></translation>
- <translation id="2220529011494928058">Signaler un problème</translation>
- <translation id="2220572644011485463">Code ou mot de passe</translation>
- <translation id="222115440608612541">Permet de changer le thème au lever et au coucher du soleil</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">URL non valide.</translation>
- <translation id="222201875806112242">Source multimédia sans nom</translation>
- <translation id="2224337661447660594">Aucun accès à Internet</translation>
- <translation id="2224444042887712269">Ce paramètre appartient à <ph name="OWNER_EMAIL" />.</translation>
- <translation id="2224551243087462610">Modifier le nom du dossier</translation>
- <translation id="2225927550500503913">Carte virtuelle activée</translation>
 @@ -3739,17 +3746,18 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="3551320343578183772">Fermer l'onglet</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -93,18 +81,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organiser la vue fractionnée</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossible d'activer le débogage ADB. Accédez aux paramètres et réessayez.</translation>
-@@ -9091,10 +9107,11 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
- <translation id="7260206782629605806">Si vous diminuez le seuil, vous pouvez effectuer un mouvement subtil. Si vous augmentez le seuil, vous devrez peut-être effectuer un mouvement plus prononcé.</translation>
- <translation id="7260802376010589729">Utiliser "C" pour relâcher un bouton de la souris</translation>
- <translation id="7261217796641151584">Partager le groupe</translation>
- <translation id="7261612856573623172">Voix de la synthèse vocale du système</translation>
- <translation id="7262004276116528033">Ce service de connexion est hébergé par <ph name="SAML_DOMAIN" />.</translation>
-+<translation id="7262594386509694692">Visiter <ph name="BEGIN_LINK"/>Magasin d'outils de Navigateur<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Votre profil est géré par <ph name="PROFILE_MANAGER" />, qui peut voir certaines infos, y compris :</translation>
- <translation id="7264695323040866038">Toujours utiliser l'appli <ph name="APP" /> pour ouvrir les liens Web compatibles ?</translation>
- <translation id="7267044199012331848">Impossible d'installer la machine virtuelle. Veuillez réessayer ou contacter votre administrateur. Code d'erreur : <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Répétez cette opération pour ajouter les différentes parties de votre empreinte</translation>
- <translation id="7267898843336437186">Sélectionnez un dossier visible par ce site</translation>
 @@ -10199,10 +10217,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
  <translation id="8004507136466386272">des mots</translation>
  <translation id="8004582292198964060">Navigateur</translation>

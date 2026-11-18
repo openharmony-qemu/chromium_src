@@ -1602,6 +1602,7 @@ Cihazınızda Family Link uygulamasını yükleyerek bu hesabın ayarlarını y�
 <translation id="2220529011494928058">Sorun bildir</translation>
 <translation id="2220572644011485463">PIN veya şifre</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">Geçersiz URL</translation>
 <translation id="222201875806112242">Adsız medya kaynağı</translation>
 <translation id="2224337661447660594">İnternet bağlantısı yok</translation>
 <translation id="2224444042887712269">Bu ayar <ph name="OWNER_EMAIL" /> kullanıcısına aittir.</translation>
@@ -3383,6 +3384,7 @@ Sunucunun mesajı: <ph name="SERVER_MSG" /></translation>
 <translation id="3557101512409028104">Family Link ile web sitesi kısıtlamaları ve ekran süresi sınırlamaları ayarlayın</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" /> - Gemini, göreviniz üzerinde çalışıyor...</translation>
 <translation id="3559079791149580653">Ekranı <ph name="DEVICE_NAME" /> adlı cihazda yayınlamayı durdur</translation>
+<translation id="3559702738171272112">Site ekleme</translation>
 <translation id="3560034655160545939">&amp;Yazım denetimi</translation>
 <translation id="3561201631376780358">Tüm yer işaretlerini görmek için yan paneli aç</translation>
 <translation id="356178838783806371"><ph name="SEARCH_TERMS" /> için arama yap</translation>
@@ -8219,6 +8221,7 @@ Sızdırılmış # şifreniz daha var. Google Şifre Yöneticisi bu şifreleri h
 <translation id="7262004276116528033">Bu oturum açma hizmeti, <ph name="SAML_DOMAIN" /> tarafından barındırılıyor.</translation>
 <translation id="7262162806583378242">Yapay zekayı kullanarak alışveriş, çeviri ve arama yapmak için göz atarken ekranınızdaki herhangi bir öğeyi seçin</translation>
 <translation id="7262564444061174264">Gezinme kısayolu hakkında daha fazla bilgi</translation>
+<translation id="7262594386509694692"><ph name="BEGIN_LINK"/>Tarayıcı Araçları Mağazası<ph name="END_LINK"/> bölümüne gidin</translation>
 <translation id="7262919421769447042">Profiliniz, <ph name="PROFILE_MANAGER" /> tarafından yönetiliyor. Kuruluşunuz aşağıdakiler de dahil olmak üzere bazı bilgileri görüntüleyebilir</translation>
 <translation id="7264695323040866038">Desteklenen web bağlantılarını açmak için her zaman <ph name="APP" /> uygulaması kullanılsın mı?</translation>
 <translation id="7267898843336437186">Bu sitenin görüntüleyebileceği bir klasör seçin</translation>

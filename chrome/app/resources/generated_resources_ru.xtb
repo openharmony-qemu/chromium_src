@@ -1602,6 +1602,7 @@
 <translation id="2220529011494928058">Сообщить о проблеме</translation>
 <translation id="2220572644011485463">PIN-код или пароль</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" /> и <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">Недействительный URL-адрес</translation>
 <translation id="222201875806112242">Источник медиа без названия</translation>
 <translation id="2224337661447660594">Нет подключения к интернету</translation>
 <translation id="2224444042887712269">Этот параметр установлен пользователем <ph name="OWNER_EMAIL" /></translation>
@@ -3385,6 +3386,7 @@
 <translation id="3557101512409028104">С помощью Family Link вы можете ограничивать доступ к сайтам и время использования устройства.</translation>
 <translation id="3558579881215044733"><ph name="WINDOW_TITLE" /> – Gemini выполняет вашу задачу…</translation>
 <translation id="3559079791149580653">Остановить трансляцию экрана на устройство "<ph name="DEVICE_NAME" />"</translation>
+<translation id="3559702738171272112">Добавление веб-сайта</translation>
 <translation id="3560034655160545939">&amp;Проверка правописания</translation>
 <translation id="3561201631376780358">Открыть боковую панель со всеми закладками</translation>
 <translation id="356178838783806371">Искать "<ph name="SEARCH_TERMS" />"</translation>
@@ -8226,6 +8228,7 @@
 <translation id="7262004276116528033">Сервис входа размещен в домене <ph name="SAML_DOMAIN" /></translation>
 <translation id="7262162806583378242">Выделяйте любые объекты на экране, чтобы совершать покупки, переводить тексты и искать информацию с помощью ИИ.</translation>
 <translation id="7262564444061174264">Подробнее об этом сочетании клавиш</translation>
+<translation id="7262594386509694692">Посетите <ph name="BEGIN_LINK"/>Магазин инструментов Браузера<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">Вашим профилем управляет <ph name="PROFILE_MANAGER" />. Организация может видеть некоторую информацию, в том числе:</translation>
 <translation id="7264695323040866038">Всегда открывать поддерживаемые ссылки в приложении "<ph name="APP" />"?</translation>
 <translation id="7267898843336437186">Выберите папку, которая будет доступна этому сайту</translation>

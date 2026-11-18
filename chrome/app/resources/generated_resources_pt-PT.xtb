@@ -1602,6 +1602,7 @@ Pode gerir as definições desta conta ao instalar a aplicação Family Link no 
 <translation id="2220529011494928058">Comunicar um problema</translation>
 <translation id="2220572644011485463">PIN ou palavra-passe</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">URL inválido</translation>
 <translation id="222201875806112242">Origem multimédia sem nome</translation>
 <translation id="2224337661447660594">Sem Internet</translation>
 <translation id="2224444042887712269">Esta definição pertence a <ph name="OWNER_EMAIL" />.</translation>
@@ -8223,6 +8224,7 @@ Tem mais # palavras-passe comprometidas. O Gestor de Palavras-passe da Google re
 <translation id="7262004276116528033">Este serviço de início de sessão é alojado por <ph name="SAML_DOMAIN" /></translation>
 <translation id="7262162806583378242">Selecione qualquer conteúdo no ecrã enquanto navega para comprar, traduzir e pesquisar com a IA</translation>
 <translation id="7262564444061174264">Saiba mais sobre o atalho de navegação</translation>
+<translation id="7262594386509694692">Visitar a <ph name="BEGIN_LINK"/>Loja de ferramentas do navegador<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">Este perfil é gerido por <ph name="PROFILE_MANAGER" />, que pode ver algumas informações, incluindo</translation>
 <translation id="7264695323040866038">Usar sempre a app <ph name="APP" /> para abrir links da Web suportados?</translation>
 <translation id="7267898843336437186">Selecione uma pasta que este site possa ver</translation>

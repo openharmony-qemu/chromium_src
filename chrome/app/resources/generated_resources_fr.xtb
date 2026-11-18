@@ -1602,6 +1602,7 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
 <translation id="2220529011494928058">Signaler un problème</translation>
 <translation id="2220572644011485463">Code ou mot de passe</translation>
 <translation id="2221261048068091179"><ph name="FIRST_SWITCH" />, <ph name="SECOND_SWITCH" /></translation>
+<translation id="2221474331696610163">URL non valide.</translation>
 <translation id="222201875806112242">Source multimédia sans nom</translation>
 <translation id="2224337661447660594">Aucun accès à Internet</translation>
 <translation id="2224444042887712269">Ce paramètre appartient à <ph name="OWNER_EMAIL" />.</translation>
@@ -8220,6 +8221,7 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
 <translation id="7262004276116528033">Ce service de connexion est hébergé par <ph name="SAML_DOMAIN" />.</translation>
 <translation id="7262162806583378242">Sélectionnez n'importe quel élément à l'écran pendant que vous naviguez pour acheter, traduire et rechercher à l'aide de l'IA</translation>
 <translation id="7262564444061174264">En savoir plus sur le raccourci de navigation</translation>
+<translation id="7262594386509694692">Visiter <ph name="BEGIN_LINK"/>Magasin d'outils de Navigateur<ph name="END_LINK"/></translation>
 <translation id="7262919421769447042">Votre profil est géré par <ph name="PROFILE_MANAGER" />, qui peut voir certaines infos, y compris :</translation>
 <translation id="7264695323040866038">Toujours utiliser l'appli <ph name="APP" /> pour ouvrir les liens Web compatibles ?</translation>
 <translation id="7267898843336437186">Sélectionnez un dossier visible par ce site</translation>

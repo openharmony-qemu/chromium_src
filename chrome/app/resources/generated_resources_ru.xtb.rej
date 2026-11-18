@@ -1,28 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/generated_resources_ru.xtb	(rejected hunks)
-@@ -1813,10 +1817,11 @@
- <translation id="2219081237089444028">Установите пароль для <ph name="DEVICE_TYPE" /> и входите ещё быстрее</translation>
- <translation id="2220529011494928058">Сообщить о проблеме</translation>
- <translation id="2220572644011485463">PIN-код или пароль</translation>
- <translation id="222115440608612541">Включает автоматическое переключение между светлой и тёмной темами.</translation>
- <translation id="2221261048068091179"><ph name="FIRST_SWITCH" /> и <ph name="SECOND_SWITCH" /></translation>
-+<translation id="2221474331696610163">Недействительный URL-адрес</translation>
- <translation id="222201875806112242">Источник медиа без названия</translation>
- <translation id="2224337661447660594">Нет подключения к интернету</translation>
- <translation id="2224444042887712269">Этот параметр установлен пользователем <ph name="OWNER_EMAIL" /></translation>
- <translation id="2224551243087462610">Изменить имя папки</translation>
- <translation id="2225927550500503913">Виртуальная карта включена</translation>
-@@ -3749,10 +3756,11 @@
- <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Если вы разрешите устройствам с ChromeOS отправлять автоматические отчеты в Google, это поможет нам определить, что нужно исправить и улучшить в первую очередь. Такие отчеты могут содержать данные о сбоях ChromeOS, используемых функциях и объеме памяти, который обычно задействован.<ph name="END_PARAGRAPH1" />
-     <ph name="BEGIN_PARAGRAPH2" />Разрешить или запретить отправку отчетов можно в любое время в настройках устройства ChromeOS вашего ребенка. Администратор домена может менять этот параметр в консоли администратора.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="3559079791149580653">Остановить трансляцию экрана на устройство "<ph name="DEVICE_NAME" />"</translation>
- <translation id="3559262020195162408">Не удалось применить политику к устройству.</translation>
- <translation id="3559533181353831840">Осталось: <ph name="TIME_LEFT" /></translation>
-+<translation id="3559702738171272112">Добавление веб-сайта</translation>
- <translation id="3560034655160545939">&amp;Проверка правописания</translation>
- <translation id="3561201631376780358">Открыть боковую панель со всеми закладками</translation>
- <translation id="3562423906127931518">Выполняется настройка контейнера Linux. Это может занять несколько минут.</translation>
- <translation id="3562655211539199254">Просмотр последних вкладок, открытых на телефоне</translation>
- <translation id="356268274299520831">Сменить пароль вручную</translation>
 @@ -4406,21 +4414,22 @@
  <translation id="3965984916551757611">Уведомления, Google Play</translation>
  <translation id="3966072572894326936">Выбрать другую папку...</translation>
@@ -124,18 +100,6 @@ diff a/chrome/app/resources/generated_resources_ru.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Упорядочить параллельный просмотр</translation>
  <translation id="6170470584681422115">Сэндвич</translation>
  <translation id="6170498031581934115">Не удалось включить отладку с ADB. Перейдите в настройки и повторите попытку.</translation>
-@@ -9098,10 +9114,11 @@
- <translation id="7260206782629605806">Чем ниже порог распознавания, тем менее выраженным должен быть жест. И наоборот: чем выше этот порог, тем выразительнее должен быть жест.</translation>
- <translation id="7260802376010589729">Чтобы отпустить кнопку мыши, используйте клавишу C.</translation>
- <translation id="7261217796641151584">Открыть доступ</translation>
- <translation id="7261612856573623172">Голос для озвучивания текста по умолчанию</translation>
- <translation id="7262004276116528033">Сервис входа размещен в домене <ph name="SAML_DOMAIN" /></translation>
-+<translation id="7262594386509694692">Посетите <ph name="BEGIN_LINK"/>Магазин инструментов Браузера<ph name="END_LINK"/></translation>
- <translation id="7262919421769447042">Вашим профилем управляет <ph name="PROFILE_MANAGER" />. Организация может видеть некоторую информацию, в том числе:</translation>
- <translation id="7264695323040866038">Всегда открывать поддерживаемые ссылки в приложении "<ph name="APP" />"?</translation>
- <translation id="7267044199012331848">Не удалось установить виртуальную машину. Повторите попытку или обратитесь к администратору. Код ошибки: <ph name="ERROR_CODE" />.</translation>
- <translation id="7267875682732693301">Немного перемещайте палец, чтобы отсканировать его полностью.</translation>
- <translation id="7267898843336437186">Выберите папку, которая будет доступна этому сайту</translation>
 @@ -10205,10 +10223,11 @@
  <translation id="8004507136466386272">словами</translation>
  <translation id="8004582292198964060">Браузер</translation>

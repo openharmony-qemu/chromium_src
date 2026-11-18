@@ -1142,6 +1142,9 @@ source_set("unit_tests") {
     "profile_unittest.cc",
     "profiles_state_unittest.cc",
   ]
+  if (defined(arkweb_arkweb_extensions) && arkweb_arkweb_extensions) {
+    sources += [ "//arkweb/chromium_ext/chrome/browser/profiles/profile_for_include_unittest.cc" ]
+  }
   deps = [
     ":misc",
     ":policy_handlers",

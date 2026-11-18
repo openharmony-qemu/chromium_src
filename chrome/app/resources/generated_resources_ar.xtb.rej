@@ -1,43 +1,4 @@
 diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/generated_resources_ar.xtb	(rejected hunks)
-@@ -316,11 +318,11 @@
- <translation id="1195447618553298278">خطأ  غير محدّد.</translation>
- <translation id="1195558154361252544">يتم حظر الإشعارات تلقائيًا لجميع المواقع الإلكترونية باستثناء المواقع التي تسمح بها.</translation>
- <translation id="1197088940767939838">برتقالي</translation>
- <translation id="11978075283960463">البيانات المُخزّنة في التطبيق: <ph name="APP_SIZE" /></translation>
- <translation id="1198066799963193307">أدوات الكلام لمن يعانون من ضعف في النظر</translation>
--<translation id="119944043368869598">محو الكل</translation>
-+<translation id="119944043368869598">مسح الكل</translation>
- <translation id="1199814941632954229">يتم تزويد الشهادات لنماذج الشهادات هذه</translation>
- <translation id="120069043972472860">غير قابل للمشاهدة</translation>
- <translation id="1201402288615127009">التالي</translation>
- <translation id="1202116106683864634">هل تريد فعلاً حذف مفتاح المرور هذا؟</translation>
- <translation id="1202596434010270079">‏تم تحديث تطبيق Kiosk. يُرجى إزالة جهاز USB.</translation>
-@@ -1260,11 +1263,11 @@
- <translation id="1833059747301212935">الوصول بسهولة إلى المستندات الحديثة وأحداث التقويم القادمة</translation>
- <translation id="183445248400150852">تستخدم المواقع الإلكترونية هذه الميزة لتجاوُز إدخالات لوحة المفاتيح، مثل الألعاب أو تطبيقات الاتصال عن بعد بين أجهزة الكمبيوتر</translation>
- <translation id="1834503245783133039">تعذّر التنزيل: <ph name="FILE_NAME" /></translation>
- <translation id="1835261175655098052">‏جارٍ ترقية نظام التشغيل Linux</translation>
- <translation id="1837441256780906162">‏رفضت خدمة Microsoft OneDrive الطلب. يُرجى إعادة المحاولة لاحقًا.</translation>
--<translation id="1838374766361614909">محو البحث</translation>
-+<translation id="1838374766361614909">مسح سجلات البحث</translation>
- <translation id="1839021455997460752">عنوان بريدك الإلكتروني</translation>
- <translation id="1839540115464516994">العرض في <ph name="LOCATION" /></translation>
- <translation id="1841616161104323629">سجِلّ الجهاز مفقود.</translation>
- <translation id="1841705068325380214">تم إيقاف <ph name="EXTENSION_NAME" /></translation>
- <translation id="184183613002882946">لا، أريد استخدام مفتاح تحكّم واحد</translation>
-@@ -1453,11 +1456,11 @@
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">جارٍ عرض النص</translation>
- <translation id="1969654639948595766">‏سجلّات WebRTC النصية (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">ستظل المواقع الإلكترونية التي تضيفها نشطة دائمًا ولن يتم إخلاء المساحة التي تشغلها في الذاكرة. <ph name="BEGIN_LINK" />مزيد من المعلومات حول إبقاء مواقع إلكترونية معيَّنة نشطة<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">ستتمكّن من التصفُّح بشكلٍ أسرع لأنه يتم تحميل المحتوى مسبقًا استنادًا إلى زيارتك الحالية لصفحة الويب.</translation>
--<translation id="197288927597451399">مواصلة</translation>
-+<translation id="197288927597451399">احتفاظ</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">‏نقاط توزيع CRL (قائمة إبطال الشهادات)</translation>
- <translation id="1974060860693918893">الإعدادات المتقدّمة</translation>
- <translation id="1974159333077206889">الصوت نفسه لمختلف مكبرات الصوت</translation>
- <translation id="1975841812214822307">إزالة...</translation>
 @@ -1816,10 +1820,11 @@
  <translation id="2219081237089444028">ضبط كلمة مرور <ph name="DEVICE_TYPE" /> لتسهيل تسجيل الدخول</translation>
  <translation id="2220529011494928058">الإبلاغ عن مشكلة</translation>
@@ -112,32 +73,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">‏لا يمكن تفعيل ميزة "تثبيت المفاتيح" عندما يكون ChromeVox مفعَّلاً.</translation>
  <translation id="3978732922947854545">‏تحسين ملفات PDF في Chrome</translation>
  <translation id="3979093622823535817">الانضمام إلى اجتماع "<ph name="MEETING_TITLE" />"</translation>
-@@ -4460,11 +4469,11 @@
- <translation id="3994530503403062649">تحديد مكان الأزرار على جهازك اللوحي</translation>
- <translation id="3994708120330953242">استُخدمت بعض كلمات المرور الخاصة بك في عملية اختراق للبيانات. لحماية حساباتك، عليك تغيير كلمات المرور هذه الآن.</translation>
- <translation id="3994878504415702912">&amp;تكبير/تصغير</translation>
- <translation id="3995138139523574647">‏جهاز USB-C (المنفذ الخلفي الأيمن)</translation>
- <translation id="3995963973192100066">تشغيل الصورة المتحركة</translation>
--<translation id="399788104667917863">تثبيت في شريط الأدوات</translation>
-+<translation id="399788104667917863">التثبيت في شريط الأدوات</translation>
- <translation id="3998780825367526465">عرض صور معاينة علامات التبويب</translation>
- <translation id="3998976413398910035">إدارة الطابعات</translation>
- <translation id="4000360130639414007">‏لن تتمكّن من استخدام تطبيقات Android أو "متجر Google Play"</translation>
- <translation id="4001540981461989979">تمييز مؤشر الماوس عند تحرّكه</translation>
- <translation id="4002347779798688515">قد يكون الملف الشخصي الذي تم تنزيله غير قابل للاستخدام في حال كان مزوّد شبكة الجوّال مقفلاً. يُرجى التواصل مع مزوِّد الخدمة للحصول على الدعم.</translation>
-@@ -4679,11 +4689,11 @@
- <translation id="4158364720893025815">نجاح</translation>
- <translation id="4159784952369912983">أرجواني</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{ستؤدي مشاركة علامة التبويب المحدّدة إلى تجاوز الحدّ المسموح به للمشاركة}zero{ستؤدي مشاركة # علامة تبويب إلى تجاوز الحدّ المسموح به للمشاركة}two{ستؤدي مشاركة علامتَي تبويب إلى تجاوز الحدّ المسموح به للمشاركة}few{ستؤدي مشاركة # علامات تبويب إلى تجاوز الحدّ المسموح به للمشاركة}many{ستؤدي مشاركة # علامة تبويب إلى تجاوز الحدّ المسموح به للمشاركة}other{ستؤدي مشاركة # علامة تبويب إلى تجاوز الحدّ المسموح به للمشاركة}}</translation>
- <translation id="4163560723127662357">لوحة مفاتيح غير معروفة</translation>
- <translation id="4165942112764990069">‏لا ينتمي البريد الإلكتروني <ph name="USER_EMAIL" /> إلى مؤسسة صالحة. يُرجى التواصل مع المشرف. وإذا كنت مشرفًا، يمكنك ضبط إعدادات مؤسستك بالانتقال إلى: g.co/ChromeEnterpriseAccount.</translation>
--<translation id="4165986682804962316">إعدادات الموقع الإلكتروني</translation>
-+<translation id="4165986682804962316">إعدادات الموقع</translation>
- <translation id="4167212649627589331">يحاول تطبيق "<ph name="APP_NAME" />" الوصول إلى <ph name="DEVICE_NAME" />. يُرجى إيقاف إعدادات الخصوصية للسماح للتطبيق بالوصول إلى <ph name="DEVICE_NAME" />.</translation>
- <translation id="4167393659000039775">‏لا تتحمّل Google مسؤولية فقدان أي بيانات، كما أنّ نظام التشغيل <ph name="DEVICE_OS" /> قد لا يعمل على طُرُز الأجهزة غير المعتمَدة. تعرّف على مزيد من المعلومات على الرابط g.co/flex/InstallGuide.</translation>
- <translation id="4167924027691268367">مزيد من الإجراءات لاختصار "<ph name="SHORTCUT_TITLE" />"</translation>
- <translation id="4168015872538332605">تتم مشاركة بعض الإعدادات التي تنتمي إلى <ph name="PRIMARY_EMAIL" /> معك. لن تؤثر هذه الإعدادات في حسابك إلا عند استخدامك الدخول المتعدد.</translation>
- <translation id="4168651806173792090">بطاقة ائتمان من النوع <ph name="NETWORK_NAME" /> تنتهي بالرقم <ph name="LAST_FOUR_DIGITS" /></translation>
 @@ -5244,10 +5255,11 @@
  <translation id="4562155266774382038">إغلاق الاقتراح</translation>
  <translation id="4562364000855074606">‏يتم حظر التطبيقات المثبَّتة على جهاز <ph name="DEVICE_TYPE" /> هذا. ولفرض قيود على تنزيل التطبيقات أو المحتوى، يُرجى الانتقال إلى إعدادات Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />مزيد من المعلومات<ph name="END_LINK_LEARN_MORE" /></translation>
@@ -214,19 +149,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">ترتيب وضع "تقسيم العرض"</translation>
  <translation id="6170470584681422115">ساندويتش</translation>
  <translation id="6170498031581934115">‏يتعذّر تفعيل خيار "تصحيح الأخطاء عبر ADB". انتقِل إلى "الإعدادات" وأعِد المحاولة.</translation>
-@@ -8419,11 +8435,11 @@
- <translation id="6785594991951195537">هل تريد استخدام كلمة المرور الخاصة بـ <ph name="PASSWORD_DOMAIN" />؟</translation>
- <translation id="6785739405821760313">‏يتم عرض أسطح المكتب المحفوظة. اضغط على مفتاح التبويب (Tab) للتنقّل بينها.</translation>
- <translation id="6785915470941880363"><ph name="LINK_BEGIN" />المزيد من المعلومات عن<ph name="LINK_END" /> المحتوى المتحرك باتجاه عكسي</translation>
- <translation id="67862343314499040">بنفسجي</translation>
- <translation id="6786480815699355166">يمكن ترجمة مقاطع الشرح باللغات المتاحة فقط في ميزة "النسخ النصي التلقائي"</translation>
--<translation id="6786747875388722282">الإضافات</translation>
-+<translation id="6786747875388722282">الامتدادات</translation>
- <translation id="6787531944787756058">تم حفظ اسم المستخدم (<ph name="USER_EMAIL" />) على هذا الجهاز فقط. الاطّلاع على التفاصيل</translation>
- <translation id="6787839852456839824">اختصارات لوحة المفاتيح</translation>
- <translation id="6788210894632713004">إضافة تم فك حزمتها</translation>
- <translation id="6789592661892473991">تقسيم أفقي</translation>
- <translation id="6789665473250283877">إزالة "<ph name="TOOL_NAME" />"</translation>
 @@ -9103,10 +9119,11 @@
  <translation id="7260206782629605806">إذا خفضت الحدّ، يمكنك استخدام حركة خفيفة. أمّا إذا رفعته، فقد تحتاج إلى حركة أقوى.</translation>
  <translation id="7260802376010589729">‏لتحرير زر الماوس، يجب استخدام مفتاح "c"</translation>
@@ -251,19 +173,6 @@ diff a/chrome/app/resources/generated_resources_ar.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">‏عند استخدام ميزة "تنظيم علامات التبويب"، يتم إرسال عناوين علامات التبويب وعناوين URL الخاصة بعلامات التبويب المفتوحة إلى Google لإنشاء مجموعات علامات تبويب مقترَحة</translation>
  <translation id="8009225694047762179">إدارة كلمات المرور</translation>
  <translation id="8010312870936510509">‏تم تشفير البيانات باستخدام عبارة مرور المزامنة في <ph name="TIME" />. ولا يتضمَّن ذلك طرق الدفع والعناوين من Google Pay.</translation>
-@@ -10405,11 +10424,11 @@
- <translation id="8133297578569873332">‏مقبولة - FM</translation>
- <translation id="8133676275609324831">&amp;عرض في المجلد</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> ‏                 كيلوبايت</translation>
- <translation id="8136269678443988272">أرقام التعريف الشخصية التي أدخلتها غير متطابقة</translation>
- <translation id="8137559199583651773">إدارة الإضافات</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{مراجعة إضافة واحدة قد تكون غير آمنة}zero{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}two{مراجعة إضافتَين ({NUM_EXTENSIONS}) قد تكونان غير آمنتَين}few{مراجعة {NUM_EXTENSIONS} إضافات قد تكون غير آمنة}many{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}other{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{يُرجى مراجعة ملحق واحد قد يكون غير آمن}zero{يُرجى مراجعة {NUM_EXTENSIONS} ملحق قد يكون غير آمن}two{يُرجى مراجعة ملحقين قد يكونان غير آمنين}few{يُرجى مراجعة {NUM_EXTENSIONS} ملحقات قد تكون غير آمنة}many{يُرجى مراجعة {NUM_EXTENSIONS} ملحقًا قد تكون غير آمنة}other{يُرجى مراجعة {NUM_EXTENSIONS} ملحق قد يكون غير آمن}}</translation>
- <translation id="8138217203226449454">هل كنت تقصد تغيير مُوفِّر خدمة البحث؟</translation>
- <translation id="8138997515734480534">حالة <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">تسريع المؤشر</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" /> و<ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923"><ph name="BEGIN_LINK" />تتم إدارة متصفِّحك<ph name="END_LINK" /> من خلال <ph name="BROWSER_DOMAIN" /> و<ph name="BEGIN_LINK" />تتم إدارة ملفك الشخصي<ph name="END_LINK" /> من خلال <ph name="PROFILE_DOMAIN" />.</translation>
 @@ -11275,10 +11296,11 @@
  <translation id="8719665168401479425">استخدام إيماءات الوجه لتنفيذ الإجراءات</translation>
  <translation id="8720200012906404956">البحث عن شبكة جوال <ph name="BEGIN_LINK" />مزيد من المعلومات<ph name="END_LINK" /></translation>

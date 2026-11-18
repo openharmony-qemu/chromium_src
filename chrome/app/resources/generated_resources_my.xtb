@@ -241,7 +241,7 @@
 <translation id="1163931534039071049">ဖရိန် အရင်းမြစ်အား ကြည့်ရန်</translation>
 <translation id="1164015913575846413">Alt + ကလစ်</translation>
 <translation id="1164891049599601209">လှည့်စားတတ်သော ဝဘ်ဆိုက်တွင် ထည့်ခဲ့သည်</translation>
-<translation id="1165039591588034296">အမှား</translation>
+<translation id="1165039591588034296">ချို့ယွင်းချက်</translation>
 <translation id="1166212789817575481">ညာဘက်ရှိ တဲဘ်များကို ပိတ်ရန်</translation>
 <translation id="1166583374608765787">အမည်အပ်ဒိတ် ပြန်စိစစ်ရန်</translation>
 <translation id="1166596238782048887"><ph name="TAB_TITLE" /> သည် <ph name="DESK_TITLE" /> မျက်နှာပြင်တွင် ပါဝင်သည်</translation>
@@ -297,7 +297,7 @@
 <translation id="11978075283960463">အက်ပ်တွင် သိမ်းထားသော ဒေတာ- <ph name="APP_SIZE" /></translation>
 <translation id="1198066799963193307">အမြင်ချို့တဲ့မှု စကားပြော တူးလ်များ</translation>
 <translation id="1198796216247697947">အဆင့် ၀- မသိ</translation>
-<translation id="119944043368869598">အားလုံးထုတ်ပစ်ရန်</translation>
+<translation id="119944043368869598">အားလုံး ရှင်းရန်</translation>
 <translation id="1199814941632954229">ဤအသိအမှတ်ပြုလက်မှတ် ပရိုဖိုင်များအတွက် အသိအမှတ်ပြုလက်မှတ်များကို ပေးနေသည်</translation>
 <translation id="120069043972472860">ကြည့်ရှု၍မရပါ</translation>
 <translation id="1201402288615127009">ရှေ့သို့</translation>
@@ -1113,7 +1113,7 @@
 <translation id="1834503245783133039">ဒေါင်းလုဒ်လုပ်ခြင်း မအောင်မြင်ပါ− <ph name="FILE_NAME" /></translation>
 <translation id="1837292628323740716">သင့် <ph name="DEVICE_TYPE" /> တွင် ‘အရည်အသွေးမြှင့် ဘေးကင်းလုံခြုံသည့် အသုံးပြုမှု’</translation>
 <translation id="1837441256780906162">Microsoft OneDrive က တောင်းဆိုချက်ကို ငြင်းပယ်လိုက်သည်။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</translation>
-<translation id="1838374766361614909">ရှာဖွေမှုကို ရှင်းပါ</translation>
+<translation id="1838374766361614909">ရှာဖွေမှုကို ရှင်းရန်</translation>
 <translation id="1839021455997460752">သင့်အီးမေးလ်လိပ်စာ</translation>
 <translation id="1841705068325380214"><ph name="EXTENSION_NAME" /> ကို ပိတ်ထားပါသည်</translation>
 <translation id="184183613002882946">အသွင်တူခလုတ် 1 ခုသာ သုံးရန်</translation>
@@ -1293,7 +1293,7 @@
 <translation id="1971710400942610577">{NUM_EXTENSIONS,plural, =1{လုံခြုံမှုမရှိနိုင်သော နောက်ဆက်တွဲ ၁ ခုကို စစ်ဆေးပါ}other{လုံခြုံမှုမရှိနိုင်သော နောက်ဆက်တွဲ {NUM_EXTENSIONS} ခုကို စစ်ဆေးပါ}}</translation>
 <translation id="1972313920920745320">သင်ထည့်သည့် ဝဘ်ဆိုက်များသည် အမြဲပွင့်နေမည်ဖြစ်ပြီး ၎င်းတို့၏ မှတ်ဉာဏ်ကို ရှင်းမည်မဟုတ်ပါ။ <ph name="BEGIN_LINK" />သတ်မှတ်ထားသောဝဘ်ဆိုင်များ ဆက်ဖွင့်ထားခြင်းနှင့် ပတ်သက်ပြီး ပိုမိုလေ့လာရန်<ph name="END_LINK" /></translation>
 <translation id="1972325230031091483">လက်ရှိဝဘ်စာမျက်နှာ ဝင်ကြည့်ခြင်းအပေါ် အခြေခံပြီး အကြောင်းအရာကို ကြိုတင်ဖန်တီးထားသောကြောင့် ကြည့်ရှုရာတွင် ပိုမြန်ပါမည်</translation>
-<translation id="197288927597451399">သိမ်းမည်</translation>
+<translation id="197288927597451399">ဆက်ထားရန်</translation>
 <translation id="1973886230221301399">ChromeVox</translation>
 <translation id="1974060860693918893">အဆင့်မြင့်</translation>
 <translation id="1974159333077206889">စပီကာအားလုံးနှင့် အသံတူသည်</translation>
@@ -2483,7 +2483,7 @@
 <translation id="2867768963760577682">ပင်တွဲထားသည့် တဲပ်အဖြစ် ဖွင့်ရန်</translation>
 <translation id="2868746137289129307">ဤ ပရိုဂရမ်အဆက် ခေတ်နောက်ကျနေပြီး  လုပ်ငန်းမူဝါဒမှလုပ်ဆောင်မှုအားရပ်တန့်ထားပြီဖြစ်သည်။ဗားရှင်းအသစ်ရရှိနိုင်ပါက ၄င်းအား အလိုလျောက်လုပ်ဆောင်လာပါလိမ့်မည်။</translation>
 <translation id="2869511363030898130"><ph name="APP_NAME" /> အက်ပ်တွင် ဖွင့်ရန်</translation>
-<translation id="2870560284913253234">ဆိုက်</translation>
+<translation id="2870560284913253234">ဝက်ဘ်ဆိုက်</translation>
 <translation id="2870909136778269686">အပ်ဒိတ်လုပ်နေသည်...</translation>
 <translation id="2871029453856004998">ဤအက်ပ်သည် အန္တရာယ်ရှိနိုင်သဖြင့် Google က ပိတ်ထားသည်</translation>
 <translation id="2871733351037274014">စာမျက်နှာများကို ကြိုဖွင့်ခြင်း</translation>
@@ -3943,7 +3943,7 @@
 <translation id="3925926055063465902">ဤစက်ပေါ်ရှိ အခြားအသုံးပြုသူများကလည်း ဤကွန်ရက်ကို သုံးနိုင်ပါသည်</translation>
 <translation id="3925934852713265455">သင့်တဘ်များအကြောင်း မေးရန်</translation>
 <translation id="3926410220776569451">ကင်မရာသုံးခွင့် ပိတ်ထားသည်</translation>
-<translation id="3927932062596804919">ငြင်းပယ်</translation>
+<translation id="3927932062596804919">ပိတ်ပင်ရန်</translation>
 <translation id="3928570707778085600">ပြောင်းလဲမှုများကို <ph name="FILE_OR_FOLDER_NAME" /> သို့ သိမ်းလိုပါသလား။</translation>
 <translation id="3928659086758780856">မင်နည်းနေသည်</translation>
 <translation id="3929426037718431833">ဤနောက်ဆက်တွဲများက ယခုဝဘ်ဆိုက်ပေါ်ရှိ အချက်အလက်များကို ကြည့်ရှုပြီး ပြောင်းလဲနိုင်သည်။</translation>
@@ -4039,7 +4039,7 @@
 <translation id="3995138139523574647">USB-C ကိရိယာ (ညာဘက် နောက်ပိုင်း ပို့တ်)</translation>
 <translation id="3995963973192100066">လှုပ်ရှားသက်ဝင်ပုံများ ဖွင့်ရန်</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{သင့်ဒေတာကို ကာကွယ်ရန်အတွက် လတ်တလော မဝင်ကြည့်သည့် ဝဘ်ဆိုက်မှ ခွင့်ပြုချက်များကို ဖယ်ရှားထားသည်}other{သင့်ဒေတာကို ကာကွယ်ရန်အတွက် လတ်တလော မဝင်ကြည့်သည့် ဝဘ်ဆိုက်များမှ ခွင့်ပြုချက်များကို ဖယ်ရှားထားသည်}}</translation>
-<translation id="399788104667917863">ကိရိယာဘားတွင် ပင်ထိုးရန်</translation>
+<translation id="399788104667917863">တူးလ်ဘားတွင် မှတ်သားရန်</translation>
 <translation id="3998431043924115701">ဘရောက်စ်လုပ်နေစဉ် မေးခွန်းများမေးပါ</translation>
 <translation id="3998780825367526465">တဘ်၏ အစမ်းကြည့်ရှုသည့်ပုံများ ပြပါ</translation>
 <translation id="3998976413398910035">ပရင်တာများကို စီမံခန့်ခွဲရန်</translation>
@@ -4228,7 +4228,7 @@
 <translation id="4157869833395312646">Microsoft Server Gated Cryptography</translation>
 <translation id="4158315983204257156">ဝဘ်ဆိုက်စာသားအရွယ်အစားနှင့် ဖောင့်</translation>
 <translation id="4159784952369912983">ခရမ်း</translation>
-<translation id="4165986682804962316">ဝက်ဆိုက် ဆက်တင်များ</translation>
+<translation id="4165986682804962316">ဝက်ဘ်ဆိုက် ဆက်တင်</translation>
 <translation id="4167924027691268367"><ph name="SHORTCUT_TITLE" /> ဖြတ်လမ်းလင့်ခ်အတွက် နောက်ထပ်လုပ်ဆောင်ချက်များ</translation>
 <translation id="4168015872538332605"><ph name="PRIMARY_EMAIL" /> နှင့်သက်ဆိုင်သည့် အချို့ဆက်တင်များအား သင်နှင့် မျှဝေထားသည်။ များစွာဝင်ရောက်ခြင်း အသုံးပြုနေစဉ်သာ ဤဆက်တင်များ သင့်အကောင့်ကို အကျိုးသက်ရောက်မှု ရှိသည်။</translation>
 <translation id="4168651806173792090"><ph name="LAST_FOUR_DIGITS" /> ဖြင့်ဆုံးသော <ph name="NETWORK_NAME" /></translation>
@@ -4300,7 +4300,7 @@
 <translation id="4222917615373664617">ဈေးနှုန်းစောင့်ကြည့်ခြင်း ဖွင့်ထားသည်။ ဈေးနှုန်းမှာ <ph name="CURRENT_PRICE" /> ဖြစ်သည်။</translation>
 <translation id="4223404254440398437">မိုက်ခရိုဖုန်း ခွင့်ပြုမထားပါ</translation>
 <translation id="4224541845943007092">လိပ်စာဘားမှ ကီးဘုတ်ထည့်သွင်းချက်ကို ဖတ်ပြီး သိမ်းနိုင်သည်</translation>
-<translation id="4225397296022057997">ဝဘ်ဆိုက်များ အားလုံးတွင်</translation>
+<translation id="4225397296022057997">ဝက်ဘ်ဆိုက်အားလုံးတွင်</translation>
 <translation id="4225895483398857530">ကိရိယာဘား ဖြတ်လမ်းလင့်ခ်</translation>
 <translation id="4226303886821889519">အပ်ဒိတ်လုပ်ပေးသည့်စနစ် ဗားရှင်း- <ph name="VERSION" /></translation>
 <translation id="4228209296591583948">{NUM_EXTENSIONS,plural, =1{ဤနောက်ဆက်တွဲကို ခွင့်မပြုပါ}other{နောက်ဆက်တွဲအချို့ကို ခွင့်မပြုပါ}}</translation>
@@ -4677,7 +4677,7 @@
 <translation id="4519935350946509010">ကွန်ရက်ချိတ်ဆက်မှု ပြဿနာ။</translation>
 <translation id="4520385623207007473">အသုံးပြုနေသော ကွတ်ကီးများ</translation>
 <translation id="452039078290142656"><ph name="VENDOR_NAME" /> မှ အမည်မသိ စက်ပစ္စည်းများ</translation>
-<translation id="4522570452068850558">အသေးစိတ်များ</translation>
+<translation id="4522570452068850558">အသေးစိတ်အချက်အလက်များ</translation>
 <translation id="4522600456902129422">ဤဝဘ်ဆိုက်အား ကလစ်ဘုတ်ကို ဆက်လက်ကြည့်ခွင့်ပြုရန်</translation>
 <translation id="4523876148417776526">XML ဝဘ်ဆိုက်စာရင်းများကို မရယူရသေးပါ။</translation>
 <translation id="4526051299161934899">ဖျောက်ထားသည့် သိမ်းထားသော တဘ်အုပ်စုများ</translation>
@@ -7602,7 +7602,7 @@
 <translation id="6785915470941880363">ပြောင်းပြန်လှိမ့်ခြင်း <ph name="LINK_BEGIN" />ပိုမိုလေ့လာရန်<ph name="LINK_END" /></translation>
 <translation id="67862343314499040">ခရမ်းပြာ</translation>
 <translation id="6786480815699355166">ပံ့ပိုးထားသော တိုက်ရိုက်စာတန်း ဘာသာစကားများကိုသာ ပြန်ဆိုနိုင်သည်</translation>
-<translation id="6786747875388722282">အိတ်စတန်းရှင်းများ</translation>
+<translation id="6786747875388722282">Extensions</translation>
 <translation id="6786804673213172567">အဆင့် ၃- မြင့်</translation>
 <translation id="6787531944787756058">အသုံးပြုသူအမည် <ph name="USER_EMAIL" /> ကို ဤစက်တွင်သာ သိမ်းသည်။ အသေးစိတ်ကြည့်ရန်</translation>
 <translation id="6787839852456839824">ကီးဘုတ် ဖြတ်လမ်းများ</translation>
@@ -7932,7 +7932,7 @@
 <translation id="7014741021609395734">ဇူးမ်အဆင့်</translation>
 <translation id="7015135594296285641">နောက်ဆက်တွဲများ ခွင့်ပြုရန်</translation>
 <translation id="7016995776279438971">အနီ-အစိမ်း၊ အနီအားနည်း (အနီ မမြင်ရခြင်း)</translation>
-<translation id="7017219178341817193">စာမျက်နှာ အသစ် တစ်ခုကို ထည့်ရန်</translation>
+<translation id="7017219178341817193">စာမျက်နှာအသစ် ထည့်ရန်</translation>
 <translation id="7017354871202642555">ဝင်းဒိုးသတ်မှတ်ပြီးလျှင် မုဒ်သတ်မှတ်လို့မရပါ။</translation>
 <translation id="7019805045859631636">မြန်</translation>
 <translation id="7020810150082302220">သင်၏မူရင်းဘရောင်ဇာကို ပြောင်းထားသည်</translation>
@@ -8083,7 +8083,7 @@
 <translation id="7143207342074048698">ချိတ်ဆက်နေသည်</translation>
 <translation id="7144363643182336710">အကြောင်းကြားချက်များသည် ဖန်သားပြင်တွင် ပေါ်လာမည်မဟုတ်ပါ။ သင့်ဖန်သားပြင် ညာဘက်အောက်ခြေရှိ ‘မနှောင့်ယှက်ရ’ သင်္ကေတကို နှိပ်ခြင်းဖြင့် အကြောင်းကြားချက်များကို ကြည့်နိုင်သေးသည်။</translation>
 <translation id="7144856456372460176"><ph name="APP" /> &amp;ထည့်သွင်းရန်...</translation>
-<translation id="7144878232160441200">ထပ်စမ်းရန်</translation>
+<translation id="7144878232160441200">ပြန်ကြိုးစားရန်</translation>
 <translation id="7146882055510146554">Microsoft 365 သည် Word၊ Excel နှင့် PowerPoint ဖိုင်များကို ဖွင့်ရန်နှင့် တည်းဖြတ်ရန် OneDrive အသုံးပြုသည်။ ဤဖိုင်များအား Files အက်ပ်ဘေးဘက်လမ်းညွှန်၌ “Microsoft OneDrive” အဖြစ် အညွှန်းတပ်ထားသည်ကို တွေ့နိုင်သည်။ သင့် Microsoft အကောင့်ဖြင့် လက်မှတ်ထိုးဝင်ရမည်။ <ph name="LINK_BEGIN" />ပိုမိုလေ့လာရန်<ph name="LINK_END" /></translation>
 <translation id="7148426638542880639">ဝဘ်ဆိုက်များက သင်မျှော်မှန်းထားသည့်အတိုင်း လုပ်ဆောင်နိုင်မည်မဟုတ်ပါ။ စက်တွင် သင်ဝင်ကြည့်သည့် ဝဘ်ဆိုက်အကြောင်း အချက်အလက် မချန်ထားစေလိုပါက ၎င်းကိုရွေးပါ။</translation>
 <translation id="7149893636342594995">ပြီးခဲ့သည့် ၂၄ နာရီ</translation>
@@ -9406,7 +9406,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
 <translation id="8136269678443988272">သင်ထည့်ထားသော ပင်နံပါတ်များ တူညီမှုမရှိပါ</translation>
 <translation id="8137559199583651773">တိုးချဲ့လိုင်းများအား စီမံခန့်ခွဲရန်</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{လုံခြုံမှုမရှိနိုင်သော နောက်ဆက်တွဲ ၁ ခုကို စစ်ဆေးပါ}other{လုံခြုံမှုမရှိနိုင်သော နောက်ဆက်တွဲ {NUM_EXTENSIONS} ခုကို စစ်ဆေးပါ}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{လုံခြုံမှု မရှိနိုင်သည့် Extension {NUM_EXTENSIONS} ခုကို စိစစ်သုံးသပ်ပါ}}</translation>
 <translation id="8138217203226449454">သင်၏ ရှာဖွေရေး ဝန်ဆောင်မှုစနစ်ကို ပြောင်းလိုသလား။</translation>
 <translation id="813858113027420189">ထိပ်ပိုင်းမြင်ကွင်းတွင် လင့်ခ်ဖွင့်ရန်</translation>
 <translation id="8139440916039659819">ကာဆာ အရှိန်</translation>

@@ -132,19 +132,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="8009196983040865987">当您使用标签页整理功能时，系统会将您打开的标签页的标题和网址发送给 Google，以生成建议的标签页分组</translation>
  <translation id="8009225694047762179">管理密码</translation>
  <translation id="8010312870936510509">已于 <ph name="TIME" />使用您的同步口令加密数据，Google Pay 中的支付方式和地址不在加密范围内。</translation>
-@@ -10378,11 +10414,11 @@
- <translation id="8133297578569873332">可接受 - FM</translation>
- <translation id="8133676275609324831">在文件夹中显示(&amp;S)</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">您输入的 PIN 码不一致</translation>
- <translation id="8137559199583651773">管理扩展程序</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{查看 1 个可能不安全的扩展程序}other{查看 {NUM_EXTENSIONS} 个可能不安全的扩展程序}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, other{查看 {NUM_EXTENSIONS} 个可能不安全的扩展程序}}</translation>
- <translation id="8138217203226449454">更改搜索服务提供商是您的本意吗？</translation>
- <translation id="8138997515734480534"><ph name="VM_NAME" /> 的状态</translation>
- <translation id="8139440916039659819">光标加速</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />、<ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923">您的<ph name="BEGIN_LINK" />浏览器<ph name="END_LINK" />由 <ph name="BROWSER_DOMAIN" /> 管理，您的<ph name="BEGIN_LINK" />个人资料<ph name="END_LINK" />由 <ph name="PROFILE_DOMAIN" /> 管理</translation>
 @@ -10392,10 +10428,11 @@
  <translation id="8141584439523427891">目前正在替代浏览器中打开</translation>
  <translation id="8141725884565838206">管理您的密码</translation>

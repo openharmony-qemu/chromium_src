@@ -1,30 +1,4 @@
 diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/generated_resources_it.xtb	(rejected hunks)
-@@ -312,11 +314,11 @@ Controlla le password in qualsiasi momento in <ph name="GOOGLE_PASSWORD_MANAGER"
- <translation id="1195447618553298278">Errore sconosciuto.</translation>
- <translation id="1195558154361252544">Le notifiche vengono bloccate automaticamente per tutti i siti, tranne per quelli autorizzati da te</translation>
- <translation id="1197088940767939838">Arancione</translation>
- <translation id="11978075283960463">Dati archiviati nell'app: <ph name="APP_SIZE" /></translation>
- <translation id="1198066799963193307">Strumenti per persone ipovedenti</translation>
--<translation id="119944043368869598">Cancella tutto</translation>
-+<translation id="119944043368869598">Elimina tutto</translation>
- <translation id="1199814941632954229">Fornitura dei certificati in corso per questi profili di certificati</translation>
- <translation id="120069043972472860">Inguardabile</translation>
- <translation id="1201402288615127009">Avanti</translation>
- <translation id="1202116106683864634">Vuoi eliminare questa passkey?</translation>
- <translation id="1202596434010270079">L'app kiosk è stata aggiornata. Rimuovi la chiavetta USB.</translation>
-@@ -1448,11 +1451,11 @@ A questo account potrebbero essere applicate le autorizzazioni già concesse all
- <translation id="1969011864782743497"><ph name="DEVICE_NAME" /> (USB)</translation>
- <translation id="1969550816138571473">Preparazione in corso…</translation>
- <translation id="1969654639948595766">Log di testo WebRTC (<ph name="WEBRTC_TEXT_LOG_COUNT" />)</translation>
- <translation id="1972313920920745320">I siti che aggiungi saranno sempre attivi e non verrà eliminata memoria per questi siti. <ph name="BEGIN_LINK" />Scopri di più su come mantenere attivi siti specifici<ph name="END_LINK" /></translation>
- <translation id="1972325230031091483">Navigherai più velocemente perché i contenuti vengono caricati in modo proattivo in base alla pagina web che stai visitando</translation>
--<translation id="197288927597451399">Conserva</translation>
-+<translation id="197288927597451399">Mantieni</translation>
- <translation id="1973886230221301399">ChromeVox</translation>
- <translation id="1974043046396539880">Punti di distribuzione CRL</translation>
- <translation id="1974060860693918893">Avanzate</translation>
- <translation id="1974159333077206889">Stesso audio con tutti gli altoparlanti</translation>
- <translation id="1975841812214822307">Rimuovi...</translation>
 @@ -1810,10 +1814,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="2219007152108311874">Chiedi a ogni visita</translation>
  <translation id="2219081237089444028">Imposta una password di <ph name="DEVICE_TYPE" /> per facilitare l'accesso</translation>
@@ -49,19 +23,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Questa procedura potrebbe richiedere alcuni minuti. Configurazione del container Linux in corso.</translation>
  <translation id="3562655211539199254">Visualizza le schede recenti di Chrome dal tuo telefono</translation>
  <translation id="356268274299520831">Modifica sul sito</translation>
-@@ -4341,11 +4349,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="3924788966103416622">Un'app esterna richiede il controllo completo di questa sessione di Chrome per eseguire il debug. Ciò include l'accesso ai dati salvati, ai cookie e ai dati dei siti, nonché la possibilità di visitare qualsiasi URL.</translation>
- <translation id="3925573269917483990">Fotocamera:</translation>
- <translation id="3925926055063465902">Anche altri utenti di questo dispositivo possono usare questa rete</translation>
- <translation id="3926002189479431949">Telefono con Smart Lock cambiato</translation>
- <translation id="3926410220776569451">Accesso alla fotocamera bloccato</translation>
--<translation id="3927932062596804919">Non consentire</translation>
-+<translation id="3927932062596804919">Nega</translation>
- <translation id="3928570707778085600">Salvare le modifiche per <ph name="FILE_OR_FOLDER_NAME" />?</translation>
- <translation id="3928659086758780856">Inchiostro in esaurimento</translation>
- <translation id="3929426037718431833">Queste estensioni possono vedere e modificare le informazioni sul sito.</translation>
- <translation id="3930155420525972941">Sposta gruppo in una nuova finestra</translation>
- <translation id="3930602610362250897">Per riprodurre contenuti protetti da copyright, i siti potrebbero dover usare un servizio di protezione dei contenuti</translation>
 @@ -4415,10 +4423,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="3974514184580396500">Usa "Avanti" per spostare lo stato attivo in avanti sullo schermo</translation>
  <translation id="3975017815357433345">Autostrada</translation>
@@ -87,19 +48,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Non potrai utilizzare le app per Android o il Google Play Store</translation>
  <translation id="4001540981461989979">Evidenzia il puntatore del mouse quando si muove</translation>
  <translation id="4002347779798688515">Il profilo scaricato potrebbe non essere utilizzabile se l'operatore di rete mobile è bloccato. Contatta il tuo provider per ricevere assistenza.</translation>
-@@ -4676,11 +4686,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="4158364720893025815">Controllo superato</translation>
- <translation id="4159784952369912983">Viola</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{La condivisione della scheda selezionata supererebbe il limite di condivisione}other{La condivisione di # schede supererebbe il limite di condivisione}}</translation>
- <translation id="4163560723127662357">Tastiera sconosciuta</translation>
- <translation id="4165942112764990069"><ph name="USER_EMAIL" /> non corrisponde a un'organizzazione valida. Contatta l'amministratore. Se sei un amministratore, puoi configurare la tua organizzazione visitando la pagina: g.co/ChromeEnterpriseAccount.</translation>
--<translation id="4165986682804962316">Impostazioni sito</translation>
-+<translation id="4165986682804962316">Impostazioni del sito</translation>
- <translation id="4167212649627589331"><ph name="APP_NAME" /> sta cercando di accedere alla <ph name="DEVICE_NAME" />. Disattiva l'opzione relativa alla privacy della <ph name="DEVICE_NAME" /> per consentire l'accesso.</translation>
- <translation id="4167393659000039775">Google non è responsabile di alcuna perdita di dati e <ph name="DEVICE_OS" /> potrebbe non funzionare su modelli non certificati. Scopri di più all'indirizzo g.co/flex/InstallGuide.</translation>
- <translation id="4167924027691268367">Altre azioni per la scorciatoia <ph name="SHORTCUT_TITLE" /></translation>
- <translation id="4168015872538332605">Alcune impostazioni di <ph name="PRIMARY_EMAIL" /> sono condivise con te. Queste impostazioni interessano il tuo account solo quando utilizzi l'accesso simultaneo.</translation>
- <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> che termina con <ph name="LAST_FOUR_DIGITS" /></translation>
 @@ -5242,10 +5253,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="4562364000855074606">Blocca le app installate su: <ph name="DEVICE_TYPE" />. Per limitare il download di app o contenuti, vai alle Impostazioni di Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Scopri di più<ph name="END_LINK_LEARN_MORE" /></translation>
  <translation id="4563210852471260509">La lingua di input iniziale è il cinese</translation>
@@ -174,19 +122,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Quando utilizzi Organizza schede, gli URL e i titoli delle schede aperte vengono inviati a Google per generare gruppi di schede suggeriti</translation>
  <translation id="8009225694047762179">Gestisci password</translation>
  <translation id="8010312870936510509">I dati sono stati criptati con la tua passphrase di sincronizzazione il giorno <ph name="TIME" />. Non sono inclusi i metodi di pagamento e gli indirizzi di Google Pay.</translation>
-@@ -10390,11 +10409,11 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
- <translation id="8133297578569873332">Accettabile - FM</translation>
- <translation id="8133676275609324831">&amp;Mostra nella cartella</translation>
- <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" />K</translation>
- <translation id="8136269678443988272">I PIN inseriti non corrispondono</translation>
- <translation id="8137559199583651773">Gestisci estensioni</translation>
--<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Esamina 1 estensione che potrebbe non essere sicura}other{Esamina {NUM_EXTENSIONS} estensioni che potrebbero non essere sicure}}</translation>
-+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{Esamina {NUM_EXTENSIONS} estensione che potrebbe non essere sicura}other{Esamina {NUM_EXTENSIONS} estensioni che potrebbero non essere sicure}}</translation>
- <translation id="8138217203226449454">Era tua intenzione cambiare provider di ricerca?</translation>
- <translation id="8138997515734480534">Stato <ph name="VM_NAME" /></translation>
- <translation id="8139440916039659819">Accelerazione del cursore</translation>
- <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
- <translation id="8140108728130537923">Il tuo <ph name="BEGIN_LINK" />browser è gestito<ph name="END_LINK" /> da <ph name="BROWSER_DOMAIN" /> e il tuo <ph name="BEGIN_LINK" />profilo è gestito<ph name="END_LINK" /> da <ph name="PROFILE_DOMAIN" /></translation>
 @@ -11259,10 +11280,11 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
  <translation id="8719665168401479425">Usa le espressioni facciali per eseguire azioni</translation>
  <translation id="8720200012906404956">Ricerca di una rete mobile in corso. <ph name="BEGIN_LINK" />Ulteriori informazioni<ph name="END_LINK" /></translation>

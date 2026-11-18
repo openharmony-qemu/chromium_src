@@ -297,7 +297,7 @@
 <translation id="11978075283960463">البيانات المُخزّنة في التطبيق: <ph name="APP_SIZE" /></translation>
 <translation id="1198066799963193307">أدوات الكلام لمن يعانون من ضعف في النظر</translation>
 <translation id="1198796216247697947">المستوى 0: غير معروف</translation>
-<translation id="119944043368869598">محو الكل</translation>
+<translation id="119944043368869598">مسح الكل</translation>
 <translation id="1199814941632954229">يتم تزويد الشهادات لنماذج الشهادات هذه</translation>
 <translation id="120069043972472860">غير قابل للمشاهدة</translation>
 <translation id="1201402288615127009">التالي</translation>
@@ -1107,7 +1107,7 @@
 <translation id="1834503245783133039">تعذّر التنزيل: <ph name="FILE_NAME" /></translation>
 <translation id="1837292628323740716">أمان أكبر بانتظارك عند التصفّح على <ph name="DEVICE_TYPE" /></translation>
 <translation id="1837441256780906162">‏رفضت خدمة Microsoft OneDrive الطلب. يُرجى إعادة المحاولة لاحقًا.</translation>
-<translation id="1838374766361614909">محو البحث</translation>
+<translation id="1838374766361614909">مسح سجلات البحث</translation>
 <translation id="1839021455997460752">عنوان بريدك الإلكتروني</translation>
 <translation id="1841705068325380214">تم إيقاف <ph name="EXTENSION_NAME" /></translation>
 <translation id="184183613002882946">لا، أريد استخدام مفتاح تحكّم واحد</translation>
@@ -1288,7 +1288,7 @@
 <translation id="1971710400942610577">{NUM_EXTENSIONS,plural, =1{مراجعة إضافة واحدة قد تكون غير آمنة}zero{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}two{مراجعة إضافتَين ({NUM_EXTENSIONS}) قد تكونان غير آمنتَين}few{مراجعة {NUM_EXTENSIONS} إضافات قد تكون غير آمنة}many{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}other{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}}</translation>
 <translation id="1972313920920745320">ستظل المواقع الإلكترونية التي تضيفها نشطة دائمًا ولن يتم إخلاء المساحة التي تشغلها في الذاكرة. <ph name="BEGIN_LINK" />مزيد من المعلومات حول إبقاء مواقع إلكترونية معيَّنة نشطة<ph name="END_LINK" /></translation>
 <translation id="1972325230031091483">ستتمكّن من التصفُّح بشكلٍ أسرع لأنه يتم تحميل المحتوى مسبقًا استنادًا إلى زيارتك الحالية لصفحة الويب.</translation>
-<translation id="197288927597451399">مواصلة</translation>
+<translation id="197288927597451399">احتفاظ</translation>
 <translation id="1973886230221301399">ChromeVox</translation>
 <translation id="1974060860693918893">الإعدادات المتقدّمة</translation>
 <translation id="1974159333077206889">الصوت نفسه لمختلف مكبرات الصوت</translation>
@@ -4029,7 +4029,7 @@
 <translation id="3995138139523574647">‏جهاز USB-C (المنفذ الخلفي الأيمن)</translation>
 <translation id="3995963973192100066">تشغيل الصورة المتحركة</translation>
 <translation id="3997572437374206064">{NUM_SITES,plural, =1{لحماية بياناتك، أزلنا الأذونات من موقع إلكتروني لم تتم زيارته مؤخرًا}zero{لحماية بياناتك، أزلنا الأذونات من مواقع إلكترونية لم تتم زيارتها مؤخرًا}two{لحماية بياناتك، أزلنا الأذونات من موقعَين إلكترونيَّين لم تتم زيارتهما مؤخرًا}few{لحماية بياناتك، أزلنا الأذونات من مواقع إلكترونية لم تتم زيارتها مؤخرًا}many{لحماية بياناتك، أزلنا الأذونات من مواقع إلكترونية لم تتم زيارتها مؤخرًا}other{لحماية بياناتك، أزلنا الأذونات من مواقع إلكترونية لم تتم زيارتها مؤخرًا}}</translation>
-<translation id="399788104667917863">تثبيت في شريط الأدوات</translation>
+<translation id="399788104667917863">التثبيت في شريط الأدوات</translation>
 <translation id="3998431043924115701">طرح الأسئلة أثناء التصفّح</translation>
 <translation id="3998780825367526465">عرض صور معاينة علامات التبويب</translation>
 <translation id="3998976413398910035">إدارة الطابعات</translation>
@@ -4218,7 +4218,7 @@
 <translation id="4157869833395312646">‏ترميز عن طريق بوابة خادم Microsoft</translation>
 <translation id="4158315983204257156">حجم وخط نصوص المواقع الإلكترونية</translation>
 <translation id="4159784952369912983">أرجواني</translation>
-<translation id="4165986682804962316">إعدادات الموقع الإلكتروني</translation>
+<translation id="4165986682804962316">إعدادات الموقع</translation>
 <translation id="4167924027691268367">مزيد من الإجراءات لاختصار "<ph name="SHORTCUT_TITLE" />"</translation>
 <translation id="4168015872538332605">تتم مشاركة بعض الإعدادات التي تنتمي إلى <ph name="PRIMARY_EMAIL" /> معك. لن تؤثر هذه الإعدادات في حسابك إلا عند استخدامك الدخول المتعدد.</translation>
 <translation id="4168651806173792090">بطاقة ائتمان من النوع <ph name="NETWORK_NAME" /> تنتهي بالرقم <ph name="LAST_FOUR_DIGITS" /></translation>
@@ -7600,7 +7600,7 @@
 <translation id="6785915470941880363"><ph name="LINK_BEGIN" />المزيد من المعلومات عن<ph name="LINK_END" /> المحتوى المتحرك باتجاه عكسي</translation>
 <translation id="67862343314499040">بنفسجي</translation>
 <translation id="6786480815699355166">يمكن ترجمة مقاطع الشرح باللغات المتاحة فقط في ميزة "النسخ النصي التلقائي"</translation>
-<translation id="6786747875388722282">الإضافات</translation>
+<translation id="6786747875388722282">الامتدادات</translation>
 <translation id="6786804673213172567">المستوى 3: مرتفع</translation>
 <translation id="6787531944787756058">تم حفظ اسم المستخدم (<ph name="USER_EMAIL" />) على هذا الجهاز فقط. الاطّلاع على التفاصيل</translation>
 <translation id="6787839852456839824">اختصارات لوحة المفاتيح</translation>
@@ -9405,7 +9405,7 @@
 <translation id="8135557862853121765"><ph name="NUM_KILOBYTES" /> ‏                 كيلوبايت</translation>
 <translation id="8136269678443988272">أرقام التعريف الشخصية التي أدخلتها غير متطابقة</translation>
 <translation id="8137559199583651773">إدارة الإضافات</translation>
-<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{مراجعة إضافة واحدة قد تكون غير آمنة}zero{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}two{مراجعة إضافتَين ({NUM_EXTENSIONS}) قد تكونان غير آمنتَين}few{مراجعة {NUM_EXTENSIONS} إضافات قد تكون غير آمنة}many{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}other{مراجعة {NUM_EXTENSIONS} إضافة قد تكون غير آمنة}}</translation>
+<translation id="8137711267692884979">{NUM_EXTENSIONS,plural, =1{يُرجى مراجعة ملحق واحد قد يكون غير آمن}zero{يُرجى مراجعة {NUM_EXTENSIONS} ملحق قد يكون غير آمن}two{يُرجى مراجعة ملحقين قد يكونان غير آمنين}few{يُرجى مراجعة {NUM_EXTENSIONS} ملحقات قد تكون غير آمنة}many{يُرجى مراجعة {NUM_EXTENSIONS} ملحقًا قد تكون غير آمنة}other{يُرجى مراجعة {NUM_EXTENSIONS} ملحق قد يكون غير آمن}}</translation>
 <translation id="8138217203226449454">هل كنت تقصد تغيير مُوفِّر خدمة البحث؟</translation>
 <translation id="813858113027420189">فتح الرابط في النافذة العلوية</translation>
 <translation id="8139440916039659819">تسريع المؤشر</translation>

@@ -3320,6 +3320,7 @@ Możesz zarządzać ustawieniami konta, korzystając z aplikacji Family Link na
 <translation id="3513563267917474897">Suwak odcienia od <ph name="MIN_VALUE" /> do <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Korzystasz ze standardowej ochrony. Aby lepiej chronić się przed niebezpiecznymi stronami, pobieranymi plikami i rozszerzeniami, włącz Ulepszone Bezpieczne przeglądanie w ustawieniach Chrome.</translation>
 <translation id="3514681096978190000">Ten plik archiwum zawiera inne pliki, które mogą ukrywać złośliwe oprogramowanie</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Usunięto {NUM_EXTENSIONS} rozszerzenie listy zablokowanych}one{Usunięto {NUM_EXTENSIONS} rozszerzenie listy zablokowanych}few{Usunięto {NUM_EXTENSIONS} rozszerzenia listy zablokowanych}many{Usunięto {NUM_EXTENSIONS} rozszerzeń listy zablokowanych}other{Usunięto {NUM_EXTENSIONS} rozszerzenia listy zablokowanych}}</translation>
 <translation id="3515783508789430906">Nowa wersja (<ph name="VERSION" />) jest gotowa. Ponownie uruchom aplikację, aby zastosować aktualizację. Niezapisane dane mogą zostać utracone.</translation>
 <translation id="3515983984924808886">Jeszcze raz dotknij klucza bezpieczeństwa, by potwierdzić resetowanie. Wszystkie informacje zapisane w kluczu, w tym jego kod PIN, zostaną usunięte.</translation>
 <translation id="3518866566087677312">Twórz zakładki do treści, aby wrócić do nich później</translation>
@@ -5977,6 +5978,7 @@ Aby pomniejszyć, naciśnij Ctrl + Alt + zmniejsz jasność.</translation>
 <translation id="5532223876348815659">Globalne</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> prosi o pozwolenie na:</translation>
 <translation id="5533343601674003130">Usługa PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{To rozszerzenie zostało wyłączone automatycznie i nie można go włączyć ponownie, ponieważ znajduje się na liście zablokowanych.}one{To rozszerzenie zostało wyłączone automatycznie i nie można go włączyć ponownie, ponieważ znajduje się na liście zablokowanych.}few{Te rozszerzenia zostały wyłączone automatycznie i nie można ich włączyć ponownie, ponieważ znajdują się na liście zablokowanych.}many{Te rozszerzenia zostały wyłączone automatycznie i nie można ich włączyć ponownie, ponieważ znajdują się na liście zablokowanych.}other{Te rozszerzenia zostały wyłączone automatycznie i nie można ich włączyć ponownie, ponieważ znajdują się na liście zablokowanych.}}</translation>
 <translation id="5535769176698670170">Zamień z widokiem u góry</translation>
 <translation id="5536642445914063887">Przełącz profil</translation>
 <translation id="5537725057119320332">Przesyłaj</translation>

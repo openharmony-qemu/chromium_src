@@ -3330,6 +3330,7 @@
 <translation id="3513563267917474897">色调滑块从 <ph name="MIN_VALUE" /> 移动到 <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Chrome 正在为您提供标准安全保护。为了进一步防范危险的网站、下载内容和扩展程序，请在 Chrome 设置中开启“增强型安全浏览”功能。</translation>
 <translation id="3514681096978190000">此归档文件包含可能隐藏恶意软件的其他文件</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{已删除 {NUM_EXTENSIONS} 个黑名单扩展程序}other{已删除 {NUM_EXTENSIONS} 个黑名单扩展程序}}</translation>
 <translation id="3515783508789430906">新版本 (<ph name="VERSION" />) 已准备就绪。请重启该应用以应用更新。未保存的数据可能会丢失。</translation>
 <translation id="3515983984924808886">请再次轻触安全密钥以确认重置。安全密钥上存储的所有信息（包括它的 PIN 码）都会被删除。</translation>
 <translation id="3518866566087677312">为您暂不需要的内容添加书签以备后用</translation>
@@ -5990,6 +5991,7 @@
 <translation id="5532223876348815659">全局</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> 想要</translation>
 <translation id="5533343601674003130">PDF 服务</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{这些扩展程序已被列入黑名单，系统已自动禁用，且无法重新开启。}other{这些扩展程序已被列入黑名单，系统已自动禁用，且无法重新开启。}}</translation>
 <translation id="5535769176698670170">与顶部视图交换</translation>
 <translation id="5536642445914063887">切换个人资料</translation>
 <translation id="5537725057119320332">投放</translation>

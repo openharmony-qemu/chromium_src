@@ -3344,6 +3344,7 @@
 <translation id="3513563267917474897"><ph name="MIN_VALUE" />에서 <ph name="MAX_VALUE" />까지의 색조 슬라이더</translation>
 <translation id="3514647716686280777">표준 보호 조치를 사용하고 있습니다. 위험한 웹사이트, 다운로드 항목, 확장 프로그램에 대응하여 보안을 강화하려면 Chrome 설정에서 향상된 세이프 브라우징을 사용 설정하세요.</translation>
 <translation id="3514681096978190000">이 보관 파일에는 멀웨어를 숨길 수 있는 기타 파일이 포함되어 있습니다.</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{차단 목록에 포함된 {NUM_EXTENSIONS}개의 확장 프로그램이 제거됨}other{차단 목록에 포함된 {NUM_EXTENSIONS}개의 확장 프로그램이 제거됨}}</translation>
 <translation id="3515783508789430906">새 버전(<ph name="VERSION" />)이 준비되었습니다. 업데이트를 적용하려면 앱을 다시 시작하세요. 저장되지 않은 데이터는 손실될 수 있습니다.</translation>
 <translation id="3515983984924808886">보안 키를 다시 터치하여 초기화 여부를 확인하세요. PIN을 비롯하여 보안 키에 저장된 모든 정보가 삭제됩니다.</translation>
 <translation id="3518866566087677312">나중에 다시 보고 싶은 항목을 북마크에 추가하세요.</translation>
@@ -6004,6 +6005,7 @@
 <translation id="5532223876348815659">전체</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" />에서 다음 권한을 요청합니다</translation>
 <translation id="5533343601674003130">PDF 서비스</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{해당 확장 프로그램은 차단 목록에 포함되어 있으므로 자동으로 종료되었으며 다시 켤 수 없습니다.}other{해당 확장 프로그램은 차단 목록에 포함되어 있으므로 자동으로 종료되었으며 다시 켤 수 없습니다.}}</translation>
 <translation id="5535769176698670170">상단 뷰와 바꾸기</translation>
 <translation id="5536642445914063887">프로필 전환</translation>
 <translation id="5537725057119320332">전송</translation>

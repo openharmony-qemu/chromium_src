@@ -3331,6 +3331,7 @@ Quer pará-lo?</translation>
 <translation id="3513563267917474897">Controlador de deslize da tonalidade de <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Vai obter a proteção de segurança padrão. Para obter mais proteção contra Websites, transferências e extensões perigosos, ative a Navegação segura melhorada nas definições do Chrome.</translation>
 <translation id="3514681096978190000">Este ficheiro de arquivo inclui outros ficheiros que podem ocultar malware</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Eliminada {NUM_EXTENSIONS} extensão na lista de bloqueio}other{Eliminadas {NUM_EXTENSIONS} extensões na lista de bloqueio}}</translation>
 <translation id="3515783508789430906">Está disponível uma nova versão (<ph name="VERSION" />). Reinicie a app para aplicar a atualização. Pode perder os dados não guardados.</translation>
 <translation id="3515983984924808886">Toque novamente na chave de segurança para confirmar a reposição. Todas as informações armazenadas na chave de segurança, incluindo o respetivo PIN, serão eliminadas.</translation>
 <translation id="3518866566087677312">Adicione itens aos marcadores para acedê-los mais tarde</translation>
@@ -5993,6 +5994,7 @@ Pode atribuir vários interruptores a esta ação.</translation>
 <translation id="5532223876348815659">Global</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> quer</translation>
 <translation id="5533343601674003130">Serviço de PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Esta extensão foi desativada automaticamente e não é possível ativá-la novamente devido a estar na lista de bloqueio.}other{Estas extensões foram desativadas automaticamente e não é possível ativá-las novamente devido a estarem na lista de bloqueio.}}</translation>
 <translation id="5535769176698670170">Trocar com vista superior</translation>
 <translation id="5536642445914063887">Mudar de perfil</translation>
 <translation id="5537725057119320332">Transmitir</translation>

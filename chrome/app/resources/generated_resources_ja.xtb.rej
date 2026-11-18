@@ -157,18 +157,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">タブを <ph name="APP_NAME" /> と共有します</translation>
  <translation id="328265255303378234">セッションを再開できません</translation>
  <translation id="3283148363895519428">スマートフォンの指示に沿って設定を続けます。スマートフォンが近くにあり、Bluetooth がオンになっていることをご確認ください。</translation>
-@@ -3681,10 +3687,11 @@
- <translation id="3513019849832307207">参加して開く</translation>
- <translation id="3513563267917474897">色相スライダー <ph name="MIN_VALUE" />～<ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">ゲームの管理</translation>
- <translation id="3514647716686280777">標準のセキュリティ機能で保護します。危険なウェブサイト、ダウンロード、拡張機能からの保護を強化するには、Chrome の設定でセーフ ブラウジング保護強化機能をオンにしてください。</translation>
- <translation id="3514681096978190000">このアーカイブ ファイルには、マルウェアが潜んでいる可能性がある別のファイルが含まれています</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が削除されました}other{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が削除されました}}</translation>
- <translation id="3515983984924808886">リセットを確定するには、セキュリティ キーをもう一度タップしてください。セキュリティ キーに保存されているすべての情報（PIN を含む）が削除されます。</translation>
- <translation id="3518866566087677312">後で確認するページをブックマークに登録</translation>
- <translation id="3519014757432845220">通知の内容とサイトの URL を Google と共有して、スパム対策の改善にご協力ください。人間のレビュアーがコンテンツを確認する場合があります。</translation>
- <translation id="3519382402703204668">タブを選択</translation>
- <translation id="3519564332031442870">バックエンドの印刷サービス</translation>
 @@ -3739,10 +3746,11 @@
  <translation id="3557101512409028104">ファミリー リンクでウェブサイトの制限と利用時間の上限を設定します</translation>
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />ChromeOS デバイスが自動レポートを送信することを許可して、Google が優先度の高い順に ChromeOS を修正および改善する取り組みにご協力ください。障害レポートでは、ChromeOS がクラッシュした時間や使用された機能、通常のメモリ使用量などが送信されます。<ph name="END_PARAGRAPH1" /><ph name="BEGIN_PARAGRAPH2" />これらのレポートの送信は、お子様の ChromeOS デバイスの設定でいつでも開始および停止できます。あなたがドメイン管理者である場合は、管理コンソールでこの設定を変更できます。<ph name="END_PARAGRAPH2" /></translation>
@@ -268,18 +256,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> がクラッシュしました。このバルーンをクリックして再起動してください。</translation>
  <translation id="5247051749037287028">表示名（省略可）</translation>
  <translation id="5247243947166567755"><ph name="BOOKMARK_TITLE" /> を選択</translation>
-@@ -6618,10 +6631,11 @@
- <translation id="5529554942700688235">メモリ節約の概要、<ph name="MEMORY_VALUE" /> を解放しました</translation>
- <translation id="5530977410273748884">Google パスワード マネージャーにパスワードを保存するには、鍵アイコンをクリックします</translation>
- <translation id="5532223876348815659">グローバル</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> が次の許可を求めています</translation>
- <translation id="5533343601674003130">PDF サービス</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{これらの拡張機能は自動的に無効化されており、ブロックリストに登録されているため、再度有効にすることはできません。}other{これらの拡張機能は自動的に無効化されており、ブロックリストに登録されているため、再度有効にすることはできません。}}</translation>
- <translation id="5535769176698670170">上のビューと入れ替え</translation>
- <translation id="5537725057119320332">キャスト</translation>
- <translation id="5539070192556911367">Google に接続できません</translation>
- <translation id="5541091577812545428">パスワードは変更されませんでした</translation>
- <translation id="5542132724887566711">プロフィール</translation>
 @@ -7512,10 +7526,11 @@
  <translation id="6163376401832887457">Kerberos 設定</translation>
  <translation id="6163522313638838258">すべてを展開...</translation>

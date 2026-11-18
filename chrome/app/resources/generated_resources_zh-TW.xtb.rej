@@ -260,18 +260,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="3282210178675490297">正在與 <ph name="APP_NAME" /> 共用這個分頁</translation>
  <translation id="328265255303378234">無法繼續執行工作階段</translation>
  <translation id="3283148363895519428">按照手機上的操作說明繼續設定。請確認手機在附近且已開啟藍牙。</translation>
-@@ -3685,10 +3697,11 @@
- <translation id="3513019849832307207">加入並開啟</translation>
- <translation id="3513563267917474897">色調滑桿，最小值為 <ph name="MIN_VALUE" />，最大值為 <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">遊戲控制項</translation>
- <translation id="3514647716686280777">你即將使用標準安全防護機制。如要進一步防範不安全的網站、下載內容和擴充功能，請在 Chrome 設定中啟用「安全瀏覽強化防護功能」。</translation>
- <translation id="3514681096978190000">這個封存檔案包含可能隱藏惡意軟體的其他檔案</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{已刪除 {NUM_EXTENSIONS} 個黑名單擴充程式}other{已刪除 {NUM_EXTENSIONS} 個黑名單擴充程式}}</translation>
- <translation id="3515983984924808886">請再次輕觸安全金鑰以確認重設。這個安全金鑰上儲存的所有資訊 (包括 PIN 碼) 都將遭到刪除。</translation>
- <translation id="3518866566087677312">將日後想回顧的內容加上書籤</translation>
- <translation id="3519014757432845220">與 Google 分享通知內容和網站網址，協助改進垃圾內容防護功能。內容可能會送交專人審查。</translation>
- <translation id="3519382402703204668">選擇分頁</translation>
- <translation id="3519564332031442870">列印後端服務</translation>
 @@ -3737,17 +3750,18 @@
  <translation id="3551320343578183772">關閉分頁</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -481,18 +469,6 @@ diff a/chrome/app/resources/generated_resources_zh-TW.xtb b/chrome/app/resources
  <translation id="5415497281076257439">詞組</translation>
  <translation id="5415871492522952905">所有已同步的裝置上都會有你的歷史記錄和分頁，方便你繼續執行先前的工作</translation>
  <translation id="5417293056300086453">這個網站可以使用 ID 播放受保護的內容。</translation>
-@@ -6624,10 +6646,11 @@
- <translation id="5529554942700688235">記憶體用量節省摘要，已釋出 <ph name="MEMORY_VALUE" /></translation>
- <translation id="5530977410273748884">如要將密碼儲存到 Google 密碼管理工具，請按一下這個按鍵</translation>
- <translation id="5532223876348815659">通用</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> 要求下列權限</translation>
- <translation id="5533343601674003130">PDF 服務</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{這些擴充程式已列入黑名單，系統已自動停用，且無法重新開啟。}other{這些擴充程式已列入黑名單，系統已自動停用，且無法重新開啟。}}</translation>
- <translation id="5535769176698670170">與上方畫面交換</translation>
- <translation id="5537725057119320332">投放</translation>
- <translation id="5539070192556911367">無法連上 Google</translation>
- <translation id="5541091577812545428">密碼未變更</translation>
- <translation id="5542132724887566711">設定檔</translation>
 @@ -6865,11 +6888,11 @@
  <translation id="5702749864074810610">已關閉建議內容</translation>
  <translation id="5703716265115423771">調低音量</translation>

@@ -87,18 +87,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Condivisione di una scheda con <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">Impossibile riprendere la sessione</translation>
  <translation id="3283148363895519428">Segui le istruzioni sullo smartphone per continuare la configurazione. Assicurati che lo smartphone sia nelle vicinanze e che il Bluetooth sia attivo.</translation>
-@@ -3688,10 +3694,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="3513019849832307207">Entra e apri</translation>
- <translation id="3513563267917474897">Cursore di tonalità da <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Controllo dei giochi</translation>
- <translation id="3514647716686280777">È attiva la protezione standard. Per aumentare la protezione da estensioni, download e siti web pericolosi, attiva Navigazione sicura avanzata nelle impostazioni di Chrome.</translation>
- <translation id="3514681096978190000">Questo file di archivio include altri file che potrebbero nascondere malware</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} estensione nella lista bloccati rimossa}other{{NUM_EXTENSIONS} estensioni nella lista bloccati rimosse}}</translation>
- <translation id="3515983984924808886">Tocca nuovamente il token di sicurezza per confermare la reimpostazione. Tutte le informazioni memorizzate sul token di sicurezza, nonché il suo PIN, verranno eliminate.</translation>
- <translation id="3518866566087677312">Aggiungi ai preferiti i contenuti a cui vuoi tornare in un secondo momento</translation>
- <translation id="3519014757432845220">Contribuisci a migliorare la protezione antispam condividendo con Google i contenuti delle notifiche e l'URL del sito. I contenuti potrebbero essere esaminati da persone.</translation>
- <translation id="3519382402703204668">Scegli una scheda</translation>
- <translation id="3519564332031442870">Servizio di backend di stampa</translation>
 @@ -3747,10 +3754,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Se consenti ai dispositivi ChromeOS di inviare i report automatici, ci aiuti a capire a quali problemi e miglioramenti dare la priorità in ChromeOS. Questi report possono includere, ad esempio, informazioni su quando ChromeOS ha un arresto anomalo, sulle funzionalità che sono state utilizzate o sulla quantità di memoria solitamente impiegata.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Puoi attivare o disattivare l'invio di questi report in qualsiasi momento nelle impostazioni del dispositivo ChromeOS di tuo figlio. Se sei un amministratore di dominio, puoi modificare questa impostazione nella Console di amministrazione.<ph name="END_PARAGRAPH2" /></translation>
@@ -211,18 +199,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="4565917129334815774">Archivia log di sistema</translation>
  <translation id="4566170377336116390">Se vuoi effettuare il passaggio dopo la registrazione, dovrai ripristinare i dati di fabbrica (Powerwash) del dispositivo.</translation>
  <translation id="4566417217121906555">Disattiva microfono</translation>
-@@ -6632,10 +6645,11 @@ Puoi assegnare più sensori a questa azione.</translation>
- <translation id="5529554942700688235">Riepilogo risparmio di memoria: <ph name="MEMORY_VALUE" /> di spazio liberato</translation>
- <translation id="5530977410273748884">Per salvare la password in Gestore delle password di Google, fai clic sulla chiave</translation>
- <translation id="5532223876348815659">Generali</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> vorrebbe</translation>
- <translation id="5533343601674003130">Servizio PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Questa estensione è stata disabilitata automaticamente e non può essere riattivata perché è nella lista bloccati.}other{Queste estensioni sono state disabilitate automaticamente e non possono essere riattivate perché sono nella lista bloccati.}}</translation>
- <translation id="5535769176698670170">Passa alla visualizzazione dall'alto</translation>
- <translation id="5537725057119320332">Trasmetti</translation>
- <translation id="5539070192556911367">Impossibile accedere a Google</translation>
- <translation id="5541091577812545428">La password non è stata modificata</translation>
- <translation id="5542132724887566711">Profilo</translation>
 @@ -7085,11 +7099,11 @@ Puoi assegnare più sensori a questa azione.</translation>
  <translation id="5857171483910641802">Le scorciatoie vengono suggerite in base ai siti web più visitati</translation>
  <translation id="5857675236236529683">Quando vorrai potrai trovare il tuo elenco di lettura qui</translation>

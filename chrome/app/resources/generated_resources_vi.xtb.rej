@@ -126,18 +126,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Đang chia sẻ một thẻ với <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">Không thể tiếp tục phiên</translation>
  <translation id="3283148363895519428">Làm theo hướng dẫn trên điện thoại để tiếp tục thiết lập. Hãy đảm bảo điện thoại của bạn đang ở gần và đã bật Bluetooth.</translation>
-@@ -3701,10 +3707,11 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
- <translation id="3513019849832307207">Tham gia và mở</translation>
- <translation id="3513563267917474897">Thanh trượt điều chỉnh màu sắc từ <ph name="MIN_VALUE" /> đến <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Kiểm soát trò chơi</translation>
- <translation id="3514647716686280777">Bạn đang sử dụng biện pháp bảo mật tiêu chuẩn. Để tăng cường khả năng bảo vệ trước các trang web, nội dung tải xuống và tiện ích nguy hiểm, hãy bật tính năng Duyệt web an toàn có tăng cường bảo vệ trong phần cài đặt của Chrome.</translation>
- <translation id="3514681096978190000">Tệp lưu trữ này bao gồm các tệp khác có thể ẩn chứa phần mềm độc hại</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Đã gỡ {NUM_EXTENSIONS} tiện ích mở rộng nằm trong danh sách chặn}other{Đã gỡ {NUM_EXTENSIONS} tiện ích mở rộng nằm trong danh sách chặn}}</translation>
- <translation id="3515983984924808886">Chạm lại vào khóa bảo mật để xác nhận đặt lại. Thao tác này sẽ xóa toàn bộ thông tin lưu trữ trên khóa bảo mật, bao gồm cả mã PIN của khóa.</translation>
- <translation id="3518866566087677312">Đánh dấu các trang bạn muốn quay lại xem sau</translation>
- <translation id="3519014757432845220">Giúp cải thiện tính năng chống nội dung rác bằng cách chia sẻ với Google nội dung thông báo và URL của trang web. Nội dung có thể sẽ được nhân viên xem xét.</translation>
- <translation id="3519382402703204668">Chọn một thẻ</translation>
- <translation id="3519564332031442870">Dịch vụ phụ trợ in</translation>
 @@ -3753,17 +3760,18 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này
  <translation id="3551320343578183772">Đóng Thẻ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> – <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -258,18 +246,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> đã xảy ra lỗi. Nhấp vào bong bóng này để khởi động lại ứng dụng.</translation>
  <translation id="5247051749037287028">Tên hiển thị (không bắt buộc)</translation>
  <translation id="5247243947166567755">Chọn <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6646,10 +6659,11 @@ Bạn có thể gán nhiều công tắc cho thao tác này.</translation>
- <translation id="5529554942700688235">Thông tin tóm tắt mức tiết kiệm bộ nhớ, đã giải phóng <ph name="MEMORY_VALUE" /></translation>
- <translation id="5530977410273748884">Để lưu mật khẩu vào Trình quản lý mật khẩu của Google, hãy nhấp vào phím</translation>
- <translation id="5532223876348815659">Toàn cầu</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> muốn</translation>
- <translation id="5533343601674003130">Dịch vụ PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Các tiện ích mở rộng này đã tự động bị tắt và không thể được bật lại vì nằm trong danh sách chặn.}other{Các tiện ích mở rộng này đã tự động bị tắt và không thể được bật lại vì nằm trong danh sách chặn.}}</translation>
- <translation id="5535769176698670170">Hoán đổi với dạng xem trên cùng</translation>
- <translation id="5537725057119320332">Truyền</translation>
- <translation id="5539070192556911367">Không thể kết nối với Google</translation>
- <translation id="5541091577812545428">Mật khẩu không thay đổi</translation>
- <translation id="5542132724887566711">Cấu hình</translation>
 @@ -7184,11 +7198,11 @@ Bạn có thể gán nhiều công tắc cho thao tác này.</translation>
  
    Số mũ công khai (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> bit):

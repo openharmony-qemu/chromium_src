@@ -113,18 +113,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Membagikan tab ke <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">Tidak dapat melanjutkan sesi</translation>
  <translation id="3283148363895519428">Ikuti petunjuk di ponsel Anda untuk melanjutkan penyiapan. Pastikan ponsel berada di sekitar dan Bluetooth diaktifkan.</translation>
-@@ -3701,10 +3707,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="3513019849832307207">Gabung dan buka</translation>
- <translation id="3513563267917474897">Penggeser warna dari <ph name="MIN_VALUE" /> ke <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Kontrol Game</translation>
- <translation id="3514647716686280777">Anda mendapatkan perlindungan keamanan standar. Untuk mendapatkan perlindungan lebih terhadap situs, download, dan ekstensi berbahaya, aktifkan Safe Browsing yang Disempurnakan di setelan Chrome.</translation>
- <translation id="3514681096978190000">File arsip ini mencakup file lain yang dapat menyembunyikan malware</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Telah menghapus {NUM_EXTENSIONS} ekstensi yang ada dalam daftar blokir}other{Telah menghapus {NUM_EXTENSIONS} ekstensi yang ada dalam daftar blokir}}</translation>
- <translation id="3515983984924808886">Sentuh kunci keamanan Anda sekali lagi untuk mengonfirmasi peresetan. Semua informasi yang tersimpan di kunci keamanan, termasuk PIN-nya, akan dihapus.</translation>
- <translation id="3518866566087677312">Bookmark halaman yang ingin Anda lihat lagi nanti</translation>
- <translation id="3519014757432845220">Bantu tingkatkan kualitas perlindungan dari spam dengan membagikan konten notifikasi dan URL situs dengan Google. Konten mungkin akan ditinjau secara manual.</translation>
- <translation id="3519382402703204668">Pilih tab</translation>
- <translation id="3519564332031442870">Layanan Backend Pencetakan</translation>
 @@ -3753,17 +3760,18 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
  <translation id="3551320343578183772">Tutup Tab</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -258,18 +246,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> ngadat. Klik balon ini untuk menyalakan kembali apl.</translation>
  <translation id="5247051749037287028">Nama yang ditampilkan (opsional)</translation>
  <translation id="5247243947166567755">Pilih <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6646,10 +6659,11 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
- <translation id="5529554942700688235">Ringkasan penghematan memori, <ph name="MEMORY_VALUE" /> dikosongkan</translation>
- <translation id="5530977410273748884">Untuk menyimpan sandi Anda ke Pengelola Sandi Google, klik kunci</translation>
- <translation id="5532223876348815659">Global</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> ingin</translation>
- <translation id="5533343601674003130">Layanan PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Ekstensi ini telah dinonaktifkan secara otomatis dan tidak dapat dihidupkan lagi karena ada di daftar blokir.}other{Ekstensi ini telah dinonaktifkan secara otomatis dan tidak dapat dihidupkan lagi karena ada di daftar blokir.}}</translation>
- <translation id="5535769176698670170">Tukar dengan tampilan atas</translation>
- <translation id="5537725057119320332">Transmisikan</translation>
- <translation id="5539070192556911367">Tidak dapat terhubung ke Google</translation>
- <translation id="5541091577812545428">Sandi tidak diubah</translation>
- <translation id="5542132724887566711">Profil</translation>
 @@ -6677,11 +6691,11 @@ Anda dapat menetapkan beberapa tombol akses untuk tindakan ini.</translation>
  <translation id="5555363196923735206">Balik kamera</translation>
  <translation id="5555525474779371165">Pilih perlindungan Safe Browsing Anda</translation>

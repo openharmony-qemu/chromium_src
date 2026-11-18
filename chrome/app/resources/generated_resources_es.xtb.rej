@@ -105,18 +105,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">Compartiendo una pestaña con <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">No se puede reanudar la sesión</translation>
  <translation id="3283148363895519428">Sigue las instrucciones de tu teléfono para continuar con la configuración. Asegúrate de que tu teléfono esté cerca y tenga el Bluetooth activado.</translation>
-@@ -3689,10 +3695,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="3513019849832307207">Unirme y abrir</translation>
- <translation id="3513563267917474897">Control deslizante del tono de <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Control de juego</translation>
- <translation id="3514647716686280777">Estás usando la protección de seguridad estándar. Para aumentar la protección contra las descargas, las extensiones y los sitios web peligrosos, activa Navegación segura mejorada en la configuración de Chrome.</translation>
- <translation id="3514681096978190000">Este archivo incluye otros archivos que pueden ocultar malware</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Se ha eliminado {NUM_EXTENSIONS} extensión de la lista de bloqueo}other{Se han eliminado {NUM_EXTENSIONS} extensiones de la lista de bloqueo}}</translation>
- <translation id="3515983984924808886">Vuelve a tocar tu llave de seguridad para confirmar el restablecimiento. Se eliminará toda la información guardada en la llave de seguridad, incluido el PIN.</translation>
- <translation id="3518866566087677312">Añade a marcadores lo que quieras volver a ver más adelante</translation>
- <translation id="3519014757432845220">Ayuda a mejorar la protección contra el spam compartiendo con Google el contenido de la notificación y la URL del sitio. Es posible que el contenido lo revisen personas.</translation>
- <translation id="3519382402703204668">Elige una pestaña</translation>
- <translation id="3519564332031442870">Servicio de backend de impresión</translation>
 @@ -3748,10 +3755,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Si permites que los dispositivos ChromeOS nos envíen informes de forma automática, nos ayudarás a priorizar qué debemos arreglar y mejorar en ChromeOS. Estos informes pueden incluir información como cuándo ha fallado ChromeOS, qué funciones se han utilizado y cuánta memoria se ha usado habitualmente.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />Puedes activar o desactivar la opción para permitir que se generen estos informes en cualquier momento en los ajustes del dispositivo ChromeOS de tu hijo/a. Si eres el administrador de un dominio, puedes cambiar esta opción en la consola de administración.<ph name="END_PARAGRAPH2" /></translation>
@@ -216,18 +204,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> ha dejado de funcionar. Haz clic en este globo para reiniciar la aplicación.</translation>
  <translation id="5247051749037287028">Nombre visible (opcional)</translation>
  <translation id="5247243947166567755">Seleccionar <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6631,10 +6644,11 @@ Puedes asignar esta acción a varios interruptores.</translation>
- <translation id="5529554942700688235">Resumen de ahorro; memoria liberada: <ph name="MEMORY_VALUE" /></translation>
- <translation id="5530977410273748884">Para guardar tu contraseña en el Gestor de contraseñas de Google, haz clic en la llave</translation>
- <translation id="5532223876348815659">Global</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> quiere</translation>
- <translation id="5533343601674003130">Servicio de PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Esta extensión se ha deshabilitado automáticamente y no se puede volver a activar porque está en la lista de bloqueo.}other{Estas extensiones se han deshabilitado automáticamente y no se pueden volver a activar porque están en la lista de bloqueo.}}</translation>
- <translation id="5535769176698670170">Intercambiar con vista superior</translation>
- <translation id="5537725057119320332">Enviar</translation>
- <translation id="5539070192556911367">No se puede acceder a Google</translation>
- <translation id="5541091577812545428">La contraseña no se ha cambiado</translation>
- <translation id="5542132724887566711">Perfil</translation>
 @@ -7086,11 +7100,11 @@ Puedes asignar esta acción a varios interruptores.</translation>
  <translation id="5857171483910641802">Se sugieren accesos directos a los sitios web que visitas más a menudo</translation>
  <translation id="5857675236236529683">Cuando quieras, consulta tu lista de lectura aquí</translation>

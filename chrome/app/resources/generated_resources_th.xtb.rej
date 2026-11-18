@@ -100,18 +100,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="3282210178675490297">กำลังแชร์แท็บกับ <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">กลับไปใช้งานเซสชันต่อไม่ได้</translation>
  <translation id="3283148363895519428">ทำตามวิธีการในโทรศัพท์เพื่อตั้งค่าต่อ ตรวจสอบว่าโทรศัพท์อยู่ใกล้ๆ และบลูทูธเปิดอยู่</translation>
-@@ -3686,10 +3692,11 @@
- <translation id="3513019849832307207">เข้าร่วมและเปิด</translation>
- <translation id="3513563267917474897">แถบเลื่อนโทนสีจาก <ph name="MIN_VALUE" /> ถึง <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">ตัวควบคุมเกม</translation>
- <translation id="3514647716686280777">คุณกำลังได้รับการป้องกันความปลอดภัยแบบมาตรฐาน หากต้องการรับการป้องกันมากยิ่งขึ้นจากเว็บไซต์ การดาวน์โหลด และส่วนขยายที่เป็นอันตราย ให้เปิดฟีเจอร์ Safe Browsing พร้อมการปกป้องที่ดียิ่งขึ้นในการตั้งค่า Chrome</translation>
- <translation id="3514681096978190000">ไฟล์ที่เก็บถาวรนี้มีไฟล์อื่นๆ ที่อาจซ่อนมัลแวร์ไว้</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{ลบ {NUM_EXTENSIONS} ส่วนขยายที่อยู่ในรายการที่ปิดกั้นออกแล้ว}other{ลบ {NUM_EXTENSIONS} ส่วนขยายที่อยู่ในรายการที่ปิดกั้นออกแล้ว}}</translation>
- <translation id="3515983984924808886">แตะคีย์ความปลอดภัยอีกครั้งเพื่อยืนยันการรีเซ็ต ระบบจะลบข้อมูลทั้งหมดที่เก็บไว้ในคีย์ความปลอดภัย รวมถึง PIN ของคีย์ด้วย</translation>
- <translation id="3518866566087677312">บุ๊กมาร์กสิ่งที่คุณต้องการกลับมาดูภายหลัง</translation>
- <translation id="3519014757432845220">ช่วยปรับปรุงการป้องกันสแปมโดยแชร์เนื้อหาการแจ้งเตือนและ URL ของเว็บไซต์กับ Google เนื้อหาอาจได้รับการตรวจสอบโดยเจ้าหน้าที่</translation>
- <translation id="3519382402703204668">เลือกแท็บ</translation>
- <translation id="3519564332031442870">บริการแบ็กเอนด์ของการพิมพ์</translation>
 @@ -3738,17 +3745,18 @@
  <translation id="3551320343578183772">ปิดแท็บ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -244,18 +232,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="4565377596337484307">ซ่อนรหัสผ่าน</translation>
  <translation id="4565917129334815774">จัดเก็บบันทึกระบบ</translation>
  <translation id="4566170377336116390">หากต้องการเปลี่ยนหลังจากลงทะเบียน คุณจะต้องรีเซ็ตอุปกรณ์เป็นค่าเริ่มต้น (Powerwash)</translation>
-@@ -6629,10 +6642,11 @@
- <translation id="5529554942700688235">ข้อมูลสรุปการประหยัดหน่วยความจำ เพิ่มพื้นที่ว่าง <ph name="MEMORY_VALUE" /> แล้ว</translation>
- <translation id="5530977410273748884">หากต้องการบันทึกรหัสผ่านลงในเครื่องมือจัดการรหัสผ่านบน Google ให้คลิกคีย์</translation>
- <translation id="5532223876348815659">ทั่วโลก</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> ต้องการที่จะ</translation>
- <translation id="5533343601674003130">บริการ PDF</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{ส่วนขยายเหล่านี้ถูกปิดใช้งานโดยอัตโนมัติและไม่สามารถเปิดใช้งานได้อีก เนื่องจากอยู่ในรายการที่ปิดกั้น}other{ส่วนขยายเหล่านี้ถูกปิดใช้งานโดยอัตโนมัติและไม่สามารถเปิดใช้งานได้อีก เนื่องจากอยู่ในรายการที่ปิดกั้น}}</translation>
- <translation id="5535769176698670170">สลับกับมุมมองด้านบน</translation>
- <translation id="5537725057119320332">แคสต์</translation>
- <translation id="5539070192556911367">เข้าถึง Google ไม่ได้</translation>
- <translation id="5541091577812545428">ไม่ได้เปลี่ยนรหัสผ่าน</translation>
- <translation id="5542132724887566711">โปรไฟล์</translation>
 @@ -6999,11 +7013,11 @@
  <translation id="5801051031414037185">ตั้งค่าโทรศัพท์</translation>
  <translation id="5801568494490449797">ค่ากำหนด</translation>

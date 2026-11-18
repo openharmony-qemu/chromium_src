@@ -120,18 +120,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="3282210178675490297">Sharing a tab to <ph name="APP_NAME" /></translation>
  <translation id="328265255303378234">Can't resume session</translation>
  <translation id="3283148363895519428">Follow the instructions on your phone to continue setup. Make sure your phone is nearby and Bluetooth is turned on</translation>
-@@ -3701,10 +3715,11 @@ You can manage this account’s settings by installing the Family Link app on yo
- <translation id="3513019849832307207">Join and open</translation>
- <translation id="3513563267917474897">Hue slider from <ph name="MIN_VALUE" /> to <ph name="MAX_VALUE" /></translation>
- <translation id="3514335087372914653">Game control</translation>
- <translation id="3514647716686280777">You're getting standard security protection. To get more protection against dangerous websites, downloads and extensions, turn on Enhanced Safe Browsing in Chrome settings.</translation>
- <translation id="3514681096978190000">This archive file includes other files that may hide malware</translation>
-+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Removed {NUM_EXTENSIONS} blocklisted extension}other{Removed {NUM_EXTENSIONS} blocklisted extensions}}</translation>
- <translation id="3515983984924808886">Touch your security key again to confirm reset. All information stored on the security key, including its PIN, will be deleted.</translation>
- <translation id="3518866566087677312">Bookmark things you want to come back to later</translation>
- <translation id="3519014757432845220">Help improve spam protection by sharing notification content and the site's URL with Google. Content may be reviewed by humans.</translation>
- <translation id="3519382402703204668">Choose a tab</translation>
- <translation id="3519564332031442870">Print backend service</translation>
 @@ -3760,10 +3775,11 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="3557267430539505890"><ph name="BEGIN_PARAGRAPH1" />Allowing ChromeOS devices to send automatic reports helps us prioritise what to fix and improve in ChromeOS. These reports can include things like when ChromeOS crashes, which features were enabled and how much memory was typically used.<ph name="END_PARAGRAPH1" />
      <ph name="BEGIN_PARAGRAPH2" />You can start or stop allowing these reports at any time in your child's ChromeOS device settings. If you're a domain administrator, you can change this setting in the Admin console.<ph name="END_PARAGRAPH2" /></translation>
@@ -267,18 +255,6 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="5415497281076257439">Phrase</translation>
  <translation id="5415871492522952905">You’ll have your history and tabs on all your devices so that you can continue what you were doing</translation>
  <translation id="5417293056300086453">This site can use identifiers to play protected content.</translation>
-@@ -6646,10 +6673,11 @@ You can assign multiple switches to this action.</translation>
- <translation id="5529554942700688235">Memory savings summary, <ph name="MEMORY_VALUE" /> freed up</translation>
- <translation id="5530977410273748884">To save your password to Google Password Manager, click the key</translation>
- <translation id="5532223876348815659">Global</translation>
- <translation id="5533001281916885985"><ph name="SITE_NAME" /> wants to</translation>
- <translation id="5533343601674003130">PDF service</translation>
-+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{This extension has been automatically disabled and cannot be turned on again because it is on the blocklist.}other{These extensions have been automatically disabled and cannot be turned on again because they are on the blocklist.}}</translation>
- <translation id="5535769176698670170">Swap with top view</translation>
- <translation id="5537725057119320332">Cast</translation>
- <translation id="5539070192556911367">Can't reach Google</translation>
- <translation id="5541091577812545428">Password wasn't changed</translation>
- <translation id="5542132724887566711">Profile</translation>
 @@ -7540,10 +7568,11 @@ You can assign multiple switches to this action.</translation>
  <translation id="6163376401832887457">Kerberos settings</translation>
  <translation id="6163522313638838258">Expand all...</translation>

@@ -3327,6 +3327,7 @@
 <translation id="3513563267917474897">色相スライダー <ph name="MIN_VALUE" />～<ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">標準のセキュリティ機能で保護します。危険なウェブサイト、ダウンロード、拡張機能からの保護を強化するには、Chrome の設定でセーフ ブラウジング保護強化機能をオンにしてください。</translation>
 <translation id="3514681096978190000">このアーカイブ ファイルには、マルウェアが潜んでいる可能性がある別のファイルが含まれています</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が削除されました}other{{NUM_EXTENSIONS}件のブロックリスト追加済み拡張機能が削除されました}}</translation>
 <translation id="3515783508789430906">新しいバージョン（<ph name="VERSION" />）が利用可能です。アップデートを適用するには、アプリを再起動してください。未保存のデータは失われる可能性があります。</translation>
 <translation id="3515983984924808886">リセットを確定するには、セキュリティ キーをもう一度タップしてください。セキュリティ キーに保存されているすべての情報（PIN を含む）が削除されます。</translation>
 <translation id="3518866566087677312">後で確認するページをブックマークに登録</translation>
@@ -5985,6 +5986,7 @@
 <translation id="5532223876348815659">グローバル</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> が次の許可を求めています</translation>
 <translation id="5533343601674003130">PDF サービス</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{これらの拡張機能は自動的に無効化されており、ブロックリストに登録されているため、再度有効にすることはできません。}other{これらの拡張機能は自動的に無効化されており、ブロックリストに登録されているため、再度有効にすることはできません。}}</translation>
 <translation id="5535769176698670170">上のビューと入れ替え</translation>
 <translation id="5536642445914063887">プロフィールを切り替え</translation>
 <translation id="5537725057119320332">キャスト</translation>

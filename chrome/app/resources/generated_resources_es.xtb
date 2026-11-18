@@ -3331,6 +3331,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="3513563267917474897">Control deslizante del tono de <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">Estás usando la protección de seguridad estándar. Para aumentar la protección contra las descargas, las extensiones y los sitios web peligrosos, activa Navegación segura mejorada en la configuración de Chrome.</translation>
 <translation id="3514681096978190000">Este archivo incluye otros archivos que pueden ocultar malware</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{Se ha eliminado {NUM_EXTENSIONS} extensión de la lista de bloqueo}other{Se han eliminado {NUM_EXTENSIONS} extensiones de la lista de bloqueo}}</translation>
 <translation id="3515783508789430906">Hay una nueva versión (<ph name="VERSION" />) lista. Reinicia la aplicación para aplicar la actualización. Los datos no guardados podrían perderse.</translation>
 <translation id="3515983984924808886">Vuelve a tocar tu llave de seguridad para confirmar el restablecimiento. Se eliminará toda la información guardada en la llave de seguridad, incluido el PIN.</translation>
 <translation id="3518866566087677312">Añade a marcadores lo que quieras volver a ver más adelante</translation>
@@ -5990,6 +5991,7 @@ Puedes asignar esta acción a varios interruptores.</translation>
 <translation id="5532223876348815659">Global</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> quiere</translation>
 <translation id="5533343601674003130">Servicio de PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Esta extensión se ha deshabilitado automáticamente y no se puede volver a activar porque está en la lista de bloqueo.}other{Estas extensiones se han deshabilitado automáticamente y no se pueden volver a activar porque están en la lista de bloqueo.}}</translation>
 <translation id="5535769176698670170">Intercambiar con vista superior</translation>
 <translation id="5536642445914063887">Cambiar de perfil</translation>
 <translation id="5537725057119320332">Enviar</translation>

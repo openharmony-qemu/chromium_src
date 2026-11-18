@@ -3329,6 +3329,7 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
 <translation id="3513563267917474897">Cursore di tonalità da <ph name="MIN_VALUE" /> a <ph name="MAX_VALUE" /></translation>
 <translation id="3514647716686280777">È attiva la protezione standard. Per aumentare la protezione da estensioni, download e siti web pericolosi, attiva Navigazione sicura avanzata nelle impostazioni di Chrome.</translation>
 <translation id="3514681096978190000">Questo file di archivio include altri file che potrebbero nascondere malware</translation>
+<translation id="3515335817498313144">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} estensione nella lista bloccati rimossa}other{{NUM_EXTENSIONS} estensioni nella lista bloccati rimosse}}</translation>
 <translation id="3515783508789430906">È disponibile una nuova versione (<ph name="VERSION" />). Riavvia l'app per applicare l'aggiornamento. I dati non salvati potrebbero andare persi.</translation>
 <translation id="3515983984924808886">Tocca nuovamente il token di sicurezza per confermare la reimpostazione. Tutte le informazioni memorizzate sul token di sicurezza, nonché il suo PIN, verranno eliminate.</translation>
 <translation id="3518866566087677312">Aggiungi ai preferiti i contenuti a cui vuoi tornare in un secondo momento</translation>
@@ -5990,6 +5991,7 @@ Puoi assegnare più sensori a questa azione.</translation>
 <translation id="5532223876348815659">Generali</translation>
 <translation id="5533001281916885985"><ph name="SITE_NAME" /> vorrebbe</translation>
 <translation id="5533343601674003130">Servizio PDF</translation>
+<translation id="5534604768231683173">{NUM_EXTENSIONS,plural, =1{Questa estensione è stata disabilitata automaticamente e non può essere riattivata perché è nella lista bloccati.}other{Queste estensioni sono state disabilitate automaticamente e non possono essere riattivate perché sono nella lista bloccati.}}</translation>
 <translation id="5535769176698670170">Passa alla visualizzazione dall'alto</translation>
 <translation id="5536642445914063887">Cambia profilo</translation>
 <translation id="5537725057119320332">Trasmetti</translation>

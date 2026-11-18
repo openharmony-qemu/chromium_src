@@ -96,6 +96,32 @@ video::-internal-picture-in-picture-interstitial-message {
     margin: 0px;
 }
 
+video::-internal-media-interstitial-message-remote {
+    color: rgba(255,255,255,.54);
+    text-align: center;
+    background-color: transparent;
+    font-family: Roboto-Regular, Sans-serif, Segoe, Serif, Helvetica;
+    font-size: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+video::-internal-media-interstitial-message-remote.sizing-small{
+    margin-bottom: 8px;
+}
+
+video::-internal-media-interstitial-message-remote.sizing-medium {
+    margin-bottom: 16px;
+}
+
+video::-internal-media-interstitial-message-remote.sizing-large {
+    margin-bottom: 16px;
+}
+
 video::-internal-media-interstitial-message {
     font-size: 90%;
 }

@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/BUILD.gn b/third_party/blink/renderer/core/BUILD.gn	(rejected hunks)
-@@ -61,10 +61,11 @@ import("//third_party/blink/renderer/core/overscroll/build.gni")
- import("//third_party/blink/renderer/core/page/build.gni")
- import("//third_party/blink/renderer/core/paint/build.gni")
- import("//third_party/blink/renderer/core/patching/build.gni")
- import("//third_party/blink/renderer/core/permissions_policy/build.gni")
- import("//third_party/blink/renderer/core/preferences/build.gni")
-+import("//third_party/blink/renderer/core/render_mojom/build.gni")
- import("//third_party/blink/renderer/core/resize_observer/build.gni")
- import("//third_party/blink/renderer/core/route_matching/build.gni")
- import("//third_party/blink/renderer/core/sanitizer/build.gni")
- import("//third_party/blink/renderer/core/scheduler/build.gni")
- import(
 @@ -1782,11 +1901,12 @@ source_set("fuzztest_utils") {
  # Fuzzer for blink::StyleSheetContents
  fuzzer_test("stylesheet_contents_fuzzer") {

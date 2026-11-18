@@ -141,18 +141,6 @@ diff a/chrome/app/resources/generated_resources_pl.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Gdy korzystasz z organizatora kart, tytuły i adresy URL otwartych kart są wysyłane do Google, aby można było wygenerować sugerowane grupy kart</translation>
  <translation id="8009225694047762179">Zarządzaj hasłami</translation>
  <translation id="8010312870936510509">Dane zostały zaszyfrowane za pomocą Twojego hasła wielowyrazowego do synchronizacji <ph name="TIME" />. Nie obejmuje to form płatności ani adresów w Google Pay.</translation>
-@@ -11239,10 +11260,11 @@ Przechowuj plik klucza w bezpiecznym miejscu. Będzie on potrzebny do utworzenia
- <translation id="8719665168401479425">Wykonuj czynności za pomocą gestów z wykorzystaniem twarzy</translation>
- <translation id="8720200012906404956">Szukam sieci komórkowej. <ph name="BEGIN_LINK" />Więcej informacji<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Przechowuj zakładki, hasła i ustawienia oddzielnie. Dodaj nowy profil już teraz.</translation>
- <translation id="8720816553731218127">Przekroczono limit czasu inicjowania atrybutów instalacyjnych.</translation>
- <translation id="8721093493695533465">Spowoduje to usunięcie <ph name="TOTAL_USAGE" /> danych zapisanych przez wyświetlone strony i zainstalowane aplikacje</translation>
-+<translation id="8722605400356471529">Kontrola bezpieczeństwa</translation>
- <translation id="8724405322205516354">Gdy zobaczysz tę ikonę, możesz użyć odcisku palca, by się zalogować lub zatwierdzić zakup.</translation>
- <translation id="8724409975248965964">Odcisk palca został dodany</translation>
- <translation id="8724859055372736596">&amp;Pokaż w folderze</translation>
- <translation id="8725066075913043281">Spróbuj ponownie</translation>
- <translation id="8725178340343806893">Ulubione/Zakładki</translation>
 @@ -11368,11 +11390,11 @@ Domena <ph name="DOMAIN" /> wymaga, by karta inteligentna pozostała w gnieźdz
  <translation id="8807632654848257479">Stabilny</translation>
  <translation id="8808478386290700967">Chrome Web Store</translation>

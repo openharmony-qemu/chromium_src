@@ -97,15 +97,3 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Sekme Düzenleyici'yi kullandığınızda açık sekmelerinizin başlıkları ve URL'leri, önerilen sekme grupları oluşturmak için Google'a gönderilir.</translation>
  <translation id="8009225694047762179">Şifreleri Yönet</translation>
  <translation id="8010312870936510509">Veriler, <ph name="TIME" /> itibarıyla senkronizasyon parolanızla şifrelendi. Buna Google Pay'deki ödeme yöntemleri ve adresler dahil değildir.</translation>
-@@ -11258,10 +11279,11 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
- <translation id="8719665168401479425">İşlem yapmak için yüz hareketlerini kullan</translation>
- <translation id="8720200012906404956">Bir mobil ağ aranıyor. <ph name="BEGIN_LINK" />Daha fazla bilgi<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Yer işaretlerinizi, şifrelerinizi ve ayarlarınızı ayrı tutun. Hemen yeni bir profil ekleyin.</translation>
- <translation id="8720816553731218127">Yükleme zamanı özellikleri ilk kullanıma hazırlanırken başlatma işlemi zaman aşımına uğradı.</translation>
- <translation id="8721093493695533465">Bu işlem, siteler ve yükledikleri uygulamalar tarafından depolanan <ph name="TOTAL_USAGE" /> veriyi temizleyecek.</translation>
-+<translation id="8722605400356471529">Güvenlik kontrolü</translation>
- <translation id="8724405322205516354">Bu simgeyi gördüğünüzde, kimlik belirlemek veya bir satın alma işlemine onay vermek için parmak izinizi kullanın.</translation>
- <translation id="8724409975248965964">Parmak izi eklendi</translation>
- <translation id="8724859055372736596">Klasörde &amp;Göster</translation>
- <translation id="8725066075913043281">Yeniden dene</translation>
- <translation id="8725178340343806893">Sık Kullanılanlar/Yer İşaretleri</translation>

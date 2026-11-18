@@ -131,18 +131,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="8009196983040865987">Saat Anda menggunakan fitur Pengelola tab, judul dan URL tab yang terbuka akan dikirim ke Google untuk membuat grup tab yang disarankan</translation>
  <translation id="8009225694047762179">Kelola Kata sandi</translation>
  <translation id="8010312870936510509">Data dienkripsi dengan frasa sandi sinkronisasi Anda pada <ph name="TIME" />. Data ini tidak mencakup metode pembayaran dan alamat dari Google Pay.</translation>
-@@ -11275,10 +11296,11 @@ Simpan file kunci Anda di tempat yang aman. Anda akan membutuhkannya untuk membu
- <translation id="8719665168401479425">Gunakan gestur wajah untuk melakukan tindakan</translation>
- <translation id="8720200012906404956">Mencari jaringan seluler. <ph name="BEGIN_LINK" />Pelajari lebih lanjut<ph name="END_LINK" /></translation>
- <translation id="8720285645560721666">Pisahkan bookmark, sandi, dan setelan Anda. Tambahkan profil baru sekarang.</translation>
- <translation id="8720816553731218127">Waktu inisialisasi atribut waktu penginstalan telah habis.</translation>
- <translation id="8721093493695533465">Tindakan ini akan menghapus <ph name="TOTAL_USAGE" /> data yang disimpan oleh situs yang ditampilkan dan aplikasi yang terinstal di dalamnya</translation>
-+<translation id="8722605400356471529">Pemeriksaan keamanan</translation>
- <translation id="8724405322205516354">Saat melihat ikon ini, gunakan sidik jari untuk identifikasi atau menyetujui pembelian.</translation>
- <translation id="8724409975248965964">Sidik jari ditambahkan</translation>
- <translation id="8724859055372736596">&amp;Tampilkan dalam Folder</translation>
- <translation id="8725066075913043281">Coba lagi</translation>
- <translation id="8725178340343806893">Favorit/Bookmark</translation>
 @@ -11798,10 +11821,11 @@ Informasi ini dapat mencakup informasi tentang software yang diinstal, file, bro
  <translation id="9061521313218438086">Jika Chrome menemukan salah satu sandi Anda dalam pelanggaran data publik, Pengelola Sandi Google dapat menawarkan untuk mengubah sandi Anda jika Anda sedang login.</translation>
  <translation id="9061694916020926968">Anda harus login ke Akun Google untuk menggunakan Steam untuk Chromebook (Beta). Login, lalu coba lagi.</translation>

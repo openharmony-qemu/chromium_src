@@ -24,19 +24,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">การตั้งค่านี้เป็นของ <ph name="OWNER_EMAIL" /></translation>
  <translation id="2224551243087462610">แก้ไขชื่อโฟลเดอร์</translation>
  <translation id="2225927550500503913">เปิดบัตรเสมือนแล้ว</translation>
-@@ -2012,11 +2017,11 @@
- <translation id="2348176352564285430">แอป: <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> - ขอสิทธิ์ กด Ctrl + ไปข้างหน้าเพื่อตอบกลับ</translation>
- <translation id="234889437187286781">เกิดข้อผิดพลาดขณะโหลดข้อมูล</translation>
- <translation id="2349610121459545414">อนุญาตให้เว็บไซต์นี้เข้าถึงตำแหน่งของคุณต่อไป</translation>
- <translation id="2349896577940037438">หากเปิดการตั้งค่ากิจกรรมเพิ่มเติมบนเว็บและแอปไว้ ระบบอาจบันทึกข้อมูลนี้ไว้ในบัญชี Google ของคุณ คุณดูและลบข้อมูล ตลอดจนเปลี่ยนแปลงการตั้งค่าบัญชีได้ที่ account.google.com</translation>
--<translation id="2350133097354918058">โหลดซ้ำแล้ว</translation>
-+<translation id="2350133097354918058">โหลดใหม่แล้ว</translation>
- <translation id="2350182423316644347">กำลังเริ่มต้นแอปพลิเคชัน...</translation>
- <translation id="235028206512346451">หากคุณไม่ได้อยู่ด้านหน้าอุปกรณ์ หน้าจอจะล็อกโดยอัตโนมัติ หน้าจอจะเปิดค้างไว้นานขึ้นเมื่อคุณอยู่ด้านหน้าอุปกรณ์ หากคุณไม่ได้ใช้หน้าจอล็อก อุปกรณ์จะเข้าสู่โหมดสลีปแทนการล็อก</translation>
- <translation id="2351923523007389195">อนุญาต – <ph name="PERMISSION_DETAILS" /> เปิด<ph name="LINK_BEGIN" />การเข้าถึงตำแหน่งของระบบ<ph name="LINK_END" /></translation>
- <translation id="2352662711729498748">&lt; 1 MB</translation>
- <translation id="2353168619378866466">เปิดกลุ่ม</translation>
 @@ -2776,11 +2781,11 @@
  <translation id="286643536820867504">สร้างคำบรรยายสำหรับภาษาที่รองรับโดยอัตโนมัติ โดยระบบจะไม่ส่งเสียงของคุณออกไปที่อื่น</translation>
  <translation id="286674810810214575">กำลังตรวจสอบแหล่งจ่ายไฟ...</translation>
@@ -50,32 +37,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="2871813825302180988">มีการใช้บัญชีนี้กับอุปกรณ์นี้อยู่แล้ว</translation>
  <translation id="287205682142673348">การส่งต่อพอร์ต</translation>
  <translation id="287286579981869940">เพิ่ม <ph name="PROVIDER_NAME" />...</translation>
-@@ -2845,11 +2850,11 @@
- <translation id="2912247081180973411">ปิดหน้าต่าง</translation>
- <translation id="2915102088417824677">ดูบันทึกกิจกรรม</translation>
- <translation id="2915873080513663243">สแกนอัตโนมัติ</translation>
- <translation id="2916067990491711240">ออกจากเซสชันผู้มาเยือนที่มีการจัดการ</translation>
- <translation id="2916073183900451334">การกดแท็บบนหน้าเว็บจะเน้นลิงก์ และฟิลด์ของฟอร์ม</translation>
--<translation id="2916745397441987255">ค้นหาส่วนขยาย</translation>
-+<translation id="2916745397441987255">ส่วนขยายการค้นหา</translation>
- <translation id="2918484639460781603">ไปที่การตั้งค่า</translation>
- <translation id="2918484644467055090">ลงทะเบียนอุปกรณ์นี้กับองค์กรที่ใช้บัญชีของคุณอยู่ไม่ได้ เนื่องจากอุปกรณ์มีเครื่องหมายกำกับว่าได้รับการจัดการโดยองค์กรอื่น</translation>
- <translation id="2920346489891435227">เปิดลิงก์ในมุมมองด้านขวา</translation>
- <translation id="2920852127376356161">ไม่อนุญาตให้จัดการโปรโตคอล</translation>
- <translation id="2921081876747860777">โปรดสร้างรหัสผ่านเพื่อปกป้องข้อมูลในเครื่อง</translation>
-@@ -3155,11 +3160,11 @@
- <translation id="3130863904455712965">ประวัติการเข้าชมและอื่นๆ</translation>
- <translation id="313205617302240621">ลืมรหัสผ่าน</translation>
- <translation id="3132277757485842847">เราคงการเชื่อมต่อกับโทรศัพท์ไว้ไม่ได้ ตรวจสอบว่าโทรศัพท์อยู่ใกล้ๆ ปลดล็อกอยู่ และเปิดบลูทูธกับ Wi-Fi ไว้</translation>
- <translation id="3132896062549112541">กฎ</translation>
- <translation id="3132996321662585180">รีเฟรชทุกวัน</translation>
--<translation id="3134312457920437826">ติดตั้งส่วนขยายไม่ได้เนื่องจากใช้ไฟล์ Manifest เวอร์ชันที่ระบบไม่รองรับ</translation>
-+<translation id="3134312457920437826">ไม่สามารถติดตั้งส่วนขยายได้เนื่องจากใช้เวอร์ชันของไฟล์ manifest ที่ไม่รองรับ</translation>
- <translation id="3134393957315651797">เลือกสถานะการทดสอบสำหรับการทดสอบ <ph name="EXPERIMENT_NAME" /> คำอธิบายการทดสอบ: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">รูปโปรไฟล์เริ่มต้นสีเหลือง</translation>
- <translation id="3141093262818886744">เปิดต่อไป</translation>
- <translation id="3141318088920353606">กำลังฟัง...</translation>
- <translation id="3142562627629111859">กลุ่มใหม่</translation>
 @@ -3738,17 +3745,18 @@
  <translation id="3551320343578183772">ปิดแท็บ</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -109,19 +70,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="3799128412641261490">การตั้งค่าการเข้าถึงด้วยสวิตช์</translation>
  <translation id="3800764353337460026">รูปแบบของสัญลักษณ์</translation>
  <translation id="3800828618615365228">ข้อกำหนดเพิ่มเติมของ Google Chrome และ Chrome OS</translation>
-@@ -4202,11 +4210,11 @@
- <translation id="3834728400518755610">ต้องปิด Linux เพื่อทำการเปลี่ยนแปลงการตั้งค่าไมโครโฟน ปิด Linux เพื่อดำเนินการต่อ</translation>
- <translation id="3834775135533257713">ไม่สามารถเพิ่มแอปพลิเคชัน "<ph name="TO_INSTALL_APP_NAME" />" เนื่องจากขัดแย้งกับ "<ph name="INSTALLED_APP_NAME" />"</translation>
- <translation id="3835904559946595746">กู้คืนข้อมูลสำรองของ Linux ไม่สำเร็จ</translation>
- <translation id="383669374481694771">นี่คือข้อมูลทั่วไปเกี่ยวกับอุปกรณ์และการใช้งานอุปกรณ์ (เช่น ระดับแบตเตอรี่ กิจกรรมในระบบและแอป ตลอดจนข้อผิดพลาด) ระบบจะใช้ข้อมูลเพื่อปรับปรุง Android และข้อมูลที่รวบรวมมาบางส่วนก็ยังจะช่วยให้แอปและพาร์ทเนอร์ของ Google เช่น นักพัฒนาแอป Android พัฒนาแอปและผลิตภัณฑ์ของตนให้ดีขึ้นด้วย</translation>
- <translation id="3837569373891539515">คุณเลือกได้มากกว่า 1 ข้อ และยังดูตัวเลือกเหล่านี้ได้ในการตั้งค่าหลังจากที่ตั้งค่า <ph name="DEVICE_TYPE" /> เสร็จแล้ว</translation>
--<translation id="3838085852053358637">ไม่สามารถโหลดส่วนขยาย</translation>
-+<translation id="3838085852053358637">การโหลดส่วนขยายล้มเหลว</translation>
- <translation id="3838486795898716504"><ph name="PAGE_TITLE" /> เพิ่มเติม</translation>
- <translation id="383891835335927981">ไม่มีการซูมเข้าหรือซูมออกเว็บไซต์ใดๆ</translation>
- <translation id="3839516600093027468">บล็อก <ph name="HOST" /> ไม่ให้ดูคลิปบอร์ดเสมอ</translation>
- <translation id="3840096463915153852">ประวัติการสนทนา</translation>
- <translation id="3841282988425489367">ตั้งค่า Steam สําหรับ Chromebook (เบต้า) ไม่ได้</translation>
 @@ -4402,21 +4410,22 @@
  <translation id="3965984916551757611">การแจ้งเตือน, Google Play</translation>
  <translation id="3966072572894326936">เลือกโฟลเดอร์อื่น...</translation>
@@ -221,58 +169,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">จัดเรียงมุมมองแบบแยก</translation>
  <translation id="6170470584681422115">แซนด์วิช</translation>
  <translation id="6170498031581934115">ปิดใช้การแก้ไขข้อบกพร่อง ADB ไม่ได้ ไปที่การตั้งค่าแล้วลองอีกครั้ง</translation>
-@@ -7815,11 +7831,11 @@
- <translation id="6367853307713830174">Gemini จะแสดงขั้นตอนและพยายามยืนยันก่อนดำเนินการขั้นตอนที่ละเอียดอ่อน ซึ่งคุณสามารถหยุดหรือควบคุมได้ทุกเมื่อ</translation>
- <translation id="6367985768157257101">ต้องการรับด้วยการแชร์ใกล้เคียงไหม</translation>
- <translation id="6368157733310917710">ที่อยู่และอื่นๆ</translation>
- <translation id="6368276408895187373">เปิดใช้อยู่ - <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">การลงทะเบียนองค์กร</translation>
--<translation id="6370021412472292592">ไม่สามารถโหลดไฟล์ Manifest</translation>
-+<translation id="6370021412472292592">ไม่สามารถโหลดไฟล์ Manifest ได้</translation>
- <translation id="6370551072524410110">ค้นหา + Shift + Backspace</translation>
- <translation id="637135143619858508">ห่าง</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">ลองอีกครั้ง</translation>
- <translation id="637642201764944055">แอป Chrome เวอร์ชันเก่าจะเปิดใช้งานในอุปกรณ์ Linux ไม่ได้แล้วหลังเดือนธันวาคม 2022 โปรดแจ้งให้ผู้ดูแลระบบอัปเดตเป็นเวอร์ชันใหม่หรือนำแอปนี้ออก</translation>
-@@ -7926,11 +7942,11 @@
- <translation id="6452251728599530347">สมบูรณ์แล้ว <ph name="PERCENT" /></translation>
- <translation id="6452961788130242735">พบปัญหาเกี่ยวกับเครือข่ายหรือขอบเขตไม่ดี</translation>
- <translation id="6453191633103419909">คุณภาพการฉายภาพของแท็บ/หน้าจอ</translation>
- <translation id="6453687572758515877">จัดกลุ่มแท็บทั้งหมด</translation>
- <translation id="6453921811609336127">หากต้องการเปลี่ยนวิธีการป้อนข้อมูลครั้งต่อไป ให้กด <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />Space<ph name="END_SPACE" /><ph name="END_SHORTCUT" /></translation>
--<translation id="6455264371803474013">ในบางเว็บไซต์</translation>
-+<translation id="6455264371803474013">บนบางเว็บไซต์</translation>
- <translation id="6455521402703088376">ปิด • นักพัฒนาเลิกเผยแพร่ส่วนขยายนี้แล้ว</translation>
- <translation id="6455894534188563617">และโฟลเดอร์ใหม่</translation>
- <translation id="645705751491738698">บล็อกการเรียกใช้ JavaScript</translation>
- <translation id="6457572529564180082">เปิดใช้งาน <ph name="APP_NAME" /> ไม่ได้</translation>
- <translation id="6458701200018867744">อัปโหลดไม่สำเร็จ (<ph name="WEBRTC_LOG_UPLOAD_TIME" />)</translation>
-@@ -8210,11 +8226,11 @@
- <translation id="665061930738760572">เปิดใน&amp;หน้าต่างใหม่</translation>
- <translation id="6651366126843599466">สามารถใช้ข้อมูลของคุณขณะที่คุณเรียกดู</translation>
- <translation id="6651495917527016072">ซิงค์เครือข่าย Wi-Fi กับโทรศัพท์ <ph name="LINK_BEGIN" />ดูข้อมูลเพิ่มเติม<ph name="LINK_END" /></translation>
- <translation id="6651762277693024112">เรียกใช้โดยอัตโนมัติทุกครั้งที่คุณเข้าชมเว็บไซต์นี้</translation>
- <translation id="6654509035557065241">ต้องการใช้เครือข่ายนี้</translation>
--<translation id="6655190889273724601">โหมดนักพัฒนาซอฟต์แวร์</translation>
-+<translation id="6655190889273724601">โหมดนักพัฒนา</translation>
- <translation id="6655458902729017087">ซ่อนบัญชี</translation>
- <translation id="6657180931610302174">เพิ่มชื่อผู้ใช้ไหม</translation>
- <translation id="6657240842932274095">อนุญาตให้บริการของระบบใช้ตำแหน่งของคุณไหม</translation>
- <translation id="6657585470893396449">รหัสผ่าน</translation>
- <translation id="6659213950629089752">หน้านี้ซูมด้วยส่วนขยาย "<ph name="NAME" />"</translation>
-@@ -8702,11 +8718,11 @@
- <translation id="6983507711977005608">ยกเลิกการเชื่อมต่อเครือข่าย Wi-Fi ฮอตสปอตจากมือถือโดยอัตโนมัติ</translation>
- <translation id="6983783921975806247">OID ที่ลงทะเบียนแล้ว</translation>
- <translation id="6983890893900549383">Escape</translation>
- <translation id="698428203349952091">เพิ่มเว็บไซต์ลงในรายการที่ไม่อนุญาต</translation>
- <translation id="6985235333261347343">เอเจนต์การกู้คืนคีย์ของ Microsoft</translation>
--<translation id="698524779381350301">อนุญาตให้เข้าถึงโดยอัตโนมัติสำหรับเว็บไซต์ต่อไปนี้</translation>
-+<translation id="698524779381350301">อนุญาตการเข้าถึงโดยอัตโนมัติบนไซต์ต่อไปนี้</translation>
- <translation id="6985607387932385770">เครื่องพิมพ์</translation>
- <translation id="6988094684494323731">กำลังเริ่มคอนเทนเนอร์ Linux</translation>
- <translation id="6988403677482707277">แท็บถูกย้ายไปยังจุดเริ่มต้นของแถบแท็บ</translation>
- <translation id="6988572888918530647">จัดการบัญชี Google</translation>
- <translation id="6989274756151920076">อยู่ที่นี่ต่อ</translation>
 @@ -9084,10 +9100,11 @@
  <translation id="7260206782629605806">หากลดเกณฑ์ลง คุณก็จะเคลื่อนไหวเพียงเล็กน้อยได้ หากเพิ่มเกณฑ์ คุณอาจต้องเคลื่อนไหวมากกว่าปกติ</translation>
  <translation id="7260802376010589729">ใช้ปุ่ม "c" เพื่อปล่อยปุ่มเมาส์</translation>
@@ -285,19 +181,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">ติดตั้งเครื่องเสมือนไม่ได้ โปรดลองอีกครั้งหรือติดต่อผู้ดูแลระบบ รหัสข้อผิดพลาด: <ph name="ERROR_CODE" /></translation>
  <translation id="7267875682732693301">ยกนิ้วมือเรื่อยๆ เพื่อเพิ่มส่วนอื่นๆ ของลายนิ้วมือ</translation>
  <translation id="7267898843336437186">เลือกโฟลเดอร์ที่เว็บไซต์นี้ดูได้</translation>
-@@ -9985,11 +10003,11 @@
- <translation id="787268756490971083">ปิด</translation>
- <translation id="7872758299142009420">มีกลุ่มที่ฝังอยู่มากเกินไป: <ph name="ERROR_LINE" /></translation>
- <translation id="7873386145597434863">Steam สําหรับ Chromebook</translation>
- <translation id="7874257161694977650">พื้นหลัง Chrome</translation>
- <translation id="7876027585589532670">แก้ไขทางลัดไม่ได้</translation>
--<translation id="7876243839304621966">ลบทั้งหมด</translation>
-+<translation id="7876243839304621966">ลบออกทั้งหมด</translation>
- <translation id="7877126887274043657">แก้ไขปัญหา&amp;การซิงค์</translation>
- <translation id="7877451762676714207">ข้อผิดพลาดของเซิร์ฟเวอร์ที่ไม่รู้จัก โปรดลองอีกครั้งหรือติดต่อผู้ดูแลระบบเซิร์ฟเวอร์</translation>
- <translation id="7879172417209159252">ใช้ส่วนขยายไม่ได้</translation>
- <translation id="7879478708475862060">ใช้ตามโหมดป้อนข้อมูล</translation>
- <translation id="7879631849810108578">แป้นพิมพ์ลัดที่ตั้งค่า: <ph name="IDS_SHORT_SET_COMMAND" /></translation>
 @@ -10191,10 +10209,11 @@
  <translation id="8004507136466386272">คำ</translation>
  <translation id="8004582292198964060">เบราว์เซอร์</translation>

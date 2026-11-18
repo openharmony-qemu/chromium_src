@@ -50,19 +50,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="2224444042887712269">Ce paramètre appartient à <ph name="OWNER_EMAIL" />.</translation>
  <translation id="2224551243087462610">Modifier le nom du dossier</translation>
  <translation id="2225927550500503913">Carte virtuelle activée</translation>
-@@ -2013,11 +2018,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="2348176352564285430">Application : <ph name="ARC_PROCESS_NAME" /></translation>
- <translation id="2348729153658512593"><ph name="WINDOW_TITLE" /> : autorisation demandée, appuyez sur Ctrl+Suivant pour répondre</translation>
- <translation id="234889437187286781">Erreur lors du chargement des données.</translation>
- <translation id="2349610121459545414">Continuer à autoriser l'accès à votre position pour ce site</translation>
- <translation id="2349896577940037438">Si vous avez activé le paramètre "Activité additionnelle sur le Web et les applications", ces données peuvent être enregistrées dans votre compte Google. Vous pouvez consulter vos données, les supprimer et modifier les paramètres de votre compte sur la page account.google.com.</translation>
--<translation id="2350133097354918058">Extension actualisée</translation>
-+<translation id="2350133097354918058">Rechargé</translation>
- <translation id="2350182423316644347">Initialisation de l'application en cours…</translation>
- <translation id="235028206512346451">Si vous vous éloignez de votre appareil, votre écran se verrouillera automatiquement. Lorsque vous serez face à votre écran, celui-ci restera activé plus longtemps. Si vous n'utilisez pas d'écran de verrouillage, votre appareil se mettra en veille au lieu de se verrouiller.</translation>
- <translation id="2351923523007389195">Accordée – <ph name="PERMISSION_DETAILS" />. Activez l'<ph name="LINK_BEGIN" />accès à la position du système<ph name="LINK_END" />.</translation>
- <translation id="2352662711729498748">&lt; 1 Mo</translation>
- <translation id="2353168619378866466">Ouvrir le groupe</translation>
 @@ -2777,11 +2782,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="286643536820867504">Crée automatiquement des sous-titres pour les langues prises en charge. L'audio ne quitte jamais votre appareil.</translation>
  <translation id="286674810810214575">Vérification des sources d'alimentation…</translation>
@@ -76,32 +63,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="2871813825302180988">Ce compte est déjà utilisé sur cet appareil.</translation>
  <translation id="287205682142673348">Transfert de port</translation>
  <translation id="287286579981869940">Ajouter <ph name="PROVIDER_NAME" />…</translation>
-@@ -2846,11 +2851,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="2912247081180973411">Fermer les fenêtres</translation>
- <translation id="2915102088417824677">Afficher le journal d'activité</translation>
- <translation id="2915873080513663243">Exploration automatique</translation>
- <translation id="2916067990491711240">Quitter les sessions Invité gérées</translation>
- <translation id="2916073183900451334">La touche TAB permet de sélectionner des liens et d'accéder à des champs de formulaire sur une page Web.</translation>
--<translation id="2916745397441987255">Rechercher dans les extensions</translation>
-+<translation id="2916745397441987255">Extensions à rechercher</translation>
- <translation id="2918484639460781603">Accéder aux paramètres</translation>
- <translation id="2918484644467055090">Impossible d'enregistrer cet appareil auprès de l'organisation propriétaire de votre compte, car la gestion de l'appareil est attribuée à une autre organisation.</translation>
- <translation id="2920346489891435227">Ouvrir le lien dans la vue de droite</translation>
- <translation id="2920852127376356161">Non autorisés à gérer les protocoles</translation>
- <translation id="2921081876747860777">Veuillez créer un mot de passe pour protéger vos données locales</translation>
-@@ -3156,11 +3161,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="3130863904455712965">Historique et plus</translation>
- <translation id="313205617302240621">Mot de passe oublié ?</translation>
- <translation id="3132277757485842847">Nous n'avons pas pu maintenir la connexion avec votre téléphone. Vérifiez qu'il est déverrouillé et à proximité, et que le Bluetooth et le Wi-Fi sont activés.</translation>
- <translation id="3132896062549112541">Règle</translation>
- <translation id="3132996321662585180">Actualiser quotidiennement</translation>
--<translation id="3134312457920437826">Impossible d'installer l'extension, car elle utilise une version de fichier manifeste non compatible.</translation>
-+<translation id="3134312457920437826">L'installation de l'extension a échoué car elle utilise une version de manifeste non prise en charge.</translation>
- <translation id="3134393957315651797">Sélectionnez l'état du test pour <ph name="EXPERIMENT_NAME" />. Description du test : <ph name="EXPERIMENT_DESCRIPTION" /></translation>
- <translation id="3139925690611372679">Avatar jaune par défaut</translation>
- <translation id="3141093262818886744">Ouvrir quand même</translation>
- <translation id="3141318088920353606">Écoute…</translation>
- <translation id="3142562627629111859">Nouveau groupe</translation>
 @@ -3739,17 +3746,18 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
  <translation id="3551320343578183772">Fermer l'onglet</translation>
  <translation id="3552097563855472344"><ph name="NETWORK_NAME" /> - <ph name="SPAN_START" /><ph name="CARRIER_NAME" /><ph name="SPAN_END" /></translation>
@@ -122,19 +83,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="3562423906127931518">Cette opération peut prendre quelques minutes. Configuration du conteneur Linux…</translation>
  <translation id="3562655211539199254">Affichez les onglets Chrome récents de votre téléphone</translation>
  <translation id="356268274299520831">Le modifier sur le site</translation>
-@@ -4203,11 +4211,11 @@ Vous pouvez gérer les paramètres de ce compte en installant l'application Fami
- <translation id="3834728400518755610">La modification des paramètres du micro nécessite l'arrêt de Linux. Arrêtez Linux pour continuer.</translation>
- <translation id="3834775135533257713">Impossible d'ajouter l'application <ph name="TO_INSTALL_APP_NAME" />, car elle crée un conflit avec <ph name="INSTALLED_APP_NAME" />.</translation>
- <translation id="3835904559946595746">Impossible de restaurer la sauvegarde Linux</translation>
- <translation id="383669374481694771">Ces informations d'ordre général concernent votre appareil et son utilisation (comme le niveau de la batterie, les erreurs, ainsi que l'activité du système et des applications). Elles serviront à améliorer Android, et certaines données globales aideront également nos développeurs d'applications et nos partenaires tels que les développeurs Android, à perfectionner leurs applications et leurs produits.</translation>
- <translation id="3837569373891539515">Plusieurs réponses sont possibles. Vous retrouverez aussi ces options dans les paramètres après avoir terminé la configuration de votre <ph name="DEVICE_TYPE" />.</translation>
--<translation id="3838085852053358637">Échec du chargement de l'extension</translation>
-+<translation id="3838085852053358637">Le chargement de l'extension a échoué</translation>
- <translation id="3838486795898716504">Plus de pages <ph name="PAGE_TITLE" /></translation>
- <translation id="383891835335927981">Vous n'avez fait de zoom avant ou arrière sur aucun site</translation>
- <translation id="3839516600093027468">Toujours empêcher <ph name="HOST" /> de voir le contenu du presse-papiers</translation>
- <translation id="3840096463915153852">Historique des conversations</translation>
- <translation id="3841282988425489367">Impossible de configurer Steam pour Chromebook (bêta)</translation>
 @@ -4403,21 +4411,22 @@ Souhaitez-vous lancer <ph name="CONTROL_PANEL_APPLET_NAME" /> ?</translation>
  <translation id="3965984916551757611">Notifications, Google Play</translation>
  <translation id="3966072572894326936">Choisir un autre dossier...</translation>
@@ -273,32 +221,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organiser la vue fractionnée</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossible d'activer le débogage ADB. Accédez aux paramètres et réessayez.</translation>
-@@ -7820,11 +7836,11 @@ Assurez-vous de ne pas dévoiler d'informations sensibles.</translation>
- <translation id="6367853307713830174">Gemini affiche ses étapes et tente d'obtenir une confirmation avant d'effectuer des actions sensibles. Vous pouvez l'arrêter ou reprendre le contrôle à tout moment.</translation>
- <translation id="6367985768157257101">Recevoir via le Partage à proximité ?</translation>
- <translation id="6368157733310917710">Adresses et plus</translation>
- <translation id="6368276408895187373">Activé - <ph name="VARIATION_NAME" /></translation>
- <translation id="636850387210749493">Enregistrement d'entreprise</translation>
--<translation id="6370021412472292592">Impossible de charger le fichier manifeste.</translation>
-+<translation id="6370021412472292592">Le chargement du manifeste a échoué.</translation>
- <translation id="6370551072524410110">Recherche+Maj+Retour arrière</translation>
- <translation id="637135143619858508">Grand</translation>
- <translation id="6374077068638737855">Iceweasel</translation>
- <translation id="6374469231428023295">Réessayer</translation>
- <translation id="637642201764944055">Les anciennes versions des applis Chrome ne s'ouvriront plus sur les appareils Linux après décembre 2022. Contactez votre administrateur pour passer à une nouvelle version ou supprimer cette appli.</translation>
-@@ -8709,11 +8725,11 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
- <translation id="6983507711977005608">Se déconnecter du réseau utilisé pour le partage de connexion instantané</translation>
- <translation id="6983783921975806247">OID enregistré</translation>
- <translation id="6983890893900549383">échap</translation>
- <translation id="698428203349952091">Ajouter le site à la liste des sites non autorisés</translation>
- <translation id="6985235333261347343">Agent de récupération de clé Microsoft</translation>
--<translation id="698524779381350301">Autoriser automatiquement l'accès aux sites suivants</translation>
-+<translation id="698524779381350301">Autorisation automatique d'accès aux sites suivants</translation>
- <translation id="6985607387932385770">Imprimantes</translation>
- <translation id="6988094684494323731">Démarrage du conteneur Linux…</translation>
- <translation id="6988403677482707277">Onglet déplacé au début de la barre d'onglets</translation>
- <translation id="6988572888918530647">Gérer votre compte Google</translation>
- <translation id="6989274756151920076">Continuer avec ce profil</translation>
 @@ -8763,11 +8779,11 @@ Vous avez # autres mots de passe compromis. Le Gestionnaire de mots de passe Go
  <translation id="7014174261166285193">Échec de l'installation</translation>
  <translation id="7014480873681694324">Supprimer la surbrillance</translation>
@@ -324,19 +246,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="7267044199012331848">Impossible d'installer la machine virtuelle. Veuillez réessayer ou contacter votre administrateur. Code d'erreur : <ph name="ERROR_CODE" />.</translation>
  <translation id="7267875682732693301">Répétez cette opération pour ajouter les différentes parties de votre empreinte</translation>
  <translation id="7267898843336437186">Sélectionnez un dossier visible par ce site</translation>
-@@ -9993,11 +10011,11 @@ Appuyez sur un contacteur ou une touche associé(e) pour supprimer l'association
- <translation id="787268756490971083">Désactivé</translation>
- <translation id="7872758299142009420">Trop de groupes imbriqués : <ph name="ERROR_LINE" /></translation>
- <translation id="7873386145597434863">Steam pour Chromebook</translation>
- <translation id="7874257161694977650">Arrière-plans de Chrome</translation>
- <translation id="7876027585589532670">Impossible de modifier le raccourci</translation>
--<translation id="7876243839304621966">Tout supprimer</translation>
-+<translation id="7876243839304621966">Retirer tous les éléments</translation>
- <translation id="7877126887274043657">Résoudre le problème de &amp;synchronisation</translation>
- <translation id="7877451762676714207">Erreur serveur inconnue. Veuillez réessayer ou contacter l'administrateur du serveur.</translation>
- <translation id="7879172417209159252">Impossible d'utiliser l'extension</translation>
- <translation id="7879478708475862060">Suivre le mode de saisie</translation>
- <translation id="7879631849810108578">Raccourci défini : <ph name="IDS_SHORT_SET_COMMAND" /></translation>
 @@ -10199,10 +10217,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
  <translation id="8004507136466386272">des mots</translation>
  <translation id="8004582292198964060">Navigateur</translation>
@@ -362,19 +271,6 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="8139440916039659819">Accélération du curseur</translation>
  <translation id="8140070492745508800"><ph name="FIRST_DEVICE" />, <ph name="SECOND_DEVICE" /></translation>
  <translation id="8140108728130537923">Votre <ph name="BEGIN_LINK" />navigateur est géré<ph name="END_LINK" /> par <ph name="BROWSER_DOMAIN" /> et votre <ph name="BEGIN_LINK" />profil est géré<ph name="END_LINK" /> par <ph name="PROFILE_DOMAIN" /></translation>
-@@ -10775,11 +10796,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
-     <ph name="BEGIN_PARAGRAPH2" />Pour obtenir de l'aide, rendez-vous sur g.co/flex/InstallErrors.<ph name="END_PARAGRAPH2" /></translation>
- <translation id="8383614331548401927">Récap de bienvenue</translation>
- <translation id="8386091599636877289">Règle introuvable.</translation>
- <translation id="8387361103813440603">Non autorisé à connaître votre position</translation>
- <translation id="8388770971141403598">Profils secondaires non acceptés</translation>
--<translation id="8389492867173948260">Autorisez cette extension à lire et à modifier toutes vos données sur les sites Web que vous consultez :</translation>
-+<translation id="8389492867173948260">Autorisez cette extension à lire et à modifier toutes vos données sur les sites Web que vous consultez :</translation>
- <translation id="8390392581097975659">Installation du logiciel du scanner…</translation>
- <translation id="8390449457866780408">Serveur indisponible.</translation>
- <translation id="8391218455464584335">Vinyle</translation>
- <translation id="8391918125842702622">Alerte concernant un problème de performances</translation>
- <translation id="8392726714909453725">Paramètres Sélectionner pour écouter</translation>
 @@ -11263,10 +11284,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
  <translation id="8719665168401479425">Utiliser des expressions faciales pour effectuer des actions</translation>
  <translation id="8720200012906404956">Recherche d'un réseau mobile… <ph name="BEGIN_LINK" />En savoir plus<ph name="END_LINK" /></translation>

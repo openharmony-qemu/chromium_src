@@ -1593,7 +1593,7 @@
 <translation id="2204168219363024184">Google Password Manager ဖြင့် ဤလျှို့ဝှက်ကီး ပြုလုပ်ရန် ၎င်းသည် သင်ဖြစ်ကြောင်း အတည်ပြုပါ</translation>
 <translation id="2204387456724731099">ဤရွေးချယ်မှုကို ဘာသာပြန်၍မရပါ</translation>
 <translation id="2204613850236199029">အချက်အလက်ကို ဖယ်ရှားလိုက်သည်</translation>
-<translation id="2207116775853792104">ဤနောက်ဆက်တွဲကို ဆက်ထားရန်</translation>
+<translation id="2207116775853792104">ဤ Extension ကို ဆက်ထားရန်</translation>
 <translation id="2208283860517704341"><ph name="CREDENTIAL_TYPE" /> ကို မျှဝေရန်</translation>
 <translation id="2209841631181508629">ရှေ့ဆက်ရန် <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> က သင့် <ph name="FIELDS_STRING" /> ကို ဤဝဘ်ဆိုက်နှင့် မျှဝေမည်။ ဤဝဘ်ဆိုက်၏ <ph name="BEGIN_LINK" />ဝန်ဆောင်မှုစည်းမျဉ်းများ<ph name="END_LINK" /> ကိုကြည့်ပါ။</translation>
 <translation id="2211043920024403606">ပရိုဖိုင်အချက်အလက်</translation>
@@ -2547,7 +2547,7 @@
 <translation id="2915873080513663243">အလိုအလျောက် ရှာဖွေခြင်း</translation>
 <translation id="2916067990491711240">စီမံထားသော ဧည့်သည် စက်ရှင်များမှ ထွက်ပါ</translation>
 <translation id="2916073183900451334">ဝဘ်စာမျက်နှာ တစ်ခုမှာ တဲဘ်ကို နှိပ်လိုက်ခြင်းက လင့်က်များကိုရော ပုံစံ အကွက်များကိုပါ ခွဲခြားပြပေးသည်။</translation>
-<translation id="2916745397441987255">ပရိုဂရမ်အဆက်များကို ရှာဖွေပါ</translation>
+<translation id="2916745397441987255">Extension များ ရှာဖွေရန်</translation>
 <translation id="2918484639460781603">ဆက်တင်များသို့ သွားနိုင်သည်</translation>
 <translation id="2920257489056757859">ဤပရိုဖိုင်ကို သင့်အဖွဲ့အစည်းက စီမံကြောင်း ညွှန်ပြသော သင်္ကေတ</translation>
 <translation id="2920346489891435227">ညာဘက်မြင်ကွင်းတွင် လင့်ခ်ဖွင့်ခြင်း</translation>
@@ -2843,7 +2843,7 @@
 <translation id="3132277757485842847">သင့်ဖုန်းနှင့် ချိတ်ဆက်ထား၍မရပါ။ သင့်ဖုန်းသည် အနီးတွင်ရှိပြီး လော့ခ်ဖွင့်ထားကာ ဘလူးတုသ်နှင့် Wi-Fi ဖွင့်ထားကြောင်း သေချာပါစေ။</translation>
 <translation id="3132896062549112541">စည်းမျဉ်း</translation>
 <translation id="3132996321662585180">နေ့စဉ် ပြန်လည် စတင်ရန်</translation>
-<translation id="3134312457920437826">မပံ့ပိုးသော မန်နီးဖက်စ်ဗားရှင်းကို သုံးသောကြောင့် နောက်ဆက်တွဲကို ထည့်သွင်း၍မရပါ။</translation>
+<translation id="3134312457920437826">မပံ့ပိုးမထားသော Manifest ဗားရှင်းကို အသုံးပြုထားသောကြောင့် Extension ကို ထည့်သွင်း၍မရပါ။</translation>
 <translation id="3134393957315651797"><ph name="EXPERIMENT_NAME" /> စမ်းသပ်မှုအတွက် စမ်းသပ်မှုအခြေအနေကို ရွေးပါ။ စမ်းသပ်မှု ဖော်ပြချက်- <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">အခြား Gemini အက်ပ်များကို မည်သည့်စက်မှမဆို အဝေးမှ ဘရောက်စ်လုပ်ခွင့်ပြုရန်</translation>
 <translation id="3139925690611372679">မူရင်းအဝါရောင်ချန်နယ်ပုံ</translation>
@@ -3016,7 +3016,7 @@
 <translation id="3262336253311870293">ဤအကောင့်ကို <ph name="DOMAIN" /> က စီမံသည့်အတွက် သင်၏ Google Account မှ ထွက်သွားမည်မဟုတ်ပါ။ သင့်လိပ်စာများ၊ မှတ်တမ်း၊ စကားဝှက်နှင့် အခြားဆက်တင်များကို စင့်ခ်မလုပ်တော့ပါ။ သို့သော် ယခင်စင့်ခ်လုပ်ထားသော ဒေတာများကို သင့် Google Account တွင် ဆက်သိမ်းထားမည်ဖြစ်ပြီး <ph name="BEGIN_LINK" />Google Dashboard<ph name="END_LINK" /> တွင် စီမံနိုင်ပါမည်။</translation>
 <translation id="3262986719682892278">ကြီးလွန်းနေသည်</translation>
 <translation id="3264544094376351444">Sans-serif ဖောင့်</translation>
-<translation id="3264582393905923483">အခြေအနေ</translation>
+<translation id="3264582393905923483">အကြောင်းအရာ</translation>
 <translation id="3265303262625691029"><ph name="VERDICT_MESSAGE" />။ သင့်စီမံခန့်ခွဲသူက "<ph name="CUSTOM_MESSAGE" />" ဟု ပြောသည်</translation>
 <translation id="3265459715026181080">ဝင်ဒိုး ပိတ်ရန်</translation>
 <translation id="3266022278425892773">Linux ဆော့ဖ်ဝဲရေးဆွဲမှု ပတ်ဝန်းကျင်</translation>
@@ -3818,7 +3818,7 @@
 <translation id="3829765597456725595">SMB ဖိုင်မျှဝေမှု</translation>
 <translation id="3830470485672984938">အခြားလျှို့ဝှက်ကီး သုံးရန်</translation>
 <translation id="3834728400518755610">မိုက်ခရိုဖုန်းဆက်တင်တွင် ထည့်လိုက်သော အပြောင်းအလဲက Linux ကို ပိတ်ရန် လိုအပ်သည်။ ရှေ့ဆက်ရန် Linux ကို ပိတ်ပါ။</translation>
-<translation id="3838085852053358637">နောက်ဆက်တွဲကို ဖွင့်ရာတွင် မအောင်မြင်ပါ</translation>
+<translation id="3838085852053358637">Extension လုပ်ဆောင်မှု မအောင်မြင်ပါ</translation>
 <translation id="3838486795898716504">နောက်ထပ် <ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">မည်သည့်ဝဘ်ဆိုက်ကိုမျှ ဇူးမ် ချဲ့ခြင်း သို့မဟုတ် ချုံ့ခြင်း ပြုလုပ်မထားပါ</translation>
 <translation id="3839108710633244251">အခြားစက်များမှ သင့်မှတ်တမ်းကို ရယူရန် လက်မှတ်ထိုးဝင်ပြီး သင့်မှတ်တမ်းနှင့် တဘ်များကို <ph name="EMAIL" /> သို့ စင့်ခ်လုပ်ပါ။ သင့်စက်အားလုံးတွင် သိမ်းထားသော အချက်အလက်နှင့် အခြားအရာများကိုလည်း ရရှိပါမည်။ စင့်ခ်လုပ်ခြင်းကို ဆက်တင်များတွင် အချိန်မရွေး ရပ်နိုင်သည်။ Google က Search နှင့် အခြားဝန်ဆောင်မှုများကို သင့်မှတ်တမ်းပေါ် အခြေခံ၍ ပုဂ္ဂိုလ်ရေးသီးသန့် ပြုလုပ်နိုင်သည်။</translation>
@@ -7063,7 +7063,7 @@
 <translation id="6367985768157257101">'အနီးတစ်ဝိုက် မျှဝေခြင်း' ဖြင့် လက်ခံမလား။</translation>
 <translation id="6368276408895187373">ဖွင့်ထားသည် – <ph name="VARIATION_NAME" /></translation>
 <translation id="6369420654782669629">တူးလ်နှင့် နောက်ဆက်တွဲများအတွက် ဖြတ်လမ်းလင့်ခ်များ</translation>
-<translation id="6370021412472292592">ကြေညာစာတမ်းကို တင် မပေးနိုင်ခဲ့ပါ။</translation>
+<translation id="6370021412472292592">Manifest ဖိုင်ကို လုပ်ဆောင်၍ မရနိုင်ပါ။</translation>
 <translation id="6370551072524410110">Search + Shift + နောက်ပြန်ခလုတ်</translation>
 <translation id="637135143619858508">ခြားရန်</translation>
 <translation id="6372413553057593904">“<ph name="WINDOW_TITLE" />” ရှိ အသုံးမပြုသောတဘ်</translation>
@@ -7166,7 +7166,7 @@
 <translation id="6453921811609336127">နောက်လက်ကွက်သို့ ပြောင်းရန် <ph name="BEGIN_SHORTCUT" /><ph name="BEGIN_CTRL" />Ctrl<ph name="END_CTRL" /><ph name="SEPARATOR1" /><ph name="BEGIN_SHIFT" />Shift<ph name="END_SHIFT" /><ph name="SEPARATOR2" /><ph name="BEGIN_SPACE" />Space<ph name="END_SPACE" /><ph name="END_SHORTCUT" /> နှိပ်ပါ</translation>
 <translation id="645433497989692531">၎င်းသည် ဖွင့်ကြည့်ထားသည့်မှတ်တမ်းဒေတာကို ဤစက်ထဲမှ အပြီးဖျက်လိုက်ပါမည်။ ဒေတာကို ပြန်လည်ရယူရန် အောက်ပါဖြင့် လက်မှတ်ထိုးဝင်ပါ</translation>
 <translation id="6454456397828627257">ကပ်လျက်</translation>
-<translation id="6455264371803474013">ရွေးထားသည့် ဝဘ်ဆိုက်များတွင်</translation>
+<translation id="6455264371803474013">သတ်မှတ်ထားသော ဝက်ဘ်ဆိုက်များတွင်</translation>
 <translation id="6455521402703088376">ပိတ်ထားသည် • ဤနောက်ဆက်တွဲကို ၎င်း၏ဆော့ဖ်ဝဲရေးသူက ထုတ်ဝေမထားပါ</translation>
 <translation id="6455894534188563617">&amp;ဖိုင်တွဲအသစ်</translation>
 <translation id="6456162045957729200">ဤရွေးချယ်မှုကို ရှင်းပြပါ</translation>
@@ -7429,7 +7429,7 @@
 <translation id="6651495917527016072">သင့်ဖုန်းဖြင့် Wi-Fi ကွန်ရက်များကို စင့်ခ်လုပ်နိုင်သည်။ <ph name="LINK_BEGIN" />ပိုမိုလေ့လာရန်<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">ဤဝဘ်ဆိုက်သို့ သင်ဝင်ကြည့်တိုင်း အလိုအလျောက် လုပ်ဆောင်နိုင်သည်</translation>
 <translation id="6654509035557065241">ဦးစားပေး ကွန်ရက်</translation>
-<translation id="6655190889273724601">ပြုစုသူ မုဒ်</translation>
+<translation id="6655190889273724601">ပရိုဂရမ် ရေးသားသူ စနစ်</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{တဘ်ကို အထူးပြသရန်}other{တဘ်များကို အထူးပြသရန်}}</translation>
 <translation id="6657180931610302174">အသုံးပြုသူအမည် ထည့်ရန်</translation>
 <translation id="6657240842932274095">သင့်တည်နေရာသုံးရန် စနစ်ဝန်ဆောင်မှုများကို ခွင့်ပြုမလား။</translation>
@@ -7880,7 +7880,7 @@
 <translation id="6983890893900549383">ထွက်ရန်</translation>
 <translation id="698428203349952091">ဝဘ်ဆိုက်ကို ခွင့်ပြုမထားသော စာရင်းတွင် ထည့်ရန်</translation>
 <translation id="6985235333261347343">Microsoft ကီး ပြန်လည်ဖေါ်ထုတ်ရန်</translation>
-<translation id="698524779381350301">အောက်ပါဝဘ်ဆိုက်များတွင် အလိုအလျောက် ဝင်ကြည့်ခွင့်ပြုသည်</translation>
+<translation id="698524779381350301">ဖော်ပြပါ ဝက်ဘ်ဆိုက်များတွင် ဝင်ရောက်သုံးစွဲခွင့်ကို အော်တို ခွင့်ပြုပေးရန်</translation>
 <translation id="6985607387932385770">ပုံနှိပ်စက်များ</translation>
 <translation id="6986887242592019603">နေရာပိုရရန် တဘ်ဘားတန်းကို ခေါက်ကြည့်ပါ</translation>
 <translation id="6988403677482707277">တဘ်အတန်း၏အစသို့ တဘ်ကို ရွှေ့လိုက်သည်</translation>
@@ -8512,7 +8512,7 @@
 <translation id="7466431077154602932">ကျစ်လျစ်ပြကွက်</translation>
 <translation id="7466861475611330213">ပုဒ်ဖြတ်ပုဒ်ရပ် စတိုင်</translation>
 <translation id="7467547999067230412">တဘ်၊ ဖိုင် (သို့) AI တူးလ်ဖြင့် သင့်ရှာဖွေမှုကို ပိုမိုထိရောက်အောင် လုပ်နိုင်သည်</translation>
-<translation id="746861123368584540">နောက်ဆက်တွဲကို ဖွင့်လိုက်ပါပြီ</translation>
+<translation id="746861123368584540">Extension ကို လုပ်ဆောင်ထားသည်</translation>
 <translation id="7470131554696493512">Thunderbolt (သို့) USB4 ဆက်စပ်ပစ္စည်းများအား မှတ်ဉာဏ် (RAM) သုံးခြင်းနှင့် မျှဝေခြင်းမှ ပိတ်ထားရန်</translation>
 <translation id="7470274830728993952">တဘ်အုပ်စုတွင် ပါဝင်ရန်</translation>
 <translation id="7470284766345262333">ဤအကောင့်သည် Google နှင့် မဆက်နွှယ်သဖြင့် Chrome စင့်ခ်ကဲ့သို့သော ဝန်ဆောင်မှုများကို မရနိုင်ပါ</translation>
@@ -9034,7 +9034,7 @@
 <translation id="7872758299142009420">ထည့်သွင်းထားသော အုပ်စုများ အလွန်များနေသည်- <ph name="ERROR_LINE" /></translation>
 <translation id="7875512939198436953">ကျွန်ုပ်မရှိချိန်တွင် အပ်ဒိတ်လုပ်ရန်</translation>
 <translation id="7876027585589532670">ဖြတ်လမ်းလင့်ခ်ကို တည်းဖြတ်၍မရပါ</translation>
-<translation id="7876243839304621966">အားလုံး ဖယ်ရှား</translation>
+<translation id="7876243839304621966">အားလုံးဖယ်ရှားရန်</translation>
 <translation id="7877126887274043657">&amp;စင့်ခ်လုပ်ခြင်းဆိုင်ရာ ပြဿနာ ဖြေရှင်းရန်</translation>
 <translation id="7877212753140190672">ဤပုံအကြောင်း မေးရန်</translation>
 <translation id="7877451762676714207">မသိရ ဆာဗာ အမှား။ ကျေးဇူးပြုပြီး ထပ်စမ်းပါ၊ သို့မဟုတ် ဆာဗာ စီမံအု်ပချုပ်သူကို ဆက်သွယ်ပါ။</translation>

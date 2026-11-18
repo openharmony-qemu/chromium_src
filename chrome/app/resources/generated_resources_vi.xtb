@@ -1595,7 +1595,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="2204168219363024184">Để tạo khoá truy cập này bằng Trình quản lý mật khẩu của Google, hãy xác minh danh tính của bạn</translation>
 <translation id="2204387456724731099">Không thể dịch nội dung được chọn này</translation>
 <translation id="2204613850236199029">Đã xoá thông tin</translation>
-<translation id="2207116775853792104">Giữ lại tiện ích này</translation>
+<translation id="2207116775853792104">Giữ lại tiện ích mở rộng này</translation>
 <translation id="2208283860517704341">Chia sẻ <ph name="CREDENTIAL_TYPE" /></translation>
 <translation id="2209841631181508629">Để tiếp tục, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> sẽ chia sẻ <ph name="FIELDS_STRING" /> của bạn với trang web này. Xem <ph name="BEGIN_LINK" />điều khoản dịch vụ<ph name="END_LINK" /> của trang web này.</translation>
 <translation id="2211043920024403606">Thông tin hồ sơ</translation>
@@ -2548,7 +2548,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="2915873080513663243">Tự động quét</translation>
 <translation id="2916067990491711240">Thoát khỏi các phiên khách được quản lý</translation>
 <translation id="2916073183900451334">Nhấn Tab trên một trang web sẽ làm nổi bật cả đường liên kết và các trường trên biểu mẫu</translation>
-<translation id="2916745397441987255">Tìm tiện ích</translation>
+<translation id="2916745397441987255">Tìm kiếm tiện ích mở rộng</translation>
 <translation id="2918484639460781603">Chuyển đến phần cài đặt</translation>
 <translation id="2920257489056757859">Một biểu tượng cho biết hồ sơ này do tổ chức của bạn quản lý</translation>
 <translation id="2920346489891435227">Mở đường liên kết ở dạng xem bên phải</translation>
@@ -2844,7 +2844,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3132277757485842847">Chúng tôi không thể duy trì đường kết nối với điện thoại của bạn. Hãy đảm bảo điện thoại của bạn đang ở gần, mở khóa, đồng thời đã bật Bluetooth và Wi-Fi.</translation>
 <translation id="3132896062549112541">Quy tắc</translation>
 <translation id="3132996321662585180">Làm mới hằng ngày</translation>
-<translation id="3134312457920437826">Không thể cài đặt tiện ích vì tiện ích này sử dụng một phiên bản tệp kê khai không được hỗ trợ.</translation>
+<translation id="3134312457920437826">Không thể cài đặt tiện ích mở rộng vì tiện ích này sử dụng phiên bản tệp tin kê khai không được hỗ trợ.</translation>
 <translation id="3134393957315651797">Chọn trạng thái thử nghiệm cho quá trình thử nghiệm <ph name="EXPERIMENT_NAME" />. Phần mô tả thử nghiệm: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">Cho phép các ứng dụng Gemini khác duyệt web từ xa trên mọi thiết bị</translation>
 <translation id="3139925690611372679">Hình đại diện màu vàng mặc định</translation>
@@ -3017,7 +3017,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3262336253311870293">Vì tài khoản này do <ph name="DOMAIN" /> quản lý nên bạn sẽ không bị đăng xuất khỏi Tài khoản Google. Dấu trang, nhật ký, mật khẩu và các chế độ cài đặt khác sẽ không được đồng bộ hoá nữa. Tuy nhiên, dữ liệu đã đồng bộ hoá trước đó sẽ vẫn được lưu trữ trong Tài khoản Google và có thể được quản lý trên <ph name="BEGIN_LINK" />Trang tổng quan Google<ph name="END_LINK" />.</translation>
 <translation id="3262986719682892278">Quá lớn</translation>
 <translation id="3264544094376351444">Phông chữ Sans-serif</translation>
-<translation id="3264582393905923483">Ngữ cảnh</translation>
+<translation id="3264582393905923483">Bối cảnh</translation>
 <translation id="3265303262625691029"><ph name="VERDICT_MESSAGE" />. Quản trị viên của bạn cho biết: "<ph name="CUSTOM_MESSAGE" />"</translation>
 <translation id="3265459715026181080">Đóng Cửa sổ</translation>
 <translation id="3266022278425892773">Môi trường phát triển Linux</translation>
@@ -3819,7 +3819,7 @@ Bạn có thể quản lý các tùy chọn cài đặt của tài khoản này 
 <translation id="3829765597456725595">Chia sẻ tệp SMB</translation>
 <translation id="3830470485672984938">Sử dụng khoá truy cập khác</translation>
 <translation id="3834728400518755610">Bạn cần tắt Linux để thay đổi tùy chọn cài đặt micrô. Hãy tắt Linux để tiếp tục.</translation>
-<translation id="3838085852053358637">Không tải được tiện ích</translation>
+<translation id="3838085852053358637">Không tải được tiện ích mở rộng</translation>
 <translation id="3838486795898716504"><ph name="PAGE_TITLE" /> khác</translation>
 <translation id="383891835335927981">Không có trang web nào được phóng to hoặc thu nhỏ</translation>
 <translation id="3839108710633244251">Để truy cập vào nhật ký của bạn trên những thiết bị khác, hãy đăng nhập cũng như đồng bộ hoá nhật ký và thẻ của bạn với <ph name="EMAIL" />. Bạn cũng có thể truy cập thông tin đã lưu và nhiều dữ liệu khác trên mọi thiết bị của mình. Bạn có thể dừng đồng bộ hoá bất cứ lúc nào trong phần cài đặt. Google có thể cá nhân hoá dịch vụ Tìm kiếm và các dịch vụ khác dựa trên nhật ký của bạn.</translation>
@@ -7431,7 +7431,7 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của 
 <translation id="6651495917527016072">Đồng bộ hóa các mạng Wi-Fi với điện thoại của bạn. <ph name="LINK_BEGIN" />Tìm hiểu thêm<ph name="LINK_END" /></translation>
 <translation id="6651762277693024112">Tự động chạy mỗi khi bạn truy cập trang web này</translation>
 <translation id="6654509035557065241">Đặt mạng ưu tiên</translation>
-<translation id="6655190889273724601">Chế độ dành cho nhà phát triển</translation>
+<translation id="6655190889273724601">Chế độ Nhà phát triển</translation>
 <translation id="6656413384508017053">{NUM_TABS,plural, =1{Đặt tiêu điểm vào thẻ}other{Đặt tiêu điểm vào các thẻ}}</translation>
 <translation id="6657180931610302174">Thêm tên người dùng?</translation>
 <translation id="6657240842932274095">Cho phép các dịch vụ hệ thống sử dụng thông tin vị trí của bạn?</translation>
@@ -7884,7 +7884,7 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của 
 <translation id="6983890893900549383">Escape</translation>
 <translation id="698428203349952091">Thêm trang web vào danh sách không được phép</translation>
 <translation id="6985235333261347343">Tác nhân Phục hồi Khoá của Microsoft</translation>
-<translation id="698524779381350301">Tự động cho phép truy cập trên các trang web sau đây</translation>
+<translation id="698524779381350301">Tự động cho phép truy cập trên các trang web sau</translation>
 <translation id="6985607387932385770">Máy in</translation>
 <translation id="6986887242592019603">Hãy thử thu gọn dải thẻ để có thêm khoảng trống</translation>
 <translation id="6988403677482707277">Đã di chuyển thẻ sang đầu dải thẻ</translation>
@@ -8517,7 +8517,7 @@ Bạn còn # mật khẩu bị lộ nữa. Trình quản lý mật khẩu của 
 <translation id="7466431077154602932">Chế độ xem thu gọn</translation>
 <translation id="7466861475611330213">Kiểu dấu chấm câu</translation>
 <translation id="7467547999067230412">Nâng cao trải nghiệm tìm kiếm bằng thẻ, tệp hoặc công cụ AI</translation>
-<translation id="746861123368584540">Đã tải tiện ích</translation>
+<translation id="746861123368584540">Tiện ích mở rộng đã được tải</translation>
 <translation id="7470131554696493512">Không cho phép các phụ kiện Thunderbolt hoặc USB4 truy cập và chia sẻ bộ nhớ (RAM)</translation>
 <translation id="7470274830728993952">Tham gia nhóm thẻ</translation>
 <translation id="7470284766345262333">Tài khoản này chưa được liên kết với Google nên bạn không thể sử dụng các tính năng như đồng bộ hoá Chrome</translation>

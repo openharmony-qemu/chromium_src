@@ -1585,7 +1585,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="2204168219363024184">Para crear esta llave de acceso con el Gestor de contraseñas de Google, verifica que eres tú</translation>
 <translation id="2204387456724731099">No se ha podido traducir esta selección</translation>
 <translation id="2204613850236199029">Información eliminada</translation>
-<translation id="2207116775853792104">Conservar esta extensión</translation>
+<translation id="2207116775853792104">Mantener esta extensión</translation>
 <translation id="2208283860517704341">Compartir <ph name="CREDENTIAL_TYPE" /></translation>
 <translation id="2209841631181508629">Para continuar, <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /> compartirá tu <ph name="FIELDS_STRING" /> con este sitio. Consulta los <ph name="BEGIN_LINK" />términos del servicio<ph name="END_LINK" /> de este sitio.</translation>
 <translation id="2211043920024403606">Información del perfil</translation>
@@ -2832,7 +2832,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="3132277757485842847">No se ha podido mantener la conexión con tu teléfono. Asegúrate de que tengas el teléfono cerca, de que esté desbloqueado y de que el Bluetooth y el Wi‑Fi estén activados.</translation>
 <translation id="3132896062549112541">Regla</translation>
 <translation id="3132996321662585180">Actualizar todos los días</translation>
-<translation id="3134312457920437826">No se puede instalar la extensión porque usa una versión del archivo de manifiesto no compatible.</translation>
+<translation id="3134312457920437826">No se puede instalar la extensión porque utiliza una versión de manifiesto no compatible.</translation>
 <translation id="3134393957315651797">Selecciona el estado del experimento <ph name="EXPERIMENT_NAME" />. Descripción del experimento: <ph name="EXPERIMENT_DESCRIPTION" /></translation>
 <translation id="3134822828309700120">Permite que otras aplicaciones de Gemini naveguen de forma remota desde cualquier dispositivo</translation>
 <translation id="3139925690611372679">Avatar amarillo predeterminado</translation>
@@ -3807,7 +3807,7 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
 <translation id="3829765597456725595">Sistema de archivos compartidos SMB</translation>
 <translation id="3830470485672984938">Usar otra llave de acceso</translation>
 <translation id="3834728400518755610">Es necesario apagar Linux para que se aplique el cambio realizado en el ajuste del micrófono. Apaga Linux para continuar.</translation>
-<translation id="3838085852053358637">No se ha podido cargar la extensión</translation>
+<translation id="3838085852053358637">Error al cargar la extensión</translation>
 <translation id="3838486795898716504">Más <ph name="PAGE_TITLE" /></translation>
 <translation id="383891835335927981">No se ha ampliado ni reducido ningún sitio web</translation>
 <translation id="3839108710633244251">Para acceder al historial de tus otros dispositivos, inicia sesión y sincroniza tu historial y tus pestañas con <ph name="EMAIL" />. También tendrás tu información guardada y otros datos en todos tus dispositivos. Puedes detener la sincronización en cualquier momento desde la configuración. Google puede personalizar la Búsqueda y otros servicios en función de tu historial.</translation>
@@ -7048,7 +7048,7 @@ Exponente público (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> bits):
 <translation id="6367985768157257101">¿Recibir a través de Compartir con Nearby?</translation>
 <translation id="6368276408895187373">Habilitado (<ph name="VARIATION_NAME" />)</translation>
 <translation id="6369420654782669629">Atajos para funciones y extensiones</translation>
-<translation id="6370021412472292592">No se ha podido cargar el archivo de manifiesto.</translation>
+<translation id="6370021412472292592">No se ha podido cargar el manifiesto.</translation>
 <translation id="6370551072524410110">Tecla de búsqueda + Mayús + Retroceso</translation>
 <translation id="637135143619858508">Separado</translation>
 <translation id="6372413553057593904">Pestaña inactiva en "<ph name="WINDOW_TITLE" />"</translation>
@@ -7867,7 +7867,7 @@ Tienes # contraseñas vulneradas más. El Gestor de contraseñas de Google te re
 <translation id="6983890893900549383">escape</translation>
 <translation id="698428203349952091">Añadir sitio a la lista de no permitidos</translation>
 <translation id="6985235333261347343">Agente de recuperación de claves de Microsoft</translation>
-<translation id="698524779381350301">Permitir automáticamente el acceso a los sitios siguientes</translation>
+<translation id="698524779381350301">Permitir automáticamente el acceso en los siguientes sitios</translation>
 <translation id="6985607387932385770">Impresoras</translation>
 <translation id="6986887242592019603">Prueba a contraer la barra de pestañas para tener más espacio</translation>
 <translation id="6988403677482707277">Pestaña movida al inicio de la barra de pestañas</translation>
@@ -9022,7 +9022,7 @@ Pulsa un interruptor o una tecla con una acción asignada para quitársela.</tra
 <translation id="7872758299142009420">Demasiados grupos anidados: <ph name="ERROR_LINE" /></translation>
 <translation id="7875512939198436953">Actualizar cuando no esté usando el dispositivo</translation>
 <translation id="7876027585589532670">No se puede editar el acceso directo</translation>
-<translation id="7876243839304621966">Quitar todo</translation>
+<translation id="7876243839304621966">Eliminar todas</translation>
 <translation id="7877126887274043657">Solucionar problema de &amp;sincronización</translation>
 <translation id="7877212753140190672">Pregunta sobre esta imagen</translation>
 <translation id="7877451762676714207">Se ha producido un error desconocido en el servidor. Vuelve a intentarlo o ponte en contacto con el administrador del servidor.</translation>

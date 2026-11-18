@@ -62,15 +62,3 @@ diff a/chrome/app/resources/generated_resources_de.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Geteilte Ansicht anordnen</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Die ADB-Fehlerbehebung konnte nicht aktiviert werden. Öffne die Einstellungen und versuche es noch einmal.</translation>
-@@ -10189,10 +10207,11 @@ Speichere deine Schlüsseldatei an einem sicheren Ort. Du benötigst die Datei,
- <translation id="8004507136466386272">Wörter</translation>
- <translation id="8004582292198964060">Browser</translation>
- <translation id="8005600846065423578"><ph name="HOST" /> darf die Zwischenablage immer aufrufen</translation>
- <translation id="8006630792898017994">Leertaste oder Tabulatortaste</translation>
- <translation id="8006906484704059308">Diese Website darf meine MIDI-Geräte weiterhin weder steuern noch neu programmieren</translation>
-+<translation id="8008098599765575085">Diese Erweiterung kann Websiteinformationen lesen und ändern oder im Hintergrund ausgeführt werden</translation>
- <translation id="8008356846765065031">Du hast keine Verbindung mit dem Internet. Bitte überprüfe deine Internetverbindung.</translation>
- <translation id="8008704580256716350">Verdächtige Datei blockiert</translation>
- <translation id="8009196983040865987">Wenn du „Tabs organisieren“ verwendest, werden die Titel und URLs deiner geöffneten Tabs an Google gesendet, um vorgeschlagene Tabgruppen zu generieren</translation>
- <translation id="8009225694047762179">Passwörter verwalten</translation>
- <translation id="8010312870936510509">Deine Daten wurden am <ph name="TIME" /> mit deiner Passphrase für die Synchronisierung verschlüsselt. Davon ausgenommen sind Zahlungsmethoden oder Adressen bei Google Pay.</translation>

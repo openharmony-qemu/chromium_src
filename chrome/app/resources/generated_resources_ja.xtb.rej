@@ -54,18 +54,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">分割表示を変更</translation>
  <translation id="6170470584681422115">サンドイッチ</translation>
  <translation id="6170498031581934115">ADB デバッグを有効にできませんでした。設定に移動して、もう一度お試しください。</translation>
-@@ -10181,10 +10199,11 @@
- <translation id="8004507136466386272">1 つの数値として</translation>
- <translation id="8004582292198964060">ブラウザ</translation>
- <translation id="8005600846065423578"><ph name="HOST" /> によるクリップボードへのアクセスを常に許可する</translation>
- <translation id="8006630792898017994">スペースキーまたは Tab キー</translation>
- <translation id="8006906484704059308">このサイトによる MIDI デバイスの操作と再プログラムを引き続きブロックする</translation>
-+<translation id="8008098599765575085">この拡張機能は、サイト情報の読み取りや変更をしたり、バックグラウンドで実行したりする場合があります</translation>
- <translation id="8008356846765065031">インターネットが切断されました。インターネット接続を確認してください。</translation>
- <translation id="8008704580256716350">不審なファイルをブロックしました</translation>
- <translation id="8009196983040865987">タブの整理機能を使用すると、開いているタブのタイトルと URL が Google に送信され、タブグループの候補が生成されます</translation>
- <translation id="8009225694047762179">パスワードを管理</translation>
- <translation id="8010312870936510509">データは <ph name="TIME" /> に同期パスフレーズで暗号化されています。暗号化の対象に Google Pay のお支払い方法と住所は含まれません。</translation>
 @@ -11374,11 +11396,11 @@
  <translation id="8807632654848257479">Stable</translation>
  <translation id="8808478386290700967">ウェブストア</translation>

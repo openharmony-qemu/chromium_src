@@ -60,18 +60,6 @@ diff a/chrome/app/resources/generated_resources_zh-CN.xtb b/chrome/app/resources
  <translation id="7395008140803590549">无法删除证书</translation>
  <translation id="7395163818609347230">往右侧调整窗口大小</translation>
  <translation id="7395774987022469191">整个屏幕</translation>
-@@ -10183,10 +10218,11 @@
- <translation id="8004507136466386272">文字</translation>
- <translation id="8004582292198964060">浏览器</translation>
- <translation id="8005600846065423578">始终允许 <ph name="HOST" /> 查看剪贴板</translation>
- <translation id="8006630792898017994">空格键或 Tab 键</translation>
- <translation id="8006906484704059308">继续禁止此网站控制您的 MIDI 设备以及为其重新编程</translation>
-+<translation id="8008098599765575085">此扩展程序可能会读取和更改网站信息，或者在后台运行</translation>
- <translation id="8008356846765065031">网络已断开，请检查您的互联网连接是否正常。</translation>
- <translation id="8008704580256716350">已屏蔽可疑文件</translation>
- <translation id="8009196983040865987">当您使用标签页整理功能时，系统会将您打开的标签页的标题和网址发送给 Google，以生成建议的标签页分组</translation>
- <translation id="8009225694047762179">管理密码</translation>
- <translation id="8010312870936510509">已于 <ph name="TIME" />使用您的同步口令加密数据，Google Pay 中的支付方式和地址不在加密范围内。</translation>
 @@ -10392,10 +10428,11 @@
  <translation id="8141584439523427891">目前正在替代浏览器中打开</translation>
  <translation id="8141725884565838206">管理您的密码</translation>

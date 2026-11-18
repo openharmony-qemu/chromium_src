@@ -9230,6 +9230,7 @@
 <translation id="8005600846065423578">一律允許 <ph name="HOST" /> 查看剪貼簿</translation>
 <translation id="8006630792898017994">空格鍵或 Tab 鍵</translation>
 <translation id="8006906484704059308">繼續禁止此網站控制 MIDI 裝置及將其重新編程</translation>
+<translation id="8008098599765575085">此擴展程式可能會讀取和更改網站資訊，或者在背景運行</translation>
 <translation id="8008704580256716350">已封鎖可疑的檔案</translation>
 <translation id="8009225694047762179">管理密碼</translation>
 <translation id="8010312870936510509">系統已於 <ph name="TIME" />使用你的同步密碼短語加密資料。Google Pay 的付款方法和地址不會包括在內。</translation>

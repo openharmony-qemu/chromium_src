@@ -61,15 +61,3 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organiser la vue fractionnée</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossible d'activer le débogage ADB. Accédez aux paramètres et réessayez.</translation>
-@@ -10199,10 +10217,11 @@ Conservez votre fichier de clé en lieu sûr. Vous en aurez besoin lors de la cr
- <translation id="8004507136466386272">des mots</translation>
- <translation id="8004582292198964060">Navigateur</translation>
- <translation id="8005600846065423578">Toujours autoriser <ph name="HOST" /> à voir le contenu du presse-papiers</translation>
- <translation id="8006630792898017994">Espace ou Tabulation</translation>
- <translation id="8006906484704059308">Continuer à empêcher ce site de contrôler et de reprogrammer vos appareils MIDI</translation>
-+<translation id="8008098599765575085">Cette extension peut lire et modifier les informations du site ou s'exécuter en arrière-plan</translation>
- <translation id="8008356846765065031">Connexion Internet interrompue. Veuillez vérifier votre connexion.</translation>
- <translation id="8008704580256716350">Fichier suspect bloqué</translation>
- <translation id="8009196983040865987">Lorsque vous utilisez l'organisateur d'onglets, les titres et les URL de vos onglets ouverts sont envoyés à Google pour générer des groupes d'onglets suggérés</translation>
- <translation id="8009225694047762179">Gérer les mots de passe</translation>
- <translation id="8010312870936510509">Les données ont été chiffrées avec votre phrase secrète de synchronisation le <ph name="TIME" /> Cela ne s'applique pas aux modes de paiement ni aux adresses Google Pay.</translation>

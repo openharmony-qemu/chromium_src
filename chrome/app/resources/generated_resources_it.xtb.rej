@@ -62,18 +62,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Organizza visualizzazione divisa</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Impossibile attivare il debug ADB. Vai alle impostazioni e riprova.</translation>
-@@ -10195,10 +10213,11 @@ Conserva il file di chiave in un luogo sicuro. Ti servirà per creare nuove vers
- <translation id="8004507136466386272">Parole</translation>
- <translation id="8004582292198964060">Browser</translation>
- <translation id="8005600846065423578">Consenti sempre a <ph name="HOST" /> di leggere gli appunti</translation>
- <translation id="8006630792898017994">Spazio o Tab</translation>
- <translation id="8006906484704059308">Continua a impedire a questo sito di controllare e riprogrammare i tuoi dispositivi MIDI</translation>
-+<translation id="8008098599765575085">Questa estensione può leggere e modificare le informazioni del sito o essere eseguita in background</translation>
- <translation id="8008356846765065031">Disconnesso da Internet. Controlla la tua connessione Internet.</translation>
- <translation id="8008704580256716350">File sospetto bloccato</translation>
- <translation id="8009196983040865987">Quando utilizzi Organizza schede, gli URL e i titoli delle schede aperte vengono inviati a Google per generare gruppi di schede suggeriti</translation>
- <translation id="8009225694047762179">Gestisci password</translation>
- <translation id="8010312870936510509">I dati sono stati criptati con la tua passphrase di sincronizzazione il giorno <ph name="TIME" />. Non sono inclusi i metodi di pagamento e gli indirizzi di Google Pay.</translation>
 @@ -11388,11 +11410,11 @@ Potrebbero essere incluse informazioni su software installati, file, browser, si
  <translation id="8807632654848257479">Stabile</translation>
  <translation id="8808478386290700967">Web Store</translation>

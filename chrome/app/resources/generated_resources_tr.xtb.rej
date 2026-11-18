@@ -49,15 +49,3 @@ diff a/chrome/app/resources/generated_resources_tr.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Bölünmüş görünümü düzenle</translation>
  <translation id="6170470584681422115">Sandviç</translation>
  <translation id="6170498031581934115">ADB hata ayıklama işlevi etkinleştirilemedi. Ayarlar'a gidip tekrar deneyin.</translation>
-@@ -10194,10 +10212,11 @@ Anahtar dosyanızı güvenli bir yerde saklayın. Uzantınızın yeni sürümler
- <translation id="8004507136466386272">Kelime</translation>
- <translation id="8004582292198964060">Tarayıcı</translation>
- <translation id="8005600846065423578"><ph name="HOST" /> sitesinin panoyu görmesine her zaman izin ver</translation>
- <translation id="8006630792898017994">Boşluk veya Sekme tuşu</translation>
- <translation id="8006906484704059308">Bu sitenin, MIDI cihazlarımı kontrol etmesini ve yeniden programlamasını engellemeye devam et</translation>
-+<translation id="8008098599765575085">Bu uzantı site bilgilerini okuyabilir ve değiştirebilir veya arka planda çalışabilir</translation>
- <translation id="8008356846765065031">İnternet bağlantısı kesildi. Lütfen İnternet bağlantınızı kontrol edin.</translation>
- <translation id="8008704580256716350">Şüpheli dosya engellendi</translation>
- <translation id="8009196983040865987">Sekme Düzenleyici'yi kullandığınızda açık sekmelerinizin başlıkları ve URL'leri, önerilen sekme grupları oluşturmak için Google'a gönderilir.</translation>
- <translation id="8009225694047762179">Şifreleri Yönet</translation>
- <translation id="8010312870936510509">Veriler, <ph name="TIME" /> itibarıyla senkronizasyon parolanızla şifrelendi. Buna Google Pay'deki ödeme yöntemleri ve adresler dahil değildir.</translation>

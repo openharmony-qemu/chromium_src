@@ -61,18 +61,6 @@ diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">จัดเรียงมุมมองแบบแยก</translation>
  <translation id="6170470584681422115">แซนด์วิช</translation>
  <translation id="6170498031581934115">ปิดใช้การแก้ไขข้อบกพร่อง ADB ไม่ได้ ไปที่การตั้งค่าแล้วลองอีกครั้ง</translation>
-@@ -10191,10 +10209,11 @@
- <translation id="8004507136466386272">คำ</translation>
- <translation id="8004582292198964060">เบราว์เซอร์</translation>
- <translation id="8005600846065423578">อนุญาตให้ <ph name="HOST" /> ดูคลิปบอร์ดได้เสมอ</translation>
- <translation id="8006630792898017994">Space หรือ Tab</translation>
- <translation id="8006906484704059308">บล็อกเว็บไซต์นี้ไม่ให้ควบคุมและตั้งโปรแกรมอุปกรณ์ MIDI ใหม่ต่อไป</translation>
-+<translation id="8008098599765575085">ส่วนขยายนี้อาจอ่านและแก้ไขข้อมูลไซต์หรือทำงานในพื้นหลังได้</translation>
- <translation id="8008356846765065031">อินเทอร์เน็ตถูกตัด โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ต</translation>
- <translation id="8008704580256716350">บล็อกไฟล์ที่น่าสงสัยแล้ว</translation>
- <translation id="8009196983040865987">เมื่อคุณใช้การจัดระเบียบแท็บ ระบบจะส่งชื่อและ URL ของแท็บที่เปิดอยู่ไปยัง Google เพื่อสร้างกลุ่มแท็บที่แนะนำ</translation>
- <translation id="8009225694047762179">จัดการรหัสผ่าน</translation>
- <translation id="8010312870936510509">มีการเข้ารหัสข้อมูลด้วยรหัสผ่านการซิงค์เมื่อ <ph name="TIME" /> ข้อมูลนี้ไม่รวมถึงวิธีการชำระเงินและที่อยู่จาก Google Pay</translation>
 @@ -11384,11 +11406,11 @@
  <translation id="8807632654848257479">เสถียร</translation>
  <translation id="8808478386290700967">ร้านค้าบนเว็บ</translation>

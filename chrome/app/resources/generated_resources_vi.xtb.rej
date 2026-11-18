@@ -62,18 +62,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">Sắp xếp chế độ xem chia đôi màn hình</translation>
  <translation id="6170470584681422115">Sandwich</translation>
  <translation id="6170498031581934115">Không thể bật tùy chọn gỡ lỗi ADB. Hãy chuyển đến phần Cài đặt rồi thử lại.</translation>
-@@ -10214,10 +10232,11 @@ Giữ tệp khóa của bạn ở nơi an toàn. Bạn sẽ cần tệp khóa đ
- <translation id="8004507136466386272">Từ</translation>
- <translation id="8004582292198964060">Trình duyệt</translation>
- <translation id="8005600846065423578">Luôn cho phép <ph name="HOST" /> xem bảng nhớ tạm</translation>
- <translation id="8006630792898017994">Phím cách hoặc phím Tab</translation>
- <translation id="8006906484704059308">Tiếp tục cấm trang web này điều khiển và lập trình lại thiết bị MIDI của bạn</translation>
-+<translation id="8008098599765575085">Tiện ích mở rộng này có thể đọc và sửa đổi thông tin trang web hoặc chạy dưới nền</translation>
- <translation id="8008356846765065031">Internet đã bị ngắt kết nối. Vui lòng kiểm tra kết nối Internet của bạn.</translation>
- <translation id="8008704580256716350">Đã chặn tệp đáng ngờ</translation>
- <translation id="8009196983040865987">Khi bạn sử dụng tính năng sắp xếp thẻ, tiêu đề và URL của các thẻ đang mở sẽ được gửi đến Google để tạo nhóm thẻ đề xuất</translation>
- <translation id="8009225694047762179">Quản lý mật khẩu</translation>
- <translation id="8010312870936510509">Dữ liệu đã được mã hoá bằng cụm mật khẩu đồng bộ hoá của bạn vào <ph name="TIME" />. Dữ liệu này không bao gồm địa chỉ và phương thức thanh toán trên Google Pay.</translation>
 @@ -11407,11 +11429,11 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
  <translation id="8807632654848257479">Ổn định</translation>
  <translation id="8808478386290700967">Web Store</translation>

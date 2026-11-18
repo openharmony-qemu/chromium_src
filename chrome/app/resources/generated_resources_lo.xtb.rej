@@ -62,18 +62,6 @@ diff a/chrome/app/resources/generated_resources_lo.xtb b/chrome/app/resources/ge
  <translation id="6170313103929479668">ຈັດຮຽງມຸມມອງແຍກ</translation>
  <translation id="6170470584681422115">ແຊນວິດ</translation>
  <translation id="6170498031581934115">ບໍ່ສາມາດເປີດນຳໃຊ້ການດີບັກ ADB ໄດ້. ໄປທີ່ການຕັ້ງຄ່າ ແລະ ລອງໃໝ່.</translation>
-@@ -10208,10 +10226,11 @@
- <translation id="8004507136466386272">ຄຳສັບ</translation>
- <translation id="8004582292198964060">ບຣາວ​ເຊີ</translation>
- <translation id="8005600846065423578">ອະນຸຍາດໃຫ້ <ph name="HOST" /> ເຫັນຄລິບບອດທຸກເທື່ອ</translation>
- <translation id="8006630792898017994">ຍະຫວ່າງ ຫຼື Tab</translation>
- <translation id="8006906484704059308">ສືບຕໍ່ບລັອກເວັບໄຊນີ້ບໍ່ໃຫ້ຄວບຄຸມ ແລະ ຕັ້ງໂປຣແກຣມໃໝ່ໃນອຸປະກອນ MIDI ຂອງທ່ານ</translation>
-+<translation id="8008098599765575085">ສ່ວນຂະຫຍາຍນີ້ອາດຈະອ່ານ ແລະ ແກ້ໄຂຂໍ້ມູນເວັບໄຊທ໌ ຫຼື ເປີດໃຊ້ໃນພື້ນຫຼັງໄດ້</translation>
- <translation id="8008356846765065031">ອິນເຕີເນັດຕັດເຊື່ອມຕໍ່ແລ້ວ. ກະລຸນາກວດເບິ່ງການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງທ່ານ.</translation>
- <translation id="8008704580256716350">ບລັອກໄຟລ໌ທີ່ໜ້າສົງໄສແລ້ວ</translation>
- <translation id="8009196983040865987">ເມື່ອທ່ານໃຊ້ການຈັດລະບຽບແຖບ, ລະບົບຈະສົ່ງຊື່ ແລະ URL ຂອງແຖບທີ່ເປີດຢູ່ຂອງທ່ານໄປຫາ Google ເພື່ອສ້າງກຸ່ມແຖບທີ່ແນະນຳ</translation>
- <translation id="8009225694047762179">ຈັດການລະຫັດຜ່ານ</translation>
- <translation id="8010312870936510509">ຂໍ້ມູນໄດ້ຖືກເຂົ້າລະຫັດດ້ວຍລະຫັດຜ່ານການຊິ້ງຂອງທ່ານເມື່ອ <ph name="TIME" />. ເຊິ່ງຂໍ້ມູນນີ້ບໍ່ຮວມເຖິງວິທີການຈ່າຍເງິນ ແລະ ທີ່ຢູ່ຈາກ Google Pay.</translation>
 @@ -11400,11 +11422,11 @@
  <translation id="8807632654848257479">ໝັ້ນຄົງ</translation>
  <translation id="8808478386290700967">ຮ້ານ​ຄ້າ​ເວັບ</translation>

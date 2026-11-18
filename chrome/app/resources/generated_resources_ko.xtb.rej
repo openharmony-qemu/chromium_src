@@ -61,18 +61,6 @@ diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">ChromeVox가 사용 설정된 경우 고정키를 사용할 수 없음</translation>
  <translation id="3978732922947854545">Chrome에서 PDF 활용도 높이기</translation>
  <translation id="3979093622823535817"><ph name="MEETING_TITLE" /> 회의 참여</translation>
-@@ -5255,10 +5266,11 @@ https://support.google.com/chromebook/?p=tpm</translation>
- <translation id="4562155266774382038">추천 닫기</translation>
- <translation id="4562364000855074606">이 <ph name="DEVICE_TYPE" />에 설치된 앱을 차단합니다. 앱 또는 콘텐츠 다운로드를 제한하려면 Google Play 설정으로 이동하세요. <ph name="BEGIN_LINK_LEARN_MORE" />자세히 알아보기<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">중국어를 초기 입력 언어로 설정</translation>
- <translation id="4563382028841851106">계정에서 삭제</translation>
- <translation id="4563880231729913339">손가락 3</translation>
-+<translation id="4564150883622494122">모든 확장 프로그램</translation>
- <translation id="4564245002465020751">휴대전화 설정 마치기</translation>
- <translation id="456449593072900590">종료 시 삭제</translation>
- <translation id="4565377596337484307">비밀번호 숨김</translation>
- <translation id="4565917129334815774">시스템 로그 저장</translation>
- <translation id="4566170377336116390">등록 후 전환하려면 기기를 초기화(파워워시)해야 합니다.</translation>
 @@ -6229,11 +6242,11 @@ https://support.google.com/chromebook/?p=tpm</translation>
  <translation id="5240931875940563122">Android 휴대전화로 로그인</translation>
  <translation id="5241689948221696942">일부 제품의 경우 웹에서 수집한 리뷰를 요약한 비교 표가 표시됩니다.</translation>

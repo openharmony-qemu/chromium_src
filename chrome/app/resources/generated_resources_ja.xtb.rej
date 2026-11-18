@@ -53,18 +53,6 @@ diff a/chrome/app/resources/generated_resources_ja.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">ChromeVox が有効になっている場合、固定キーは利用できません</translation>
  <translation id="3978732922947854545">Chrome で PDF が使いやすく</translation>
  <translation id="3979093622823535817">会議 <ph name="MEETING_TITLE" /> に参加</translation>
-@@ -5231,10 +5242,11 @@
- <translation id="4562155266774382038">候補を却下</translation>
- <translation id="4562364000855074606">この <ph name="DEVICE_TYPE" /> でアプリのインストールをブロックします。アプリやコンテンツのダウンロードを制限するには、Google Play の設定にアクセスしてください。<ph name="BEGIN_LINK_LEARN_MORE" />詳細<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">初期の入力言語を中国語にする</translation>
- <translation id="4563382028841851106">アカウントから削除</translation>
- <translation id="4563880231729913339">指 3</translation>
-+<translation id="4564150883622494122">すべての拡張機能</translation>
- <translation id="4564245002465020751">スマートフォンで設定を完了</translation>
- <translation id="456449593072900590">終了時に削除</translation>
- <translation id="4565377596337484307">パスワードを表示しない</translation>
- <translation id="4565917129334815774">システムログを保存</translation>
- <translation id="4566170377336116390">登録後に変更する場合は、デバイスを出荷時の設定にリセットする（Powerwash）必要があります。</translation>
 @@ -6202,11 +6215,11 @@
  <translation id="5240931875940563122">Android スマートフォンでログイン</translation>
  <translation id="5241689948221696942">一部の商品について、ウェブから収集したレビューの概要が比較表に表示されます</translation>

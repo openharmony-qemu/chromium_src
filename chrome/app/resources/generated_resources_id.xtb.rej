@@ -43,18 +43,6 @@ diff a/chrome/app/resources/generated_resources_id.xtb b/chrome/app/resources/ge
  <translation id="3978325380690188371">Tombol lekat tidak tersedia saat ChromeVox diaktifkan</translation>
  <translation id="3978732922947854545">Chrome menjadikan PDF lebih baik</translation>
  <translation id="3979093622823535817">Gabung ke rapat <ph name="MEETING_TITLE" /></translation>
-@@ -5254,10 +5265,11 @@ Anda dapat mengelola setelan akun ini dengan menginstal aplikasi Family Link di
- <translation id="4562155266774382038">Tutup saran</translation>
- <translation id="4562364000855074606">Blokir aplikasi yang diinstal di <ph name="DEVICE_TYPE" /> ini. Untuk membatasi download aplikasi atau konten, buka Setelan Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Pelajari lebih lanjut<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">Bahasa masukan awal adalah Aksara China</translation>
- <translation id="4563382028841851106">Hapus dari akun</translation>
- <translation id="4563880231729913339">Jari 3</translation>
-+<translation id="4564150883622494122">Semua ekstensi</translation>
- <translation id="4564245002465020751">Selesaikan penyiapan di ponsel</translation>
- <translation id="456449593072900590">Hapus saat keluar</translation>
- <translation id="4565377596337484307">Sembunyikan sandi</translation>
- <translation id="4565917129334815774">Simpan log sistem</translation>
- <translation id="4566170377336116390">Jika ingin beralih setelah pendaftaran, Anda perlu mereset perangkat (powerwash) ke setelan pabrik.</translation>
 @@ -6228,11 +6241,11 @@ Gunakan Ctrl + Alt + Kurangi kecerahan untuk memperkecil.</translation>
  <translation id="5240931875940563122">Login dengan ponsel Android</translation>
  <translation id="5241689948221696942">Untuk beberapa produk, tabel perbandingan akan meringkas ulasan dari seluruh web</translation>

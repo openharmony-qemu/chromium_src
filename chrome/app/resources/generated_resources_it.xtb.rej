@@ -48,18 +48,6 @@ diff a/chrome/app/resources/generated_resources_it.xtb b/chrome/app/resources/ge
  <translation id="4000360130639414007">Non potrai utilizzare le app per Android o il Google Play Store</translation>
  <translation id="4001540981461989979">Evidenzia il puntatore del mouse quando si muove</translation>
  <translation id="4002347779798688515">Il profilo scaricato potrebbe non essere utilizzabile se l'operatore di rete mobile è bloccato. Contatta il tuo provider per ricevere assistenza.</translation>
-@@ -5242,10 +5253,11 @@ Puoi gestire le impostazioni dell'account installando l'app Family Link su quest
- <translation id="4562364000855074606">Blocca le app installate su: <ph name="DEVICE_TYPE" />. Per limitare il download di app o contenuti, vai alle Impostazioni di Google Play. <ph name="BEGIN_LINK_LEARN_MORE" />Scopri di più<ph name="END_LINK_LEARN_MORE" /></translation>
- <translation id="4563210852471260509">La lingua di input iniziale è il cinese</translation>
- <translation id="4563382028841851106">Rimuovi dall'account</translation>
- <translation id="4563880231729913339">Impronta 3</translation>
- <translation id="4564245002465020751">Completa la configurazione sul telefono</translation>
-+<translation id="4564150883622494122">Tutte le estensioni</translation>
- <translation id="456449593072900590">Elimina all'uscita</translation>
- <translation id="4565377596337484307">Nascondi password</translation>
- <translation id="4565917129334815774">Archivia log di sistema</translation>
- <translation id="4566170377336116390">Se vuoi effettuare il passaggio dopo la registrazione, dovrai ripristinare i dati di fabbrica (Powerwash) del dispositivo.</translation>
- <translation id="4566417217121906555">Disattiva microfono</translation>
 @@ -7085,11 +7099,11 @@ Puoi assegnare più sensori a questa azione.</translation>
  <translation id="5857171483910641802">Le scorciatoie vengono suggerite in base ai siti web più visitati</translation>
  <translation id="5857675236236529683">Quando vorrai potrai trovare il tuo elenco di lettura qui</translation>

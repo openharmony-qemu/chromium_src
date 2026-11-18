@@ -52,18 +52,6 @@ diff a/chrome/app/resources/chromium_strings_zh-CN.xtb b/chrome/app/resources/ch
  <translation id="3651803019964686660">若要从 <ph name="ORIGIN" /> 向您的 Android 手机发送电话号码，请在这两部设备上分别登录 Chromium。</translation>
  <translation id="3667616615096815454">无法安装，服务器无法识别该应用。</translation>
  <translation id="3675854891107786059">使用您<ph name="BEGIN_LINK" />自己的口令<ph name="END_LINK" />加密您 Google 账号中的所有 Chromium 数据。系统不会加密 Google Pay 中的支付方式和地址，也不会同步 Chromium 中的浏览记录。</translation>
-@@ -570,10 +577,11 @@ Chromium 无法恢复您的设置。</translation>
- <translation id="7517403744065880907">只要您登录 Chromium，就可以随时在 Google 账号中保存密码等信息以及使用其中的密码等信息。<ph name="LEARN_MORE" /></translation>
- <translation id="751935028865900641">网站很可能会按预期运行。关闭所有 Chromium 窗口后，您将会从大多数网站退出账号；但如果您已登录 Chromium，则您的 Google 账号不会退出。</translation>
- <translation id="753534427205733210">{0,plural, =1{Chromium 将在 1 分钟后重新启动}other{Chromium 将在 # 分钟后重新启动}}</translation>
- <translation id="7565444033145385702">为保护您的数据，对于您近期未访问的网站，请允许 Chromium 移除网站权限。</translation>
- <translation id="7583399374488819119"><ph name="COMPANY_NAME" /> 安装程序</translation>
-+<translation id="7597668698051545254">已关闭 • 无法验证此扩展程序的来源</translation>
- <translation id="761356813943268536">Chromium 正在使用您的摄像头和麦克风。</translation>
- <translation id="7617377681829253106">Chromium现在更好用了</translation>
- <translation id="7622753900276619808">您现在可以在 Chromium 中使用更多功能了</translation>
- <translation id="7649070708921625228">帮助</translation>
- <translation id="7658239707568436148">取消</translation>
 @@ -616,10 +624,11 @@ Chromium 无法恢复您的设置。</translation>
  <translation id="8105840573057009683">Chromium 需要为此网站授予位置信息权限</translation>
  <translation id="8118331347066725040">发送有关智能镜头搜索的反馈</translation>

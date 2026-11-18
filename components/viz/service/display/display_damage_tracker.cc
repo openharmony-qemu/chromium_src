@@ -220,6 +220,8 @@ bool DisplayDamageTracker::OnSurfaceDamaged(
     HandleInteraction handle_interaction,
     const std::vector<ui::LatencyInfo>& latency_info) {
   bool display_damaged = false;
+  TRACE_EVENT1("viz", "DisplayDamageTracker::OnSurfaceDamaged",
+               "ack.has_damage", ack.has_damage);
   if (ack.has_damage) {
     // Display is damaged if we purged some resources or if this surface
     // contributes to this display.

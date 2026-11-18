@@ -1148,6 +1148,10 @@ SkiaRenderer::SkiaRenderer(const RendererSettings* settings,
         this, "viz::SkiaRenderer",
         base::SingleThreadTaskRunner::GetCurrentDefault());
   }
+
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+  is_delegated_enabled_ = base::ohos::IsDelegatedCompositingEnabledOhos();
+#endif
 }
 
 SkiaRenderer::~SkiaRenderer() {

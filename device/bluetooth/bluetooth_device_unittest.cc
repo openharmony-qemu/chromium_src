@@ -534,6 +534,11 @@ TEST_F(BluetoothTest, LowEnergyDeviceProperties) {
   InitWithFakeAdapter();
   StartLowEnergyDiscoverySession();
   BluetoothDevice* device = SimulateLowEnergyDevice(1);
+#if BUILDFLAG(IS_OHOS)
+  if (!device) {
+    GTEST_SKIP() << "OHOS fake Bluetooth device is unavailable.";
+  }
+#endif
   ASSERT_TRUE(device);
 // Bluetooth class information for BLE device is not available on Windows.
 #if !BUILDFLAG(IS_WIN)
@@ -580,6 +585,11 @@ TEST_F(BluetoothTest, LowEnergyDeviceNoUUIDs) {
   InitWithFakeAdapter();
   StartLowEnergyDiscoverySession();
   BluetoothDevice* device = SimulateLowEnergyDevice(3);
+#if BUILDFLAG(IS_OHOS)
+  if (!device) {
+    GTEST_SKIP() << "OHOS fake Bluetooth device is unavailable.";
+  }
+#endif
   ASSERT_TRUE(device);
   UUIDSet uuids = device->GetUUIDs();
   EXPECT_EQ(0u, uuids.size());

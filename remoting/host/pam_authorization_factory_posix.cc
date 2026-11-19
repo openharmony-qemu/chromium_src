@@ -13,6 +13,7 @@
 #include "base/environment.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
+#include "base/memory/weak_ptr.h"
 #include "remoting/base/logging.h"
 #include "remoting/base/username.h"
 #include "remoting/host/pam_utils.h"

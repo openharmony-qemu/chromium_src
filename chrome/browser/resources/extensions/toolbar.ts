@@ -153,9 +153,31 @@ export class ExtensionsToolbarElement extends ExtensionsToolbarElementBase {
   }
 
   protected onDevModeToggleChange_(e: CustomEvent<boolean>) {
-    this.delegate.setProfileInDevMode(e.detail);
+    // If the user is trying to enable dev mode, show a confirmation dialog.
+    if (e.detail) {
+      this.$.devModeConfirmationDialog.showModal();
+    } else {
+      // If the user is disabling dev mode, do it right away.
+      this.delegate.setProfileInDevMode(false);
+      chrome.metricsPrivate.recordUserAction(
+          'Options_ToggleDeveloperMode_Disabled');
+    }
+  }
+
+  protected onDevModeDialogConfirm_(): void {
+    if (this.shouldDisableDevMode_()) {
+      this.onDevModeDialogCancel_();
+      return;
+    }
+    this.delegate.setProfileInDevMode(true);
     chrome.metricsPrivate.recordUserAction(
-        'Options_ToggleDeveloperMode_' + (e.detail ? 'Enabled' : 'Disabled'));
+        'Options_ToggleDeveloperMode_Enabled');
+    this.$.devModeConfirmationDialog.close();
+  }
+
+  protected onDevModeDialogCancel_(): void {
+    this.$.devMode.checked = false;
+    this.$.devModeConfirmationDialog.close();
   }
 
   private onInDevModeChanged_(_current: boolean, previous: boolean) {

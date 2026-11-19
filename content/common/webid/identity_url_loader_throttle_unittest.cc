@@ -4,6 +4,8 @@
 
 #include "content/common/webid/identity_url_loader_throttle.h"
 
+#include <optional>
+
 #include "base/strings/stringprintf.h"
 #include "base/test/scoped_feature_list.h"
 #include "base/test/task_environment.h"

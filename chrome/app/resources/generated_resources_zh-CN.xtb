@@ -6155,6 +6155,7 @@
 <translation id="5191094172448199359">您输入的 PIN 码不一致</translation>
 <translation id="5191251636205085390">了解和掌控旨在取代第三方 Cookie 的新技术</translation>
 <translation id="519185197579575131">使用 QT</translation>
+<translation id="51918995459521422"><ph name="ORIGIN" /> 想要下载多个文件</translation>
 <translation id="5192062846343383368">打开 Family Link 应用，查看您的监管设置</translation>
 <translation id="5193978546360574373">此操作会撤消对这部 Chromebook 上的 Google 云端硬盘（包括所有已可供离线访问的文件）的访问权限</translation>
 <translation id="5193988420012215838">已复制到剪贴板</translation>
@@ -12158,5 +12159,4 @@
 <translation id="998347228911661591">同步标签页分组</translation>
 <translation id="998747458861718449">检查(&amp;N)</translation>
 <translation id="8253800597652999148">访问和控制您的浏览数据，包括浏览历史、下载历史、cookie、表单数据、密码等</translation>
-<translation id="51918995459521422"><ph name="ORIGIN" /> 想要下载多个文件</translation>
 </translationbundle>

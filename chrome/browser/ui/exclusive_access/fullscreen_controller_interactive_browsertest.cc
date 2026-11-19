@@ -8,6 +8,8 @@
 #include "base/memory/raw_ptr.h"
 #include "base/test/bind.h"
 #include "base/test/metrics/histogram_tester.h"
+#include "base/test/scoped_feature_list.h"
+#include "base/test/test_future.h"
 #include "build/build_config.h"
 #include "chrome/browser/content_settings/host_content_settings_map_factory.h"
 #include "chrome/browser/preloading/scoped_prewarm_feature_list.h"
@@ -151,6 +153,9 @@ class FullscreenControllerInteractiveTest : public ExclusiveAccessTest {
  private:
   void ToggleTabFullscreen_Internal(bool enter_fullscreen,
                                     bool retry_until_success);
+
+  base::test::ScopedFeatureList feature_list_{
+      blink::features::kSuppressFullscreenFromUnfocusedView};
 };
 
 void FullscreenControllerInteractiveTest::ToggleTabFullscreen(

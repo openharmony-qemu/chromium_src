@@ -1718,9 +1718,18 @@ int HttpCache::Transaction::DoCacheReadResponseComplete(int result) {
                "responseStart", read_headers_since_);
 #endif
 
-  if (result != cache_buf_->size() ||
-      !HttpCache::ParseResponseInfo(cache_buf_->span(), &response_,
-                                    &truncated_)) {
+  bool cache_ok = (result == cache_buf_->size());
+
+  if (cache_ok) {
+    // Make sure we clear `response_` in case it has left over data;
+    // ParseResponseInfo expects a fresh object.
+    // See crbug.com/578664961
+    response_ = HttpResponseInfo();
+    cache_ok = HttpCache::ParseResponseInfo(cache_buf_->span(), &response_,
+                                            &truncated_);
+  }
+
+  if (!cache_ok) {
     return OnCacheReadError(result, true);
   }
 

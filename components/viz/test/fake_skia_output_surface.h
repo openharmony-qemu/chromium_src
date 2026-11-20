@@ -79,6 +79,9 @@ class FakeSkiaOutputSurface : public SkiaOutputSurface {
       base::OnceCallback<void(gfx::GpuFenceHandle)> return_release_fence_cb,
       const gfx::Rect& update_rect,
       bool is_overlay) override;
+#if BUILDFLAG(IS_OHOS)
+  bool HasOpenPaint() const override;
+#endif
   void MakePromiseSkImage(ImageContext* image_context,
                           bool force_rgbx) override;
   sk_sp<SkImage> MakePromiseSkImageFromRenderPass(
@@ -201,6 +204,11 @@ class FakeSkiaOutputSurface : public SkiaOutputSurface {
 
   // The current render pass id set by BeginPaintRenderPass.
   AggregatedRenderPassId current_render_pass_id_;
+
+#if BUILDFLAG(IS_OHOS)
+  // Whether a paint is open (BeginPaint* called, EndPaint not yet called).
+  bool paint_open_ = false;
+#endif
 
   // SkSurfaces for render passes, sk_surfaces_[0] is the root surface.
   base::flat_map<AggregatedRenderPassId, sk_sp<SkSurface>> sk_surfaces_;

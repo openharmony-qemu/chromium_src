@@ -332,11 +332,10 @@ int HostResolverManager::RequestImpl::DoGetParameters() {
                                           job_key_, ip_address_);
 
 #if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
-  if (parameters_.only_use_secure_fallback) {
+  if (parameters_.only_use_secure_fallback &&
+      resolver_->CanUseSecureDnsFallback(resolve_context())) {
     next_state_ = STATE_START_JOB;
-    if (resolver_->CanUseSecureDnsFallback(resolve_context())) {
-      tasks_.push_back(TaskType::SECURE_DNS_FALLBACK);
-    }
+    tasks_.push_back(TaskType::SECURE_DNS_FALLBACK);
     return OK;
   }
 #endif

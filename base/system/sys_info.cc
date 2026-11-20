@@ -35,6 +35,15 @@ int SysInfo::NumberOfEfficientProcessors() {
 
 // static
 ByteCount SysInfo::AmountOfPhysicalMemory() {
+#if BUILDFLAG(IS_ARKWEB)
+  // May be called before CommandLine::Init().
+  if (!base::CommandLine::InitializedForCurrentProcess()) {
+    if (g_amount_of_physical_memory_for_testing) {
+      return *g_amount_of_physical_memory_for_testing;
+    }
+    return AmountOfPhysicalMemoryImpl();
+  }
+#endif  // BUILDFLAG(IS_ARKWEB)
   if (base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kEnableLowEndDeviceMode)) {
     // Keep using 512MB as the simulated RAM amount for when users or tests have
@@ -54,6 +63,12 @@ ByteCount SysInfo::AmountOfPhysicalMemory() {
 
 // static
 ByteCount SysInfo::AmountOfAvailablePhysicalMemory() {
+#if BUILDFLAG(IS_ARKWEB)
+  // May be called before CommandLine::Init().
+  if (!base::CommandLine::InitializedForCurrentProcess()) {
+    return AmountOfAvailablePhysicalMemoryImpl();
+  }
+#endif  // BUILDFLAG(IS_ARKWEB)
   if (base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kEnableLowEndDeviceMode)) {
     // Estimate the available memory by subtracting our memory used estimate
@@ -69,6 +84,12 @@ ByteCount SysInfo::AmountOfAvailablePhysicalMemory() {
 }
 
 bool SysInfo::IsLowEndDevice() {
+#if BUILDFLAG(IS_ARKWEB)
+  // May be called before CommandLine::Init().
+  if (!base::CommandLine::InitializedForCurrentProcess()) {
+    return false;
+  }
+#endif  // BUILDFLAG(IS_ARKWEB)
   if (base::CommandLine::ForCurrentProcess()->HasSwitch(
           switches::kEnableLowEndDeviceMode)) {
     return true;

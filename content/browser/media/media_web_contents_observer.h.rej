@@ -1,5 +1,5 @@
 diff a/content/browser/media/media_web_contents_observer.h b/content/browser/media/media_web_contents_observer.h	(rejected hunks)
-@@ -54,13 +60,55 @@ namespace gfx {
+@@ -54,13 +60,35 @@ namespace gfx {
  class Size;
  }  // namespace gfx
  
@@ -29,26 +29,6 @@ diff a/content/browser/media/media_web_contents_observer.h b/content/browser/med
 +#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
 +class MediaPlayerListener;
 +#endif // ARKWEB_VIDEO_ASSISTANT
-+
-+// Used to authorize a frame to bypass the browser's audio service for
-+// audibility, when using `MediaFoundationRenderer`. This is stored as
-+// `DocumentUserData` on the `RenderFrameHost`.
-+class CONTENT_EXPORT AudibilityBypassAuthorization
-+    : public DocumentUserData<AudibilityBypassAuthorization> {
-+ public:
-+  ~AudibilityBypassAuthorization() override;
-+
-+  // Returns true if the given `rfh` has been authorized to bypass the
-+  // browser's audio service for audibility. This is used for renderers that
-+  // handle their own audio output, currently only `MediaFoundationRenderer` on
-+  // Windows.
-+  static bool IsAuthorized(RenderFrameHost* rfh);
-+
-+ private:
-+  friend class DocumentUserData<AudibilityBypassAuthorization>;
-+  explicit AudibilityBypassAuthorization(RenderFrameHost* rfh);
-+  DOCUMENT_USER_DATA_KEY_DECL();
-+};
 +
  // This class manages all RenderFrame based media related managers at the
  // browser side. It receives IPC messages from media RenderFrameObservers and

@@ -1,5 +1,5 @@
 diff a/content/browser/media/media_web_contents_observer_unittest.cc b/content/browser/media/media_web_contents_observer_unittest.cc	(rejected hunks)
-@@ -67,18 +107,26 @@ class MediaWebContentsObserverTest : public RenderViewHostImplTestHarness {
+@@ -67,18 +107,19 @@ class MediaWebContentsObserverTest : public RenderViewHostImplTestHarness {
  
    auto CreateAndAddPlayer(
        mojo::AssociatedRemote<media::mojom::MediaPlayerHost>& player_host,
@@ -14,13 +14,6 @@ diff a/content/browser/media/media_web_contents_observer_unittest.cc b/content/b
      return setup;
    }
  
-+  // Overload for tests that do not care about specific IDs.
-+  auto CreateAndAddPlayer(
-+      mojo::AssociatedRemote<media::mojom::MediaPlayerHost>& player_host)
-+      -> PlayerSetup {
-+    return CreateAndAddPlayer(player_host, next_player_id_++);
-+  }
-+
    void SetMediaMetadata(
        mojo::AssociatedRemote<media::mojom::MediaPlayerObserver>& observer,
        bool has_audio,

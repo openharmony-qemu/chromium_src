@@ -29,61 +29,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
      // transient user activation and the delegated token are both inactive.
      CHECK(owner_);  // See `owner_` invariants about `IsActive()`.
      // Consume any transient user activation and delegated fullscreen token.
-@@ -10064,29 +10209,38 @@ void RenderFrameHostImpl::CreateNewWindow(
-       /*window_screen_rect=*/std::nullopt);
- 
-   new_main_rfh->render_view_host()->RenderViewCreated(new_main_rfh);
- 
-   if (base::FeatureList::IsEnabled(blink::features::kCombineNewWindowIPCs)) {
--    // ShowCreatedWindow will return nullptr if the new WebContents has been
--    // destroyed, as described above (see NOTE).
-+    int routing_id = new_rwh->GetRoutingID();
-+
-+    // These can point to freed memory after the call to ShowCreatedWindow(), even
-+    // if that method returns non-null. Null them out here to prevent inadvertent
-+    // UAF in the future.
-+    new_frame_tree = nullptr;
-+    new_main_rfh = nullptr;
-+    new_rwh = nullptr;
-     WebContents* shown_contents = delegate()->ShowCreatedWindow(
--        this, new_rwh->GetRoutingID(), params->disposition, *params->features,
-+        this, routing_id, params->disposition, *params->features,
-         params->consumes_user_activation);
- 
--    if (!shown_contents) {
--      // These point to freed memory, so null them out to prevent inadvertent
--      // UAF in the future (see NOTE above).
--      new_frame_tree = nullptr;
--      new_main_rfh = nullptr;
--      new_rwh = nullptr;
--    } else if (new_main_rfh->GetView()) {
--      // Cannot populate window geometry until after ShowCreatedWindow().
--      reply->widget_screen_rect.emplace(
--          new_main_rfh->GetView()->GetViewBounds());
--      reply->window_screen_rect.emplace(
--          new_main_rfh->GetView()->GetBoundsInRootWindow());
--      reply->visual_properties = new_rwh->GetVisualProperties();
-+    // Cannot populate window geometry until after ShowCreatedWindow().
-+    if (shown_contents) {
-+      if (auto* shown_rfh = shown_contents->GetPrimaryMainFrame()) {
-+        if (auto* shown_rwh = static_cast<RenderFrameHostImpl*>(shown_rfh)
-+                                  ->GetLocalRenderWidgetHost()) {
-+          if (auto* shown_rwhv = shown_rwh->GetView()) {
-+            reply->widget_screen_rect.emplace(shown_rwhv->GetViewBounds());
-+            reply->window_screen_rect.emplace(
-+                static_cast<RenderWidgetHostViewBase*>(shown_rwhv)
-+                    ->GetBoundsInRootWindow());
-+            reply->visual_properties =
-+                static_cast<RenderWidgetHostImpl*>(shown_rwh)
-+                    ->GetVisualProperties();
-+          }
-+        }
-+      }
-     }
-   }
- 
-   std::move(callback).Run(mojom::CreateNewWindowStatus::kSuccess,
-                           std::move(reply));
 @@ -10386,13 +10540,19 @@ void RenderFrameHostImpl::SendFencedFrameReportingBeacon(
      return;
    }
@@ -124,41 +69,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
  void RenderFrameHostImpl::MaybeSendFencedFrameAutomaticReportingBeacon(
      NavigationRequest& navigation_request,
      blink::mojom::AutomaticBeaconType event_type) {
-@@ -13620,12 +13815,33 @@ RenderFrameHostImpl* RenderFrameHostImpl::GetOutermostMainFrame() {
-   return current;
- }
- 
- bool RenderFrameHostImpl::CanAccessFilesOfPageState(
-     const blink::PageState& state) {
-+  // Ensure that all of the files in the PageState were actually listed in the
-+  // GetReferencedFiles list, using a set to prune duplicates.
-+  // See https://crbug.com/487383169.
-+  std::vector<base::FilePath> all_files;
-+  if (!blink::GetAllFilesInPageState(state.ToEncodedData(), &all_files)) {
-+    // All files in the PageState weren't recovered due to parsing failures.
-+    // The renderer should be killed instead of proceeding with a PageState that
-+    // might still contain files that could be used without being validated.
-+    return false;
-+  }
-+  std::vector<base::FilePath> referenced_files = state.GetReferencedFiles();
-+  std::set<base::FilePath> referenced_file_set(referenced_files.begin(),
-+                                               referenced_files.end());
-+  for (const base::FilePath& file : all_files) {
-+    if (!referenced_file_set.contains(file)) {
-+      // Found a file that was not in the list to be validated, so the renderer
-+      // should be killed.
-+      return false;
-+    }
-+  }
-+
-   return ChildProcessSecurityPolicyImpl::GetInstance()->CanReadAllFiles(
--      GetProcess()->GetDeprecatedID(), state.GetReferencedFiles());
-+      GetProcess()->GetDeprecatedID(), referenced_files);
- }
- 
- void RenderFrameHostImpl::GrantFileAccessFromPageState(
-     const blink::PageState& state) {
-   GrantFileAccess(GetProcess()->GetDeprecatedID(), state.GetReferencedFiles());
 @@ -13769,11 +13985,17 @@ RenderFrameHostImpl::CreateURLLoaderFactoryParamsForMainWorld(
        this, config.origin(), config.isolation_info(),
        config.GetClientSecurityState(), config.GetCoepReporter(),

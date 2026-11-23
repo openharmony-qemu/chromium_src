@@ -11,14 +11,12 @@ diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_imp
    DCHECK(RenderThread::IsMainThread());
    blink_interface_registry_ = std::make_unique<BlinkInterfaceRegistryImpl>(
        registry_.GetWeakPtr(), associated_interfaces_.GetWeakPtr());
-@@ -3254,15 +3383,17 @@ void RenderFrameImpl::CommitSameDocumentNavigation(
+@@ -3254,15 +3383,15 @@ void RenderFrameImpl::CommitSameDocumentNavigation(
          &item_for_history_navigation, &load_type);
    }
  
    if (commit_status == blink::mojom::CommitResult::Ok) {
      base::WeakPtr<RenderFrameImpl> weak_this = weak_factory_.GetWeakPtr();
-+    base::WeakPtr<DocumentState> weak_document_state =
-+        document_state->GetWeakPtr();
      // Same-document navigations on data URLs loaded with a valid base URL
      // should keep the base URL as document URL.
      bool use_base_url_for_data_url =

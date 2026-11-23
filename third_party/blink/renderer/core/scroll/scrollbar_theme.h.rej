@@ -36,7 +36,7 @@ diff a/third_party/blink/renderer/core/scroll/scrollbar_theme.h b/third_party/bl
    virtual ~ScrollbarTheme() = default;
  
    // If true, then scrollbars with this theme will be painted every time
-@@ -238,26 +248,29 @@ class CORE_EXPORT ScrollbarTheme {
+@@ -238,11 +248,14 @@ class CORE_EXPORT ScrollbarTheme {
                                                       float scale) const {
      NOTREACHED();
    }
@@ -52,21 +52,3 @@ diff a/third_party/blink/renderer/core/scroll/scrollbar_theme.h b/third_party/bl
    virtual ScrollbarPart HitTest(const Scrollbar&, const gfx::Point&) const;
  
    virtual int TickmarkBorderWidth() const { return 0; }
-   // Paints the background of the track, not including tickmarks.
--  virtual void PaintTrackBackground(GraphicsContext&,
-+  virtual void PaintTrackBackground(const PaintInfo&,
-                                     const Scrollbar&,
-                                     const gfx::Rect&) {}
--  virtual void PaintButton(GraphicsContext&,
-+  virtual void PaintButton(const PaintInfo&,
-                            const Scrollbar&,
-                            const gfx::Rect&,
-                            ScrollbarPart) {}
- 
--  virtual void PaintTrackBackgroundAndButtons(GraphicsContext& context,
-+  virtual void PaintTrackBackgroundAndButtons(const PaintInfo&,
-                                               const Scrollbar&,
-                                               const gfx::Rect&);
- 
-  protected:
-   // For GetTheme().

@@ -70,6 +70,7 @@ class CORE_EXPORT SVGFilterElement final : public SVGElement,
  private:
   void SvgAttributeChanged(const SvgAttributeChangedParams&) override;
   void ChildrenChanged(const ChildrenChange&) override;
+  void DidChangeIsCanvasOrInCanvasSubtree(CanvasSubtreePropagation) final;
 
   LayoutObject* CreateLayoutObject(const ComputedStyle&) override;
 

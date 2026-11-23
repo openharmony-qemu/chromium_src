@@ -339,11 +339,6 @@ String DescriptionForBlockedByClientOrResponse(
     case ResourceRequestBlockedReason::kConversionRequest:
       detail = "ConversionRequest";
       break;
-#if BUILDFLAG(ARKWEB_SAFEBROWSING)
-    case ResourceRequestBlockedReason::kMaliciousUrl:
-      detail = "MaliciousUrl";
-      break;
-#endif  // ARKWEB_SAFEBROWSING
     case ResourceRequestBlockedReason::kSRIMessageSignatureMismatch:
       detail = "SRIMessageSignatureMismatch";
   }

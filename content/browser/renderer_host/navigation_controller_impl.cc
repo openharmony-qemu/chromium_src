@@ -2296,7 +2296,7 @@ void NavigationControllerImpl::UpdateNavigationEntryDetails(
   }
 #endif  
 #if BUILDFLAG(ARKWEB_SAFEBROWSING)
-  entry->set_extended_error_code(request ? request->GetNetExtendedErrorCode() : 0);
+  entry->set_malicious_url_blocked(request && request->IsMaliciousUrlBlocked());
 #endif
   entry->set_page_type((request && request->DidEncounterError())
                            ? PAGE_TYPE_ERROR

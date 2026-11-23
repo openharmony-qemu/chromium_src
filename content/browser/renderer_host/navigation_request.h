@@ -431,6 +431,9 @@ class CONTENT_EXPORT NavigationRequest
   bool IsExternalProtocol() override;
   net::Error GetNetErrorCode() override;
   int GetNetExtendedErrorCode() override;
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  bool IsMaliciousUrlBlocked() const override;
+#endif  // BUILDFLAG(ARKWEB_SAFEBROWSING)
   std::optional<ErrorNavigationTrigger> GetErrorNavigationTrigger() override;
   RenderFrameHostImpl* GetRenderFrameHost() const override;
   bool IsSameDocument() const override;
@@ -2681,6 +2684,10 @@ class CONTENT_EXPORT NavigationRequest
   bool has_stale_copy_in_cache_ = false;
   net::Error net_error_ = net::OK;
   int extended_error_code_ = 0;
+
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  bool malicious_url_blocked_ = false;
+#endif
 
   // The trigger for the error navigation.
   std::optional<ErrorNavigationTrigger> error_navigation_trigger_;

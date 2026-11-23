@@ -56,6 +56,9 @@ bool URLLoaderCompletionStatus::operator==(
 #if BUILDFLAG(ARKWEB_SCHEME_HANDLER)
          custom_error_code == rhs.custom_error_code &&
 #endif
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+         malicious_url_blocked == rhs.malicious_url_blocked &&
+#endif
          should_collapse_initiator == rhs.should_collapse_initiator;
 }
 
@@ -69,6 +72,9 @@ void URLLoaderCompletionStatus::WriteIntoTrace(
   dict.Add("decoded_body_length", decoded_body_length);
 #if BUILDFLAG(ARKWEB_SCHEME_HANDLER)
   dict.Add("custom_error_code", custom_error_code);
+#endif
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  dict.Add("malicious_url_blocked", malicious_url_blocked);
 #endif
 }
 

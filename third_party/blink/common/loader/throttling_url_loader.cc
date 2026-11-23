@@ -921,6 +921,12 @@ void ThrottlingURLLoader::CancelWithExtendedError(
   network::URLLoaderCompletionStatus status;
   status.error_code = error_code;
   status.completion_time = base::TimeTicks::Now();
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  if (custom_reason == network::kMaliciousUrlBlockedReason) {
+    status.malicious_url_blocked = true;
+    custom_reason = {};
+  }
+#endif
   status.extended_error_code = extended_reason_code;
 
   deferred_stage_ = DEFERRED_NONE;

@@ -323,6 +323,10 @@ class CONTENT_EXPORT NavigationHandle : public base::SupportsUserData {
   // The details why `net::Error` was emitted.
   virtual int GetNetExtendedErrorCode() = 0;
 
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  virtual bool IsMaliciousUrlBlocked() const { return false; }
+#endif  // BUILDFLAG(ARKWEB_SAFEBROWSING)
+
   // The trigger for early cancellation of a navigation. Note that despite the
   // name, this might be set even when `GetNetErrorCode()` is returning
   // `net::OK`, and this might not be set even when `GetNetErrorCode()` is not

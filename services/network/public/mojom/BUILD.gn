@@ -755,6 +755,10 @@ mojom("url_loader_base") {
     enabled_features += [ "arkweb_scheme_handler" ]
   }
 
+  if (arkweb_safebrowsing) {
+    enabled_features += [ "arkweb_safebrowsing" ]
+  }
+
   # Shared by cpp_typemaps and blink_cpp_typemaps.
   shared_typemaps = [
     {
@@ -1862,6 +1866,10 @@ mojom("mojom") {
 
   if (arkweb_ext_network_connection) {
     enabled_features += [ "arkweb_ext_network_connection" ]
+  }
+
+  if (arkweb_safebrowsing) {
+    enabled_features += [ "arkweb_safebrowsing" ]
   }
 
   if (defined(arkweb_ext_navigation) && arkweb_ext_navigation) {

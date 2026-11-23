@@ -60,6 +60,9 @@ bool StructTraits<network::mojom::URLLoaderCompletionStatusDataView,
 #if BUILDFLAG(ARKWEB_SCHEME_HANDLER)
   out->custom_error_code = data.custom_error_code();
 #endif
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  out->malicious_url_blocked = data.malicious_url_blocked();
+#endif
   return true;
 }
 

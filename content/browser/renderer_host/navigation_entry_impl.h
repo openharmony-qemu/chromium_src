@@ -550,8 +550,8 @@ class CONTENT_EXPORT NavigationEntryImpl : public NavigationEntry {
 #endif
 
 #if BUILDFLAG(ARKWEB_SAFEBROWSING)
-  int GetExtendedErrorCode() const override { return extended_error_code_; }
-  void set_extended_error_code(int extended_error_code) { extended_error_code_ = extended_error_code; }
+  bool IsMaliciousUrlBlocked() const override { return malicious_url_blocked_; }
+  void set_malicious_url_blocked(bool blocked) { malicious_url_blocked_ = blocked; }
 #endif
 
  private:
@@ -705,7 +705,7 @@ class CONTENT_EXPORT NavigationEntryImpl : public NavigationEntry {
 #endif
 
 #if BUILDFLAG(ARKWEB_SAFEBROWSING)
-  int extended_error_code_ = 0;
+  bool malicious_url_blocked_ = false;
 #endif
 };
 

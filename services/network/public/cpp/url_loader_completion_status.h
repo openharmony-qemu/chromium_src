@@ -30,6 +30,10 @@
 
 namespace network {
 
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+inline constexpr char kMaliciousUrlBlockedReason[] = "malicious_url_blocked";
+#endif
+
 // NOTE: When adding/removing fields to this struct, don't forget to update
 // services/network/public/cpp/network_ipc_param_traits.h and the equals (==)
 // operator below.
@@ -126,6 +130,10 @@ struct COMPONENT_EXPORT(NETWORK_CPP_BASE) URLLoaderCompletionStatus {
 
 #if BUILDFLAG(ARKWEB_SCHEME_HANDLER)
   int custom_error_code = 0;
+#endif
+
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  bool malicious_url_blocked = false;
 #endif
 
 #if BUILDFLAG(ARKWEB_EXT_NAVIGATION)

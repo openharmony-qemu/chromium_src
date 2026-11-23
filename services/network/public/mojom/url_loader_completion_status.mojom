@@ -89,6 +89,9 @@ struct URLLoaderCompletionStatus {
   [EnableIf = arkweb_scheme_handler]
   int32 custom_error_code = 0;
 
+  [EnableIf = arkweb_safebrowsing]
+  bool malicious_url_blocked = false;
+
   // Navigation info collection fields
   [EnableIf = arkweb_ext_navigation]
   NavigationInfo? navigation_info;

@@ -5501,6 +5501,9 @@ void NavigationRequest::OnRequestFailedInternal(
   net_error_ = static_cast<net::Error>(status.error_code);
   extended_error_code_ = status.extended_error_code;
   resolve_error_info_ = status.resolve_error_info;
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  malicious_url_blocked_ = status.malicious_url_blocked;
+#endif
   navigation_handle_timing_.request_failed_time = base::TimeTicks::Now();
 
 #if BUILDFLAG(ARKWEB_EXT_NAVIGATION)

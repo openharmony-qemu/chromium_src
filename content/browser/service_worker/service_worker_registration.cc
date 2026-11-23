@@ -6,6 +6,7 @@
 
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/check_is_test.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback_helpers.h"
@@ -510,6 +511,16 @@ void ServiceWorkerRegistration::ActivateWaitingVersion(bool delay) {
   DCHECK(IsReadyToActivate());
   should_activate_when_ready_ = false;
   lame_duck_timer_.Stop();
+
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+  // Protect `this` as a speculative fix for crbug.com/1159778.
+  // There may be a situation where running the following algorithm could remove
+  // all references to `this` and `this` may be destructed before
+  // ContinueActivation().
+  // TODO(crbug.com/1159778): Confirm the above speculation then update the
+  // comment, or remove the protection if it's not the case.
+  scoped_refptr<ServiceWorkerRegistration> protect(this);
+#endif
 
   scoped_refptr<ServiceWorkerVersion> activating_version = waiting_version();
   scoped_refptr<ServiceWorkerVersion> exiting_version = active_version();

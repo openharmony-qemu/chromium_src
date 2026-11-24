@@ -355,6 +355,10 @@ InputHandlerScrollResult InputHandler::ScrollUpdate(
   TRACE_EVENT("cc", "InputHandler::ScrollUpdate", "dx", scroll_state.delta_x(),
               "dy", scroll_state.delta_y(), "granularity",
               scroll_state.delta_granularity());
+#if BUILDFLAG(ARKWEB_PDF)
+  InputHandlerUtils::pdf_delta_x_ = scroll_state.delta_x();
+  InputHandlerUtils::pdf_delta_y_ = scroll_state.delta_y();
+#endif
 
   if (!CurrentlyScrollingNode())
     return InputHandlerScrollResult();

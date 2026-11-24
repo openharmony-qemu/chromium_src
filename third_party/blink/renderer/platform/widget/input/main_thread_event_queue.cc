@@ -978,9 +978,16 @@ void MainThreadEventQueue::SetNeedsMainFrame(cc::BeginMainFrameReason reason,
           FROM_HERE, kMaxRafDelay,
           base::BindOnce(&MainThreadEventQueue::RafFallbackTimerFired, this));
     }
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
     if (client_) {
       client_->SetNeedsMainFrame(reason, urgent);
+    } else {
+      TRACE_EVENT0("input", "MainThreadEventQueue::SetNeedsMainFrame failed");
     }
+#else
+    if (client_)
+      client_->SetNeedsMainFrame(reason, urgent);
+#endif
     return;
   }
 

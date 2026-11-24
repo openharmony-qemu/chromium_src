@@ -1,5 +1,5 @@
 diff a/cc/input/input_handler.cc b/cc/input/input_handler.cc	(rejected hunks)
-@@ -338,12 +341,16 @@ InputHandler::ScrollStatus InputHandler::RootScrollBegin(
+@@ -338,16 +341,16 @@ InputHandler::ScrollStatus InputHandler::RootScrollBegin(
  InputHandlerScrollResult InputHandler::ScrollUpdate(
      ScrollState scroll_state,
      base::TimeDelta delayed_by) {
@@ -8,10 +8,10 @@ diff a/cc/input/input_handler.cc b/cc/input/input_handler.cc	(rejected hunks)
 -  TRACE_EVENT2("cc", "InputHandler::ScrollUpdate", "dx", scroll_state.delta_x(),
 +  OHOS_TRACE_EVENT2("cc", "InputHandler::ScrollUpdate", "dx", scroll_state.delta_x(),
                 "dy", scroll_state.delta_y());
-+#if BUILDFLAG(ARKWEB_PDF)
-+  InputHandlerUtils::pdf_delta_x_ = scroll_state.delta_x();
-+  InputHandlerUtils::pdf_delta_y_ = scroll_state.delta_y();
-+#endif
+ #if BUILDFLAG(ARKWEB_PDF)
+   InputHandlerUtils::pdf_delta_x_ = scroll_state.delta_x();
+   InputHandlerUtils::pdf_delta_y_ = scroll_state.delta_y();
+ #endif
  
    if (!CurrentlyScrollingNode())
      return InputHandlerScrollResult();

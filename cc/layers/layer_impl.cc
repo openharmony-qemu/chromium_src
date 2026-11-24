@@ -512,6 +512,11 @@ void LayerImpl::CopyPropertiesTo(LayerImpl* layer) const {
     // Ensure updates also propagate to the display tree on its next update.
     layer->SetNeedsPushProperties(changed_properties_);
   }
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  layer->layer_impl_utils()->SetShouldInterceptTouchEvent(
+      layer_impl_utils_->ShouldInterceptTouchEvent());
+#endif
 }
 
 void LayerImpl::MovePropertiesToActiveLayer(LayerImpl* active_layer) {
@@ -523,6 +528,12 @@ bool LayerImpl::IsAffectedByPageScale() const {
   return transform_tree.Node(transform_tree_index())
       .in_subtree_of_page_scale_layer;
 }
+
+#if BUILDFLAG(ARKWEB_WEBGL)
+bool LayerImpl::ShouldDeferImplInvalidation() const {
+  return false;
+}
+#endif
 
 DamageReasonSet LayerImpl::GetDamageReasonsFromLayerPropertyChange() const {
   DamageReasonSet reasons;

@@ -2833,13 +2833,35 @@ void WebMediaPlayerImpl::SuspendForFrameClosed() {
   UpdatePlayState();
 }
 
+#if !BUILDFLAG(ARKWEB_BFCACHE)
 void WebMediaPlayerImpl::OnPageShown() {
+#else
+void WebMediaPlayerImpl::OnPageShown(bool restoring_in_bfcache) {
+#endif // BUILDFLAG(ARKWEB_BFCACHE)
   DCHECK(main_task_runner_->BelongsToCurrentThread());
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+  LOG(INFO) << "OhMedia::WebMediaPlayerImpl::OnPageShown()"
+            << " delegate_id_:" << delegate_id_;
+#endif // ARKWEB_MEDIA
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  if (client_) {
+    client_->OnPageVisibilityChanged();
+  }
+#endif // ARKWEB_VIDEO_ASSISTANT
+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
+  if (AsWebMediaPlayerImplExt()) {
+    AsWebMediaPlayerImplExt()->ResumeDmaBuffer();
+  }
+#endif  // ARKWEB_MEDIA_DMABUF
 
   // Foreground videos don't require user gesture to continue playback.
   allow_background_video_playback_ = true;
 
   was_suspended_for_frame_closed_or_frozen_ = false;
+
+  webMediaPlayerImplUtils_->ResumeCdmSessionExt();
 
   if (watch_time_reporter_)
     watch_time_reporter_->OnShown();
@@ -2910,11 +2932,13 @@ void WebMediaPlayerImpl::OnIdleTimeout() {
   }
 
   UpdatePlayState();
+  webMediaPlayerImplUtils_->OnIdleTimeoutExt();
 }
 
 void WebMediaPlayerImpl::OnFrameShown() {
   DCHECK(main_task_runner_->BelongsToCurrentThread());
   is_frame_hidden_ = false;
+  webMediaPlayerImplUtils_->OnFrameShownExt();
 
   // Foreground videos don't require user gesture to continue playback.
   allow_background_video_playback_ = true;
@@ -2937,9 +2961,10 @@ void WebMediaPlayerImpl::OnFrameShown() {
 void WebMediaPlayerImpl::OnFrameHidden() {
   DCHECK(main_task_runner_->BelongsToCurrentThread());
   is_frame_hidden_ = true;
+  webMediaPlayerImplUtils_->OnFrameHiddenExt();
 
   // Backgrounding a video requires a user gesture to resume playback.
-  if (IsFrameHidden()) {
+  if (IsHidden()) {
     allow_background_video_playback_ = false;
   }
 
@@ -3818,7 +3843,7 @@ bool WebMediaPlayerImpl::IsPageHidden() const {
   return delegate_->IsPageHidden();
 }
 
-bool WebMediaPlayerImpl::IsFrameHidden() const {
+bool WebMediaPlayerImpl::IsHidden() const {
   DCHECK(main_task_runner_->BelongsToCurrentThread());
   return is_frame_hidden_;
 }

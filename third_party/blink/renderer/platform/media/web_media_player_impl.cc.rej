@@ -34,84 +34,6 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/thir
        video_layer_ = cc::VideoLayer::Create(
            compositor_.get(),
            pipeline_metadata_.video_decoder_config.video_transformation());
-@@ -2564,19 +2720,42 @@ void WebMediaPlayerImpl::SuspendForFrameClosed() {
-   was_suspended_for_frame_closed_or_frozen_ = true;
-   UpdateBackgroundVideoOptimizationState();
-   UpdatePlayState();
- }
- 
-+#if !BUILDFLAG(ARKWEB_BFCACHE)
- void WebMediaPlayerImpl::OnPageShown() {
-+#else
-+void WebMediaPlayerImpl::OnPageShown(bool restoring_in_bfcache) {
-+#endif // BUILDFLAG(ARKWEB_BFCACHE)
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
-+
-+#if BUILDFLAG(ARKWEB_MEDIA)
-+  LOG(INFO) << "OhMedia::WebMediaPlayerImpl::OnPageShown()"
-+            << " delegate_id_:" << delegate_id_;
-+#endif // ARKWEB_MEDIA
-+
-+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-+  if (client_) {
-+    client_->OnPageVisibilityChanged();
-+  }
-+#endif // ARKWEB_VIDEO_ASSISTANT
-+#if BUILDFLAG(ARKWEB_MEDIA_DMABUF)
-+  if (AsWebMediaPlayerImplExt()) {
-+    AsWebMediaPlayerImplExt()->ResumeDmaBuffer();
-+  }
-+#endif  // ARKWEB_MEDIA_DMABUF
-+
-   background_pause_timer_.Stop();
- 
-   // Foreground videos don't require user gesture to continue playback.
-   video_locked_when_paused_when_hidden_ = false;
- 
-   was_suspended_for_frame_closed_or_frozen_ = false;
- 
-+  webMediaPlayerImplUtils_->ResumeCdmSessionExt();
-+
-   if (watch_time_reporter_)
-     watch_time_reporter_->OnShown();
- 
-   if (video_decode_stats_reporter_)
-     video_decode_stats_reporter_->OnShown();
-@@ -2622,15 +2821,17 @@ void WebMediaPlayerImpl::OnIdleTimeout() {
-     delegate_->ClearStaleFlag(delegate_id_);
-     return;
-   }
- 
-   UpdatePlayState();
-+  webMediaPlayerImplUtils_->OnIdleTimeoutExt();
- }
- 
- void WebMediaPlayerImpl::OnFrameShown() {
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
-   background_pause_timer_.Stop();
-+  webMediaPlayerImplUtils_->OnFrameShownExt();
- 
-   // Foreground videos don't require user gesture to continue playback.
-   video_locked_when_paused_when_hidden_ = false;
- 
-   was_suspended_for_frame_closed_or_frozen_ = false;
-@@ -2648,13 +2849,15 @@ void WebMediaPlayerImpl::OnFrameShown() {
-   UpdatePlayState();
- }
- 
- void WebMediaPlayerImpl::OnFrameHidden() {
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
-+  webMediaPlayerImplUtils_->OnFrameHiddenExt();
-+
- 
-   // Backgrounding a video requires a user gesture to resume playback.
--  if (IsFrameHidden()) {
-+  if (IsHidden()) {
-     video_locked_when_paused_when_hidden_ = true;
-   }
- 
-   if (watch_time_reporter_) {
-     watch_time_reporter_->OnHidden();
 @@ -2977,14 +3201,24 @@ void WebMediaPlayerImpl::StartPipeline() {
            frame_->GetDocument().GetReferrerPolicy(),
            GURL(frame_->GetDocument().OutgoingReferrer().Utf8()),
@@ -137,16 +59,3 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_impl.cc b/thir
  
    if (!create_demuxer_error.is_ok()) {
      return OnError(std::move(create_demuxer_error));
-@@ -3536,11 +3784,11 @@ bool WebMediaPlayerImpl::IsPageHidden() const {
-   }
-   return delegate_->IsPageHidden() &&
-          !was_suspended_for_frame_closed_or_frozen_;
- }
- 
--bool WebMediaPlayerImpl::IsFrameHidden() const {
-+bool WebMediaPlayerImpl::IsHidden() const {
-   DCHECK(main_task_runner_->BelongsToCurrentThread());
-   if (base::FeatureList::IsEnabled(media::kSuspendMediaForFrozenFrames)) {
-     return delegate_->IsFrameHidden();
-   }
-   return delegate_->IsFrameHidden() &&

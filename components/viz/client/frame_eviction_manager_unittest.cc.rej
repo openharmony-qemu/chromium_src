@@ -1,5 +1,5 @@
 diff a/components/viz/client/frame_eviction_manager_unittest.cc b/components/viz/client/frame_eviction_manager_unittest.cc	(rejected hunks)
-@@ -2,17 +2,22 @@
+@@ -2,20 +2,22 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
  
@@ -15,9 +15,9 @@ diff a/components/viz/client/frame_eviction_manager_unittest.cc b/components/viz
 +#include "base/trace_event/memory_dump_request_args.h"
 +#include "base/trace_event/process_memory_dump.h"
  #include "testing/gtest/include/gtest/gtest.h"
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+#include "components/viz/common/viz_utils.h"
-+#endif
+ #if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+ #include "components/viz/common/viz_utils.h"
+ #endif
  
  namespace viz {
  

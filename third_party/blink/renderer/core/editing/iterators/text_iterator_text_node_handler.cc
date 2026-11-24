@@ -192,6 +192,10 @@ void TextIteratorTextNodeHandler::HandleTextNodeInRange(const Text* node,
                      "unlayouted LayoutBlockFlow. node="
                   << text_node_;
   if (!mapping) [[unlikely]] {
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    LOG_FEEDBACK(ERROR) << "We have LayoutText outside LayoutBlockFlow "
+                        << text_node_;
+#endif
     return;
   }
 

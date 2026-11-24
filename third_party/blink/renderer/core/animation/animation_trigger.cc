@@ -232,6 +232,7 @@ void AnimationTrigger::RemoveAnimations() {
 void AnimationTrigger::UpdateBehaviorMap(Animation& animation,
                                          Behavior activate_behavior,
                                          Behavior deactivate_behavior) {
+  CHECK(!forbid_behavior_map_updates_);
   animation_behavior_map_.Set(
       &animation, std::make_pair<>(activate_behavior, deactivate_behavior));
 }

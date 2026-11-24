@@ -5,6 +5,9 @@
 #include "ui/events/gestures/blink/web_gesture_curve_impl.h"
 
 #include <limits.h>
+#include <list>
+#include <tuple>
+#include <sstream>
 
 #include <utility>
 
@@ -15,6 +18,13 @@
 #include "ui/events/gestures/fling_curve.h"
 #include "ui/events/gestures/physics_based_fling_curve.h"
 #include "ui/events/mobile_scroller.h"
+#include "arkweb/chromium_ext/ui/gl/events/native_scroller_ohos.h"
+#include "arkweb/build/features/features.h"
+
+#if BUILDFLAG(ARKWEB_FLING)
+#include "base/system/sys_info.h"
+#include "arkweb/chromium_ext/ui/events/gestures/blink/native_scroller_ohos_device_source_util.h"
+#endif  // BUILDFLAG(ARKWEB_FLING)
 
 using blink::WebGestureCurve;
 

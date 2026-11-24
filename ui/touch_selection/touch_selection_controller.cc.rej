@@ -1,5 +1,5 @@
 diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/touch_selection_controller.cc	(rejected hunks)
-@@ -4,17 +4,28 @@
+@@ -4,25 +4,28 @@
  
  #include "ui/touch_selection/touch_selection_controller.h"
  
@@ -10,19 +10,19 @@ diff a/ui/touch_selection/touch_selection_controller.cc b/ui/touch_selection/tou
 +#endif
  #include "base/auto_reset.h"
  #include "base/check_op.h"
-+#include "base/memory/weak_auto_reset.h"
+ #include "base/memory/weak_auto_reset.h"
  #include "base/metrics/user_metrics.h"
  #include "base/notreached.h"
  #include "build/build_config.h"
  #include "ui/touch_selection/touch_selection_metrics.h"
  
-+#if BUILDFLAG(ARKWEB_MENU)
-+#include "base/logging.h"
-+#endif
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/ui/touch_selection/touch_selection_controller_utils.h"
-+#endif
-+
+ #if BUILDFLAG(ARKWEB_MENU)
+ #include "base/logging.h"
+ #endif
+ #if BUILDFLAG(IS_ARKWEB)
+ #include "arkweb/chromium_ext/ui/touch_selection/touch_selection_controller_utils.h"
+ #endif
+ 
  namespace ui {
  namespace {
  

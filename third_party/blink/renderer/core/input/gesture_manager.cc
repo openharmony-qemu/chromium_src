@@ -357,6 +357,14 @@ WebInputEventResult GestureManager::HandleGestureTap(
   mouse_event_manager_->SetClickCount(gesture_event.TapCount());
 
   if (!suppress_mouse_events_from_gestures_) {
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+    if (selection_controller_->HandleGestureTapIfSelectionExist(
+            MouseEventWithHitTestResults(fake_mouse_down,
+                                         current_hit_test_location,
+                                         current_hit_test))) {
+      return WebInputEventResult::kHandledSystem;
+    }
+#endif  // ARKWEB_CLIPBOARD
     mouse_down_event_result =
         mouse_event_manager_->SetElementUnderMouseAndDispatchMouseEvent(
             current_hit_test.InnerPossiblyPseudoElement(),

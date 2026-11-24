@@ -237,7 +237,7 @@ void VideoCaptureController::AddClient(
                 << ", params.requested_format = "
                 << media::VideoCaptureFormat::ToString(params.requested_format);
   EmitLogMessage(string_stream.str(), 1);
-
+  LOG(INFO) << string_stream.str();
   // Params received from a renderer will have been validated by
   // VideoCaptureHost, so here we can just require validity.
   CHECK(params.IsValid(), base::NotFatalUntil::M152);

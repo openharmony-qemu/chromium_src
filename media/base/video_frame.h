@@ -72,6 +72,14 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
     kV = 2,
     kATriPlanar = kV,
     kA = 3,
+
+    kYPlane = kY,
+    kARGBPlane = kARGB,
+    kUPlane = kU,
+    kUVPlane = kUV,
+    kVPlane = kV,
+    kAPlaneTriPlanar = kATriPlanar,
+    kAPlane = kA,
   };
 
   // These values are persisted to logs. Entries should not be renumbered and
@@ -850,6 +858,11 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
 
   // Allocation which makes up |data_| planes for self-allocated frames.
   std::unique_ptr<uint8_t, base::UncheckedFreeDeleter> private_data_;
+
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  friend class ConvertAndScaleFrameTest;
+  friend class OHOSMediaCodecBridgeImplTest;
+#endif
 };
 
 }  // namespace media

@@ -67,8 +67,9 @@ SharedImageStub::SharedImageStub(GpuChannel* channel, int32_t route_id)
           command_buffer_id_,
           channel_->client_tracing_id(),
           channel_->gpu_channel_manager()->peak_memory_monitor(),
-          GpuPeakMemoryAllocationSource::SHARED_IMAGE_STUB)) {
-}
+          GpuPeakMemoryAllocationSource::SHARED_IMAGE_STUB)),
+      create_shared_image_(false),
+      gl_color_space_(false) {}
 
 SharedImageStub::~SharedImageStub() {
   channel_->scheduler()->DestroySequence(sequence_);

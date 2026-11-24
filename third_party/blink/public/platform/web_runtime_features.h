@@ -33,6 +33,7 @@
 
 #include <string_view>
 
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/public/platform/web_common.h"
 #include "third_party/blink/public/platform/web_runtime_features_base.h"
 

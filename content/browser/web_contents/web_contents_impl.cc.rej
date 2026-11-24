@@ -1,20 +1,4 @@
 diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc	(rejected hunks)
-@@ -755,10 +788,15 @@ class JavaScriptDialogDismissNotifier {
-   JavaScriptDialogDismissNotifier& operator=(
-       const JavaScriptDialogDismissNotifier&) = delete;
- 
-   ~JavaScriptDialogDismissNotifier() {
-     for (auto& callback : callbacks_) {
-+#if BUILDFLAG(IS_ARKWEB)
-+      if (callback.is_null()) {
-+        continue;
-+      }
-+#endif
-       std::move(callback).Run();
-     }
-   }
- 
-   void NotifyOnDismiss(base::OnceClosure callback) {
 @@ -1349,11 +1387,13 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
            std::make_unique<FencedFrameViewportObserver>(this)) {
    TRACE_EVENT0("content", "WebContentsImpl::WebContentsImpl");

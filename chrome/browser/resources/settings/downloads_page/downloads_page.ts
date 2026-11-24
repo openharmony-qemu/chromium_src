@@ -48,7 +48,7 @@ export class SettingsDownloadsPageElement extends
 
       downloadDefaultDirectoryPref_: {type: Object},
 
-      // <if expr="is_chromeos">
+      // <if expr="is_chromeos or is_ohos">
       /**
        * The download location string that is suitable to display in the UI.
        */
@@ -67,7 +67,7 @@ export class SettingsDownloadsPageElement extends
   protected accessor downloadDefaultDirectoryPref_:
       chrome.settingsPrivate.PrefObject<string>|undefined = undefined;
 
-  // <if expr="is_chromeos">
+  // <if expr="is_chromeos or is_ohos">
   protected accessor downloadLocation_: string = '';
   // </if>
 
@@ -83,7 +83,7 @@ export class SettingsDownloadsPageElement extends
     this.mirrorPref(
         'download.default_directory', 'downloadDefaultDirectoryPref_');
 
-    // <if expr="is_chromeos">
+    // <if expr="is_chromeos or is_ohos">
     this.addPrefObserver<string>('download.default_directory', pref => {
       this.browserProxy_.getDownloadLocationText(pref.value).then(text => {
         this.downloadLocation_ = text;

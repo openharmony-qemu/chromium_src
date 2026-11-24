@@ -506,3 +506,10 @@ third_party/rust/target/
 /third_party/xnnpack/src
 /third_party/zstd/src
 /v8
+
+# Resolving the "Red" Git Status After Compilation
+ohos_sdk/llvm/
+ohos_sdk/ohos-sdk/
+ohos_sdk/openharmony/
+ohos_sdk/rust-toolchain/
+ohos_sdk/sdk/

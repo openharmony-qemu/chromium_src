@@ -122,6 +122,12 @@ int DnsUDPAttempt::DoConnectComplete(int rv) {
     return ERR_CONNECTION_REFUSED;
   }
   next_state_ = STATE_SEND_QUERY;
+#if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+  IPEndPoint local_address;
+  if (socket_->GetLocalAddress(&local_address) == OK) {
+    udp_tracker_->RecordLocalAddress(local_address);
+  }
+#endif  // BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
   return OK;
 }
 

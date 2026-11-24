@@ -2,8 +2,6 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "net/dns/host_resolver_manager_unittest.h"
-
 #include <algorithm>
 #include <array>
 #include <iterator>

@@ -271,6 +271,10 @@ class PLATFORM_EXPORT FontCache final {
   friend class FontGlobalContext;
   FontCache();
 
+#if BUILDFLAG(ARKWEB_CSS_FONT)
+  static void TypefaceCacheClear();
+#endif
+
   // FIXME: This method should eventually be removed.
   const FontPlatformData* GetFontPlatformData(
       const FontDescription&,

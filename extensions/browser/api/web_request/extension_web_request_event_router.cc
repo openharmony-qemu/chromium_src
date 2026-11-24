@@ -2010,6 +2010,11 @@ void WebRequestEventRouter::OnEventHandled(
   // blocking listeners have responded. See crbug.com/412695438.
   if (listener->IsBlocking() &&
       listener->blocked_requests.erase(request_id) > 0) {
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+    LOG(INFO) << kWebRequestApiLogTag
+              << " webRequest.OnEventHandled:" << event_name << " by extension:"
+              << extension_id;
+#endif
     DecrementBlockCount(extension_id, event_name, request_id,
                         std::move(response), listener->extra_info_spec);
   }

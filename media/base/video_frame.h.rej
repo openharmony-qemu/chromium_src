@@ -12,29 +12,6 @@ diff a/media/base/video_frame.h b/media/base/video_frame.h	(rejected hunks)
  
  namespace gfx {
  struct GpuMemoryBufferHandle;
-@@ -68,11 +68,21 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
-   static constexpr size_t kFrameSizePadding = 16;
- 
-   static constexpr size_t kFrameAddressAlignment =
-       VideoFrameLayout::kBufferAddressAlignment;
- 
--  static constexpr size_t kMaxPlanes = 4;
-+  enum {
-+    kMaxPlanes = 4,
-+
-+    kYPlane = 0,
-+    kARGBPlane = kYPlane,
-+    kUPlane = 1,
-+    kUVPlane = kUPlane,
-+    kVPlane = 2,
-+    kAPlaneTriPlanar = kVPlane,
-+    kAPlane = 3,
-+  };
- 
-   enum Plane : uint8_t {
-     kY = 0,
-     kARGB = kY,
-     kU = 1,
 @@ -658,24 +668,25 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
    bool is_mappable_si_enabled() const {
      return wrapped_frame_ ? wrapped_frame_->is_mappable_si_enabled()
@@ -62,7 +39,7 @@ diff a/media/base/video_frame.h b/media/base/video_frame.h	(rejected hunks)
    // plane buffer specified by visible_rect().origin(). Memory is owned by
    // VideoFrame object and must not be freed by the caller.
    const uint8_t* visible_data(size_t plane) const;
-@@ -931,17 +945,23 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
+@@ -931,23 +945,23 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
    const ID unique_id_;
  
    gfx::ColorSpace color_space_;
@@ -76,12 +53,12 @@ diff a/media/base/video_frame.h b/media/base/video_frame.h	(rejected hunks)
  
    // Allocation which makes up |data_| planes for self-allocated frames.
    std::unique_ptr<uint8_t, base::UncheckedFreeDeleter> private_data_;
-+
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
-+  friend class ConvertAndScaleFrameTest;
-+  friend class OHOSMediaCodecBridgeImplTest;
-+#endif
-+
+ 
+ #if BUILDFLAG(ARKWEB_UNITTESTS)
+   friend class ConvertAndScaleFrameTest;
+   friend class OHOSMediaCodecBridgeImplTest;
+ #endif
+ 
  };
  
  }  // namespace media

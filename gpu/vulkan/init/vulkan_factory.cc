@@ -26,13 +26,19 @@
 #include "gpu/vulkan/mac/vulkan_implementation_mac.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_VULKAN)
+#include "arkweb/chromium_ext/gpu/vulkan/ohos/vulkan_implementation_ohos.h"
+#endif
+
 namespace gpu {
 
 std::unique_ptr<VulkanImplementation> CreateVulkanImplementation(
     bool use_swiftshader,
     bool allow_protected_memory,
     bool force_native) {
-#if BUILDFLAG(IS_OZONE)
+#if BUILDFLAG(ARKWEB_VULKAN)
+  return std::make_unique<gpu::VulkanImplementationOhos>();
+#elif BUILDFLAG(IS_OZONE)
   return ui::OzonePlatform::GetInstance()
       ->GetSurfaceFactoryOzone()
       ->CreateVulkanImplementation(use_swiftshader, allow_protected_memory);

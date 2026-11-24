@@ -17,14 +17,14 @@ diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/brows
  // static
  RenderProcessHost* RenderProcessHostImpl::CreateRenderProcessHost(
      BrowserContext* browser_context,
-@@ -4117,33 +4284,65 @@ void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
+@@ -4117,35 +4284,65 @@ void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
  
    if (IsReady()) {
      DCHECK(!sent_render_process_ready_);
      sent_render_process_ready_ = true;
      // Send RenderProcessReady only if we already received the process handle.
-+    LOG(INFO) << "[RenderPipeline] RenderProcessReady (from channel connected): pid="
-+ 	            << GetProcess().Pid() << ", GetID()=" << GetID();
+     LOG(INFO) << "[RenderPipeline] RenderProcessReady (from channel connected): pid="
+               << GetProcess().Pid() << ", GetID()=" << GetID();
      for (auto& observer : observers_)
        observer.RenderProcessReady(this);
  

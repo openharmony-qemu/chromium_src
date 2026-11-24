@@ -26,6 +26,8 @@
 #include <memory>
 
 #include "base/functional/callback.h"
+#include "absl/types/optional.h"
+#include "arkweb/build/features/features.h"
 #include "base/gtest_prod_util.h"
 #include "base/time/time.h"
 #include "cc/input/event_listener_properties.h"

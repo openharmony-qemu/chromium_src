@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/core/scroll/scrollable_area.cc b/third_party/blink/renderer/core/scroll/scrollable_area.cc	(rejected hunks)
-@@ -48,10 +48,11 @@
- #include "third_party/blink/renderer/core/editing/frame_selection.h"
- #include "third_party/blink/renderer/core/editing/markers/document_marker_controller.h"
- #include "third_party/blink/renderer/core/event_type_names.h"
- #include "third_party/blink/renderer/core/frame/local_frame.h"
- #include "third_party/blink/renderer/core/frame/local_frame_view.h"
-+#include "third_party/blink/renderer/core/frame/settings.h"
- #include "third_party/blink/renderer/core/frame/visual_viewport.h"
- #include "third_party/blink/renderer/core/html/anchor_element_viewport_position_tracker.h"
- #include "third_party/blink/renderer/core/input/event_handler.h"
- #include "third_party/blink/renderer/core/layout/layout_box.h"
- #include "third_party/blink/renderer/core/layout/layout_embedded_content.h"
 @@ -794,11 +817,17 @@ void ScrollableArea::SetScrollbarNeedsPaintInvalidation(
          CompositorElementId element_id = GetScrollbarElementId(orientation);
          if (scrollbar->IsSolidColor()) {

@@ -1,11 +1,11 @@
 diff a/third_party/blink/renderer/core/loader/document_loader.h b/third_party/blink/renderer/core/loader/document_loader.h	(rejected hunks)
-@@ -31,10 +31,14 @@
+@@ -31,11 +31,14 @@
  #define THIRD_PARTY_BLINK_RENDERER_CORE_LOADER_DOCUMENT_LOADER_H_
  
  #include <memory>
  #include <optional>
  
-+#include "arkweb/build/features/features.h"
+ #include "arkweb/build/features/features.h"
 +#if BUILDFLAG(IS_ARKWEB_EXT)
 +#include "arkweb/ohos_nweb_ex/build/features/features.h"
 +#endif

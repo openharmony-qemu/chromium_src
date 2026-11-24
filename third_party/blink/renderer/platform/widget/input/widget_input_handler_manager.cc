@@ -328,6 +328,7 @@ WidgetInputHandlerManager::WidgetInputHandlerManager(
             main_thread_id);
   }
 #endif
+  manager_utils_ = std::make_unique<WidgetInputHandlerManagerUtils>(this);
 }
 
 void WidgetInputHandlerManager::OnFirstContentfulPaint() {

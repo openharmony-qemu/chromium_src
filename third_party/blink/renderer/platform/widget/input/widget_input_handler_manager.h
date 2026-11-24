@@ -76,6 +76,7 @@ class PLATFORM_EXPORT WidgetInputHandlerManager final
     kHasNotPainted = 1 << 2,
   };
 
+  friend class WidgetInputHandlerManagerUtils;
   // The `widget` and `frame_widget_input_handler` should be invalidated
   // at the same time.
   static scoped_refptr<WidgetInputHandlerManager> Create(
@@ -432,6 +433,7 @@ class PLATFORM_EXPORT WidgetInputHandlerManager final
   const bool allow_scroll_resampling_ = true;
 
   std::atomic<bool> dev_tools_session_attached_ = false;
+  std::unique_ptr<WidgetInputHandlerManagerUtils> manager_utils_;
 
   base::OnceClosure destruction_callback_for_testing_;
 };

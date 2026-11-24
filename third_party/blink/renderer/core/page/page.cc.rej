@@ -17,15 +17,3 @@ diff a/third_party/blink/renderer/core/page/page.cc b/third_party/blink/renderer
    // However, if the main frame is a fake RemoteFrame used for a new Page to
    // host a provisional main LocalFrame, don't connect it just yet, as this Page
    // should not be interacted with until the provisional main LocalFrame gets
-@@ -1347,10 +1364,11 @@ void Page::Trace(Visitor* visitor) const {
-   visitor->Trace(agent_group_scheduler_);
-   visitor->Trace(v8_compile_hints_producer_);
-   visitor->Trace(v8_compile_hints_consumer_);
-   visitor->Trace(close_task_handler_);
-   visitor->Trace(opener_);
-+  visitor->Trace(page_utils_);
-   visitor->Trace(storage_namespace_);
-   visitor->Trace(page_popup_controller_);
-   visitor->Trace(no_state_prefetch_client_);
-   visitor->Trace(audio_graph_tracer_);
-   visitor->Trace(internal_settings_);

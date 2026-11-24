@@ -283,7 +283,17 @@ enum class InputMethodController::TypingContinuation { kContinue, kEnd };
 
 InputMethodController::InputMethodController(LocalDOMWindow& window,
                                              LocalFrame& frame)
-    : ExecutionContextLifecycleObserver(&window), frame_(frame) {}
+    : ExecutionContextLifecycleObserver(&window), frame_(frame) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  arkweb_input_method_controller_utils_ =
+      MakeGarbageCollected<ArkwebInputMethodControllerUtils>(this);
+#endif
+}
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+ArkwebInputMethodControllerUtils& InputMethodController::GetArkwebUtilsInstance() {
+    return *arkweb_input_method_controller_utils_;
+}
+#endif
 
 InputMethodController::~InputMethodController() = default;
 

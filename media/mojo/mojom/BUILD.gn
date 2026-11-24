@@ -133,12 +133,20 @@ mojom("mojom") {
   if (chrome_wide_echo_cancellation_supported) {
     enabled_features += [ "chrome_wide_echo_cancellation" ]
   }
+  if (arkweb_media_hls) {
+    enabled_features += ["arkweb_media_hls"]
+  }
+
   if (enable_oop_video_decoder) {
     enabled_features += [ "enable_oop_video_decoder" ]
   }
 
   if (use_linux_video_acceleration) {
     enabled_features += [ "allow_linux_video_acceleration" ]
+  }
+
+  if (arkweb_media_capture) {
+    enabled_features += ["arkweb_media_capture"]
   }
 
   # Help select ServiceSandbox for media_service.mojom.

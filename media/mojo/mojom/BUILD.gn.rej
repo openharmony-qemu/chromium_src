@@ -1,5 +1,5 @@
 diff a/media/mojo/mojom/BUILD.gn b/media/mojo/mojom/BUILD.gn	(rejected hunks)
-@@ -114,18 +128,68 @@ mojom("mojom") {
+@@ -114,26 +128,68 @@ mojom("mojom") {
      # remove this dependency.
      public_deps += [ "//sandbox/mac/mojom" ]
    }
@@ -27,10 +27,10 @@ diff a/media/mojo/mojom/BUILD.gn b/media/mojo/mojom/BUILD.gn	(rejected hunks)
 +    enabled_features += ["arkweb_custom_video_player"]
 +  }
 +
-+  if (arkweb_media_hls) {
-+    enabled_features += ["arkweb_media_hls"]
-+  }
-+
+   if (arkweb_media_hls) {
+     enabled_features += ["arkweb_media_hls"]
+   }
+ 
 +  if (arkweb_video_assistant) {
 +    enabled_features += ["arkweb_video_assistant"]
 +  }
@@ -59,10 +59,10 @@ diff a/media/mojo/mojom/BUILD.gn b/media/mojo/mojom/BUILD.gn	(rejected hunks)
 +    enabled_features += ["arkweb_media_cast"]
 +  }
 +
-+  if (arkweb_media_capture) {
-+    enabled_features += ["arkweb_media_capture"]
-+  }
-+
+   if (arkweb_media_capture) {
+     enabled_features += ["arkweb_media_capture"]
+   }
+ 
    # Help select ServiceSandbox for media_service.mojom.
    if (mojo_media_host == "browser") {
      enabled_features += [ "mojo_media_in_browser" ]

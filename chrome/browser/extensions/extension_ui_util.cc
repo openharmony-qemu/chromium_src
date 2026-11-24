@@ -101,7 +101,11 @@ std::u16string GetEnabledExtensionNameForUrl(
   // (e.g., a bundled PDF) from its own chrome-extension:// URL: the URL host
   // is the extension ID, so the extension's own name is shown and the
   // MIME-handler branch below does not apply.
-  if (url.SchemeIs(kExtensionScheme)) {
+  if (url.SchemeIs(kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || url.SchemeIs(kArkwebExtensionScheme)
+#endif
+  ) {
     auto* registry = ExtensionRegistry::Get(web_contents.GetBrowserContext());
     extension = registry ? registry->enabled_extensions().GetByID(url.GetHost())
                          : nullptr;

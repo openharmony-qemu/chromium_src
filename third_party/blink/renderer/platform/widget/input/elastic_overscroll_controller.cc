@@ -241,6 +241,10 @@ void ElasticOverscrollController::Overscroll(
     OverscrollEntry& entry,
     const gfx::Vector2dF& overscroll_delta,
     const gfx::Vector2dF& event_delta) {
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (!elastic_overscroll_controller_utils_->GetOverscrollMode())
+    return;
+#endif
 
   // The effect can be dynamically disabled by setting styles to disallow user
   // scrolling. When disabled, disallow active or momentum overscrolling, but

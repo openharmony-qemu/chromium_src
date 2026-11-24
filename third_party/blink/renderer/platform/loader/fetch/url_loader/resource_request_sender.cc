@@ -294,6 +294,10 @@ int ResourceRequestSender::SendAsync(
 
   // Compute a unique request_id for this renderer process.
   int request_id = GenerateRequestId();
+#if BUILDFLAG(ARKWEB_RESOURCE_INTERCEPTION)
+  request->is_sync_mode = is_sync_mode;
+  LOG(DEBUG) << "intercept ResourceRequestSender::SendAsync, request->is_sync_mode=" << request->is_sync_mode;
+#endif
   request_info_ = std::make_unique<PendingRequestInfo>(
       std::move(client), request->destination, KURL(request->url),
       std::move(resource_load_info_notifier_wrapper));

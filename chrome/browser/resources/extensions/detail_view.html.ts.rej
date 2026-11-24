@@ -60,21 +60,3 @@ diff a/chrome/browser/resources/extensions/detail_view.html.ts b/chrome/browser/
          ?checked="${this.data.userScriptsAccess.isActive}" class="hr"
                @change="${this.onAllowUserScriptsChange_}">
            <div>
-@@ -400,15 +422,15 @@ this text can be found by Ctrl + F because it isn't hidden. -->
-     </cr-link-row>
-     <cr-link-row class="hr" ?hidden="${!this.data.manifestHomePageUrl.length}"
-         id="extensionWebsite" label="$i18n{extensionWebsite}"
-         @click="${this.onExtensionWebSiteClick_}" external>
-     </cr-link-row>
--    <cr-link-row class="hr" ?hidden="${!this.data.webStoreUrl.length}"
-+    <cr-link-row class="hr" hidden=true
-         id="viewInStore" label="$i18n{viewInStore}"
-         @click="${this.onViewInStoreClick_}" external>
-     </cr-link-row>
--    <div class="section hr">
-+    <div hidden=true class="section hr">
-       <div class="section-title" role="heading" aria-level="2">
-         $i18n{itemSource}
-       </div>
-       <div id="source" class="section-content">
-         ${this.computeSourceString_()}

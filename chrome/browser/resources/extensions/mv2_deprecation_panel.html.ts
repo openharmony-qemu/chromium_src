@@ -58,7 +58,7 @@ export function getHtml(this: ExtensionsMv2DeprecationPanelElement) {
     <cr-action-menu id="actionMenu">
       <button class="dropdown-item" id="findAlternativeAction"
           @click="${this.onFindAlternativeExtensionActionClick_}"
-          ?hidden="${!this.showExtensionFindAlternativeAction_()}">
+          hidden=true>
         Find alternatives
       </button>
     </cr-action-menu>

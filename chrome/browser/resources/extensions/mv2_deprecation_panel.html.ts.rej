@@ -18,8 +18,7 @@ diff a/chrome/browser/resources/extensions/mv2_deprecation_panel.html.ts b/chrom
      <cr-action-menu id="actionMenu">
        <button class="dropdown-item" id="findAlternativeAction"
            @click="${this.onFindAlternativeExtensionActionClick_}"
--          ?hidden="${!this.showExtensionFindAlternativeAction_()}">
-+          hidden=true>
+           hidden=true>
          Find alternatives
        </button>
        <button class="dropdown-item" id="keepAction"

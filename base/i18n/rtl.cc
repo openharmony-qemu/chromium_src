@@ -105,8 +105,13 @@ TextDirection GetTextDirectionInternal() {
     return forced_direction;
   }
 
+#if BUILDFLAG(ARKWEB_I18N)
+  static constexpr auto kRtlLanguageTags =
+      std::to_array<std::string_view>({"ar", "fa", "he", "ug", "ur"});
+#else
   static constexpr auto kRtlLanguageTags =
       std::to_array<std::string_view>({"ar", "fa", "he", "ur"});
+#endif
   if (std::ranges::contains(kRtlLanguageTags,
                             GetDefaultIcuLocale().language_subtag())) {
     return RIGHT_TO_LEFT;

@@ -26,6 +26,7 @@
 #include <unistd.h>
 
 #include "base/files/file_util.h"
+#include "base/logging.h"
 #include "base/no_destructor.h"
 #include "base/posix/eintr_wrapper.h"
 #include "base/system/sys_info.h"

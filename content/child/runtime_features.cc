@@ -457,6 +457,8 @@ void SetCustomizedRuntimeFeaturesFromCombinedArgs(
     WebRuntimeFeatures::EnableUnsafeUnboundedElementOnTheOpenWeb(false);
     WebRuntimeFeatures::EnableUnboundedElement(false);
   }
+#elif BUILDFLAG(ARKWEB_DISPLAY_CUTOUT) && BUILDFLAG(IS_ARKWEB)
+  WebRuntimeFeatures::EnableDisplayCutoutAPI(true);
 #endif
 
   // These checks are custom wrappers around base::FeatureList::IsEnabled

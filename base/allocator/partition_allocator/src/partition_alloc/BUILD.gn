@@ -1068,7 +1068,7 @@ if (is_clang_or_gcc) {
 # TODO(crbug.com/40158212): Consider supporting building tests outside of
 # chromium and having a dedicated 'partition_alloc_unittests' target.
 if (build_with_chromium) {
-  if (is_linux || is_chromeos || is_android) {
+  if (is_linux || is_chromeos || is_android || (is_ohos && use_partition_alloc)) {
     source_set("debug_proc_maps") {
       testonly = true
 
@@ -1092,7 +1092,7 @@ if (build_with_chromium) {
     deps = []
     deps += [ ":internal_headers" ]
 
-    if (is_linux || is_chromeos || is_android) {
+    if (is_linux || is_chromeos || is_android || (is_ohos && use_partition_alloc)) {
       deps += [ ":debug_proc_maps" ]
     }
 
@@ -1322,7 +1322,7 @@ source_set("test_support") {
       "Foundation.framework",
     ]
   }
-  if (is_linux || is_chromeos) {
+  if (is_linux || is_chromeos || is_ohos) {
     sources += [
       "partition_alloc_base/threading/platform_thread_linux_for_testing.cc",
     ]

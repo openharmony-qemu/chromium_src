@@ -332,12 +332,28 @@ source_set("common") {
     "//ui/latency/mojom:shared_mojom_traits",
   ]
 
+  if (arkweb_input_events) {
+    sources += arkweb_third_party_blink_common_event_sources
+  }
+
+  if (arkweb_msgport) {
+    sources += arkweb_string_message_codec_cc_sources
+  }
+
+  if (is_arkweb) {
+    sources += arkweb_context_memu_params_builder_cc_sources
+  }
+
+  if (arkweb_pinch_smooth) {
+    deps += [ "//arkweb/build/features" ]
+  }
+
   # If use_blink is used then it needs to depend on //media
   if (use_blink) {
     deps += [ "//media" ]
   }
 
-  if (is_android) {
+  if (is_android || (is_arkweb && arkweb_wpt)) {
     sources += [
       "font_unique_name_lookup/font_table_matcher.cc",
       "font_unique_name_lookup/font_table_persistence.cc",

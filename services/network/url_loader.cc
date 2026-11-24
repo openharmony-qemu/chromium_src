@@ -365,6 +365,11 @@ URLLoader::URLLoader(
     ObserverWrapper<mojom::DeviceBoundSessionAccessObserver>
         device_bound_session_observer,
     mojo::PendingRemote<mojom::AcceptCHFrameObserver> accept_ch_frame_observer,
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    std::shared_ptr<ohos_prp_preload::PRPPRequestLoader> prpp_loader,
+    const std::string& org_main_url,
+    std::shared_ptr<ohos_prp_preload::PRRequestInfo> preload_info,
+#endif
     SharedResourceChecker& shared_resource_checker,
     std::unique_ptr<DevtoolsDurableMessageWriter> maybe_durable_message_writer,
     mojo::ScopedDataPipeProducerHandle response_body_stream)
@@ -452,6 +457,7 @@ URLLoader::URLLoader(
               : nullptr),
       durable_message_writer_(std::move(maybe_durable_message_writer)) {
   DCHECK(delete_callback_);
+  url_loader_utils_ = std::make_unique<URLLoaderUtils>(this, request.corb_detachable);
 
   // To minimize performance overhead and UMA report volume, this metric is
   // only logged for extremely long URLs, and aims to track their prevalence.
@@ -884,6 +890,13 @@ void URLLoader::FollowRedirect(
 
   deferred_redirect_url_.reset();
   new_redirect_url_ = new_url;
+
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(
+          ::switches::kEnableNwebEx)) {
+    url_request_->SetRetryWithFallbackProxy(false);
+  }
+#endif
   pvt_token_removed_due_to_cookies_ = false;
 
   if (base::FeatureList::IsEnabled(
@@ -903,6 +916,9 @@ void URLLoader::FollowRedirect(
 
 void URLLoader::SetPriority(net::RequestPriority priority,
                             int32_t intra_priority_value) {
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  url_loader_utils_->SetPreloadFlagVisible(priority);
+#endif
   if (url_request_ && resource_scheduler_client_) {
     resource_scheduler_client_->ReprioritizeRequest(
         url_request_.get(), priority, intra_priority_value);
@@ -1127,6 +1143,17 @@ void URLLoader::OnReceivedRedirect(net::URLRequest* url_request,
   }
 
   DCHECK(response);
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+  url_loader_utils_->HandleRedirectUrl(redirect_info);
+#endif
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  auto status = url_loader_utils_->CreateURLLoaderCompletionStatus();
+  if (status) {
+    response->status = std::move(*status);
+  }
+#endif
+
   url_loader_client_.Get()->OnReceiveRedirect(redirect_info,
                                               std::move(response));
 }

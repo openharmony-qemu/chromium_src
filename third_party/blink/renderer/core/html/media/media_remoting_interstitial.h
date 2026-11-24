@@ -71,6 +71,38 @@ class MediaRemotingInterstitial final : public HTMLDivElement {
 
   void Trace(Visitor*) const override;
 
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  void OnStopCastingClicked();
+  void OnSwitchDeviceClicked();
+  void OnPlayPauseClicked();
+  void AddMediaCastBackGround();
+  void ProgressBarAddEvent();
+  void DurationAndFullScreenAddEvent();
+
+  // Progress Bar Related Methods
+  void OnProgressBarClicked(double percentage);
+  void OnProgressDragStart();
+  void OnProgressDragging(double percentage);
+  void OnProgressDragEnd(double percentage);
+  void OnProgressDragCancel();
+  // about full screen
+  void OnFullscreenClicked();
+
+  // Remote status and playback position synchronized to the UI
+  void UpdateUiPlayState(bool is_playing);
+  void UpdateUiPlayPosition(int64_t position);
+
+  // Ui synchronizes remote playback status and position
+  void UpdateRemotePlayState(bool is_playing);
+  void UpdateRemotePlayPosition(int64_t position);
+  bool GetPlayingState() {return is_playing_;}
+  void NotifyRemoteInterstitial(MediaControlsSizingClass sizing_class);
+#if !defined(COMPONENT_BUILD)
+  void UpdateRemoteFullScreenCss(bool is_fullscreen);
+#endif // COMPONENT_BUILD
+  HTMLDivElement& GetMediaRemotingProgressBar() { return *progress_bar_; }
+#endif // BUILDFLAG(ARKWEB_MEDIA_CAST)
+
  private:
   // Node override.
   bool IsMediaRemotingInterstitial() const override { return true; }
@@ -78,6 +110,16 @@ class MediaRemotingInterstitial final : public HTMLDivElement {
 
   void ToggleInterstitialTimerFired(TimerBase*);
   void DidHide();
+
+#if BUILDFLAG(ARKWEB_MEDIA_CAST)
+  void EnterFullscreen();
+  void ExitFullscreen();
+  String FormatTime(double time);
+  void UpdateProgressUI();
+  void ParseMediaCastControl();
+  void UpdatePlayButtonUI();
+  void InitializeMediaRemotingInterstitial();
+#endif // BUILDFLAG(ARKWEB_MEDIA_CAST)
 
   // Indicates whether the interstitial should be visible. It is set/changed
   // when Show()/Hide() is called.

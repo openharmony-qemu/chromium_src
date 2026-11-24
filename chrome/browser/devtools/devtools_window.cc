@@ -2266,6 +2266,10 @@ void DevToolsWindow::MaybeShowSharedProcessInfobar() {
           ->GetSiteInstance()
           ->GetSecurityPrincipal();
   if (security_principal.SchemeIs(extensions::kExtensionScheme) ||
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      security_principal.SchemeIs(content::kArkWebUIScheme) ||
+      security_principal.SchemeIs(extensions::kArkwebExtensionScheme) ||
+#endif
       security_principal.SchemeIs(content::kChromeDevToolsScheme) ||
       security_principal.SchemeIs(content::kChromeUIScheme)) {
     return;

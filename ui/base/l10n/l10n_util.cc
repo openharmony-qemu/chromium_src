@@ -187,6 +187,17 @@ std::optional<LanguageTag> CheckAndResolveLocale(const LanguageTag& locale,
     return locale;
   }
 
+#if BUILDFLAG(ARKWEB_I18N)
+  if (locale.language_subtag() == "bo" && locale.tag_string() != "bo") {
+    constexpr auto fallback = GetKnownLanguageTag("bo-CN");
+    if (mode == CheckLocaleMode::kVerifyLocalizationDataExists
+            ? IsResourceBundleLocale(fallback)
+            : ui_l10n::GetPlatformLanguageMatcher().HasExactMatch(fallback)) {
+      return fallback;
+    }
+  }
+#endif
+
   std::optional<LanguageTag> matched =
       ui_l10n::GetPlatformLanguageMatcher().Match(locale);
   if (!matched || (mode == CheckLocaleMode::kVerifyLocalizationDataExists &&

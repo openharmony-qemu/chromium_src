@@ -638,6 +638,23 @@ template("chrome_extra_paks") {
       ]
     }
 
+    if (is_ohos) {
+      sources += [
+        "$root_gen_dir/chrome/app_home_resources.pak",
+        "$root_gen_dir/chrome/app_settings_resources.pak",
+        "$root_gen_dir/chrome/browser_switch_resources.pak",
+        "$root_gen_dir/chrome/discards_resources.pak",
+        "$root_gen_dir/chrome/on_device_translation_internals_resources.pak",
+      ]
+      deps += [
+        "//chrome/browser/resources/app_home:resources",
+        "//chrome/browser/resources/app_settings:resources",
+        "//chrome/browser/resources/browser_switch:resources",
+        "//chrome/browser/resources/discards:resources",
+        "//chrome/browser/resources/on_device_translation_internals:resources",
+      ]
+    }
+
     if (enable_dice_support || is_chromeos) {
       sources += [ "$root_gen_dir/chrome/batch_upload_resources.pak" ]
       deps += [ "//chrome/browser/resources/signin/batch_upload:resources" ]

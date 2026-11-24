@@ -1,5 +1,5 @@
 diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_party/blink/renderer/core/html/media/html_media_element.h	(rejected hunks)
-@@ -512,10 +583,20 @@ class CORE_EXPORT HTMLMediaElement
+@@ -512,16 +583,20 @@ class CORE_EXPORT HTMLMediaElement
    void UpdateLayoutObject();
  
    virtual void RecordVideoOcclusionState(
@@ -9,12 +9,12 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_p
 +  void FullscreenChanged(bool is_fullscreen);
 +#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
 +
-+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
-+  virtual void SetMediaTitle();
-+  virtual String GetMediaTitle() const;
-+  virtual String GetVideoPoster() const;
-+#endif  // ARKWEB_MEDIA_AVSESSION
-+
+ #if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+   virtual void SetMediaTitle();
+   virtual String GetMediaTitle() const;
+   virtual String GetVideoPoster() const;
+ #endif  // ARKWEB_MEDIA_AVSESSION
+ 
   private:
    // Friend class for testing.
    friend class ContextMenuControllerTest;

@@ -36,6 +36,9 @@
 #include <optional>
 #include <vector>
 
+#include "absl/types/optional.h"
+#include "arkweb/build/features/features.h"
+
 #include "base/gtest_prod_util.h"
 #include "base/memory/raw_ptr.h"
 #include "base/memory/raw_ref.h"

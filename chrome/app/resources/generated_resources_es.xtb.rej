@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/generated_resources_es.xtb	(rejected hunks)
-@@ -4676,11 +4686,11 @@ Puedes gestionar la configuración de esta cuenta instalando la aplicación Fami
- <translation id="4158364720893025815">Aprobada</translation>
- <translation id="4159784952369912983">Morado</translation>
- <translation id="4162545316103024845">{NUM_TABS,plural, =1{Si compartes la pestaña seleccionada, se superará el límite de pestañas compartidas}other{Si compartes # pestañas, se superará el límite de pestañas compartidas}}</translation>
- <translation id="4163560723127662357">Teclado desconocido</translation>
- <translation id="4165942112764990069"><ph name="USER_EMAIL" /> no pertenece a una organización válida. Ponte en contacto con tu administrador. Si eres administrador, puedes configurar tu organización en g.co/ChromeEnterpriseAccount.</translation>
--<translation id="4165986682804962316">Configuración del sitio</translation>
-+<translation id="4165986682804962316">Ajustes de sitios web</translation>
- <translation id="4167212649627589331"><ph name="APP_NAME" /> está intentando acceder a <ph name="DEVICE_NAME" />. Desactiva el interruptor de privacidad de <ph name="DEVICE_NAME" /> para permitir el acceso.</translation>
- <translation id="4167393659000039775">Google no se responsabiliza de las pérdidas de datos. Es posible que <ph name="DEVICE_OS" /> no funcione en modelos no certificados. Consulta más información en g.co/flex/InstallGuide.</translation>
- <translation id="4167924027691268367">Más acciones del acceso directo de <ph name="SHORTCUT_TITLE" /></translation>
- <translation id="4168015872538332605">Algunas opciones que pertenecen a <ph name="PRIMARY_EMAIL" /> se están compartiendo contigo. Estas opciones solo se aplican a tu cuenta cuando utilizas el inicio de sesión múltiple.</translation>
- <translation id="4168651806173792090"><ph name="NETWORK_NAME" /> que termina en <ph name="LAST_FOUR_DIGITS" /></translation>
 @@ -6214,11 +6227,11 @@ Usa Ctrl + Alt + Reducir el brillo para reducir la pantalla.</translation>
  <translation id="5240931875940563122">Iniciar sesión con un teléfono Android</translation>
  <translation id="5241689948221696942">En el caso de algunos productos, las tablas comparativas resumen reseñas de Internet</translation>
@@ -25,32 +12,6 @@ diff a/chrome/app/resources/generated_resources_es.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> ha dejado de funcionar. Haz clic en este globo para reiniciar la aplicación.</translation>
  <translation id="5247051749037287028">Nombre visible (opcional)</translation>
  <translation id="5247243947166567755">Seleccionar <ph name="BOOKMARK_TITLE" /></translation>
-@@ -7086,11 +7100,11 @@ Puedes asignar esta acción a varios interruptores.</translation>
- <translation id="5857171483910641802">Se sugieren accesos directos a los sitios web que visitas más a menudo</translation>
- <translation id="5857675236236529683">Cuando quieras, consulta tu lista de lectura aquí</translation>
- <translation id="5857693745746757503">Ahorra 50 $ o más al adquirir un Chromebook nuevo si lo compras hoy</translation>
- <translation id="5858490737742085133">Terminal</translation>
- <translation id="585979798156957858">Tecla meta externa</translation>
--<translation id="5860033963881614850">Desactivado</translation>
-+<translation id="5860033963881614850">Desactivada</translation>
- <translation id="5860254591544742609">Mostrar barra de título</translation>
- <translation id="5860335608673904825">tecla de búsqueda + Ctrl + Mayús + <ph name="TOP_ROW_KEY" /></translation>
- <translation id="5860491529813859533">Activar</translation>
- <translation id="5860494867054883682">Actualizando el canal del dispositivo a <ph name="CHANNEL_NAME" /> (<ph name="PROGRESS_PERCENT" />)</translation>
- <translation id="5862109781435984885">Mostrar herramientas del lápiz óptico en la estantería</translation>
-@@ -7169,11 +7183,11 @@ Puedes asignar esta acción a varios interruptores.</translation>
- 
- Exponente público (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> bits):
- <ph name="EXPONENT_HEX_DUMP" /></translation>
- <translation id="5915207966717429886">Permitir que guarde datos</translation>
- <translation id="5916655001090539219">Lectura automática</translation>
--<translation id="5916664084637901428">Activado</translation>
-+<translation id="5916664084637901428">Activada</translation>
- <translation id="59174027418879706">Habilitado</translation>
- <translation id="5919305207330938913">Todos los datos recogidos se usarán de acuerdo con la <ph name="BEGIN_LINK" />Política de Privacidad<ph name="END_LINK" /> de Google.</translation>
- <translation id="5919486630433391408">El administrador ha inhabilitado las actualizaciones de firmware.</translation>
- <translation id="5920543303088087579">El administrador ha inhabilitado la conexión a esta red</translation>
- <translation id="5922493635960054020">Bloquea el acceso al optimizador de JavaScript en los sitios visitados recientemente. Requiere Navegación segura.</translation>
 @@ -11390,11 +11412,11 @@ Puede tratarse de información sobre el software instalado, los archivos, el nav
  <translation id="8807632654848257479">Estable</translation>
  <translation id="8808478386290700967">Chrome Web Store</translation>

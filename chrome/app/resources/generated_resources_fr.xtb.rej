@@ -12,16 +12,3 @@ diff a/chrome/app/resources/generated_resources_fr.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> a planté. Cliquez sur cette info-bulle pour redémarrer l'application.</translation>
  <translation id="5247051749037287028">Nom à afficher (facultatif)</translation>
  <translation id="5247243947166567755">Sélectionner <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6661,11 +6675,11 @@ Vous pouvez associer plusieurs contacteurs à cette action.</translation>
- <translation id="5555363196923735206">Activer le mode selfie</translation>
- <translation id="5555525474779371165">Choisissez votre mode de navigation sécurisée</translation>
- <translation id="5555639311269196631">Désactiver le point d'accès</translation>
- <translation id="5555760010546505198">Inversion des couleurs, correction des couleurs, loupe et paramètres d'affichage</translation>
- <translation id="555604722231274592">Activer le <ph name="FEATURE_NAME" /></translation>
--<translation id="5556459405103347317">Actualiser</translation>
-+<translation id="5556459405103347317">Recharger</translation>
- <translation id="555671485580955310">Synchroniser l'historique et les onglets</translation>
- <translation id="5558129378926964177">Zoom &amp;avant</translation>
- <translation id="5558594314398017686">Valeur par défaut de l'OS (si disponible)</translation>
- <translation id="5559311991468302423">Supprimer l'adresse</translation>
- <translation id="555968128798542113">Ce site peut contrôler et reprogrammer vos appareils MIDI</translation>

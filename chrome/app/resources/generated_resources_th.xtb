@@ -3742,7 +3742,7 @@
 <translation id="3797330664967181051">มุมมองแบบแยก</translation>
 <translation id="3797739167230984533"><ph name="BEGIN_LINK" /><ph name="DEVICE_TYPE" /> ได้รับการจัดการ<ph name="END_LINK" />โดยองค์กรของคุณ</translation>
 <translation id="3797900183766075808">&amp;ค้นหา “<ph name="SEARCH_TERMS" />” ด้วย <ph name="SEARCH_ENGINE" /></translation>
-<translation id="3798449238516105146">รุ่น</translation>
+<translation id="3798449238516105146">เวอร์ชัน</translation>
 <translation id="3798632811625902122">อุปกรณ์บลูทูธ <ph name="DEVICE" /> ต้องการสิทธิ์ในการจับคู่</translation>
 <translation id="3798670284305777884">ลำโพง (ภายใน)</translation>
 <translation id="3798937718167175364">ดำเนินการเสร็จสมบูรณ์โดยไม่ทราบผลลัพธ์</translation>
@@ -6316,7 +6316,7 @@
 <translation id="5801848377610914194">ใช้ภาษาที่ใช้ในชีวิตประจำวันเพื่อค้นหาประวัติการท่องเว็บและหาเว็บไซต์ที่เคยเข้าชม การตั้งค่านี้เปิดอยู่</translation>
 <translation id="5803689677801500549">รหัสผ่านที่บันทึกไว้จะแสดงที่นี่ หากต้องการนำเข้ารหัสผ่านไปยัง<ph name="BRAND" /> สำหรับ <ph name="USER_EMAIL" /> ให้<ph name="BEGIN_LINK" />เลือกไฟล์ CSV<ph name="END_LINK" /></translation>
 <translation id="5804198298544152115">โดยปกติแล้วเว็บไซต์จะติดตามการเคลื่อนไหวของมือและนิ้วของคุณเพื่อเพิ่มประสบการณ์การใช้งานที่สมจริง</translation>
-<translation id="5804241973901381774">สิทธิ์</translation>
+<translation id="5804241973901381774">การอนุญาต</translation>
 <translation id="5805268472388605531">กดแป้นบนแป้นพิมพ์ค้างไว้เพื่อดูเครื่องหมายการเน้นเสียงและสัญลักษณ์พิเศษ</translation>
 <translation id="5806322307130093061"><ph name="FILE_NAME" /> กด Enter เพื่อลบไฟล์</translation>
 <translation id="5806447147478173900">พื้นที่เก็บข้อมูลทั้งหมดที่เว็บไซต์ต่างๆ ที่แสดงอยู่ใช้: <ph name="TOTAL_USAGE" /></translation>

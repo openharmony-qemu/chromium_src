@@ -1,17 +1,4 @@
 diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/generated_resources_vi.xtb	(rejected hunks)
-@@ -287,11 +289,11 @@ Bạn có thể kiểm tra mật khẩu bất cứ lúc nào trong <ph name="GOO
- <translation id="117916940443676133">Bạn chưa thiết lập mã PIN để bảo vệ khóa bảo mật. Để quản lý dữ liệu đăng nhập, trước tiên, hãy tạo một mã PIN.</translation>
- <translation id="1179400851034021914">IBAN không hợp lệ</translation>
- <translation id="1179902906564467236">Làm theo hướng dẫn trên điện thoại hoặc sử dụng ứng dụng máy ảnh</translation>
- <translation id="1180117276105724040">Đang khôi phục cửa sổ từ phiên trước đó...</translation>
- <translation id="118057123461613219">Mức tiết kiệm rất lớn</translation>
--<translation id="1181037720776840403">Xoá</translation>
-+<translation id="1181037720776840403">Gỡ</translation>
- <translation id="1182876754474670069">home</translation>
- <translation id="1183237619868651138">Không thể cài đặt <ph name="EXTERNAL_CRX_FILE" /> trong bộ nhớ đệm cục bộ.</translation>
- <translation id="1184037892196730210">Không truyền được màn hình</translation>
- <translation id="1185924365081634987">Bạn cũng có thể thử <ph name="GUEST_SIGNIN_LINK_START" />duyệt với tư cách khách<ph name="GUEST_SIGNIN_LINK_END" /> để khắc phục lỗi mạng này.</translation>
- <translation id="1187214683155615962">Cảnh báo vấn đề về hiệu suất</translation>
 @@ -6228,11 +6241,11 @@ Nhấn tổ hợp phím Ctrl + Alt + Giảm độ sáng để thu nhỏ.</transl
  <translation id="5240931875940563122">Đăng nhập bằng điện thoại Android</translation>
  <translation id="5241689948221696942">Đối với một số sản phẩm, bảng so sánh sẽ tổng hợp các bài đánh giá trên web</translation>
@@ -25,19 +12,6 @@ diff a/chrome/app/resources/generated_resources_vi.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> đã xảy ra lỗi. Nhấp vào bong bóng này để khởi động lại ứng dụng.</translation>
  <translation id="5247051749037287028">Tên hiển thị (không bắt buộc)</translation>
  <translation id="5247243947166567755">Chọn <ph name="BOOKMARK_TITLE" /></translation>
-@@ -7184,11 +7198,11 @@ Bạn có thể gán nhiều công tắc cho thao tác này.</translation>
- 
-   Số mũ công khai (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> bit):
-   <ph name="EXPONENT_HEX_DUMP" /></translation>
- <translation id="5915207966717429886">Cho phép lưu dữ liệu</translation>
- <translation id="5916655001090539219">Tự động đọc</translation>
--<translation id="5916664084637901428">Đang bật</translation>
-+<translation id="5916664084637901428">Bật</translation>
- <translation id="59174027418879706">Đã bật</translation>
- <translation id="5919305207330938913">Tất cả dữ liệu thu thập được sẽ được sử dụng theo <ph name="BEGIN_LINK" />Chính sách quyền riêng tư của Google<ph name="END_LINK" />.</translation>
- <translation id="5919486630433391408">Quản trị viên của bạn đã tắt các bản cập nhật chương trình cơ sở.</translation>
- <translation id="5920543303088087579">Quản trị viên của bạn đã tắt tính năng kết nối với mạng này</translation>
- <translation id="5922493635960054020">Chặn quyền truy cập vào trình tối ưu hoá JavaScript trên các trang web mới truy cập. Cần bật tính năng Duyệt web an toàn</translation>
 @@ -11407,11 +11429,11 @@ Thông tin này có thể bao gồm thông tin về phần mềm đã cài đặ
  <translation id="8807632654848257479">Ổn định</translation>
  <translation id="8808478386290700967">Web Store</translation>

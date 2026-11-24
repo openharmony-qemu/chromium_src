@@ -1,30 +1,4 @@
 diff a/chrome/app/resources/generated_resources_th.xtb b/chrome/app/resources/generated_resources_th.xtb	(rejected hunks)
-@@ -4127,11 +4135,11 @@
- <translation id="3796421550129770366"><ph name="LANGUAGE" /> ใช้ปุ่มลูกศรขวาเพื่อฟังตัวอย่างเสียง</translation>
- <translation id="3796648294839530037">เครือข่ายที่ชื่นชอบ:</translation>
- <translation id="3797739167230984533"><ph name="BEGIN_LINK" /><ph name="DEVICE_TYPE" /> ได้รับการจัดการ<ph name="END_LINK" />โดยองค์กรของคุณ</translation>
- <translation id="3797900183766075808">&amp;ค้นหา “<ph name="SEARCH_TERMS" />” ด้วย <ph name="SEARCH_ENGINE" /></translation>
- <translation id="3798026281364973895">ปิดใช้ฮอตสปอตด่วน</translation>
--<translation id="3798449238516105146">รุ่น</translation>
-+<translation id="3798449238516105146">เวอร์ชัน</translation>
- <translation id="3798632811625902122">อุปกรณ์บลูทูธ <ph name="DEVICE" /> ต้องการสิทธิ์ในการจับคู่</translation>
- <translation id="3798670284305777884">ลำโพง (ภายใน)</translation>
- <translation id="3799128412641261490">การตั้งค่าการเข้าถึงด้วยสวิตช์</translation>
- <translation id="3800764353337460026">รูปแบบของสัญลักษณ์</translation>
- <translation id="3800828618615365228">ข้อกำหนดเพิ่มเติมของ Google Chrome และ Chrome OS</translation>
-@@ -6999,11 +7013,11 @@
- <translation id="5801051031414037185">ตั้งค่าโทรศัพท์</translation>
- <translation id="5801568494490449797">ค่ากำหนด</translation>
- <translation id="5801848377610914194">ใช้ภาษาที่ใช้ในชีวิตประจำวันเพื่อค้นหาประวัติการท่องเว็บและหาเว็บไซต์ที่เคยเข้าชม การตั้งค่านี้เปิดอยู่</translation>
- <translation id="5803689677801500549">รหัสผ่านที่บันทึกไว้จะแสดงที่นี่ หากต้องการนำเข้ารหัสผ่านไปยัง<ph name="BRAND" /> สำหรับ <ph name="USER_EMAIL" /> ให้<ph name="BEGIN_LINK" />เลือกไฟล์ CSV<ph name="END_LINK" /></translation>
- <translation id="5804198298544152115">โดยปกติแล้วเว็บไซต์จะติดตามการเคลื่อนไหวของมือและนิ้วของคุณเพื่อเพิ่มประสบการณ์การใช้งานที่สมจริง</translation>
--<translation id="5804241973901381774">สิทธิ์</translation>
-+<translation id="5804241973901381774">การอนุญาต</translation>
- <translation id="5804259315582798390">เปิดใช้การกู้คืนข้อมูลในเครื่องไม่สำเร็จ</translation>
- <translation id="5805268472388605531">กดแป้นบนแป้นพิมพ์ค้างไว้เพื่อดูเครื่องหมายการเน้นเสียงและสัญลักษณ์พิเศษ</translation>
- <translation id="5805697420284793859">ตัวจัดการหน้าต่าง</translation>
- <translation id="5806322307130093061"><ph name="FILE_NAME" /> กด Enter เพื่อลบไฟล์</translation>
- <translation id="5806447147478173900">พื้นที่เก็บข้อมูลทั้งหมดที่เว็บไซต์ต่างๆ ที่แสดงอยู่ใช้: <ph name="TOTAL_USAGE" /></translation>
 @@ -11384,11 +11406,11 @@
  <translation id="8807632654848257479">เสถียร</translation>
  <translation id="8808478386290700967">ร้านค้าบนเว็บ</translation>

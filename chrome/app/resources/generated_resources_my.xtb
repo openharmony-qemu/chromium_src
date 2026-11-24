@@ -6039,7 +6039,7 @@
 <translation id="5555639311269196631">ဟော့စပေါ့ ပိတ်ရန်</translation>
 <translation id="5555760010546505198">အရောင်ပြောင်းပြန်ပြုလုပ်ခြင်း၊ အရောင် အမှန်ပြင်ခြင်း၊ မှန်ဘီလူးနှင့် ပြသမှုဆက်တင်များ</translation>
 <translation id="5556191579768914260">အမှားပြပါ</translation>
-<translation id="5556459405103347317">ပြန်တင်ရန်</translation>
+<translation id="5556459405103347317">ပြန်လုပ်ဆောင်ရန်</translation>
 <translation id="555671485580955310">မှတ်တမ်းနှင့် တဘ်များ စင့်ခ်လုပ်ခြင်း</translation>
 <translation id="5558129378926964177">ဇူးမ်ဆွဲရန်</translation>
 <translation id="5558594314398017686">OS မူရင်း (ရနိုင်ပါက)</translation>
@@ -6334,7 +6334,7 @@
 <translation id="5801848377610914194">သင့်ကြည့်ရှုမှုမှတ်တမ်းနှင့် ဝင်ကြည့်ထားသော ဝဘ်ဆိုက်များကို ရှာရန် နေ့စဉ်သုံး ဘာသာစကား သုံးပါ။ ဤဆက်တင်ကို ဖွင့်ထားသည်။</translation>
 <translation id="5803689677801500549">သိမ်းထားသည့် စကားဝှက်များ ဤနေရာတွင် ပြမည်။ <ph name="USER_EMAIL" /> အတွက် <ph name="BRAND" /> သို့ စကားဝှက်များ ထည့်သွင်းရန် <ph name="BEGIN_LINK" />CSV ဖိုင်ရွေးပါ။<ph name="END_LINK" /></translation>
 <translation id="5804198298544152115">ဝဘ်ဆိုက်များသည် ဘက်ပေါင်းစုံမှ အသုံးပြုမှုများ ပိုကောင်းလာစေရန် သင့်လက်နှင့် လက်ချောင်းများကို မှတ်သားလေ့ရှိသည်</translation>
-<translation id="5804241973901381774">ခွင့်ပြုချက်များ</translation>
+<translation id="5804241973901381774">ခွင့်ပြုချက်များ</translation>
 <translation id="5805268472388605531">ဖိရွတ်သံစာလုံးနှင့် အထူးစာလုံးများကို ကြည့်ရန် လက်ကွက်ခလုတ်များကို ဖိနှိပ်ထားပါ</translation>
 <translation id="5806322307130093061"><ph name="FILE_NAME" /> ဖိုင်ဖျက်ရန် Enter ခလုတ်ကို နှိပ်ပါ</translation>
 <translation id="5806447147478173900">ပြထားသည့် ဝဘ်ဆိုက်များက အသုံးပြုထားသည့် စုစုပေါင်းသိုလှောင်ခန်း- <ph name="TOTAL_USAGE" /></translation>
@@ -6410,7 +6410,7 @@
 <translation id="5857675236236529683">အသင့်ဖြစ်သောအခါ သင်၏ဖတ်ရန်စာရင်းကို ဤနေရာတွင် ကြည့်ပါ</translation>
 <translation id="5857693745746757503">ယနေ့အဆင့်မြှင့်ပါက Chromebook အသစ်တွင် $50 နှင့်အထက် ချွေတာပါ</translation>
 <translation id="585979798156957858">ပြင်ပမက်တာ</translation>
-<translation id="5860033963881614850">ပိတ်ထား</translation>
+<translation id="5860033963881614850">ပိတ်</translation>
 <translation id="5860254591544742609">ခေါင်းစဉ်ဘား ပြပါ</translation>
 <translation id="5860335608673904825">ရှာရန်ခလုတ် + Ctrl + Shift + <ph name="TOP_ROW_KEY" /></translation>
 <translation id="5860491529813859533">ဖွင့်ရန်</translation>
@@ -6489,7 +6489,7 @@
   <ph name="EXPONENT_HEX_DUMP" /></translation>
 <translation id="5915207966717429886">ဒေတာသိမ်းခွင့်ပြုရန်</translation>
 <translation id="5916655001090539219">အလိုအလျောက် ဖတ်ပြခြင်း</translation>
-<translation id="5916664084637901428">ဖွင့်ရန်</translation>
+<translation id="5916664084637901428">ဖွင့်</translation>
 <translation id="59174027418879706">ဖွင့်ထားသည်</translation>
 <translation id="5919486630433391408">ဖာမ်းဝဲအပ်ဒိတ်များကို သင်၏စီမံခန့်ခွဲသူက ပိတ်ထားသည်။</translation>
 <translation id="5920543303088087579">ဤကွန်ရက်သို့ ချိတ်ဆက်ခြင်းကို သင်၏စီမံခန့်ခွဲသူက ပိတ်ထားပါသည်</translation>

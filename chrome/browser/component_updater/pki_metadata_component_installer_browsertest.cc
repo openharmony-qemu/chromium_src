@@ -60,6 +60,7 @@
 #include "content/public/test/test_navigation_throttle_inserter.h"
 #include "crypto/hash.h"
 #include "crypto/keypair.h"
+#include "net/base/features.h"
 #include "net/cert/cert_status_flags.h"
 #include "net/cert/root_store_proto_lite/signer_set.pb.h"
 #include "net/cert/test_root_certs.h"
@@ -84,7 +85,6 @@
 #if BUILDFLAG(CHROME_ROOT_STORE_SUPPORTED)
 #include "base/test/bind.h"
 #include "chrome/browser/ssl/ssl_browsertest_util.h"
-#include "net/base/features.h"
 #include "net/cert/internal/trust_store_chrome.h"
 #include "net/cert/root_store_proto_lite/root_store.pb.h"
 #include "net/cert/x509_util.h"

@@ -888,14 +888,25 @@ void VisualViewport::UpdateScrollbarLayer(ScrollbarOrientation orientation) {
   scrollbar_layer = cc::SolidColorScrollbarLayer::CreateOrReuse(
       scrollbar_delegate, scrollbar_layer.get());
   scrollbar_layer->SetElementId(GetScrollbarElementId(orientation));
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  arkweb_utils_->SetupOverlayVisualScrollbarLayer(*scrollbar_layer,
+                                                  scroll_layer_.get());
+#else
   scrollbar_layer->SetScrollElementId(scroll_layer_->element_id());
   scrollbar_layer->SetIsDrawable(true);
+#endif
 
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  scrollbar_layer->SetBounds(
+      arkweb_utils_->GetScrollbarLayerBounds(is_horizontal,
+                                            ScrollbarThickness()));
+#else
   scrollbar_layer->SetBounds(
       is_horizontal ? gfx::Size(size_.width() - ScrollbarThickness(),
                                 ScrollbarThickness())
                     : gfx::Size(ScrollbarThickness(),
                                 size_.height() - ScrollbarThickness()));
+#endif
   scrollbar_layer->SetNeedsDisplay();
 }
 
@@ -1383,7 +1394,12 @@ void VisualViewport::Paint(GraphicsContext& context) const {
                        gfx::Point(), &state);
   }
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (scrollbar_layer_horizontal_ &&
+      !GetPage().GetSettings().GetHorizontalHideScrollbars()) {
+#else
   if (scrollbar_layer_horizontal_) {
+#endif
     PropertyTreeStateOrAlias state(parent_property_tree_state_);
     state.SetEffect(*horizontal_scrollbar_effect_node_);
     DEFINE_STATIC_DISPLAY_ITEM_CLIENT(client,
@@ -1391,10 +1407,20 @@ void VisualViewport::Paint(GraphicsContext& context) const {
     RecordForeignLayer(
         context, *client, DisplayItem::kForeignLayerViewportScrollbar,
         scrollbar_layer_horizontal_,
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+        arkweb_utils_->GetScrollbarLayerOrigin(true, ScrollbarThickness()),
+        &state);
+#else
         gfx::Point(0, size_.height() - ScrollbarThickness()), &state);
+#endif
   }
 
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (scrollbar_layer_vertical_ &&
+      !GetPage().GetSettings().GetVerticalHideScrollbars()) {
+#else
   if (scrollbar_layer_vertical_) {
+#endif
     PropertyTreeStateOrAlias state(parent_property_tree_state_);
     state.SetEffect(*vertical_scrollbar_effect_node_);
     DEFINE_STATIC_DISPLAY_ITEM_CLIENT(client,
@@ -1402,7 +1428,12 @@ void VisualViewport::Paint(GraphicsContext& context) const {
     RecordForeignLayer(
         context, *client, DisplayItem::kForeignLayerViewportScrollbar,
         scrollbar_layer_vertical_,
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+        arkweb_utils_->GetScrollbarLayerOrigin(false, ScrollbarThickness()),
+        &state);
+#else
         gfx::Point(size_.width() - ScrollbarThickness(), 0), &state);
+#endif
   }
 }
 
@@ -1415,11 +1446,20 @@ void VisualViewport::UsedColorSchemeChanged() {
 
 void VisualViewport::ScrollbarColorChanged() {
   DCHECK(IsActiveViewport());
+#if BUILDFLAG(ARKWEB_INPUT_EVENTS)
+  if (scrollbar_layer_horizontal_) {
+    UpdateScrollbarLayer(kHorizontalScrollbar);
+  }
+  if (scrollbar_layer_vertical_) {
+    UpdateScrollbarLayer(kVerticalScrollbar);
+  }
+#else
   if (scrollbar_layer_horizontal_) {
     DCHECK(scrollbar_layer_vertical_);
     UpdateScrollbarLayer(kHorizontalScrollbar);
     UpdateScrollbarLayer(kVerticalScrollbar);
   }
+#endif
 }
 
 SkColor4f VisualViewport::ScrollbarThumbColor() const {

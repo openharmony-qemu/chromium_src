@@ -2586,6 +2586,9 @@ DOMWindow* LocalDOMWindow::open(v8::Isolate* isolate,
       GetFrame()->Tree().FindOrCreateFrameForNavigation(
           frame_request, target.empty() ? AtomicString("_blank") : target);
   if (!result.frame) {
+    LOG(WARNING) << "window open failed: result.frame is null."
+                 << "Please check whether the configuration properties are set correctly,"
+                 << " for example, allowWindowOpenMethod.";
     return nullptr;
   }
 

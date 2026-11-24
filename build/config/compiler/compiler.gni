@@ -89,7 +89,7 @@ declare_args() {
   # Chrome's clang. crbug.com/1033839
   use_thin_lto =
       is_cfi || (is_clang && is_official_build && chrome_pgo_phase != 1 &&
-                 (is_linux || is_win || (is_apple && use_lld) ||
+                 (is_linux || is_win || is_ohos || (is_apple && use_lld) ||
                   (is_android && target_os != "chromeos") ||
                   (is_chromeos && is_chromeos_device)))
 }
@@ -189,7 +189,7 @@ declare_args() {
       # dwp did not work properly for Android official builds, so disable in
       # order to be able to archive symbols properly. https://crbug.com/40203231
       symbol_level >= 1 && !(is_android && is_official_build) && !is_fuchsia &&
-      !is_apple && !is_win && (use_lld || linker_path != "")
+      !is_apple && !is_win && !is_ohos && (use_lld || linker_path != "")
 
   # Whether we're using a sample profile collected on an architecture different
   # than the one we're compiling for.

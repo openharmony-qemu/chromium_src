@@ -635,6 +635,9 @@ config("compiler") {
       cflags += [ "-fno-lifetime-dse" ]
     }
 
+    # remove flag split-threshold-for-reg-with-hint and instcombine-lower-dbg-declare
+    # it's not supported in clang <= 17 on ohos toolchain.
+    if (default_toolchain != "//build/toolchain/ohos:ohos_clang_arm64") {
     # TODO(hans): Remove this once Clang generates better optimized debug info
     # by default. https://crbug.com/765793
     cflags += [

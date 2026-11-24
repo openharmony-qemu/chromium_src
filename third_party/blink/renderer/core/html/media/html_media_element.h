@@ -757,6 +757,9 @@ class CORE_EXPORT HTMLMediaElement
 
   // media::mojom::MediaPlayer  implementation.
   void RequestPlay(bool triggered_by_user) override;
+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+  void SetHtmlPlayEnabled(bool enabled) override;
+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
   void RequestPause(bool triggered_by_user) override;
   void RequestSeekForward(base::TimeDelta seek_time) override;
   void RequestSeekBackward(base::TimeDelta seek_time) override;

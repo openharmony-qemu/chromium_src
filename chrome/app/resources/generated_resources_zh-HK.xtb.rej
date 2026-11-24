@@ -58,19 +58,6 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="3101126716313987672">光線昏暗</translation>
  <translation id="3101709781009526431">日期和時間</translation>
  <translation id="3102309003841389927">查看標誌更新</translation>
-@@ -7174,11 +7197,11 @@
- 
-   公開指數  (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> 位元)：
-   <ph name="EXPONENT_HEX_DUMP" /></translation>
- <translation id="5915207966717429886">允許儲存資料</translation>
- <translation id="5916655001090539219">自動朗讀</translation>
--<translation id="5916664084637901428">開啟</translation>
-+<translation id="5916664084637901428">已啟用</translation>
- <translation id="59174027418879706">已啟用</translation>
- <translation id="5919305207330938913">我們會根據 Google 的《<ph name="BEGIN_LINK" />私隱權政策<ph name="END_LINK" />》使用所有收集到的資料。</translation>
- <translation id="5919486630433391408">管理員已停用韌體更新。</translation>
- <translation id="5920543303088087579">您的管理員已停用連線至此網絡的權限</translation>
- <translation id="5922493635960054020">禁止新瀏覽的網站取用 JavaScript 優化工具。需要開啟「安全瀏覽」</translation>
 @@ -10407,10 +10437,11 @@
  <translation id="8141584439523427891">正在替代瀏覽器中開啟</translation>
  <translation id="8141725884565838206">管理您的密碼</translation>

@@ -12,19 +12,6 @@ diff a/chrome/app/resources/generated_resources_ms.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> telah mengalami nahas. Klik belon ini untuk memulakan semula apl.</translation>
  <translation id="5247051749037287028">Nama paparan (pilihan)</translation>
  <translation id="5247243947166567755">Pilih <ph name="BOOKMARK_TITLE" /></translation>
-@@ -6677,11 +6691,11 @@ Anda boleh menetapkan berbilang suis kepada tindakan ini.</translation>
- <translation id="5555363196923735206">Balikkan kamera</translation>
- <translation id="5555525474779371165">Pilih perlindungan Penyemakan Imbas Selamat anda</translation>
- <translation id="5555639311269196631">Matikan tempat liputan</translation>
- <translation id="5555760010546505198">Tetapan penyongsangan warna, pembetulan warna, penggadang dan paparan</translation>
- <translation id="555604722231274592">Dayakan <ph name="FEATURE_NAME" /></translation>
--<translation id="5556459405103347317">Muat Semula</translation>
-+<translation id="5556459405103347317">Muat semula</translation>
- <translation id="555671485580955310">Segerakkan sejarah dan tab</translation>
- <translation id="5558129378926964177">Zum &amp;Masuk</translation>
- <translation id="5558594314398017686">Lalai OS (apabila tersedia)</translation>
- <translation id="5559311991468302423">Padamkan alamat</translation>
- <translation id="555968128798542113">Laman ini boleh mengawal dan mengatur cara semula peranti MIDI anda</translation>
 @@ -11406,11 +11429,11 @@ Maklumat ini termasuk maklumat tentang perisian yang dipasang, fail, penyemak im
  <translation id="8807632654848257479">Stabil</translation>
  <translation id="8808478386290700967">Kedai Web</translation>

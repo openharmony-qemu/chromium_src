@@ -12,58 +12,6 @@ diff a/chrome/app/resources/generated_resources_my.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" /> မှာ ပျက်စီးသွားပြီ။ အက်ပ်ကို ပြန်ဖွင့်ရန် ဒီပူဖောင်းကို န။</translation>
  <translation id="5247051749037287028">ဖော်ပြရန်အမည် (ချန်လှပ်ထားနိုင်သည်)</translation>
  <translation id="5247243947166567755"><ph name="BOOKMARK_TITLE" /> ကို ရွေးရန်</translation>
-@@ -6675,11 +6689,11 @@
- <translation id="5555363196923735206">ကင်မရာ ပြောင်းရန်</translation>
- <translation id="5555525474779371165">သင်၏ ‘လုံခြုံစွာကြည့်ရှုခြင်း’ အကာအကွယ်ကို ရွေးပါ</translation>
- <translation id="5555639311269196631">ဟော့စပေါ့ ပိတ်ရန်</translation>
- <translation id="5555760010546505198">အရောင်ပြောင်းပြန်ပြုလုပ်ခြင်း၊ အရောင် အမှန်ပြင်ခြင်း၊ မှန်ဘီလူးနှင့် ပြသမှုဆက်တင်များ</translation>
- <translation id="555604722231274592"><ph name="FEATURE_NAME" /> ဖွင့်ရန်</translation>
--<translation id="5556459405103347317">ပြန်တင်ရန်</translation>
-+<translation id="5556459405103347317">ပြန်လုပ်ဆောင်ရန်</translation>
- <translation id="555671485580955310">မှတ်တမ်းနှင့် တဘ်များ စင့်ခ်လုပ်ခြင်း</translation>
- <translation id="5558129378926964177">ဇူးမ်ဆွဲရန်</translation>
- <translation id="5558594314398017686">OS မူရင်း (ရနိုင်ပါက)</translation>
- <translation id="5559311991468302423">လိပ်စာကို ဖျက်ရန်</translation>
- <translation id="555968128798542113">ဤဝဘ်ဆိုက်က သင့် MIDI စက်များကို စီမံပြီး ပရိုဂရမ်ပြန်လုပ်နိုင်သည်</translation>
-@@ -7017,11 +7031,11 @@
- <translation id="5801051031414037185">ဖုန်းစနစ်ထည့်သွင်းရန်</translation>
- <translation id="5801568494490449797">ဦးစားပေးမှုများ</translation>
- <translation id="5801848377610914194">သင့်ကြည့်ရှုမှုမှတ်တမ်းနှင့် ဝင်ကြည့်ထားသော ဝဘ်ဆိုက်များကို ရှာရန် နေ့စဉ်သုံး ဘာသာစကား သုံးပါ။ ဤဆက်တင်ကို ဖွင့်ထားသည်။</translation>
- <translation id="5803689677801500549">သိမ်းထားသည့် စကားဝှက်များ ဤနေရာတွင် ပြမည်။ <ph name="USER_EMAIL" /> အတွက် <ph name="BRAND" /> သို့ စကားဝှက်များ ထည့်သွင်းရန် <ph name="BEGIN_LINK" />CSV ဖိုင်ရွေးပါ။<ph name="END_LINK" /></translation>
- <translation id="5804198298544152115">ဝဘ်ဆိုက်များသည် ဘက်ပေါင်းစုံမှ အသုံးပြုမှုများ ပိုကောင်းလာစေရန် သင့်လက်နှင့် လက်ချောင်းများကို မှတ်သားလေ့ရှိသည်</translation>
--<translation id="5804241973901381774">ခွင့်ပြုချက်များ</translation>
-+<translation id="5804241973901381774">ခွင့်ပြုချက်များ</translation>
- <translation id="5804259315582798390">စက်တွင်းဒေတာ ပြန်လည်မရယူနိုင်ပါ</translation>
- <translation id="5805268472388605531">ဖိရွတ်သံစာလုံးနှင့် အထူးစာလုံးများကို ကြည့်ရန် လက်ကွက်ခလုတ်များကို ဖိနှိပ်ထားပါ</translation>
- <translation id="5805697420284793859">ဝင်းဒိုး မန်နေဂျာ</translation>
- <translation id="5806322307130093061"><ph name="FILE_NAME" /> ဖိုင်ဖျက်ရန် Enter ခလုတ်ကို နှိပ်ပါ</translation>
- <translation id="5806447147478173900">ပြထားသည့် ဝဘ်ဆိုက်များက အသုံးပြုထားသည့် စုစုပေါင်းသိုလှောင်ခန်း- <ph name="TOTAL_USAGE" /></translation>
-@@ -7100,11 +7114,11 @@
- <translation id="5857171483910641802">သင် မကြာခဏဝင်ကြည့်သည့် ဝဘ်ဆိုက်များအပေါ် အခြေခံပြီး ဖြတ်လမ်းလင့်ခ်များကို အကြံပြုထားသည်</translation>
- <translation id="5857675236236529683">အသင့်ဖြစ်သောအခါ သင်၏ဖတ်ရန်စာရင်းကို ဤနေရာတွင် ကြည့်ပါ</translation>
- <translation id="5857693745746757503">ယနေ့အဆင့်မြှင့်ပါက Chromebook အသစ်တွင် $50 နှင့်အထက် ချွေတာပါ</translation>
- <translation id="5858490737742085133">စက်</translation>
- <translation id="585979798156957858">ပြင်ပမက်တာ</translation>
--<translation id="5860033963881614850">ပိတ်ထား</translation>
-+<translation id="5860033963881614850">ပိတ်</translation>
- <translation id="5860254591544742609">ခေါင်းစဉ်ဘား ပြပါ</translation>
- <translation id="5860335608673904825">ရှာရန်ခလုတ် + Ctrl + Shift + <ph name="TOP_ROW_KEY" /></translation>
- <translation id="5860491529813859533">ဖွင့်ရန်</translation>
- <translation id="5860494867054883682">သင့်စက်ပစ္စည်းကို <ph name="CHANNEL_NAME" /> ချန်နယ်သို့ အပ်ဒိတ်လုပ်နေသည် (<ph name="PROGRESS_PERCENT" />)</translation>
- <translation id="5862109781435984885">စင်ပေါ်တွင် စတိုင်လပ်စ်ခဲတံတူးလ်ကို ပြပါ</translation>
-@@ -7183,11 +7197,11 @@
- 
-   အများသုံး ထပ်ညွှန်း (<ph name="PUBLIC_EXPONENT_NUM_BITS" /> ဘစ်များ):
-   <ph name="EXPONENT_HEX_DUMP" /></translation>
- <translation id="5915207966717429886">ဒေတာသိမ်းခွင့်ပြုရန်</translation>
- <translation id="5916655001090539219">အလိုအလျောက် ဖတ်ပြခြင်း</translation>
--<translation id="5916664084637901428">ဖွင့်ရန်</translation>
-+<translation id="5916664084637901428">ဖွင့်</translation>
- <translation id="59174027418879706">ဖွင့်ထားသည်</translation>
- <translation id="5919305207330938913">စုဆောင်းထားသော ဒေတာအားလုံးကို Google ၏ <ph name="BEGIN_LINK" />ကိုယ်ရေးအချက်အလက်လုံခြုံမှုဆိုင်ရာ မူဝါဒ<ph name="END_LINK" /> နှင့်အညီ သုံးမည်။</translation>
- <translation id="5919486630433391408">ဖာမ်းဝဲအပ်ဒိတ်များကို သင်၏စီမံခန့်ခွဲသူက ပိတ်ထားသည်။</translation>
- <translation id="5920543303088087579">ဤကွန်ရက်သို့ ချိတ်ဆက်ခြင်းကို သင်၏စီမံခန့်ခွဲသူက ပိတ်ထားပါသည်</translation>
- <translation id="5922493635960054020">အသစ်ဝင်ကြည့်သည့် ဝဘ်ဆိုက်များတွင် JavaScript အကောင်းဆုံးချိန်ညှိစနစ်ကို သုံးခွင့်ပိတ်ထားနိုင်သည်။ ‘လုံခြုံစွာ ဘရောက်စ်လုပ်ခြင်း’ လိုအပ်သည်</translation>
 @@ -11399,11 +11421,11 @@
  <translation id="8807632654848257479">တည်ငြိမ်နေ</translation>
  <translation id="8808478386290700967">ဝဘ်စတိုး</translation>

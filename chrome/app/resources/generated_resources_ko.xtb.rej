@@ -12,45 +12,6 @@ diff a/chrome/app/resources/generated_resources_ko.xtb b/chrome/app/resources/ge
  <translation id="5246282308050205996"><ph name="APP_NAME" />이(가) 다운되었습니다. 앱을 다시 시작하려면 이 풍선을 클릭하세요.</translation>
  <translation id="5247051749037287028">표시 이름(선택사항)</translation>
  <translation id="5247243947166567755"><ph name="BOOKMARK_TITLE" /> 선택</translation>
-@@ -6678,11 +6692,11 @@ https://support.google.com/chromebook/?p=tpm</translation>
- <translation id="5555363196923735206">카메라 전환</translation>
- <translation id="5555525474779371165">세이프 브라우징 보호 기능을 선택하세요</translation>
- <translation id="5555639311269196631">핫스팟 사용 중지</translation>
- <translation id="5555760010546505198">색상 반전, 색상 보정, 돋보기, 디스플레이 설정</translation>
- <translation id="555604722231274592"><ph name="FEATURE_NAME" /> 사용 설정</translation>
--<translation id="5556459405103347317">새로고침</translation>
-+<translation id="5556459405103347317">다시 로드</translation>
- <translation id="555671485580955310">방문 기록 및 탭 동기화</translation>
- <translation id="5558129378926964177">확대(&amp;I)</translation>
- <translation id="5558594314398017686">OS 기본값(가능한 경우)</translation>
- <translation id="5559311991468302423">주소 삭제</translation>
- <translation id="555968128798542113">이 사이트에서 MIDI 기기를 제어하고 다시 프로그래밍할 수 있습니다</translation>
-@@ -7102,11 +7116,11 @@ https://support.google.com/chromebook/?p=tpm</translation>
- <translation id="5857171483910641802">자주 방문하는 웹사이트를 기반으로 추천된 바로가기입니다.</translation>
- <translation id="5857675236236529683">준비가 되면 여기에서 읽기 목록을 확인하세요.</translation>
- <translation id="5857693745746757503">지금 업그레이드하고 새 Chromebook을 50달러 이상 할인된 가격에 구매하세요</translation>
- <translation id="5858490737742085133">터미널</translation>
- <translation id="585979798156957858">외부 메타</translation>
--<translation id="5860033963881614850">사용 안함</translation>
-+<translation id="5860033963881614850">꺼짐</translation>
- <translation id="5860254591544742609">제목 표시줄 표시</translation>
- <translation id="5860335608673904825">검색 + Ctrl + Shift + <ph name="TOP_ROW_KEY" /></translation>
- <translation id="5860491529813859533">사용</translation>
- <translation id="5860494867054883682">기기를 <ph name="CHANNEL_NAME" /> 채널로 업데이트 중(<ph name="PROGRESS_PERCENT" />)</translation>
- <translation id="5862109781435984885">앱 표시줄에 스타일러스 도구 표시</translation>
-@@ -7185,11 +7199,11 @@ https://support.google.com/chromebook/?p=tpm</translation>
- 
-   Public Exponent(<ph name="PUBLIC_EXPONENT_NUM_BITS" />비트):
-   <ph name="EXPONENT_HEX_DUMP" /></translation>
- <translation id="5915207966717429886">데이터 저장 허용</translation>
- <translation id="5916655001090539219">자동 읽기</translation>
--<translation id="5916664084637901428">사용</translation>
-+<translation id="5916664084637901428">켜짐</translation>
- <translation id="59174027418879706">사용 가능</translation>
- <translation id="5919305207330938913">수집된 모든 데이터는 Google <ph name="BEGIN_LINK" />개인정보처리방침<ph name="END_LINK" />에 따라 사용됩니다.</translation>
- <translation id="5919486630433391408">관리자가 펌웨어 업데이트를 사용 중지했습니다.</translation>
- <translation id="5920543303088087579">관리자가 이 네트워크에 연결할 수 없도록 설정했습니다.</translation>
- <translation id="5922493635960054020">새로 방문한 사이트에서 JavaScript 최적화 도구 액세스 차단. 세이프 브라우징 필요</translation>
 @@ -11406,11 +11428,11 @@ https://support.google.com/chromebook/?p=sm</translation>
  <translation id="8807632654848257479">안정</translation>
  <translation id="8808478386290700967">웹 스토어</translation>

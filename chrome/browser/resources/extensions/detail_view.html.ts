@@ -415,7 +415,7 @@ this text can be found by Ctrl + F because it isn't hidden. -->
         id="extensionWebsite" label="$i18n{extensionWebsite}"
         @click="${this.onExtensionWebSiteClick_}" external>
     </cr-link-row>
-    <cr-link-row class="hr" ?hidden="${!this.data.webStoreUrl.length}"
+    <cr-link-row class="hr" hidden=true
         id="viewInStore" label="$i18n{viewInStore}"
         @click="${this.onViewInStoreClick_}" external>
     </cr-link-row>
@@ -423,7 +423,7 @@ this text can be found by Ctrl + F because it isn't hidden. -->
         id="rateLink" label="$i18n{itemRateExtension}"
         @click="${this.onOpenReviewPageClick_}" external>
     </cr-link-row>
-    <div class="section hr">
+    <div hidden=true class="section hr">
       <div class="section-title" role="heading" aria-level="2">
         $i18n{itemSource}
       </div>

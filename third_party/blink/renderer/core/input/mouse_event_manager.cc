@@ -1061,7 +1061,7 @@ bool MouseEventManager::TryStartDrag(
 
   GetDragState().drag_data_transfer_ = CreateDraggingDataTransfer();
 
-  DragController& drag_controller = frame_->GetPage()->GetDragController();
+  DragControllerExt& drag_controller = frame_->GetPage()->GetDragController();
   if (!frame_->View() ||
       !drag_controller.PopulateDragDataTransfer(
           frame_, GetDragState(), mouse_down_pos_,

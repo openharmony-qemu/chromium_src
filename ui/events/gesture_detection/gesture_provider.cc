@@ -23,6 +23,10 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+#include "base/logging.h"
+#endif
+
 namespace ui {
 namespace {
 

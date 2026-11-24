@@ -35,11 +35,16 @@
 
 #include "base/memory/raw_ptr.h"
 #include "cc/trees/layer_tree_host.h"
+#include "absl/types/optional.h"
+#include "arkweb/build/features/features.h"
 #include "third_party/blink/renderer/core/core_export.h"
 #include "third_party/blink/renderer/platform/graphics/color.h"
 #include "third_party/blink/renderer/platform/heap/collection_support/heap_linked_hash_set.h"
 #include "third_party/blink/renderer/platform/heap/persistent.h"
 #include "third_party/blink/renderer/platform/wtf/allocator/allocator.h"
+#if BUILDFLAG(ARKWEB_FULLSCREEN)
+#include "ui/gfx/geometry/size.h"
+#endif  // BUILDFLAG(ARKWEB_FULLSCREEN)
 
 namespace blink {
 

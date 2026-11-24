@@ -289,7 +289,11 @@ void ChromeWebUIControllerFactory::GetFaviconForURL(
   ExtensionUrlOverrides::HandleChromeURLOverride(&url, profile);
 
   // All extensions get their favicon from the icons part of the manifest.
-  if (url.SchemeIs(extensions::kExtensionScheme)) {
+  if (url.SchemeIs(extensions::kExtensionScheme)
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || url.SchemeIs(extensions::kArkwebExtensionScheme)
+#endif
+  ) {
     ExtensionUrlOverrides::GetFaviconForURL(profile, url, std::move(callback));
     return;
   }

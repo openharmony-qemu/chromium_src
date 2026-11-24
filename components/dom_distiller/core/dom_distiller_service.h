@@ -107,7 +107,12 @@ class DomDistillerService : public DomDistillerServiceInterface {
     return content_store_.get();
   }
 
+  DomDistillerServiceUtils* utils() {
+    return service_utils_.get();
+  }
+
  private:
+  friend DomDistillerServiceUtils;
   // Common implementation for ViewUrl and ViewUrlIgnoreCache. Only if
   // |use_cache| is true, it will attempt to retrieve the article from the
   // content store and it will save the result to content store.

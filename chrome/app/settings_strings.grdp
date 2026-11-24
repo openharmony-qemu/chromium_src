@@ -826,7 +826,7 @@
       Your info is available in Google Wallet on any signed-in device
     </message>
 
-    <if expr="is_win or is_macosx">
+    <if expr="is_win or is_macosx or is_ohos">
       <message name="IDS_AUTOFILL_MANAGE_PASSKEYS_LABEL" desc="The label on a button that a user can click in order to see and delete passkeys saved on their computer. For consistency, the word 'passkey' is in the glossary with translations already suggested.">
         Manage passkeys
       </message>
@@ -863,6 +863,12 @@
       </message>
       <message name="IDS_AUTOFILL_MANAGE_PASSKEYS_MORE_ACTIONS_LABEL" desc="The accessibility message for a button that opens up a menu with actions a user can take with respect to a passkey (such as editing or deleting it). The button sits in every row of the passkey list. For consistency, the word 'passkey' is in the glossary with translations already suggested.">
         More actions, passkey options for <ph name="USERNAME">$1<ex>example@gmail.com</ex></ph> on <ph name="DOMAIN">$2<ex>www.google.com</ex></ph>
+      </message>
+    </if>
+
+    <if expr="is_ohos">
+      <message name="IDS_SETTINGS_PASSWORDS_BIOMETRIC_AUTHENTICATION_FOR_FILLING_TOGGLE_LABEL_OHOS" desc="Label for a toggle that allows users to be authenticate using their TouchID or any other means of authentication when logging into webpages.">
+        Use your screen lock when filling passwords
       </message>
     </if>
 

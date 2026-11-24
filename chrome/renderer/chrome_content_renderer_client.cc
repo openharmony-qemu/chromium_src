@@ -11,6 +11,8 @@
 #include <utility>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
+#include "arkweb/chromium_ext/chrome/renderer/arkweb_chrome_content_renderer_client_ext.h"
 #include "base/base_switches.h"
 #include "base/check_op.h"
 #include "base/command_line.h"

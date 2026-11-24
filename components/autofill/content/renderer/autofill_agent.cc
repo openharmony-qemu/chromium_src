@@ -1803,7 +1803,11 @@ void AutofillAgent::ShowSuggestions(
   if (auto* autofill_driver = unsafe_autofill_driver()) {
     if (auto* render_frame = unsafe_render_frame()) {
       autofill_driver->AskForValuesToFill(form, field.renderer_id(),
+#if BUILDFLAG(ARKWEB_DATALIST)
+                                          render_frame->ConvertViewportToWindow(element.BoundsInWidget()),
+#else
                                           GetCaretBounds(*render_frame),
+#endif
                                           trigger_source, password_request);
       at_memory_handler_.MaybeUpdateAskForValuesToFill(element, trigger_source);
     }

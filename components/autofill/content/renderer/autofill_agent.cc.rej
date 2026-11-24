@@ -41,19 +41,3 @@ diff a/components/autofill/content/renderer/autofill_agent.cc b/components/autof
      ShowSuggestions(
          element, AutofillSuggestionTriggerSource::kTextFieldDidReceiveKeyDown,
          /*form_cache=*/{},
-@@ -1436,11 +1553,15 @@ void AutofillAgent::ShowSuggestions(
- 
-   is_popup_possibly_visible_ = true;
-   if (auto* autofill_driver = unsafe_autofill_driver()) {
-     if (auto* render_frame = unsafe_render_frame()) {
-       autofill_driver->AskForValuesToFill(form, field->renderer_id(),
-+#if BUILDFLAG(ARKWEB_DATALIST)
-+                                          render_frame->ConvertViewportToWindow(element.BoundsInWidget()),
-+#else
-                                           GetCaretBounds(*render_frame),
-+#endif
-                                           trigger_source, password_request);
-     }
-   }
- }
- 

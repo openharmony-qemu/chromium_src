@@ -1071,6 +1071,9 @@ void LogMessage::Init(const char* file, int line) {
       stream_ << "VERBOSE" << -severity_;
     }
     stream_ << ":" << filename << ":" << line << "] ";
+#else
+    stream_ << filename << ":" << line << "] ";
+#endif
   }
   message_start_ = stream_.view().length();
 }

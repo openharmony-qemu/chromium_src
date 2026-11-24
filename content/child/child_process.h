@@ -142,6 +142,8 @@ class CONTENT_EXPORT ChildProcess {
   // Whether this ChildProcess initialized ThreadPoolInstance.
   bool initialized_thread_pool_ = false;
 
+  raw_ptr<ChildProcessUtils> implUtils;
+
   bool is_renderer_ = false;
 };
 

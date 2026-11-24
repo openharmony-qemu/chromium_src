@@ -1,5 +1,5 @@
 diff a/content/browser/preloading/prerender/prerender_host_registry.cc b/content/browser/preloading/prerender/prerender_host_registry.cc	(rejected hunks)
-@@ -985,13 +1003,29 @@ std::set<FrameTreeNodeId> PrerenderHostRegistry::CancelHosts(
+@@ -985,18 +1003,29 @@ std::set<FrameTreeNodeId> PrerenderHostRegistry::CancelHosts(
      const std::vector<FrameTreeNodeId>& frame_tree_node_ids,
      const PrerenderCancellationReason& reason) {
    TRACE_EVENT("navigation", "PrerenderHostRegistry::CancelHosts",
@@ -19,11 +19,11 @@ diff a/content/browser/preloading/prerender/prerender_host_registry.cc b/content
    // Cancel must not be requested during activation.
    CHECK(!reserved_prerender_host_);
  
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  LOG(DEBUG) << "Cancel Prerendered host, reason = "
-+             << static_cast<int>(reason.final_status());
-+#endif
-+
+ #if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+   LOG(DEBUG) << "Cancel Prerendered host, reason = "
+              << static_cast<int>(reason.final_status());
+ #endif
+ 
    std::set<FrameTreeNodeId> cancelled_ids;
  
    for (FrameTreeNodeId host_id : frame_tree_node_ids) {

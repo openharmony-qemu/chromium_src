@@ -1020,6 +1020,11 @@ std::set<PrerenderHostId> PrerenderHostRegistry::CancelHosts(
   // Cancel must not be requested during activation.
   CHECK(!reserved_prerender_host_);
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  LOG(DEBUG) << "Cancel Prerendered host, reason = "
+             << static_cast<int>(reason.final_status());
+#endif
+
   std::set<PrerenderHostId> cancelled_ids;
 
   for (PrerenderHostId host_id : prerender_host_ids) {

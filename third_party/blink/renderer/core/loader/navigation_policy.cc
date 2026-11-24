@@ -67,6 +67,9 @@ NavigationPolicy NavigationPolicyFromEventModifiers(int16_t button,
     return shift ? kNavigationPolicyNewForegroundTab
                  : kNavigationPolicyNewBackgroundTab;
   }
+#if BUILDFLAG(IS_ARKWEB)
+  LOG(INFO) << "navigation policy from event modifiers " << shift;
+#endif
   return shift ? kNavigationPolicyNewWindow : kNavigationPolicyDownload;
 }
 

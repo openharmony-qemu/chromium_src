@@ -276,6 +276,9 @@ void FontCache::Invalidate() {
   for (const auto& client : font_cache_clients_) {
     client->FontCacheInvalidated();
   }
+#if BUILDFLAG(ARKWEB_CSS_FONT)
+  TypefaceCacheClear();
+#endif
 }
 
 void FontCache::CrashWithFontInfo(const FontDescription* font_description) {

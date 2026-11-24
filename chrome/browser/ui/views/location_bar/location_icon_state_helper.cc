@@ -88,6 +88,9 @@ bool ShouldShowSecurityChipText(const LocationBarModel* model,
   const GURL& url = model->GetURL();
   if (url.SchemeIs(content::kChromeUIScheme) ||
       url.SchemeIs(extensions::kExtensionScheme) ||
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      url.SchemeIs(extensions::kArkwebExtensionScheme) ||
+#endif
       url.SchemeIs(url::kFileScheme) ||
       url.SchemeIs(dom_distiller::kDomDistillerScheme) ||
       (model->IsContextualTasksPage() &&

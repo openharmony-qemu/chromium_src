@@ -198,7 +198,11 @@ std::u16string GetInstallPWALabel(BrowserWindowInterface* browser) {
     return std::u16string();
   }
   // Don't allow apps created from chrome-extension urls.
-  if (web_contents->GetLastCommittedURL().SchemeIs("chrome-extension")) {
+  if (web_contents->GetLastCommittedURL().SchemeIs("chrome-extension")
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      || web_contents->GetLastCommittedURL().SchemeIs("arkweb-extension")
+#endif
+  ) {
     return std::u16string();
   }
 

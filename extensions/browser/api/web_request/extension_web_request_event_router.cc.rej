@@ -1,20 +1,4 @@
 diff a/extensions/browser/api/web_request/extension_web_request_event_router.cc b/extensions/browser/api/web_request/extension_web_request_event_router.cc	(rejected hunks)
-@@ -1879,10 +1891,15 @@ void WebRequestEventRouter::OnEventHandled(
-   // listener that fails to re-register upon wake-up (via
-   // `cannot_dispatch_callback`) causes the request to resume before other
-   // blocking listeners have responded. See crbug.com/412695438.
-   if (listener->IsBlocking()) {
-     listener->blocked_requests.erase(request_id);
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+    LOG(INFO) << kWebRequestApiLogTag
-+              << " webRequest.OnEventHandled:" << event_name << " by extension:"
-+              << extension_id;
-+#endif
-     DecrementBlockCount(browser_context, extension_id, event_name, request_id,
-                         std::move(response), listener->extra_info_spec);
-   }
- }
- 
 @@ -1959,10 +1976,15 @@ bool WebRequestEventRouter::AddEventListener(
    // extra headers count.
    if (!is_reactivated && listener->HasExtraHeaders()) {

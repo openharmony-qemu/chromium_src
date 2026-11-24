@@ -1,26 +1,4 @@
 diff a/net/http/http_cache_transaction.cc b/net/http/http_cache_transaction.cc	(rejected hunks)
-@@ -4048,13 +4159,21 @@ void HttpCache::Transaction::SaveNetworkTransactionInfo(
- 
-   const auto connection_attempts = transaction.GetConnectionAttempts();
-   network_transaction_info_.old_connection_attempts.insert(
-       network_transaction_info_.old_connection_attempts.end(),
-       connection_attempts.begin(), connection_attempts.end());
-+
-   network_transaction_info_.old_remote_endpoint = IPEndPoint();
-   transaction.GetRemoteEndpoint(&network_transaction_info_.old_remote_endpoint);
- 
-+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
-+  const auto extra_attempts = transaction.GetExtraConnectionAttempts();
-+  network_transaction_info_.old_extra_connection_attempts.insert(
-+      network_transaction_info_.old_extra_connection_attempts.end(),
-+      extra_attempts.begin(), extra_attempts.end());
-+#endif
-+
-   if (transaction.IsMdlMatchForMetrics()) {
-     network_transaction_info_.previous_mdl_match_for_metrics = true;
-   }
- }
- 
 @@ -4106,17 +4225,20 @@ void HttpCache::Transaction::TransitionToState(State state) {
  }
  

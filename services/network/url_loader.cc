@@ -1447,6 +1447,18 @@ void URLLoader::ContinueOnResponseStarted() {
           orb_analyzer_->Init(url_request_->url(), url_request_->initiator(),
                               request_mode_, request_destination_, *response_);
       if (MaybeBlockResponseForOrb(decision)) {
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+        LOG_FEEDBACK(INFO, kNetwork)
+            << "ContinueOnResponseStartedBlockedForOrb isStrictLogMode:"
+            << is_strict_log_mode_ << " url:"
+            << url::LogUtils::ConvertUrlWithMask(url_request_->url().spec());
+        if (!is_strict_log_mode_) {
+          LOG(URL) << "ContinueOnResponseStarted blocked the request for "
+                      "Cross-Origin Read Blocking (CORB) blocked cross-origin "
+                      "response, url: "
+                   << url_request_->url().spec();
+        }
+#endif
         return;
       }
     }

@@ -868,10 +868,10 @@ ExtensionDownloader::GetUpdateAvailability(
     // extensions that have already existed in the system.
     if (!delegate_->GetExtensionExistingVersion(extension_id,
                                                 &extension_version)) {
-      VLOG(2) << extension_id << " is not installed";
+      LOG(INFO) << extension_id << " is not installed";
       return UpdateAvailability::kBadUpdateSpecification;
     }
-    VLOG(2) << extension_id << " is at '" << extension_version << "'";
+    LOG(INFO) << extension_id << " is at '" << extension_version << "'";
   }
 
   bool has_noupdate = false;
@@ -879,11 +879,11 @@ ExtensionDownloader::GetUpdateAvailability(
     const std::string& update_version_str = update->version;
     if (VLOG_IS_ON(2)) {
       if (update_version_str.empty())
-        VLOG(2) << "Manifest indicates " << extension_id
+        LOG(INFO) << "Manifest indicates " << extension_id
                 << " has no update (info: " << update->info.value_or("no info")
                 << ")";
       else
-        VLOG(2) << "Manifest indicates " << extension_id
+        LOG(INFO) << "Manifest indicates " << extension_id
                 << " latest version is '" << update_version_str << "'";
     }
 
@@ -893,14 +893,14 @@ ExtensionDownloader::GetUpdateAvailability(
       // we don't want it.
       if (update_version_str.empty()) {
         // If update manifest doesn't have version number => no update.
-        VLOG(2) << extension_id << " has empty version";
+        LOG(INFO) << extension_id << " has empty version";
         has_noupdate = true;
         continue;
       }
 
       const base::Version update_version(update_version_str);
       if (!update_version.IsValid()) {
-        VLOG(2) << extension_id << " has invalid version '"
+        LOG(INFO) << extension_id << " has invalid version '"
                 << update_version_str << "'";
         continue;
       }

@@ -513,8 +513,6 @@ PrefProxyConfigTrackerImpl::CreateTrackingProxyConfigService(
   auto* proxy_config_service_impl = new ProxyConfigServiceImpl(
       std::move(base_service), active_config_state_, active_config_);
   proxy_config_service_impl_ = proxy_config_service_impl->AsWeakPtr();
-  VLOG(1) << this << ": set chrome proxy config service to "
-          << proxy_config_service_impl;
 
   return base::WrapUnique<net::ProxyConfigService>(proxy_config_service_impl);
 }

@@ -59,18 +59,3 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
      }
    }
  
-@@ -7300,10 +7577,14 @@ bool WebContentsImpl::FocusLocationBarByDefault() {
- }
- 
- void WebContentsImpl::DidStartNavigation(NavigationHandle* navigation_handle) {
-   TRACE_EVENT1("navigation", "WebContentsImpl::DidStartNavigation",
-                "navigation_handle", navigation_handle);
-+  LOG(INFO) << "[RenderPipeline] DidStartNavigation:"
-+            << " is_main_frame=" << navigation_handle->IsInMainFrame()
-+ 	          << ", is_same_document=" << navigation_handle->IsSameDocument()
-+ 	          << ", is_renderer_initiated=" << navigation_handle->IsRendererInitiated();
-   base::ElapsedTimer duration;
-   observers_.NotifyObservers(&WebContentsObserver::DidStartNavigation,
-                              navigation_handle);
-   base::TimeDelta elapsed = duration.Elapsed();
-   base::UmaHistogramTimes("WebContentsObserver.DidStartNavigation", elapsed);

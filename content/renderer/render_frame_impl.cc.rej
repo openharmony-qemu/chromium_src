@@ -1,16 +1,4 @@
 diff a/content/renderer/render_frame_impl.cc b/content/renderer/render_frame_impl.cc	(rejected hunks)
-@@ -1928,10 +1968,11 @@ RenderFrameImpl::RenderFrameImpl(CreateParams params)
-       media_factory_(
-           this,
-           base::BindRepeating(&RenderFrameImpl::RequestOverlayRoutingToken,
-                               base::Unretained(this))),
-       devtools_frame_token_(params.devtools_frame_token) {
-+  implUtils = new RenderFrameImplUtils(this);
-   TRACE_EVENT_WITH_FLOW0("navigation", "RenderFrameImpl::RenderFrameImpl",
-                          TRACE_ID_LOCAL(this), TRACE_EVENT_FLAG_FLOW_OUT);
-   DCHECK(RenderThread::IsMainThread());
-   blink_interface_registry_ = std::make_unique<BlinkInterfaceRegistryImpl>(
-       registry_.GetWeakPtr(), associated_interfaces_.GetWeakPtr());
 @@ -4899,10 +5142,13 @@ RenderFrameImpl::MakeDidCommitProvisionalLoadParams(
    // one if this navigation is committing without the browser process asking for
    // it.

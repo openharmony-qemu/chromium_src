@@ -8351,6 +8351,10 @@ bool WebContentsImpl::FocusLocationBarByDefault() {
 void WebContentsImpl::DidStartNavigation(NavigationHandle* navigation_handle) {
   TRACE_EVENT1("navigation", "WebContentsImpl::DidStartNavigation",
                "navigation_handle", navigation_handle);
+  LOG(INFO) << "[RenderPipeline] DidStartNavigation:"
+            << " is_main_frame=" << navigation_handle->IsInMainFrame()
+            << ", is_same_document=" << navigation_handle->IsSameDocument()
+            << ", is_renderer_initiated=" << navigation_handle->IsRendererInitiated();
   const bool is_in_main_frame = navigation_handle->IsInMainFrame();
   const bool is_in_primary_main_frame =
       navigation_handle->IsInPrimaryMainFrame();

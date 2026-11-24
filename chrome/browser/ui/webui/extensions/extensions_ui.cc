@@ -129,7 +129,11 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
       {"sidebarExtensions", IDS_EXTENSIONS_SIDEBAR_EXTENSIONS},
       {"appsTitle", IDS_EXTENSIONS_APPS_TITLE},
       {"noExtensionsOrApps", IDS_EXTENSIONS_NO_INSTALLED_ITEMS},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"noDescription", IDS_EXTENSIONS_NO_DESCRIPTION_V2},
+#else
       {"noDescription", IDS_EXTENSIONS_NO_DESCRIPTION},
+#endif
       {"viewInStore", IDS_EXTENSIONS_ITEM_CHROME_WEB_STORE},
       {"extensionWebsite", IDS_EXTENSIONS_ITEM_EXTENSION_WEBSITE},
       {"dropToInstall", IDS_EXTENSIONS_INSTALL_DROP_TARGET},
@@ -149,21 +153,46 @@ content::WebUIDataSource* CreateAndAddExtensionsSource(Profile* profile,
       {"anonymousFunction", IDS_EXTENSIONS_ERROR_ANONYMOUS_FUNCTION},
       {"errorContext", IDS_EXTENSIONS_ERROR_CONTEXT},
       {"errorContextUnknown", IDS_EXTENSIONS_ERROR_CONTEXT_UNKNOWN},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"safetyCheckExtensionsDetailPagePrimaryLabel",
+       IDS_EXTENSIONS_SAFETY_CHECK_PRIMARY_LABEL_V2},
+#else
       {"safetyCheckExtensionsDetailPagePrimaryLabel",
        IDS_EXTENSIONS_SAFETY_CHECK_PRIMARY_LABEL},
+#endif
       {"safetyCheckExtensionsKeep", IDS_CONFIRM_DOWNLOAD},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"stackTrace", IDS_EXTENSIONS_ERROR_STACK_TRACE_V2},
+#else
       {"stackTrace", IDS_EXTENSIONS_ERROR_STACK_TRACE},
+#endif
+#if !BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
       {"sidebarDiscoverMore", IDS_EXTENSIONS_SIDEBAR_DISCOVER_MORE},
+#else
+      {"sidebarDiscoverMore", IDS_EXTENSIONS_SIDEBAR_DISCOVER_MORE_V2},
+#endif
       {"sidebarDocsPromo", IDS_EXTENSIONS_MODERN_WEB_GUIDANCE_PROMO},
       {"keyboardShortcuts", IDS_EXTENSIONS_SIDEBAR_KEYBOARD_SHORTCUTS},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"incognitoInfoWarning", IDS_EXTENSIONS_INCOGNITO_WARNING_V2},
+#else
       {"incognitoInfoWarning", IDS_EXTENSIONS_INCOGNITO_WARNING},
+#endif
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"userScriptInfoWarning", IDS_EXTENSIONS_ALLOW_USER_SCRIPTS_WARNING_V2},
+#else
       {"userScriptInfoWarning", IDS_EXTENSIONS_ALLOW_USER_SCRIPTS_WARNING},
+#endif
       {"hostPermissionsDescription",
        IDS_EXTENSIONS_HOST_PERMISSIONS_DESCRIPTION},
       {"permissionsLearnMoreLabel",
        IDS_EXTENSIONS_PERMISSIONS_LEARN_MORE_A11Y_LABEL},
       {"hostPermissionsEdit", IDS_EXTENSIONS_HOST_PERMISSIONS_EDIT},
+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+      {"hostPermissionsHeading", IDS_EXTENSIONS_ITEM_HOST_PERMISSIONS_HEADING_V2},
+#else
       {"hostPermissionsHeading", IDS_EXTENSIONS_ITEM_HOST_PERMISSIONS_HEADING},
+#endif
       {"newHostPermissionsHeading",
        IDS_EXTENSIONS_NEW_HOST_PERMISSIONS_HEADING},
       {"hostPermissionsSubHeading",

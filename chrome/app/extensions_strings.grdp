@@ -316,6 +316,9 @@
   <message name="IDS_EXTENSIONS_ITEM_DETAILS" desc="The text on the button to show more details for a given extension.">
     Details
   </message>
+  <message name="IDS_EXTENSIONS_ITEM_SIZE_MEBIBYTES" desc="Text displayed for an extension's size on the details page when the size is at least 1 megabyte. The placeholder is the numeric amount; position the MB unit naturally for your language.">
+ 	  <ph name="QUANTITY">$1<ex>42.0</ex></ph> MB
+ 	</message>
   <message name="IDS_EXTENSIONS_ITEM_RATE_IT" desc="The text on the link allowing the user to rate an extension on the Chrome Web Store.">
     Rate it
   </message>

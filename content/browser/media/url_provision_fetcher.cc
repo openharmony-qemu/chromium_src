@@ -235,8 +235,9 @@ void URLProvisionFetcher::OnSimpleLoaderComplete(
   if (response_body) {
     success = true;
     response = std::move(response_body).value();
+    LOG(INFO) << "[DRM]" << __func__ << ", response size: " << response.size();
   } else {
-    DVLOG(1) << "CDM provision: server returned error code " << response_code;
+    LOG(INFO) << "[DRM] CDM provision: server returned error code " << response_code;
   }
 
   simple_url_loader_.reset();

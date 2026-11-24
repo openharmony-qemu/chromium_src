@@ -175,6 +175,11 @@ void BackgroundFetchJobController::StartRequest(
   CHECK(request_finished_callback, base::NotFatalUntil::M158);
   CHECK(request, base::NotFatalUntil::M158);
 
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+  if (!request) {
+    return;
+  }
+#endif
   ActiveRequestState& state = active_requests_[request->download_guid()];
   state.finished_callback = std::move(request_finished_callback);
 

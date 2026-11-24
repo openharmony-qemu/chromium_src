@@ -12,28 +12,3 @@ diff a/base/allocator/partition_allocator/src/partition_alloc/BUILD.gn b/base/al
          ]
        }
        if (is_apple) {
-@@ -1011,10 +1021,12 @@ if (build_with_chromium) {
-       sources += [
-         "address_pool_manager_unittest.cc",
-         "address_space_randomization_unittest.cc",
-         "compressed_pointer_unittest.cc",
-         "memory_reclaimer_unittest.cc",
-+        "partition_alloc_base/debug/proc_maps_linux.cc",
-+        "partition_alloc_base/debug/proc_maps_linux.h",
-         "partition_alloc_base/bits_pa_unittest.cc",
-         "partition_alloc_base/component_export_pa_unittest.cc",
-         "partition_alloc_base/containers/flat_map_pa_unittest.cc",
-         "partition_alloc_base/cpu_pa_unittest.cc",
-         "partition_alloc_base/logging_pa_unittest.cc",
-@@ -1176,10 +1188,11 @@ source_set("test_support") {
-     "pointers/raw_ptr_counting_impl_for_test.cc",
-     "pointers/raw_ptr_counting_impl_for_test.h",
-   ]
-   if (is_posix) {
-     sources += [
-+      "partition_alloc_base/threading/platform_thread_linux_for_testing.cc",
-       "partition_alloc_base/threading/platform_thread_posix_for_testing.cc",
-     ]
-   }
-   if (is_fuchsia) {
-     sources += [

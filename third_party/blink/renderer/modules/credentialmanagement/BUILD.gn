@@ -59,6 +59,11 @@ blink_modules_sources("credentialmanagement") {
     "scoped_promise_resolver.h",
     "throttle_helper.cc",
   ]
+
+  if (is_arkweb && arkweb_fido) {
+    sources += credentialmanagement_ext_sources
+  }
+
   deps = [
     "//device/fido/public",
     "//services/metrics/public/cpp:ukm_builders",

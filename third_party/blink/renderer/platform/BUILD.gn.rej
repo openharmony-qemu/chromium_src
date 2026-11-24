@@ -1,16 +1,4 @@
 diff a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn	(rejected hunks)
-@@ -2714,10 +2809,11 @@ source_set("blink_image_decoder_fuzzer_test_support") {
- }
- 
- # Fuzzer for blink::unicode::MathVariant.
- fuzzer_test("math_transform_fuzzer") {
-   sources = [ "math_transform_fuzzer.cc" ]
-+  include_dirs = ["//third_party/blink/renderer/platform/testing"]
-   deps = [
-     ":blink_fuzzer_test_support",
-     ":platform",
-   ]
-   libfuzzer_options = [ "max_len=10" ]
 @@ -2887,10 +2983,23 @@ fuzzer_test("blink_jpeg_decoder_fuzzer") {
    seed_corpuses = [ "//third_party/blink/web_tests/images/resources/jpegfuzz" ]
    libfuzzer_options = [ "rss_limit_mb=8192" ]

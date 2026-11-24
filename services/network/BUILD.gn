@@ -697,6 +697,10 @@ source_set("tests") {
     deps += [ "//components/certificate_transparency" ]
   }
 
+  if (arkweb_prp_preload) {
+    deps += [ "//arkweb/chromium_ext/services/network/prp_preload:prp_preload", ]
+  }
+
   if (use_blink) {
     sources += [
       "proxy_resolver_factory_mojo_unittest.cc",
@@ -708,6 +712,14 @@ source_set("tests") {
     deps += [
       "//services/proxy_resolver:lib",
       "//third_party/blink/public/common:preloading_headers",
+    ]
+  }
+
+  if (arkweb_test) {
+    sources += [
+      "//arkweb/chromium_ext/services/network/network_service_network_delegate_ext_unittest.cc",
+      "//arkweb/chromium_ext/services/network/sec_header_helpers_ext_unittest.cc",
+      "//arkweb/chromium_ext/services/network/tests/url_loader_ext_unittests.cc",
     ]
   }
 

@@ -153,7 +153,8 @@ import {AnnotationMode} from '../constants.js';
 
   <hr>
 
-  <button id="presentButton" class="dropdown-item"
+  <!-- arkweb_pdf hide present -->
+  <button id="presentButton" hidden=true class="dropdown-item"
       @click="${this.onPresentClick_}"
       ?disabled="${!this.presentationModeAvailable_()}">
     <span class="check-container" aria-hidden="true"></span>

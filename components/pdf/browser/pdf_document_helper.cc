@@ -311,14 +311,28 @@ void PDFDocumentHelper::MoveCaret(const gfx::PointF& position) {
   if (!remote_pdf_client_) {
     return;
   }
+#if BUILDFLAG(ARKWEB_PDF)
+  UpdateScaleFactor();
+  gfx::PointF convert_position = ConvertFromRoot(position);
+  convert_position.InvScale(page_scale_factor_);
+  remote_pdf_client_->SetCaretPosition(convert_position);
+#else
   remote_pdf_client_->SetCaretPosition(ConvertFromRoot(position));
+#endif  // BUILDFLAG(ARKWEB_PDF)
 }
 
 void PDFDocumentHelper::MoveRangeSelectionExtent(const gfx::PointF& extent) {
   if (!remote_pdf_client_) {
     return;
   }
+#if BUILDFLAG(ARKWEB_PDF)
+  UpdateScaleFactor();
+  gfx::PointF convert_extent = ConvertFromRoot(extent);
+  convert_extent.InvScale(page_scale_factor_);
+  remote_pdf_client_->MoveRangeSelectionExtent(convert_extent);
+#else
   remote_pdf_client_->MoveRangeSelectionExtent(ConvertFromRoot(extent));
+#endif  // BUILDFLAG(ARKWEB_PDF)
 }
 
 void PDFDocumentHelper::SelectBetweenCoordinates(

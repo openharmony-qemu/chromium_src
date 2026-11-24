@@ -312,8 +312,9 @@ struct BLINK_COMMON_EXPORT WebPreferences {
   bool immersive_mode_enabled = false;
   bool immersive_video_playback_enabled = false;
 
-  bool double_tap_to_zoom_enabled =
-      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_APPLE);
+  bool double_tap_to_zoom_enabled = BUILDFLAG(IS_ANDROID) ||
+                                    BUILDFLAG(IS_APPLE) ||
+                                    BUILDFLAG(ARKWEB_INPUT_EVENTS);
 
   bool fullscreen_supported = true;
 

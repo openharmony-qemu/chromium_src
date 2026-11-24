@@ -33,7 +33,7 @@ source_set("browser") {
 
   public_deps = [ "//content/public/browser" ]
 
-  if (is_castos || is_android) {
+  if (is_castos || is_android || arkweb_crashpad) {
     sources += [
       "crash_handler_host_linux.cc",
       "crash_handler_host_linux.h",

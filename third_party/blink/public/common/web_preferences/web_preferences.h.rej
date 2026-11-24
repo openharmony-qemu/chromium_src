@@ -43,17 +43,15 @@ diff a/third_party/blink/public/common/web_preferences/web_preferences.h b/third
    bool spatial_navigation_enabled = false;
    blink::mojom::V8CacheOptions v8_cache_options =
        blink::mojom::V8CacheOptions::kDefault;
-@@ -235,21 +305,23 @@ struct BLINK_COMMON_EXPORT WebPreferences {
+@@ -235,22 +305,23 @@ struct BLINK_COMMON_EXPORT WebPreferences {
    // Cues will not be placed in this margin area.
    float text_track_margin_percentage = 0.0f;
  
    bool immersive_mode_enabled = false;
  
--  bool double_tap_to_zoom_enabled =
--      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_APPLE);
-+  bool double_tap_to_zoom_enabled = BUILDFLAG(IS_ANDROID) ||
-+                                    BUILDFLAG(IS_APPLE) ||
-+                                    BUILDFLAG(ARKWEB_INPUT_EVENTS);
+   bool double_tap_to_zoom_enabled = BUILDFLAG(IS_ANDROID) ||
+                                     BUILDFLAG(IS_APPLE) ||
+                                     BUILDFLAG(ARKWEB_INPUT_EVENTS);
  
    bool fullscreen_supported = true;
  

@@ -16,16 +16,3 @@ diff a/third_party/blink/renderer/platform/media/web_media_player_builder.cc b/t
  };
  
  }  // namespace
-@@ -100,11 +107,11 @@ std::unique_ptr<WebMediaPlayer> WebMediaPlayerBuilder::Build(
-     scoped_refptr<ThreadSafeBrowserInterfaceBrokerProxy> remote_interfaces) {
-   CHECK_EQ(&static_cast<FrameFetchContext*>(fetch_context_.get())->frame(),
-            frame);
-   auto video_frame_compositor = std::make_unique<VideoFrameCompositor>(
-       video_frame_compositor_task_runner, std::move(video_frame_submitter));
--  return std::make_unique<WebMediaPlayerImpl>(
-+  return std::make_unique<WebMediaPlayerImplExt>(
-       frame, static_cast<MediaPlayerClient*>(client), encrypted_client,
-       delegate, std::move(factory_selector), url_index_.get(),
-       std::move(video_frame_compositor), std::move(media_log), player_id,
-       std::move(defer_load_cb), std::move(audio_renderer_sink),
-       std::move(media_task_runner), std::move(worker_task_runner),

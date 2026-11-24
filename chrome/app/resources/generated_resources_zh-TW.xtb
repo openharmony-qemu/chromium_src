@@ -1254,7 +1254,7 @@
 <translation id="1941553344801134989">版本：<ph name="APP_VERSION" /></translation>
 <translation id="1941685451584875710">系統管理員已將你的帳戶設為自動連線至 Microsoft OneDrive，但發生錯誤。</translation>
 <translation id="194174710521904357">你已暫時允許這個網站使用第三方 Cookie。此時瀏覽防護程度較低，但會增加網站功能正常運作的機率。</translation>
-<translation id="1942128823046546853">讀取及變更你在所有網站上的所有資料</translation>
+<translation id="1942128823046546853">讀取和變更您在所有網站上的全部資料</translation>
 <translation id="1944535645109964458">沒有密碼金鑰</translation>
 <translation id="1944921356641260203">找到更新</translation>
 <translation id="1947136734041527201">讓你透過身分識別服務使用你擁有的帳戶登入網站</translation>
@@ -1263,7 +1263,7 @@
 <translation id="1949584741547056205">快速解答</translation>
 <translation id="1949980990364952348">應用程式名稱</translation>
 <translation id="1951012854035635156">小幫手</translation>
-<translation id="1951823516285577843">尋找替代擴充功能</translation>
+<translation id="1951823516285577843">尋找替代擴充程式</translation>
 <translation id="1953626242273481999">允許遠端偵錯嗎？</translation>
 <translation id="1953796913175502363">設定工作資料夾</translation>
 <translation id="1954597385941141174">網站可以要求連線至 USB 裝置</translation>
@@ -1552,7 +1552,7 @@
 <translation id="2178545675770638239">選取密碼</translation>
 <translation id="2178614541317717477">CA 洩露</translation>
 <translation id="2180082148774168439">在電腦的專用視窗中存取這個網站</translation>
-<translation id="2180620921879609685">封鎖任何網頁所含內容</translation>
+<translation id="2180620921879609685">封鎖所有頁面上的內容</translation>
 <translation id="2181821976797666341">政策</translation>
 <translation id="2182419606502127232">包含我的伺服器記錄。</translation>
 <translation id="2184272387334793084">登入帳戶即可在任何裝置上存取自己的密碼及其他設定</translation>
@@ -1562,7 +1562,7 @@
 <translation id="2186539124645132614">與 Gemini 展開新對話</translation>
 <translation id="2186711480981247270">透過其他裝置分享的網頁</translation>
 <translation id="2187675480456493911">已與你帳戶中的其他裝置同步。系統不會同步處理其他使用者修改的設定。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
-<translation id="2187906491731510095">擴充功能已更新</translation>
+<translation id="2187906491731510095">擴充程式已更新</translation>
 <translation id="2188881192257509750">開啟「<ph name="APPLICATION" />」</translation>
 <translation id="2188919919468240749">要刪除分頁群組嗎？</translation>
 <translation id="2190069059097339078">WiFi 憑證擷取工具</translation>
@@ -9691,7 +9691,7 @@
 <translation id="8351316842353540018">一律顯示無障礙功能選項</translation>
 <translation id="8351419472474436977">你的 Proxy 設定已受到這個擴充功能控制，該擴充功能可變更、中斷、或監視你在網路上的行為。如果你不確定這項變更的發生原因，建議你停用該擴充功能。</translation>
 <translation id="8352287103893778223">分頁群組標題</translation>
-<translation id="8353683614194668312">可用權限：</translation>
+<translation id="8353683614194668312">此程式可以：</translation>
 <translation id="8354125743472063725">如果你將權限授予「<ph name="APP_NAME" />」，這個應用程式也會取得同樣的權限。<ph name="BEGIN_LINK" />管理主應用程式的權限<ph name="END_LINK" /></translation>
 <translation id="8356197132883132838"><ph name="TITLE" /> - <ph name="COUNT" /></translation>
 <translation id="8356409598322585307">你已註冊這部裝置，因此不必再次註冊。</translation>

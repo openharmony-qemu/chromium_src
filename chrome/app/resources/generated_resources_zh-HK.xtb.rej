@@ -1,51 +1,4 @@
 diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources/generated_resources_zh-HK.xtb	(rejected hunks)
-@@ -1425,20 +1431,20 @@
- <translation id="1941410638996203291">開始時間：<ph name="TIME" /></translation>
- <translation id="1941553344801134989">版本：<ph name="APP_VERSION" /></translation>
- <translation id="1941685451584875710">管理員已將你的帳戶設定為自動連線至 Microsoft OneDrive，但發生問題。</translation>
- <translation id="194174710521904357">你已暫時允許此網站使用第三方 Cookie。換言之，瀏覽保護程度會降低，但網站功能正常運作的機率會提高。</translation>
- <translation id="1941995177877935582">顯示對應鍵</translation>
--<translation id="1942128823046546853">讀取及變更您在所有網站上的所有資料</translation>
-+<translation id="1942128823046546853">讀取和變更您在所有網站上的所有數據</translation>
- <translation id="1944528062465413897">藍牙配對碼：</translation>
- <translation id="1944535645109964458">沒有密鑰</translation>
- <translation id="1947136734041527201">讓您使用具有身分服務的帳戶來登入網站</translation>
- <translation id="1948528728718281125">已向應用程式、具有相機權限的網站及系統服務授予相機存取權</translation>
- <translation id="1949332606889020901">當機 ID</translation>
- <translation id="1949584741547056205">快速解答</translation>
- <translation id="1949980990364952348">應用程式名稱</translation>
- <translation id="1951012854035635156">助理</translation>
--<translation id="1951823516285577843">尋找替代擴充程式</translation>
-+<translation id="1951823516285577843">尋找替代擴展程式</translation>
- <translation id="1953626242273481999">允許遠端偵錯嗎？</translation>
- <translation id="1953796913175502363">設定工作設定檔</translation>
- <translation id="1954597385941141174">網站可要求連接 USB 裝置</translation>
- <translation id="1954813140452229842">連接共用裝置時發生錯誤。請檢查您的憑證，然後再試一次。</translation>
- <translation id="1955749740583837857">閂建議</translation>
-@@ -1765,21 +1773,21 @@
- <translation id="2177950615300672361">無痕式分頁：<ph name="TAB_NAME" /></translation>
- <translation id="2178056538281447670">Microsoft 365</translation>
- <translation id="2178545675770638239">選取密碼</translation>
- <translation id="2178585470774851578">您即將啟用 ChromeOS Flex 偵錯功能；啟用後，系統會設定 sshd 協助程式，並啟用 USB 記憶體開機功能。</translation>
- <translation id="2178614541317717477">CA 洩露</translation>
--<translation id="2180620921879609685">封鎖任何頁面上的內容</translation>
-+<translation id="2180620921879609685">封鎖所有頁面上的內容</translation>
- <translation id="2181821976797666341">政策</translation>
- <translation id="2182058453334755893">已複製至剪貼簿</translation>
- <translation id="2182419606502127232">包括我的伺服器記錄。</translation>
- <translation id="2183570493397356669">停用咗繼續按鈕</translation>
- <translation id="2184272387334793084">登入帳戶即可在任何裝置上存取自己的密碼及其他設定</translation>
- <translation id="2184515124301515068">允許 Chrome 選擇何時讓網站播放音效 (建議)</translation>
- <translation id="2186206192313702726">Google 智能鏡頭</translation>
- <translation id="2186711480981247270">由其他裝置分享的頁面</translation>
- <translation id="2187675480456493911">此網絡已與您帳戶上的其他裝置同步。系統不會同步處理其他使用者修改的設定。<ph name="LINK_BEGIN" />瞭解詳情<ph name="LINK_END" /></translation>
--<translation id="2187906491731510095">擴充程式更新咗</translation>
-+<translation id="2187906491731510095">擴展程式已更新</translation>
- <translation id="2188881192257509750">開啟 <ph name="APPLICATION" /></translation>
- <translation id="2188919919468240749">要刪除分頁群組嗎？</translation>
- <translation id="2190069059097339078">WiFi 憑證取得工具</translation>
- <translation id="2190355936436201913">(空白)</translation>
- <translation id="2190967441465539539">無法使用攝錄機和麥克風</translation>
 @@ -3117,10 +3126,11 @@
  <translation id="3093714882666365141">不允許網站安裝付款處理常式</translation>
  <translation id="3094080575472025333">封鎖應用程式</translation>
@@ -80,8 +33,7 @@ diff a/chrome/app/resources/generated_resources_zh-HK.xtb b/chrome/app/resources
  <translation id="8352287103893778223">分頁群組標題</translation>
  <translation id="835238322900896202">解除安裝時發生錯誤，請透過終端機解除安裝。</translation>
  <translation id="8353420862507374944">投放、儲存和分享</translation>
--<translation id="8353683614194668312">它可以：</translation>
-+<translation id="8353683614194668312">該程式可以：</translation>
+ <translation id="8353683614194668312">該程式可以：</translation>
  <translation id="8354034204605718473">已新增您子女的 PIN</translation>
  <translation id="8356197132883132838"><ph name="TITLE" /> - <ph name="COUNT" /> 個</translation>
  <translation id="8356409598322585307">您已註冊此裝置，因此無需再註冊。</translation>

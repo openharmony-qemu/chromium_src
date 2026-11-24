@@ -951,3 +951,7 @@ void AudibilityBypassTracker::RevokeGrant(GlobalRenderFrameHostId rfh_id,
 DOCUMENT_USER_DATA_KEY_IMPL(AudibilityBypassTracker);
 
 }  // namespace content
+
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/content/browser/media/media_web_contents_observer_for_include.cc"
+#endif

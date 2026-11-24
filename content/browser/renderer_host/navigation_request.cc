@@ -1789,6 +1789,7 @@ NavigationRequest::NavigationRequest(
       initiator_navigation_state_(initiator_navigation_state),
       should_ignore_initiator_policies_for_inheritance_(
           should_ignore_initiator_policies_for_inheritance) {
+  nav_request_utils_ = std::make_unique<NavigationRequestUtils>(this);
   TRACE_EVENT("navigation", "NavigationRequest::NavigationRequest",
               perfetto::Flow::FromPointer(this),
               perfetto::protos::pbzero::ChromeTrackEvent::kNavigation, this);

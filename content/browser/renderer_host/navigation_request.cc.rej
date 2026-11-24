@@ -107,18 +107,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
        navigation_request->is_credentialless(),
        navigation_request->ComputeFencedFrameNonce());
    url::Origin top_level_origin =
-@@ -1741,10 +1829,11 @@ NavigationRequest::NavigationRequest(
-       has_ad_auction_headers_attribute_(frame_tree_node->ad_auction_headers()),
-       request_method_(common_params_->method),
-       prerender_host_id_(
-           GetPrerenderHostRegistry().GetPrerenderHostIdForNavigation(this)),
-       network_restrictions_id_(std::nullopt) {
-+  nav_request_utils_ = std::make_unique<NavigationRequestUtils>(this);
-   TRACE_EVENT("navigation", "NavigationRequest::NavigationRequest",
-               perfetto::Flow::FromPointer(this), "navigation_request", this);
-   CHECK(!common_params_->initiator_base_url ||
-         !common_params_->initiator_base_url->is_empty());
-   DCHECK(!blink::IsRendererDebugURL(common_params_->url));
 @@ -2585,12 +2690,18 @@ bool NavigationRequest::MaybeStartPrerenderingActivationChecks() {
    // Find an available prerendered page for this request. If it's found, this
    // request may activate it instead of loading a page via network.

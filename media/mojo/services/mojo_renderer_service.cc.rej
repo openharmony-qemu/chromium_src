@@ -1,16 +1,15 @@
 diff a/media/mojo/services/mojo_renderer_service.cc b/media/mojo/services/mojo_renderer_service.cc	(rejected hunks)
-@@ -56,26 +57,40 @@
+@@ -56,30 +57,40 @@
      mojo::PendingAssociatedRemote<mojom::RendererClient> client,
      std::optional<std::vector<mojo::PendingRemote<mojom::DemuxerStream>>>
          streams,
      InitializeCallback callback) {
    DVLOG(1) << __func__;
--  DCHECK_EQ(state_, STATE_UNINITIALIZED);
-+  if (state_ != STATE_UNINITIALIZED) {
-+    std::move(callback).Run(false);
-+    mojo::ReportBadMessage("MojoRendererService is already initialized");
-+    return;
-+  }
+   if (state_ != STATE_UNINITIALIZED) {
+     std::move(callback).Run(false);
+     mojo::ReportBadMessage("MojoRendererService is already initialized");
+     return;
+   }
  
    client_.Bind(std::move(client));
    state_ = STATE_INITIALIZING;

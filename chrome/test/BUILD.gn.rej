@@ -27,21 +27,6 @@ diff a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn	(rejected hunks)
        "../browser/ssl/ocsp_browsertest.cc",
        "../browser/ssl/security_state_tab_helper_browsertest.cc",
        "../browser/ssl/ssl_browsertest.cc",
-@@ -4127,10 +4138,14 @@ if (!is_android) {
-         "../browser/safe_browsing/cloud_content_scanning/cloud_binary_upload_service_browsertest.cc",
-         "../browser/safe_browsing/download_protection/deep_scanning_browsertest.cc",
-       ]
-     }
- 
-+    if (arkweb_test) {
-+      deps += [ "//chrome/browser/enterprise/test:test_support" ]
-+    }
-+
-     if (is_win) {
-       sources += [
-         "../browser/accessibility/live_caption/live_caption_unavailability_notifier_browsertest.cc",
-         "../browser/performance_manager/mechanisms/termination_target_setter_browsertest.cc",
-         "../browser/ui/views/device_id/pen_id_browsertest_win.cc",
 @@ -4502,12 +4517,14 @@ if (!is_android) {
          deps += [ "//ash/webui/sample_system_web_app_ui:browser_tests_js" ]
        }
@@ -59,25 +44,6 @@ diff a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn	(rejected hunks)
  
      if (is_chromeos) {
        sources +=
-@@ -6029,10 +6046,18 @@ if (!is_android) {
-       sources += [ "//chrome/browser/enterprise/data_controls/desktop_data_controls_dialog_browsertest.cc" ]
-       deps += [ "//chrome/browser/enterprise/data_controls:test_support" ]
-     }
- 
-     sources += metric_integration_sources
-+    sources += [
-+      "//arkweb/chromium_ext/chrome/browser/policy/policy_path_parser_ohos_unittest.cc",
-+      "//arkweb/chromium_ext/chrome/browser/shell_integration_ohos_unittest.cc",
-+      "//arkweb/chromium_ext/chrome/common/chrome_paths_ohos_unittest.cc",
-+      "//arkweb/chromium_ext/content/browser/renderer_host/ark_web_back_forward_cache_impl_unittest.cc",
-+      "//arkweb/chromium_ext/content/browser/media/ohos/ohos_video_experience_reporter_unittest.cc",
-+      "//arkweb/chromium_ext/chrome/renderer/arkweb_chrome_content_renderer_client_ext_unittest.cc",
-+    ]
- 
-     if (!is_chromeos) {
-       sources += [
-         "../browser/webauthn/change_pin_controller_impl_browsertest.cc",
-         "../browser/webauthn/enclave_authenticator_browsertest.cc",
 @@ -6044,10 +6069,19 @@ if (!is_android) {
        deps += [
          "//chrome/browser/ui/webui/whats_new:browser_tests",

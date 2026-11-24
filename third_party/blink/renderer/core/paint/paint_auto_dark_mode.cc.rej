@@ -42,17 +42,13 @@ diff a/third_party/blink/renderer/core/paint/paint_auto_dark_mode.cc b/third_par
  }
  
  }  // namespace
-@@ -55,28 +51,34 @@ ImageAutoDarkMode ImageClassifierHelper::GetImageAutoDarkMode(
+@@ -55,28 +51,25 @@ ImageAutoDarkMode ImageClassifierHelper::GetImageAutoDarkMode(
      LocalFrame& local_frame,
      const ComputedStyle& style,
      const gfx::RectF& dest_rect,
      const gfx::RectF& src_rect,
      DarkModeFilter::ElementRole role) {
-+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
-+  if (!style.ForceDark() && !style.NightModeEnabled())
-+#else
    if (!style.ForceDark())
-+#endif
      return ImageAutoDarkMode::Disabled();
  
 -  const display::ScreenInfo& screen_info =
@@ -62,12 +58,7 @@ diff a/third_party/blink/renderer/core/paint/paint_auto_dark_mode.cc b/third_par
 -                           GetImageType(GetRatio(screen_info, dest_rect),
 +                           GetImageType(GetRatio(local_frame, dest_rect),
                                          gfx::ToEnclosingRect(dest_rect),
-+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
-+                                        gfx::ToEnclosingRect(src_rect)),
-+                           style.NightModeEnabled());
-+#else
                                          gfx::ToEnclosingRect(src_rect)));
-+#endif
  }
  
  // static

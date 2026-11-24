@@ -541,6 +541,12 @@ void GraphicsContext::DrawImage(
                                 should_respect_image_orientation, clamping_mode,
                                 decode_mode, auto_dark_mode.enabled,
                                 image_node_animation_info);
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  draw_options.night_mode_enabled = auto_dark_mode.night_mode_enabled;
+  if (auto_dark_mode.night_mode_enabled) {
+    NightModeInverter::GetInverter().BlendColorFilterForImage(image_flags);
+  }
+#endif
   image.Draw(canvas_, image_flags, dest, src, draw_options);
   SetImagePainted(report_paint_timing);
 }
@@ -579,6 +585,9 @@ void GraphicsContext::DrawImageRRect(
   ImageDrawOptions draw_options(
       dark_mode_filter, sampling, respect_orientation, clamping_mode,
       decode_mode, auto_dark_mode.enabled, image_node_animation_info);
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  draw_options.night_mode_enabled = auto_dark_mode.night_mode_enabled;
+#endif
 
   bool use_shader = (visible_src == src_rect) &&
                     (respect_orientation == kDoNotRespectImageOrientation ||
@@ -662,6 +671,9 @@ void GraphicsContext::DrawImageTiled(
                                 Image::kClampImageToSourceRect,
                                 Image::kSyncDecode, auto_dark_mode.enabled,
                                 image_node_animation_info);
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+  draw_options.night_mode_enabled = auto_dark_mode.night_mode_enabled;
+#endif
   image.DrawPattern(*this, image_flags, dest_rect, tiling_info, draw_options);
   SetImagePainted(report_paint_timing);
 }

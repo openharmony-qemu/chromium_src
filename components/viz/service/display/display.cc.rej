@@ -1,49 +1,11 @@
 diff a/components/viz/service/display/display.cc b/components/viz/service/display/display.cc	(rejected hunks)
-@@ -429,32 +451,53 @@ void Display::SetVisible(bool visible) {
-     renderer_->SetVisible(visible);
-   if (scheduler_)
-     scheduler_->SetVisible(visible);
-   visible_ = visible;
- 
-+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
-+  if (renderer_) {
-+    renderer_->ResetPartialDrawState();
-+  }
-+#endif
-+
-   if (!visible) {
-     // Damage tracker needs a full reset as renderer resources are dropped when
-     // not visible.
-     if (aggregator_ && current_surface_id_.is_valid())
-       aggregator_->SetFullDamageForSurface(current_surface_id_);
+@@ -454,13 +454,16 @@ void Display::Resize(const gfx::Size& size) {
+ #if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+   if (renderer_) {
+     renderer_->ResetPartialDrawState();
    }
- }
+ #endif
  
- void Display::Resize(const gfx::Size& size) {
-   disable_swap_until_resize_ = false;
--
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+  LOG(INFO) << "Display::Resize, current size: " << current_surface_size_.ToString()
-+            << ", new size: " << size.ToString();
-+  TRACE_EVENT2("viz", "Display::Resize info",
-+               "current size", current_surface_size_.ToString(),
-+               "new size", size.ToString());
-+#endif
-   if (size == current_surface_size_)
-     return;
- 
-   // This DCHECK should probably go at the top of the function, but mac
-   // sometimes calls Resize() with 0x0 before it sets a real size. This will
-   // early out before the DCHECK fails.
-   DCHECK(!size.IsEmpty());
-   TRACE_EVENT0("viz", "Display::Resize");
- 
-+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
-+  if (renderer_) {
-+    renderer_->ResetPartialDrawState();
-+  }
-+#endif
-+
    swapped_since_resize_ = false;
 -  current_surface_size_ = size;
 +

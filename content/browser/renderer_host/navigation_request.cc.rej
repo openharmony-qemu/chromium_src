@@ -176,18 +176,3 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
    SendDeferredConsoleMessages();
  }
  
-@@ -8584,10 +8918,14 @@ void NavigationRequest::UpdatePrivateNetworkRequestPolicy() {
- 
-   if (policy_override ==
-       ContentBrowserClient::PrivateNetworkRequestPolicyOverride::kForceAllow) {
-     private_network_request_policy_ =
-         network::mojom::PrivateNetworkRequestPolicy::kAllow;
-+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-+    LOG(INFO) << "NavigationRequest::UpdatePrivateNetworkRequestPolicy PrivateNetwork_network_request_policy_ "
-+          << static_cast<int>(private_network_request_policy_);
-+#endif
-     return;
-   }
- 
-   const PolicyContainerPolicies& policies =
-       policy_container_builder_->FinalPolicies();

@@ -10016,6 +10016,10 @@ void NavigationRequest::UpdateLocalNetworkAccessRequestPolicy() {
           kForceAllow) {
     local_network_access_request_policy_ =
         network::mojom::LocalNetworkAccessRequestPolicy::kAllow;
+#if BUILDFLAG(ARKWEB_NETWORK_BASE)
+    LOG(INFO) << "NavigationRequest::UpdateLocalNetworkAccessRequestPolicy local_network_access_request_policy_ "
+          << static_cast<int>(local_network_access_request_policy_);
+#endif
     return;
   }
 
@@ -10030,10 +10034,6 @@ void NavigationRequest::UpdateLocalNetworkAccessRequestPolicy() {
           kBlockInsteadOfWarn) {
     local_network_access_request_policy_ =
         OverrideToBlockInsteadOfWarn(local_network_access_request_policy_);
-#if BUILDFLAG(ARKWEB_NETWORK_BASE)
-    LOG(INFO) << "NavigationRequest::UpdateLocalNetworkAccessRequestPolicy local_network_access_request_policy_ "
-          << static_cast<int>(local_network_access_request_policy_);
-#endif
   }
 
   if (policy_override ==

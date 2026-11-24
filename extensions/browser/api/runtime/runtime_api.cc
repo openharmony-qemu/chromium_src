@@ -801,6 +801,7 @@ void RuntimeEventRouter::DispatchOnBrowserUpdateAvailableEvent(
       events::RUNTIME_ON_BROWSER_UPDATE_AVAILABLE,
       runtime::OnBrowserUpdateAvailable::kEventName, base::ListValue());
   event_router->BroadcastEvent(std::move(event));
+  LOG(INFO) << "RuntimeEventRouter API called: runtime.onBrowserUpdateAvailable";
 }
 
 // static

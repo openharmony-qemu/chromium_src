@@ -1,16 +1,16 @@
 diff a/content/test/test_render_view_host.h b/content/test/test_render_view_host.h	(rejected hunks)
-@@ -117,10 +118,16 @@ class TestRenderWidgetHostView : public RenderWidgetHostViewBase,
+@@ -117,13 +118,16 @@ class TestRenderWidgetHostView : public RenderWidgetHostViewBase,
  
    void OnUnconfirmedTapConvertedToTap() override;
  
    void TakeFallbackContentFrom(RenderWidgetHostView* view) override;
    void EnsureSurfaceSynchronizedForWebTest() override;
-+#if BUILDFLAG(ARKWEB_UNITTESTS)
+ #if BUILDFLAG(ARKWEB_UNITTESTS)
 +  void EvictFrameBackBuffers() override {}
 +  void SetDoubleTapSupportEnabled(bool enabled) {}
 +  void SetMultiTouchZoomSupportEnabled(bool enabled) {}
-+  bool GetScrollable() {return false;}
-+#endif
+   bool GetScrollable() {return false;}
+ #endif
  
    // RenderWidgetHostViewBase:
    uint32_t GetCaptureSequenceNumber() const override;

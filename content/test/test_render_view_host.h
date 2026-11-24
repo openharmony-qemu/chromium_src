@@ -121,6 +121,10 @@ class TestRenderWidgetHostView : public RenderWidgetHostViewBase,
 
   void TakeFallbackContentFrom(RenderWidgetHostView* view) override;
 
+#if BUILDFLAG(ARKWEB_UNITTESTS)
+  bool GetScrollable() {return false;}
+#endif
+
   // RenderWidgetHostViewBase:
   void InitAsPopup(RenderWidgetHostView* parent_host_view,
                    const gfx::Rect& bounds,

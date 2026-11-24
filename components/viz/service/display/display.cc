@@ -464,6 +464,9 @@ void Display::SetVisible(mojom::DisplayVisibility visibility) {
 
     if (renderer_) {
       renderer_->SetHasBackBuffers(has_buffers);
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+      renderer_->ResetPartialDrawState();
+#endif
     }
 
     if (!has_buffers && current_surface_id_.is_valid()) {
@@ -482,6 +485,14 @@ void Display::SetVisible(mojom::DisplayVisibility visibility) {
 void Display::Resize(const gfx::Size& size) {
   disable_swap_until_resize_ = false;
 
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  LOG(INFO) << "Display::Resize, current size: " << current_surface_size_.ToString()
+            << ", new size: " << size.ToString();
+  TRACE_EVENT2("viz", "Display::Resize info",
+               "current size", current_surface_size_.ToString(),
+               "new size", size.ToString());
+#endif
+
   auto clamped_size_px = size;
   auto max_texture_size = output_surface_->capabilities().max_texture_size;
   if (max_texture_size > 0) {
@@ -497,6 +508,12 @@ void Display::Resize(const gfx::Size& size) {
   // early out before the DCHECK fails.
   DCHECK(!clamped_size_px.IsEmpty());
   TRACE_EVENT0("viz", "Display::Resize");
+
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+  if (renderer_) {
+    renderer_->ResetPartialDrawState();
+  }
+#endif
 
   current_surface_size_ = clamped_size_px;
 

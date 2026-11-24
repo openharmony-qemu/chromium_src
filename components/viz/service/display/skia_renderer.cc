@@ -3546,6 +3546,9 @@ void SkiaRenderer::CopyDrawnRenderPass(
 }
 
 void SkiaRenderer::DidChangeHasBackBuffers() {
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+  ResetPartialDrawState();
+#endif
   if (has_back_buffers_) {
     output_surface_->EnsureBackbuffer();
     // NOTE: Not recreating buffers right away, they are recreated on demand

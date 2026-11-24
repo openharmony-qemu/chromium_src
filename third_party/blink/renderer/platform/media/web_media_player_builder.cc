@@ -109,7 +109,7 @@ std::unique_ptr<WebMediaPlayer> WebMediaPlayerBuilder::Build(
   CHECK(frame_scheduler_);
   auto video_frame_compositor = std::make_unique<VideoFrameCompositor>(
       video_frame_compositor_task_runner, std::move(video_frame_submitter));
-  return std::make_unique<WebMediaPlayerImpl>(
+  return std::make_unique<WebMediaPlayerImplExt>(
       frame_scheduler_.get(), security_origin, document_url, document_title,
       has_transient_user_activation_cb_,
       static_cast<MediaPlayerClient*>(client), encrypted_client, delegate,

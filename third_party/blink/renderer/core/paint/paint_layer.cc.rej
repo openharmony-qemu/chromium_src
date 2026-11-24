@@ -1,17 +1,4 @@
 diff a/third_party/blink/renderer/core/paint/paint_layer.cc b/third_party/blink/renderer/core/paint/paint_layer.cc	(rejected hunks)
-@@ -871,11 +871,11 @@ bool PaintLayer::RequiresScrollableArea() const {
- void PaintLayer::UpdateScrollableArea() {
-   if (RequiresScrollableArea() == !!scrollable_area_)
-     return;
- 
-   if (!scrollable_area_) {
--    scrollable_area_ = MakeGarbageCollected<PaintLayerScrollableArea>(*this);
-+    scrollable_area_ = MakeGarbageCollected<PaintLayerScrollableAreaExt>(*this);
-     const ComputedStyle& style = GetLayoutObject().StyleRef();
-     // A newly created snap container may need to be made aware of snap areas
-     // within it which are targeted or contain a targeted element. Such a
-     // container may also change the snap areas associated with snap containers
-     // higher in the DOM.
 @@ -1443,20 +1443,37 @@ PaintLayer* PaintLayer::HitTestLayer(
      }
  

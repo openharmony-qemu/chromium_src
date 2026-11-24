@@ -83,26 +83,3 @@ diff a/services/network/url_loader.cc b/services/network/url_loader.cc	(rejected
  }
  
  void URLLoader::ProcessInboundSharedStorageInterceptorOnReceivedRedirect(
-@@ -1445,10 +1445,22 @@ void URLLoader::ContinueOnResponseStarted() {
-       is_more_orb_sniffing_needed_ = true;
-       auto decision =
-           orb_analyzer_->Init(url_request_->url(), url_request_->initiator(),
-                               request_mode_, request_destination_, *response_);
-       if (MaybeBlockResponseForOrb(decision)) {
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+        LOG_FEEDBACK(INFO, kNetwork)
-+            << "ContinueOnResponseStartedBlockedForOrb isStrictLogMode:"
-+            << is_strict_log_mode_ << " url:"
-+            << url::LogUtils::ConvertUrlWithMask(url_request_->url().spec());
-+        if (!is_strict_log_mode_) {
-+          LOG(URL) << "ContinueOnResponseStarted blocked the request for "
-+                      "Cross-Origin Read Blocking (CORB) blocked cross-origin "
-+                      "response, url: "
-+                   << url_request_->url().spec();
-+        }
-+#endif
-         return;
-       }
-     }
-   }
- 

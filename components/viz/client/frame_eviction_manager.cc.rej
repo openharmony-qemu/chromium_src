@@ -60,7 +60,7 @@ diff a/components/viz/client/frame_eviction_manager.cc b/components/viz/client/f
    // outlive it, and cancels the task in its destructor.
    idle_frame_culling_timer_.Start(
        FROM_HERE, kPeriodicCullingDelay,
-@@ -132,36 +177,66 @@ FrameEvictionManager::FrameEvictionManager()
+@@ -132,44 +177,66 @@ FrameEvictionManager::FrameEvictionManager()
    max_number_of_saved_frames_ =
  #if BUILDFLAG(IS_ANDROID)
        // If the amount of memory on the device is >= 3.5 GB, save up to 5
@@ -108,14 +108,14 @@ diff a/components/viz/client/frame_eviction_manager.cc b/components/viz/client/f
           unlocked_frames_.size() + locked_frames_.size() > saved_frame_limit) {
      size_t old_size = unlocked_frames_.size();
      // Should remove self from list.
-+#if BUILDFLAG(ARKWEB_DFX_TRACING)
-+    LOG(INFO) << "FrameEvictionManager EvictCurrentFrame, unlocked_frames_: " << unlocked_frames_.size()
-+              << ", locked_frames_: " << locked_frames_.size()
-+              << ", saved_frame_limit: " << saved_frame_limit;
-+    TRACE_EVENT2("viz", "frame EvictCurrentFrame",
-+                 "unlocked_frames_", unlocked_frames_.size(),
-+                 "locked_frames_", locked_frames_.size());
-+#endif
+ #if BUILDFLAG(ARKWEB_DFX_TRACING)
+     LOG(INFO) << "FrameEvictionManager EvictCurrentFrame, unlocked_frames_: " << unlocked_frames_.size()
+               << ", locked_frames_: " << locked_frames_.size()
+               << ", saved_frame_limit: " << saved_frame_limit;
+     TRACE_EVENT2("viz", "frame EvictCurrentFrame",
+                  "unlocked_frames_", unlocked_frames_.size(),
+                  "locked_frames_", locked_frames_.size());
+ #endif
      auto* frame = unlocked_frames_.back().first;
 +#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
 +    frame->EvictCurrentFrame(isProcessMemoryPressure);

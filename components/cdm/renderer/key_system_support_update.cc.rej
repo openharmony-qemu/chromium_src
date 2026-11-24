@@ -1,24 +1,5 @@
 diff a/components/cdm/renderer/key_system_support_update.cc b/components/cdm/renderer/key_system_support_update.cc	(rejected hunks)
-@@ -335,16 +343,18 @@ void AddWidevine(const media::KeySystemCapability& capability,
-     encryption_schemes = sw_secure_capability.encryption_schemes;
-     session_types = UpdatePersistentLicenseSupport(
-         can_persist_data, sw_secure_capability.session_types);
-     if (!base::Contains(session_types, CdmSessionType::kTemporary)) {
-       DVLOG(1) << "Temporary sessions must be supported.";
-+      LOG(INFO) << "[DRM]" << __func__;
-       return;
-     }
-     DVLOG(2) << "Software secure Widevine supported";
-   } else {
-     DVLOG(2) << "Software secure Widevine NOT supported";
-   }
-+  LOG(INFO) << "[DRM]" << __func__;
- 
-   if (capability.hw_cdm_capability_or_status.has_value()) {
-     const auto& hw_secure_capability =
-         capability.hw_cdm_capability_or_status.value();
-     hw_secure_codecs = GetSupportedCodecs(hw_secure_capability);
-@@ -354,20 +364,22 @@ void AddWidevine(const media::KeySystemCapability& capability,
+@@ -354,21 +364,22 @@ void AddWidevine(const media::KeySystemCapability& capability,
      // hardware secure codecs by whether they support clear lead or not.
      hw_secure_codecs_experimental =
          GetSupportedCodecs(hw_secure_capability,
@@ -35,7 +16,7 @@ diff a/components/cdm/renderer/key_system_support_update.cc b/components/cdm/ren
      }
      DVLOG(2) << "Hardware secure Widevine supported";
    } else {
-+    LOG(INFO) << "[DRM]" << __func__;
+     LOG(INFO) << "[DRM]" << __func__;
      DVLOG(2) << "Hardware secure Widevine NOT supported";
    }
  

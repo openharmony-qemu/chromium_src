@@ -4434,17 +4434,20 @@ bool RenderProcessHostImpl::FastShutdownIfPossible(
   // than the ones we're shutting down.
   if (page_count &&
       page_count != (view_or_outermost_frame_count + pending_views_)) {
+    LOG(INFO) << "Discard failed; there are active or pending views";
     LogDelayReasonForFastShutdown(
         DelayShutdownReason::kOtherActiveOrPendingViews);
     return false;
   }
 
   if (run_renderer_in_process()) {
+    LOG(INFO) << "Discard failed; Single process mode";
     LogDelayReasonForFastShutdown(DelayShutdownReason::kSingleProcess);
     return false;  // Single process mode never shuts down the renderer.
   }
 
   if (!child_process_launcher_.get()) {
+    LOG(INFO) << "Discard failed; Render process hasn't started or is probably crashed";
     LogDelayReasonForFastShutdown(DelayShutdownReason::kNoProcess);
     return false;  // Render process hasn't started or is probably crashed.
   }
@@ -4489,6 +4492,7 @@ bool RenderProcessHostImpl::FastShutdownIfPossible(
   // TODO(crbug.com/40236167): Remove this block once the migration is launched.
   if (!ignore_keep_alive && keep_alive_ref_count_ != 0) {
     CHECK(IsKeepAliveRefCountAllowed());
+    LOG(INFO) << "Discard failed; keep_alive_ref_count_ != 0";
     LogDelayReasonForFastShutdown(DelayShutdownReason::kFetchKeepAlive);
     return false;
   }
@@ -4499,6 +4503,7 @@ bool RenderProcessHostImpl::FastShutdownIfPossible(
   }
 
   if (!ignore_pending_reuse && pending_reuse_ref_count_ != 0) {
+    LOG(INFO) << "Discard failed; pending_reuse_ref_count_ != 0";
     LogDelayReasonForFastShutdown(DelayShutdownReason::kPendingReuse);
     return false;
   }
@@ -4506,6 +4511,7 @@ bool RenderProcessHostImpl::FastShutdownIfPossible(
   // TODO(wjmaclean): This is probably unnecessary, but let's remove it in a
   // separate CL to be safe.
   if (shutdown_delay_ref_count_ != 0) {
+    LOG(INFO) << "Discard failed; shutdown_delay_ref_count_ != 0";
     LogDelayReasonForFastShutdown(DelayShutdownReason::kShutdownDelay);
     return false;
   }

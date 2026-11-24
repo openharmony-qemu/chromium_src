@@ -36,11 +36,17 @@ class SharedContextState;
 struct Mailbox;
 class GpuChannel;
 class GpuChannelSharedImageInterface;
+class SharedImageStubExt;
 class SharedImageFactory;
 
 class GPU_IPC_SERVICE_EXPORT SharedImageStub {
  public:
-  ~SharedImageStub();
+  friend class SharedImageStubExt;
+  virtual gpu::SharedImageStubExt* AsSharedImageStubExt() {
+    return nullptr;
+  }
+
+  virtual ~SharedImageStub();
 
   static std::unique_ptr<SharedImageStub> Create(GpuChannel* channel,
                                                  int32_t route_id);

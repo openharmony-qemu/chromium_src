@@ -241,6 +241,8 @@ class GPU_IPC_CLIENT_EXPORT GpuChannelHost
   // Calls ConnectionTracker::RemoveObserver() directly.
   void RemoveObserver(GpuChannelLostObserver* obs);
 
+  friend class GpuChannelHostUtils;
+
   GpuChannelHostUtils* gpu_channel_host_utils() {
     return gpu_channel_host_utils_.get();
   }

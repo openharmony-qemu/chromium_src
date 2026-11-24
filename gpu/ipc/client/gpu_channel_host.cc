@@ -162,6 +162,8 @@ GpuChannelHost::GpuChannelHost(
        i <= static_cast<int32_t>(GpuChannelReservedRoutes::kMaxValue); ++i) {
     next_route_id_.GetNext();
   }
+
+  gpu_channel_host_utils_ = std::make_unique<GpuChannelHostUtils>(this);
 }
 
 void GpuChannelHost::SetInfo(

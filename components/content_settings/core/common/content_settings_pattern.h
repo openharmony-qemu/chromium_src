@@ -12,6 +12,7 @@
 #include <string_view>
 
 #include "base/containers/span.h"
+#include "base/feature_list.h"
 #include "base/gtest_prod_util.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 

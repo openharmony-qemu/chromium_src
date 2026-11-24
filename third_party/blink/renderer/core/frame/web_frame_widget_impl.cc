@@ -6271,3 +6271,7 @@ void WebFrameWidgetImpl::RejectAWCPromise(uint64_t id) {
 #endif  // !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
 
 }  // namespace blink
+
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/frame/web_frame_widget_impl_for_include.cc"
+#endif

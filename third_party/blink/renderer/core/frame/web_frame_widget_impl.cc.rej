@@ -25,14 +25,3 @@ diff a/third_party/blink/renderer/core/frame/web_frame_widget_impl.cc b/third_pa
        replacement_range.IsValid()
            ? WebRange(base::checked_cast<int>(replacement_range.start()),
                       base::checked_cast<int>(replacement_range.length()))
-@@ -5364,5 +5426,9 @@ void WebFrameWidgetImpl::OnFirstContentfulPaint(
-     const base::TimeTicks& first_paint_time) {
-   widget_base_->OnFirstContentfulPaint(first_paint_time);
- }
- 
- }  // namespace blink
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/frame/web_frame_widget_impl_for_include.cc"
-+#endif
-\ No newline at end of file

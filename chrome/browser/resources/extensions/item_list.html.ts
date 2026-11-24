@@ -35,7 +35,9 @@ export function getHtml(this: ExtensionsItemListElement) {
         <extensions-mv2-deprecation-panel
             .extensions="${this.mv2DeprecatedExtensions_}"
             .delegate="${this.delegate as ServiceInterface}"
-            ?show-title="${this.showSafetyCheckReviewPanel_}">
+            ?show-title="${
+                this.showBlacklistReviewPanel_ ||
+                this.showSafetyCheckReviewPanel_}">
         </extensions-mv2-deprecation-panel>
       </div>
     ` : ''}

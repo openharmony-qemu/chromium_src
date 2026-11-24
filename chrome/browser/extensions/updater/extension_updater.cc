@@ -472,7 +472,7 @@ void ExtensionUpdater::CheckNow(CheckParams params) {
   CHECK(pending_extension_manager_);
 
   int request_id = next_request_id_++;
-  VLOG(2) << "Starting update check " << request_id;
+  LOG(INFO) << "Starting update check " << request_id;
 
   EnsureDownloaderCreated();
 

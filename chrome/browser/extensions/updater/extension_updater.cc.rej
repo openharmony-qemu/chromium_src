@@ -20,19 +20,6 @@ diff a/chrome/browser/extensions/updater/extension_updater.cc b/chrome/browser/e
      // An extension might be overwritten by policy, and have its update url
      // changed. Make sure existing extensions aren't fetched again, if a
      // pending fetch for an extension with the same id already exists.
-@@ -448,11 +478,11 @@ void ExtensionUpdater::CheckNow(CheckParams params) {
-     return;
-   }
- 
-   int request_id = next_request_id_++;
- 
--  VLOG(2) << "Starting update check " << request_id;
-+  LOG(INFO) << "Starting update check " << request_id;
-   if (params.ids.empty()) {
-     NotifyStarted();
-   }
- 
-   DCHECK(alive_);
 @@ -481,10 +511,18 @@ void ExtensionUpdater::CheckNow(CheckParams params) {
  
      // Use a set so extension IDs will be deduplicated automatically.

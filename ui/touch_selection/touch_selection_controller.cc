@@ -14,6 +14,13 @@
 #include "build/build_config.h"
 #include "ui/touch_selection/touch_selection_metrics.h"
 
+#if BUILDFLAG(ARKWEB_MENU)
+#include "base/logging.h"
+#endif
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/ui/touch_selection/touch_selection_controller_utils.h"
+#endif
+
 namespace ui {
 namespace {
 

@@ -38,6 +38,10 @@
 #include "gpu/command_buffer/service/dawn_context_provider.h"
 #endif
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/components/viz/service/display_embedder/compositor_gpu_thread_utils.h"
+#endif
+
 namespace viz {
 
 // static

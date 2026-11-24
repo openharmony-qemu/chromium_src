@@ -1,23 +1,23 @@
 diff a/ui/compositor/compositor.cc b/ui/compositor/compositor.cc	(rejected hunks)
-@@ -70,15 +72,22 @@
+@@ -70,22 +72,22 @@
  #include "ui/gfx/geometry/skia_conversions.h"
  #include "ui/gfx/icc_profile.h"
  #include "ui/gfx/presentation_feedback.h"
  #include "ui/gfx/switches.h"
  #include "ui/gl/gl_switches.h"
-+#include "arkweb/build/features/features.h"
+ #include "arkweb/build/features/features.h"
  
 -#if BUILDFLAG(IS_WIN)
 +#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_ARKWEB)
  #include "mojo/public/cpp/bindings/sync_call_restrictions.h"
  #endif
  
-+#include "arkweb/chromium_ext/ui/compositor/compositor_utils.h"
-+
-+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
-+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
-+#endif
-+
+ #include "arkweb/chromium_ext/ui/compositor/compositor_utils.h"
+ 
+ #if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+ #include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+ #endif
+ 
  namespace ui {
  
  #if !BUILDFLAG(IS_IOS)

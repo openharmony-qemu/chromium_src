@@ -1495,6 +1495,8 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
   node_.SetFocusedFrameTree(&primary_frame_tree_);
 #if BUILDFLAG(IS_ANDROID)
   safe_area_insets_host_ = SafeAreaInsetsHost::Create(this);
+#elif BUILDFLAG(ARKWEB_DISPLAY_CUTOUT)
+  safe_area_insets_host_ = std::make_unique<DisplayCutoutHostOhos>(this);
 #endif
 
   auto* const native_theme = ui::NativeTheme::GetInstanceForWeb();
@@ -1517,6 +1519,7 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
   screen_change_monitor_ =
       std::make_unique<ScreenChangeMonitor>(base::BindRepeating(
           &WebContentsImpl::OnScreensChange, base::Unretained(this)));
+  implUtils_ = new WebContentsImplUtils(this);
 }
 
 WebContentsImpl::~WebContentsImpl() {

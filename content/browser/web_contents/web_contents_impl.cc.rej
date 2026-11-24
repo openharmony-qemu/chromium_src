@@ -1,5 +1,5 @@
 diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_contents/web_contents_impl.cc	(rejected hunks)
-@@ -1349,11 +1387,13 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
+@@ -1349,13 +1387,13 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
            std::make_unique<FencedFrameViewportObserver>(this)) {
    TRACE_EVENT0("content", "WebContentsImpl::WebContentsImpl");
    WebContentsOfBrowserContext::Attach(*this);
@@ -7,25 +7,13 @@ diff a/content/browser/web_contents/web_contents_impl.cc b/content/browser/web_c
  #if BUILDFLAG(IS_ANDROID)
 -  safe_area_insets_host_ = SafeAreaInsetsHost::Create(this);
 +  safe_area_insets_host_ = std::make_unique<DisplayCutoutHostImpl>(this);
-+#elif BUILDFLAG(ARKWEB_DISPLAY_CUTOUT)
-+  safe_area_insets_host_ = std::make_unique<DisplayCutoutHostOhos>(this);
+ #elif BUILDFLAG(ARKWEB_DISPLAY_CUTOUT)
+   safe_area_insets_host_ = std::make_unique<DisplayCutoutHostOhos>(this);
  #endif
  
    auto* const native_theme = ui::NativeTheme::GetInstanceForWeb();
    native_theme_observation_.Observe(native_theme);
    slow_web_preference_cache_observation_.Observe(
-@@ -1370,10 +1410,11 @@ WebContentsImpl::WebContentsImpl(BrowserContext* browser_context)
-           &WebContentsImpl::OnScreensChange, base::Unretained(this)));
- 
-   if (base::FeatureList::IsEnabled(network::features::kSharedStorageAPI)) {
-     SharedStorageBudgetCharger::CreateForWebContents(this);
-   }
-+  implUtils_ = new WebContentsImplUtils(this);
- }
- 
- WebContentsImpl::~WebContentsImpl() {
-   TRACE_EVENT0("content", "WebContentsImpl::~WebContentsImpl");
-   WebContentsOfBrowserContext::Detach(*this);
 @@ -4946,22 +5132,44 @@ void WebContentsImpl::UpdateVisibilityAndNotifyPageAndView(
      // to be producing frames when the Page is hidden. So we make sure the Page
      // is shown first.

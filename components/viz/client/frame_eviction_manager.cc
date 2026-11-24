@@ -174,6 +174,14 @@ void FrameEvictionManager::CullUnlockedFrames(size_t saved_frame_limit) {
          unlocked_frames_.size() + locked_frames_.size() > saved_frame_limit) {
     size_t old_size = unlocked_frames_.size();
     // Should remove self from list.
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+    LOG(INFO) << "FrameEvictionManager EvictCurrentFrame, unlocked_frames_: " << unlocked_frames_.size()
+              << ", locked_frames_: " << locked_frames_.size()
+              << ", saved_frame_limit: " << saved_frame_limit;
+    TRACE_EVENT2("viz", "frame EvictCurrentFrame",
+                 "unlocked_frames_", unlocked_frames_.size(),
+                 "locked_frames_", locked_frames_.size());
+#endif
     auto* frame = unlocked_frames_.back().first;
     frame->EvictCurrentFrame();
     if (unlocked_frames_.size() == old_size)

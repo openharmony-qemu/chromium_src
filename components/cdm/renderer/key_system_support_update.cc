@@ -338,12 +338,14 @@ void AddWidevine(const media::KeySystemCapability& capability,
         can_persist_data, sw_secure_capability.session_types);
     if (!session_types.contains(CdmSessionType::kTemporary)) {
       DVLOG(1) << "Temporary sessions must be supported.";
+      LOG(INFO) << "[DRM]" << __func__;
       return;
     }
     DVLOG(2) << "Software secure Widevine supported";
   } else {
     DVLOG(2) << "Software secure Widevine NOT supported";
   }
+  LOG(INFO) << "[DRM]" << __func__;
 
   if (capability.hw_cdm_capability_or_status.has_value()) {
     const auto& hw_secure_capability =
@@ -358,6 +360,7 @@ void AddWidevine(const media::KeySystemCapability& capability,
     }
     DVLOG(2) << "Hardware secure Widevine supported";
   } else {
+    LOG(INFO) << "[DRM]" << __func__;
     DVLOG(2) << "Hardware secure Widevine NOT supported";
   }
 

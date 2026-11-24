@@ -226,7 +226,7 @@ TraceStartupConfig::TraceStartupConfig(const base::CommandLine& command_line) {
     if (!startup_duration_str.empty() &&
         !base::StringToInt(startup_duration_str,
                            &startup_duration_in_seconds)) {
-      DLOG(WARNING) << "Could not parse --" << switches::kTraceStartupDuration
+      LOG(WARNING) << "Could not parse --" << switches::kTraceStartupDuration
                     << "=" << startup_duration_str << " defaulting to "
                     << kDefaultStartupDurationInSeconds << " (secs)";
       startup_duration_in_seconds = kDefaultStartupDurationInSeconds;

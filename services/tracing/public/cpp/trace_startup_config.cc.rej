@@ -11,19 +11,6 @@ diff a/services/tracing/public/cpp/trace_startup_config.cc b/services/tracing/pu
    }
  
    if (EnableFromCommandLine()) {
-@@ -227,11 +228,11 @@ bool TraceStartupConfig::EnableFromCommandLine() {
-     std::string startup_duration_str =
-         command_line->GetSwitchValueASCII(switches::kTraceStartupDuration);
-     if (!startup_duration_str.empty() &&
-         !base::StringToInt(startup_duration_str,
-                            &startup_duration_in_seconds)) {
--      DLOG(WARNING) << "Could not parse --" << switches::kTraceStartupDuration
-+      LOG(WARNING) << "Could not parse --" << switches::kTraceStartupDuration
-                     << "=" << startup_duration_str << " defaulting to 5 (secs)";
-       startup_duration_in_seconds = kDefaultStartupDurationInSeconds;
-     }
-   } else if (command_line->HasSwitch(switches::kEnableTracing)) {
-     // For --enable-tracing, tracing should last until browser shutdown.
 @@ -314,30 +315,33 @@ bool TraceStartupConfig::EnableFromJsonConfigFile() {
        command_line->GetSwitchValuePath(switches::kTraceConfigFile);
  #endif

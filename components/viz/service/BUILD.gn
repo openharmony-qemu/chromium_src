@@ -719,6 +719,7 @@ viz_source_set("unit_tests") {
     "frame_sinks/frame_sink_manager_unittest.cc",
     "frame_sinks/frame_sink_throttler_unittest.cc",
     "frame_sinks/surface_references_unittest.cc",
+    "frame_sinks/root_compositor_frame_sink_impl_unittest.cc",
     "frame_sinks/surface_synchronization_unittest.cc",
     "frame_sinks/video_capture/frame_sink_video_capturer_impl_unittest.cc",
     "frame_sinks/video_capture/shared_memory_video_frame_pool_unittest.cc",
@@ -864,6 +865,18 @@ viz_source_set("unit_tests") {
     ]
     deps += [ "//ui/events:motionevent_jni_headers" ]
   }
+
+  if (enable_arkweb) {
+    sources += [
+      "display/overlay_processor_ohos_unittest.cc",
+      "display_embedder/output_presenter_ohos_unittest.cc",
+    ]
+  }
+
+  import("//arkweb/chromium_ext/components/viz/service/arkweb_viz_service_ext.gni")
+  sources += components_viz_service_unittests_ext.sources
+  sources -= components_viz_service_unittests_ext.sources_del
+  deps += components_viz_service_unittests_ext.deps
 }
 
 viz_source_set("perf_tests") {

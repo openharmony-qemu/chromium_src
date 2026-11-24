@@ -1,5 +1,5 @@
 diff a/components/viz/service/BUILD.gn b/components/viz/service/BUILD.gn	(rejected hunks)
-@@ -626,12 +695,13 @@ viz_source_set("unit_tests") {
+@@ -626,13 +695,13 @@ viz_source_set("unit_tests") {
      "display_embedder/software_output_surface_unittest.cc",
      "display_embedder/vsync_parameter_listener_unittest.cc",
      "frame_sinks/begin_frame_tracker_unittest.cc",
@@ -8,38 +8,9 @@ diff a/components/viz/service/BUILD.gn b/components/viz/service/BUILD.gn	(reject
 -    "frame_sinks/frame_sink_manager_unittest.cc",
 +    # "frame_sinks/frame_sink_manager_unittest.cc",
      "frame_sinks/surface_references_unittest.cc",
-+    "frame_sinks/root_compositor_frame_sink_impl_unittest.cc",
+     "frame_sinks/root_compositor_frame_sink_impl_unittest.cc",
      "frame_sinks/surface_synchronization_unittest.cc",
      "frame_sinks/video_capture/frame_sink_video_capturer_impl_unittest.cc",
      "frame_sinks/video_capture/shared_memory_video_frame_pool_unittest.cc",
      "frame_sinks/video_capture/video_capture_overlay_unittest.cc",
      "frame_sinks/video_detector_unittest.cc",
-@@ -748,16 +818,28 @@ viz_source_set("unit_tests") {
-       "input/viz_touch_state_handler_unittest.cc",
-     ]
-     deps += [ "//ui/events:motionevent_jni_headers" ]
-   }
- 
-+  if (enable_arkweb) {
-+    sources += [
-+      "display/overlay_processor_ohos_unittest.cc",
-+      "display_embedder/output_presenter_ohos_unittest.cc",
-+    ]
-+  }
-+
-   if (enable_vulkan) {
-     deps += [
-       "//gpu/vulkan:test_support",
-       "//gpu/vulkan/init",
-     ]
-   }
-+
-+  import("//arkweb/chromium_ext/components/viz/service/arkweb_viz_service_ext.gni")
-+  sources += components_viz_service_unittests_ext.sources
-+  sources -= components_viz_service_unittests_ext.sources_del
-+  deps += components_viz_service_unittests_ext.deps
- }
- 
- viz_source_set("perf_tests") {
-   testonly = true
-   sources = [

@@ -184,10 +184,42 @@ void DirectRenderer::ReallocatedFrameBuffers() {
   next_frame_needs_full_frame_redraw_ = true;
 }
 
+#if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+void DirectRenderer::UpdateFocusAndScreenStatus(bool is_focused,
+                                                bool is_single_screen) {
+  is_focused_ = is_focused;
+  is_single_screen_ = is_single_screen;
+}
+#endif
+
 void DirectRenderer::Reshape(
     const OutputSurface::ReshapeParams& reshape_params) {
   output_surface_->Reshape(reshape_params);
 }
+
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+void DirectRenderer::SetNativeInnerWeb(bool isInnerWeb) {
+  if (output_surface_) {
+    output_surface_->SetNativeInnerWeb(isInnerWeb);
+  }
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_VSYNC_SCHEDULE)
+void DirectRenderer::SetBypassVsyncCondition(int32_t condition) {
+  if (output_surface_) {
+    output_surface_->SetBypassVsyncCondition(condition);
+  }
+}
+#endif
+
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+void DirectRenderer::SetAsyncStackId(uint64_t stackId) {
+  if (output_surface_) {
+    output_surface_->SetAsyncStackId(stackId);
+  }
+}
+#endif
 
 void DirectRenderer::DecideRenderPassAllocationsForFrame(
     const AggregatedRenderPassList& render_passes_in_draw_order,

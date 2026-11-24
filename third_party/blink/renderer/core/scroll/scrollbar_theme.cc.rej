@@ -1,5 +1,5 @@
 diff a/third_party/blink/renderer/core/scroll/scrollbar_theme.cc b/third_party/blink/renderer/core/scroll/scrollbar_theme.cc	(rejected hunks)
-@@ -305,31 +315,36 @@ void ScrollbarTheme::PaintTrackBackgroundAndButtons(GraphicsContext& context,
+@@ -305,35 +315,36 @@ void ScrollbarTheme::PaintTrackBackgroundAndButtons(GraphicsContext& context,
                             DisplayItem::kScrollbarTrackAndButtons, rect);
  
    if (HasButtons(scrollbar)) {
@@ -38,8 +38,7 @@ diff a/third_party/blink/renderer/core/scroll/scrollbar_theme.cc b/third_party/b
  }
  
  }  // namespace blink
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/third_party/blink/renderer/core/scroll/scrollbar_theme_utils.cc"
-+#endif // IS_ARKWEB
-\ No newline at end of file
+ 
+ #if BUILDFLAG(IS_ARKWEB)
+ #include "arkweb/chromium_ext/third_party/blink/renderer/core/scroll/scrollbar_theme_utils.cc"
+ #endif // IS_ARKWEB

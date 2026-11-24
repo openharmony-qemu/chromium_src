@@ -10932,4 +10932,8 @@
 <translation id="998347228911661591">同步标签页分组</translation>
 <translation id="998747458861718449">检查(&amp;N)</translation>
 <translation id="998852291477823323">配置的政策不允许执行此操作。</translation>
+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{检测到 {NUM_EXTENSIONS} 个被黑名单禁用的扩展程序}other{检测到 {NUM_EXTENSIONS} 个被黑名单禁用的扩展程序}}</translation>
+<translation id="8890944795668818744">系统打印</translation>
+<translation id="889095128849097287">允许运行用户脚本</translation>
+<translation id="51918995459521422"><ph name="ORIGIN" /> 想要下载多个文件</translation>
 </translationbundle>

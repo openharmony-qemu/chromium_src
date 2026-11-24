@@ -11,14 +11,14 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="3101126716313987672">Dim light</translation>
  <translation id="3101709781009526431">Date and time</translation>
  <translation id="3102309003841389927">Review logo update</translation>
-@@ -4523,10 +4541,12 @@ You can manage this account’s settings by installing the Family Link app on yo
+@@ -4523,11 +4541,12 @@ You can manage this account’s settings by installing the Family Link app on yo
  <translation id="4040041015953651705">Language to translate from</translation>
  <translation id="4042863763121826131">{NUM_PAGES,plural, =1{Exit Page}other{Exit Pages}}</translation>
  <translation id="4042941173059740150">Continue to <ph name="SITE_ETLD_PLUS_ONE" /> with <ph name="IDENTITY_PROVIDER_ETLD_PLUS_ONE" /></translation>
  <translation id="4043267180218562935">Cursor size</translation>
  <translation id="4043620984511647481">Add printer manually</translation>
 +<translation id="4044017060430402757">Confirm</translation>
-+<translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} blocklisted extension detected}other{{NUM_EXTENSIONS} blocklisted extensions detected}}</translation>
+ <translation id="404470635103712779">{NUM_EXTENSIONS,plural, =1{{NUM_EXTENSIONS} blocklisted extension detected}other{{NUM_EXTENSIONS} blocklisted extensions detected}}</translation>
  <translation id="4044708573046946214">Screen lock password</translation>
  <translation id="4044883420905480380">You connected to Wi-Fi and signed in to <ph name="USER_EMAIL" /> using your Android phone</translation>
  <translation id="404493185430269859">Default search engine</translation>
@@ -48,26 +48,13 @@ diff a/chrome/app/resources/generated_resources_en-GB.xtb b/chrome/app/resources
  <translation id="8146177459103116374">If you've already registered on this device, you can <ph name="LINK2_START" />sign in as an existing user<ph name="LINK2_END" />.</translation>
  <translation id="8146287226035613638">Add and rank your preferred languages. Websites will show in your preferred languages, when possible. These preferences are synced with your browser settings. <ph name="BEGIN_LINK_LEARN_MORE" />Learn more<ph name="END_LINK_LEARN_MORE" /></translation>
  <translation id="8146793085009540321">Sign-in failed. Please contact your administrator or try again.</translation>
-@@ -11465,10 +11507,12 @@ This can include information about installed software, files, your browser, the
- <translation id="8848709220963126773">Shift-key mode switch</translation>
- <translation id="8849001918648564819">Hidden</translation>
- <translation id="8849219423513870962">Cancel removal of eSIM profile named <ph name="PROFILE_NAME" /></translation>
- <translation id="8849262417389398097"><ph name="CHECKED" /> of <ph name="CHECKING" /></translation>
- <translation id="8850251000316748990">See more...</translation>
-+<translation id="8890944795668818744">System print</translation>
-+<translation id="889095128849097287">Allow user scripts</translation>
- <translation id="885246833287407341">API function arguments</translation>
- <translation id="8853586775156634952">This card will be saved to this device only</translation>
- <translation id="8855242995793521265">Doesn't noticeably slow down your browser or device.</translation>
- <translation id="8855977033756560989">This Chromebook Enterprise device comes bundled with the Chrome Enterprise upgrade. To take advantage of the enterprise capabilities, enrol this device with a Google Admin account.</translation>
- <translation id="8856028055086294840">Restore apps and pages</translation>
-@@ -12138,6 +12184,8 @@ This can include information about installed software, files, your browser, the
+@@ -12138,7 +12184,8 @@ This can include information about installed software, files, your browser, the
  <translation id="996250603853062861">Establishing secure connection...</translation>
  <translation id="997143476478634194">Sites automatically follow this setting when you visit them. Sites usually send notifications to let you know about breaking news or chat messages.</translation>
  <translation id="99731366405731005">Turn on <ph name="LINK1_BEGIN" />Chrome Sync<ph name="LINK1_END" /> to use Wi-Fi Sync. <ph name="LINK2_BEGIN" />Learn more<ph name="LINK2_END" /></translation>
  <translation id="998347228911661591">Sync your tab groups</translation>
  <translation id="998747458861718449">I&amp;nspect</translation>
 +<translation id="8253800597652999148">Access and control your browsing data, including browsing history, download history, cookies, form data, passwords, etc.</translation>
-+<translation id="51918995459521422"><ph name="ORIGIN" /> wants to download multiple files</translation>
+ <translation id="51918995459521422"><ph name="ORIGIN" /> wants to download multiple files</translation>
  </translationbundle>
 \ No newline at end of file

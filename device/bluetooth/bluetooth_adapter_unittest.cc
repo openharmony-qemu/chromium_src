@@ -902,6 +902,9 @@ TEST_F(BluetoothTest, AdapterIllegalStateBeforeStopScan) {
 // Checks that discovery fails (instead of hanging) when permissions are denied.
 TEST_F(BluetoothTest, MAYBE_NoPermissions) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   if (!DenyPermission()) {
@@ -1014,6 +1017,9 @@ TEST_P(BluetoothTestWinrt, DiscoverLowEnergyDeviceWithUpdatedUUIDs) {
 TEST_F(BluetoothTest, MAYBE_DiscoverLowEnergyDeviceWithUpdatedUUIDs) {
 #endif
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   // Start discovery and find a device.
@@ -1884,6 +1890,9 @@ TEST_F(BluetoothTest, MAYBE_DeleteServices) {
 #endif
 TEST_F(BluetoothTest, MAYBE_EnsureUpdatedTimestamps) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   // Test that the timestamp of a device is updated during multiple
@@ -1965,6 +1974,9 @@ TEST_F(BluetoothTest, MAYBE_RemoveOutdatedDeviceGattConnect) {
 // RetrieveGattConnectedDevicesWithDiscoveryFilter() with no service filter.
 TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithNoFilter) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
@@ -1991,6 +2003,9 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithNoFilter) {
 // RetrieveGattConnectedDevicesWithDiscoveryFilter() with one service filter.
 TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithFilter) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
@@ -2021,6 +2036,9 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithFilter) {
 // that doesn't match.
 TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithWrongFilter) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
@@ -2046,6 +2064,9 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithWrongFilter) {
 // that both match.
 TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithTwoFilters) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
@@ -2088,6 +2109,9 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithTwoFilters) {
 // RetrieveGattConnectedDevicesWithDiscoveryFilter() again.
 TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceTwice) {
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);

@@ -1425,6 +1425,11 @@ interface LocalMainFrameHost {
   // called.
   RequestClose();
 
+  // #if BUILDFLAG(ARKWEB_FLING)
+  [EnableIf=arkweb_fling]
+  UpdateFlingVelocityLimit(gfx.mojom.Vector2dF velocity);
+  // #endif
+
   // Request that the browser change the bounds of the window. This is the
   // legacy window.move*/resize* path used while kMoveResizeWindowToIPCs is
   // disabled; when that feature is enabled, move*/resize* use the dedicated

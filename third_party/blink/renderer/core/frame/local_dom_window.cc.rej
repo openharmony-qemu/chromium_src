@@ -17,17 +17,3 @@ diff a/third_party/blink/renderer/core/frame/local_dom_window.cc b/third_party/b
      // This runs after FindOrCreateFrameForNavigation() so blocked popups are
      // not counted.
      UseCounter::Count(*entered_window,
-@@ -2602,10 +2621,13 @@ void LocalDOMWindow::Trace(Visitor* visitor) const {
-   visitor->Trace(third_party_script_detector_);
-   visitor->Trace(user_media_client_);
-   visitor->Trace(web_launch_service_impl_);
-   visitor->Trace(window_screen_details_);
-   visitor->Trace(window_shared_storage_impl_);
-+#if BUILDFLAG(IS_ARKWEB)
-+  visitor->Trace(detect_simulated_click_risk_enhanced_impl_);
-+#endif // IS_ARKWEB
-   DOMWindow::Trace(visitor);
-   ExecutionContext::Trace(visitor);
-   WindowOrWorkerGlobalScope::Trace(visitor);
- }
- 

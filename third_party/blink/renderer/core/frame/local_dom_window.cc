@@ -2736,6 +2736,9 @@ void LocalDOMWindow::Trace(Visitor* visitor) const {
 #endif // ARKWEB_SCROLLBAR_AVOID_AREA
   visitor->Trace(soft_navigation_heuristics_);
   UniversalGlobalScope::Trace(visitor);
+#if BUILDFLAG(IS_ARKWEB)
+  visitor->Trace(detect_simulated_click_risk_enhanced_impl_);
+#endif // IS_ARKWEB
   DOMWindow::Trace(visitor);
   ExecutionContext::Trace(visitor);
   Supplementable<LocalDOMWindow>::Trace(visitor);

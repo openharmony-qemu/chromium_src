@@ -169,6 +169,18 @@ void CopyOutputRequest::SendResult(std::unique_ptr<CopyOutputResult> result) {
                   !!result_task_runner_);
   CHECK(result_task_runner_);
   CHECK(result_callback_);
+#if BUILDFLAG(ARKWEB_DFX_DUMP)
+  if (result) {
+    result->SetDumpFrameId(dump_frame_id_);
+    result->SetDumpFramePath(dump_frame_path_);
+  }
+#endif
+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+  if (result && result->copy_output_result_utils() && copy_output_request_utils_
+      && copy_output_request_utils_->IsBlanklessInfoValid()) {
+    result->copy_output_result_utils()->SetBlanklessInfo(copy_output_request_utils_->GetBlanklessInfo());
+  }
+#endif
   auto task = base::BindOnce(std::move(result_callback_), std::move(result));
   result_task_runner_->PostTask(FROM_HERE, std::move(task));
   // Remove the reference to the task runner (no-op if we didn't have one).

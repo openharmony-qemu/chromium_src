@@ -606,10 +606,15 @@ bool SharedImageFactory::CreateSharedImage(const Mailbox& mailbox,
     backing = CompoundImageBacking::WrapExternalBacking(
         this, copy_manager(), std::move(temp_backing));
 
-    DVLOG_IF(1, !!backing) << "CreateSharedImageBackedByBuffer["
-                           << backing->GetName() << "] size=" << size.ToString()
-                           << " usage=" << CreateLabelForSharedImageUsage(usage)
-                           << " format=" << format.ToString();
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+    LOG_IF(DEBUG, !!backing)
+#else
+    DVLOG_IF(1, !!backing)
+#endif
+        << "CreateSharedImageBackedByBuffer[" << backing->GetName()
+        << "] size=" << size.ToString()
+        << " usage=" << CreateLabelForSharedImageUsage(usage)
+        << " format=" << format.ToString();
   } else {
     // If native buffers are not supported, try to create shared memory based
     // backings.
@@ -696,10 +701,15 @@ bool SharedImageFactory::CreateSharedImage(const Mailbox& mailbox,
       CompoundImageBacking::WrapExternalBacking(this, copy_manager(),
                                                 std::move(temp_backing));
 
-  DVLOG_IF(1, !!backing) << "CreateSharedImagePixels[" << backing->GetName()
-                         << "] with pixels size=" << size.ToString()
-                         << " usage=" << CreateLabelForSharedImageUsage(usage)
-                         << " format=" << format.ToString();
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  LOG_IF(DEBUG, !!backing)
+#else
+  DVLOG_IF(1, !!backing)
+#endif
+      << "CreateSharedImagePixels[" << backing->GetName()
+      << "] with pixels size=" << size.ToString()
+      << " usage=" << CreateLabelForSharedImageUsage(usage)
+      << " format=" << format.ToString();
 
   return RegisterBacking(std::move(backing));
 }
@@ -753,11 +763,16 @@ bool SharedImageFactory::CreateSharedImage(
         this, copy_manager(), std::move(temp_backing));
   }
 
-  DVLOG_IF(1, !!backing) << "CreateSharedImageWithBuffer[" << backing->GetName()
-                         << "] size=" << size.ToString()
-                         << " usage=" << CreateLabelForSharedImageUsage(usage)
-                         << " format=" << format.ToString()
-                         << " gmb_type=" << GmbTypeToString(gmb_type);
+#if BUILDFLAG(ARKWEB_SAME_LAYER)
+  LOG_IF(DEBUG, !!backing)
+#else
+  DVLOG_IF(1, !!backing)
+#endif
+      << "CreateSharedImageWithBuffer[" << backing->GetName()
+      << "] size=" << size.ToString()
+      << " usage=" << CreateLabelForSharedImageUsage(usage)
+      << " format=" << format.ToString()
+      << " gmb_type=" << GmbTypeToString(gmb_type);
 
   return RegisterBacking(std::move(backing), std::move(pool_id));
 }

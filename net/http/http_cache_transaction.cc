@@ -4445,6 +4445,13 @@ void HttpCache::Transaction::SaveNetworkTransactionInfo(
       connection_attempts.begin(), connection_attempts.end());
   network_transaction_info_.old_remote_endpoint = IPEndPoint();
   transaction.GetRemoteEndpoint(&network_transaction_info_.old_remote_endpoint);
+
+#if BUILDFLAG(ARKWEB_EXT_NAVIGATION)
+  const auto extra_attempts = transaction.GetExtraConnectionAttempts();
+  network_transaction_info_.old_extra_connection_attempts.insert(
+      network_transaction_info_.old_extra_connection_attempts.end(),
+      extra_attempts.begin(), extra_attempts.end());
+#endif
 }
 
 void HttpCache::Transaction::OnIOComplete(int result) {

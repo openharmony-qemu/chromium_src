@@ -17,6 +17,9 @@
 #include "components/viz/client/frame_evictor.h"
 #include "components/viz/common/features.h"
 #include "testing/gtest/include/gtest/gtest.h"
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+#include "components/viz/common/viz_utils.h"
+#endif
 
 namespace viz {
 

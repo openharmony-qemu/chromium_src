@@ -197,7 +197,7 @@ void MaybeInitializeVlogInfo() {
 }
 
 constexpr auto log_severity_names =
-    std::to_array<const char*>({"INFO", "WARNING", "ERROR", "FATAL"});
+    std::to_array<const char*>({"INFO", "WARNING", "ERROR", "FATAL", "DEBUG"});
 static_assert(LOGGING_NUM_SEVERITIES == std::size(log_severity_names),
               "Incorrect number of log_severity_names");
 

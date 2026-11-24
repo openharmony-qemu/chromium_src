@@ -191,6 +191,8 @@ class DistillerImpl : public Distiller {
   std::optional<DistillationParseResult> last_error_ =
       DistillationParseResult::kSuccess;
 
+  std::unique_ptr<DistillerImplUtils> impl_utils_;
+
   base::WeakPtrFactory<DistillerImpl> weak_factory_{this};
 };
 

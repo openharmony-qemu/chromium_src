@@ -46,6 +46,8 @@ class NoStatePrefetchURLLoaderThrottle : public blink::URLLoaderThrottle {
 
   void OnTimedOut();
 
+  std::string histogram_prefix_;
+
   bool deferred_ = false;
   network::mojom::RequestDestination request_destination_;
 

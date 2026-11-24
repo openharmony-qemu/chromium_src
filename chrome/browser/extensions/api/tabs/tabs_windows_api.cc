@@ -64,8 +64,10 @@ TabsWindowsAPI* TabsWindowsAPI::Get(content::BrowserContext* context) {
 }
 
 void TabsWindowsAPI::InitTabsEventRouter() {
+#if !BUILDFLAG(IS_OHOS)
   tabs_event_router_ = std::make_unique<TabsEventRouter>(
       Profile::FromBrowserContext(browser_context_));
+#endif
 }
 
 TabsEventRouter* TabsWindowsAPI::tabs_event_router() {

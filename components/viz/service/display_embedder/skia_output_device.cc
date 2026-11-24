@@ -229,7 +229,10 @@ void SkiaOutputDevice::FinishSwapBuffers(
                            StepName::STEP_FINISH_BUFFER_SWAP);
         data->set_display_trace_id(swap_trace_id);
       });
-
+#if BUILDFLAG(ARKWEB_SWAP_BUFFER_TRACE)
+  OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
+      std::to_string(frame.data.swap_trace_id), "step", "FinishBufferSwap");
+#endif
   auto release_fence = std::move(result.release_fence);
   gpu::SwapBuffersCompleteParams params = pending_swaps_.front().Complete(
       std::move(result), damage_area, std::move(released_overlays),
@@ -240,7 +243,12 @@ void SkiaOutputDevice::FinishSwapBuffers(
                                          std::move(release_fence));
 
   pending_swaps_.front().CallFeedback();
-
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  for (auto& latency : frame.latency_info) {
+    OHOS_TRACE_EVENT2("input,benchmark,latencyInfo", "LatencyInfo.Flow", "trace_id",
+                      std::to_string(latency.trace_id()), "step", "STEP_FINISHED_SWAP_BUFFERS");
+  }
+#endif
   ReportLatency(timings, std::move(frame.latency_info));
 
   pending_swaps_.pop();

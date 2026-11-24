@@ -809,6 +809,9 @@ int SSLClientSocketImpl::Init() {
 
   if (!SSL_set_strict_cipher_list(ssl_.get(), command.c_str())) {
     LOG(ERROR) << "SSL_set_cipher_list('" << command << "') failed";
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+    LOG_FEEDBACK(ERROR) << "SSL_set_cipher_list('" << command << "') failed";
+#endif
     return ERR_UNEXPECTED;
   }
 

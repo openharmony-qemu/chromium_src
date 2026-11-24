@@ -1,13 +1,13 @@
 diff a/net/socket/ssl_client_socket_impl.cc b/net/socket/ssl_client_socket_impl.cc	(rejected hunks)
-@@ -761,27 +782,34 @@ int SSLClientSocketImpl::Init() {
+@@ -761,30 +782,34 @@ int SSLClientSocketImpl::Init() {
      }
    }
  
    if (!SSL_set_strict_cipher_list(ssl_.get(), command.c_str())) {
      LOG(ERROR) << "SSL_set_cipher_list('" << command << "') failed";
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+    LOG_FEEDBACK(ERROR) << "SSL_set_cipher_list('" << command << "') failed";
-+#endif
+ #if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+     LOG_FEEDBACK(ERROR) << "SSL_set_cipher_list('" << command << "') failed";
+ #endif
      return ERR_UNEXPECTED;
    }
 -

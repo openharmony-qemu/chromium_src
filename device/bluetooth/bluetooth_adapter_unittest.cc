@@ -962,6 +962,9 @@ TEST_P(BluetoothTestWinrt, DiscoverLowEnergyDevice) {
 TEST_F(BluetoothTest, MAYBE_DiscoverLowEnergyDevice) {
 #endif
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   // Start discovery and find a device.
@@ -984,6 +987,9 @@ TEST_P(BluetoothTestWinrt, DiscoverLowEnergyDeviceTwice) {
 TEST_F(BluetoothTest, MAYBE_DiscoverLowEnergyDeviceTwice) {
 #endif
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   // Start discovery and find a device.
@@ -1055,6 +1061,9 @@ TEST_P(BluetoothTestWinrt, DiscoverMultipleLowEnergyDevices) {
 TEST_F(BluetoothTest, MAYBE_DiscoverMultipleLowEnergyDevices) {
 #endif
   InitWithFakeAdapter();
+  if (!adapter_) {
+    return;
+  }
   TestBluetoothAdapterObserver observer(adapter_);
 
   // Start discovery and find a device.

@@ -101,6 +101,7 @@ component("input") {
     "//cc",
     "//services/viz/public/mojom",
     "//third_party/blink/public/common:headers",
+    "//services/viz/privileged/mojom/compositing",
     "//ui/base",
     "//ui/base/cursor",
     "//ui/events",

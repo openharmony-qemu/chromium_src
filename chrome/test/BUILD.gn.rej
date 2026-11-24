@@ -125,18 +125,3 @@ diff a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn	(rejected hunks)
      if (include_js2gtest_tests && is_chromeos) {
        data += js2gtest_js_libraries
      }
-@@ -10931,11 +10977,13 @@ if (!is_android) {
-       "user_education/mock_browser_user_education_interface.cc",
-       "user_education/mock_browser_user_education_interface.h",
-     ]
- 
-     configs += [ "//build/config:precompiled_headers" ]
--
-+    if (arkweb_test) {
-+      configs += [ "//cef/libcef/features:config" ]
-+    }
-     public_deps = [
-       "//chrome/browser:test_support_ui",
-       "//chrome/browser/ui/exclusive_access",
-       "//chrome/browser/ui/views/frame:toolbar_button_provider",
-       "//chrome/browser/ui/views/interaction",

@@ -727,7 +727,13 @@ struct URLLoaderOptions {
         ObserverWrapper(std::move(url_loader_network_observer)),
         ObserverWrapper(std::move(devtools_observer)),
         ObserverWrapper(std::move(device_bound_session_observer)),
-        std::move(accept_ch_frame_observer), *shared_resource_checker,
+        std::move(accept_ch_frame_observer),
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+        std::move(prpp_loader),
+        org_main_url,
+        std::move(preload_info),
+#endif
+        *shared_resource_checker,
         std::move(durable_message_writer),
         std::move(provided_response_body_stream));
   }

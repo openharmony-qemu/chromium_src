@@ -102,6 +102,9 @@ import "services/network/public/mojom/p2p_trusted.mojom";
 [EnableIf=enable_disk_cache_sql_backend]
 import "services/network/public/mojom/shared_http_cache_client.mojom";
 
+[EnableIf=arkweb_ex_fallback_proxy]
+import "arkweb/chromium_ext/servieces/network/public/mojom/network_config_ohos.mojom";
+
 const uint32 kWebSocketOptionNone = 0;
 
 // Disallow the request from sending cookies. Disallow the response from writing

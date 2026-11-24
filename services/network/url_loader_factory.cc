@@ -410,6 +410,13 @@ void URLLoaderFactory::CreateLoaderAndStartWithSyncClient(
       std::move(trust_token_observer), std::move(url_loader_network_observer),
       std::move(devtools_observer), std::move(device_bound_session_observer),
       std::move(accept_ch_frame_observer),
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+      prpp_loader,
+      factoryUtils_->weak_prpp_req_loader_fac_.get()
+          ? factoryUtils_->weak_prpp_req_loader_fac_.get()->GetMainUrl()
+          : "",
+      preload_info,
+#endif
       *context_->GetSharedResourceChecker(),
       std::move(maybe_durable_message_writer),
       std::move(provided_response_body_stream));

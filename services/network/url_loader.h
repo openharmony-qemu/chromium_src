@@ -112,6 +112,7 @@ class ScopedThrottlingToken;
 class SharedDictionaryManager;
 class SharedResourceChecker;
 class SlopBucket;
+class URLLoaderUtils;
 class TrustTokenUrlLoaderInterceptor;
 class DevtoolsDurableMessageWriter;
 
@@ -122,6 +123,7 @@ class COMPONENT_EXPORT(NETWORK_SERVICE) URLLoader
       public mojom::ClientCertificateResponder {
  public:
   using DeleteCallback = base::OnceCallback<void(URLLoader* loader)>;
+  friend class URLLoaderUtils;
 
   // Holds a sync and async implementation of URLLoaderClient. The sync
   // implementation can be used if present to avoid posting a task to call back

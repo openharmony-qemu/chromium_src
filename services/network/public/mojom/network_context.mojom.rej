@@ -1,18 +1,4 @@
 diff a/services/network/public/mojom/network_context.mojom b/services/network/public/mojom/network_context.mojom	(rejected hunks)
-@@ -85,10 +85,13 @@ import "services/network/public/mojom/dhcp_wpad_url_client.mojom";
- import "services/network/public/mojom/p2p.mojom";
- 
- [EnableIf=is_p2p_enabled]
- import "services/network/public/mojom/p2p_trusted.mojom";
- 
-+[EnableIf=arkweb_ex_fallback_proxy]
-+import "arkweb/chromium_ext/servieces/network/public/mojom/network_config_ohos.mojom";
-+
- const uint32 kWebSocketOptionNone = 0;
- 
- // Disallow the request from sending cookies. Disallow the response from writing
- // cookies.
- const uint32 kWebSocketOptionBlockAllCookies = 1;
 @@ -1738,10 +1794,14 @@ interface NetworkContext {
  
    // Flushes a cached client certificate preference if `certificate` matches

@@ -10,6 +10,7 @@
 #include "base/files/file_path.h"
 #include "base/strings/strcat.h"
 #include "base/strings/string_util.h"
+#include "build/branding_buildflags.h"
 #include "build/build_config.h"
 #include "chrome/browser/shell_integration.h"
 #include "chrome/common/chrome_features.h"
@@ -21,6 +22,10 @@
 #endif
 
 namespace startup {
+
+#if !BUILDFLAG(CHROME_FOR_TESTING) && \
+    (BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || \
+     BUILDFLAG(IS_WIN))
 
 namespace {
 
@@ -76,6 +81,14 @@ bool StripGoogleChromeScheme(base::FilePath::StringViewType& arg) {
   arg = temp;
   return true;
 }
+
+#else
+
+bool StripGoogleChromeScheme(base::FilePath::StringViewType& arg) {
+  return false;
+}
+
+#endif
 
 std::optional<GURL> ExtractGoogleChromeSchemeInnerUrl(const GURL& url) {
   const std::string& spec = url.spec();

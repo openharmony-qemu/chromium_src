@@ -1622,7 +1622,7 @@ void ChromeMainDelegate::PreSandboxStartup() {
 #endif  // !BUILDFLAG(ENABLE_CEF)
 #endif  // !defined(BUILDING_CHROME_RENDERER)
 
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_WIN)
+#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_WIN) && !BUILDFLAG(IS_OHOS)
   // Android does InitLogging when library is loaded. Skip here.
   // For windows we call InitLogging when the sandbox is initialized.
   InitLogging(process_type);

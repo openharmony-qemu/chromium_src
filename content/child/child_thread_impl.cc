@@ -931,7 +931,7 @@ void ChildThreadImpl::DisconnectChildProcessHost() {
 
 void ChildThreadImpl::BindServiceInterface(
     mojo::GenericPendingReceiver receiver) {
-  LOG(ERROR) << "Ignoring unhandled request to bind service interface: "
+  DLOG(ERROR) << "Ignoring unhandled request to bind service interface: "
               << *receiver.interface_name();
 }
 

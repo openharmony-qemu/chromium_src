@@ -1,0 +1,14 @@
+diff a/content/child/child_thread_impl.cc b/content/child/child_thread_impl.cc	(rejected hunks)
+@@ -884,11 +907,11 @@ void ChildThreadImpl::DisconnectChildProcessHost() {
+   child_process_host_.reset();
+ }
+ 
+ void ChildThreadImpl::BindServiceInterface(
+     mojo::GenericPendingReceiver receiver) {
+-  DLOG(ERROR) << "Ignoring unhandled request to bind service interface: "
++  LOG(ERROR) << "Ignoring unhandled request to bind service interface: "
+               << *receiver.interface_name();
+ }
+ 
+ void ChildThreadImpl::OnBindReceiver(mojo::GenericPendingReceiver receiver) {}
+ 

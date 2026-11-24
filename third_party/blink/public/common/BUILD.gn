@@ -362,6 +362,15 @@ source_set("headers") {
     "//ui/base",
   ]
 
+  if (is_arkweb && arkweb_msgport) {
+    sources += arkweb_string_message_codec_h_sources
+  }
+
+  if (is_arkweb) {
+    sources += arkweb_context_memu_params_builder_h_sources
+    deps += [ "//arkweb/build/features" ]
+  }
+
   # Chromium without blink doesn't use and must not depend on //media
   if (use_blink) {
     deps += [
@@ -372,7 +381,7 @@ source_set("headers") {
     public_deps += [ "//media/mojo/mojom" ]
   }
 
-  if (is_android) {
+  if (is_android || (is_arkweb && arkweb_wpt)) {
     sources += [
       "font_unique_name_lookup/font_table_matcher.h",
       "font_unique_name_lookup/font_table_persistence.h",

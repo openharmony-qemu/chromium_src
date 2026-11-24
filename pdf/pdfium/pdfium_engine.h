@@ -1601,6 +1601,13 @@ class PDFiumEngine : public DocumentLoader::Client,
   std::map<InkLoadedTextId, InkTextData> loaded_ink_text_data_;
 #endif  // BUILDFLAG(ENABLE_PDF_INK2)
 
+#if BUILDFLAG(ARKWEB_PDF)
+  std::map<std::string, FPDF_BOOKMARK> bookmark_store_;
+
+  // Used for generating the bookmark ID.
+  static std::atomic<uint64_t> g_bookmark_id_;
+#endif  // BUILDFLAG(ARKWEB_PDF)
+
   bool in_dtor_ = false;
 
   base::WeakPtrFactory<PDFiumEngine> weak_factory_{this};

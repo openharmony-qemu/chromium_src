@@ -459,3 +459,17 @@ source_set("unit_tests") {
     ]
   }
 }
+
+if (defined(arkweb_arkweb_extensions) && arkweb_arkweb_extensions) {
+  source_set("messaging_unit_tests") {
+    testonly = true
+
+    sources = [ "//arkweb/chromium_ext/extensions/renderer/api/messaging/message_target_unittest.cc" ]
+
+    deps = [
+      ":renderer",
+      "//extensions/common",
+      "//testing/gtest",
+    ]
+  }
+}

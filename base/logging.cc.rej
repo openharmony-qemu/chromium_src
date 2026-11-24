@@ -1,13 +1,13 @@
 diff a/base/logging.cc b/base/logging.cc	(rejected hunks)
-@@ -186,20 +193,23 @@ void MaybeInitializeVlogInfo() {
+@@ -186,21 +193,24 @@ void MaybeInitializeVlogInfo() {
        }
      }
    }
  }
  
--const char* const log_severity_names[] = {"INFO", "WARNING", "ERROR", "FATAL"};
 +#if !BUILDFLAG(ARKWEB_DFX_LOGGING)
-+const char* const log_severity_names[] = {"INFO", "WARNING", "ERROR", "FATAL", "DEBUG"};
+ constexpr auto log_severity_names =
+     std::to_array<const char*>({"INFO", "WARNING", "ERROR", "FATAL", "DEBUG"});
 +
  static_assert(LOGGING_NUM_SEVERITIES == std::size(log_severity_names),
                "Incorrect number of log_severity_names");

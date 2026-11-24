@@ -859,10 +859,12 @@ void TabFeatures::Init(TabInterface& tab, Profile* profile) {
             tab, tab, tab.GetContents());
   }
 
+#if !BUILDFLAG(IS_OHOS)
   if (!webui_browser::IsWebUIBrowserEnabled()) {
     sad_tab_helper_ = GetUserDataFactory().CreateInstance<SadTabHelper>(
         tab, tab, tab.GetContents());
   }
+#endif // BUILDFLAG(IS_OHOS)
 
   from_gws_navigation_and_keep_alive_request_observer_ =
       FromGWSNavigationAndKeepAliveRequestObserver::MaybeCreate(

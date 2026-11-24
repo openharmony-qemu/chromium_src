@@ -76,6 +76,10 @@
 #include "services/network/public/mojom/key_pinning.mojom.h"
 #endif  // BUILDFLAG(CHROME_KEY_PINNING_SUPPORTED)
 
+#if BUILDFLAG(ARKWEB_EX_FALLBACK_PROXY)
+#include "arkweb/chromium_ext/servieces/network/public/mojom/network_config_ohos.mojom.h"
+#endif
+
 namespace net {
 class FileNetLogObserver;
 enum class NetLogFileFormat;

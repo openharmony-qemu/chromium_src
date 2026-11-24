@@ -11,6 +11,7 @@
 
 #include "base/feature_list.h"
 #include "base/location.h"
+#include "base/logging.h"
 #include "base/metrics/histogram.h"
 #include "base/profiler/sampling_profiler_thread_token.h"
 #include "base/profiler/thread_group_profiler.h"

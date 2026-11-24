@@ -87,6 +87,7 @@ class NET_EXPORT HttpCache : public HttpTransactionFactory {
     // Equivalent to setting LOAD_DISABLE_CACHE on every request.
     DISABLE
   };
+  friend class HttpTransactionUtils;
 
   // LINT.IfChange(InvalidationFilterLoadResult)
   enum class InvalidationFilterLoadResult {

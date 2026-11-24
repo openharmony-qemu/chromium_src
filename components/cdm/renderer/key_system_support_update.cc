@@ -351,6 +351,8 @@ void AddWidevine(const media::KeySystemCapability& capability,
     const auto& hw_secure_capability =
         capability.hw_cdm_capability_or_status.value();
     hw_secure_codecs = GetSupportedCodecs(hw_secure_capability);
+    LOG(INFO) << "[DRM]" << __func__;
+
     hw_secure_encryption_schemes = hw_secure_capability.encryption_schemes;
     hw_secure_session_types = UpdatePersistentLicenseSupport(
         can_persist_data, hw_secure_capability.session_types);

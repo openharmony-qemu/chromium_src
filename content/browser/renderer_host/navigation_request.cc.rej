@@ -107,25 +107,6 @@ diff a/content/browser/renderer_host/navigation_request.cc b/content/browser/ren
        navigation_request->is_credentialless(),
        navigation_request->ComputeFencedFrameNonce());
    url::Origin top_level_origin =
-@@ -2585,12 +2690,18 @@ bool NavigationRequest::MaybeStartPrerenderingActivationChecks() {
-   // Find an available prerendered page for this request. If it's found, this
-   // request may activate it instead of loading a page via network.
-   FrameTreeNodeId candidate_prerender_frame_tree_node_id =
-       GetPrerenderHostRegistry().FindPotentialHostToActivate(*this);
-   if (candidate_prerender_frame_tree_node_id.is_null()) {
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+    LOG(DEBUG) << "No matching Prerendered host found.";
-+#endif
-     return false;
-   }
-+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-+  LOG(DEBUG) << "Found a matching Prerendered host.";
-+#endif
- 
-   // Run CommitDeferringConditions before activating the prerendered page. See
-   // the comemnt on RunCommitDeferringConditions() for details.
-   //
-   // The prerendered page can be destroyed while the conditions are running.
 @@ -5571,10 +5822,13 @@ void NavigationRequest::OnStartChecksComplete(
    devtools_instrumentation::OnNavigationRequestWillBeSent(*this);
  

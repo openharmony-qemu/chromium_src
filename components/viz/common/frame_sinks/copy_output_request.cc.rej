@@ -1,5 +1,5 @@
 diff a/components/viz/common/frame_sinks/copy_output_request.cc b/components/viz/common/frame_sinks/copy_output_request.cc	(rejected hunks)
-@@ -142,13 +174,54 @@ void CopyOutputRequest::set_blit_request(BlitRequest blit_request) {
+@@ -142,25 +174,54 @@ void CopyOutputRequest::set_blit_request(BlitRequest blit_request) {
  void CopyOutputRequest::SendResult(std::unique_ptr<CopyOutputResult> result) {
    TRACE_EVENT_END("viz",
                    /* CopyOutputRequest */ perfetto::Track::FromPointer(this),
@@ -13,18 +13,18 @@ diff a/components/viz/common/frame_sinks/copy_output_request.cc b/components/viz
 +#else
    CHECK(result_task_runner_);
 +#endif
-+#if BUILDFLAG(ARKWEB_DFX_DUMP)
-+  if (result) {
-+    result->SetDumpFrameId(dump_frame_id_);
-+    result->SetDumpFramePath(dump_frame_path_);
-+  }
-+#endif
-+#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
-+  if (result && result->copy_output_result_utils() && copy_output_request_utils_
-+      && copy_output_request_utils_->IsBlanklessInfoValid()) {
-+    result->copy_output_result_utils()->SetBlanklessInfo(copy_output_request_utils_->GetBlanklessInfo());
-+  }
-+#endif
+ #if BUILDFLAG(ARKWEB_DFX_DUMP)
+   if (result) {
+     result->SetDumpFrameId(dump_frame_id_);
+     result->SetDumpFramePath(dump_frame_path_);
+   }
+ #endif
+ #if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)
+   if (result && result->copy_output_result_utils() && copy_output_request_utils_
+       && copy_output_request_utils_->IsBlanklessInfoValid()) {
+     result->copy_output_result_utils()->SetBlanklessInfo(copy_output_request_utils_->GetBlanklessInfo());
+   }
+ #endif
    auto task = base::BindOnce(std::move(result_callback_), std::move(result));
  
 +#if BUILDFLAG(ARKWEB_BLANK_OPTIMIZE)

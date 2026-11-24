@@ -53,7 +53,11 @@ inline constexpr base::FilePath::CharType kRendererProcessExecutableName[] =
     FILE_PATH_LITERAL("chrome_renderer");
 #endif  // BUILDFLAG(IS_WIN)
 
+#if BUILDFLAG(IS_ARKWEB)
+inline constexpr char kInitialProfile[] = ".";
+#else
 inline constexpr char kInitialProfile[] = "Default";
+#endif
 inline constexpr char kMultiProfileDirPrefix[] = "Profile ";
 inline constexpr base::FilePath::CharType kGuestProfileDir[] =
     FILE_PATH_LITERAL("Guest Profile");
@@ -105,8 +109,13 @@ inline constexpr base::FilePath::CharType kOfflinePagePrefetchStoreDirname[] =
     FILE_PATH_LITERAL("Offline Pages/prefech_store");
 inline constexpr base::FilePath::CharType kOfflinePageRequestQueueDirname[] =
     FILE_PATH_LITERAL("Offline Pages/request_queue");
+#if BUILDFLAG(IS_ARKWEB)
+inline constexpr base::FilePath::CharType kPreferencesFilename[] =
+    FILE_PATH_LITERAL("UserPrefs.json");
+#else
 inline constexpr base::FilePath::CharType kPreferencesFilename[] =
     FILE_PATH_LITERAL("Preferences");
+#endif
 inline constexpr base::FilePath::CharType kPreviewsOptOutDBFilename[] =
     FILE_PATH_LITERAL("previews_opt_out.db");
 inline constexpr base::FilePath::CharType kQueryTileStorageDirname[] =

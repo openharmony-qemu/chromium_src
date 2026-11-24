@@ -583,6 +583,9 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
     return const_cast<uint8_t*>(data(plane));
   }
 
+#if BUILDFLAG(ARKWEB_MEDIA_CODEC)
+  std::vector<size_t> GetPlaneSize() { return CalculatePlaneSize(); }
+#endif
   // Returns pointer to the data in the visible region of the frame, if
   // HasDirectCpuAccess() is true. The returned pointer is offset into the plane
   // buffer specified by visible_rect().origin(). Memory is owned by VideoFrame

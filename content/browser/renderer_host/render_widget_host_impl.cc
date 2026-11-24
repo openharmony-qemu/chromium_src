@@ -2776,6 +2776,9 @@ void RenderWidgetHostImpl::Destroy(bool also_delete) {
 
 void RenderWidgetHostImpl::OnInputEventAckTimeout(
     base::TimeTicks ack_timeout_ts) {
+#if BUILDFLAG(IS_OHOS)
+  LOG(ERROR) << "OnInputEventAckTimeout";
+#endif
   if (is_hidden_) {
     return;
   }

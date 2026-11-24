@@ -37,6 +37,7 @@
 #include <optional>
 
 #include "services/metrics/public/cpp/ukm_source_id.h"
+#include "arkweb/build/features/features.h"
 #include "services/network/public/mojom/web_sandbox_flags.mojom-blink-forward.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/public/common/user_agent/user_agent_metadata.h"

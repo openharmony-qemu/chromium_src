@@ -32,6 +32,7 @@
 #include <memory>
 
 #include "base/memory/raw_ptr.h"
+#include "arkweb/build/features/features.h"
 #include "base/notreached.h"
 #include "base/time/time.h"
 #include "cc/paint/paint_canvas.h"

@@ -1,11 +1,11 @@
 diff a/third_party/blink/renderer/core/loader/empty_clients.h b/third_party/blink/renderer/core/loader/empty_clients.h	(rejected hunks)
-@@ -29,10 +29,14 @@
+@@ -29,11 +29,14 @@
  #ifndef THIRD_PARTY_BLINK_RENDERER_CORE_LOADER_EMPTY_CLIENTS_H_
  #define THIRD_PARTY_BLINK_RENDERER_CORE_LOADER_EMPTY_CLIENTS_H_
  
  #include <memory>
  
-+#include "arkweb/build/features/features.h"
+ #include "arkweb/build/features/features.h"
 +#if BUILDFLAG(IS_ARKWEB_EXT)
 +#include "arkweb/ohos_nweb_ex/build/features/features.h"
 +#endif

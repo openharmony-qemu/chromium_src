@@ -34,6 +34,7 @@
 #include <optional>
 
 #include "base/memory/raw_ptr.h"
+#include "arkweb/build/features/features.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/time/time.h"
 #include "base/unguessable_token.h"

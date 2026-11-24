@@ -548,6 +548,10 @@ class CORE_EXPORT Page final : public GarbageCollected<Page>,
     return has_other_related_pages_during_commit_;
   }
 
+  PageUtils* page_utils() {
+    return page_utils_.Get();
+  }
+
  private:
   friend class TextFragmentAnchorTestBase;
   friend class TextFragmentAnchorTest;
@@ -752,6 +756,7 @@ class CORE_EXPORT Page final : public GarbageCollected<Page>,
   RendererPreferences renderer_preferences_;
 
   Member<CloseTaskHandler> close_task_handler_;
+  Member<PageUtils> page_utils_;
 };
 
 extern template class CORE_EXTERN_TEMPLATE_EXPORT Supplement<Page>;

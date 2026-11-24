@@ -1357,6 +1357,7 @@ void Page::Trace(Visitor* visitor) const {
   visitor->Trace(v8_compile_hints_consumer_);
   visitor->Trace(close_task_handler_);
   visitor->Trace(opener_);
+  visitor->Trace(page_utils_);
   Supplementable<Page>::Trace(visitor);
 }
 

@@ -177,15 +177,7 @@ class PasswordStoreBuiltInBackendBaseTest : public testing::Test {
   }
 
   void TearDown() override {
-    if (store_) {
-      PasswordStoreBackend* backend = store_.get();
-      backend->Shutdown(base::BindOnce(
-          [](std::unique_ptr<PasswordStoreBackend> backend) {
-            backend.reset();
-          },
-          std::move(store_)));
-      RunUntilIdle();
-    }
+    ClosePasswordStore();
     ASSERT_TRUE(temp_dir_.Delete());
   }
 

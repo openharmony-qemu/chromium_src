@@ -1,62 +1,10 @@
 diff a/net/BUILD.gn b/net/BUILD.gn	(rejected hunks)
-@@ -14,20 +14,32 @@ import("//testing/test.gni")
- import("//third_party/icu/config.gni")
- import("//third_party/protobuf/proto_library.gni")
- import("//tools/grit/grit_rule.gni")
- import("//url/features.gni")
- 
-+if (is_arkweb) {
-+  import("//arkweb/build/features/features.gni")
-+  import("//arkweb/chromium_ext/chromium_ext.gni")
+@@ -19,4 +19,8 @@
+ if (is_arkweb) {
+   import("//arkweb/build/features/features.gni")
+   import("//arkweb/chromium_ext/chromium_ext.gni")
 +  if (is_arkweb_ext) {
 +    import("//arkweb/ohos_nweb_ex/build/features/features.gni")
 +    import("//arkweb/ohos_nweb_ex/overrides/net/chromium_net_ext.gni")
 +  }
-+}
-+
- if (is_android) {
-   import("//build/config/android/config.gni")
-   import("//build/config/android/rules.gni")
-   import("//components/cronet/android/cronet_test_templates.gni")
-   import("//third_party/jni_zero/jni_zero.gni")
- } else if (is_mac) {
-   import("//build/config/mac/mac_sdk.gni")
- } else if (is_ios) {
-   import("//build/config/apple/mobile_config.gni")
-   import("//build/config/ios/bundle_data_from_filelist.gni")
-+} else if (is_ohos) {
-+  import("//build/config/ohos/abi.gni")
-+  import("//build/config/ohos/config.gni")
  }
- 
- # Android:
- # The way the cache uses mmap() is inefficient on some Android devices. If
- # this flag is set, we hackily avoid using mmap() in the disk cache. We are
-@@ -3199,10 +3292,27 @@ target(_test_target_type, "net_unittests") {
-     "//third_party/zlib",
-     "//url",
-     "//url:buildflags",
-   ]
- 
-+  if (is_arkweb) {
-+    deps += [
-+      "//arkweb/ohos_adapter_ndk:adapter_ndk",
-+      "//arkweb/ohos_adapter_ndk/mock_ndk_api:mock_ndk",
-+      "//third_party:huawei_securec",
-+    ]
-+    include_dirs = [
-+      "//arkweb/glue",
-+      "//arkweb/ohos_adapter_ndk/interfaces",
-+      "//third_party/ohos_ndk/includes/ohos_adapter",
-+    ]
-+  }
-+
-+  if (defined(arkweb_ext_http_dns_fallback) && arkweb_ext_http_dns_fallback) {
-+    deps += [ "//services/network/public/cpp:cpp", ]
-+  }
-+
-   if (!is_cronet_build) {
-     sources += [
-       "extras/sqlite/sqlite_persistent_cookie_store_unittest.cc",
-       "extras/sqlite/sqlite_persistent_shared_dictionary_store_unittest.cc",
-       "log/trace_net_log_observer_unittest.cc",

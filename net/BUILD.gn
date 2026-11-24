@@ -16,6 +16,11 @@ import("//third_party/protobuf/proto_library.gni")
 import("//tools/grit/grit_rule.gni")
 import("//url/features.gni")
 
+if (is_arkweb) {
+  import("//arkweb/build/features/features.gni")
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
+
 if (is_android) {
   import("//build/config/android/config.gni")
   import("//build/config/android/rules.gni")
@@ -26,6 +31,9 @@ if (is_android) {
 } else if (is_ios) {
   import("//build/config/apple/mobile_config.gni")
   import("//build/config/ios/bundle_data_from_filelist.gni")
+} else if (is_ohos) {
+  import("//build/config/ohos/abi.gni")
+  import("//build/config/ohos/config.gni")
 }
 
 enable_built_in_dns = use_blink
@@ -3513,6 +3521,22 @@ target(_test_target_type, "net_unittests") {
     "//url",
     "//url:buildflags",
   ]
+  if (is_arkweb) {
+    deps += [
+      "//arkweb/ohos_adapter_ndk:adapter_ndk",
+      "//arkweb/ohos_adapter_ndk/mock_ndk_api:mock_ndk",
+      "//third_party:huawei_securec",
+    ]
+    include_dirs = [
+      "//arkweb/glue",
+      "//arkweb/ohos_adapter_ndk/interfaces",
+      "//third_party/ohos_ndk/includes/ohos_adapter",
+    ]
+  }
+
+  if (defined(arkweb_ext_http_dns_fallback) && arkweb_ext_http_dns_fallback) {
+    deps += [ "//services/network/public/cpp:cpp", ]
+  }
 
   if (is_linux) {
     deps += [ "//build/config/linux/dbus:buildflags" ]

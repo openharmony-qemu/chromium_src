@@ -166,7 +166,8 @@ class Page;
 // higher-level dependencies. In short: code that uses RenderFrameHost must be
 // back-forward cache aware, and code that does not use RenderFrameHost should
 // not have to be back-forward cache aware.
-class CONTENT_EXPORT RenderFrameHost : public IPC::Listener {
+class CONTENT_EXPORT RenderFrameHost : public RenderFrameHostOhos,
+                                       public IPC::Listener {
   // Do not remove this macro!
   // The macro is maintained by the memory safety team.
   SANITIZED_OBJECT();

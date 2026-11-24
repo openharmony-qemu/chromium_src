@@ -2049,6 +2049,7 @@ class CONTENT_EXPORT WebContentsImpl
         observers_;
   };
 
+  raw_ptr<WebContentsImplUtils> implUtils_;
   // See WebContents::Create for a description of these parameters.
   explicit WebContentsImpl(BrowserContext* browser_context);
 

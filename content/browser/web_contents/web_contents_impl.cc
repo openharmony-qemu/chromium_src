@@ -784,6 +784,11 @@ class JavaScriptDialogDismissNotifier {
         FROM_HERE, base::BindOnce(
                        [](std::vector<base::OnceClosure> callbacks) {
                          for (auto& callback : callbacks) {
+#if BUILDFLAG(IS_ARKWEB)
+                           if (callback.is_null()) {
+                             continue;
+                           }
+#endif
                            std::move(callback).Run();
                          }
                        },

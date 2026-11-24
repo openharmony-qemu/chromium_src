@@ -1,5 +1,5 @@
 diff a/content/renderer/media/renderer_web_media_player_delegate.cc b/content/renderer/media/renderer_web_media_player_delegate.cc	(rejected hunks)
-@@ -222,18 +232,26 @@ void RendererWebMediaPlayerDelegate::OnPageVisibilityChanged(
+@@ -222,22 +232,26 @@ void RendererWebMediaPlayerDelegate::OnPageVisibilityChanged(
    if (is_shown) {
      RecordAction(base::UserMetricsAction("Media.Shown"));
  
@@ -16,11 +16,11 @@ diff a/content/renderer/media/renderer_web_media_player_delegate.cc b/content/re
  
      for (base::IDMap<Observer*>::iterator it(&id_map_); !it.IsAtEnd();
           it.Advance()) {
-+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+ #if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
        it.GetCurrentValue()->OnPageHidden();
-+#else
-+      it.GetCurrentValue()->OnPageHidden(storing_in_bfcache);
-+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+ #else
+       it.GetCurrentValue()->OnPageHidden(storing_in_bfcache);
+ #endif // ARKWEB_CUSTOM_VIDEO_PLAYER
      }
    }
  

@@ -1,33 +1,4 @@
 diff a/content/browser/renderer_host/media/video_capture_host.cc b/content/browser/renderer_host/media/video_capture_host.cc	(rejected hunks)
-@@ -87,19 +90,27 @@ class VideoCaptureHost::RenderFrameHostDelegateImpl
- 
- VideoCaptureHost::VideoCaptureHost(GlobalRenderFrameHostId render_frame_host_id,
-                                    MediaStreamManager* media_stream_manager)
-     : VideoCaptureHost(
-           std::make_unique<RenderFrameHostDelegateImpl>(render_frame_host_id),
--          media_stream_manager) {}
-+          media_stream_manager) {
-+#if BUILDFLAG(IS_ARKWEB)
-+  implUtils = new VideoCaptureHostUtils(this);
-+#endif
-+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
-+  implUtils->SetRenderFrameHostId(render_frame_host_id);
-+#endif
-+          }
- 
- VideoCaptureHost::VideoCaptureHost(
-     std::unique_ptr<RenderFrameHostDelegate> delegate,
-     MediaStreamManager* media_stream_manager)
-     : render_frame_host_delegate_(std::move(delegate)),
-       media_stream_manager_(media_stream_manager) {
-   DVLOG(1) << __func__;
-   DCHECK_CURRENTLY_ON(BrowserThread::IO);
-+  implUtils = new VideoCaptureHostUtils(this);
- }
- 
- // static
- void VideoCaptureHost::Create(
-     GlobalRenderFrameHostId render_frame_host_id,
 @@ -271,11 +293,11 @@ void VideoCaptureHost::OnStartedUsingGpuDecode(
  void VideoCaptureHost::Start(
      const base::UnguessableToken& device_id,

@@ -498,7 +498,13 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
       audio_tracks_(MakeGarbageCollected<AudioTrackList>(*this)),
       video_tracks_(MakeGarbageCollected<VideoTrackList>(*this)),
       autoplay_policy_(MakeGarbageCollected<AutoplayPolicy>(this)),
-      controls_list_(MakeGarbageCollected<HTMLMediaElementControlsList>(this)) {
+      controls_list_(MakeGarbageCollected<HTMLMediaElementControlsList>(this)),
+      html_media_element_utils_(this)
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+      ,
+      video_experience_reporter_(nullptr)
+#endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+{
   DVLOG(1) << "HTMLMediaElement(" << *this << ")";
 
   ResetMojoState();

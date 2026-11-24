@@ -1,28 +1,18 @@
 diff a/third_party/blink/renderer/core/html/media/html_media_element.cc b/third_party/blink/renderer/core/html/media/html_media_element.cc	(rejected hunks)
-@@ -477,13 +514,25 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
-       audio_source_node_(nullptr),
-       speech_synthesis_(nullptr),
-       autoplay_policy_(MakeGarbageCollected<AutoplayPolicy>(this)),
-       media_controls_(nullptr),
-       controls_list_(MakeGarbageCollected<HTMLMediaElementControlsList>(this)),
--      lazy_load_intersection_observer_(nullptr) {
-+      html_media_element_utils_(this),
-+      lazy_load_intersection_observer_(nullptr)
-+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
-+      ,
-+      video_experience_reporter_(nullptr)
-+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE 
-+{
+@@ -504,10 +504,16 @@
+       ,
+       video_experience_reporter_(nullptr)
+ #endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+ {
    DVLOG(1) << "HTMLMediaElement(" << *this << ")";
- 
 +#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
 +  if (base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kEnableNwebEx)) {
 +    is_logger_export_ = true;
 +  }
 +  LOG(INFO) << "OhMedia, is_logger_export_[" << is_logger_export_ << "]";
 +#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
+ 
    ResetMojoState();
  
    LocalFrame* frame = document.GetFrame();
    if (frame) {
-     remote_playback_client_ =

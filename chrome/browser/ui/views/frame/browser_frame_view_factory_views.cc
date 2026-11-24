@@ -93,7 +93,7 @@ std::unique_ptr<BrowserFrameView> CreateBrowserFrameViewLinux(
 }
 #endif  // BUILDFLAG(IS_LINUX)
 
-#if BUILDFLAG(IS_WIN)
+#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
 std::unique_ptr<BrowserFrameView> CreateBrowserFrameViewWin(
     BrowserWidget* widget,
     BrowserView* browser_view) {
@@ -103,9 +103,11 @@ std::unique_ptr<BrowserFrameView> CreateBrowserFrameViewWin(
                                                               browser_view);
   }
 
+#if BUILDFLAG(IS_WIN)
   if (widget->ShouldUseNativeFrame()) {
     return std::make_unique<BrowserFrameViewWin>(widget, browser_view);
   }
+#endif
 
   auto opaque_browser_view = std::make_unique<OpaqueBrowserFrameView>(
       widget, browser_view, new OpaqueBrowserFrameViewLayout());

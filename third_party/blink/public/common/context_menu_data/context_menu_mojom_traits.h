@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "arkweb/build/features/features.h"
 #include "build/build_config.h"
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "third_party/blink/public/common/common_export.h"
@@ -16,6 +17,9 @@
 #include "third_party/blink/public/mojom/forms/form_control_type.mojom-shared.h"
 #include "ui/base/mojom/menu_source_type.mojom-forward.h"
 #include "url/mojom/url_gurl_mojom_traits.h"
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+#include "base/logging.h"
+#endif
 
 namespace mojo {
 

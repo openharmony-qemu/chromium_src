@@ -20,7 +20,7 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_p
    friend class ContextMenuControllerTest;
    friend class HTMLMediaElementTest;
    friend class PictureInPictureControllerTestWithWidget;
-@@ -635,17 +729,59 @@ class CORE_EXPORT HTMLMediaElement
+@@ -635,20 +729,59 @@ class CORE_EXPORT HTMLMediaElement
    void DidDisableAudioOutputSinkChanges() override;
    void DidUseAudioServiceChange(bool uses_audio_service) override;
    void DidPlayerSizeChange(const gfx::Size& size) override;
@@ -72,9 +72,9 @@ diff a/third_party/blink/renderer/core/html/media/html_media_element.h b/third_p
  
    // media::mojom::MediaPlayer  implementation.
    void RequestPlay() override;
-+#if BUILDFLAG(ARKWEB_MEDIA_POLICY)
-+  void SetHtmlPlayEnabled(bool enabled) override;
-+#endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
+ #if BUILDFLAG(ARKWEB_MEDIA_POLICY)
+   void SetHtmlPlayEnabled(bool enabled) override;
+ #endif  // BUILDFLAG(ARKWEB_MEDIA_POLICY)
    void RequestPause(bool triggered_by_user) override;
    void RequestSeekForward(base::TimeDelta seek_time) override;
    void RequestSeekBackward(base::TimeDelta seek_time) override;

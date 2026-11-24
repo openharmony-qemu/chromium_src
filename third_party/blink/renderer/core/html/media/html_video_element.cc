@@ -1214,6 +1214,9 @@ void HTMLVideoElement::OnEnteredPictureInPicture() {
 
   DCHECK(GetWebMediaPlayer());
   GetWebMediaPlayer()->OnDisplayTypeChanged(GetDisplayType());
+#if BUILDFLAG(ARKWEB_PIP)
+  pip_active_ = true;
+#endif
 }
 
 void HTMLVideoElement::OnExitedPictureInPicture() {
@@ -1222,7 +1225,9 @@ void HTMLVideoElement::OnExitedPictureInPicture() {
   }
 
   PseudoStateChanged(CSSSelector::kPseudoPictureInPicture);
-
+#if BUILDFLAG(ARKWEB_PIP)
+  pip_active_ = false;
+#endif
   if (auto* wmp = GetWebMediaPlayer()) {
     wmp->OnDisplayTypeChanged(GetDisplayType());
   }

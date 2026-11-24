@@ -587,6 +587,12 @@ class CORE_EXPORT HTMLMediaElement
   virtual void RecordVideoOcclusionState(
       std::string_view occlusion_state) const {}
 
+#if BUILDFLAG(ARKWEB_MEDIA_AVSESSION)
+  virtual void SetMediaTitle();
+  virtual String GetMediaTitle() const;
+  virtual String GetVideoPoster() const;
+#endif  // ARKWEB_MEDIA_AVSESSION
+
   // "Lazy loading" state (for loading=lazy).
   enum class LazyMediaLoadState {
     // Not using lazy loading.

@@ -472,6 +472,10 @@ source_set("extensions") {
     "window_controller_list_observer.h",
   ]
   configs += [ "//build/config:precompiled_headers" ]
+  include_dirs = [
+      "//cef",
+  ]
+
   allow_circular_includes_from = [
     # enterprise headers include extension_management.h.
     "//chrome/browser/enterprise",

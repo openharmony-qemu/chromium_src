@@ -544,6 +544,10 @@ void BoxPainterBase::PaintInsetBoxShadow(const PaintInfo& info,
       continue;
     }
 
+#if BUILDFLAG(ARKWEB_NIGHT_MODE)
+    *shadow_color = NightModeInverter::GetInverter().InvertElementColor(
+        style, *shadow_color, NightModeInverter::ElementRole::kBackground);
+#endif
     gfx::RectF inner_rect = bounds.Rect();
     AdjustRectForSideClipping(inner_rect, shadow, sides_to_include);
     ContouredRect inner_contoured_rect(

@@ -204,6 +204,10 @@ class CONTENT_EXPORT RenderWidgetHostImpl
 
   void SimulateUserInteraction(const blink::WebInputEvent& event) override;
 
+  virtual RenderWidgetHostImplExt* AsRenderWidgetHostImplExt() {
+    return nullptr;
+  }
+
   // Similar to RenderWidgetHost::FromID, but returning the Impl object.
   static RenderWidgetHostImpl* FromID(int32_t process_id, int32_t routing_id);
 

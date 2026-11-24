@@ -247,6 +247,11 @@ class VIZ_SERVICE_EXPORT RootCompositorFrameSinkImpl
   base::TimeDelta display_frame_interval_ = BeginFrameArgs::DefaultInterval();
   base::TimeDelta preferred_frame_interval_;
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+  // See comments on `EvictionHandler`.
+  EvictionHandler eviction_handler_;
+#endif
+
 #if BUILDFLAG(IS_LINUX) && BUILDFLAG(SUPPORTS_OZONE_X11)
   gfx::Size last_swap_pixel_size_;
 #endif  // BUILDFLAG(IS_LINUX) && BUILDFLAG(SUPPORTS_OZONE_X11)

@@ -1,16 +1,16 @@
 diff a/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.h b/components/viz/service/frame_sinks/root_compositor_frame_sink_impl.h	(rejected hunks)
-@@ -220,13 +247,18 @@ class VIZ_SERVICE_EXPORT RootCompositorFrameSinkImpl
+@@ -220,18 +247,18 @@ class VIZ_SERVICE_EXPORT RootCompositorFrameSinkImpl
    bool use_preferred_interval_ = false;
    base::TimeTicks display_frame_timebase_;
    base::TimeDelta display_frame_interval_ = BeginFrameArgs::DefaultInterval();
    base::TimeDelta preferred_frame_interval_;
  
 -#if BUILDFLAG(IS_LINUX) && BUILDFLAG(IS_OZONE_X11)
-+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-+  // See comments on `EvictionHandler`.
-+  EvictionHandler eviction_handler_;
-+#endif
-+
+ #if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+   // See comments on `EvictionHandler`.
+   EvictionHandler eviction_handler_;
+ #endif
+ 
 +#if BUILDFLAG(IS_LINUX) && BUILDFLAG(IS_OZONE_X11) || BUILDFLAG(IS_ARKWEB)
    gfx::Size last_swap_pixel_size_;
 -#endif  // BUILDFLAG(IS_LINUX) && BUILDFLAG(IS_OZONE_X11)

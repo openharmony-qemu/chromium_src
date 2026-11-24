@@ -1264,6 +1264,13 @@ void ContainerNode::ParserAppendChild(Node* new_child) {
     return;
   }
 
+#if BUILDFLAG(ARKWEB_MEDIA)
+  if (IsDocumentInactive()) {
+    LOG(ERROR) << "Document is inactive.";
+    return;
+  }
+#endif
+
   if (GetDocument() != new_child->GetDocument())
     GetDocument().adoptNode(new_child, ASSERT_NO_EXCEPTION);
 

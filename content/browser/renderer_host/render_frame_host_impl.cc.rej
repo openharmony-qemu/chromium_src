@@ -1,18 +1,4 @@
 diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser/renderer_host/render_frame_host_impl.cc	(rejected hunks)
-@@ -4533,10 +4612,13 @@ void RenderFrameHostImpl::RenderFrameCreated() {
-   // destroyed (e.g., via a WebContentsObserver during WebContents shutdown).
-   // This seems to have caused crashes in https://crbug.com/717650.
-   CHECK(!frame_tree_->IsBeingDestroyed());
-   DCHECK_NE(render_frame_state_, RenderFrameState::kCreated);
- 
-+  LOG(INFO) << "[RenderPipeline] RenderFrameCreated: routing_id="
-+            << routing_id_ << ", is_main_frame=" << is_main_frame()
-+            << ", frame_tree_node_id=" << frame_tree_node()->frame_tree_node_id();
-   const RenderFrameState old_render_frame_state = render_frame_state_;
-   render_frame_state_ = RenderFrameState::kCreated;
- 
-   if (old_render_frame_state == RenderFrameState::kDeleted) {
-     // Dispatch update notification when a Page is recreated after a crash. Only
 @@ -8920,11 +9038,15 @@ void RenderFrameHostImpl::EnterFullscreen(
    }
  

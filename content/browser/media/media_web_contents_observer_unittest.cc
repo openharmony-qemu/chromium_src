@@ -114,6 +114,7 @@ class MediaWebContentsObserverTest : public RenderViewHostImplTestHarness {
       mojo::AssociatedRemote<media::mojom::MediaPlayerHost>& player_host,
       int32_t player_id) -> PlayerSetup {
     PlayerSetup setup{.player = std::make_unique<TestMediaPlayer>(),
+                      .observer = mojo::AssociatedRemote<media::mojom::MediaPlayerObserver>(),
                       .player_id = player_id};
     player_host->OnMediaPlayerAdded(
         setup.player->receiver().BindNewEndpointAndPassRemote(),

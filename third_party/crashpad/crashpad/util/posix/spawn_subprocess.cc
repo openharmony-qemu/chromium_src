@@ -246,7 +246,6 @@ bool SpawnSubprocess(const std::vector<std::string>& argv,
 
     // _exit() instead of exit(), because fork() was called.
     _exit(EXIT_SUCCESS);
-#endif  // BUILDFLAG(ARKWEB_CRASHPAD_FORK)
 #endif
   }
 

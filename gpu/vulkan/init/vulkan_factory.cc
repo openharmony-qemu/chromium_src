@@ -60,7 +60,6 @@ std::unique_ptr<VulkanImplementation> CreateVulkanImplementation(
   NOTREACHED();
 #endif
 #endif
-#endif
 }
 
 }  // namespace gpu

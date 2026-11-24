@@ -212,6 +212,9 @@ PKIMetadataComponentInstallerService::PKIMetadataComponentInstallerService() {
         trusted_mtc_ca_ids.begin(), trusted_mtc_ca_ids.end());
   }
 }
+#else
+PKIMetadataComponentInstallerService::PKIMetadataComponentInstallerService() = default;
+#endif
 
 PKIMetadataComponentInstallerService::MtcCaIdAndLandmarkTrustAnchorIds::
     MtcCaIdAndLandmarkTrustAnchorIds() = default;

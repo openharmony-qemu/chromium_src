@@ -64,37 +64,6 @@ diff a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/thir
        name: "OriginAPI",
        status: "experimental",
      },
-@@ -4677,10 +4706,15 @@
-       name: "SendBeaconThrowForBlobWithNonSimpleType",
-       public: true,
-       status: "stable",
-       base_feature: "none",
-     },
-+    {
-+      // arkweb set this feature not enabled
-+      name: "SendMouseEventsDisabledFormControls",
-+      public: true,
-+    },
-     {
-       name: "SensorExtraClasses",
-       public: true,
-       status: "experimental",
-       base_feature: "none",
-@@ -5531,10 +5565,14 @@
-     {
-       name: "V8IdleTasks",
-       base_feature: "none",
-       public: true,
-     },
-+    {
-+      name: "VideoAspectRatioNaturalDimension",
-+      status: "experimental",
-+    },
-     {
-       // Whether a video element should automatically play fullscreen unless
-       // 'playsinline' is set.
-       name: "VideoAutoFullscreen",
-       settable_from_internals: true,
 @@ -6140,8 +6186,14 @@
      },
      {

@@ -368,3 +368,7 @@ SkColor4f ScrollbarTheme::ThumbColor(const Scrollbar& scrollbar) const {
 }
 
 }  // namespace blink
+
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/scroll/scrollbar_theme_utils.cc"
+#endif // IS_ARKWEB

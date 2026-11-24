@@ -1390,6 +1390,7 @@ void ServiceWorkerContextCore::OnReportConsoleMessage(
   BrowserContext* browser_context = wrapper_->browser_context();
   CHECK(browser_context, base::NotFatalUntil::M159);
   CHECK_EQ(this, version->context().get(), base::NotFatalUntil::M159);
+#if !BUILDFLAG(IS_OHOS)
   const bool is_builtin_component =
       HasWebUIScheme(version->script_url()) ||
       GetContentClient()->browser()->IsBuiltinComponent(
@@ -1398,6 +1399,7 @@ void ServiceWorkerContextCore::OnReportConsoleMessage(
   LogConsoleMessage(message_level, message, line_number, is_builtin_component,
                     wrapper_->is_incognito(),
                     base::UTF8ToUTF16(source_url.spec()));
+#endif
 
   ConsoleMessage console_message(source, message_level, message, line_number,
                                  source_url);

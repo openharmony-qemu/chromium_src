@@ -891,8 +891,6 @@ bool SandboxConfigurationsMatch(const SiteInfo& site_info,
 }  // namespace
 
 bool SiteInstanceImpl::IsSuitableForUrlInfo(const UrlInfo& url_info) {
-  TRACE_EVENT2("navigation", "SiteInstanceImpl::IsSuitableForUrlInfo",
-               ChromeTrackEvent::kSiteInstance, this, "url_info", url_info);
   const GURL& url = url_info.url;
   CHECK_CURRENTLY_ON(BrowserThread::UI, base::NotFatalUntil::M158);
   // If the URL to navigate to can be associated with any site instance,

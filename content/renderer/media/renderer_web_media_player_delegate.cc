@@ -239,7 +239,11 @@ void RendererWebMediaPlayerDelegate::OnPageVisibilityChanged(
     if (is_shown) {
       player->OnPageShown();
     } else {
+#if !BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
       player->OnPageHidden();
+#else
+      player->OnPageHidden(storing_in_bfcache);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
     }
 
     if (!weak_this) {

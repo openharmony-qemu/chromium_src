@@ -175,9 +175,23 @@ class PictureInPictureMediaPlayerReceiver : public media::mojom::MediaPlayer {
     return receiver_;
   }
 
+  const std::vector<bool>& pip_enable_calls() const {
+    return pip_enable_calls_;
+  }
+  const std::vector<bool>& request_pause_calls() const {
+    return request_pause_calls_;
+  }
+
+  void ResetCallHistory() {
+    pip_enable_calls_.clear();
+    request_pause_calls_.clear();
+  }
+
   // media::mojom::MediaPlayer implementation.
   void RequestPlay(bool triggered_by_user) override {}
-  void RequestPause(bool triggered_by_user) override {}
+  void RequestPause(bool triggered_by_user) override {
+    request_pause_calls_.push_back(triggered_by_user);
+  }
   void RequestSeekForward(base::TimeDelta seek_time) override {}
   void RequestSeekBackward(base::TimeDelta seek_time) override {}
   void RequestSeekTo(base::TimeDelta seek_time) override {}
@@ -381,6 +395,11 @@ class PictureInPictureServiceImplTest : public RenderViewHostImplTestHarness {
     EXPECT_TRUE(session_remote_out);
     EXPECT_TRUE(controller->active_session_for_testing());
     EXPECT_TRUE(controller->IsImmersive());
+  }
+
+ protected:
+  PictureInPictureMediaPlayerReceiver& media_player_receiver() {
+    return media_player_receiver_;
   }
 
  private:

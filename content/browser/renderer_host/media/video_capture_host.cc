@@ -95,7 +95,11 @@ VideoCaptureHost::VideoCaptureHost(GlobalRenderFrameHostId render_frame_host_id,
                                    MediaStreamManager* media_stream_manager)
     : VideoCaptureHost(
           std::make_unique<RenderFrameHostDelegateImpl>(render_frame_host_id),
-          media_stream_manager) {}
+          media_stream_manager) {
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+  implUtils->SetRenderFrameHostId(render_frame_host_id);
+#endif
+}
 
 VideoCaptureHost::VideoCaptureHost(
     std::unique_ptr<RenderFrameHostDelegate> delegate,
@@ -104,6 +108,9 @@ VideoCaptureHost::VideoCaptureHost(
       media_stream_manager_(media_stream_manager) {
   DVLOG(1) << __func__;
   CHECK_CURRENTLY_ON(BrowserThread::IO, base::NotFatalUntil::M158);
+#if BUILDFLAG(IS_ARKWEB)
+  implUtils = new VideoCaptureHostUtils(this);
+#endif
 }
 
 // static

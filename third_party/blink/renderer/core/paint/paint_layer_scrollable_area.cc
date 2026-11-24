@@ -1577,11 +1577,16 @@ gfx::Rect PaintLayerScrollableArea::RectForVerticalScrollbar() const {
   const gfx::Size border_box_size = PixelSnappedBorderBoxSize();
   const PhysicalBoxStrut border = GetLayoutBox()->BorderOutsets();
 
+  int margin = 0;
+#if BUILDFLAG(ARKWEB_SCROLLBAR)
+  if (VerticalScrollbar()->IsOverlayScrollbar())
+    margin = ScaleFromDIP() * kScrollbarMargin;
+#endif
   const int left =
       GetLayoutBox()->ShouldPlaceBlockDirectionScrollbarOnLogicalLeft()
-          ? border.left.ToInt()
+          ? border.left.ToInt() + margin
           : (border_box_size.width() - border.right.ToInt() -
-             VerticalScrollbar()->ScrollbarThickness());
+             VerticalScrollbar()->ScrollbarThickness() - margin);
 
   return gfx::Rect(left, border.top.ToInt(),
                    VerticalScrollbar()->ScrollbarThickness(),

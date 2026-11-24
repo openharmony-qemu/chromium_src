@@ -1,5 +1,5 @@
 diff a/content/browser/media/media_web_contents_observer.cc b/content/browser/media/media_web_contents_observer.cc	(rejected hunks)
-@@ -805,6 +851,23 @@ MediaWebContentsObserver::GetWeakPtrForFrame(
+@@ -805,10 +851,23 @@ MediaWebContentsObserver::GetWeakPtrForFrame(
        render_frame_host,
        std::make_unique<base::WeakPtrFactory<MediaWebContentsObserver>>(this)));
    return result.first->second->GetWeakPtr();
@@ -19,8 +19,7 @@ diff a/content/browser/media/media_web_contents_observer.cc b/content/browser/me
 +DOCUMENT_USER_DATA_KEY_IMPL(AudibilityBypassAuthorization);
 +
  }  // namespace content
-+
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/content/browser/media/media_web_contents_observer_for_include.cc"
-+#endif
-\ No newline at end of file
+ 
+ #if BUILDFLAG(IS_ARKWEB)
+ #include "arkweb/chromium_ext/content/browser/media/media_web_contents_observer_for_include.cc"
+ #endif

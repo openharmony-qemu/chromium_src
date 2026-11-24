@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "components/autofill/content/common/mojom/autofill_driver.mojom.h"
 #include "components/autofill/core/common/unique_ids.h"
 #include "mojo/public/cpp/bindings/associated_receiver.h"
@@ -79,6 +80,19 @@ class FakeMojoPasswordManagerDriver
               LogFirstFillingResult,
               (autofill::FormRendererId form_renderer_id, int32_t result),
               (override));
+
+#if BUILDFLAG(ARKWEB_PASSWORD_AUTOFILL)
+  void OnRequestAutofill(
+      autofill::FormRendererId form_id,
+      const autofill::mojom::OhosPasswordFormAutofillState state,
+      const autofill::InputFillRequestData& username_data,
+      const autofill::InputFillRequestData& password_data) override {}
+  void PreSuppressKeyboardIfNeed(
+      autofill::FormRendererId form_id,
+      const autofill::mojom::OhosPasswordFormAutofillState state,
+      const autofill::InputFillRequestData& username_data,
+      const autofill::InputFillRequestData& password_data) override {}
+#endif
 
  private:
   mojo::AssociatedReceiver<autofill::mojom::PasswordManagerDriver> receiver_{

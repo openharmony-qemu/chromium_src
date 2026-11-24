@@ -84,7 +84,6 @@ class CounterStyle;
 class CounterStyleMap;
 class CSSFontSelector;
 class CSSPropertyValueSet;
-class CSSStyleSheet;
 class CSSValue;
 class Document;
 class ElementRuleCollector;

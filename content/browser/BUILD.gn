@@ -426,6 +426,7 @@ source_set("browser") {
   public_deps = [
     "//base",
     "//components/memory_pressure",
+    "//components/page_load_metrics/common:page_load_metrics_mojom",
     "//components/vrp_flags:buildflags",
     "//content/browser/indexed_db",
     "//ipc",
@@ -2670,12 +2671,25 @@ source_set("browser") {
     ]
   }
 
+  if (is_ohos) {
+    sources -= [
+      "file_system_access/file_path_watcher/file_path_watcher_stub.cc"
+    ]
+    sources += [
+      "file_system_access/file_path_watcher/file_path_watcher_inotify.cc",
+      "file_system_access/file_path_watcher/file_path_watcher_inotify.h",
+    ]
+  }
+
   if (is_win) {
     deps += [ "//components/stylus_handwriting/win" ]
   }
 
   if (is_win || is_linux || is_chromeos) {
     deps += [ "//components/services/font_data:lib" ]
+  }
+  if (arkweb_css_font) {
+    deps += [ "//arkweb/chromium_ext/components/services/font_data:lib" ]
   }
 
   if (enable_oop_video_decoder) {

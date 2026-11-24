@@ -836,4 +836,8 @@ Chromium 無法復原您的設定。</translation>
 <translation id="985602178874221306">The Chromium Authors</translation>
 <translation id="989970834842471429">選取任何要使用「圖片搜尋」尋找的文字或圖片</translation>
 <translation id="992780518932311116">如要使用位置，請在<ph name="BEGIN_LINK" />系統設定<ph name="END_LINK" />中向 Chromium 授予存取權</translation>
+<translation id="2238104961394611930">已開啟 • 無法驗證此擴展程式的來源</translation>
+<translation id="2340553376566028509">已開啟 • 無法驗證此擴展程式的來源</translation>
+<translation id="3467729044755133349">已關閉 • 無法驗證此擴展程式的來源</translation>
+<translation id="360610872308168435">瀏覽器建議您檢查此擴展程式</translation>
 </translationbundle>

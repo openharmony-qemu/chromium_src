@@ -1,18 +1,4 @@
 diff a/device/bluetooth/bluetooth_adapter_unittest.cc b/device/bluetooth/bluetooth_adapter_unittest.cc	(rejected hunks)
-@@ -917,10 +931,13 @@ TEST_F(BluetoothTest, AdapterIllegalStateBeforeStopScan) {
- TEST_F(BluetoothTest, MAYBE_NoPermissions) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   if (!DenyPermission()) {
-     // Platform always gives permission to scan.
-     return;
 @@ -977,10 +997,13 @@ TEST_F(BluetoothTest, MAYBE_DiscoverLowEnergyDevice) {
  #endif
    if (!PlatformSupportsLowEnergy()) {
@@ -41,20 +27,6 @@ diff a/device/bluetooth/bluetooth_adapter_unittest.cc b/device/bluetooth/bluetoo
    // Start discovery and find a device.
    StartLowEnergyDiscoverySession();
    SimulateLowEnergyDevice(1);
-@@ -1038,10 +1064,13 @@ TEST_F(BluetoothTest, MAYBE_DiscoverLowEnergyDeviceWithUpdatedUUIDs) {
- #endif
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   // Start discovery and find a device.
-   StartLowEnergyDiscoverySession();
-   BluetoothDevice* device = SimulateLowEnergyDevice(1);
 @@ -1076,10 +1105,13 @@ TEST_F(BluetoothTest, MAYBE_DiscoverMultipleLowEnergyDevices) {
  #endif
    if (!PlatformSupportsLowEnergy()) {
@@ -69,87 +41,3 @@ diff a/device/bluetooth/bluetooth_adapter_unittest.cc b/device/bluetooth/bluetoo
    // Start discovery and find a device.
    StartLowEnergyDiscoverySession();
    SimulateLowEnergyDevice(1);
-@@ -1965,10 +2066,13 @@ TEST_F(BluetoothTest, MAYBE_DeleteServices) {
- TEST_F(BluetoothTest, MAYBE_EnsureUpdatedTimestamps) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   // Test that the timestamp of a device is updated during multiple
-   // discovery sessions.
-   StartLowEnergyDiscoverySession();
-@@ -2055,10 +2165,13 @@ TEST_F(BluetoothTest, MAYBE_RemoveOutdatedDeviceGattConnect) {
- TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithNoFilter) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::HEART_RATE_DEVICE);
-   BluetoothDiscoveryFilter discovery_filter(BLUETOOTH_TRANSPORT_LE);
-@@ -2084,10 +2197,13 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithNoFilter) {
- TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithFilter) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::HEART_RATE_DEVICE);
-   BluetoothDiscoveryFilter discovery_filter(BLUETOOTH_TRANSPORT_LE);
-@@ -2117,10 +2233,13 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithFilter) {
- TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithWrongFilter) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::HEART_RATE_DEVICE);
-   BluetoothDiscoveryFilter discovery_filter(BLUETOOTH_TRANSPORT_LE);
-@@ -2145,10 +2264,13 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithWrongFilter) {
- TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithTwoFilters) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::HEART_RATE_DEVICE);
-   BluetoothDiscoveryFilter discovery_filter(BLUETOOTH_TRANSPORT_LE);
-@@ -2190,10 +2312,13 @@ TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceWithTwoFilters) {
- TEST_F(BluetoothTest, DiscoverConnectedLowEnergyDeviceTwice) {
-   if (!PlatformSupportsLowEnergy()) {
-     GTEST_SKIP() << "Low Energy Bluetooth unavailable, skipping unit test.";
-   }
-   InitWithFakeAdapter();
-+  if (!adapter_) {
-+    return;
-+  }
-   TestBluetoothAdapterObserver observer(adapter_);
- 
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::GENERIC_DEVICE);
-   SimulateConnectedLowEnergyDevice(ConnectedDeviceType::HEART_RATE_DEVICE);
-   BluetoothDiscoveryFilter discovery_filter(BLUETOOTH_TRANSPORT_LE);

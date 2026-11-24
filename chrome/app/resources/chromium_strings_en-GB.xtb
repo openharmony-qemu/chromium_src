@@ -837,4 +837,8 @@ Google Chrome is unable to recover your settings.</translation>
 <translation id="985602178874221306">The Chromium Authors</translation>
 <translation id="989970834842471429">Select any text or image to search with image search</translation>
 <translation id="992780518932311116">To use your location, give Chromium access in <ph name="BEGIN_LINK" />system settings<ph name="END_LINK" /></translation>
+<translation id="2238104961394611930">On • Extension source cannot be verified</translation>
+<translation id="2340553376566028509">On • The source of this extension could not be verified</translation>
+<translation id="3467729044755133349">Off • The source of this extension could not be verified</translation>
+<translation id="360610872308168435">Browser recommends you to review this extension</translation>
 </translationbundle>

@@ -16,19 +16,3 @@ diff a/third_party/blink/public/mojom/frame/frame.mojom b/third_party/blink/publ
        bool has_user_gesture,
        bool resolve_promises,
        bool honor_js_content_settings,
-@@ -1414,10 +1472,15 @@ interface LocalMainFrameHost {
- 
-   // Request close of the window. This corresponds to a window.close() javascript API call.
-   // Frame unload handlers should have already been called before this method is called.
-   RequestClose();
- 
-+  // #if BUILDFLAG(ARKWEB_FLING)
-+  [EnableIf=arkweb_fling]
-+  UpdateFlingVelocityLimit(gfx.mojom.Vector2dF velocity);
-+  // #endif
-+
-   // Causes a window previously opened via content.mojom.FrameHost::CreateNewWindow
-   // to be shown on the screen. This message contains the opener_frame_token
-   // which is always set. This is called on the main frame of the window to be shown.
-   ShowCreatedWindow(blink.mojom.LocalFrameToken opener_frame_token,
-                     ui.mojom.WindowOpenDisposition disposition,

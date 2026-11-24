@@ -209,7 +209,15 @@ void MediaControlTimelineElement::DefaultEventHandler(Event& event) {
   // FIXME: This will need to take the timeline offset into consideration
   // once that concept is supported, see https://crbug.com/312699
   if (MediaElement().CanSeekTo(time)) {
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+    if (is_used_custom_video_player) {
+      seek_time_ = time;
+    } else {
     MediaElement().setCurrentTime(time);
+    }
+#else
+    MediaElement().setCurrentTime(time);
+#endif  // ARKWEB_CUSTOM_VIDEO_PLAYER
   }
 
   // Provide immediate feedback (without waiting for media to seek) to make it

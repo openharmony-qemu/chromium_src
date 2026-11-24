@@ -12,17 +12,3 @@ diff a/chrome/browser/ui/tab_helpers.cc b/chrome/browser/ui/tab_helpers.cc	(reje
  #include "chrome/browser/ui/performance_controls/performance_controls_hats_service_factory.h"
  #include "chrome/browser/ui/shared_highlighting/shared_highlighting_promo.h"
  #endif
-@@ -676,11 +682,13 @@ void TabHelpers::AttachTabHelpers(WebContents* web_contents) {
-   if (SearchEngineChoiceTabHelper::IsHelperNeeded()) {
-     SearchEngineChoiceTabHelper::CreateForWebContents(web_contents);
-   }
- 
-   if (!webui_browser::IsWebUIBrowserEnabled()) {
-+#if !BUILDFLAG(IS_OHOS)
-     SadTabHelper::CreateForWebContents(web_contents);
-+#endif // BUILDFLAG(IS_OHOS)
-   }
-   SearchTabHelper::CreateForWebContents(web_contents);
-   TabDialogs::CreateForWebContents(web_contents);
-   if (base::FeatureList::IsEnabled(features::kTabHoverCardImages) ||
-       base::FeatureList::IsEnabled(features::kWebUITabStrip)) {

@@ -46,18 +46,17 @@ diff a/chrome/browser/chrome_content_browser_client.cc b/chrome/browser/chrome_c
  std::vector<url::Origin>
  ChromeContentBrowserClient::GetOriginsRequiringDedicatedProcess() {
    std::vector<url::Origin> isolated_origin_list;
-@@ -4380,17 +4470,26 @@ bool ChromeContentBrowserClient::CanCreateWindow(
+@@ -4380,21 +4470,26 @@ bool ChromeContentBrowserClient::CanCreateWindow(
      return true;
    }
  #endif
  
  #if BUILDFLAG(ENABLE_PLATFORM_APPS)
--  if (target_url.SchemeIs(extensions::kExtensionScheme)) {
-+  if (target_url.SchemeIs(extensions::kExtensionScheme)
-+#if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-+      || target_url.SchemeIs(extensions::kArkwebExtensionScheme)
-+#endif
-+  ) {
+   if (target_url.SchemeIs(extensions::kExtensionScheme)
+ #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+       || target_url.SchemeIs(extensions::kArkwebExtensionScheme)
+ #endif
+   ) {
      // Intentionally duplicating |registry| code from above because we want to
      // reduce calls to retrieve them as this function is a SYNC IPC handler.
      auto* registry = extensions::ExtensionRegistry::Get(profile);

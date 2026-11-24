@@ -598,10 +598,17 @@ void AutofillAgent::DidDispatchDOMContentLoadedEvent() {
 
 void AutofillAgent::DidChangeScrollOffset(blink::mojom::ScrollType) {
   if (config_.focus_requires_scroll) {
+#if BUILDFLAG(ARKWEB_DATALIST)
+    if (!is_popup_possibly_visible_)
+#endif
     HidePopup();
     return;
   }
 
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  if (AsAutofillAgentExt()->OhAutoFillDidChangeScrollOffset())
+    return;
+#endif
   // Post a task here since scroll offset may change during layout.
   // TODO(crbug.com/40559425): Do not cancel other tasks and do not invalidate
   // PasswordAutofillAgent::autofill_agent_.
@@ -613,6 +620,14 @@ void AutofillAgent::DidChangeScrollOffset(blink::mojom::ScrollType) {
                                   weak_ptr_factory_.GetWeakPtr()));
   }
 }
+
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+void AutofillAgent::OnMainFrameViewportRectangleChanged(
+    const gfx::Rect& main_frame_viewport_rect) {
+  AsAutofillAgentExt()->OnAutofillMainFrameViewportRectangleChanged(
+      main_frame_viewport_rect);
+}
+#endif
 
 void AutofillAgent::DidChangeScrollOffsetImpl() {
   WebDocument document = GetDocument();

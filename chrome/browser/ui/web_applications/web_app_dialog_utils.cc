@@ -217,12 +217,14 @@ void OnWebAppInstallShowInstallDialog(
         return;
       }
     }
-#if BUILDFLAG(IS_CHROMEOS)
+#if BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
     case WebAppInstallFlow::kCreateShortcut: {
+#if BUILDFLAG(IS_CHROMEOS)
       webapps::AppId app_id =
           web_app::GenerateAppIdFromManifestId(web_app_info->manifest_id());
       metrics::structured::StructuredMetricsClient::Record(
           cros_events::AppDiscovery_Browser_CreateShortcut().SetAppId(app_id));
+#endif  // BUILDFLAG(IS_CHROMEOS)
 
       auto launch_app_on_install_success =
           AdaptToLaunchOnInstallSuccess(std::move(web_app_acceptance_callback));
@@ -232,7 +234,7 @@ void OnWebAppInstallShowInstallDialog(
                                std::move(launch_app_on_install_success));
       return;
     }
-#endif
+#endif  // BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
     case WebAppInstallFlow::kUnknown:
       NOTREACHED();
   }

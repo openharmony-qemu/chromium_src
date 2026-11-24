@@ -724,13 +724,16 @@ void WebApp::SetCurrentOsIntegrationStates(
 }
 
 void WebApp::SetIsolationData(IsolationData isolation_data) {
-  CHECK(manifest_id_.is_valid()
-#if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
+#if BUILDFLAG(IS_OHOS)
+  CHECK(manifest_id_.is_valid() &&
+        manifest_id_.value().SchemeIs(webapps::kIsolatedAppScheme));
+#elif BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) || \
     BUILDFLAG(IS_CHROMEOS)
-        && manifest_id_.value().SchemeIs(webapps::kIsolatedAppScheme))
-#endif  // BUILDFLAG(IS_WIN) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_LINUX) ||
-        // BUILDFLAG(IS_CHROMEOS)
-      ;
+  CHECK(manifest_id_.is_valid() &&
+        manifest_id_.value().SchemeIs(webapps::kIsolatedAppScheme));
+#else
+  CHECK(manifest_id_.is_valid());
+#endif  // BUILDFLAG(IS_OHOS)
   if (isolation_data.pending_update_info().has_value()) {
     DCHECK_EQ(isolation_data.location().dev_mode(),
               isolation_data.pending_update_info()->location.dev_mode())

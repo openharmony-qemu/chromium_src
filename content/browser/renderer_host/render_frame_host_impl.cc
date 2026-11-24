@@ -4981,6 +4981,9 @@ void RenderFrameHostImpl::RenderFrameCreated() {
   CHECK(!frame_tree_->IsBeingDestroyed());
   CHECK_NE(render_frame_state_, RenderFrameState::kCreated);
 
+  LOG(INFO) << "[RenderPipeline] RenderFrameCreated: routing_id="
+            << routing_id_ << ", is_main_frame=" << is_main_frame()
+            << ", frame_tree_node_id=" << frame_tree_node()->frame_tree_node_id();
   const RenderFrameState old_render_frame_state = render_frame_state_;
   render_frame_state_ = RenderFrameState::kCreated;
 

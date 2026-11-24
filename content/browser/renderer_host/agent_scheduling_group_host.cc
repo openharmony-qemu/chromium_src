@@ -22,6 +22,10 @@
 #include "content/public/browser/render_process_host.h"
 #include "ipc/constants.mojom.h"
 #include "ipc/ipc_channel_proxy.h"
+#if BUILDFLAG(ARKWEB_RENDER_PROCESS_MODE)
+#include "third_party/ohos_ndk/includes/ohos_adapter/res_sched_client_adapter.h"
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
 #include "third_party/blink/public/mojom/worker/worklet_global_scope_creation_params.mojom.h"
 
 namespace content {

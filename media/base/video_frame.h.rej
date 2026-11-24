@@ -35,7 +35,7 @@ diff a/media/base/video_frame.h b/media/base/video_frame.h	(rejected hunks)
      kY = 0,
      kARGB = kY,
      kU = 1,
-@@ -658,21 +668,25 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
+@@ -658,24 +668,25 @@ class MEDIA_EXPORT VideoFrame : public base::RefCountedThreadSafe<VideoFrame> {
    bool is_mappable_si_enabled() const {
      return wrapped_frame_ ? wrapped_frame_->is_mappable_si_enabled()
                            : is_mappable_si_enabled_;
@@ -53,9 +53,9 @@ diff a/media/base/video_frame.h b/media/base/video_frame.h	(rejected hunks)
    }
  #endif
  
-+#if BUILDFLAG(ARKWEB_MEDIA_CODEC)
-+  std::vector<size_t> GetPlaneSize() { return CalculatePlaneSize(); }
-+#endif
+ #if BUILDFLAG(ARKWEB_MEDIA_CODEC)
+   std::vector<size_t> GetPlaneSize() { return CalculatePlaneSize(); }
+ #endif
 +
    // Returns pointer to the data in the visible region of the frame, for
    // IsMappable() storage types. The returned pointer is offset into the

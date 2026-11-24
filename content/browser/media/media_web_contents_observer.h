@@ -65,8 +65,30 @@ class Size;
 
 namespace content {
 
+#if BUILDFLAG(ARKWEB_PIP)
+enum PictureInPictureState {
+  PIP_STATE_ENTER = 0,
+  PIP_STATE_EXIT,
+  PIP_STATE_PLAY,
+  PIP_STATE_PAUSE,
+  PIP_STATE_FAST_FORWARD,
+  PIP_STATE_FAST_BACKWARD,
+  PIP_STATE_RESTORE,
+  PIP_STATE_HLS_ENTER,
+  PIP_STATE_HLS_EXIT,
+  PIP_STATE_RESIZE,
+  PIP_STATE_NONE,
+  PIP_STATE_UPDATE_SURFACE,
+  PIP_STATE_PAGE_CLOSE,
+};
+#endif
+
 class AudibleMetrics;
 class WebContentsImpl;
+
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+class MediaPlayerListener;
+#endif // ARKWEB_VIDEO_ASSISTANT
 
 // Used to authorize a frame to bypass the browser's audio service for
 // audibility, when using `MediaFoundationRenderer`. This is stored as

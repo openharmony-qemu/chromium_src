@@ -3540,7 +3540,7 @@ void RenderFrameImpl::CommitSameDocumentNavigation(
     // should keep the base URL as document URL.
     bool use_base_url_for_data_url =
         !navigation_state->common_params().base_url_for_data_url.is_empty();
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_NETWORK_BASE)
     use_base_url_for_data_url |=
         !navigation_state->commit_params().data_url_as_string.empty();
 #endif

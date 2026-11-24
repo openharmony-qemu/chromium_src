@@ -12,7 +12,7 @@ diff a/content/browser/renderer_host/render_widget_host_impl.cc b/content/browse
                                    hidden, /*renderer_initiated_creation=*/true);
  }
  
-@@ -2491,30 +2525,46 @@ void RenderWidgetHostImpl::Destroy(bool also_delete) {
+@@ -2491,35 +2525,46 @@ void RenderWidgetHostImpl::Destroy(bool also_delete) {
    }
  }
  
@@ -49,11 +49,11 @@ diff a/content/browser/renderer_host/render_widget_host_impl.cc b/content/browse
        base::BindRepeating(
            &RenderWidgetHostImpl::RestartRenderInputRouterInputEventAckTimeout,
            weak_factory_.GetWeakPtr()));
-+
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+  LOG_FEEDBACK(INFO) << "InputEventAckTimeout[flight count]"
-+                     << render_input_router_->in_flight_event_count();
-+#endif
+ 
+ #if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+   LOG_FEEDBACK(INFO) << "InputEventAckTimeout[flight count]"
+                      << render_input_router_->in_flight_event_count();
+ #endif
  }
  
  void RenderWidgetHostImpl::RendererIsUnresponsive(

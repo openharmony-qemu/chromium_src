@@ -267,6 +267,12 @@ component("seccomp_bpf") {
     ]
   }
 
+  if (is_ohos) {
+    deps += [
+      "//arkweb/chromium_ext/sandbox:arkweb_sandbox"
+    ]
+  }
+
   # Clang warngs that Syscall::Call() cannot get -fstack-clash-protection
   # since the inline asm clobbers the stack pointer. This is fine.
   cflags = [ "-Wno-stack-protector" ]

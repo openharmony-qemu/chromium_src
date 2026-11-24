@@ -229,30 +229,38 @@ struct BLINK_COMMON_EXPORT WebPreferences {
 
   bool supports_multiple_windows = true;
   bool viewport_enabled = false;
-  bool viewport_meta_enabled = BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS);
+  bool viewport_meta_enabled =
+      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ARKWEB);
   bool auto_zoom_focused_editable_to_legible_scale =
-      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS);
+      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ARKWEB);
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIEWPORT_WIDTH)
+  bool is_desktop = false;
+#endif
 
   // If true - Blink will clamp the minimum scale factor to the content width,
   // preventing zoom beyond the visible content. This is really only needed if
   // `viewport_enabled` is on.
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
   bool shrinks_viewport_contents_to_fit = kShrinksViewportContentsToFit;
+#elif BUILDFLAG(IS_ARKWEB)
+  bool shrinks_viewport_contents_to_fit = true;
 #else
   bool shrinks_viewport_contents_to_fit = false;
 #endif
 
   blink::mojom::ViewportStyle viewport_style =
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ARKWEB)
       mojom::ViewportStyle::kMobile;
 #else
       mojom::ViewportStyle::kDefault;
 #endif
-  bool always_show_context_menu_on_touch = !BUILDFLAG(IS_IOS);
+  bool always_show_context_menu_on_touch =
+      !BUILDFLAG(IS_IOS) && !BUILDFLAG(IS_ARKWEB);
   bool smooth_scroll_for_find_enabled =
-      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS);
+      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ARKWEB);
   bool main_frame_resizes_are_orientation_changes =
-      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS);
+      BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(IS_ARKWEB);
   bool initialize_at_minimum_page_scale = true;
   bool smart_insert_delete_enabled = BUILDFLAG(IS_MAC);
   bool spatial_navigation_enabled = false;
@@ -331,6 +339,10 @@ struct BLINK_COMMON_EXPORT WebPreferences {
   // Whether this renderer is associated with the browser's initial ("Default")
   // profile.
   bool is_initial_profile = false;
+
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
+  float text_zoom_factor = 1.0f;
+#endif
 
 #if BUILDFLAG(IS_ANDROID)
   float font_scale_factor = 1.0f;

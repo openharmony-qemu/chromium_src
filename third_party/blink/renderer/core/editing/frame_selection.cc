@@ -1331,12 +1331,21 @@ static bool IsFrameElement(const Node* n) {
   return false;
 }
 
-void FrameSelection::SetFocusedNodeIfNeeded() {
+void FrameSelection::SetFocusedNodeIfNeeded(
+#if BUILDFLAG(ARKWEB_FOCUS)
+    bool is_skip_focus_check
+#endif
+) {
   // TODO(editing-dev): The use of UpdateStyleAndLayout
   // needs to be audited.  See http://crbug.com/590369 for more details.
   GetDocument().UpdateStyleAndLayout(DocumentUpdateReason::kSelection);
   auto visible_selection = ComputeVisibleSelectionInDomTree();
+#if BUILDFLAG(ARKWEB_FOCUS)
+  if (visible_selection.IsNone() ||
+      !(FrameIsFocused() || is_skip_focus_check)) {
+#else
   if (visible_selection.IsNone() || !FrameIsFocused()) {
+#endif
     return;
   }
 

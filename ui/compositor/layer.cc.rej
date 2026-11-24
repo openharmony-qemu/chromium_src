@@ -1,19 +1,4 @@
 diff a/ui/compositor/layer.cc b/ui/compositor/layer.cc	(rejected hunks)
-@@ -912,11 +912,13 @@ void Layer::ConvertPointToLayer(const Layer* source,
-                                      point);
-   }
- }
- 
- void Layer::SetFillsBoundsOpaquely(bool fills_bounds_opaquely) {
--  CHECK_NE(type_, LayerType::LAYER_SOLID_COLOR);
-+  // Follow-up Processing. A failed check caused the renderer process to crash; 
-+  // the code has been temporarily commented out.
-+  // CHECK_NE(type_, LayerType::LAYER_SOLID_COLOR);
-   SetFillsBoundsOpaquelyWithReason(fills_bounds_opaquely,
-                                    PropertyChangeReason::NOT_FROM_ANIMATION);
- }
- 
- void Layer::SetFillsBoundsCompletely(bool fills_bounds_completely) {
 @@ -1974,10 +1976,20 @@ void Layer::CreateSurfaceLayerIfNecessary() {
    scoped_refptr<cc::SurfaceLayer> new_layer = cc::SurfaceLayer::Create();
    new_layer->SetSurfaceHitTestable(true);

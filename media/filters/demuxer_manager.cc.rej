@@ -1,5 +1,5 @@
 diff a/media/filters/demuxer_manager.cc b/media/filters/demuxer_manager.cc	(rejected hunks)
-@@ -136,42 +144,53 @@ void DemuxerManager::RestartClientForHLS() {
+@@ -136,48 +144,53 @@ void DemuxerManager::RestartClientForHLS() {
    if (client_ && fallback_allowed_) {
      client_->RestartForHls();
    }
@@ -32,12 +32,12 @@ diff a/media/filters/demuxer_manager.cc b/media/filters/demuxer_manager.cc	(reje
      return;
    }
  #endif // ARKWEB_CUSTOM_VIDEO_PLAYER
-+
-+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
-+  LOG_FEEDBACK(INFO) << "OhMedia::OnError PipelineStatus = "
-+                     << (int)error.code();
-+#endif
-+
+ 
+ #if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+   LOG_FEEDBACK(INFO) << "OhMedia::OnError PipelineStatus = "
+                      << (int)error.code();
+ #endif
+ 
    if (!fallback_allowed_) {
      return client_->OnError(std::move(error));
    }

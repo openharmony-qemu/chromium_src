@@ -2121,6 +2121,9 @@ RenderFrameImpl::RenderFrameImpl(CreateParams params)
           base::BindRepeating(&RenderFrameImpl::RequestOverlayRoutingToken,
                               base::Unretained(this))),
       devtools_frame_token_(params.devtools_frame_token) {
+#if BUILDFLAG(ARKWEB_DFX_TRACING)
+  implUtils = new RenderFrameImplUtils(this);
+#endif
   TRACE_EVENT("navigation", "RenderFrameImpl::RenderFrameImpl",
               perfetto::Flow::FromPointer(this));
   DCHECK(RenderThread::IsMainThread());

@@ -1572,15 +1572,27 @@ PhysicalBoxStrut LayoutBox::ComputeScrollbarsInternal(
 bool LayoutBox::Autoscroll(const PhysicalOffset& position_in_root_frame) {
   NOT_DESTROYED();
   LocalFrame* frame = GetFrame();
-  if (!frame)
+  if (!frame) {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    LOG(ERROR) << "LayoutBox::Autoscroll frame null";
+#endif
     return false;
+  }
 
   LocalFrameView* frame_view = frame->View();
-  if (!frame_view)
+  if (!frame_view) {
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+    LOG(ERROR) << "LayoutBox::Autoscroll frame_view null";
+#endif
     return false;
+  }
 
   PhysicalOffset absolute_position =
       frame_view->ConvertFromRootFrame(position_in_root_frame);
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  LOG(DEBUG) << "LayoutBox::Autoscroll reference_position_ absolute_position:"
+             << absolute_position.ToString();
+#endif
   mojom::blink::ScrollIntoViewParamsPtr params =
       scroll_into_view_util::CreateScrollIntoViewParams(
           ScrollAlignment::ToEdgeIfNeeded(), ScrollAlignment::ToEdgeIfNeeded(),

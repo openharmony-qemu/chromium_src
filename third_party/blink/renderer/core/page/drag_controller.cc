@@ -100,6 +100,10 @@
 #include <windows.h>
 #endif
 
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+#include "arkweb/chromium_ext/third_party/blink/renderer/core/page/drag_controller_utils.h"
+#endif
+
 namespace blink {
 
 using mojom::blink::FormControlType;
@@ -112,6 +116,8 @@ constexpr int kLinkDragBorderInset = 2;
 #if BUILDFLAG(IS_ANDROID)
 // Android handles drag image transparency at the browser level
 constexpr float kDragImageAlpha = 1.00f;
+#elif BUILDFLAG(ARKWEB_DRAG_DROP)
+static const float kDragImageAlpha = 1.0f;
 #else
 constexpr float kDragImageAlpha = 0.75f;
 #endif

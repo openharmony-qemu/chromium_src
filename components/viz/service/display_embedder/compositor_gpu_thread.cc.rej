@@ -1,5 +1,5 @@
 diff a/components/viz/service/display_embedder/compositor_gpu_thread.cc b/components/viz/service/display_embedder/compositor_gpu_thread.cc	(rejected hunks)
-@@ -30,12 +30,12 @@
+@@ -30,14 +30,12 @@
  #include "components/viz/common/gpu/vulkan_in_process_context_provider.h"
  #include "gpu/vulkan/vulkan_device_queue.h"
  #include "gpu/vulkan/vulkan_implementation.h"
@@ -7,8 +7,8 @@ diff a/components/viz/service/display_embedder/compositor_gpu_thread.cc b/compon
  
 -#if BUILDFLAG(SKIA_USE_DAWN)
 -#include "gpu/command_buffer/service/dawn_context_provider.h"
-+#if BUILDFLAG(IS_ARKWEB)
-+#include "arkweb/chromium_ext/components/viz/service/display_embedder/compositor_gpu_thread_utils.h"
+ #if BUILDFLAG(IS_ARKWEB)
+ #include "arkweb/chromium_ext/components/viz/service/display_embedder/compositor_gpu_thread_utils.h"
  #endif
  
  namespace viz {

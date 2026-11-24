@@ -326,7 +326,6 @@ class DownloadsGetFileIconFunction : public DownloadsFunction {
   base::FilePath path_;
   std::unique_ptr<DownloadFileIconExtractor> icon_extractor_;
 };
-#endif
 
 // Observes a single DownloadManager and many DownloadItems and dispatches
 // onCreated and onErased events.

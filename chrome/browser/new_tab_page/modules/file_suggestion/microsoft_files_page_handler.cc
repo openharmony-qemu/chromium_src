@@ -222,6 +222,7 @@ const char kFakeTrendingData[] =
         }
       }
   ]})";
+#endif
 
 const char kBatchRequestUrl[] = "https://graph.microsoft.com/v1.0/$batch";
 const char kNonInsightsRequestBody[] =

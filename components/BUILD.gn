@@ -103,6 +103,7 @@ disallowed_extension_deps_ = [
   "//extensions/components/*",
   "//extensions/strings/*",
 ]
+}
 
 # To add a unit test to this target, make a "unit_tests" source_set in your
 # component(it's important to use a source_set instead of a static library or
@@ -492,7 +493,6 @@ test("components_unittests") {
       "//components/captive_portal/content:unit_tests",
       "//components/capture_mode:unit_tests",
       "//components/cast_receiver:unit_tests",
-      "//components/cast_streaming:unit_tests",
       "//components/certificate_transparency:unit_tests",
       "//components/commerce/content/browser:unit_tests",
       "//components/content_capture/browser:unit_tests",

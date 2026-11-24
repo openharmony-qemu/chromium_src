@@ -24,9 +24,12 @@ base::ByteSize SelectLimit(base::ByteSize default_limit,
                : default_limit;
   }
   // Use very low limit on 512MiB Android Go devices only.
-  if (base::SysInfo::AmountOfTotalPhysicalMemory().InMiB() <= 512) {
+#if !BUILDFLAG(ARKWEB_MEDIA)
+  constexpr int kPhysicalMemoryLow = 512;
+  if (base::SysInfo::AmountOfTotalPhysicalMemory().InMiB() <= kPhysicalMemoryLow) {
     return very_low_limit;
   }
+#endif
   return low_limit;
 }
 

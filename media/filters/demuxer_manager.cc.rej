@@ -1,37 +1,37 @@
 diff a/media/filters/demuxer_manager.cc b/media/filters/demuxer_manager.cc	(rejected hunks)
-@@ -136,19 +144,53 @@ void DemuxerManager::RestartClientForHLS() {
+@@ -136,42 +144,53 @@ void DemuxerManager::RestartClientForHLS() {
    if (client_ && fallback_allowed_) {
      client_->RestartForHls();
    }
  }
  
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+void DemuxerManager::RestartClientForPrimitive() {
-+  if (client_) {
-+    client_->RestartForPrimitive();
-+  } else {
-+    LOG(WARNING) << "RestartClientForPrimitive failed";
-+  }
-+}
-+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+ #if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+ void DemuxerManager::RestartClientForPrimitive() {
+   if (client_) {
+     client_->RestartForPrimitive();
+   } else {
+     LOG(WARNING) << "RestartClientForPrimitive failed";
+   }
+ }
+ #endif // ARKWEB_CUSTOM_VIDEO_PLAYER
 +
  void DemuxerManager::OnPipelineError(PipelineStatus error) {
    DCHECK(client_);
  
-+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
-+  if (error == PIPELINE_ERROR_INITIALIZATION_FAILED_CUSTOM_PLAYER) {
-+    if (client_) {
-+      client_->StopForDemuxerReset();
-+    }
-+    if (data_source_) {
-+      data_source_->Stop();
-+    }
-+
-+    FreeResourcesAfterMediaThreadWait(base::BindOnce(
-+        &DemuxerManager::RestartClientForPrimitive, weak_factory_.GetWeakPtr()));
-+    return;
-+  }
-+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+ #if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+   if (error == PIPELINE_ERROR_INITIALIZATION_FAILED_CUSTOM_PLAYER) {
+     if (client_) {
+       client_->StopForDemuxerReset();
+     }
+     if (data_source_) {
+       data_source_->Stop();
+     }
+ 
+     FreeResourcesAfterMediaThreadWait(base::BindOnce(
+         &DemuxerManager::RestartClientForPrimitive, weak_factory_.GetWeakPtr()));
+     return;
+   }
+ #endif // ARKWEB_CUSTOM_VIDEO_PLAYER
 +
 +#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
 +  LOG_FEEDBACK(INFO) << "OhMedia::OnError PipelineStatus = "

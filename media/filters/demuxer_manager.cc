@@ -111,8 +111,33 @@ void DemuxerManager::RestartClientForHLS() {
   }
 }
 
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+void DemuxerManager::RestartClientForPrimitive() {
+  if (client_) {
+    client_->RestartForPrimitive();
+  } else {
+    LOG(WARNING) << "RestartClientForPrimitive failed";
+  }
+}
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
+
 void DemuxerManager::OnPipelineError(PipelineStatus error) {
   DCHECK(client_);
+
+#if BUILDFLAG(ARKWEB_CUSTOM_VIDEO_PLAYER)
+  if (error == PIPELINE_ERROR_INITIALIZATION_FAILED_CUSTOM_PLAYER) {
+    if (client_) {
+      client_->StopForDemuxerReset();
+    }
+    if (data_source_) {
+      data_source_->Stop();
+    }
+
+    FreeResourcesAfterMediaThreadWait(base::BindOnce(
+        &DemuxerManager::RestartClientForPrimitive, weak_factory_.GetWeakPtr()));
+    return;
+  }
+#endif // ARKWEB_CUSTOM_VIDEO_PLAYER
 
   if (!fallback_allowed_) {
     return client_->OnError(std::move(error));

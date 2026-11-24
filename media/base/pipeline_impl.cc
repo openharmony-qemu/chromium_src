@@ -1207,6 +1207,14 @@ void PipelineImpl::RendererWrapper::CompleteSeek(base::TimeDelta seek_time,
     shared_state_.mutable_media().suspend_timestamp = kNoTimestamp;
   }
 
+#if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
+  if (is_set_precise_seek_) {
+    is_set_precise_seek_ = false;
+    shared_state_.media().renderer->SetPreciseSeekTarget(target_timestamp_);
+    target_timestamp_ = -1;
+  }
+#endif // ARKWEB_VIDEO_ASSISTANT
+
   shared_state_.media().renderer->SetPlaybackRate(playback_rate_);
 
   SetState(State::kPlaying);

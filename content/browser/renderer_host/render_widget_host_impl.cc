@@ -2795,6 +2795,11 @@ void RenderWidgetHostImpl::OnInputEventAckTimeout(
       base::BindRepeating(
           &RenderWidgetHostImpl::RestartRenderInputRouterInputEventAckTimeout,
           weak_factory_.GetWeakPtr()));
+
+#if BUILDFLAG(ARKWEB_LOGGER_REPORT)
+  LOG_FEEDBACK(INFO) << "InputEventAckTimeout[flight count]"
+                     << render_input_router_->in_flight_event_count();
+#endif
 }
 
 void RenderWidgetHostImpl::RendererIsUnresponsive(

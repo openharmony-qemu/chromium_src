@@ -11,8 +11,7 @@ diff a/components/enterprise/buildflags/buildflags.gni b/components/enterprise/b
    # Indicates support for content analysis against a cloud agent for Enterprise
    # Connector policies.
    enterprise_cloud_content_analysis =
--      is_win || is_mac || is_linux || is_chromeos
-+      is_win || is_mac || is_linux || is_chromeos || is_ohos
+       is_win || is_mac || is_linux || is_chromeos || is_ohos
  
    # Indicates support for content analysis against a cloud agent for Enterprise
    # Connector policies.
@@ -20,8 +19,7 @@ diff a/components/enterprise/buildflags/buildflags.gni b/components/enterprise/b
  
    # Indicates support for Data Control rules.
    enterprise_data_controls =
--      is_win || is_mac || is_linux || is_chromeos || is_android || is_ios
-+      is_win || is_mac || is_linux || is_chromeos || is_android || is_ios || is_ohos
+       is_win || is_mac || is_linux || is_chromeos || is_android || is_ios || is_ohos
  
    # Indicates support for client certificates provisioning.
 -  enterprise_client_certificates = is_win || is_mac || is_linux || is_android
@@ -29,8 +27,7 @@ diff a/components/enterprise/buildflags/buildflags.gni b/components/enterprise/b
  
    # The watermark is currently implemented using the views framework.
    enterprise_watermark =
--      toolkit_views && (is_win || is_mac || is_linux || is_chromeos) &&
-+      toolkit_views && (is_win || is_mac || is_linux || is_chromeos || is_ohos) &&
+       toolkit_views && (is_win || is_mac || is_linux || is_chromeos || is_ohos) &&
        !is_castos
  
    enterprise_screenshot_protection = is_win || is_mac
@@ -39,8 +36,7 @@ diff a/components/enterprise/buildflags/buildflags.gni b/components/enterprise/b
  
    # Support on all platforms except for iOS since it uses `WKWebView` cache.
    enterprise_cache_encryption =
--      is_win || is_mac || is_linux || is_chromeos || is_android
-+      is_win || is_mac || is_linux || is_chromeos || is_android || is_ohos
+       is_win || is_mac || is_linux || is_chromeos || is_android || is_ohos
  }
  
  declare_args() {

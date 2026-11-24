@@ -40,6 +40,7 @@ PLATFORM_STRINGS = {
   'chrome.mac': ['mac'],
   'chrome.*': ['win', 'mac', 'linux'],
   'chrome.win7': ['win'],
+  'chrome.ohos': ['ohos'],
 }
 
 

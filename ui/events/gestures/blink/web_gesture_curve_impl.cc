@@ -23,6 +23,7 @@
 
 #if BUILDFLAG(ARKWEB_FLING)
 #include "base/system/sys_info.h"
+#include "arkweb/ohos_adapter_ndk/interfaces/ohos_adapter_helper.h"
 #include "arkweb/chromium_ext/ui/events/gestures/blink/native_scroller_ohos_device_source_util.h"
 #endif  // BUILDFLAG(ARKWEB_FLING)
 

@@ -1205,7 +1205,12 @@ void StyleAdjuster::AdjustComputedStyle(StyleResolverState& state,
     }
     // "math" display values on non-MathML elements compute to flow display
     // values.
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+    if (!Cssutils::IsMathFormulaDisabledMode() &&
+        (!IsA<MathMLElement>(element) && builder.IsDisplayMath())) {
+#else
     if (!IsA<MathMLElement>(element) && builder.IsDisplayMath()) {
+#endif
       builder.SetDisplay(builder.Display() == EDisplay::kBlockMath
                              ? EDisplay::kBlock
                              : EDisplay::kInline);
@@ -1338,7 +1343,11 @@ void StyleAdjuster::AdjustComputedStyle(StyleResolverState& state,
 
   AdjustStyleForEditing(builder, element);
 
+#if BUILDFLAG(ARKWEB_ADVANCED_SECURITY_MODE)
+  if (IsA<MathMLElement>(element) && !Cssutils::IsMathFormulaDisabledMode()) {
+#else
   if (IsA<MathMLElement>(element)) {
+#endif
     if (builder.Display() == EDisplay::kContents) {
       // https://drafts.csswg.org/css-display/#unbox-mathml
       builder.SetDisplay(EDisplay::kNone);

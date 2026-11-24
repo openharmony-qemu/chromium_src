@@ -4547,6 +4547,8 @@ void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
     CHECK(!sent_render_process_ready_, base::NotFatalUntil::M152);
     sent_render_process_ready_ = true;
     // Send RenderProcessReady only if we already received the process handle.
+    LOG(INFO) << "[RenderPipeline] RenderProcessReady (from channel connected): pid="
+              << GetProcess().Pid() << ", GetID()=" << GetID();
     for (auto& observer : observers_)
       observer.RenderProcessReady(this);
 

@@ -91,6 +91,9 @@ AsyncLayerTreeFrameSink::AsyncLayerTreeFrameSink(
       use_begin_frame_presentation_feedback_(
           params->use_begin_frame_presentation_feedback) {
   DETACH_FROM_THREAD(thread_checker_);
+#if BUILDFLAG(IS_ARKWEB)
+  async_layer_tree_frame_sink_utils_ = new AsyncLayerTreeFrameSinkUtils(this);
+#endif
   CHECK(manual_begin_frame_ && auto_needs_begin_frame_ || !manual_begin_frame_);
 }
 

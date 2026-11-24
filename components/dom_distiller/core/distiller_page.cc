@@ -72,7 +72,15 @@ void DistillerPage::DistillPage(const GURL& gurl,
       script = GetReadabilityDistillerScript(options.readability);
       break;
     case DistillerType::kDOMDistiller:
+#if BUILDFLAG(ARKWEB_READER_MODE)
+      dom_distiller::proto::DomDistillerOptions new_options = options.dom_distiller;
+      bool is_distill_catalog = DistillPageOhos(gurl, new_options);
+      bool is_article = GetDistillOptions() && GetDistillOptions()->distill_type_ext == DistillTypeExt::CUSTOM;
+      auto custom_options = GetCustomDomDistillerOptions(is_article, gurl, new_options);
+      script = GetDistillerScriptWithOptionsOhos(custom_options, is_distill_catalog);
+#else
       script = GetDistillerScriptWithOptions(options.dom_distiller);
+#endif
       break;
   }
 

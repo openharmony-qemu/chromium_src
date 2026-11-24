@@ -610,7 +610,7 @@ bool SharedContextState::InitializeGanesh(
 
   max_resource_cache_bytes_ = max_resource_cache_bytes;
   gr_context_->setResourceCacheLimit(max_resource_cache_bytes_);
-  transfer_cache_ = std::make_unique<ServiceTransferCache>(
+  transfer_cache_ = std::make_unique<ServiceTransferCacheExt>(
       gpu_preferences,
       base::BindRepeating(&SharedContextState::ScheduleSkiaCleanup,
                           base::Unretained(this)));

@@ -252,9 +252,10 @@ class VIZ_SERVICE_EXPORT RootCompositorFrameSinkImpl
   EvictionHandler eviction_handler_;
 #endif
 
-#if BUILDFLAG(IS_LINUX) && BUILDFLAG(SUPPORTS_OZONE_X11)
+#if (BUILDFLAG(IS_LINUX) && BUILDFLAG(SUPPORTS_OZONE_X11)) || \
+    (BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_COMPOSITE_RENDER))
   gfx::Size last_swap_pixel_size_;
-#endif  // BUILDFLAG(IS_LINUX) && BUILDFLAG(SUPPORTS_OZONE_X11)
+#endif
 
 #if BUILDFLAG(IS_APPLE)
   gfx::CALayerParams last_ca_layer_params_;

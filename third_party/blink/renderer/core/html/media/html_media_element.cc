@@ -506,6 +506,12 @@ HTMLMediaElement::HTMLMediaElement(const QualifiedName& tag_name,
 #endif  // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 {
   DVLOG(1) << "HTMLMediaElement(" << *this << ")";
+#if BUILDFLAG(ARKWEB_MEDIA_CAPABILITIES_ENHANCE)
+  if (base::CommandLine::ForCurrentProcess()->HasSwitch(switches::kEnableNwebEx)) {
+    is_logger_export_ = true;
+  }
+  LOG(INFO) << "OhMedia, is_logger_export_[" << is_logger_export_ << "]";
+#endif // ARKWEB_MEDIA_CAPABILITIES_ENHANCE
 
   ResetMojoState();
 

@@ -5925,6 +5925,11 @@
       status: "stable",
     },
     {
+      // arkweb set this feature not enabled
+      name: "SendMouseEventsDisabledFormControls",
+      public: true,
+    },
+    {
       // SlotChange signal is sent after node insertion is complete,
       // ensuring that slot fallback content is handled correctly.
       // This was added in M145 and can be removed after M147.
@@ -7014,6 +7019,10 @@
     },
     {
       name: "VariableSystemFontSupportOnWindows",
+    },
+    {
+      name: "VideoAspectRatioNaturalDimension",
+      status: "experimental",
     },
     {
       // Whether a video element should automatically play fullscreen unless

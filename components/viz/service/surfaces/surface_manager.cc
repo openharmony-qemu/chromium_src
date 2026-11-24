@@ -520,6 +520,22 @@ bool SurfaceManager::SurfaceModified(
   return changed;
 }
 
+#if BUILDFLAG(ARKWEB_MAXIMIZE_RESIZE)
+void SurfaceManager::ReenableSwapCheck(const SurfaceId& surface_id, int width, int height) {
+  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+  SurfaceId parent_surface_id;
+  for (auto& parent : references_) {
+    if (parent.second.children.find(surface_id) != parent.second.children.end()) {
+      parent_surface_id = parent.first;
+      break;
+    }
+  }
+  for (auto& observer : observer_list_) {
+    observer.ReenableSwapCheck(parent_surface_id, width, height);
+  }
+}
+#endif // ARKWEB_MAXIMIZE_RESIZE
+
 void SurfaceManager::FirstSurfaceActivation(const SurfaceInfo& surface_info) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
 

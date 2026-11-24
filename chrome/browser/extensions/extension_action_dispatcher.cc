@@ -187,6 +187,10 @@ void ExtensionActionDispatcher::OnActionPinnedStateChanged(
   base::ListValue args;
   base::DictValue change;
   change.Set("isOnToolbar", is_pinned);
+
+#if BUILDFLAG(ARKWEB_NWEB_EX)
+  nweb_ex::NWebExtensionManagerDelegateImpl::GetInstance().OnExtensionChangePinStatusCallBack(extension_id, is_pinned);
+#endif
   args.Append(std::move(change));
   DispatchEventToExtension(browser_context_, extension_id,
                            events::ACTION_ON_USER_SETTINGS_CHANGED,

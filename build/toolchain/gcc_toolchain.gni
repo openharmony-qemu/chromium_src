@@ -504,11 +504,11 @@ template("single_gcc_toolchain") {
       if (sofile_with_symbols != sofile) {
         command += "--symbols-file=\"$sofile_with_symbols\" "
       }
-      command += "-- $link_command $solink_extra_flags"
-      if (arkweb_enable_minidebug) {
+      if (arkweb_enable_minidebug && sofile_with_symbols != sofile) {
         _clang_base_dir = rebase_path(clang_base_path)
-        command = "\"$python_path\" \"$solink_wrapper\" --readelf=\"$readelf\" --nm=\"$nm\" $strip_switch$dwp_switch --sofile=\"$unstripped_sofile\" --tocfile=\"$tocfile\"$map_switch --output=\"$sofile\" --clang-base-dir=\"$_clang_base_dir\" --mini-debug -- $link_command $solink_extra_flags"
+        command += "--clang-base-dir=\"$_clang_base_dir\" --mini-debug "
       }
+      command += "-- $link_command $solink_extra_flags"
 
       if (target_cpu == "mipsel" && is_component_build && is_android) {
         rspfile_content = "-Wl,--start-group -Wl,--whole-archive {{inputs}} {{solibs}} -Wl,--no-whole-archive {{libs}} -Wl,--end-group"
@@ -703,11 +703,15 @@ template("single_gcc_toolchain") {
 
       link_wrapper =
           rebase_path("//build/toolchain/gcc_link_wrapper.py", root_build_dir)
-      command = "\"$python_path\" \"$link_wrapper\" --output=\"$outfile\"$strip_switch$map_switch -- $link_command"
-      if (arkweb_enable_minidebug) {
+      command = "\"$python_path\" \"$link_wrapper\" --output=\"$outfile\"$strip_switch$map_switch"
+      if (arkweb_enable_minidebug && outfile_with_symbols != outfile) {
+        if (use_mold_separate_debug_file) {
+          command += " --symbols-file=\"$outfile_with_symbols\""
+        }
         _clang_base_dir = rebase_path(clang_base_path)
-        command = "\"$python_path\" \"$link_wrapper\" --output=\"$outfile\"$strip_switch$map_switch$dwp_switch --clang-base-dir=\"$_clang_base_dir\" --mini-debug -- $link_command"
+        command += " --clang-base-dir=\"$_clang_base_dir\" --mini-debug"
       }
+      command += " -- $link_command"
       description = "LINK $outfile"
 
       rspfile_content = "{{inputs}}"

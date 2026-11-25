@@ -58,8 +58,16 @@ def main():
         help='Final output executable file',
         metavar='FILE',
     )
+    parser.add_argument(
+        '--mini-debug',
+        action='store_true',
+        help='Add a .gnu_debugdata section to the stripped binary',
+    )
+    parser.add_argument('--clang-base-dir', help='Path to the Clang toolchain')
     parser.add_argument('command', nargs='+', help='Linking command')
     args = parser.parse_args()
+    if args.mini_debug and not (args.symbols_file and args.clang_base_dir):
+        parser.error('--mini-debug requires --symbols-file and --clang-base-dir')
 
     # Work-around for gold being slow-by-default. http://crbug.com/632230
     fast_env = dict(os.environ)
@@ -75,6 +83,21 @@ def main():
         result = subprocess.call(
             CommandToRun([args.strip, '-o', args.output, args.symbols_file])
         )
+
+    if args.mini_debug and result == 0:
+        root_path = os.path.abspath(
+            os.path.join(os.path.dirname(__file__), '../..')
+        )
+        script_path = os.path.join(
+            root_path, 'arkweb', 'build', 'toolchain', 'mini_debug_info.py'
+        )
+        return subprocess.call([
+            sys.executable, script_path,
+            '--unstripped-path', os.path.abspath(args.symbols_file),
+            '--stripped-path', args.output,
+            '--root-path', root_path,
+            '--clang-base-dir', args.clang_base_dir,
+        ])
 
     return result
 

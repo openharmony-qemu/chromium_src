@@ -1,24 +1,19 @@
 diff a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn	(rejected hunks)
-@@ -42,10 +42,18 @@ import("//third_party/blink/public/public_features.gni")
- import("//third_party/protobuf/proto_library.gni")
- import("//third_party/webrtc/webrtc.gni")
+@@ -43,10 +43,13 @@
  import("//third_party/widevine/cdm/widevine.gni")
  import("//tools/grit/grit_rule.gni")
  import("//ui/base/ui_features.gni")
-+import("//arkweb/build/features/features.gni")
+ import("//ui/webui/webui_features.gni")
+ import("//arkweb/build/features/features.gni")
 +if (is_arkweb_ext) {
 +  import("//arkweb/ohos_nweb_ex/build/features/features.gni")
 +}
-+
-+if (is_arkweb) {
-+  import("//arkweb/chromium_ext/chromium_ext.gni")
-+}
  
- assert(enable_supervised_users)
+ if (is_arkweb) {
+   import("//arkweb/chromium_ext/chromium_ext.gni")
+ }
  
- # //build/config/android/rules.gni imports //tools/grit/grit_rule.gni, which
- # produces a conflict for the "grit" template so we have to only include one.
-@@ -1582,10 +1594,22 @@ static_library("browser") {
+@@ -1582,10 +1594,18 @@ static_library("browser") {
      "webauthn/webauthn_metrics_util.cc",
      "webauthn/webauthn_switches.cc",
      "webdata_services/web_data_service_factory.cc",
@@ -30,10 +25,6 @@ diff a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn	(rejected hunks)
 +
 +  if (is_arkweb_ext && arkweb_ext_https_upgrades) {
 +    sources += arkweb_chrome_browser_ssl_https_upgrades
-+  }
-+
-+  if (arkweb_adblock) {
-+    sources += arkweb_browser_process_impl_sources
 +  }
 +
    configs += [
@@ -205,27 +196,3 @@ diff a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn	(rejected hunks)
    }
  
    if (safe_browsing_mode != 0) {
-@@ -8742,21 +8903,21 @@ static_library("browser_generated_files") {
-   }
-   if (is_win) {
-     arflags = [ "/llvmlibempty" ]
-     public_deps += [ "//chrome/browser/ui/startup:buildflags" ]
-   }
--  if (is_win || is_mac || is_linux) {
-+  if (is_win || is_mac || is_linux || is_ohos) {
-     public_deps += [
-       "//chrome/browser/enterprise/connectors/device_trust/attestation/common/proto:attestation_ca_proto",
-       "//chrome/browser/enterprise/connectors/device_trust/attestation/common/proto:google_key_proto",
-       "//chrome/browser/enterprise/connectors/device_trust/attestation/common/proto:interface_proto",
-       "//chrome/browser/ui/webui/app_home:mojo_bindings",
-       "//chrome/browser/ui/webui/on_device_translation_internals:mojo_bindings",
-       "//chrome/browser/ui/webui/whats_new:mojo_bindings",
-     ]
-   }
--  if (is_win || is_mac || is_linux || is_chromeos) {
-+  if (is_win || is_mac || is_linux || is_chromeos || is_ohos) {
-     public_deps +=
-         [ "//ui/webui/resources/cr_components/help_bubble:mojo_bindings" ]
-   }
-   if (safe_browsing_mode == 1) {
-     public_deps += [ "//chrome/browser/ui/webui/reset_password:mojo_bindings" ]

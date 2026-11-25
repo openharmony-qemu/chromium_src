@@ -44,6 +44,11 @@ import("//third_party/widevine/cdm/widevine.gni")
 import("//tools/grit/grit_rule.gni")
 import("//ui/base/ui_features.gni")
 import("//ui/webui/webui_features.gni")
+import("//arkweb/build/features/features.gni")
+
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
 
 assert(enable_supervised_users)
 
@@ -1042,6 +1047,10 @@ source_set("core") {
     "unexpire_flags.h",
     "universal_web_contents_observers.cc",
   ]
+
+  if (arkweb_adblock) {
+    sources += arkweb_browser_process_impl_sources
+  }
 
   configs += [ "//build/config:precompiled_headers" ]
   defines = [ "ZLIB_CONST" ]
@@ -5681,6 +5690,17 @@ group("browser_generated_files") {
   if (is_win || is_mac || is_linux || is_chromeos) {
     public_deps += [
       "//chrome/browser/ui/webui/skills:mojo_bindings",
+      "//ui/webui/resources/cr_components/help_bubble:mojo_bindings",
+    ]
+  }
+  if (is_ohos) {
+    public_deps += [
+      "//chrome/browser/ui/webui/app_home:mojo_bindings",
+      "//chrome/browser/ui/webui/on_device_translation_internals:mojo_bindings",
+      "//chrome/browser/ui/webui/whats_new:mojo_bindings",
+      "//components/enterprise/device_trust/core/attestation/proto:attestation_ca_proto",
+      "//components/enterprise/device_trust/core/attestation/proto:google_key_proto",
+      "//components/enterprise/device_trust/core/attestation/proto:interface_proto",
       "//ui/webui/resources/cr_components/help_bubble:mojo_bindings",
     ]
   }

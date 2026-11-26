@@ -15,11 +15,21 @@
 # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
 import("//build/config/android/config.gni")
+import("//arkweb/build/config/sanitizers/sanitizers.gni")
 import("//build_overrides/build.gni")
 if (build_with_chromium) {
   import("//components/optimization_guide/features.gni")
 }
 import("//third_party/xnnpack/build_defs.gni")
+
+if (is_arkweb) {
+  import("//build/config/arm.gni")
+
+  declare_args() {
+    xnn_control_flow_integrity =
+        current_cpu == "arm64" && arm_control_flow_integrity != "none"
+  }
+}
 
 config("xnnpack_public_config") {
   include_dirs = [
@@ -29,7 +39,8 @@ config("xnnpack_public_config") {
     "src",
   ]
 
-  if (is_android && current_cpu == "arm64") {
+  if ((is_android && current_cpu == "arm64") ||
+      (is_arkweb && xnn_control_flow_integrity)) {
     asmflags = [ "-mmark-bti-property" ]
   }
 

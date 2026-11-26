@@ -598,6 +598,14 @@ config("compiler") {
         cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
       }
     }
+    # The OHOS SDK's Clang 22 does not support inlining-chain diagnostics.
+    if (llvm_ohos_mainline && clang_version == "22" && !is_wasm) {
+      if (is_win) {
+        cflags -= [ "/clang:-fdiagnostics-show-inlining-chain" ]
+      } else {
+        cflags -= [ "-fdiagnostics-show-inlining-chain" ]
+      }
+    }
     if (diagnostics_print_source_range_info && !is_win) {
       cflags += [ "-fdiagnostics-print-source-range-info" ]
     }
@@ -633,6 +641,10 @@ config("compiler") {
     # for discussion.
     if (!is_wasm) {
       cflags += [ "-fno-lifetime-dse" ]
+    }
+
+    if (llvm_ohos_mainline && clang_version == "22" && !is_wasm) {
+      cflags -= [ "-fno-lifetime-dse" ]
     }
 
     # remove flag split-threshold-for-reg-with-hint and instcombine-lower-dbg-declare

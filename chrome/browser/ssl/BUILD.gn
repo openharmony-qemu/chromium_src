@@ -350,6 +350,10 @@ if (!is_android) {
       "//testing/gtest",
     ]
 
+    if (is_ohos) {
+      deps -= [ "//chrome/browser/captive_portal" ]
+    }
+
     if (enable_captive_portal_detection) {
       sources += [ "captive_portal_blocking_page_browsertest.cc" ]
     }

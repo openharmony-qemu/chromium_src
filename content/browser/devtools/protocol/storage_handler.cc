@@ -663,12 +663,54 @@ uint32_t GetRemoveDataMask(const std::string& storage_types) {
 }
 }  // namespace
 
+bool StorageHandler::CanAccessOrigin(const url::Origin& origin) const {
+  if (origin.opaque()) {
+    return false;
+  }
+  bool is_webui = frame_host_ && frame_host_->web_ui();
+  return client_->MayAttachToURL(origin.GetURL(), is_webui);
+}
+
+base::expected<url::Origin, Response> StorageHandler::GetOriginIfAccessible(
+    const std::string& origin_string) const {
+  GURL origin_url(origin_string);
+  url::Origin origin = url::Origin::Create(origin_url);
+  if (!origin_url.is_valid() || origin.opaque()) {
+    return base::unexpected(
+        Response::InvalidParams(origin_string + " is not a valid URL"));
+  }
+  if (!CanAccessOrigin(origin)) {
+    return base::unexpected(Response::ServerError("Permission denied"));
+  }
+  return origin;
+}
+
+base::expected<blink::StorageKey, Response>
+StorageHandler::GetStorageKeyIfAccessible(
+    const std::string& storage_key_string) const {
+  std::optional<blink::StorageKey> key =
+      blink::StorageKey::Deserialize(storage_key_string);
+  if (!key) {
+    return base::unexpected(
+        Response::InvalidParams("Unable to deserialize storage key"));
+  }
+  if (!CanAccessOrigin(key->origin())) {
+    return base::unexpected(Response::ServerError("Permission denied"));
+  }
+  return *key;
+}
+
 void StorageHandler::ClearDataForOrigin(
     const std::string& origin,
     const std::string& storage_types,
     std::unique_ptr<ClearDataForOriginCallback> callback) {
   if (!storage_partition_) {
     return callback->sendFailure(Response::InternalError());
+  }
+
+  auto parsed_origin = GetOriginIfAccessible(origin);
+  if (!parsed_origin.has_value()) {
+    return callback->sendFailure(std::move(parsed_origin.error()));
   }
 
   uint32_t remove_mask = GetRemoveDataMask(storage_types);
@@ -680,8 +722,8 @@ void StorageHandler::ClearDataForOrigin(
 
   storage_partition_->ClearData(
       remove_mask, StoragePartition::QUOTA_MANAGED_STORAGE_MASK_ALL,
-      blink::StorageKey::CreateFirstParty(url::Origin::Create(GURL(origin))),
-      base::Time(), base::Time::Max(),
+      blink::StorageKey::CreateFirstParty(*parsed_origin), base::Time(),
+      base::Time::Max(),
       base::BindOnce(&ClearDataForOriginCallback::sendSuccess,
                      std::move(callback)));
 }
@@ -694,6 +736,11 @@ void StorageHandler::ClearDataForStorageKey(
     return callback->sendFailure(Response::InternalError());
   }
 
+  auto key = GetStorageKeyIfAccessible(storage_key);
+  if (!key.has_value()) {
+    return callback->sendFailure(std::move(key.error()));
+  }
+
   uint32_t remove_mask = GetRemoveDataMask(storage_types);
 
   if (!remove_mask) {
@@ -701,12 +748,6 @@ void StorageHandler::ClearDataForStorageKey(
         Response::InvalidParams("No valid storage type specified"));
   }
 
-  std::optional<blink::StorageKey> key =
-      blink::StorageKey::Deserialize(storage_key);
-  if (!key) {
-    return callback->sendFailure(
-        Response::InvalidParams("Unable to deserialize storage key"));
-  }
   storage_partition_->ClearData(
       remove_mask, StoragePartition::QUOTA_MANAGED_STORAGE_MASK_ALL, *key,
       base::Time(), base::Time::Max(),
@@ -721,18 +762,16 @@ void StorageHandler::GetUsageAndQuota(
     return callback->sendFailure(Response::InternalError());
   }
 
-  GURL origin_url(origin_string);
-  url::Origin origin = url::Origin::Create(origin_url);
-  if (!origin_url.is_valid() || origin.opaque()) {
-    return callback->sendFailure(
-        Response::ServerError(origin_string + " is not a valid URL"));
+  auto origin = GetOriginIfAccessible(origin_string);
+  if (!origin.has_value()) {
+    return callback->sendFailure(std::move(origin.error()));
   }
 
   storage::QuotaManager* manager = storage_partition_->GetQuotaManager();
   GetIOThreadTaskRunner({})->PostTask(
       FROM_HERE,
       base::BindOnce(&GetUsageAndQuotaOnIOThread, base::RetainedRef(manager),
-                     blink::StorageKey::CreateFirstParty(origin),
+                     blink::StorageKey::CreateFirstParty(*origin),
                      std::move(callback)));
 }
 
@@ -745,11 +784,9 @@ void StorageHandler::OverrideQuotaForOrigin(
     return;
   }
 
-  GURL url(origin_string);
-  url::Origin origin = url::Origin::Create(url);
-  if (!url.is_valid() || origin.opaque()) {
-    callback->sendFailure(
-        Response::InvalidParams(origin_string + " is not a valid URL"));
+  auto origin = GetOriginIfAccessible(origin_string);
+  if (!origin.has_value()) {
+    callback->sendFailure(std::move(origin.error()));
     return;
   }
 
@@ -760,7 +797,7 @@ void StorageHandler::OverrideQuotaForOrigin(
   }
 
   quota_override_handle_->OverrideQuotaForStorageKey(
-      blink::StorageKey::CreateFirstParty(origin),
+      blink::StorageKey::CreateFirstParty(*origin),
       quota_size.has_value() ? std::make_optional(quota_size.value())
                              : std::nullopt,
       base::BindOnce(&OverrideQuotaForOriginCallback::sendSuccess,
@@ -773,14 +810,13 @@ Response StorageHandler::TrackCacheStorageForOrigin(
     return Response::InternalError();
   }
 
-  GURL origin_url(origin_string);
-  url::Origin origin = url::Origin::Create(origin_url);
-  if (!origin_url.is_valid() || origin.opaque()) {
-    return Response::InvalidParams(origin_string + " is not a valid URL");
+  auto origin = GetOriginIfAccessible(origin_string);
+  if (!origin.has_value()) {
+    return std::move(origin.error());
   }
 
   GetCacheStorageObserver()->TrackStorageKey(
-      blink::StorageKey::CreateFirstParty(origin));
+      blink::StorageKey::CreateFirstParty(*origin));
   return Response::Success();
 }
 
@@ -790,10 +826,9 @@ Response StorageHandler::TrackCacheStorageForStorageKey(
     return Response::InternalError();
   }
 
-  std::optional<blink::StorageKey> key =
-      blink::StorageKey::Deserialize(storage_key);
-  if (!key) {
-    return Response::InvalidParams("Unable to deserialize storage key");
+  auto key = GetStorageKeyIfAccessible(storage_key);
+  if (!key.has_value()) {
+    return std::move(key.error());
   }
 
   GetCacheStorageObserver()->TrackStorageKey(*key);
@@ -806,14 +841,13 @@ Response StorageHandler::UntrackCacheStorageForOrigin(
     return Response::InternalError();
   }
 
-  GURL origin_url(origin_string);
-  url::Origin origin = url::Origin::Create(origin_url);
-  if (!origin_url.is_valid() || origin.opaque()) {
-    return Response::InvalidParams(origin_string + " is not a valid URL");
+  auto origin = GetOriginIfAccessible(origin_string);
+  if (!origin.has_value()) {
+    return std::move(origin.error());
   }
 
   GetCacheStorageObserver()->UntrackStorageKey(
-      blink::StorageKey::CreateFirstParty(origin));
+      blink::StorageKey::CreateFirstParty(*origin));
   return Response::Success();
 }
 
@@ -823,10 +857,9 @@ Response StorageHandler::UntrackCacheStorageForStorageKey(
     return Response::InternalError();
   }
 
-  std::optional<blink::StorageKey> key =
-      blink::StorageKey::Deserialize(storage_key);
-  if (!key) {
-    return Response::InvalidParams("Unable to deserialize storage key");
+  auto key = GetStorageKeyIfAccessible(storage_key);
+  if (!key.has_value()) {
+    return std::move(key.error());
   }
 
   GetCacheStorageObserver()->UntrackStorageKey(*key);
@@ -839,14 +872,13 @@ Response StorageHandler::TrackIndexedDBForOrigin(
     return Response::InternalError();
   }
 
-  GURL origin_url(origin_string);
-  url::Origin origin = url::Origin::Create(origin_url);
-  if (!origin_url.is_valid() || origin.opaque()) {
-    return Response::InvalidParams(origin_string + " is not a valid URL");
+  auto origin = GetOriginIfAccessible(origin_string);
+  if (!origin.has_value()) {
+    return std::move(origin.error());
   }
 
   GetIndexedDBObserver()->TrackStorageKey(
-      blink::StorageKey::CreateFirstParty(origin));
+      blink::StorageKey::CreateFirstParty(*origin));
   return Response::Success();
 }
 
@@ -856,10 +888,9 @@ Response StorageHandler::TrackIndexedDBForStorageKey(
     return Response::InternalError();
   }
 
-  std::optional<blink::StorageKey> key =
-      blink::StorageKey::Deserialize(storage_key);
-  if (!key) {
-    return Response::InvalidParams("Unable to deserialize storage key");
+  auto key = GetStorageKeyIfAccessible(storage_key);
+  if (!key.has_value()) {
+    return std::move(key.error());
   }
 
   GetIndexedDBObserver()->TrackStorageKey(*key);
@@ -872,14 +903,13 @@ Response StorageHandler::UntrackIndexedDBForOrigin(
     return Response::InternalError();
   }
 
-  GURL origin_url(origin_string);
-  url::Origin origin = url::Origin::Create(origin_url);
-  if (!origin_url.is_valid() || origin.opaque()) {
-    return Response::InvalidParams(origin_string + " is not a valid URL");
+  auto origin = GetOriginIfAccessible(origin_string);
+  if (!origin.has_value()) {
+    return std::move(origin.error());
   }
 
   GetIndexedDBObserver()->UntrackStorageKey(
-      blink::StorageKey::CreateFirstParty(origin));
+      blink::StorageKey::CreateFirstParty(*origin));
   return Response::Success();
 }
 
@@ -889,10 +919,9 @@ Response StorageHandler::UntrackIndexedDBForStorageKey(
     return Response::InternalError();
   }
 
-  std::optional<blink::StorageKey> key =
-      blink::StorageKey::Deserialize(storage_key);
-  if (!key) {
-    return Response::InvalidParams("Unable to deserialize storage key");
+  auto key = GetStorageKeyIfAccessible(storage_key);
+  if (!key.has_value()) {
+    return std::move(key.error());
   }
 
   GetIndexedDBObserver()->UntrackStorageKey(*key);
@@ -1004,26 +1033,6 @@ Response StorageHandler::FindStoragePartition(
   return Response::Success();
 }
 
-namespace {
-
-void SendTrustTokens(
-    std::unique_ptr<StorageHandler::GetTrustTokensCallback> callback,
-    std::vector<::network::mojom::StoredTrustTokensForIssuerPtr> tokens) {
-  auto result =
-      std::make_unique<protocol::Array<protocol::Storage::TrustTokens>>();
-  for (auto const& token : tokens) {
-    auto protocol_token = protocol::Storage::TrustTokens::Create()
-                              .SetIssuerOrigin(token->issuer.Serialize())
-                              .SetCount(token->count)
-                              .Build();
-    result->push_back(std::move(protocol_token));
-  }
-
-  callback->sendSuccess(std::move(result));
-}
-
-}  // namespace
-
 void StorageHandler::GetTrustTokens(
     std::unique_ptr<GetTrustTokensCallback> callback) {
   if (!storage_partition_) {
@@ -1032,7 +1041,30 @@ void StorageHandler::GetTrustTokens(
   }
 
   storage_partition_->GetNetworkContext()->GetStoredTrustTokenCounts(
-      base::BindOnce(&SendTrustTokens, std::move(callback)));
+      base::BindOnce(
+          [](base::WeakPtr<StorageHandler> self,
+             std::unique_ptr<GetTrustTokensCallback> callback,
+             std::vector<::network::mojom::StoredTrustTokensForIssuerPtr>
+                 tokens) {
+            if (!self) {
+              return;
+            }
+            auto result = std::make_unique<
+                protocol::Array<protocol::Storage::TrustTokens>>();
+            for (auto const& token : tokens) {
+              if (!self->CanAccessOrigin(token->issuer)) {
+                continue;
+              }
+              auto protocol_token =
+                  protocol::Storage::TrustTokens::Create()
+                      .SetIssuerOrigin(token->issuer.Serialize())
+                      .SetCount(token->count)
+                      .Build();
+              result->push_back(std::move(protocol_token));
+            }
+            callback->sendSuccess(std::move(result));
+          },
+          weak_ptr_factory_.GetWeakPtr(), std::move(callback)));
 }
 
 namespace {
@@ -1069,8 +1101,14 @@ void StorageHandler::ClearTrustTokens(
     return;
   }
 
+  auto parsed_origin = GetOriginIfAccessible(issuerOrigin);
+  if (!parsed_origin.has_value()) {
+    callback->sendFailure(std::move(parsed_origin.error()));
+    return;
+  }
+
   storage_partition_->GetNetworkContext()->DeleteStoredTrustTokens(
-      url::Origin::Create(GURL(issuerOrigin)),
+      *parsed_origin,
       base::BindOnce(&SendClearTrustTokensStatus, std::move(callback)));
 }
 
@@ -1745,9 +1783,9 @@ void StorageHandler::OnSharedStorageWorkletOperationExecutionFinished(
 DispatchResponse StorageHandler::SetStorageBucketTracking(
     const std::string& serialized_storage_key,
     bool enable) {
-  auto storage_key = blink::StorageKey::Deserialize(serialized_storage_key);
+  auto storage_key = GetStorageKeyIfAccessible(serialized_storage_key);
   if (!storage_key.has_value()) {
-    return Response::InvalidParams("Invalid Storage Key given.");
+    return std::move(storage_key.error());
   }
 
   if (enable) {
@@ -1757,9 +1795,9 @@ DispatchResponse StorageHandler::SetStorageBucketTracking(
           std::make_unique<StorageHandler::QuotaManagerObserver>(
               weak_ptr_factory_.GetWeakPtr(), manager);
     }
-    quota_manager_observer_->TrackStorageKey(storage_key.value(), manager);
+    quota_manager_observer_->TrackStorageKey(*storage_key, manager);
   } else if (quota_manager_observer_) {
-    quota_manager_observer_->UntrackStorageKey(storage_key.value());
+    quota_manager_observer_->UntrackStorageKey(*storage_key);
   }
   return Response::Success();
 }
@@ -1769,16 +1807,16 @@ DispatchResponse StorageHandler::DeleteStorageBucket(
   storage::QuotaManagerProxy* manager = GetQuotaManagerProxy();
   DCHECK(manager);
 
+  auto storage_key = GetStorageKeyIfAccessible(bucket->GetStorageKey());
+  if (!storage_key.has_value()) {
+    return std::move(storage_key.error());
+  }
+
   if (!bucket->HasName()) {
     return Response::InvalidParams("Can't delete the default bucket.");
   }
 
-  auto storage_key = blink::StorageKey::Deserialize(bucket->GetStorageKey());
-  if (!storage_key.has_value()) {
-    return Response::InvalidParams("Invalid Storage Key given.");
-  }
-
-  manager->DeleteBucket(storage_key.value(), bucket->GetName(""),
+  manager->DeleteBucket(*storage_key, bucket->GetName(""),
                         base::SingleThreadTaskRunner::GetCurrentDefault(),
                         base::DoNothing());
   return Response::Success();

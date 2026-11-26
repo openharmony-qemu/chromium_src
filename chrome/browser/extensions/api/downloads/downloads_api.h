@@ -83,6 +83,12 @@ class DownloadsDownloadFunction : public ExtensionFunction {
           api::downloads::FilenameConflictAction creator_conflict_action,
           const std::optional<std::string>& error,
           int downloadId);
+  static void OnBeforeDownloadDispatched(
+          const base::WeakPtr<DownloadsDownloadFunction>& function,
+          const std::string& guid,
+          const base::FilePath& creator_suggested_filename,
+          api::downloads::FilenameConflictAction creator_conflict_action,
+          bool started);
   bool call_downloads_download_ = false;
 #endif
 

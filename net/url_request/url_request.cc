@@ -800,7 +800,11 @@ void URLRequest::CancelWithSSLError(int error, const SSLInfo& ssl_info) {
     ReportSslCancelWithErrorNotReached(error, ssl_info);
 #endif
 
+#if BUILDFLAG(IS_ARKWEB)
+    return;
+#else
     NOTREACHED();
+#endif
   }
   DoCancel(error, ssl_info);
 }

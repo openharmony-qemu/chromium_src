@@ -8,7 +8,7 @@
 #define THIRD_PARTY_BLINK_RENDERER_PLATFORM_GRAPHICS_MAILBOX_TEXTURE_BACKING_H_
 
 #include "base/memory/weak_ptr.h"
-#include "base/threading/thread_checker.h"
+#include "base/threading/thread_checker_impl.h"
 #include "components/viz/common/resources/shared_image_format.h"
 #include "gpu/command_buffer/client/raster_interface.h"
 #include "gpu/command_buffer/common/mailbox.h"
@@ -51,7 +51,7 @@ class MailboxTextureBacking : public TextureBacking {
   std::unique_ptr<gpu::RasterScopedAccess> scoped_access_;
   const SkImageInfo sk_image_info_;
   scoped_refptr<viz::RasterContextProvider> context_provider_;
-  THREAD_CHECKER(thread_checker_);
+  base::ThreadCheckerImpl thread_checker_;
 };
 
 }  // namespace blink

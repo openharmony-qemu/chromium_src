@@ -2081,6 +2081,9 @@ if (!is_android) {
           "//chrome/browser/ui/views/scheduled_restart:browser_tests",
           "//chrome/browser/ui/views/shortcuts:browser_tests",
         ]
+        if (is_ohos) {
+          deps -= [ "//chrome/browser/ui/views/scheduled_restart:browser_tests" ]
+        }
       }
       deps += [
         "//chrome/browser/ui/actions:browser_tests",

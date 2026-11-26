@@ -67,7 +67,8 @@ config("skia_config") {
     "SK_ENABLE_SKSL",
     "SK_HAS_HEIF_LIBRARY",
     "SK_UNTIL_CRBUG_1187654_IS_FIXED",
-    "SK_USER_CONFIG_HEADER=\"../../skia/config/SkUserConfig.h\"",
+    # Avoid travering symlinks with '..' in compiler dependency paths
+    "SK_USER_CONFIG_HEADER=\"skia/config/SkUserConfig.h\"",
     "SK_WIN_FONTMGR_NO_SIMULATIONS",
 
     # Let Skia and Skia clients know whether to use `libpng`-based or

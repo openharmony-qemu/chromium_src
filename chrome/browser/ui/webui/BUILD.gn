@@ -712,7 +712,7 @@ if (enable_extensions_core) {
   }
 }
 
-if (is_win || is_mac || is_linux) {
+if (is_win || is_mac || is_linux || is_ohos) {
   source_set("profile_helper") {
     sources = [ "profile_helper.cc" ]
     public = [ "profile_helper.h" ]

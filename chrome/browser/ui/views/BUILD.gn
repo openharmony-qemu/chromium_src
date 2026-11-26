@@ -492,7 +492,7 @@ if (is_win || is_linux || is_chromeos) {
   }
 }
 
-if (is_win || is_mac || is_linux || is_chromeos) {
+if (is_win || is_mac || is_linux || is_chromeos || is_ohos) {
   source_set("close_bubble_on_tab_activation_helper") {
     public = [ "close_bubble_on_tab_activation_helper.h" ]
     sources = [ "close_bubble_on_tab_activation_helper.cc" ]

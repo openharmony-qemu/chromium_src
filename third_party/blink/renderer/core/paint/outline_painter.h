@@ -23,6 +23,8 @@ class Path;
 struct PaintInfo;
 struct PhysicalRect;
 
+class Color;
+
 class CORE_EXPORT OutlinePainter {
   STATIC_ONLY(OutlinePainter);
 
@@ -35,7 +37,8 @@ class CORE_EXPORT OutlinePainter {
 
   static void PaintFocusRingPath(GraphicsContext&,
                                  const Path&,
-                                 const ComputedStyle&);
+                                 const ComputedStyle&,
+                                 const Color&);
 
   static int OutlineOutsetExtent(const ComputedStyle&,
                                  const LayoutObject::OutlineInfo&);

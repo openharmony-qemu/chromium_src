@@ -3086,7 +3086,7 @@ ValidationType HttpCache::Transaction::RequiresValidation() {
                           response_.request_time, response_.response_time,
                           cache_->clock_->Now());
 
-#if BUILDFLAG(IS_ARKWEB)
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
   base::TimeDelta response_time_in_cache =
       cache_->clock_->Now() - response_.response_time;
 
@@ -3599,7 +3599,13 @@ int HttpCache::Transaction::WriteResponseInfoToEntry(
   // errors) and no SSL blocking page is shown.  An alternative would be to
   // reverse-map the cert status to a net error and replay the net error.
   if (IsCertStatusError(response.ssl_info.cert_status) ||
-      UpdateAndReportCacheability(*response.headers)) {
+      (
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
+        (!base::FeatureList::IsEnabled(
+            features::kArkWebPrefetchCacheReuseOnLoadUrl) ||
+        !updated_prefetch_response_) &&
+#endif
+        UpdateAndReportCacheability(*response.headers))) {
     if (partial_) {
       partial_->FixResponseHeaders(response_.headers.get(), true);
     }

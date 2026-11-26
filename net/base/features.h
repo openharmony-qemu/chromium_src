@@ -357,10 +357,17 @@ NET_EXPORT BASE_DECLARE_FEATURE(kAvoidEntryCreationForNoStore);
 NET_EXPORT extern const base::FeatureParam<int>
     kAvoidEntryCreationForNoStoreCacheSize;
 
-#if BUILDFLAG(IS_ARKWEB)
+#if BUILDFLAG(ARKWEB_NO_STATE_PREFETCH)
 // Prefetch to follow normal semantics instead of 5-minute rule
 // https://crbug.com/1345207
 NET_EXPORT BASE_DECLARE_FEATURE(kPrefetchFollowsNormalCacheSemantics);
+
+// ArkWeb NSP: Controls whether WriteResponseInfoToEntry skips the
+// UpdateAndReportCacheability check when writing a flipped prefetch entry
+// (updated_prefetch_response_ != null), so that loadUrl can reuse the
+// prefetched cache entry. Enabled by default; disabling falls back to the
+// original behavior where no-store responses are never written.
+NET_EXPORT BASE_DECLARE_FEATURE(kArkWebPrefetchCacheReuseOnLoadUrl);
 #endif
 
 // A flag for new Kerberos feature, that suggests new UI

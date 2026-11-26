@@ -687,8 +687,13 @@ template("mojom") {
   }
   if (target_os == "ohos") {
     target_label = get_label_info(":${target_name}", "label_with_toolchain")
-  build_metadata.target_name = target_name
-  build_metadata.label = target_label
+    build_metadata.target_name = target_name
+    build_metadata.label = target_label
+    build_metadata.testonly = defined(invoker.testonly) && invoker.testonly
+    build_metadata.generate_rust =
+        defined(invoker.generate_rust) && invoker.generate_rust
+    build_metadata.generate_cpp =
+        !defined(invoker.generate_cpp) || invoker.generate_cpp
   }
   build_metadata.sources = rebase_path(sources_list, target_gen_dir)
   build_metadata.deps = []

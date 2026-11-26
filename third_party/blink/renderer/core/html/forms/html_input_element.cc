@@ -1119,10 +1119,24 @@ bool HTMLInputElement::Checked() const {
 }
 
 void HTMLInputElement::setCheckedForBinding(bool now_checked) {
+  const WebAutofillState autofill_state =
+      IsAutofilled() && this->Checked() == now_checked
+          ? WebAutofillState::kAutofilled
+          : WebAutofillState::kNotFilled;
+  if (autofill_state == WebAutofillState::kNotFilled &&
+      !SuggestedValue().empty()) {
+    // SetChecked() drops the autofill state even when the checkedness does
+    // not change. If a previewed suggestion is still rendered in the
+    // ::-internal-input-suggested placeholder at that point, clearing the
+    // state alone re-enables field-sizing:content sizing on the suggestion
+    // text, turning the control's border-box geometry into a function of the
+    // previewed value (same bug class as crbug.com/553252820). Clear the
+    // suggestion together with the state so the rendered view stays keyed to
+    // the live autofill state.
+    SetSuggestedValue(String());
+  }
   SetChecked(now_checked, TextFieldEventBehavior::kDispatchNoEvent,
-             IsAutofilled() && this->Checked() == now_checked
-                 ? WebAutofillState::kAutofilled
-                 : WebAutofillState::kNotFilled);
+             autofill_state);
 }
 
 void HTMLInputElement::SetChecked(bool now_checked,

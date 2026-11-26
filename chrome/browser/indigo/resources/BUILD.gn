@@ -22,6 +22,10 @@ grit_strings("indigo_strings") {
             [ "internal/translations/indigo_strings_{{source_name_part}}.xtb" ])
   } else {
     source = "indigo_strings.grd"
+    if (is_ohos && arkweb_i18n) {
+      locales = all_chrome_locales + extra_locales
+      defines = [ "arkweb_i18n=1" ]
+    }
   }
   outputs = [ "grit/indigo_strings.h" ]
 }

@@ -221,6 +221,10 @@ grit_strings("components_variant_strings") {
     source = "../internal/components_variant_internal_strings.grd"
   } else {
     source = "../components_variant_public_strings.grd"
+    if (is_ohos && arkweb_i18n) {
+      locales = all_chrome_locales + extra_locales
+      defines = [ "arkweb_i18n=1" ]
+    }
   }
   outputs = [ "grit/components_variant_strings.h" ]
 

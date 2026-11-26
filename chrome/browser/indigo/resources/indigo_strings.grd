@@ -89,6 +89,10 @@
     <output filename="indigo_strings_zh-HK.pak" type="data_package" lang="zh-HK" />
     <output filename="indigo_strings_zh-TW.pak" type="data_package" lang="zh-TW" />
     <output filename="indigo_strings_zu.pak" type="data_package" lang="zu" />
+    <if expr="pp_ifdef('arkweb_i18n')">
+      <output filename="indigo_strings_bo-CN.pak" type="data_package" lang="bo-CN" />
+      <output filename="indigo_strings_ug.pak" type="data_package" lang="ug" />
+    </if>
 
     <!-- Pseudolocales -->
     <output filename="indigo_strings_ar-XB.pak" type="data_package" lang="ar-XB" />

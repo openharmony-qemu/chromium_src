@@ -494,7 +494,9 @@ crashpad_static_library("util") {
       "process/process_memory_sanitized.cc",
       "process/process_memory_sanitized.h",
     ]
-    sources += arkweb_ptrace_sources
+    if (is_arkweb) {
+      sources += arkweb_ptrace_sources
+    }
   }
 
   if (arkweb_crashpad) {

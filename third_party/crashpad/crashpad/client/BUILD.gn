@@ -69,7 +69,9 @@ crashpad_static_library("client") {
       "simulate_crash_linux.h",
     ]
 
-    sources += arkweb_crashpad_client
+    if (is_arkweb) {
+      sources += arkweb_crashpad_client
+    }
   }
 
   if (crashpad_is_linux || crashpad_is_android || crashpad_is_fuchsia || crashpad_is_ohos) {

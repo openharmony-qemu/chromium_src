@@ -4577,6 +4577,13 @@ source_set("browser") {
     ]
   }
 
+  if (is_ohos) {
+    deps += [
+      "//chrome/browser/ui/views/hats",
+      "//chrome/browser/ui/views/hats:impl",
+    ]
+  }
+
   if (!is_android || is_desktop_android) {
     deps += [ "//chrome/browser/ui/webui/ai_overlay_dialog" ]
   }

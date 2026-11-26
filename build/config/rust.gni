@@ -437,8 +437,9 @@ rust_prebuilt_stdlib =
 #
 # See the `assert` comments in `cpp_api_from_rust.gni` for explanation of
 # the conditions used here.
-enable_cpp_api_from_rust = enable_rust && use_chromium_rust_toolchain &&
-                           !rust_prebuilt_stdlib && build_with_chromium
+enable_cpp_api_from_rust =
+    enable_rust && (use_chromium_rust_toolchain || is_ohos) &&
+    !rust_prebuilt_stdlib && build_with_chromium
 
 declare_args() {
   # Whether it is okay to use `rust_api_from_cpp.gni`.  The default is `false`,

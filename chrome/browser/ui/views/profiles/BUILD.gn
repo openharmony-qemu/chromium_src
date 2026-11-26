@@ -22,7 +22,7 @@ if (is_chromeos) {
   }
 }
 
-if (is_win || is_mac || is_linux || is_chromeos) {
+if (is_win || is_mac || is_linux || is_chromeos || is_ohos) {
   source_set("profile_menu_coordinator") {
     public = [ "profile_menu_coordinator.h" ]
     public_deps = [
@@ -389,7 +389,7 @@ if (toolkit_views) {
   }
 }
 
-if (is_win || is_mac || is_linux) {
+if (is_win || is_mac || is_linux || is_ohos) {
   source_set("profile_menu_view") {
     public = [ "profile_menu_view.h" ]
     sources = [ "profile_menu_view.cc" ]

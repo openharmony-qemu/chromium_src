@@ -5,6 +5,7 @@
 #ifndef CHROME_BROWSER_UI_AUTOFILL_AUTOFILL_POPUP_HIDE_HELPER_H_
 #define CHROME_BROWSER_UI_AUTOFILL_AUTOFILL_POPUP_HIDE_HELPER_H_
 
+#include "arkweb/build/features/features.h"
 #include "base/functional/bind.h"
 #include "base/scoped_observation.h"
 #include "chrome/browser/picture_in_picture/picture_in_picture_window_manager.h"
@@ -16,6 +17,9 @@
 #endif  // BUILDFLAG(IS_ANDROID)
 
 namespace content {
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+class NavigationHandle;
+#endif  // BUILDFLAG(ARKWEB_AUTOFILL)
 class RenderFrameHost;
 class RenderWidgetHost;
 enum class Visibility;
@@ -64,6 +68,10 @@ class AutofillPopupHideHelper : public content::WebContentsObserver,
 
  private:
   // content::WebContentsObserver:
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  void DidStartNavigation(
+      content::NavigationHandle* navigation_handle) override;
+#endif  // BUILDFLAG(ARKWEB_AUTOFILL)
   void WebContentsDestroyed() override;
   void OnWebContentsLostFocus(
       content::RenderWidgetHost* render_widget_host) override;
@@ -92,6 +100,13 @@ class AutofillPopupHideHelper : public content::WebContentsObserver,
   const PictureInPictureDetectionCallback pip_detection_callback_;
   // ID for the focused frame.
   content::GlobalRenderFrameHostId rfh_id_;
+
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  // Set when a same-document navigation to the current URL (e.g.
+  // history.replaceState) is in progress. ZoomController emits a no-op zoom
+  // change for such navigations, which must not hide the popup.
+  bool ignore_zoom_change_for_same_url_navigation_ = false;
+#endif  // BUILDFLAG(ARKWEB_AUTOFILL)
 
 #if !BUILDFLAG(IS_ANDROID)
   base::ScopedObservation<zoom::ZoomController, zoom::ZoomObserver>

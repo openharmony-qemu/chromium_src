@@ -389,6 +389,10 @@ GenerateBlockPaths(bool should_normalize_file_path) {
           // And limit access to ~/.gnupg as well.
           {base::DIR_HOME, FILE_PATH_LITERAL(".gnupg"),
            BlockType::kBlockAllChildren},
+          // ~/.cache holds caches and virtual environments for cross-platform
+          // tools, so block it on all platforms, see crbug.com/577400245.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".cache"),
+           BlockType::kBlockAllChildren},
 #if BUILDFLAG(IS_WIN)
           // Some Windows specific directories to block, basically all apps, the
           // operating system itself, as well as configuration data for apps.
@@ -468,8 +472,8 @@ GenerateBlockPaths(bool should_normalize_file_path) {
           // a website can do with access to that directory and its contents.
           {base::DIR_HOME, FILE_PATH_LITERAL(".dbus"),
            BlockType::kBlockAllChildren},
-          // And block all of ~/.cache, matching the similar restrictions on
-          // mac and windows.
+          // Also block base::DIR_CACHE to cover $XDG_CACHE_HOME overrides on Linux
+          // and ChromeOS, and the app cache directory on Android.
           {base::DIR_CACHE, nullptr, BlockType::kBlockAllChildren},
 #endif
 #if BUILDFLAG(IS_ANDROID)

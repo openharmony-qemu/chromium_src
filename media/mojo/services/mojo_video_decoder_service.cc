@@ -547,10 +547,14 @@ void MojoVideoDecoderService::OnDecoderRequestedOverlayInfo(
 }
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
-void MojoVideoDecoderService::SetVideoSurface(int32_t widget_id) {
-  if (decoder_) {
-    decoder_->SetVideoSurface(widget_id);
+void MojoVideoDecoderService::SetVideoSurface(
+    int32_t widget_id,
+    SetVideoSurfaceCallback callback) {
+  if (!decoder_) {
+    std::move(callback).Run();
+    return;
   }
+  decoder_->SetVideoSurface(widget_id, std::move(callback));
 }
 #endif // ARKWEB_VIDEO_ASSISTANT
 

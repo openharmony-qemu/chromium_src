@@ -11,6 +11,9 @@
 #include "content/browser/renderer_host/render_frame_host_impl.h"
 #include "content/public/browser/disallow_activation_reason.h"
 #include "content/public/browser/web_contents_delegate.h"
+#if BUILDFLAG(ARKWEB_PIP)
+#include "arkweb/chromium_ext/content/browser/picture_in_picture/picture_in_picture_service_impl_for_include.cc"
+#endif
 
 namespace content {
 namespace {

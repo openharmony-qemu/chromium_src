@@ -5,6 +5,7 @@
 #ifndef MEDIA_BASE_VIDEO_DECODER_H_
 #define MEDIA_BASE_VIDEO_DECODER_H_
 
+#include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
 #include "media/base/decoder.h"
 #include "media/base/decoder_status.h"
@@ -143,6 +144,12 @@ class MEDIA_EXPORT VideoDecoder : public Decoder {
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
   virtual void SetVideoSurface(int32_t widget_id) {}
+  virtual void SetVideoSurface(int32_t widget_id, base::OnceClosure done_cb) {
+    SetVideoSurface(widget_id);
+    if (done_cb) {
+      std::move(done_cb).Run();
+    }
+  }
   virtual void StartPlayingFrom(base::TimeDelta start_timestamp) {}
   virtual void SetPreciseSeekTarget(int64_t target_timestamp) {}
 #endif // ARKWEB_VIDEO_ASSISTANT

@@ -161,7 +161,12 @@ class PictureInPictureMediaPlayerReceiver : public media::mojom::MediaPlayer {
   void RequestVisibility(
       RequestVisibilityCallback request_visibility_callback) override {}
 #if BUILDFLAG(ARKWEB_PIP)
-  void PipEnable(bool enable) override { pip_enable_calls_.push_back(enable); }
+  void PipEnable(bool enable, PipEnableCallback callback) override {
+    pip_enable_calls_.push_back(enable);
+    if (callback) {
+      std::move(callback).Run();
+    }
+  }
   void PipDown(bool state) override {}
   void RequestExitPictureInPicture() override {}
   void NotifyPipResize() override {}
@@ -497,7 +502,7 @@ TEST_F(PictureInPictureServiceImplTest, StartSessionExtSuccess) {
       service_impl, player_id, BindMediaPlayerReceiverAndPassRemote(),
       surface_id, gfx::Size(42, 42), true /* show_play_pause_button */,
       std::move(observer_remote), source_bounds, &pending_session_remote,
-      &window_size);
+      &window_size, blink::mojom::PipVideoOutputMode::kDecoderSurface);
 
   EXPECT_EQ(PictureInPictureResult::kSuccess, result);
   EXPECT_TRUE(pending_session_remote.is_valid());
@@ -541,7 +546,7 @@ TEST_F(PictureInPictureServiceImplTest, StartSessionExtNotSupported) {
       service_impl, player_id, BindMediaPlayerReceiverAndPassRemote(),
       surface_id, gfx::Size(42, 42), true /* show_play_pause_button */,
       std::move(observer_remote), source_bounds, &pending_session_remote,
-      &window_size);
+      &window_size, blink::mojom::PipVideoOutputMode::kDecoderSurface);
 
   EXPECT_EQ(PictureInPictureResult::kNotSupported, result);
   EXPECT_FALSE(pending_session_remote.is_valid());
@@ -612,7 +617,7 @@ TEST_F(PictureInPictureServiceImplTest, StartSessionExtReplaceExistingSession) {
       service_impl, player_id, BindMediaPlayerReceiverAndPassRemote(),
       surface_id2, gfx::Size(84, 84), true /* show_play_pause_button */,
       std::move(observer_remote2), source_bounds2, &pending_session_remote2,
-      &window_size2);
+      &window_size2, blink::mojom::PipVideoOutputMode::kDecoderSurface);
 
   EXPECT_EQ(PictureInPictureResult::kSuccess, result);
   EXPECT_TRUE(pending_session_remote2.is_valid());
@@ -656,7 +661,7 @@ TEST_F(PictureInPictureServiceImplTest, StartSessionExtNoExistingWindow) {
       service_impl, player_id, BindMediaPlayerReceiverAndPassRemote(),
       surface_id, gfx::Size(42, 42), true /* show_play_pause_button */,
       std::move(observer_remote), source_bounds, &pending_session_remote,
-      &window_size);
+      &window_size, blink::mojom::PipVideoOutputMode::kDecoderSurface);
 
   EXPECT_EQ(PictureInPictureResult::kSuccess, result);
   EXPECT_TRUE(pending_session_remote.is_valid());

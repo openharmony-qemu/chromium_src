@@ -12,6 +12,7 @@
 #include <string>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/debug/alias.h"
 #include "base/functional/bind.h"
 #include "base/functional/callback.h"
@@ -64,6 +65,9 @@
 #include "third_party/blink/renderer/platform/wtf/cross_thread_copier_media.h"
 #include "third_party/blink/renderer/platform/wtf/cross_thread_functional.h"
 #include "third_party/blink/renderer/platform/wtf/functional.h"
+#if BUILDFLAG(ARKWEB_PIP)
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/mediastream/web_media_player_ms_for_include.cc"
+#endif
 
 // Put this macro in a scope to prevent `client_` from being GC'd.
 // This is important for any method that might be called from anywhere
@@ -637,6 +641,11 @@ void WebMediaPlayerMS::OnSurfaceIdUpdated(viz::SurfaceId surface_id) {
   // the size of the video changes.
   if (client_ && !client_->IsAudioElement()) {
     client_->OnPictureInPictureStateChange();
+#if BUILDFLAG(ARKWEB_PIP)
+    // Notify the browser of the new intrinsic size so the PIP window updates
+    // its aspect ratio on device rotation.
+    client_->UpdatePictureInPictureSurface();
+#endif
   }
 }
 

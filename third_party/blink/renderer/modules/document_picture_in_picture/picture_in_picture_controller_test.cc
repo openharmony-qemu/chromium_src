@@ -5,6 +5,7 @@
 #include <memory>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
 #include "base/containers/contains.h"
 #include "base/memory/raw_ptr.h"
 #include "media/mojo/mojom/media_player.mojom-blink.h"
@@ -141,6 +142,17 @@ class MockPictureInPictureSession
   MOCK_METHOD(void,
               UpdateMediaPosition,
               (media_session::mojom::blink::MediaPositionPtr));
+#if BUILDFLAG(ARKWEB_PIP)
+  MOCK_METHOD(void,
+              UpdateForArkWeb,
+              (uint32_t,
+               mojo::PendingAssociatedRemote<media::mojom::blink::MediaPlayer>,
+               const viz::SurfaceId&,
+               const gfx::Size&,
+               bool,
+               mojom::blink::PipVideoOutputMode),
+              (override));
+#endif
 
  private:
   mojo::Receiver<mojom::blink::PictureInPictureSession> receiver_;
@@ -157,6 +169,11 @@ class MockPictureInPictureService
     ON_CALL(*this, StartSession(_, _, _, _, _, _, _, _))
         .WillByDefault(testing::Invoke(
             this, &MockPictureInPictureService::StartSessionInternal));
+#if BUILDFLAG(ARKWEB_PIP)
+    ON_CALL(*this, StartSessionForArkWeb(_, _, _, _, _, _, _, _, _))
+        .WillByDefault(testing::Invoke(
+            this, &MockPictureInPictureService::StartSessionForArkWebInternal));
+#endif
   }
 
   MockPictureInPictureService(const MockPictureInPictureService&) = delete;
@@ -185,6 +202,22 @@ class MockPictureInPictureService
        const gfx::Rect&,
        StartSessionCallback));
 
+#if BUILDFLAG(ARKWEB_PIP)
+  MOCK_METHOD(
+      void,
+      StartSessionForArkWeb,
+      (uint32_t,
+       mojo::PendingAssociatedRemote<media::mojom::blink::MediaPlayer>,
+       const viz::SurfaceId&,
+       const gfx::Size&,
+       bool,
+       mojo::PendingRemote<mojom::blink::PictureInPictureSessionObserver>,
+       const gfx::Rect&,
+       mojom::blink::PipVideoOutputMode,
+       StartSessionForArkWebCallback),
+      (override));
+#endif
+
   MockPictureInPictureSession& Session() { return *session_.get(); }
 
   void StartSessionInternal(
@@ -199,6 +232,26 @@ class MockPictureInPictureService
     source_bounds_ = source_bounds;
     std::move(callback).Run(std::move(session_remote_), gfx::Size());
   }
+
+#if BUILDFLAG(ARKWEB_PIP)
+  void StartSessionForArkWebInternal(
+      uint32_t player_id,
+      mojo::PendingAssociatedRemote<media::mojom::blink::MediaPlayer>
+          player_remote,
+      const viz::SurfaceId& surface_id,
+      const gfx::Size& natural_size,
+      bool show_play_pause_button,
+      mojo::PendingRemote<mojom::blink::PictureInPictureSessionObserver>
+          session_observer,
+      const gfx::Rect& source_bounds,
+      mojom::blink::PipVideoOutputMode /*output_mode*/,
+      StartSessionForArkWebCallback callback) {
+    StartSessionInternal(player_id, std::move(player_remote), surface_id,
+                         natural_size, show_play_pause_button,
+                         std::move(session_observer), source_bounds,
+                         std::move(callback));
+  }
+#endif
 
   const gfx::Rect& source_bounds() const { return source_bounds_; }
 

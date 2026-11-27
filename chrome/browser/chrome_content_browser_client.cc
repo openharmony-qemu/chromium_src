@@ -746,6 +746,10 @@
 #include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_PIP)
+#include "arkweb/chromium_ext/content/browser/picture_in_picture/ohos_video_overlay_window.h"
+#endif
+
 #if BUILDFLAG(ARKWEB_EXT_HTTPS_UPGRADES)
 #include "arkweb/chromium_ext/chrome/browser/ssl/ohos_https_upgrades_interceptor.h"
 #endif
@@ -7278,7 +7282,7 @@ ChromeContentBrowserClient::CreateWindowForVideoPictureInPicture(
   // chrome/browser/ui/views code either from here or from other code in
   // chrome/browser.
 #if BUILDFLAG(ARKWEB_PIP)
-  return nullptr;
+  return content::CreateOhosVideoOverlayWindow(controller);
 #else
   return content::VideoOverlayWindow::Create(controller);
 #endif

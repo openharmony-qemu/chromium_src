@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_PICTURE_IN_PICTURE_PICTURE_IN_PICTURE_SERVICE_IMPL_H_
 #define CONTENT_BROWSER_PICTURE_IN_PICTURE_PICTURE_IN_PICTURE_SERVICE_IMPL_H_
 
+#include "arkweb/build/features/features.h"
 #include "content/common/content_export.h"
 #include "content/public/browser/document_service.h"
 #include "media/mojo/mojom/media_player.mojom.h"
@@ -50,6 +51,19 @@ class CONTENT_EXPORT PictureInPictureServiceImpl final
       mojo::PendingRemote<blink::mojom::PictureInPictureSessionObserver>,
       const gfx::Rect& source_bounds,
       StartSessionCallback) final;
+
+#if BUILDFLAG(ARKWEB_PIP)
+  void StartSessionForArkWeb(
+      uint32_t player_id,
+      mojo::PendingAssociatedRemote<media::mojom::MediaPlayer> player_remote,
+      const viz::SurfaceId& surface_id,
+      const gfx::Size& natural_size,
+      bool show_play_pause_button,
+      mojo::PendingRemote<blink::mojom::PictureInPictureSessionObserver>,
+      const gfx::Rect& source_bounds,
+      blink::mojom::PipVideoOutputMode output_mode,
+      StartSessionForArkWebCallback) final;
+#endif  // BUILDFLAG(ARKWEB_PIP)
 
  private:
   friend class PictureInPictureSession;

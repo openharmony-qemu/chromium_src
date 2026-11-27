@@ -5,6 +5,7 @@
 #ifndef CONTENT_BROWSER_PICTURE_IN_PICTURE_PICTURE_IN_PICTURE_SESSION_H_
 #define CONTENT_BROWSER_PICTURE_IN_PICTURE_PICTURE_IN_PICTURE_SESSION_H_
 
+#include "arkweb/build/features/features.h"
 #include "base/memory/raw_ptr.h"
 #include "content/public/browser/media_player_id.h"
 #include "media/mojo/mojom/media_player.mojom.h"
@@ -52,6 +53,15 @@ class PictureInPictureSession : public blink::mojom::PictureInPictureSession {
       bool show_play_pause_button) final;
   void UpdateMediaPosition(
       const media_session::MediaPosition& media_position) final;
+#if BUILDFLAG(ARKWEB_PIP)
+  void UpdateForArkWeb(
+      uint32_t player_id,
+      mojo::PendingAssociatedRemote<media::mojom::MediaPlayer> player_remote,
+      const viz::SurfaceId& surface_id,
+      const gfx::Size& natural_size,
+      bool show_play_pause_button,
+      blink::mojom::PipVideoOutputMode output_mode) final;
+#endif  // BUILDFLAG(ARKWEB_PIP)
 
   void NotifyWindowResized(const gfx::Size& size);
 

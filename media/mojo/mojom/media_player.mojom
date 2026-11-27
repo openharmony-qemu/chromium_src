@@ -143,8 +143,11 @@ interface MediaPlayer {
   [EnableIf=arkweb_video_assistant]
   SetVideoSurface(int32 widget_id);
 
+  // ArkWeb: the reply is sent once the player has released the pip surface
+  // (its decoder has left the window), so the caller can bind another
+  // producer to the window without racing the codec teardown.
   [EnableIf=arkweb_pip]
-  PipEnable(bool enable);
+  PipEnable(bool enable) => ();
 
   [EnableIf=arkweb_pip]
   PipDown(bool enable);

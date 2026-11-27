@@ -5,6 +5,7 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_WEBAUDIO_AUDIO_CONTEXT_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_WEBAUDIO_AUDIO_CONTEXT_H_
 
+#include <utility>
 #include <atomic>
 
 #include "arkweb/build/features/features.h"
@@ -200,7 +201,11 @@ class MODULES_EXPORT AudioContext final
   void GetVolume(GetVolumeCallback callback) override {}
 #endif // ARKWEB_VIDEO_ASSISTANT
 #if BUILDFLAG(ARKWEB_PIP)
-  void PipEnable(bool enable) override {}
+  void PipEnable(bool enable, PipEnableCallback callback) override {
+    if (callback) {
+      std::move(callback).Run();
+    }
+  }
   void PipDown(bool enable) override {}
   void RequestExitPictureInPicture() override {}
   void NotifyPipResize() override {}

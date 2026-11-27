@@ -294,11 +294,11 @@ PictureInPictureResult VideoPictureInPictureWindowControllerImpl::StartSession(
     mojo::PendingRemote<blink::mojom::PictureInPictureSession>* session_remote,
     gfx::Size* window_size) {
 #if BUILDFLAG(ARKWEB_PIP)
-    pip_media_player_id_ = player_id;
-    return StartSessionExt(
-        service, player_id, std::move(player_remote), surface_id, natural_size,
-        show_play_pause_button, std::move(observer), source_bounds,
-        session_remote, window_size);
+  return StartSessionExt(service, player_id, std::move(player_remote),
+                         surface_id, natural_size, show_play_pause_button,
+                         std::move(observer), source_bounds, session_remote,
+                         window_size,
+                         blink::mojom::PipVideoOutputMode::kDecoderSurface);
 #else
   base::WeakPtr<WebContents> weak_web_contents = web_contents()->GetWeakPtr();
   auto result = GetWebContentsImpl()->EnterPictureInPicture();
@@ -612,10 +612,14 @@ void VideoPictureInPictureWindowControllerImpl::MediaStoppedPlaying(
 
 void VideoPictureInPictureWindowControllerImpl::WebContentsDestroyed() {
 #if BUILDFLAG(ARKWEB_PIP)
+  if (window_) {
+    window_->Close();
+  }
   WebContentsDestroyedExt();
-#endif
+#else
   if (window_)
     window_->Close();
+#endif
 }
 
 void VideoPictureInPictureWindowControllerImpl::OnLeavingPictureInPicture(

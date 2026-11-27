@@ -110,6 +110,11 @@ class BLINK_MODULES_EXPORT WebMediaPlayerMS
   void UnregisterContentsLayer(cc::Layer* layer) override;
   void OnSurfaceIdUpdated(viz::SurfaceId surface_id) override;
 
+#if BUILDFLAG(ARKWEB_PIP)
+  void PipEnable(bool enable) override;
+  void PipEnable(bool enable, base::OnceClosure done_cb) override;
+#endif  // BUILDFLAG(ARKWEB_PIP)
+
   // Playback controls.
   void Play() override;
   void Pause(PauseReason pause_reason) override;

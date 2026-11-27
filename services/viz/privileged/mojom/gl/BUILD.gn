@@ -83,6 +83,10 @@ mojom("gl") {
     enabled_features += [ "arkweb_safebrowsing" ]
   }
 
+  if (arkweb_pip) {
+    enabled_features += [ "arkweb_pip" ]
+  }
+
   cpp_typemaps = [
     {
       types = [

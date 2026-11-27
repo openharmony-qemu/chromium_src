@@ -34,6 +34,7 @@
 #include <optional>
 
 #include "arkweb/build/features/features.h"
+#include "base/functional/callback.h"
 #include "base/memory/scoped_refptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/time/time.h"
@@ -492,6 +493,13 @@ class WebMediaPlayer {
 #endif // ARKWEB_VIDEO_ASSISTANT
 #if BUILDFLAG(ARKWEB_PIP)
   virtual void PipEnable(bool enable) {}
+  // Overload whose closure runs once the player released the pip surface.
+  virtual void PipEnable(bool enable, base::OnceClosure done_cb) {
+    PipEnable(enable);
+    if (done_cb) {
+      std::move(done_cb).Run();
+    }
+  }
   virtual void PipDown(bool enable) {}
 #endif
 #if BUILDFLAG(ARKWEB_MEDIA_DMABUF)

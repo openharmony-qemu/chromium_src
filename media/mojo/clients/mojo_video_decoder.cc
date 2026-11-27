@@ -502,10 +502,7 @@ void MojoVideoDecoder::Stop() {
 
 #if BUILDFLAG(ARKWEB_VIDEO_ASSISTANT)
 void MojoVideoDecoder::SetVideoSurface(int32_t widget_id) {
-  if (has_connection_error_) {
-    return;
-  }
-  remote_decoder_->SetVideoSurface(widget_id);
+  SetVideoSurface(widget_id, base::OnceClosure());
 }
 #endif // ARKWEB_VIDEO_ASSISTANT
 

@@ -797,7 +797,7 @@ class CORE_EXPORT HTMLMediaElement
 
 #if BUILDFLAG(ARKWEB_PIP)
   void PipDown(bool enable) override {}
-  void PipEnable(bool enable) override;
+  void PipEnable(bool enable, PipEnableCallback callback) override;
   void RequestExitPictureInPicture() override {}
   void NotifyPipResize() override {}
   void PipRequestPlay() override {}

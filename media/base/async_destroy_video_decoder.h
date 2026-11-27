@@ -92,6 +92,11 @@ class AsyncDestroyVideoDecoder final : public VideoDecoder {
     DCHECK(wrapped_decoder_);
     wrapped_decoder_->SetVideoSurface(widget_id);
   }
+  void SetVideoSurface(int32_t widget_id,
+                       base::OnceClosure done_cb) override {
+    DCHECK(wrapped_decoder_);
+    wrapped_decoder_->SetVideoSurface(widget_id, std::move(done_cb));
+  }
   void StartPlayingFrom(base::TimeDelta start_timestamp) override {
     DCHECK(wrapped_decoder_);
     wrapped_decoder_->StartPlayingFrom(start_timestamp);

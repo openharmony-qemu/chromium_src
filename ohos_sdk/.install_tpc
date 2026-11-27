@@ -127,20 +127,16 @@ llvm_upgrade() {
   
   if [ ! -d "llvm" ]; then
     tar -xzf $prebuilts_llvm_path
-    rm -rf llvm/lib/aarch64-linux-ohos/libc++.so
-    rm -rf llvm/lib/x86_64-linux-ohos/libc++.so
-    rm -rf llvm/lib/arm-linux-ohos/libc++.so
-    if [ -d "llvm/lib/clang/22" ]; then
-      pushd llvm/lib/clang
-      ln -s 22 current
-      popd
-    fi
     rc=$?
 
     if [ ${rc} -ne 0 ]; then
       echo "ERROR: Failed to extract llvm tarball: ${base_dir}/llvm.tar.gz, result: ${rc}"
       return ${rc}
     fi
+
+    rm -rf llvm/lib/aarch64-linux-ohos/libc++.so
+    rm -rf llvm/lib/x86_64-linux-ohos/libc++.so
+    rm -rf llvm/lib/arm-linux-ohos/libc++.so
 
     rm -rf openharmony/native/llvm
     cp -r llvm openharmony/native/

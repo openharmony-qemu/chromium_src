@@ -893,6 +893,9 @@ void AudioContext::StopRendering() {
     SetContextState(V8AudioContextState::Enum::kClosed);
     GetDeferredTaskHandler().ClearHandlersToBeDeleted();
     keep_alive_.Clear();
+#if BUILDFLAG(ARKWEB_MEDIA)
+    NotifyMediaPausedForAudibleTermination();
+#endif
   }
 }
 
@@ -909,6 +912,9 @@ void AudioContext::SuspendRendering() {
     }
     destination()->GetAudioDestinationHandler().StopRendering();
     SetContextState(V8AudioContextState::Enum::kSuspended);
+#if BUILDFLAG(ARKWEB_MEDIA)
+    NotifyMediaPausedForAudibleTermination();
+#endif
   }
 }
 
@@ -1226,6 +1232,16 @@ bool AudioContext::HandlePreRenderTasks(
 }
 
 void AudioContext::NotifyAudibleAudioStarted() {
+#if BUILDFLAG(ARKWEB_MEDIA)
+  if (audible_start_timestamp_.is_null() &&
+      (ContextState() != V8AudioContextState::Enum::kRunning &&
+       ContextState() != V8AudioContextState::Enum::kInterrupted)) {
+    return;
+  }
+  if (!audible_start_timestamp_.is_null()) {
+    return;
+  }
+#endif
   DCHECK(audible_start_timestamp_.is_null());
   audible_start_timestamp_ = base::TimeTicks::Now();
 
@@ -1272,9 +1288,15 @@ void AudioContext::HandleAudibility(AudioBus* destination_bus) {
     ++total_audible_renders_;
   }
 
+#if BUILDFLAG(ARKWEB_MEDIA)
+  if (was_audible_.load(std::memory_order_relaxed) != is_audible) {
+    // Audibility changed in this render, so report the change.
+    was_audible_.store(is_audible, std::memory_order_relaxed);
+#else
   if (was_audible_ != is_audible) {
     // Audibility changed in this render, so report the change.
     was_audible_ = is_audible;
+#endif
     if (is_audible) {
       PostCrossThreadTask(
           *task_runner_, FROM_HERE,
@@ -1312,7 +1334,15 @@ void AudioContext::ResolvePromisesForUnpause() {
 }
 
 void AudioContext::NotifyAudibleAudioStopped() {
+#if BUILDFLAG(ARKWEB_MEDIA)
+  // May be reached with a null timestamp when the audible period was already
+  // accounted for by the termination-notification path.
+  if (audible_start_timestamp_.is_null()) {
+    return;
+  }
+#else
   DCHECK(!audible_start_timestamp_.is_null());
+#endif
   total_audible_duration_ += base::TimeTicks::Now() - audible_start_timestamp_;
   audible_start_timestamp_ = base::TimeTicks();
 
@@ -1326,13 +1356,55 @@ void AudioContext::NotifyAudibleAudioStopped() {
     media_player_observer_->OnMediaMetadataChanged(
         /*has_audio=*/false, /*has_video=*/false,
         media::MediaContentType::kAmbient);
+#if BUILDFLAG(ARKWEB_MEDIA)
+    media_player_observer_->OnMediaPaused(false);
+#endif
   }
 }
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+void AudioContext::NotifyMediaPausedForAudibleTermination() {
+  if (!was_audible_.exchange(false, std::memory_order_relaxed)) {
+    return;
+  }
+
+  if (!audible_start_timestamp_.is_null()) {
+    total_audible_duration_ +=
+        base::TimeTicks::Now() - audible_start_timestamp_;
+    audible_start_timestamp_ = base::TimeTicks();
+  }
+
+  EnsureAudioContextManagerService();
+  if (audio_context_manager_.is_bound()) {
+    audio_context_manager_->AudioContextAudiblePlaybackStopped(context_id_);
+  }
+
+  EnsureMediaPlayerConnection();
+  if (media_player_observer_.is_bound()) {
+    // Align with the audible-stop path in NotifyAudibleAudioStopped(): report
+    // the metadata as no-audio/no-video before pausing, so the browser side
+    // does not keep stale has_audio=true metadata for this player.
+    media_player_observer_->OnMediaMetadataChanged(
+        /*has_audio=*/false, /*has_video=*/false,
+        media::MediaContentType::kAmbient);
+    media_player_observer_->OnMediaPaused(false);
+  }
+}
+#endif
 
 void AudioContext::EnsureAudioContextManagerService() {
   if (audio_context_manager_.is_bound() || !GetWindow()) {
     return;
   }
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+  // The frame may already be detached when this is called from termination
+  // paths (e.g. StopRendering() during context destruction), where the
+  // window can still be alive but GetFrame() returns nullptr.
+  if (!GetWindow()->GetFrame()) {
+    return;
+  }
+#endif
 
   GetWindow()->GetFrame()->GetBrowserInterfaceBroker().GetInterface(
       mojo::GenericPendingReceiver(
@@ -1687,6 +1759,9 @@ void AudioContext::StartContextInterruption() {
     destination()->GetAudioDestinationHandler().StopRendering();
     should_transition_to_running_after_interruption_ = true;
     SetContextState(V8AudioContextState::Enum::kInterrupted);
+#if BUILDFLAG(ARKWEB_MEDIA)
+    NotifyMediaPausedForAudibleTermination();
+#endif
   }
 
   // If the context is suspended, we don't make the transition to interrupted
@@ -1736,6 +1811,9 @@ void AudioContext::HandleRenderError() {
       DispatchEvent(*Event::Create(event_type_names::kError));
       suspended_by_user_ = false;
       SetContextState(V8AudioContextState::Enum::kSuspended);
+#if BUILDFLAG(ARKWEB_MEDIA)
+      NotifyMediaPausedForAudibleTermination();
+#endif
       return;
     case V8AudioContextState::Enum::kSuspended:
       DispatchEvent(*Event::Create(event_type_names::kError));
@@ -1786,6 +1864,15 @@ void AudioContext::EnsureMediaPlayerConnection() {
   if (media_player_host_.is_bound() || !GetWindow()) {
     return;
   }
+
+#if BUILDFLAG(ARKWEB_MEDIA)
+  // The frame may already be detached when this is called from termination
+  // paths (e.g. StopRendering() during context destruction), where the
+  // window can still be alive but GetFrame() returns nullptr.
+  if (!GetWindow()->GetFrame()) {
+    return;
+  }
+#endif
 
   GetWindow()
       ->GetFrame()

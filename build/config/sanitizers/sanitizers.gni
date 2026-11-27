@@ -550,11 +550,6 @@ template("ubsan_hardening") {
         # just because we built support for a specific sanitizer.
         "-fsanitize-ignore-for-ubsan-feature=${invoker.sanitizer}",
       ]
-      # Keep sanitizer instrumentation and trapping on OHOS SDK Clang 22,
-      # which does not support masking the UBSan feature check.
-      if (llvm_ohos_mainline && clang_version == "22") {
-        cflags -= [ "-fsanitize-ignore-for-ubsan-feature=${invoker.sanitizer}" ]
-      }
       if (defined(invoker.cflags)) {
         cflags += invoker.cflags
       }

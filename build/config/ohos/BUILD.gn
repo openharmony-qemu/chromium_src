@@ -194,20 +194,19 @@ config("runtime_library") {
       ldflags += [ "-L" + rebase_path(
                        "$ohos_toolchain_root/lib/aarch64-linux-ohos",
                        root_build_dir) ]
-      llvm_version = "22"
       ldflags +=
           [ "-L" + rebase_path(
-                "$ohos_toolchain_root/lib/clang/$llvm_version/lib/aarch64-linux-ohos",
+                "$ohos_toolchain_root/lib/clang/current/lib/aarch64-linux-ohos",
                 root_build_dir) ]
 
-      libclang_rt_file = "$ohos_toolchain_root/lib/clang/$llvm_version/lib/aarch64-linux-ohos/libclang_rt.builtins.a"
+      libclang_rt_file = "$ohos_toolchain_root/lib/clang/current/lib/aarch64-linux-ohos/libclang_rt.builtins.a"
 
       if (is_asan) {
-        libasan_file = "$ohos_toolchain_root/lib/clang/$llvm_version/lib/aarch64-linux-ohos/libclang_rt.asan.so"
+        libasan_file = "$ohos_toolchain_root/lib/clang/current/lib/aarch64-linux-ohos/libclang_rt.asan.so"
         libs += [ rebase_path(libasan_file) ]
       }
       if (is_hwasan) {
-        libasan_file = "$ohos_toolchain_root/lib/clang/$llvm_version/lib/aarch64-linux-ohos/libclang_rt.hwasan.so"
+        libasan_file = "$ohos_toolchain_root/lib/clang/current/lib/aarch64-linux-ohos/libclang_rt.hwasan.so"
         libs += [ rebase_path(libasan_file) ]
         dynamic_linker = "/lib/ld-musl-aarch64-asan.so.1"
       }

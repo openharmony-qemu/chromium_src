@@ -117,6 +117,9 @@ class VIZ_SERVICE_EXPORT SkiaOutputSurfaceImpl : public SkiaOutputSurface {
   void SetVSyncDisplayID(int64_t display_id) override;
   void SetDisplayTransformHint(gfx::OverlayTransform transform) override;
   gfx::OverlayTransform GetDisplayTransform() override;
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  void SetResizeDegraded(bool degraded) override;
+#endif
   void SwapBuffers(OutputSurfaceFrame frame) override;
   void SetNeedsSwapSizeNotifications(
       bool needs_swap_size_notifications) override;
@@ -433,6 +436,13 @@ class VIZ_SERVICE_EXPORT SkiaOutputSurfaceImpl : public SkiaOutputSurface {
   // applied to the frame content. The transform can be rotations in 90 degree
   // increments or flips.
   gfx::OverlayTransform display_transform_ = gfx::OVERLAY_TRANSFORM_NONE;
+
+#if BUILDFLAG(ARKWEB_ROTATE_RESIZE)
+  // When true, GetDisplayTransform() returns NONE to degrade swapchain
+  // rotation to GPU pre-rotation during active viewport resize.
+  // Accessed on the viz compositor thread only.
+  bool resize_degraded_ = false;
+#endif
 
   // |impl_on_gpu| is created and destroyed on the GPU thread by a posted task
   // from SkiaOutputSurfaceImpl::Initialize and SkiaOutputSurfaceImpl::dtor. So

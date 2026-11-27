@@ -16,6 +16,9 @@
 #include "gpu/command_buffer/service/memory_tracking.h"
 #include "gpu/command_buffer/service/shared_context_state.h"
 #include "gpu/config/gpu_finch_features.h"
+#if BUILDFLAG(ARKWEB_VULKAN)
+#include "arkweb/chromium_ext/gpu/config/gpu_finch_features_ext.h"
+#endif
 #include "gpu/vulkan/vulkan_fence_helper.h"
 #include "gpu/vulkan/vulkan_function_pointers.h"
 #include "gpu/vulkan/vulkan_implementation.h"
@@ -324,13 +327,25 @@ bool SkiaOutputDeviceVulkan::Initialize() {
   capabilities_.supports_post_sub_buffer = true;
   capabilities_.supports_target_damage = true;
   capabilities_.orientation_mode = OutputSurface::OrientationMode::kHardware;
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_VULKAN)
+#if BUILDFLAG(IS_ANDROID)
   // With vulkan, if the chrome is launched in landscape mode, the chrome is
   // always blank until chrome window is rotated once. Workaround this problem
   // by using logic rotation mode.
   // TODO(crbug.com/40711137): use hardware orientation mode for vulkan,
   if (features::IsUsingVulkan())
     capabilities_.orientation_mode = OutputSurface::OrientationMode::kLogic;
+#endif
+#if BUILDFLAG(ARKWEB_VULKAN)
+  // DSS requires hardware orientation mode so that swapchain preTransform
+  // takes effect (preTransform == currentTransform enables display server
+  // hardware composition). The `web.ohos.dss.rotation` system parameter is
+  // the single runtime gate (same param also gates
+  // CompositorUtils::SetTransformHint). Default "false" degrades to kLogic
+  // (GPU pre-rotation); set to "true" to keep kHardware for DSS.
+  if (features::IsUsingVulkan() &&
+      !features::IsArkWebVulkanRotationDssEnabled()) {
+    capabilities_.orientation_mode = OutputSurface::OrientationMode::kLogic;
+  }
 #endif
   capabilities_.damage_area_from_skia_output_device = true;
 

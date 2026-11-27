@@ -126,6 +126,7 @@ component("compositor") {
 
   if (is_arkweb) {
     sources += arkweb_ui_compositor_sources
+    deps += [ "//ohos_glue:ohos_adapter_glue_source" ]
   }
 }
 

@@ -211,6 +211,16 @@ VIZ_COMMON_EXPORT bool IsEvictUnlockFrameEnabled();
 VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kDelegatedCompositingOhos);
 VIZ_COMMON_EXPORT bool IsDelegatedCompositingFeatureEnabledOhos();
 #endif
+
+#if BUILDFLAG(IS_OHOS)
+// Cloud-push kill switch for the BeginPaint paint-lifecycle guard
+// (see SkiaRenderer: FinishDrawingRenderPass / PrepareRenderPassOverlay
+// null-canvas handling). Enabled by default; cloud config can disable it
+// via --disable-features=BeginPaintLifecycleGuard if the guard itself
+// misbehaves in the field.
+VIZ_COMMON_EXPORT BASE_DECLARE_FEATURE(kBeginPaintLifecycleGuard);
+VIZ_COMMON_EXPORT bool IsBeginPaintLifecycleGuardEnabled();
+#endif  // BUILDFLAG(IS_OHOS)
 }  // namespace features
 
 #endif  // COMPONENTS_VIZ_COMMON_FEATURES_H_

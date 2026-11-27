@@ -102,8 +102,18 @@ SkCanvas* FakeSkiaOutputSurface::BeginPaintCurrentFrame() {
   auto& sk_surface = sk_surfaces_[AggregatedRenderPassId{0}];
   DCHECK(sk_surface);
   DCHECK_EQ(current_render_pass_id_, AggregatedRenderPassId{0u});
+#if BUILDFLAG(IS_OHOS)
+  paint_open_ = true;
+#endif
   return sk_surface->getCanvas();
 }
+
+#if BUILDFLAG(IS_OHOS)
+bool FakeSkiaOutputSurface::HasOpenPaint() const {
+  DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
+  return paint_open_;
+}
+#endif
 
 void FakeSkiaOutputSurface::MakePromiseSkImage(
     ImageContext* image_context,
@@ -162,6 +172,9 @@ SkCanvas* FakeSkiaOutputSurface::BeginPaintRenderPass(
   DCHECK_EQ(current_render_pass_id_, AggregatedRenderPassId{0u});
 
   mailbox_pass_ids_.insert_or_assign(mailbox, id);
+#if BUILDFLAG(IS_OHOS)
+  paint_open_ = true;
+#endif
   auto& sk_surface = sk_surfaces_[id];
 
   if (!sk_surface) {
@@ -186,6 +199,9 @@ void FakeSkiaOutputSurface::EndPaint(
     const gfx::Rect& update_rect,
     bool is_overlay) {
   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
+#if BUILDFLAG(IS_OHOS)
+  paint_open_ = false;
+#endif
   skgpu::ganesh::FlushAndSubmit(sk_surfaces_[current_render_pass_id_]);
   current_render_pass_id_ = AggregatedRenderPassId{0};
 

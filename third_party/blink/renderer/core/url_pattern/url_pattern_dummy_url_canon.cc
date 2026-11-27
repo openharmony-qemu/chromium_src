@@ -6,6 +6,7 @@
 
 #include <ranges>
 
+#include "arkweb/build/features/features.h"
 #include "components/url_pattern/url_pattern_util.h"
 #include "third_party/blink/renderer/platform/bindings/exception_state.h"
 #include "third_party/blink/renderer/platform/weborigin/kurl.h"
@@ -13,6 +14,9 @@
 #include "third_party/blink/renderer/platform/wtf/text/strcat.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_utf8_adaptor.h"
 #include "url/url_canon.h"
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+#include "url/url_features.h"
+#endif
 #include "url/url_util.h"
 
 namespace blink::url_pattern_dummy_url_canon {
@@ -245,7 +249,20 @@ base::expected<String, String> CanonicalizePortInternal(const String& protocol,
     return base::ok(input);
   }
 
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
+  // Using the HTTPS dummy URL results in deletion of the default port number
+  // (443), use a dummy scheme to avoid this. The dummy non-special scheme is
+  // only usable when the standard compliant non-special scheme URL parsing is
+  // enabled; otherwise it is parsed as a path URL and its port is dropped as
+  // well.
+  constexpr const char kDummyNonSpecialScheme[] = "dummy";
+  KURL dummy_url(url::IsUsingStandardCompliantNonSpecialSchemeURLParsing()
+                     ? StrCat({kDummyNonSpecialScheme,
+                               kDummyUrlWithoutSchemeName})
+                     : kDummyUrl);
+#else
   KURL dummy_url(kDummyUrl);
+#endif
   if (!protocol.empty() && !dummy_url.SetProtocol(protocol)) {
     return base::unexpected(
         blink::StrCat({"Invalid protocol '", protocol, "'."}));

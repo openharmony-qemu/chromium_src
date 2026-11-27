@@ -412,6 +412,13 @@ BASE_FEATURE(kEvictUnlockFrame,
 BASE_FEATURE(kDelegatedCompositingOhos, base::FEATURE_ENABLED_BY_DEFAULT);
 #endif  // BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
 
+#if BUILDFLAG(IS_OHOS)
+// Cloud-push kill switch for the BeginPaint paint-lifecycle guard.
+BASE_FEATURE(kBeginPaintLifecycleGuard,
+             "BeginPaintLifecycleGuard",
+             base::FEATURE_ENABLED_BY_DEFAULT);
+#endif  // BUILDFLAG(IS_OHOS)
+
 int DrawQuadSplitLimit() {
   constexpr int kDefaultDrawQuadSplitLimit = 5;
   constexpr int kMinDrawQuadSplitLimit = 1;
@@ -616,4 +623,10 @@ bool IsDelegatedCompositingFeatureEnabledOhos() {
   return base::FeatureList::IsEnabled(kDelegatedCompositingOhos);
 }
 #endif  // BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
+
+#if BUILDFLAG(IS_OHOS)
+bool IsBeginPaintLifecycleGuardEnabled() {
+  return base::FeatureList::IsEnabled(kBeginPaintLifecycleGuard);
+}
+#endif  // BUILDFLAG(IS_OHOS)
 }  // namespace features

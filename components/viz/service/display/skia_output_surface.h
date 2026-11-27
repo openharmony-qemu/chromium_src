@@ -127,6 +127,15 @@ class VIZ_SERVICE_EXPORT SkiaOutputSurface : public OutputSurface,
       const gfx::Rect& update_rect,
       bool is_overlay) = 0;
 
+#if BUILDFLAG(IS_OHOS)
+  // Returns true if a paint has been started by BeginPaint*() and not yet
+  // finished by EndPaint(). Callers use this on failure paths to decide whether
+  // EndPaint() may be called: BeginPaint*() can fail before a paint is created
+  // (nothing to close), or can return a null canvas while a paint is already
+  // open (the paint must be closed).
+  virtual bool HasOpenPaint() const = 0;
+#endif
+
   // Make a promise SkImage from a render pass id. The render pass has been
   // painted with BeginPaintRenderPass and FinishPaintRenderPass. The format
   // and mipmap must match arguments used for BeginPaintRenderPass() to paint

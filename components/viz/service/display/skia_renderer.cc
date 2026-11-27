@@ -1447,6 +1447,24 @@ void SkiaRenderer::BeginDrawingRenderPass(
         /*is_overlay=*/backing.is_scanout, backing.mailbox);
   }
 
+#if BUILDFLAG(IS_OHOS)
+  // BeginPaint* can fail (e.g. invalid GrSurfaceCharacterization after the
+  // context was lost). Bail out without touching |current_canvas_|; quads are
+  // skipped by the null check in DoDrawQuad(), and FinishDrawingRenderPass()
+  // closes the paint with failed=true if one is open. This early return is
+  // unconditional: continuing with a null canvas would dereference it in the
+  // HDR color-conversion path below even when the guard is disabled. Only
+  // the |current_render_pass_update_rect_| bookkeeping is gated by
+  // kBeginPaintLifecycleGuard so cloud config can disable the paint-lifecycle
+  // guard without a software update.
+  if (!current_canvas_) {
+    if (features::IsBeginPaintLifecycleGuardEnabled()) {
+      current_render_pass_update_rect_ = render_pass_update_rect;
+    }
+    return;
+  }
+#endif
+
   if (is_root && debug_settings_->show_overdraw_feedback) {
     current_canvas_ = skia_output_surface_->RecordOverdrawForCurrentPaint();
   }
@@ -3496,6 +3514,27 @@ void SkiaRenderer::FinishDrawingRenderPass() {
   if (!current_canvas_) {
 #if BUILDFLAG(IS_OHOS)
     LOG(ERROR) << "SkiaRenderer::FinishDrawingRenderPass:current_canvas_ is null";
+    // A null canvas has two possible origins: BeginPaint* failed before a
+    // paint was created, or a paint exists but its canvas is unusable. Only
+    // close the paint when one is actually open, so EndPaint's
+    // CHECK(current_paint_) invariant is preserved.
+    // Guarded by kBeginPaintLifecycleGuard so cloud config can disable the
+    // paint-lifecycle guard without a software update.
+    if (features::IsBeginPaintLifecycleGuardEnabled()) {
+      batched_quads_.clear();
+      batched_draw_regions_.clear();
+      batched_cdt_matrices_.clear();
+      hdr_color_conversion_layer_reset_.reset();
+      if (skia_output_surface_->HasOpenPaint()) {
+        const bool is_root_render_pass =
+            current_frame()->current_render_pass ==
+            current_frame()->root_render_pass;
+        const bool is_overlay =
+            skia_output_surface_->capabilities().renderer_allocates_images &&
+            is_root_render_pass;
+        EndPaint(current_render_pass_update_rect_, /*failed=*/true, is_overlay);
+      }
+    }
 #endif
     return;
   }
@@ -4077,6 +4116,20 @@ void SkiaRenderer::PrepareRenderPassOverlay(
     if (!current_canvas_) {
       DLOG(ERROR)
           << "BeginPaintRenderPass() in PrepareRenderPassOverlay() failed.";
+#if BUILDFLAG(IS_OHOS)
+      // BeginPaintRenderPass() can emplace a paint and still return a null
+      // canvas (e.g. the recorder's canvas is unusable). Close it right here
+      // with failed=true so the next BeginPaint*() doesn't hit
+      // CHECK(!current_paint_). The common failure paths return before the
+      // paint is emplaced, in which case there is nothing to close.
+      // Guarded by kBeginPaintLifecycleGuard so cloud config can disable the
+      // paint-lifecycle guard without a software update.
+      if (features::IsBeginPaintLifecycleGuardEnabled() &&
+          skia_output_surface_->HasOpenPaint()) {
+        EndPaint(gfx::Rect(dst_overlay_backing.size), /*failed=*/true,
+                 /*is_overlay=*/true);
+      }
+#endif
       return;
     }
 

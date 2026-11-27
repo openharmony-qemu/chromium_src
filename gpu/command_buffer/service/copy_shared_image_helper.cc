@@ -145,7 +145,7 @@ bool CopyPixelsToTexture(
 
   gfx::Size source_size = source_shared_image->size();
   gfx::Rect source_rect(x, y, width, height);
-  if (!gfx::Rect(source_size).Contains(source_rect)) {
+  if (source_rect.IsEmpty() || !gfx::Rect(source_size).Contains(source_rect)) {
     return false;
   }
 
@@ -255,7 +255,7 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
 
   gfx::Size dest_size = dest_shared_image->size();
   gfx::Rect dest_rect(xoffset, yoffset, dst_width, dst_height);
-  if (!gfx::Rect(dest_size).Contains(dest_rect)) {
+  if (dest_rect.IsEmpty() || !gfx::Rect(dest_size).Contains(dest_rect)) {
     return base::unexpected(GLError(GL_INVALID_VALUE, "glCopySubTexture",
                                     "destination texture bad dimensions."));
   }
@@ -334,7 +334,7 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
 
   gfx::Size source_size = source_shared_image->size();
   gfx::Rect source_rect(x, y, src_width, src_height);
-  if (!gfx::Rect(source_size).Contains(source_rect)) {
+  if (source_rect.IsEmpty() || !gfx::Rect(source_size).Contains(source_rect)) {
     return base::unexpected(GLError(GL_INVALID_VALUE, "glCopySubTexture",
                                     "source texture bad dimensions."));
   }
@@ -494,7 +494,7 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImageToGLTexture(
 
   gfx::Size source_size = source_shared_image->size();
   gfx::Rect source_rect(src_x, src_y, width, height);
-  if (!gfx::Rect(source_size).Contains(source_rect)) {
+  if (source_rect.IsEmpty() || !gfx::Rect(source_size).Contains(source_rect)) {
     return base::unexpected<GLError>(GLError(GL_INVALID_VALUE,
                                              "glCopySharedImageToTexture",
                                              "source texture bad dimensions."));
@@ -572,7 +572,7 @@ bool GraphiteImageReadPixels(GraphiteSharedContext* graphite_shared_context,
 
   // TODO(crbug.com/40942998): Once all src rects are required to be contained
   // in the image, the !Contains branch can be removed.
-  if (!src_image_bounds.Contains(src_rect)) {
+  if (src_rect.IsEmpty() || !src_image_bounds.Contains(src_rect)) {
     src_rect.Intersect(src_image_bounds);
     if (src_rect.IsEmpty()) {
       // NOTE: This is consistent with SkImage::readPixels on a Ganesh image,
@@ -594,7 +594,7 @@ bool GraphiteImageReadPixels(GraphiteSharedContext* graphite_shared_context,
     // src_rect.Intersect(src_image_bounds) should ensure this call skips the
     // !Contains branch and actually reads the pixels. Check here to prevent
     // infinite recursion.
-    CHECK(src_image_bounds.Contains(src_rect));
+    CHECK(!src_rect.IsEmpty() && src_image_bounds.Contains(src_rect));
     return GraphiteImageReadPixels(graphite_shared_context, std::move(sk_image),
                                    src_surface_origin, src_rect.x(),
                                    src_rect.y(), subset_dst_info,
@@ -708,6 +708,18 @@ base::expected<void, GLError> CopySharedImageHelper::ReadPixels(
     return base::unexpected(GLError(GL_INVALID_OPERATION,
                                     "glReadbackImagePixels",
                                     "Couldn't create SkImage for reading."));
+  }
+
+  // Reject empty rects. Otherwise they would be treated as a successful no-op
+  // and the caller could report unwritten pixels as valid.
+  gfx::Rect src_rect(src_x, src_y, dst_info.width(), dst_info.height());
+  if (src_rect.IsEmpty()) {
+    source_scoped_access->ApplyBackendSurfaceEndState();
+    shared_context_state_->SubmitIfNecessary(
+        std::move(end_semaphores),
+        source_scoped_access->NeedGraphiteContextSubmit());
+    return base::unexpected(GLError(GL_INVALID_VALUE, "glReadbackImagePixels",
+                                    "Trying to read empty rect."));
   }
 
   // TODO(crbug.com/40942998): Add back src_rect validation once renderer passes

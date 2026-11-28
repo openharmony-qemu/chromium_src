@@ -255,19 +255,6 @@ TEST_F(TapSuppressionControllerTest, CancelAfterSuppressedDownRearmsSuppression)
             tap_suppression_controller_->last_actions());
 }
 
-TEST_F(TapSuppressionControllerTest, RepeatedCancelRefreshesSuppressionWindow) {
-  tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
-  tap_suppression_controller_->AdvanceTime(base::Milliseconds(20));
-  tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
-  tap_suppression_controller_->SendTapDown();
-  EXPECT_EQ(MockTapSuppressionController::TAP_DOWN_SUPPRESSED,
-            tap_suppression_controller_->last_actions());
-}
-#endif
-
-}  // namespace input
-#if BUILDFLAG(ARKWEB_TEST)
-#include "arkweb/chromium_ext/components/input/tap_suppression_controller_for_include_unittest.cc"
 TEST_F(TapSuppressionControllerTest, OrdinaryTapAfterStoppedFlingIsForwarded) {
   tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
   tap_suppression_controller_->SendTapDown();

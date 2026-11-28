@@ -32,19 +32,11 @@ void TapSuppressionController::GestureFlingCancelStoppedFling() {
   base::TimeTicks event_time = Now();
 #if BUILDFLAG(IS_ARKWEB)
   const State previous_state = state_;
-  // Each cancelled active fling starts a new suppression sequence, even when
-  // the previous touch stopped a fling and then started another scroll.
-  if (state_ != DISABLED) {
-    fling_cancel_time_ = event_time;
-    state_ = LAST_CANCEL_STOPPED_FLING;
-  }
-  LOG(INFO) << "FlingTapDebug cancel_stopped_fling controller=" << this
-            << " state_before=" << previous_state << " state_after=" << state_;
-#else
+#endif
   switch (state_) {
     case DISABLED:
-    case SUPPRESSING_TAPS:
       break;
+    case SUPPRESSING_TAPS:
     case NOTHING:
       fling_cancel_time_ = event_time;
       state_ = LAST_CANCEL_STOPPED_FLING;
@@ -52,6 +44,9 @@ void TapSuppressionController::GestureFlingCancelStoppedFling() {
     case LAST_CANCEL_STOPPED_FLING:
       break;
   }
+#if BUILDFLAG(IS_ARKWEB)
+  LOG(INFO) << "FlingTapDebug cancel_stopped_fling controller=" << this
+            << " state_before=" << previous_state << " state_after=" << state_;
 #endif
 }
 

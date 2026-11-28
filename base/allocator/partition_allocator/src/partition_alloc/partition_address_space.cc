@@ -108,6 +108,10 @@ constinit PartitionAddressSpace::PoolSetup PartitionAddressSpace::setup_;
 size_t PartitionAddressSpace::zero_segment_size_ = 0;
 #endif
 
+#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE) && PA_BUILDFLAG(IS_OHOS)
+bool PartitionAddressSpace::is_core_pool_size_reduced_ = false;
+#endif
+
 #if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE) && !PA_BUILDFLAG(IS_OHOS)
 #if !PA_BUILDFLAG(IS_IOS)
 #error Dynamic pool size is only supported on iOS.
@@ -146,7 +150,7 @@ bool PartitionAddressSpace::IsIOSTestProcess() {
 
   return has_suffix("Runner") || has_suffix("ios_web_view_inttests");
 }
-#endif  // PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
+#endif  // PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE) && !PA_BUILDFLAG(IS_OHOS)
 
 void PartitionAddressSpace::Init() {
   if (IsInitialized()) {
@@ -158,13 +162,31 @@ void PartitionAddressSpace::Init() {
 #endif
 
   size_t core_pool_size = CorePoolSize();
+
+#if PA_CONFIG(MOVE_METADATA_OUT_OF_GIGACAGE) && PA_BUILDFLAG(IS_OHOS)
+#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
+  setup_.metadata_region_size_ =
+      std::max(kConfigurablePoolMaxSize, core_pool_size);
+#endif
+#endif
+
   auto map_base_pages = [&](const size_t pool_size) {
+#if PA_CONFIG(MOVE_METADATA_OUT_OF_GIGACAGE) && PA_BUILDFLAG(IS_OHOS)
+    // OHOS reserves the regular pool, BRP pool, and metadata in one range.
+    uintptr_t new_base_address =
+        AllocPages(pool_size + MetadataRegionSize(), pool_size,
+                   PageAccessibilityConfiguration(
+                       PageAccessibilityConfiguration::kInaccessible),
+                   PageTag::kPartitionAlloc);
+    return new_base_address;
+#else
     uintptr_t new_base_address =
         AllocPages(pool_size, pool_size,
                    PageAccessibilityConfiguration(
                        PageAccessibilityConfiguration::kInaccessible),
                    PageTag::kPartitionAlloc);
     return new_base_address;
+#endif
   };
 
   size_t glued_pool_sizes = core_pool_size * 2;
@@ -172,7 +194,7 @@ void PartitionAddressSpace::Init() {
   // conveniently taken care of by the last guard page of the regular pool.
   setup_.regular_pool_base_address_ = map_base_pages(glued_pool_sizes);
 
-#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
+#if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE) && !PA_BUILDFLAG(IS_OHOS)
   // On iOS we attempt to decrease the pool size, so we can collect metrics on
   // frequency and to "gracefully" handle such a situation, since we have
   // evidence it sometimes occurs.
@@ -454,7 +476,11 @@ void PartitionAddressSpace::UninitForTesting() {
 #endif  // !PA_BUILDFLAG(IS_OHOS)
   setup_.metadata_region_start_ = kUninitializedPoolBaseAddress;
 #if PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
+#if PA_BUILDFLAG(IS_OHOS)
+  setup_.metadata_region_size_ = 0;
+#else
   metadata_region_size_ = 0;
+#endif
   is_core_pool_size_reduced_ = false;
 #endif  // PA_CONFIG(DYNAMICALLY_SELECT_POOL_SIZE)
   for (size_t i = 0; i < kMaxPoolHandle; ++i) {
@@ -542,7 +568,13 @@ void PartitionAddressSpace::InitMetadataRegionAndOffsets() {
   // in Init(). Derive the start address from the existing allocation.
   PA_DCHECK(RegularPoolBase() != kUninitializedPoolBaseAddress);
   PA_DCHECK(BRPPoolBase() != kUninitializedPoolBaseAddress);
-  metadata_region_start_ = RegularPoolBase() + CorePoolSize() * 2;
+  setup_.metadata_region_start_ = RegularPoolBase() + CorePoolSize() * 2;
+  setup_.offsets_to_metadata_[kRegularPoolHandle] =
+      setup_.metadata_region_start_ - RegularPoolBase() +
+      MetadataInnerOffset(kRegularPoolHandle);
+  setup_.offsets_to_metadata_[kBRPPoolHandle] =
+      setup_.metadata_region_start_ - BRPPoolBase() +
+      MetadataInnerOffset(kBRPPoolHandle);
 #else
   uintptr_t address =
       AllocPages(MetadataRegionSize(), PageAllocationGranularity(),
@@ -562,6 +594,7 @@ void PartitionAddressSpace::InitMetadataRegionAndOffsets() {
       address - RegularPoolBase() + MetadataInnerOffset(kRegularPoolHandle);
   setup_.offsets_to_metadata_[kBRPPoolHandle] =
       address - BRPPoolBase() + MetadataInnerOffset(kBRPPoolHandle);
+#endif  // PA_BUILDFLAG(IS_OHOS)
 
   // ConfigurablePool has not been initialized yet at this time.
   setup_.offsets_to_metadata_[kConfigurablePoolHandle] = SystemPageSize();

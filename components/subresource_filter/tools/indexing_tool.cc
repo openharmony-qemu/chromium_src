@@ -72,7 +72,7 @@ bool IndexAndWriteRuleset(const base::FilePath& unindexed_path,
       indexer.AddStyleRuleFromProto(rule);
     }
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-    for (const auto& rule : ruleset_chunk.css_rules()) {
+    for (const auto& rule : ruleset_chunk.style_rules()) {
       if (!indexer.AddCssRule(rule)) {
         ++num_unsupported_css_rules;
       } else {

@@ -122,8 +122,8 @@ class UnindexedRulesetTestBuilder {
 
 #if BUILDFLAG(ARKWEB_ADBLOCK)
   bool AddCssRule(const std::string& selector, bool is_allowlist = false) {
-    proto::CssRule rule;
-    rule.set_css_selector(selector);
+    proto::StyleRule rule;
+    rule.set_selector(selector);
     rule.set_semantics(proto::RULE_SEMANTICS_BLOCKLIST);
     if (is_allowlist)
       rule.set_semantics(proto::RULE_SEMANTICS_ALLOWLIST);
@@ -142,12 +142,12 @@ class UnindexedRulesetTestBuilder {
     return true;
   }
 
-  const std::vector<proto::CssRule>& css_rules() const { return css_rules_; }
+  const std::vector<proto::StyleRule>& css_rules() const { return css_rules_; }
 #endif
  private:
   std::vector<proto::UrlRule> url_rules_;
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-  std::vector<proto::CssRule> css_rules_;
+  std::vector<proto::StyleRule> css_rules_;
 #endif
   std::vector<proto::StyleRule> style_rules_;
   std::string ruleset_contents_;
@@ -285,16 +285,17 @@ TEST(UnindexedRulesetTest, ReadCorruptedInput) {
 }
 
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-bool IsCssRulesetValid(const std::string& ruleset_contents,
-                       const std::vector<proto::CssRule>& expected_css_rules) {
+bool IsCssRulesetValid(
+    const std::string& ruleset_contents,
+    const std::vector<proto::StyleRule>& expected_css_rules) {
   google::protobuf::io::ArrayInputStream array_input(ruleset_contents.data(),
                                                      ruleset_contents.size());
   UnindexedRulesetReader reader(&array_input);
   proto::FilteringRules chunk;
-  std::vector<proto::CssRule> read_rules;
+  std::vector<proto::StyleRule> read_rules;
   while (reader.ReadNextChunk(&chunk)) {
-    read_rules.insert(read_rules.end(), chunk.css_rules().begin(),
-                      chunk.css_rules().end());
+    read_rules.insert(read_rules.end(), chunk.style_rules().begin(),
+                      chunk.style_rules().end());
   }
   if (base::checked_cast<size_t>(reader.num_bytes_read()) !=
       ruleset_contents.size()) {

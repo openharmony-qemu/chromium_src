@@ -84,7 +84,7 @@ class UnindexedRulesetWriter {
   bool AddStyleRule(const url_pattern_index::proto::StyleRule& rule);
 
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-  bool AddCssRule(const url_pattern_index::proto::CssRule& rule);
+  bool AddCssRule(const url_pattern_index::proto::StyleRule& rule);
 #endif
 
   // Finalizes the serialization of the unindexed ruleset, i.e., writes the

@@ -118,8 +118,8 @@ class TestRulesetCreator {
                                      TestRuleset* ruleset);
 
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-  url_pattern_index::proto::CssRule MakeCssRule(std::string_view suffix,
-                             bool is_allowlist = false);
+  url_pattern_index::proto::StyleRule MakeCssRule(std::string_view suffix,
+                                                  bool is_allowlist = false);
   void CreateCssRulesetWithPathSuffix(std::string_view suffix,
                                    TestRulesetPair* test_ruleset_pair);
   // Same as above, but only creates an unindexed ruleset.
@@ -132,10 +132,10 @@ class TestRulesetCreator {
                                      int num_of_suffixes,
                                      TestRulesetPair* test_ruleset_pair);
   void CreateRulesetWithCssRules(
-      const std::vector<url_pattern_index::proto::CssRule>& rules,
+      const std::vector<url_pattern_index::proto::StyleRule>& rules,
       TestRulesetPair* test_ruleset_pair);
   void CreateUnindexedRulesetWithCssRules(
-      const std::vector<url_pattern_index::proto::CssRule>& rules,
+      const std::vector<url_pattern_index::proto::StyleRule>& rules,
       TestRuleset* test_unindexed_ruleset);
 #endif
  private:

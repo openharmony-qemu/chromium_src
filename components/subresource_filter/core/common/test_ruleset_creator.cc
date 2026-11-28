@@ -210,7 +210,7 @@ void TestRulesetCreator::CreateTestRulesetFromContents(
 
 #if BUILDFLAG(ARKWEB_ADBLOCK)
 std::vector<uint8_t> SerializeUnindexedRulesetWithMultipleCssRules(
-    const std::vector<proto::CssRule>& rules) {
+    const std::vector<proto::StyleRule>& rules) {
   std::string ruleset_contents;
   google::protobuf::io::StringOutputStream output(&ruleset_contents);
   UnindexedRulesetWriter ruleset_writer(&output);
@@ -223,7 +223,7 @@ std::vector<uint8_t> SerializeUnindexedRulesetWithMultipleCssRules(
 }
 
 std::vector<uint8_t> SerializeIndexedRulesetWithMultipleCssRules(
-    const std::vector<proto::CssRule>& rules) {
+    const std::vector<proto::StyleRule>& rules) {
   ArkWebRulesetIndexerExt indexer;
   for (const auto& rule : rules) {
     EXPECT_TRUE(indexer.AddCssRule(rule));
@@ -233,7 +233,7 @@ std::vector<uint8_t> SerializeIndexedRulesetWithMultipleCssRules(
 }
 
 void TestRulesetCreator::CreateRulesetWithCssRules(
-    const std::vector<proto::CssRule>& rules,
+    const std::vector<proto::StyleRule>& rules,
     TestRulesetPair* test_ruleset_pair) {
   ASSERT_NO_FATAL_FAILURE(CreateTestRulesetFromContents(
       SerializeUnindexedRulesetWithMultipleCssRules(rules),
@@ -244,16 +244,17 @@ void TestRulesetCreator::CreateRulesetWithCssRules(
 }
 
 void TestRulesetCreator::CreateUnindexedRulesetWithCssRules(
-    const std::vector<proto::CssRule>& rules,
+    const std::vector<proto::StyleRule>& rules,
     TestRuleset* test_unindexed_ruleset) {
   ASSERT_NO_FATAL_FAILURE(CreateTestRulesetFromContents(
       SerializeUnindexedRulesetWithMultipleCssRules(rules),
       test_unindexed_ruleset));
 }
 
-proto::CssRule TestRulesetCreator::MakeCssRule(std::string_view suffix, bool is_allowlist) {
-  proto::CssRule rule;
-  rule.set_css_selector(std::string(suffix));
+proto::StyleRule TestRulesetCreator::MakeCssRule(std::string_view suffix,
+                                                 bool is_allowlist) {
+  proto::StyleRule rule;
+  rule.set_selector(std::string(suffix));
   rule.set_semantics(is_allowlist ? proto::RULE_SEMANTICS_ALLOWLIST
                                   : proto::RULE_SEMANTICS_BLOCKLIST);
   return rule;
@@ -263,7 +264,7 @@ void TestRulesetCreator::CreateCssRulesetWithPathSuffix(
     std::string_view suffix,
     TestRulesetPair* test_ruleset_pair) {
   CHECK(test_ruleset_pair);
-  proto::CssRule rule = MakeCssRule(suffix);
+  proto::StyleRule rule = MakeCssRule(suffix);
   CreateRulesetWithCssRules({rule}, test_ruleset_pair);
 }
 
@@ -271,7 +272,7 @@ void TestRulesetCreator::CreateUnindexedRulesetWithPathSuffix(
     std::string_view suffix,
     TestRuleset* test_unindexed_ruleset) {
   CHECK(test_unindexed_ruleset);
-  proto::CssRule rule = MakeCssRule(suffix);
+  proto::StyleRule rule = MakeCssRule(suffix);
   ASSERT_NO_FATAL_FAILURE(
       CreateUnindexedRulesetWithCssRules({rule}, test_unindexed_ruleset));
 }
@@ -280,7 +281,7 @@ void TestRulesetCreator::CreateCssRulesetWithSubstrings(
     std::vector<std::string_view> substrings,
     TestRulesetPair* test_ruleset_pair) {
   CHECK(test_ruleset_pair);
-  std::vector<proto::CssRule> rules;
+  std::vector<proto::StyleRule> rules;
   for (const auto& substring : substrings) {
     rules.push_back(MakeCssRule(substring));
   }
@@ -292,9 +293,9 @@ void TestRulesetCreator::CreateCssRulesetWithManySuffixes(
     int num_of_suffixes,
     TestRulesetPair* test_ruleset_pair) {
   CHECK(test_ruleset_pair);
-  std::vector<proto::CssRule> rules;
+  std::vector<proto::StyleRule> rules;
   for (int i = 0; i < num_of_suffixes; ++i) {
-    proto::CssRule rule;
+    proto::StyleRule rule;
     std::string current_suffix =
         std::string(suffix) + '_' + base::NumberToString(i);
     rules.push_back(MakeCssRule(current_suffix));

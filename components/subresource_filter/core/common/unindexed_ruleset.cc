@@ -76,9 +76,9 @@ bool UnindexedRulesetWriter::IsPendingChunkEmpty() const {
 bool UnindexedRulesetWriter::Finish() {
   CHECK(!had_error());
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-  const bool success =
-      (!pending_chunk_.url_rules_size() && !pending_chunk_.css_rules_size()) ||
-      WritePendingChunk();
+  const bool success = (!pending_chunk_.url_rules_size() &&
+                        !pending_chunk_.style_rules_size()) ||
+                       WritePendingChunk();
 #else
   const bool success = IsPendingChunkEmpty() || WritePendingChunk();
 #endif
@@ -91,7 +91,8 @@ bool UnindexedRulesetWriter::Finish() {
 bool UnindexedRulesetWriter::WritePendingChunk() {
   CHECK(!had_error());
 #if BUILDFLAG(ARKWEB_ADBLOCK)
-  DCHECK_GT(pending_chunk_.url_rules_size() || pending_chunk_.css_rules_size(), 0);
+  DCHECK_GT(
+      pending_chunk_.url_rules_size() || pending_chunk_.style_rules_size(), 0);
 #else
   CHECK(!IsPendingChunkEmpty());
 #endif

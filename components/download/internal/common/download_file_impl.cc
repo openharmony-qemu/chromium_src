@@ -522,7 +522,14 @@ void DownloadFileImpl::RenameWithRetryInternal(
     new_path = base::GetUniquePath(new_path);
   }
 
+#if BUILDFLAG(ARKWEB_EXT_DOWNLOAD)
+  // a cross-volume move of the sparse
+  // parallel-download intermediate would materialize the holes as a full
+  // copy; the ext layer copies only the real data segments instead.
+  DownloadInterruptReason reason = file_.RenameSparseAware(new_path);
+#else
   DownloadInterruptReason reason = file_.Rename(new_path);
+#endif
 
 #if BUILDFLAG(ENTERPRISE_CONTENT_ANALYSIS)
   // Handle the case where the file is shorter due to deobfuscation.

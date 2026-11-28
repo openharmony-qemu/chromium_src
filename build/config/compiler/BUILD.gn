@@ -598,14 +598,6 @@ config("compiler") {
         cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
       }
     }
-    # The OHOS SDK's Clang 22 does not support inlining-chain diagnostics.
-    if (llvm_ohos_mainline && clang_version == "22" && !is_wasm) {
-      if (is_win) {
-        cflags -= [ "/clang:-fdiagnostics-show-inlining-chain" ]
-      } else {
-        cflags -= [ "-fdiagnostics-show-inlining-chain" ]
-      }
-    }
     if (diagnostics_print_source_range_info && !is_win) {
       cflags += [ "-fdiagnostics-print-source-range-info" ]
     }
@@ -643,13 +635,6 @@ config("compiler") {
       cflags += [ "-fno-lifetime-dse" ]
     }
 
-    if (llvm_ohos_mainline && clang_version == "22" && !is_wasm) {
-      cflags -= [ "-fno-lifetime-dse" ]
-    }
-
-    # remove flag split-threshold-for-reg-with-hint and instcombine-lower-dbg-declare
-    # it's not supported in clang <= 17 on ohos toolchain.
-    if (default_toolchain != "//build/toolchain/ohos:ohos_clang_arm64") {
     # TODO(hans): Remove this once Clang generates better optimized debug info
     # by default. https://crbug.com/765793
     cflags += [
@@ -679,7 +664,6 @@ config("compiler") {
         }
       }
     }
-    }
 
     # TODO(crbug.com/40192287): Investigate why/if this should be needed.
     if (is_win) {
@@ -692,8 +676,7 @@ config("compiler") {
     # TODO(crbug.com/376278218): This causes segfault on Linux ARM builds.
     # It also causes segfault on Linux s390x:
     # https://github.com/llvm/llvm-project/issues/149511
-    if (is_linux && use_lld && !llvm_ohos_mainline &&
-        current_cpu != "arm" && current_cpu != "s390x") {
+    if (is_linux && use_lld && current_cpu != "arm" && current_cpu != "s390x") {
       cflags += [ "-Wa,--crel,--allow-experimental-crel" ]
     }
   }

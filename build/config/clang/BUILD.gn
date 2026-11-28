@@ -250,7 +250,6 @@ template("clang_lib") {
         _dir = "aix"
         _suffix = "-powerpc64"
       } else if (is_ohos) {
-        clang_version = "22"
         if (current_cpu == "x64") {
           _dir = "x86_64-linux-ohos"
         } else if (current_cpu == "arm") {

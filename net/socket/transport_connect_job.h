@@ -103,7 +103,9 @@ class NET_EXPORT_PRIVATE TransportSocketParams
 #endif
 };
 
-HostPortPair ToLegacyDestinationEndpoint(const TransportSocketParams::Endpoint& endpoint);
+// Chromium 157 keeps separate file-local implementations.
+// HostPortPair ToLegacyDestinationEndpoint(const
+// TransportSocketParams::Endpoint& endpoint);
 
 // TransportConnectJob handles the host resolution necessary for socket creation
 // and the transport (likely TCP) connect. TransportConnectJob also has fallback

@@ -4227,7 +4227,7 @@ void RenderFrameImpl::DidCommitNavigation(
   if (!forwarder_registered) {
     forwarder_registered = true;
     SetHiSysEventForwarder(base::BindRepeating(
-        [](const std::string& event_name, base::Value::Dict info) {
+        [](const std::string& event_name, base::DictValue info) {
           DfxEventSender::GetInstance()->ReportHiSysEvent(event_name,
                                                           std::move(info));
         }));

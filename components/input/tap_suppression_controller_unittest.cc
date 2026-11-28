@@ -267,3 +267,8 @@ TEST_F(TapSuppressionControllerTest, OrdinaryTapAfterStoppedFlingIsForwarded) {
             tap_suppression_controller_->last_actions());
 }
 #endif
+
+}  // namespace input
+#if BUILDFLAG(ARKWEB_TEST)
+#include "arkweb/chromium_ext/components/input/tap_suppression_controller_for_include_unittest.cc"
+#endif

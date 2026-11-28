@@ -196,14 +196,14 @@ class GLOzoneEGLHeadless : public GLOzoneEGL {
 #if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
   std::unique_ptr<NativePixmapGLBinding> ImportNativePixmap(
       scoped_refptr<gfx::NativePixmap> pixmap,
-      viz::SharedImageFormat plane_format,
-      gfx::BufferPlane plane,
-      gfx::Size plane_size,
+      viz::SharedImageFormat format,
+      std::optional<int> plane_index,
+      gfx::Size size,
       const gfx::ColorSpace& color_space,
       GLenum target,
       GLuint texture_id) override {
-    return NativePixmapEGLBinding::Create(pixmap, plane_format, plane, plane_size,
-                                          color_space, target, texture_id);
+    return NativePixmapEGLBinding::Create(
+        pixmap, format, plane_index, size, color_space, target, texture_id);
   }
 #endif
 

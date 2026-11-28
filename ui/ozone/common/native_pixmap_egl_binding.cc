@@ -13,11 +13,10 @@
 #include "base/numerics/safe_conversions.h"
 #include "ui/gfx/linux/drm_util_linux.h"
 #include "ui/gl/gl_bindings.h"
-#include "ui/gl/buffer_format_utils.h"
 #include "ui/gl/gl_surface_egl.h"
 #include "ui/gl/scoped_binders.h"
 #if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
-#include "ui/gl/ohos/native_buffer_utils.h"
+#include "arkweb/chromium_ext/ui/gl/ohos/native_buffer_utils.h"
 #endif
 
 
@@ -128,6 +127,10 @@ bool NativePixmapEGLBinding::InitializeFromNativePixmap(
     return false;
   }
 
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+  egl_image_ = gl::ohos::CreateEGLImage(
+      static_cast<EGLClientBuffer>(pixmap->GetWindowBuffer()));
+#else
   gfx::Size plane_size =
       plane_index_ ? format_.GetPlaneSize(*plane_index_, size_) : size_;
 
@@ -253,7 +256,11 @@ bool NativePixmapEGLBinding::InitializeFromNativePixmap(
   egl_image_ =
       gl::MakeScopedEGLImage(EGL_NO_CONTEXT, EGL_LINUX_DMA_BUF_EXT,
                              static_cast<EGLClientBuffer>(nullptr), &attrs[0]);
+#endif
   if (!egl_image_.get()) {
+#if BUILDFLAG(ARKWEB_HEIF_SUPPORT)
+    LOG(ERROR) << "[HeifSupport] egl_image_ is EGL_NO_IMAGE_KHR.";
+#endif
     return false;
   }
 

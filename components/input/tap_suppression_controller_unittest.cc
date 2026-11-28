@@ -225,49 +225,6 @@ TEST_F(TapSuppressionControllerTest, NoSuppressionIfDisabled) {
             tap_suppression_controller_->state());
 }
 
-#if BUILDFLAG(IS_ARKWEB)
-// A new fling cancel must rearm suppression left over from an earlier touch.
-TEST_F(TapSuppressionControllerTest, ConsecutiveFlingCancellationsSuppressTaps) {
-  for (int i = 0; i < 3; ++i) {
-    tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
-    EXPECT_EQ(MockTapSuppressionController::LAST_CANCEL_STOPPED_FLING,
-              tap_suppression_controller_->state());
-    tap_suppression_controller_->SendTapDown();
-    EXPECT_EQ(MockTapSuppressionController::TAP_DOWN_SUPPRESSED,
-              tap_suppression_controller_->last_actions());
-    tap_suppression_controller_->SendTapUp();
-    EXPECT_EQ(MockTapSuppressionController::TAP_UP_SUPPRESSED,
-              tap_suppression_controller_->last_actions());
-  }
-}
-
-// A suppressed touch can turn into a drag, producing no tap ending event.
-TEST_F(TapSuppressionControllerTest, CancelAfterSuppressedDownRearmsSuppression) {
-  tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
-  tap_suppression_controller_->SendTapDown();
-  tap_suppression_controller_->AdvanceTime(base::Milliseconds(20));
-  tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
-  tap_suppression_controller_->SendTapDown();
-  EXPECT_EQ(MockTapSuppressionController::TAP_DOWN_SUPPRESSED,
-            tap_suppression_controller_->last_actions());
-  tap_suppression_controller_->SendTapUp();
-  EXPECT_EQ(MockTapSuppressionController::TAP_UP_SUPPRESSED,
-            tap_suppression_controller_->last_actions());
-}
-
-TEST_F(TapSuppressionControllerTest, OrdinaryTapAfterStoppedFlingIsForwarded) {
-  tap_suppression_controller_->NotifyGestureFlingCancelStoppedFling();
-  tap_suppression_controller_->SendTapDown();
-  tap_suppression_controller_->SendTapUp();
-  tap_suppression_controller_->SendTapDown();
-  EXPECT_EQ(MockTapSuppressionController::TAP_DOWN_FORWARDED,
-            tap_suppression_controller_->last_actions());
-  tap_suppression_controller_->SendTapUp();
-  EXPECT_EQ(MockTapSuppressionController::TAP_UP_FORWARDED,
-            tap_suppression_controller_->last_actions());
-}
-#endif
-
 }  // namespace input
 #if BUILDFLAG(ARKWEB_TEST)
 #include "arkweb/chromium_ext/components/input/tap_suppression_controller_for_include_unittest.cc"

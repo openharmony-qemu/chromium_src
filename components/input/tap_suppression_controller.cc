@@ -4,7 +4,6 @@
 
 #include "components/input/tap_suppression_controller.h"
 
-#include "base/logging.h"
 #include "base/notreached.h"
 #include "base/trace_event/trace_event.h"
 
@@ -18,21 +17,12 @@ TapSuppressionController::TapSuppressionController(const Config& config)
 #if BUILDFLAG(IS_ARKWEB)
       tapSuppressionEnabled_(config.enabled),
 #endif
-      max_cancel_to_down_time_(config.max_cancel_to_down_time) {
-#if BUILDFLAG(IS_ARKWEB)
-  LOG(INFO) << "FlingTapDebug init controller=" << this
-            << " enabled=" << config.enabled
-            << " window_ms=" << max_cancel_to_down_time_.InMilliseconds();
-#endif
-}
+      max_cancel_to_down_time_(config.max_cancel_to_down_time) {}
 
 TapSuppressionController::~TapSuppressionController() = default;
 
 void TapSuppressionController::GestureFlingCancelStoppedFling() {
   base::TimeTicks event_time = Now();
-#if BUILDFLAG(IS_ARKWEB)
-  const State previous_state = state_;
-#endif
   switch (state_) {
     case DISABLED:
       break;
@@ -44,61 +34,41 @@ void TapSuppressionController::GestureFlingCancelStoppedFling() {
     case LAST_CANCEL_STOPPED_FLING:
       break;
   }
-#if BUILDFLAG(IS_ARKWEB)
-  LOG(INFO) << "FlingTapDebug cancel_stopped_fling controller=" << this
-            << " state_before=" << previous_state << " state_after=" << state_;
-#endif
 }
 
 bool TapSuppressionController::ShouldSuppressTapDown() {
   base::TimeTicks event_time = Now();
-#if BUILDFLAG(IS_ARKWEB)
-  const State previous_state = state_;
-#endif
-  bool suppress = false;
   switch (state_) {
     case DISABLED:
     case NOTHING:
-      break;
+      return false;
     case LAST_CANCEL_STOPPED_FLING:
-      suppress = (event_time - fling_cancel_time_) < max_cancel_to_down_time_;
-      state_ = suppress ? SUPPRESSING_TAPS : NOTHING;
-      break;
+      if ((event_time - fling_cancel_time_) < max_cancel_to_down_time_) {
+        state_ = SUPPRESSING_TAPS;
+        return true;
+      } else {
+        state_ = NOTHING;
+        return false;
+      }
     // Stop suppressing tap end events.
     case SUPPRESSING_TAPS:
       state_ = NOTHING;
-      break;
-    default:
-      NOTREACHED() << "Invalid state";
+      return false;
   }
-#if BUILDFLAG(IS_ARKWEB)
-  LOG(INFO) << "FlingTapDebug tap_down controller=" << this
-            << " state_before=" << previous_state << " state_after=" << state_
-            << " cancel_age_ms="
-            << (fling_cancel_time_.is_null()
-                    ? -1
-                    : (event_time - fling_cancel_time_).InMilliseconds())
-            << " suppress=" << suppress;
-#endif
-  return suppress;
+  NOTREACHED() << "Invalid state";
 }
 
 bool TapSuppressionController::ShouldSuppressTapEnd() {
-  bool suppress = false;
   switch (state_) {
     case DISABLED:
     case NOTHING:
-      break;
+      return false;
     case LAST_CANCEL_STOPPED_FLING:
+      return true;
     case SUPPRESSING_TAPS:
-      suppress = true;
-      break;
+      return true;
   }
-#if BUILDFLAG(IS_ARKWEB)
-  LOG(INFO) << "FlingTapDebug tap_end controller=" << this << " state=" << state_
-            << " suppress=" << suppress;
-#endif
-  return suppress;
+  return false;
 }
 
 base::TimeTicks TapSuppressionController::Now() {

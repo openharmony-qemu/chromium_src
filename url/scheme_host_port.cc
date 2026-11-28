@@ -93,11 +93,11 @@ bool IsValidInput(std::string_view scheme,
     if (url::IsUsingStandardCompliantNonSpecialSchemeURLParsing()) {
       // If the flag is enabled, a host can be empty for non-special URLs.
       // Therefore, we don't check a host nor port.
-      if (base::Contains(GetLocalSchemes(), scheme)) {
+      if (std::ranges::contains(GetLocalSchemes(), scheme)) {
         return true;
       }
     } else {
-      if (base::Contains(GetLocalSchemes(), scheme) && host.empty() &&
+      if (std::ranges::contains(GetLocalSchemes(), scheme) && host.empty() &&
           port == 0) {
         return true;
       }

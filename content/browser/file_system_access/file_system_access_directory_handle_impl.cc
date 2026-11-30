@@ -202,13 +202,20 @@ void FileSystemAccessDirectoryHandleImpl::GetFileResolved(
     return;
   }
 
-  if (base::FeatureList::IsEnabled(
-          features::kFileSystemAccessDirectoryIterationBlocklistCheck) &&
-      manager()->permission_context()) {
+  const bool should_check_write =
+      create && base::FeatureList::IsEnabled(
+                    features::kFileSystemAccessWriteBlocklistCheck);
+  const bool should_check_sensitive_entry =
+      should_check_write ||
+      base::FeatureList::IsEnabled(
+          features::kFileSystemAccessDirectoryIterationBlocklistCheck);
+  if (should_check_sensitive_entry && manager()->permission_context()) {
     // While this directory handle already has obtained the permission and
     // checked for the blocklist, a child symlink file may have been created
     // since then, pointing to a blocklisted file or directory.  Check for
-    // sensitive entry access, which is run on the resolved path.
+    // sensitive entry access, which is run on the resolved path. When
+    // `create` is true, this is a programmatic write and must also enforce
+    // write-specific blocklist rules.
     PathInfo path_info{
         child_url.type() == storage::FileSystemType::kFileSystemTypeLocal
             ? PathType::kLocal
@@ -216,7 +223,8 @@ void FileSystemAccessDirectoryHandleImpl::GetFileResolved(
         child_url.path(), basename};
     manager()->permission_context()->ConfirmSensitiveEntryAccess(
         context().storage_key.origin(), path_info, HandleType::kFile,
-        UserAction::kNone, context().frame_id,
+        should_check_write ? UserAction::kProgrammaticWrite : UserAction::kNone,
+        context().frame_id,
         base::BindOnce(&FileSystemAccessDirectoryHandleImpl::DoGetFile,
                        weak_factory_.GetWeakPtr(), basename, create, child_url,
                        std::move(callback)));
@@ -339,6 +347,23 @@ void FileSystemAccessDirectoryHandleImpl::GetDirectoryResolved(
   }
 
   if (create) {
+    if (base::FeatureList::IsEnabled(
+            features::kFileSystemAccessWriteBlocklistCheck) &&
+        manager()->permission_context()) {
+      PathInfo path_info{
+          child_url.type() == storage::FileSystemType::kFileSystemTypeLocal
+              ? PathType::kLocal
+              : PathType::kExternal,
+          child_url.path(), basename};
+      manager()->permission_context()->ConfirmSensitiveEntryAccess(
+          context().storage_key.origin(), path_info, HandleType::kDirectory,
+          UserAction::kProgrammaticWrite, context().frame_id,
+          base::BindOnce(
+              &FileSystemAccessDirectoryHandleImpl::
+                  DidVerifySensitiveEntryAccessForGetDirectory,
+              weak_factory_.GetWeakPtr(), child_url, std::move(callback)));
+      return;
+    }
     // If `create` is true, write permission is required unconditionally, i.e.
     // even if the file already exists. This is intentional, and matches the
     // behavior that is specified in the spec.
@@ -675,6 +700,36 @@ void FileSystemAccessDirectoryHandleImpl::GetDirectoryWithWritePermission(
                      std::move(callback)),
       child_url,
       /*exclusive=*/false, /*recursive=*/false);
+}
+
+void FileSystemAccessDirectoryHandleImpl::
+    DidVerifySensitiveEntryAccessForGetDirectory(
+        const storage::FileSystemURL& child_url,
+        GetDirectoryCallback callback,
+        FileSystemAccessPermissionContext::SensitiveEntryResult
+            sensitive_entry_result) {
+  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+  if (sensitive_entry_result != SensitiveEntryResult::kAllowed) {
+    std::move(callback).Run(
+        file_system_access_error::FromStatus(
+            blink::mojom::FileSystemAccessStatus::kSecurityError),
+        mojo::NullRemote());
+    return;
+  }
+
+  // If `create` is true, write permission is required unconditionally, i.e.
+  // even if the file already exists. This is intentional, and matches the
+  // behavior that is specified in the spec.
+  RunWithPermission(
+      blink::mojom::FileSystemAccessPermissionMode::kReadWrite,
+      base::BindOnce(
+          &FileSystemAccessDirectoryHandleImpl::GetDirectoryWithWritePermission,
+          weak_factory_.GetWeakPtr(), child_url),
+      base::BindOnce([](blink::mojom::FileSystemAccessErrorPtr result,
+                        GetDirectoryCallback callback) {
+        std::move(callback).Run(std::move(result), mojo::NullRemote());
+      }),
+      std::move(callback));
 }
 
 #if BUILDFLAG(IS_ANDROID)

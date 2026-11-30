@@ -14,6 +14,7 @@
 
 #include "base/auto_reset.h"
 #include "base/base_paths.h"
+#include "base/feature_list.h"
 #include "base/files/file_path.h"
 #include "base/files/file_util.h"
 #include "base/json/values_util.h"
@@ -118,6 +119,7 @@ using FileRequestData =
     FileSystemAccessPermissionRequestManager::FileRequestData;
 using RequestAccess = FileSystemAccessPermissionRequestManager::Access;
 using HandleType = content::FileSystemAccessPermissionContext::HandleType;
+using UserAction = content::FileSystemAccessPermissionContext::UserAction;
 using PersistedGrantStatus =
     ChromeFileSystemAccessPermissionContext::PersistedGrantStatus;
 using GrantType = ChromeFileSystemAccessPermissionContext::GrantType;
@@ -359,6 +361,14 @@ base::FilePath NormalizeFilePathForBlocklist(const base::FilePath& path,
 
 using BlockType = ChromeFileSystemAccessPermissionContext::BlockType;
 
+// ChromeOS supports multi-user sign-in. `base::DIR_HOME` only returns the
+// profile path for the primary user, the first user to sign in. We want to use
+// the `profile_path` instead since that is associated with the user that
+// initiated this blocklist check.
+//
+// TODO(crbug.com/375490221): Improve the ChromeOS blocklist logic.
+constexpr bool kUseProfilePathForDirHome = BUILDFLAG(IS_CHROMEOS);
+
 std::unique_ptr<ChromeFileSystemAccessPermissionContext::BlockPathRules>
 GenerateBlockPaths(bool should_normalize_file_path) {
   static constexpr ChromeFileSystemAccessPermissionContext::BlockPath
@@ -389,10 +399,47 @@ GenerateBlockPaths(bool should_normalize_file_path) {
           // And limit access to ~/.gnupg as well.
           {base::DIR_HOME, FILE_PATH_LITERAL(".gnupg"),
            BlockType::kBlockAllChildren},
+          // ~/.config holds configuration for many cross-platform tools, so
+          // block it on all platforms, see crbug.com/569012015.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".config"),
+           BlockType::kBlockAllChildren},
           // ~/.cache holds caches and virtual environments for cross-platform
           // tools, so block it on all platforms, see crbug.com/577400245.
           {base::DIR_HOME, FILE_PATH_LITERAL(".cache"),
            BlockType::kBlockAllChildren},
+          // Shell startup files in the home directory, including the ones read
+          // by Git Bash on Windows, see crbug.com/558362029.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".bash_profile"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".bash_login"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".bashrc"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".profile"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".zshenv"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".zprofile"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".zshrc"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".zlogin"),
+           BlockType::kBlockAllChildren},
+          // Block write access to */.git by default (covering .git directory
+          // and gitfile creation, config, hooks, modules, commondir,
+          // worktrees, info, and arbitrary subdirectories);
+          // `ShouldBlockAccessToGitPath()` carves out safe repository data,
+          // ref, and index paths under an existing .git directory so
+          // web-based Git clients (e.g. isomorphic-git) continue to work. See
+          // crbug.com/465668234, crbug.com/553115714, crbug.com/571913154,
+          // crbug.com/572269631, and crbug.com/577352729.
+          {kNoBasePathKey, FILE_PATH_LITERAL(".git"), BlockType::kBlockWrite,
+           /*is_suffix=*/true},
+          // Block write access to */.mvn, which holds Maven project and JVM
+          // configuration (such as jvm.config, maven.config, and
+          // extensions.xml), see crbug.com/578500839.
+          {kNoBasePathKey, FILE_PATH_LITERAL(".mvn"), BlockType::kBlockWrite,
+           /*is_suffix=*/true},
 #if BUILDFLAG(IS_WIN)
           // Some Windows specific directories to block, basically all apps, the
           // operating system itself, as well as configuration data for apps.
@@ -416,6 +463,10 @@ GenerateBlockPaths(bool should_normalize_file_path) {
           // Block access to /System/Volumes (internal system and container
           // volumes).
           {kNoBasePathKey, FILE_PATH_LITERAL("/System/Volumes"),
+           BlockType::kBlockAllChildren},
+          // Block access to devices via /dev, matching Linux, see
+          // crbug.com/569012543.
+          {kNoBasePathKey, FILE_PATH_LITERAL("/dev"),
            BlockType::kBlockAllChildren},
           {base::DIR_APP_DATA, nullptr, BlockType::kBlockAllChildren},
           // Block access to the current bundle directory.
@@ -462,19 +513,60 @@ GenerateBlockPaths(bool should_normalize_file_path) {
            BlockType::kBlockAllChildren},
           {kNoBasePathKey, FILE_PATH_LITERAL("/etc"),
            BlockType::kBlockAllChildren},
-          // And block all of ~/.config, matching the similar restrictions on
-          // mac
-          // and windows.
-          {base::DIR_HOME, FILE_PATH_LITERAL(".config"),
+          // And runtime data in /run, including per-session runtime directories
+          // (/run/user/<uid>, the default $XDG_RUNTIME_DIR), see
+          // crbug.com/577376424.
+          {kNoBasePathKey, FILE_PATH_LITERAL("/run"),
            BlockType::kBlockAllChildren},
           // Block ~/.dbus as well, just in case, although there probably isn't
           // much
           // a website can do with access to that directory and its contents.
           {base::DIR_HOME, FILE_PATH_LITERAL(".dbus"),
            BlockType::kBlockAllChildren},
-          // Also block base::DIR_CACHE to cover $XDG_CACHE_HOME overrides on Linux
-          // and ChromeOS, and the app cache directory on Android.
+          // Block per-user application data, see crbug.com/561996724.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".local/share"),
+           BlockType::kBlockAllChildren},
+          // Block the legacy per-user fontconfig configuration, see
+          // crbug.com/559780982. The current location is under ~/.config.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".fonts.conf"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".fonts.conf.d"),
+           BlockType::kBlockAllChildren},
+          // Block the per-user NSS database, see crbug.com/557367241.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".pki"),
+           BlockType::kBlockAllChildren},
+          // And block all of ~/.cache, matching the similar restrictions on
+          // mac and windows.
           {base::DIR_CACHE, nullptr, BlockType::kBlockAllChildren},
+#endif
+#if BUILDFLAG(IS_OHOS)
+          // OHOS is Linux-based but does not define OS_LINUX, so the
+          // Linux-only block above is not compiled. Block the system paths
+          // and legacy per-user fontconfig configuration that apply to OHOS.
+          {kNoBasePathKey, FILE_PATH_LITERAL("/dev"),
+           BlockType::kBlockAllChildren},
+          {kNoBasePathKey, FILE_PATH_LITERAL("/proc"),
+           BlockType::kBlockAllChildren},
+          {kNoBasePathKey, FILE_PATH_LITERAL("/sys"),
+           BlockType::kBlockAllChildren},
+          {kNoBasePathKey, FILE_PATH_LITERAL("/etc"),
+           BlockType::kBlockAllChildren},
+          // Block runtime data, see crbug.com/577376424.
+          {kNoBasePathKey, FILE_PATH_LITERAL("/run"),
+           BlockType::kBlockAllChildren},
+          // Block per-user application data, see crbug.com/561996724.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".local/share"),
+           BlockType::kBlockAllChildren},
+          // Block the legacy per-user fontconfig configuration, see
+          // crbug.com/559780982.
+          {base::DIR_HOME, FILE_PATH_LITERAL(".fonts.conf"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".fonts.conf.d"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".fontconfig"),
+           BlockType::kBlockAllChildren},
+          {base::DIR_HOME, FILE_PATH_LITERAL(".fonts"),
+           BlockType::kBlockAllChildren},
 #endif
 #if BUILDFLAG(IS_ANDROID)
           {base::DIR_ANDROID_APP_DATA, nullptr, BlockType::kBlockAllChildren},
@@ -483,18 +575,18 @@ GenerateBlockPaths(bool should_normalize_file_path) {
           // XDG_CONFIG_HOME when it is not set ~/.config?
       };
 
-  // ChromeOS supports multi-user sign-in. base::DIR_HOME only returns the
-  // profile path for the primary user, the first user to sign in. We want to
-  // use the `profile_path` instead since that's associated with user that
-  // initiated this blocklist check.
-  //
-  // TODO(crbug.com/375490221): Improve the ChromeOS blocklist logic.
-  constexpr bool kUseProfilePathForDirHome = BUILDFLAG(IS_CHROMEOS);
   // Populate the hard-coded rules.
   auto block_path_rules = std::make_unique<
       ChromeFileSystemAccessPermissionContext::BlockPathRules>();
 
   for (const auto& blocked_path : kBlockPaths) {
+    if (blocked_path.is_suffix) {
+      // Suffix-based rules are stored as-is for runtime suffix matching.
+      block_path_rules->block_path_rules_.emplace_back(
+          base::FilePath(blocked_path.path), blocked_path.type,
+          /*is_suffix=*/true);
+      continue;
+    }
     base::FilePath path;
     if (blocked_path.base_path_key != kNoBasePathKey) {
       if (kUseProfilePathForDirHome &&
@@ -515,12 +607,142 @@ GenerateBlockPaths(bool should_normalize_file_path) {
       DCHECK(blocked_path.path);
       path = base::FilePath(blocked_path.path);
     }
-    block_path_rules->block_path_rules_.emplace_back(
-        NormalizeFilePathForBlocklist(path, should_normalize_file_path),
-        blocked_path.type);
+    base::FilePath normalized_path =
+        NormalizeFilePathForBlocklist(path, should_normalize_file_path);
+    if (blocked_path.base_path_key == base::DIR_HOME && !blocked_path.path) {
+      block_path_rules->home_path_ = normalized_path;
+    }
+    block_path_rules->block_path_rules_.emplace_back(std::move(normalized_path),
+                                                     blocked_path.type);
   }
 
   return block_path_rules;
+}
+
+// If `path` is a hidden dot-file or dot-directory (`.*`) directly under
+// `home_dir` (or a descendant of one), returns that direct child path under
+// `home_dir`. Otherwise returns an empty `base::FilePath`.
+base::FilePath GetBlockedHomeDotPath(const base::FilePath& path,
+                                     const base::FilePath& home_dir) {
+  base::FilePath relative_path;
+  if (!home_dir.empty() && home_dir.AppendRelativePath(path, &relative_path)) {
+    std::vector<base::FilePath::StringType> relative_components =
+        relative_path.GetComponents();
+    if (!relative_components.empty()) {
+      const auto& direct_child_name = relative_components[0];
+      if (direct_child_name.starts_with(FILE_PATH_LITERAL('.')) &&
+          direct_child_name != base::FilePath::kCurrentDirectory &&
+          direct_child_name != base::FilePath::kParentDirectory) {
+        return home_dir.Append(direct_child_name);
+      }
+    }
+  }
+  return base::FilePath();
+}
+
+// Checks if write access (`kSave` or `kProgrammaticWrite`) to `path` should be
+// blocked by a `*/.git` rule rooted at `git_dir`.
+//
+// Creating or overwriting the `.git` entry itself (directory or gitfile
+// pointer) is always blocked, as are configuration, hook, submodule, worktree,
+// `commondir`, and `objects/info` paths that control what Git executes. A
+// narrow allowlist of repository data, ref, and index paths under an existing
+// `.git` directory remains writable so web-based Git clients (e.g.
+// isomorphic-git) continue to work.
+bool ShouldBlockAccessToGitPath(const base::FilePath& git_dir,
+                                const base::FilePath& path,
+                                HandleType handle_type) {
+  base::FilePath relative_path;
+  if (!git_dir.AppendRelativePath(path, &relative_path) ||
+      relative_path.ReferencesParent()) {
+    return true;
+  }
+
+  const std::vector<base::FilePath::StringType> rel_components =
+      relative_path.GetComponents();
+  // `FilePath(".").GetComponents()` is empty when `path` is `<repo>/.git/.`.
+  if (rel_components.empty()) {
+    return true;
+  }
+
+  for (const auto& component : rel_components) {
+    if (component == base::FilePath::kCurrentDirectory ||
+        base::FilePath::CompareEqualIgnoreCase(component,
+                                               FILE_PATH_LITERAL(".git"))) {
+      return true;
+    }
+  }
+
+  // Subtrees under `.git` whose contents hold repository data, refs, or
+  // reflogs rather than executable hooks or configuration.
+  static constexpr base::FilePath::StringViewType kAllowedGitDirectories[] = {
+      FILE_PATH_LITERAL("objects"),
+      FILE_PATH_LITERAL("refs"),
+      FILE_PATH_LITERAL("reftable"),
+      FILE_PATH_LITERAL("logs"),
+  };
+  for (const auto& allowed_dir : kAllowedGitDirectories) {
+    if (base::FilePath::CompareEqualIgnoreCase(rel_components[0],
+                                               allowed_dir)) {
+      if (rel_components.size() == 1) {
+        return handle_type != HandleType::kDirectory;
+      }
+      // Block `.git/objects/info` (such as `alternates` and
+      // `http-alternates`), which can redirect object lookups outside the
+      // repository.
+      if (allowed_dir == FILE_PATH_LITERAL("objects") &&
+          base::FilePath::CompareEqualIgnoreCase(rel_components[1],
+                                                 FILE_PATH_LITERAL("info"))) {
+        return true;
+      }
+      return false;
+    }
+  }
+
+  // Top-level files (and atomic lock/staging files) directly under `.git` that
+  // web-based Git clients (e.g. isomorphic-git) update during normal staging,
+  // commit, checkout, branch, fetch, and merge workflows. These files are safe
+  // to allow because Git parses them strictly as binary index entries, hex
+  // object IDs, `ref:` targets, or plain-text commit messages; unlike
+  // `config`, `hooks/*`, `commondir`, `gitdir`, or `objects/info/alternates`,
+  // they cannot configure external commands or redirect Git's
+  // repository/object lookup.
+  if (rel_components.size() == 1 && handle_type == HandleType::kFile) {
+    static constexpr base::FilePath::StringViewType kAllowedGitFiles[] = {
+        // Staging area updated by `add`, `checkout`, and `reset`.
+        FILE_PATH_LITERAL("index"),
+        FILE_PATH_LITERAL("index.lock"),
+        // Compacted ref table (`<oid> <refname>`) updated by `fetch` / `gc`.
+        FILE_PATH_LITERAL("packed-refs"),
+        FILE_PATH_LITERAL("packed-refs.lock"),
+        FILE_PATH_LITERAL("packed-refs.new"),
+        // Shallow-clone commit boundary OIDs updated by shallow `fetch`.
+        FILE_PATH_LITERAL("shallow"),
+        FILE_PATH_LITERAL("shallow.lock"),
+        // Current branch symref / commit OID and pseudorefs updated by
+        // `commit`, `checkout`, `fetch`, `merge`, `cherry-pick`, and `revert`.
+        FILE_PATH_LITERAL("HEAD"),
+        FILE_PATH_LITERAL("HEAD.lock"),
+        FILE_PATH_LITERAL("ORIG_HEAD"),
+        FILE_PATH_LITERAL("ORIG_HEAD.lock"),
+        FILE_PATH_LITERAL("FETCH_HEAD"),
+        FILE_PATH_LITERAL("MERGE_HEAD"),
+        FILE_PATH_LITERAL("CHERRY_PICK_HEAD"),
+        FILE_PATH_LITERAL("REVERT_HEAD"),
+        // Plain-text commit/merge message and mode state (`no-ff`).
+        FILE_PATH_LITERAL("MERGE_MSG"),
+        FILE_PATH_LITERAL("MERGE_MODE"),
+        FILE_PATH_LITERAL("COMMIT_EDITMSG"),
+    };
+    for (const auto& allowed_file : kAllowedGitFiles) {
+      if (base::FilePath::CompareEqualIgnoreCase(rel_components[0],
+                                                 allowed_file)) {
+        return false;
+      }
+    }
+  }
+
+  return true;
 }
 
 // Checks if `path` should be blocked by the `rules`.
@@ -534,6 +756,7 @@ bool ShouldBlockAccessToPath(
     bool should_normalize_file_path,
     base::FilePath path,
     HandleType handle_type,
+    UserAction user_action,
     std::vector<ChromeFileSystemAccessPermissionContext::BlockPathRule>
         extra_rules,
     ChromeFileSystemAccessPermissionContext::BlockPathRules block_path_rules,
@@ -557,11 +780,34 @@ bool ShouldBlockAccessToPath(
   }
 #endif
 
+  const std::vector<base::FilePath::StringType> path_components =
+      path.GetComponents();
   base::FilePath nearest_ancestor;
   BlockType nearest_ancestor_block_type = BlockType::kDontBlockChildren;
   auto should_block_with_rule = [&](const base::FilePath& block_path,
                                     BlockType block_type) -> bool {
-    if (path == block_path || path.IsParent(block_path)) {
+    // `kBlockWrite` rules, such as the one matching */.git, only
+    // block write access; reads and other accesses stay allowed. Writes
+    // triggered via the save file picker are identified by `user_action`, and
+    // programmatic writes (e.g. createWritable()) use kProgrammaticWrite.
+    if (block_type == BlockType::kBlockWrite &&
+        user_action != UserAction::kSave &&
+        user_action != UserAction::kProgrammaticWrite) {
+      return false;
+    }
+
+    if (block_type == BlockType::kBlockWrite &&
+        base::FilePath::CompareEqualIgnoreCase(block_path.BaseName().value(),
+                                               FILE_PATH_LITERAL(".git"))) {
+      return ShouldBlockAccessToGitPath(block_path, path, handle_type);
+    }
+
+    if (path == block_path) {
+      LOG(ERROR) << "Blocking access to " << path
+                 << " because it matches " << block_path;
+      return true;
+    }
+    if (path.IsParent(block_path)) {
       LOG(ERROR) << "Blocking access to " << path
                  << " because it is a parent of " << block_path;
       return true;
@@ -578,8 +824,68 @@ bool ShouldBlockAccessToPath(
   for (const auto* block_rules_ptr :
        {&extra_rules, &block_path_rules.block_path_rules_}) {
     for (const auto& block : *block_rules_ptr) {
+      // Suffix rules are evaluated separately below.
+      if (block.is_suffix) {
+        continue;
+      }
       if (should_block_with_rule(block.path, block.type)) {
         return true;
+      }
+    }
+  }
+
+  // Block hidden dot-files and dot-directories (`.*`) directly under the home
+  // directory (and all of their descendants), while allowing dotfiles inside
+  // normal subdirectories of the home directory, see crbug.com/578803790.
+  if (base::FeatureList::IsEnabled(
+          features::kFileSystemAccessBlockHomeDotFiles)) {
+    const base::FilePath& home_dir =
+        kUseProfilePathForDirHome ? profile_path : block_path_rules.home_path_;
+    base::FilePath blocked_dot_path = GetBlockedHomeDotPath(path, home_dir);
+    if (!blocked_dot_path.empty() &&
+        should_block_with_rule(blocked_dot_path,
+                               BlockType::kBlockAllChildren)) {
+      return true;
+    }
+  }
+
+  // Check suffix-based rules (e.g. .git). The rule components (e.g. [".git"])
+  // are searched for in the path components, so this matches paths containing
+  // the rule (e.g. "/foo/.git") as well as their descendants (e.g.
+  // "/foo/.git/modules/sub/config"), independent of the platform path
+  // separator. The matched prefix of the path is then evaluated against the
+  // regular block rules.
+  for (const auto* block_rules_ptr :
+       {&extra_rules, &block_path_rules.block_path_rules_}) {
+    for (const auto& block : *block_rules_ptr) {
+      if (!block.is_suffix) {
+        continue;
+      }
+      const std::vector<base::FilePath::StringType> rule_components =
+          base::FilePath(block.path).GetComponents();
+      if (rule_components.empty()) {
+        continue;
+      }
+      auto it = path_components.begin();
+      while (true) {
+        it = std::search(it, path_components.end(), rule_components.begin(),
+                         rule_components.end(),
+                         base::FilePath::CompareEqualIgnoreCase);
+        if (it == path_components.end()) {
+          break;
+        }
+
+        base::FilePath current_path = base::FilePath(path_components[0]);
+        for (auto path_it = path_components.begin() + 1;
+             path_it != it + rule_components.size(); ++path_it) {
+          current_path = current_path.Append(*path_it);
+        }
+
+        if (should_block_with_rule(current_path, block.type)) {
+          return true;
+        }
+
+        ++it;
       }
     }
   }
@@ -1714,6 +2020,7 @@ ChromeFileSystemAccessPermissionContext::GetReadPermissionGrant(
           break;
         case UserAction::kLoadFromStorage:
         case UserAction::kNone:
+        case UserAction::kProgrammaticWrite:
           break;
       }
       break;
@@ -1803,6 +2110,7 @@ ChromeFileSystemAccessPermissionContext::GetWritePermissionGrant(
         case UserAction::kDragAndDrop:
         case UserAction::kLoadFromStorage:
         case UserAction::kNone:
+        case UserAction::kProgrammaticWrite:
           break;
       }
       break;
@@ -2053,7 +2361,7 @@ void ChromeFileSystemAccessPermissionContext::ConfirmSensitiveEntryAccess(
       &ChromeFileSystemAccessPermissionContext::DidCheckPathAgainstBlocklist,
       GetWeakPtr(), origin, path_info, handle_type, user_action, frame_id,
       start_time, std::move(callback));
-  CheckPathAgainstBlocklist(path_info, handle_type,
+  CheckPathAgainstBlocklist(path_info, handle_type, user_action,
                             std::move(after_blocklist_check_callback));
 }
 
@@ -2138,13 +2446,15 @@ void ChromeFileSystemAccessPermissionContext::
     CheckShouldBlockAccessToPathAndReply(
         base::FilePath path,
         HandleType handle_type,
+        UserAction user_action,
         std::vector<BlockPathRule> extra_rules,
         base::OnceCallback<void(bool)> callback,
         BlockPathRules block_path_rules) {
   base::ThreadPool::PostTaskAndReplyWithResult(
       FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
       base::BindOnce(&ShouldBlockAccessToPath, should_normalize_file_path_,
-                     path, handle_type, extra_rules, block_path_rules,
+                     path, handle_type, user_action, extra_rules,
+                     block_path_rules,
                      profile_path_override_.value_or(profile_->GetPath())),
       std::move(callback));
 }
@@ -2152,6 +2462,7 @@ void ChromeFileSystemAccessPermissionContext::
 void ChromeFileSystemAccessPermissionContext::CheckPathAgainstBlocklist(
     const content::PathInfo& path_info,
     HandleType handle_type,
+    UserAction user_action,
     base::OnceCallback<void(bool)> callback) {
   DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
   if (path_info.type == content::PathType::kExternal) {
@@ -2191,7 +2502,8 @@ void ChromeFileSystemAccessPermissionContext::CheckPathAgainstBlocklist(
       // If the `block_path_rules_status_` is already initilizaed, we can just
       // post the task to a anonymous blocking traits.
       CheckShouldBlockAccessToPathAndReply(path_info.path, handle_type,
-                                           extra_rules, std::move(callback),
+                                           user_action, extra_rules,
+                                           std::move(callback),
                                            *block_path_rules_.get());
       return;
 
@@ -2210,7 +2522,8 @@ void ChromeFileSystemAccessPermissionContext::CheckPathAgainstBlocklist(
               base::BindOnce(&ChromeFileSystemAccessPermissionContext::
                                  CheckShouldBlockAccessToPathAndReply,
                              weak_factory_.GetWeakPtr(), path_info.path,
-                             handle_type, extra_rules, std::move(callback))));
+                             handle_type, user_action, extra_rules,
+                             std::move(callback))));
   }
 }
 
@@ -2296,7 +2609,8 @@ void ChromeFileSystemAccessPermissionContext::DidCheckPathAgainstBlocklist(
       "Storage.FileSystemAccess.ConfirmSensitiveEntryAccessDuration",
       base::TimeTicks::Now() - start_time);
 
-  if (user_action == UserAction::kNone) {
+  if (user_action == UserAction::kNone ||
+      user_action == UserAction::kProgrammaticWrite) {
     std::move(callback).Run(should_block ? SensitiveEntryResult::kAbort
                                          : SensitiveEntryResult::kAllowed);
     return;

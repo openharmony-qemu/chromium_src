@@ -360,3 +360,9 @@ Description of the patches:
   Scrubs out the non-OSS `kVersionStampBuildHasHardeningProtobuf` version
   stamp block from `port.cc`. Upstreamed in
   https://github.com/protocolbuffers/protobuf/commit/fa52ce297c1bd24af9c7785de2d29744edbca485.
+
+- 0073-ohos-posix-close.patch
+
+  Uses close() once on pre-POSIX.1-2024 OHOS SDKs. The OHOS 6.1.1 public
+  sysroot defines POSIX_CLOSE_RESTART without declaring or exporting
+  posix_close().

@@ -58,7 +58,10 @@ namespace {
 // POSIX_CLOSE_RESTART needs to be provided (and the value defines the behavior
 // of posix_close). We use it to decide if we can use posix_close.
 int robust_close(int fd) {
-#if defined(POSIX_CLOSE_RESTART)
+#if defined(__OHOS__) && _POSIX_VERSION < 202405L
+  // The OHOS sysroot defines POSIX_CLOSE_RESTART without providing posix_close.
+  return close(fd);
+#elif defined(POSIX_CLOSE_RESTART)
   return posix_close(fd, 0);
 #else
   return close(fd);

@@ -293,7 +293,7 @@ void SkiaOutputDeviceGL::Present(const std::optional<gfx::Rect>& update_rect,
     gfx::SwapResult result;
     if (update_rect && !base::ohos::IsEmulator()) {
 #if BUILDFLAG(ARKWEB_SUPPORTS_DAMAGE_REGION)
-      result = implUtils_->SwapBuffers(update_rect, feedback, frame);
+      result = implUtils_->SwapBuffers(update_rect, feedback, std::move(data));
 #else
       result = gl_surface_->PostSubBuffer(
           update_rect->x(), update_rect->y(), update_rect->width(),

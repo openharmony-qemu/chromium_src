@@ -70,6 +70,7 @@ enum DisallowActivationReasonId : uint64_t {
   kSetWindowRect = 46,
   kClipboard = 47,
   kPictureInPictureService = 48,
+  kDetach = 51,
   // New entries go above here. New entries should be added to
   // tools/metrics/histograms/enums.xml .
   kMinEmbedderDisallowActivationReason = 2 << 16,

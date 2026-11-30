@@ -71,7 +71,16 @@ constexpr inline size_t kThreadCacheStorageSize =
     ((PA_BUILDFLAG(DCHECKS_ARE_ON) ||
       PA_BUILDFLAG(ENABLE_PARTITION_LOCK_REENTRANCY_CHECK))
          ? 8
-         : 0);
+         : 0)
+#if PA_BUILDFLAG(IS_OHOS)
+    // 144 allocates ThreadCache dynamically with no size constraint, while
+    // 157 constructs it inside this fixed-size TLS slot. The 1512 slot does
+    // not fit the object on OHOS arm64 official builds: sizeof(ThreadCache)
+    // measures 1536 in the RK3568 build logs, 24 bytes over. Extend the
+    // per-slot storage for OHOS 64-bit accordingly.
+    + 24
+#endif
+    ;
 #else
 constexpr inline size_t kThreadCacheStorageSize =
     960 + (PA_CONFIG(THREAD_CACHE_ALLOC_STATS) ? 960 : 0);

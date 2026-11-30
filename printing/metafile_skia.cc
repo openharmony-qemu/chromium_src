@@ -45,6 +45,10 @@
 #include "base/files/file_util.h"
 #endif  // BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(ARKWEB_PRINT)
+#include "base/logging.h"
+#endif
+
 namespace {
 
 // `InitFromData()` should make a copy of data for the safety of all operations

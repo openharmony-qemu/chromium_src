@@ -57,11 +57,12 @@ void ColorChooserUIController::Trace(Visitor* visitor) const {
 }
 
 void ColorChooserUIController::OpenUI() {
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(ARKWEB_COLOR_CHOOSER)
   OpenColorChooser();
 #else
   NOTREACHED()
-      << "ColorChooserUIController should only be used on Android or iOS";
+      << "ColorChooserUIController should only be used on Android, iOS, or "
+         "when ARKWEB_COLOR_CHOOSER is enabled";
 #endif
 }
 
@@ -88,7 +89,7 @@ void ColorChooserUIController::DidChooseColor(uint32_t color) {
   client_->DidChooseColor(Color::FromRGBA32(color));
 }
 
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(ARKWEB_COLOR_CHOOSER)
 void ColorChooserUIController::OpenColorChooser() {
   DCHECK(!chooser_);
   scoped_refptr<base::SequencedTaskRunner> runner =

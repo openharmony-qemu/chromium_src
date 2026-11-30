@@ -36,6 +36,9 @@
 #include <utility>
 
 #include "arkweb/build/features/features.h"
+#if BUILDFLAG(IS_ARKWEB)
+#include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#endif
 #include "base/debug/alias.h"
 #include "build/build_config.h"
 #include "cc/animation/animation_host.h"
@@ -837,16 +840,29 @@ ColorChooser* ChromeClientImpl::OpenColorChooser(
   NotifyPopupOpeningObservers();
   ColorChooserUIController* controller = nullptr;
 
-  if (RuntimeEnabledFeatures::PagePopupEnabled()) {
-    controller = MakeGarbageCollected<ColorChooserPopupUIController>(
-        frame, this, chooser_client);
-  } else {
-#if !BUILDFLAG(IS_ANDROID) && !BUILDFLAG(IS_IOS)
-    NOTREACHED() << "Page popups should be enabled on all but Android or iOS";
+#if BUILDFLAG(IS_ARKWEB)
+  // On OH non-PC devices, use Mojo path (ColorChooserUIController) to delegate
+  // to the browser process for external color picker UI. On PC devices, keep the
+  // PagePopup path (ColorChooserPopupUIController) for built-in HTML picker.
+  // PC devices must have PagePopup enabled — mirroring the original desktop
+  // contract (NOTREACHED when disabled) so misconfiguration is caught early.
+  bool is_pc = base::ohos::IsPcDevice();
+  if (is_pc) {
+    DCHECK(RuntimeEnabledFeatures::PagePopupEnabled())
+        << "PagePopup must be enabled on PC devices for color chooser";
+  }
+  bool use_mojo_path = !is_pc;
+#elif BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+  bool use_mojo_path = true;
 #else
+  bool use_mojo_path = !RuntimeEnabledFeatures::PagePopupEnabled();
+#endif
+  if (use_mojo_path) {
     controller =
         MakeGarbageCollected<ColorChooserUIController>(frame, chooser_client);
-#endif
+  } else {
+    controller = MakeGarbageCollected<ColorChooserPopupUIController>(
+        frame, this, chooser_client);
   }
   controller->OpenUI();
   return controller;

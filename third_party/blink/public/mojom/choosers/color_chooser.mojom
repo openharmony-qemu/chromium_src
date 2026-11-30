@@ -12,9 +12,8 @@ struct ColorSuggestion {
 // A ColorChooser window is shown for <input type="color">.
 interface ColorChooserFactory {
   // OpenColorChooser opens a platform specific color chooser in the browser.
-  // Enabled on platfoms that opt in using the "is_using_open_color_chooser"
-  // enabled_features option.
-  [EnableIf=is_android|is_ios]
+  // Enabled on Android, iOS, or when ARKWEB_COLOR_CHOOSER is enabled.
+  [EnableIf=is_android|is_ios|arkweb_color_chooser]
   OpenColorChooser(pending_receiver<ColorChooser> chooser,
                    pending_remote<ColorChooserClient> client,
                    uint32 color,

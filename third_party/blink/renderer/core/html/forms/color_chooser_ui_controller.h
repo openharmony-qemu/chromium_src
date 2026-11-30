@@ -64,7 +64,7 @@ class CORE_EXPORT ColorChooserUIController
   void DidChooseColor(uint32_t color) final;
 
  protected:
-#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_IOS) || BUILDFLAG(ARKWEB_COLOR_CHOOSER)
   void OpenColorChooser();
 #endif
   HeapMojoRemote<mojom::blink::ColorChooser> chooser_;

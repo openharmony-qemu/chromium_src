@@ -8,6 +8,7 @@
 
 #include <cmath>
 
+#include "arkweb/build/features/features.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"
 #include "base/trace_event/trace_event.h"
@@ -23,7 +24,7 @@
 #include "ui/gfx/geometry/point_f.h"
 #include "ui/gfx/geometry/vector2d_f.h"
 
-#if BUILDFLAG(ARKWEB_DRAG_DROP)
+#if BUILDFLAG(ARKWEB_DRAG_DROP) || BUILDFLAG(ARKWEB_PINCH_SMOOTH)
 #include "base/logging.h"
 #endif
 
@@ -347,7 +348,9 @@ class GestureProvider::GestureListenerImpl : public ScaleGestureListener,
 
   void OnScaleEnd(const ScaleGestureDetector& detector,
                   const MotionEvent& e) override {
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
     last_scale_ = -1;
+#endif
     if (!pinch_event_sent_)
       return;
     Send(CreateGesture(CreateTouchGestureDetails(EventType::kGesturePinchEnd),
@@ -378,7 +381,8 @@ class GestureProvider::GestureListenerImpl : public ScaleGestureListener,
 
     float scale = detector.GetScaleFactor();
     float angle = detector.GetAngleChange();
-#ifdef BUILDFLAG(ARKWEB_PINCH_SMOOTH)
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
+    constexpr float kPinchScaleEpsilon = 0.0005f;
     LOG(DEBUG) << "GestureProvider::OnScale before filtering: "  << scale;
     if (std::abs(scale - 1) <= kPinchScaleEpsilon)
         return true;
@@ -949,7 +953,9 @@ class GestureProvider::GestureListenerImpl : public ScaleGestureListener,
   // begins and is later updated based on the delta of touch points.
   gfx::PointF scroll_focus_point_;
 
+#if BUILDFLAG(ARKWEB_PINCH_SMOOTH)
   double last_scale_ = -1;
+#endif
 };
 
 // GestureProvider

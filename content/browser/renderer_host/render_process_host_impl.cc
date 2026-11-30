@@ -3832,6 +3832,10 @@ void RenderProcessHostImpl::PropagateBrowserCommandLineToRenderer(
       switches::kDisableSharedWorkers,
       switches::kDisableSkiaRuntimeOpts,
       switches::kDisableSpeechAPI,
+#if BUILDFLAG(ARKWEB_SPEECH)
+      switches::kDisableSpeechSynthesisAPI,
+      switches::kDisableSpeechRecognitionAPI,
+#endif
       switches::kDisableThreadedCompositing,
       switches::kDisableV8IdleTasks,
       switches::kDisableVideoCaptureUseGpuMemoryBuffer,

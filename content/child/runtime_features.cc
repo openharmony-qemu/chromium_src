@@ -499,6 +499,10 @@ void SetRuntimeFeaturesFromCommandLine(const base::CommandLine& command_line) {
       {wrf::EnableScriptedSpeechSynthesis, switches::kDisableSpeechAPI, false},
       {wrf::EnableScriptedSpeechSynthesis, switches::kDisableSpeechSynthesisAPI,
        false},
+#if BUILDFLAG(ARKWEB_SPEECH)
+      {wrf::EnableScriptedSpeechRecognition, switches::kDisableSpeechRecognitionAPI,
+       false},
+#endif
       {wrf::EnableSharedWorker, switches::kDisableSharedWorkers, false},
       {wrf::EnableStandardizedBrowserZoom,
        blink::switches::kDisableStandardizedBrowserZoom, false},
@@ -527,6 +531,13 @@ void SetRuntimeFeaturesFromCommandLine(const base::CommandLine& command_line) {
       mapping.feature_enabler(mapping.target_enabled_state);
     }
   }
+
+#if BUILDFLAG(ARKWEB_SPEECH)
+  if (command_line.HasSwitch(switches::kDisableSpeechRecognitionAPI)) {
+    LOG(INFO) << "arkweb_speech runtime_features: disabling UnprefixedSpeechRecognition";
+    wrf::EnableFeatureFromString("UnprefixedSpeechRecognition", false);
+  }
+#endif
 
   // Set EnableAutomationControlled if the caller passes
   // --remote-debugging-port=0 on the command line. This means

@@ -72,6 +72,10 @@
 #include "third_party/blink/public/mojom/service_worker/service_worker.mojom.h"
 #include "third_party/blink/public/mojom/service_worker/service_worker_ancestor_frame_type.mojom.h"
 
+#if BUILDFLAG(ARKWEB_USERAGENT)
+#include "cef/ohos_cef_ext/libcef/browser/useragent/arkweb_website_config_helpers.h"
+#endif
+
 namespace content {
 namespace {
 
@@ -2581,8 +2585,8 @@ void ServiceWorkerVersion::StartWorkerInternal() {
   ContentBrowserClient* browser_client = GetContentClient()->browser();
 
 #if BUILDFLAG(ARKWEB_USERAGENT)
-  params->user_agent =
-      browser_client->GetUAStringForHost(std::string(params->script_url.host()));
+  params->user_agent = arkweb_useragent_utils::ResolveGlobalUserAgentForHost(
+      params->script_url.spec(), OHOS::NWeb::NWebWebSiteSource::SERVICE_WORKER);
 #else
   params->user_agent = browser_client->GetUserAgentBasedOnPolicy(
       context_->wrapper()->browser_context());

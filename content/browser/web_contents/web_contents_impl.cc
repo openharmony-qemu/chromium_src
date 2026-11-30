@@ -299,6 +299,7 @@
 
 #if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
 #include "cef/ohos_cef_ext/libcef/browser/useragent/arkweb_useragent_utils.h"
+#include "cef/ohos_cef_ext/libcef/browser/useragent/arkweb_website_config_helpers.h"
 #endif
 
 #if defined(USE_AURA)
@@ -7241,12 +7242,11 @@ void WebContentsImpl::SaveFrameWithHeaders(
     params->set_initiator(frame_navigation_entry->initiator_origin());
   }
 #if BUILDFLAG(ARKWEB_EX_DOWNLOAD)
-  const std::string ua_string =
-      arkweb_useragent_utils::GetUAStringForHost(
-          this, std::string(url.host()));
-  if (!ua_string.empty()) {
+  auto resolution = arkweb_useragent_utils::ResolveWebSiteConfig(
+      url.spec(), OHOS::NWeb::NWebWebSiteSource::DOWNLOAD, this);
+  if (!resolution.user_agent.empty()) {
     params->add_request_header(net::HttpRequestHeaders::kUserAgent,
-                               ua_string);
+                               resolution.user_agent);
   }
 #endif
   GetBrowserContext()->GetDownloadManager()->DownloadUrl(std::move(params));

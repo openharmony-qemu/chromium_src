@@ -71,6 +71,7 @@
 
 #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 #include "arkweb/chromium_ext/extensions/browser/extension_log_reporter.h"
+#include "cef/ohos_cef_ext/libcef/browser/useragent/arkweb_website_config_helpers.h"
 #include "components/embedder_support/user_agent_utils.h"
 #endif
 
@@ -636,9 +637,9 @@ void WebstoreInstaller::StartDownload(
   params->set_download_source(download::DownloadSource::EXTENSION_INSTALLER);
 
 #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
-  auto user_agent =
-      embedder_support::GetUserAgentByHost(download_url_.GetHost());
-  params->add_request_header(net::HttpRequestHeaders::kUserAgent, user_agent);
+  std::string ua = arkweb_useragent_utils::ResolveGlobalUserAgentForHost(
+      download_url_.spec(), OHOS::NWeb::NWebWebSiteSource::EXTENSIONS);
+  params->add_request_header(net::HttpRequestHeaders::kUserAgent, ua);
 #endif
 
   if (base::FeatureList::IsEnabled(

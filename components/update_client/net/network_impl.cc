@@ -25,6 +25,7 @@
 #include "url/gurl.h"
 
 #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
+#include "cef/ohos_cef_ext/libcef/browser/useragent/arkweb_website_config_helpers.h"
 #include "components/embedder_support/user_agent_utils.h"
 #endif
 
@@ -114,8 +115,10 @@ NetworkFetcherImpl::~NetworkFetcherImpl() = default;
 #if BUILDFLAG(ARKWEB_ARKWEB_EXTENSIONS)
 void NetworkFetcherImpl::SetUserAgent(
     network::ResourceRequest* resource_request) {
-  auto user_agent =
-      embedder_support::GetUserAgentByHost(resource_request->url.GetHost());
+  std::string user_agent =
+      arkweb_useragent_utils::ResolveGlobalUserAgentForHost(
+          resource_request->url.spec(),
+          OHOS::NWeb::NWebWebSiteSource::EXTENSIONS);
   resource_request->headers.SetHeader(net::HttpRequestHeaders::kUserAgent,
                                       user_agent);
 }

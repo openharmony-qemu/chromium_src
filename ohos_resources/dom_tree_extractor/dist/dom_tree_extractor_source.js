@@ -342,6 +342,12 @@
         // v004: hoisted once instead of re-evaluating per clipping ancestor.
         const requiresFullIntersection = semanticRole === 'banner';
 
+        // 当目标元素 rect 为 0×0 时（如 ArkWeb 中 position:fixed 离屏元素的后代），
+        // 无法通过矩形交集判断可见性，跳过祖先裁剪检查。
+        if (targetRect.width < 0.5 && targetRect.height < 0.5) {
+            return true;
+        }
+
         let current = element.parentElement;
 
         while (current && current !== document.body && current !== document.documentElement) {
@@ -695,9 +701,15 @@
             if (isSuspiciousShadowDOM(element)) continue;
 
             if (!isMetaTag) {
-                if (rect.width < 0.5 && rect.height < 0.5) continue;
+                if (rect.width < 0.5 && rect.height < 0.5) {
+                    if (!element.children.length) {
+                        if (!getOwnTextContent(element)) continue;
+                    }
+                }
                 if (rect.width === 0 || rect.height === 0) {
-                    if (!element.children.length) continue;
+                    if (!element.children.length) {
+                        if (!getOwnTextContent(element)) continue;
+                    }
                 }
             }
 
@@ -870,9 +882,15 @@
             if (isSuspiciousShadowDOM(element)) continue;
 
             if (!isMetaTag) {
-                if (rect.width < 0.5 && rect.height < 0.5) continue;
+                if (rect.width < 0.5 && rect.height < 0.5) {
+                    if (!element.children.length) {
+                        if (!getOwnTextContent(element)) continue;
+                    }
+                }
                 if (rect.width === 0 || rect.height === 0) {
-                    if (!element.children.length) continue;
+                    if (!element.children.length) {
+                        if (!getOwnTextContent(element)) continue;
+                    }
                 }
             }
 

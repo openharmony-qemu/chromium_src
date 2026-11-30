@@ -2357,6 +2357,10 @@ String blockedReason(blink::ResourceRequestBlockedReason reason) {
           CorpNotSameOriginAfterDefaultedToSameOriginByCoep;
     case blink::ResourceRequestBlockedReason::kCorpNotSameSite:
       return protocol::Network::BlockedReasonEnum::CorpNotSameSite;
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+    case blink::ResourceRequestBlockedReason::kMaliciousUrl:
+      return protocol::Network::BlockedReasonEnum::MaliciousUrl;
+#endif  // ARKWEB_SAFEBROWSING
     case blink::ResourceRequestBlockedReason::kSRIMessageSignatureMismatch:
       return protocol::Network::BlockedReasonEnum::SriMessageSignatureMismatch;
     case blink::ResourceRequestBlockedReason::kConversionRequest:

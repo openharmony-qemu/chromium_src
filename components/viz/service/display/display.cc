@@ -1213,7 +1213,7 @@ bool Display::DrawAndSwap(const DrawAndSwapParams& params) {
 
 #if BUILDFLAG(ARKWEB_DFX_TRACING)
     OHOS_TRACE_EVENT2("viz,benchmark", "Graphics.Pipeline", "trace_id",
-                      std::to_string(swap_frame_data.swap_trace_id), "step", "SendBufferSwap");
+                      std::to_string(swap_frame_data.frame_data.swap_trace_id), "step", "SendBufferSwap");
 #endif
 
 #if BUILDFLAG(IS_APPLE)

@@ -812,25 +812,13 @@ bool HTMLPermissionElement::MaybeRegisterPageEmbeddedPermissionControl() {
     return false;
   }
 
-  // `CreateEmbeddedPermissionRequestDescriptor()` computes `BoundsInWidget()`,
-  // which forces a synchronous style and layout update. That update can
-  // re-entrantly register this control, detach the frame, or change whether
-  // the element is rendered, so re-verify these conditions afterwards.
-  auto descriptor = CreateEmbeddedPermissionRequestDescriptor();
-  if (embedded_permission_control_receiver_.is_bound()) {
-    return true;
-  }
-  if (!GetDocument().GetFrame() || !IsRenderered()) {
-    return false;
-  }
-
   mojo::PendingRemote<EmbeddedPermissionControlClient> client;
   embedded_permission_control_receiver_.Bind(
       client.InitWithNewPipeAndPassReceiver(), GetTaskRunner());
   CHECK(embedded_permission_control_receiver_.is_bound());
   GetPermissionService()->RegisterPageEmbeddedPermissionControl(
-      mojo::Clone(permission_descriptors_), std::move(descriptor),
-      std::move(client));
+      mojo::Clone(permission_descriptors_),
+      CreateEmbeddedPermissionRequestDescriptor(), std::move(client));
   return true;
 }
 
@@ -1189,15 +1177,9 @@ void HTMLPermissionElement::RequestPageEmbededPermissions() {
   CHECK_LE(permission_descriptors_.size(), 2U);
   pending_request_created_ = base::TimeTicks::Now();
 
-  // `CreateEmbeddedPermissionRequestDescriptor()` forces a synchronous layout
-  // update, which may detach the frame or make the element unrendered.
-  auto descriptor = CreateEmbeddedPermissionRequestDescriptor();
-  if (!GetDocument().GetFrame() || !IsRenderered()) {
-    return;
-  }
-
   GetPermissionService()->RequestPageEmbeddedPermission(
-      mojo::Clone(permission_descriptors_), std::move(descriptor),
+      mojo::Clone(permission_descriptors_),
+      CreateEmbeddedPermissionRequestDescriptor(),
       BindOnce(&HTMLPermissionElement::OnEmbeddedPermissionsDecided,
                WrapWeakPersistent(this)));
 }

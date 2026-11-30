@@ -144,10 +144,7 @@ void EmulationHandler::SetRenderer(int process_host_id,
   if (host_ == frame_host)
     return;
   if (!frame_host) {
-    sensor_overrides_.clear();
-#if BUILDFLAG(ENABLE_COMPUTE_PRESSURE)
-    pressure_overrides_.clear();
-#endif  // BUILDFLAG(ENABLE_COMPUTE_PRESSURE)
+    ResetWebContentsEmulation();
   }
   host_ = frame_host;
   if (touch_emulation_enabled_)
@@ -161,26 +158,39 @@ void EmulationHandler::Wire(UberDispatcher* dispatcher) {
   Emulation::Dispatcher::wire(dispatcher, this);
 }
 
-Response EmulationHandler::Disable() {
+// Reverts emulation that lives on the WebContents or its frame widgets rather
+// than on this handler. Must run while |host_| is still set: once |host_| is
+// null, these overrides are unreachable (their cleanup early-returns) and
+// would silently outlive the debugging session for the rest of the
+// WebContents' lifetime (e.g. when a session is orphaned by
+// DisconnectWebContents on prerender activation).
+void EmulationHandler::ResetWebContentsEmulation() {
   if (touch_emulation_enabled_) {
     touch_emulation_enabled_ = false;
     UpdateTouchEventEmulationState();
   }
-  user_agent_ = std::string();
   if (device_emulation_enabled_) {
     device_emulation_enabled_ = false;
     UpdateDeviceEmulationState();
   }
-  if (focus_emulation_enabled_)
-    SetFocusEmulationEnabled(false);
-  prefers_color_scheme_ = "";
-  prefers_reduced_motion_ = "";
-  prefers_reduced_transparency_ = "";
   sensor_overrides_.clear();
 #if BUILDFLAG(ENABLE_COMPUTE_PRESSURE)
   pressure_overrides_.clear();
 #endif  // BUILDFLAG(ENABLE_COMPUTE_PRESSURE)
   ClearDevicePostureOverride();
+  if (geolocation_overridden_) {
+    ClearGeolocationOverride();
+  }
+}
+
+Response EmulationHandler::Disable() {
+  ResetWebContentsEmulation();
+  user_agent_ = std::string();
+  if (focus_emulation_enabled_)
+    SetFocusEmulationEnabled(false);
+  prefers_color_scheme_ = "";
+  prefers_reduced_motion_ = "";
+  prefers_reduced_transparency_ = "";
 #if BUILDFLAG(ARKWEB_DEVTOOLS)
   // 作用：DevTools session断开时重置CDP JS禁用状态；合理性：browser_only session的
   // Mojo pipe未绑定到renderer，无法自动重置；必要性：删除后JS在DevTools关闭后仍被禁用
@@ -658,6 +668,7 @@ Response EmulationHandler::SetGeolocationOverride(
             /*error_message=*/"", /*error_technical=*/""));
   }
   geolocation_context->SetOverride(std::move(override_result));
+  geolocation_overridden_ = true;
   return Response::Success();
 }
 
@@ -667,6 +678,7 @@ Response EmulationHandler::ClearGeolocationOverride() {
 
   auto* geolocation_context = GetWebContents()->GetGeolocationContext();
   geolocation_context->ClearOverride();
+  geolocation_overridden_ = false;
   return Response::Success();
 }
 
@@ -1179,6 +1191,9 @@ Response EmulationHandler::SetDevicePostureOverride(
 }
 
 Response EmulationHandler::ClearDevicePostureOverride() {
+  if (!host_) {
+    return Response::InternalError();
+  }
   if (device_posture_emulation_enabled_) {
     device_posture_emulation_enabled_ = false;
     GetWebContents()

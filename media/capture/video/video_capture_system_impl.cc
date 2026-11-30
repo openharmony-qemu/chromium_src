@@ -15,6 +15,10 @@
 #include "media/capture/video/video_capture_device_factory.h"
 #include "media/capture/video/video_capture_metrics.h"
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "base/logging.h"
+#endif
+
 using ScopedCaptureTrace =
     media::TypedScopedAsyncTrace<media::TraceCategory::kVideoAndImageCapture>;
 
@@ -104,7 +108,9 @@ void VideoCaptureSystemImpl::GetDeviceInfosAsync(
 
 VideoCaptureErrorOrDevice VideoCaptureSystemImpl::CreateDevice(
     const std::string& device_id) {
+#if BUILDFLAG(IS_ARKWEB)
   LOG(INFO) << "CreateDevice device_id: " << device_id;
+#endif
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("video_and_image_capture"),
                "VideoCaptureSystemImpl::CreateDevice");
   DCHECK(thread_checker_.CalledOnValidThread());

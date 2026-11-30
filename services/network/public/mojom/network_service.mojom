@@ -56,6 +56,14 @@ import "components/vrp_flags/vrp_flags.mojom";
 [EnableIf=chrome_key_pinning_supported]
 import "services/network/public/mojom/key_pinning.mojom";
 
+// #if BUILDFLAG(ARKWEB_EXT_HTTP_DNS_FALLBACK)
+[EnableIf=arkweb_ext_http_dns_fallback]
+import "arkweb/chromium_ext/servieces/network/public/mojom/network_config_ohos.mojom";
+// #endif
+
+[EnableIf=arkweb_ext_navigation]
+import "arkweb/chromium_ext/servieces/network/public/mojom/network_config_ohos.mojom";
+
 // Values for configuring HTTP authentication that can only be set once.
 struct HttpAuthStaticParams {
   // File name the GSSAPI library to load. Only supported on platforms where an

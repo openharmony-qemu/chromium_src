@@ -778,10 +778,17 @@ std::unique_ptr<GpuChannel> GpuChannel::Create(
     viz::mojom::GpuClientType client_type,
     const gpu::GPUInfo& gpu_info,
     const gpu::GpuFeatureInfo& gpu_feature_info) {
+#if BUILDFLAG(IS_ARKWEB)
+  auto gpu_channel = base::WrapUnique(new GpuChannelExt(
+      gpu_channel_manager, channel_token, scheduler, sync_point_manager,
+      std::move(share_group), std::move(task_runner), std::move(io_task_runner),
+      client_id, client_tracing_id, client_type, gpu_info, gpu_feature_info));
+#else
   auto gpu_channel = base::WrapUnique(new GpuChannel(
       gpu_channel_manager, channel_token, scheduler, sync_point_manager,
       std::move(share_group), std::move(task_runner), std::move(io_task_runner),
       client_id, client_tracing_id, client_type, gpu_info, gpu_feature_info));
+#endif
 
   if (!gpu_channel->CreateSharedImageStub()) {
     LOG(ERROR) << "GpuChannel: Failed to create SharedImageStub";

@@ -63,6 +63,8 @@ components/strings/components_strings_az.xtb
 components/strings/components_strings_be.xtb
 components/strings/components_strings_bg.xtb
 components/strings/components_strings_bn.xtb
+# ArkWeb: Tibetan translation.
+components/strings/components_strings_bo-CN.xtb
 components/strings/components_strings_bs.xtb
 components/strings/components_strings_ca.xtb
 components/strings/components_strings_cs.xtb
@@ -128,6 +130,8 @@ components/strings/components_strings_ta.xtb
 components/strings/components_strings_te.xtb
 components/strings/components_strings_th.xtb
 components/strings/components_strings_tr.xtb
+# ArkWeb: Uyghur translation.
+components/strings/components_strings_ug.xtb
 components/strings/components_strings_uk.xtb
 components/strings/components_strings_ur.xtb
 components/strings/components_strings_uz.xtb

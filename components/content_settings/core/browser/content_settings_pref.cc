@@ -141,6 +141,10 @@ std::optional<content_settings::mojom::SessionModel> GetSessionModel(
 
 }  // namespace
 
+#if BUILDFLAG(ARKWEB_INCOGNITO_MODE)
+#include "base/task/sequenced_task_runner.h"
+#endif
+
 namespace content_settings {
 
 ContentSettingsPref::ContentSettingsPref(

@@ -158,7 +158,7 @@ bool UnpackedInstaller::LoadFromCommandLine(const base::FilePath& path_in,
   }
 
   extension()->permissions_data()->BindToCurrentThread();
-  PermissionsUpdater(profile_, PermissionsUpdater::INIT_FLAG_TRANSIENT)
+  PermissionsUpdater(profile_, PermissionsUpdater::InitFlag::kTransient)
       .InitializePermissions(extension());
   StartInstallChecks();
 

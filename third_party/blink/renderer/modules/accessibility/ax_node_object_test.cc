@@ -357,3 +357,7 @@ TEST_F(AccessibilityTest, ScrollButtonAndMarkerGroupParent) {
 
 }  // namespace test
 }  // namespace blink
+
+#if BUILDFLAG(ARKWEB_UNITTESTS) && BUILDFLAG(ARKWEB_ACCESSIBILITY)
+#include "arkweb/chromium_ext/third_party/blink/renderer/modules/accessibility/ax_node_object_for_include_unittest.cc"
+#endif  // BUILDFLAG(ARKWEB_UNITTESTS) && BUILDFLAG(ARKWEB_ACCESSIBILITY)

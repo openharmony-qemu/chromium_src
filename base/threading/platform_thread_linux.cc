@@ -294,8 +294,8 @@ int ThreadTypeToNiceValue(const ThreadType thread_type) {
       return 0;
     case ThreadType::kDefault:
       return -10;
-    case ThreadType::kDisplayCritical:
-    case ThreadType::kInteractive:
+    case ThreadType::kPresentation:
+    case ThreadType::kAudioProcessing:
       return -20;
     case ThreadType::kRealtimeAudio:
       return -20;

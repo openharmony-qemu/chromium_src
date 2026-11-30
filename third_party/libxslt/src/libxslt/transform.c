@@ -4161,11 +4161,7 @@ xsltElement(xsltTransformContextPtr ctxt, xmlNodePtr node,
 		nsName = xmlDictLookup(ctxt->dict, BAD_CAST tmpNsName, -1);
 	    xmlFree(tmpNsName);
 	}
-#if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
-        if (xmlStrEqual(nsName, BAD_CAST "http://***/")) {
-#else
         if (xmlStrEqual(nsName, BAD_CAST "http://www.w3.org/2000/xmlns/")) {
-#endif
             xsltTransformError(ctxt, NULL, inst,
 #if BUILDFLAG(ARKWEB_PRIVACY_COMPLIANCE)
                 "xsl:attribute: Namespace http://***/ "

@@ -1001,6 +1001,10 @@ class CONTENT_EXPORT ServiceWorkerVersion
   // stopped.
   bool HasWorkInBrowser() const;
 
+  // Checks if there is an active and pending event that allows the worker to
+  // open a new window or focus an existing one.
+  bool HasPendingWindowInteractionEvent();
+
   // Callback function for simple events dispatched through mojo interface
   // blink::mojom::ServiceWorker. Use CreateSimpleEventCallback() to
   // create a callback for a given |request_id|.

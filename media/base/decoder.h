@@ -32,8 +32,13 @@ enum class AudioDecoderType : int {
   kOpus = 11,            // OpusAudioDecoder
   kIamf = 12,            // IAMFDecoder
 
+#if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(ARKWEB_ENABLE_CDM)
+  kOhos = 13,            // OHOSAudioDecoder
+  kMaxValue = kOhos,
+#else
   // Keep this at the end and equal to the last entry.
   kMaxValue = kIamf,
+#endif
 };
 
 // List of known VideoDecoder implementations; recorded to UKM, always add new

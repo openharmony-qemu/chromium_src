@@ -6049,6 +6049,7 @@ if (!is_android) {
 
     sources += metric_integration_sources
     sources += [
+      "//arkweb/chromium_ext/chrome/browser/media/ohos/cdm/media_drm_storage_factory_unittest.cc",
       "//arkweb/chromium_ext/chrome/browser/policy/policy_path_parser_ohos_unittest.cc",
       "//arkweb/chromium_ext/chrome/browser/shell_integration_ohos_unittest.cc",
       "//arkweb/chromium_ext/chrome/common/chrome_paths_ohos_unittest.cc",

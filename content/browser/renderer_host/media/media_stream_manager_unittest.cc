@@ -58,6 +58,10 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
+#if BUILDFLAG(ARKWEB_TEST)
+#include "content/browser/renderer_host/media/audio_input_device_manager.h"
+#endif  // BUILDFLAG(ARKWEB_TEST)
+
 #if defined(USE_ALSA)
 #include "media/audio/alsa/audio_manager_alsa.h"
 #elif BUILDFLAG(IS_ANDROID)
@@ -160,8 +164,9 @@ class MockAudioManager : public AudioManagerPlatform {
     DCHECK(device_names->empty());
 
     // AudioManagers add a default device when there is at least one real device
-    if (num_input_devices_ > 0)
+    if (num_input_devices_ > 0) {
       device_names->push_back(media::AudioDeviceName::CreateDefault());
+    }
 
     for (size_t i = 0; i < num_input_devices_; i++) {
       device_names->emplace_back(
@@ -175,8 +180,9 @@ class MockAudioManager : public AudioManagerPlatform {
     DCHECK(device_names->empty());
 
     // AudioManagers add a default device when there is at least one real device
-    if (num_output_devices_ > 0)
+    if (num_output_devices_ > 0) {
       device_names->push_back(media::AudioDeviceName::CreateDefault());
+    }
 
     for (size_t i = 0; i < num_output_devices_; i++) {
       device_names->emplace_back(
@@ -579,9 +585,10 @@ class MediaStreamManagerTest : public ::testing::Test {
         true /* request_video */);
     controls.video.stream_type =
         blink::mojom::MediaStreamType::DISPLAY_VIDEO_CAPTURE;
-    if (app_requested_audio)
+    if (app_requested_audio) {
       controls.audio.stream_type =
           blink::mojom::MediaStreamType::DISPLAY_AUDIO_CAPTURE;
+    }
 
     const int requester_id = 1;
     const int page_request_id = 1;
@@ -1628,12 +1635,14 @@ class MediaStreamManagerTestForTransfers : public MediaStreamManagerTest {
     base::RunLoop run_loop;
 
     blink::StreamControls controls(request_audio, request_video);
-    if (request_audio)
+    if (request_audio) {
       controls.audio.stream_type =
           blink::mojom::MediaStreamType::DISPLAY_AUDIO_CAPTURE;
-    if (request_video)
+    }
+    if (request_video) {
       controls.video.stream_type =
           blink::mojom::MediaStreamType::DISPLAY_VIDEO_CAPTURE;
+    }
 
     blink::MediaStreamDevice video_device;
     blink::MediaStreamDevice audio_device;
@@ -2139,6 +2148,6 @@ TEST_P(MediaStreamManagerCapturedSurfaceControlActionTest,
 
 #if BUILDFLAG(ARKWEB_TEST)
 #include "arkweb/chromium_ext/content/browser/renderer_host/media/media_stream_manager_ext_unittest.cc"
-#endif // ARKWEB_TEST
+#endif  // ARKWEB_TEST
 
 }  // namespace content

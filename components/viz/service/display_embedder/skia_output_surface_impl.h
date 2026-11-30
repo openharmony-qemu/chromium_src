@@ -151,6 +151,9 @@ class VIZ_SERVICE_EXPORT SkiaOutputSurfaceImpl : public SkiaOutputSurface {
       base::OnceCallback<void(gfx::GpuFenceHandle)> return_release_fence_cb,
       const gfx::Rect& update_rect,
       bool is_overlay) override;
+#if BUILDFLAG(IS_OHOS)
+  bool HasOpenPaint() const override;
+#endif
   void MakePromiseSkImage(ImageContext* image_context,
                           bool force_rgbx) override;
   sk_sp<SkImage> MakePromiseSkImageFromRenderPass(

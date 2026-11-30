@@ -963,6 +963,13 @@ SkCanvas* SkiaOutputSurfaceImpl::RecordOverdrawForCurrentPaint() {
   return &nway_canvas_.value();
 }
 
+#if BUILDFLAG(IS_OHOS)
+bool SkiaOutputSurfaceImpl::HasOpenPaint() const {
+  DCHECK_CALLED_ON_VALID_SEQUENCE(sequence_checker_);
+  return current_paint_.has_value();
+}
+#endif
+
 void SkiaOutputSurfaceImpl::EndPaint(
     base::OnceClosure on_finished,
     base::OnceCallback<void(gfx::GpuFenceHandle)> return_release_fence_cb,

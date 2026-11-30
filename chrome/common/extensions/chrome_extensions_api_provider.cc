@@ -6,6 +6,8 @@
 
 #include <string_view>
 
+#include "arkweb/build/features/features.h"
+
 #include "chrome/common/extensions/api/api_features.h"
 #include "chrome/common/extensions/api/generated_schemas.h"
 #include "chrome/common/extensions/api/manifest_features.h"
@@ -21,8 +23,11 @@
 #endif  // IS_ARKWEB_TRUE
 
 #if BUILDFLAG(IS_ARKWEB) && BUILDFLAG(IS_ARKWEB_EXT)
-#include "arkweb/build/features/features.h"
 #include "arkweb/ohos_nweb_ex/build/features/features.h"
+#endif
+
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT) || \
+    (BUILDFLAG(IS_ARKWEB_EXT) && BUILDFLAG(ARKWEB_EXT_ACTOR))
 #include "arkweb/chromium_ext/chrome/common/extensions/api/generated_schemas.h"
 #endif
 
@@ -57,7 +62,8 @@ void ChromeExtensionsAPIProvider::AddAPIJSONSources(
 
 bool ChromeExtensionsAPIProvider::IsAPISchemaGenerated(
     const std::string& name) {
-#if BUILDFLAG(ARKWEB_EXT_ACTOR)
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT) || \
+    (BUILDFLAG(IS_ARKWEB_EXT) && BUILDFLAG(ARKWEB_EXT_ACTOR))
   if (api::ChromeGeneratedSchemas::IsGenerated(name)) {
     return true;
   }
@@ -69,7 +75,8 @@ bool ChromeExtensionsAPIProvider::IsAPISchemaGenerated(
 
 std::string_view ChromeExtensionsAPIProvider::GetAPISchema(
     const std::string& name) {
-#if BUILDFLAG(ARKWEB_EXT_ACTOR)
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT) || \
+    (BUILDFLAG(IS_ARKWEB_EXT) && BUILDFLAG(ARKWEB_EXT_ACTOR))
   std::string_view schema = api::ChromeGeneratedSchemas::Get(name);
   if (!schema.empty()) {
     return schema;

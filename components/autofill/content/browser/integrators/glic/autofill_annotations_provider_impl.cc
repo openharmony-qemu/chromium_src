@@ -376,3 +376,7 @@ AutofillAvailability AutofillAnnotationsProviderImpl::GetAutofillAvailability(
 }
 
 }  // namespace optimization_guide
+
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/components/autofill/content/browser/integrators/glic/page_context_fields_for_include.cc"
+#endif

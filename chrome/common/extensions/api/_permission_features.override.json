@@ -13,5 +13,9 @@
 // See chrome/common/extensions/api/_api_features.override.json for examples.
 
 {
-  // Entries go here.
+  "hwext.pageContext": {
+    "channel": "stable",
+    "extension_types": ["extension"],
+    "platforms": ["ohos"]
+  }
 }

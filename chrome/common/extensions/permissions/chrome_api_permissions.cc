@@ -8,6 +8,8 @@
 
 #include <memory>
 
+#include "arkweb/build/features/features.h"
+
 #include "base/memory/ptr_util.h"
 #include "extensions/common/permissions/api_permission.h"
 #include "extensions/common/permissions/api_permission_set.h"
@@ -40,6 +42,9 @@ std::unique_ptr<APIPermission> CreateAPIPermission(
 // add the corresponding permission message rule to
 // ChromePermissionMessageProvider::GetPermissionMessages as well.
 constexpr APIPermissionInfo::InitInfo permissions_to_register[] = {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+    {APIPermissionID::kHwextPageContext, "hwext.pageContext"},
+#endif
     // Register permissions for all extension types.
     {APIPermissionID::kBackground, "background",
      APIPermissionInfo::kFlagDoesNotRequireManagedSessionFullLoginWarning},

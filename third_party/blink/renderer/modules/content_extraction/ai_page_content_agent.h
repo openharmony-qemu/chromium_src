@@ -5,6 +5,8 @@
 #ifndef THIRD_PARTY_BLINK_RENDERER_MODULES_CONTENT_EXTRACTION_AI_PAGE_CONTENT_AGENT_H_
 #define THIRD_PARTY_BLINK_RENDERER_MODULES_CONTENT_EXTRACTION_AI_PAGE_CONTENT_AGENT_H_
 
+#include "arkweb/build/features/features.h"
+
 #include "base/functional/callback.h"
 #include "base/memory/stack_allocated.h"
 #include "base/types/pass_key.h"
@@ -23,6 +25,9 @@
 
 namespace blink {
 class Document;
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+class LayoutEmbeddedContent;
+#endif
 class LayoutIFrame;
 class LayoutObject;
 class LocalFrame;
@@ -103,9 +108,14 @@ class MODULES_EXPORT AIPageContentAgent final
     bool WalkChildren(const LayoutObject& object,
                       mojom::blink::AIPageContentNode& content_node,
                       const RecursionData& recursion_data);
-    void ProcessIframe(const LayoutIFrame& object,
-                       mojom::blink::AIPageContentNode& content_node,
-                       const RecursionData& recursion_data);
+    void ProcessIframe(
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+        const LayoutEmbeddedContent& object,
+#else
+        const LayoutIFrame& object,
+#endif
+        mojom::blink::AIPageContentNode& content_node,
+        const RecursionData& recursion_data);
     mojom::blink::AIPageContentNodePtr MaybeGenerateContentNode(
         const LayoutObject& object,
         const RecursionData& recursion_data);

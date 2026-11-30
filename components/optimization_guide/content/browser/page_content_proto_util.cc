@@ -4,6 +4,8 @@
 
 #include "components/optimization_guide/content/browser/page_content_proto_util.h"
 
+#include "arkweb/build/features/features.h"
+
 #include <optional>
 #include <string>
 #include <variant>
@@ -793,6 +795,10 @@ void ConvertFrameData(
   ConvertFrameMetadata(GetURLForFrameMetadata(render_frame_info.url,
                                               render_frame_info.source_origin),
                        mojom_frame_data, metadata);
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  metadata.frame_metadata.back()->page_context_document_identifier =
+      render_frame_info.serialized_server_token;
+#endif
   SecurityOriginSerializer::Serialize(
       render_frame_info.source_origin,
       proto_frame_data->mutable_security_origin());
@@ -881,6 +887,10 @@ class Converter {
     RETURN_IF_ERROR(
         ConvertAttributes(source_frame_token, session_, mojom_attributes,
                           proto_node->mutable_content_attributes()));
+
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/components/optimization_guide/content/browser/page_context_values_for_include.cc"
+#endif
 
     std::optional<RenderFrameInfo> render_frame_info;
     if (mojom_attributes.attribute_type ==
@@ -1025,6 +1035,9 @@ class Converter {
   // Popup windows (annoyingly) do not have an RFH and cannot contain iframes,
   // so their traversal can be greatly simplified.
   base::expected<void, std::string> ConvertPopupNode(
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+      content::GlobalRenderFrameHostToken source_frame_token,
+#endif
       const blink::mojom::AIPageContentNode& mojom_node,
       optimization_guide::proto::ContentNode* proto_node) {
     const auto& mojom_attributes = *mojom_node.content_attributes;
@@ -1037,9 +1050,17 @@ class Converter {
         ConvertAttributes(std::nullopt, session_, mojom_attributes,
                           proto_node->mutable_content_attributes()));
 
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/components/optimization_guide/content/browser/page_context_values_for_include.cc"
+#endif
+
     for (const auto& mojom_child : mojom_node.children_nodes) {
       auto* proto_child = proto_node->add_children_nodes();
-      RETURN_IF_ERROR(ConvertPopupNode(*mojom_child, proto_child));
+      RETURN_IF_ERROR(ConvertPopupNode(
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+          source_frame_token,
+#endif
+          *mojom_child, proto_child));
     }
 
     return base::ok();
@@ -1057,8 +1078,11 @@ class Converter {
         page_content_proto_->mutable_popup_window();
 
     // First, walk the popup's DOM tree to create proto::ContentNodes.
-    RETURN_IF_ERROR(ConvertPopupNode(*mojom_popup.root_node,
-                                     popup_window->mutable_root_node()));
+    RETURN_IF_ERROR(ConvertPopupNode(
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+        opener_frame_info.global_frame_token,
+#endif
+        *mojom_popup.root_node, popup_window->mutable_root_node()));
 
     // Set the document ID to the frame which opened the popup (might be wrong,
     // because we treat a main page and its same-site iframes as the same

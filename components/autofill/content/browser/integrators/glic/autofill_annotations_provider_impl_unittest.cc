@@ -188,6 +188,11 @@ TEST_F(AutofillAnnotationsProviderImplTest, GetAutofillFieldData_Redaction) {
   ASSERT_TRUE(cc_metadata);
   EXPECT_EQ(cc_metadata->redaction_reason,
             AutofillFieldRedactionReason::kShouldRedactForPayments);
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  EXPECT_THAT(autofill_annotations_provider_.GetPageContextPaymentFields(
+                  *contents()->GetPrimaryMainFrame()),
+              testing::ElementsAre(form.fields()[3].renderer_id().value()));
+#endif
 
   std::optional<AutofillFieldMetadata> unknown_metadata =
       autofill_annotations_provider_.GetAutofillFieldData(
@@ -283,3 +288,7 @@ TEST_F(AutofillAnnotationsProviderImplTest,
 }
 
 }  // namespace optimization_guide
+
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/components/autofill/content/browser/page_context_provider_test_for_include.cc"
+#endif

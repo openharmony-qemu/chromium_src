@@ -21,6 +21,10 @@ class AutofillAnnotationsProviderImpl : public AutofillAnnotationsProvider {
       ConvertAIPageContentToProtoSession& session) override;
   AutofillAvailability GetAutofillAvailability(
       content::RenderFrameHost& render_frame_host) override;
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  std::vector<int32_t> GetPageContextPaymentFields(
+      content::RenderFrameHost& render_frame_host) override;
+#endif
 };
 
 }  // namespace optimization_guide

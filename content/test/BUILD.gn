@@ -3784,6 +3784,14 @@ test("content_unittests") {
   # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
   # enable the diagnostic by removing this line.
   configs += [ "//build/config/compiler:no_exit_time_destructors" ]
+
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += arkweb_page_context_content_unittest_sources
+    deps += [
+      "//arkweb/chromium_ext/components/hwext/page_context:rules_unittests",
+      "//arkweb/chromium_ext/components/hwext/page_context:image_redactor_unittests",
+    ]
+  }
 }
 
 if (is_ios) {

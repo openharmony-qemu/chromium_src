@@ -5,6 +5,8 @@
 module blink.mojom;
 
 import "third_party/blink/public/mojom/tokens/tokens.mojom";
+[EnableIf=arkweb_hwext_page_context]
+import "arkweb/chromium_ext/third_party/blink/public/mojom/content_extraction/page_context.mojom";
 
 // Represents a single frame.
 struct InnerTextFrame {
@@ -27,6 +29,8 @@ union InnerTextSegment {
 };
 
 struct InnerTextParams {
+  [EnableIf=arkweb_hwext_page_context]
+  PageContextRequest? page_context;
   // If set, identifies a node to obtain the position of. The position will
   // be added to the segments of the frame containing the node. The id is
   // a DomNodeId (see WebNode::GetDomeNodeId()).

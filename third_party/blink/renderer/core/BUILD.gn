@@ -544,6 +544,13 @@ component("core") {
        "//base:base_static",
     ]
   }
+
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += arkweb_page_context_blink_core_sources
+    deps += [
+      "//arkweb/chromium_ext/components/hwext/page_context:rules",
+    ]
+  }
 }
 
 # Certain sources should be compiled with heavy optimization enabled.

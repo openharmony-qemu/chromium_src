@@ -7,6 +7,8 @@
 
 #include <optional>
 
+#include "arkweb/build/features/features.h"
+
 #include "base/memory/stack_allocated.h"
 #include "third_party/blink/public/common/tokens/tokens.h"
 #include "third_party/blink/public/mojom/content_extraction/inner_text.mojom-blink.h"
@@ -64,6 +66,9 @@ class MODULES_EXPORT InnerTextBuilder final : public TextVisitor {
 
   // TextVisitor:
   void WillVisit(const Node& element, unsigned offset) override;
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  std::optional<String> ReplacementFor(const Node&) override;
+#endif
 
   const mojom::blink::InnerTextParams& params_;
 

@@ -2,6 +2,11 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+#include "arkweb/chromium_ext/chrome/browser/extensions/api/hwext/hwext_api_service.h"
+#endif
+
 #include "chrome/browser/extensions/api/bookmarks/bookmarks_api.h"
 #include "chrome/browser/extensions/api/bookmarks/bookmarks_api_watcher.h"
 #include "chrome/browser/extensions/api/cookies/cookies_api.h"
@@ -88,6 +93,9 @@
 namespace chrome_extensions {
 
 void EnsureApiBrowserContextKeyedServiceFactoriesBuilt() {
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  extensions::hwext::HwextApiService::GetFactoryInstance();
+#endif
   // APIs supported on Win/Mac/Linux plus desktop Android go here.
   extensions::BookmarksAPI::GetFactoryInstance();
   extensions::BookmarksApiWatcher::EnsureFactoryBuilt();

@@ -2,6 +2,10 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+if (is_arkweb) {
+  import("//arkweb/chromium_ext/chromium_ext.gni")
+}
+
 if (is_android) {
   import("//build/config/android/rules.gni")
 }
@@ -45,6 +49,14 @@ static_library("browser") {
   if (is_android) {
     sources += [ "page_content_proto_provider_bridge.cc" ]
     public_deps += [ "android:jni_headers" ]
+  }
+
+  if (is_arkweb && arkweb_hwext_page_context) {
+    sources += arkweb_page_context_optimization_guide_sources
+    public_deps += [
+      "//components/content_extraction/content/browser",
+      "//mojo/public/cpp/bindings",
+    ]
   }
 }
 

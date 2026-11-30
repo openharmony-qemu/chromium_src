@@ -5,6 +5,9 @@
 #ifndef COMPONENTS_OPTIMIZATION_GUIDE_CONTENT_BROWSER_AUTOFILL_ANNOTATIONS_PROVIDER_H_
 #define COMPONENTS_OPTIMIZATION_GUIDE_CONTENT_BROWSER_AUTOFILL_ANNOTATIONS_PROVIDER_H_
 
+#include <vector>
+
+#include "arkweb/build/features/features.h"
 #include "base/supports_user_data.h"
 #include "components/optimization_guide/proto/features/common_quality_data.pb.h"
 
@@ -95,6 +98,10 @@ class AutofillAnnotationsProvider : public base::SupportsUserData::Data {
   // get to the PersonalDataManager via existing APIs.
   virtual AutofillAvailability GetAutofillAvailability(
       content::RenderFrameHost& render_frame_host) = 0;
+#if BUILDFLAG(ARKWEB_HWEXT_PAGE_CONTEXT)
+  virtual std::vector<int32_t> GetPageContextPaymentFields(
+      content::RenderFrameHost& render_frame_host) { return {}; }
+#endif
 
  private:
   // The key for storing the `AutofillAnnotationsProvider` in a `WebContents`.

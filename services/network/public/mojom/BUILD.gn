@@ -2043,6 +2043,11 @@ mojom("mojom") {
     sources += [ "key_pinning.mojom" ]
   }
 
+  if (arkweb_ex_fallback_proxy) {
+    public_deps += [ "//arkweb/chromium_ext/servieces/network/public/mojom" ]
+    enabled_features += [ "arkweb_ex_fallback_proxy" ]
+  }
+
   if (is_p2p_enabled) {
     enabled_features += [ "is_p2p_enabled" ]
     sources += [

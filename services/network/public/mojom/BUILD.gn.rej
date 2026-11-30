@@ -1,8 +1,13 @@
 diff a/services/network/public/mojom/BUILD.gn b/services/network/public/mojom/BUILD.gn	(rejected hunks)
-@@ -1813,10 +1832,47 @@ mojom("mojom") {
+@@ -2036,20 +2036,52 @@ mojom("mojom") {
    if (is_ct_supported) {
      enabled_features += [ "is_ct_supported" ]
      sources += [ "ct_log_info.mojom" ]
+   }
+ 
+   if (chrome_key_pinning_supported) {
+     enabled_features += [ "chrome_key_pinning_supported" ]
+     sources += [ "key_pinning.mojom" ]
    }
  
 +  if (arkweb_ext_http_dns_fallback) {
@@ -18,11 +23,11 @@ diff a/services/network/public/mojom/BUILD.gn b/services/network/public/mojom/BU
 +    enabled_features += [ "arkweb_ext_http_dns_fallback_on_dns_hijacking" ]
 +  }
 +
-+  if (arkweb_ex_fallback_proxy) {
-+    public_deps += [ "//arkweb/chromium_ext/servieces/network/public/mojom" ]
-+    enabled_features += [ "arkweb_ex_fallback_proxy" ]
-+  }
-+
+   if (arkweb_ex_fallback_proxy) {
+     public_deps += [ "//arkweb/chromium_ext/servieces/network/public/mojom" ]
+     enabled_features += [ "arkweb_ex_fallback_proxy" ]
+   }
+ 
 +  if (arkweb_resource_interception) {
 +    enabled_features += [ "arkweb_resource_interception" ]
 +  }

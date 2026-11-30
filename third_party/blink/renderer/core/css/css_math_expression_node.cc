@@ -1665,6 +1665,12 @@ CSSMathExpressionNode* CSSMathExpressionOperation::CreateArithmeticOperation(
     const CSSMathExpressionNode* left_side,
     const CSSMathExpressionNode* right_side,
     CSSMathOperator op) {
+#if BUILDFLAG(IS_ARKWEB)
+  // Null operands may come from nested Create() calls.
+  if (!left_side || !right_side) {
+    return nullptr;
+  }
+#endif
   DCHECK_NE(left_side->Category(), kCalcOther);
   DCHECK_NE(right_side->Category(), kCalcOther);
 

@@ -49,6 +49,7 @@
 #include "third_party/blink/renderer/platform/wtf/functional.h"
 #include "third_party/blink/renderer/platform/wtf/ref_counted.h"
 #include "third_party/blink/renderer/platform/wtf/text/string_builder.h"
+#include "third_party/blink/renderer/platform/wtf/text/text_encoding.h"
 
 namespace blink {
 
@@ -105,6 +106,7 @@ class CORE_EXPORT WorkerClassicScriptLoader final
   String SourceText();
   const KURL& Url() const { return url_; }
   const KURL& ResponseURL() const;
+  TextEncoding GetScriptEncoding() const;
   bool Failed() const { return failed_; }
   bool Canceled() const { return canceled_; }
   uint64_t Identifier() const { return identifier_; }

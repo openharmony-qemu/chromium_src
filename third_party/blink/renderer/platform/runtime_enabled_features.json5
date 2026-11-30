@@ -1015,6 +1015,21 @@
       status: "stable",
     },
     {
+      // Killswitch for preventing cross-document relatedTarget on boundary
+      // events.
+      // https://issues.chromium.org/issues/574379564
+      name: "ClearCrossDocumentRelatedTarget",
+      depends_on: ["ClearCrossOriginRelatedTarget"],
+      status: "stable",
+    },
+    {
+      // Killswitch for preventing cross-origin relatedTarget on boundary
+      // events.
+      // https://issues.chromium.org/issues/574379564
+      name: "ClearCrossOriginRelatedTarget",
+      status: "stable",
+    },
+    {
       // Determine clearing of target and relatedTarget by checking
       // if the top node is in shadow tree.
       // This was added in M142 and can be removed after M144.

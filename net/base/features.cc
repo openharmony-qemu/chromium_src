@@ -114,7 +114,8 @@ BASE_FEATURE(kUseStructuredDnsErrors, base::FEATURE_DISABLED_BY_DEFAULT);
 BASE_FEATURE(kUseHostResolverCache, base::FEATURE_DISABLED_BY_DEFAULT);
 
 BASE_FEATURE(kHappyEyeballsV2,
-#if BUILDFLAG(CRONET_BUILD)
+#if BUILDFLAG(CRONET_BUILD) || BUILDFLAG(IS_OHOS)
+             // OHOS defaults to its existing ArkWeb transport connection job.
              // Cronet is excluded since StaleHostResolver doesn't support
              // ServiceEndpointRequest, which the HEv2 feature depends on.
              base::FEATURE_DISABLED_BY_DEFAULT

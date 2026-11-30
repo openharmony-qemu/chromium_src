@@ -126,6 +126,10 @@ class NET_EXPORT_PRIVATE TcpConnectJob
   bool IsConnectedViaStaleDns() const override;
   std::optional<ResolutionDetails> GetResolutionDetails() const override;
 
+#if BUILDFLAG(ARKWEB_EXT_NETWORK_CONNECTION)
+  void SetConnectTimeout(int timeout_override) override {}
+#endif
+
   // Callers should use this instead of GetHostResolverEndpointResult(). May
   // only be called on success, and may only be called at most once. Not a
   // virtual ConnectJob method because no other implementations need it, and

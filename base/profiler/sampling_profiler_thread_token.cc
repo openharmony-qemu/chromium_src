@@ -30,7 +30,7 @@ SamplingProfilerThreadToken SamplingProfilerThreadToken::Clone() const {
 #if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_APPLE)
   const auto& [target_id, target_pthread_id] = *this;
   return {target_id, target_pthread_id};
-#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
+#elif BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
   const auto& [target_id, target_stack_base_address] = *this;
   return {target_id, target_stack_base_address};
 #elif BUILDFLAG(IS_WIN)

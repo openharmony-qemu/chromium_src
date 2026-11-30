@@ -131,7 +131,9 @@ bool CopyPixelsToTexture(
     SharedImageRepresentationFactory* representation_factory,
     SharedContextState* shared_context_state,
     const std::vector<GrBackendSemaphore>& begin_semaphores,
-    std::vector<GrBackendSemaphore>& end_semaphores) {
+    std::vector<GrBackendSemaphore>& end_semaphores,
+    gl::GLApi* gl_api,
+    GLenum& upload_error) {
   auto source_shared_image =
       representation_factory->ProduceMemory(source_mailbox);
   if (!source_shared_image) {
@@ -176,7 +178,10 @@ bool CopyPixelsToTexture(
       dest_scoped_access->NeedGraphiteContextSubmit());
 
   if (!dest_shared_image->IsCleared()) {
-    dest_shared_image->SetClearedRect(dest_cleared_rect);
+    upload_error = DrainGLErrors(gl_api);
+    if (upload_error == GL_NO_ERROR) {
+      dest_shared_image->SetClearedRect(dest_cleared_rect);
+    }
   }
 
   return true;
@@ -274,6 +279,16 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
   }
 
   bool need_graphite_submit = dest_scoped_access->NeedGraphiteContextSubmit();
+
+  // Skia does not report GL errors from uploads, so check for driver errors
+  // before marking an uncleared destination as cleared.
+  const bool check_gl_upload_errors = !dest_shared_image->IsCleared() &&
+                                      shared_context_state_->GrContextIsGL() &&
+                                      !shared_context_state_->context_lost();
+  gl::GLApi* const gl_api =
+      check_gl_upload_errors ? gl::g_current_gl_context : nullptr;
+  DrainGLErrors(gl_api);
+
   // Flush dest surface and submit if necessary before exiting.
   absl::Cleanup cleanup = [&]() {
     shared_context_state_->FlushWriteAccess(dest_scoped_access.get());
@@ -295,14 +310,21 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
 
   // Attempt to upload directly from CPU shared memory to destination texture.
   // Only do this if no scaling is happening.
+  GLenum upload_error = GL_NO_ERROR;
   if (src_width == dst_width && src_height == dst_height &&
       CopyPixelsToTexture(xoffset, yoffset, x, y, src_width, src_height,
                           new_cleared_rect, source_mailbox,
                           dest_shared_image.get(), dest_scoped_access.get(),
                           representation_factory_, shared_context_state_,
-                          begin_semaphores, end_semaphores)) {
+                          begin_semaphores, end_semaphores, gl_api,
+                          upload_error)) {
     // Cancel cleanup as CopyPixelsToTexture already handles it.
     std::move(cleanup).Cancel();
+    if (upload_error != GL_NO_ERROR) {
+      return base::unexpected(
+          GLError(upload_error, "glCopySubTexture",
+                  "GL driver reported an error during texture upload"));
+    }
     return base::ok();
   }
 
@@ -322,12 +344,16 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
     canvas->clipRect(gfx::RectToSkRect(dest_rect));
     canvas->clear(SkColors::kBlack);
 
-    if (!dest_shared_image->IsCleared()) {
-      dest_shared_image->SetClearedRect(new_cleared_rect);
-    }
-
     // Note, that we still generate error for the client to indicate there was
     // problem.
+    std::move(cleanup).Cancel();
+    shared_context_state_->FlushWriteAccess(dest_scoped_access.get());
+    shared_context_state_->SubmitIfNecessary(std::move(end_semaphores),
+                                             need_graphite_submit);
+    if (!dest_shared_image->IsCleared() &&
+        DrainGLErrors(gl_api) == GL_NO_ERROR) {
+      dest_shared_image->SetClearedRect(new_cleared_rect);
+    }
     return base::unexpected(GLError(GL_INVALID_VALUE, "glCopySubTexture",
                                     "unknown source image mailbox."));
   }
@@ -419,10 +445,6 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
                            gfx::RectToSkRect(source_rect));
       dest_shared_image->SetCleared();
     }
-
-    if (!dest_shared_image->IsCleared()) {
-      dest_shared_image->SetClearedRect(new_cleared_rect);
-    }
   }
 
   // Cancel cleanup as the cleanup order is different here.
@@ -431,6 +453,16 @@ base::expected<void, GLError> CopySharedImageHelper::CopySharedImage(
   source_scoped_access->ApplyBackendSurfaceEndState();
   shared_context_state_->SubmitIfNecessary(std::move(end_semaphores),
                                            need_graphite_submit);
+  if (!dest_shared_image->IsCleared()) {
+    GLenum error = DrainGLErrors(gl_api);
+    if (error != GL_NO_ERROR) {
+      result = base::unexpected(
+          GLError(error, "glCopySubTexture",
+                  "GL driver reported an error during texture upload"));
+    } else {
+      dest_shared_image->SetClearedRect(new_cleared_rect);
+    }
+  }
   return result;
 }
 

@@ -321,10 +321,11 @@ class CORE_EXPORT PaintLayer : public GarbageCollected<PaintLayer>,
 
   // If the input CompositorFilterOperation is not empty, it will be populated
   // only if |filter_on_effect_node_dirty_| is true or the reference box has
-  // changed. Otherwise it will be populated unconditionally.
-  // |filter_on_effect_node_dirty_| will be cleared.
+  // changed. Otherwise it will be populated unconditionally. Does not clear
+  // |filter_on_effect_node_dirty_| so all fragments see it; callers must call
+  // ClearFilterAndBackdropFilterOnEffectNodeDirty() after all fragments update.
   void UpdateCompositorFilterOperationsForFilter(
-      CompositorFilterOperations& operations);
+      CompositorFilterOperations& operations) const;
   void SetFilterOnEffectNodeDirty() { filter_on_effect_node_dirty_ = true; }
 
   // |backdrop_filter_bounds| represents the clipping bounds for the filtered
@@ -332,13 +333,19 @@ class CORE_EXPORT PaintLayer : public GarbageCollected<PaintLayer>,
   // containing EffectPaintPropertyNode. If the input CompositorFilterOperation
   // is not empty, it will be populated only if
   // |backdrop_filter_on_effect_node_dirty_| is true or the reference box has
-  // changed. Otherwise it will be populated unconditionally.
-  // |backdrop_filter_on_effect_node_dirty_| will be cleared.
+  // changed. Otherwise it will be populated unconditionally. Does not clear
+  // |backdrop_filter_on_effect_node_dirty_| so all fragments see it; callers
+  // must call ClearFilterAndBackdropFilterOnEffectNodeDirty() after all
+  // fragments update.
   void UpdateCompositorFilterOperationsForBackdropFilter(
       CompositorFilterOperations& operations,
-      SkPath& backdrop_filter_bounds);
+      SkPath& backdrop_filter_bounds) const;
   void SetBackdropFilterOnEffectNodeDirty() {
     backdrop_filter_on_effect_node_dirty_ = true;
+  }
+  void ClearFilterAndBackdropFilterOnEffectNodeDirty() {
+    filter_on_effect_node_dirty_ = false;
+    backdrop_filter_on_effect_node_dirty_ = false;
   }
 
   void SetIsUnderSVGHiddenContainer(bool value) {

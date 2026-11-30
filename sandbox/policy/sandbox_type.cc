@@ -38,7 +38,9 @@ constexpr char kSpeechRecognitionSandbox[] = "speech_recognition";
     BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
 constexpr char kPrintBackendSandbox[] = "print_backend";
 constexpr char kScreenAISandbox[] = "screen_ai";
+#if !BUILDFLAG(IS_OHOS)
 constexpr char kPlatformRuntimeSandbox[] = "platform_runtime";
+#endif
 #endif
 
 #if BUILDFLAG(IS_WIN) || BUILDFLAG(IS_LINUX)
@@ -179,7 +181,9 @@ void SetCommandLineFlagsForSandboxType(base::CommandLine* command_line,
     BUILDFLAG(IS_WIN) || BUILDFLAG(IS_OHOS)
     case Sandbox::kPrintBackend:
     case Sandbox::kScreenAI:
+#if !BUILDFLAG(IS_OHOS)
     case Sandbox::kPlatformRuntime:
+#endif
 #endif
     case Sandbox::kSpeechRecognition:
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
@@ -281,8 +285,10 @@ std::string StringFromUtilitySandboxType(Sandbox sandbox_type) {
       return kPrintBackendSandbox;
     case Sandbox::kScreenAI:
       return kScreenAISandbox;
+#if !BUILDFLAG(IS_OHOS)
     case Sandbox::kPlatformRuntime:
       return kPlatformRuntimeSandbox;
+#endif
 #endif
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
     case Sandbox::kOnDeviceTranslation:
@@ -425,9 +431,11 @@ sandbox::mojom::Sandbox UtilitySandboxTypeFromString(
   if (sandbox_string == kScreenAISandbox) {
     return Sandbox::kScreenAI;
   }
+#if !BUILDFLAG(IS_OHOS)
   if (sandbox_string == kPlatformRuntimeSandbox) {
     return Sandbox::kPlatformRuntime;
   }
+#endif
 #endif
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_MAC) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
   if (sandbox_string == kOnDeviceTranslationSandbox) {

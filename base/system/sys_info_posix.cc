@@ -287,7 +287,8 @@ size_t SysInfo::VMAllocationGranularity() {
   return GetPageSize();
 }
 
-#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || \
+    BUILDFLAG(IS_OHOS)
 
 namespace {
 std::vector<uint64_t> MaxFrequencyPerProcessorImpl() {
@@ -315,7 +316,9 @@ std::vector<uint64_t> MaxFrequencyPerProcessorImpl() {
   return max_core_frequencies;
 }
 }  // namespace
+#endif
 
+#if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID)
 // static
 const std::vector<uint64_t>& SysInfo::MaxFrequencyPerProcessor() {
   static base::NoDestructor<std::vector<uint64_t>> result(
@@ -331,8 +334,13 @@ int SysInfo::NumberOfEfficientProcessorsImpl() {
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_OHOS)
   // Try to guess the CPU architecture and cores of each cluster by comparing
   // the maximum frequencies of the available (online and offline) cores.
+#if BUILDFLAG(IS_OHOS)
+  const std::vector<uint64_t> max_core_frequencies =
+      MaxFrequencyPerProcessorImpl();
+#else
   const std::vector<uint64_t>& max_core_frequencies =
       MaxFrequencyPerProcessor();
+#endif
 
   if (max_core_frequencies.empty()) {
     return 0;

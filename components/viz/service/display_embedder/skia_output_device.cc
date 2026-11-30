@@ -236,6 +236,9 @@ void SkiaOutputDevice::FinishSwapBuffers(
   auto release_fence = std::move(result.release_fence);
   gpu::SwapBuffersCompleteParams params = pending_swaps_.front().Complete(
       std::move(result), damage_area, std::move(released_overlays),
+#if BUILDFLAG(ARKWEB_SWAP_BUFFER_TRACE)
+      primary_plane_mailbox,
+#endif
       frame.data.swap_trace_id);
   const auto timings = params.swap_response.timings;
 

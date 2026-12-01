@@ -683,9 +683,7 @@ RootCompositorFrameSinkImpl::RootCompositorFrameSinkImpl(
       external_begin_frame_source_(std::move(external_begin_frame_source)),
       display_(std::move(display)),
 #if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
-      eviction_handler_(display_.get(),
-                        support_.get(),
-                        frame_sink_manager->reserved_resource_id_tracker()),
+      eviction_handler_(display_.get(), support_.get()),
 #endif
       enable_video_conference_matcher_(enable_video_conference_matcher) {
   CHECK(display_);

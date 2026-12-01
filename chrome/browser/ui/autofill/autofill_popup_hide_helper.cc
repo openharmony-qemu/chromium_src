@@ -4,8 +4,13 @@
 
 #include "chrome/browser/ui/autofill/autofill_popup_hide_helper.h"
 
+#include "arkweb/build/features/features.h"
 #include "base/check_deref.h"
 #include "base/feature_list.h"
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+#include "base/logging.h"
+#include "content/public/browser/navigation_handle.h"
+#endif  // BUILDFLAG(ARKWEB_AUTOFILL)
 #include "base/memory/ptr_util.h"
 #include "components/autofill/core/browser/suggestions/suggestion_hiding_reason.h"
 #include "components/autofill/core/common/autofill_features.h"
@@ -40,6 +45,19 @@ AutofillPopupHideHelper::AutofillPopupHideHelper(
 }
 
 AutofillPopupHideHelper::~AutofillPopupHideHelper() = default;
+
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+void AutofillPopupHideHelper::DidStartNavigation(
+    content::NavigationHandle* navigation_handle) {
+  // A same-document navigation to the current URL (e.g. history.replaceState)
+  // makes ZoomController emit a no-op zoom change on commit. Track it so that
+  // OnZoomChanged() does not hide the popup for it.
+  ignore_zoom_change_for_same_url_navigation_ =
+      navigation_handle->IsInPrimaryMainFrame() &&
+      navigation_handle->IsSameDocument() &&
+      navigation_handle->GetURL() == web_contents()->GetLastCommittedURL();
+}
+#endif  // BUILDFLAG(ARKWEB_AUTOFILL)
 
 void AutofillPopupHideHelper::WebContentsDestroyed() {
   hiding_callback_.Run(SuggestionHidingReason::kTabGone);
@@ -114,6 +132,20 @@ void AutofillPopupHideHelper::OnZoomControllerDestroyed(
 
 void AutofillPopupHideHelper::OnZoomChanged(
     const zoom::ZoomController::ZoomChangedEventData& data) {
+  // Ignore the no-op zoom change emitted for a same-document navigation to the
+  // current URL (e.g. history.replaceState). Only skip it when the zoom level
+  // did not actually change, and consume the flag so that it only affects this
+  // navigation.
+#if BUILDFLAG(ARKWEB_AUTOFILL)
+  if (ignore_zoom_change_for_same_url_navigation_) {
+    ignore_zoom_change_for_same_url_navigation_ = false;
+    if (data.old_zoom_level == data.new_zoom_level) {
+      LOG(INFO) << "[AutofillPopupHideHelper] skip hide popup: no-op zoom "
+                   "change for same-URL same-document navigation";
+      return;
+    }
+  }
+#endif  // BUILDFLAG(ARKWEB_AUTOFILL)
   hiding_callback_.Run(SuggestionHidingReason::kContentAreaMoved);
 }
 #endif  // !BUILDFLAG(IS_ANDROID)

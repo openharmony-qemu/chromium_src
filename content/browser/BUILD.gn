@@ -3712,8 +3712,11 @@ source_set("browser") {
       "digital_credentials/cross_device_transaction_impl.h",
     ]
 
-    if (is_ohos) {
-      sources += [ "//arkweb/chromium_ext/content/browser/speech/tts_ohos.cc" ]
+    if (arkweb_speech) {
+      sources += [
+        "//arkweb/chromium_ext/content/browser/speech/tts_ohos.cc",
+        "//arkweb/chromium_ext/content/browser/speech/ohos_speech_recognition_engine.cc",
+      ]
     }
 
     if (arkweb_crashpad) {

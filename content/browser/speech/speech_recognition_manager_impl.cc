@@ -58,6 +58,9 @@
 #include "url/gurl.h"
 #include "url/origin.h"
 
+#if BUILDFLAG(ARKWEB_SPEECH)
+#include "arkweb/chromium_ext/content/browser/speech/ohos_speech_recognition_engine.h"
+#endif
 #if BUILDFLAG(IS_ANDROID)
 #include "content/browser/speech/speech_recognizer_impl_android.h"
 #elif !BUILDFLAG(IS_FUCHSIA)
@@ -830,6 +833,11 @@ int SpeechRecognitionManagerImpl::CreateSession(
 
   std::unique_ptr<SpeechRecognitionEngine> speech_recognition_engine;
 
+#if BUILDFLAG(ARKWEB_SPEECH)
+  LOG(INFO) << "ASR CreateSession: creating OhosSpeechRecognitionEngine";
+  speech_recognition_engine =
+      std::make_unique<OhosSpeechRecognitionEngine>(config);
+#endif  // BUILDFLAG(ARKWEB_SPEECH)
 #if !BUILDFLAG(IS_FUCHSIA)
   if (UseOnDeviceSpeechRecognition(config)) {
     if (base::FeatureList::IsEnabled(media::kOnDeviceWebSpeechGeminiNano)) {

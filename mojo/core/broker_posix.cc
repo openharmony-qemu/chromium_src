@@ -12,6 +12,7 @@
 
 #include "base/logging.h"
 #include "base/memory/platform_shared_memory_region.h"
+#include "build/build_config.h"
 #include "mojo/core/broker_messages.h"
 #include "mojo/core/channel.h"
 #include "mojo/public/cpp/platform/socket_utils_posix.h"
@@ -99,8 +100,12 @@ base::WritableSharedMemoryRegion Broker::GetWritableSharedMemoryRegion(
     return base::WritableSharedMemoryRegion();
   }
 
+#if BUILDFLAG(IS_OHOS)
+  constexpr size_t kNumExpectedHandles = 1;
+#else
   // A writable region is sent as a writable and a read-only descriptor.
   constexpr size_t kNumExpectedHandles = 2;
+#endif
 
   std::vector<PlatformHandle> handles;
   Channel::MessagePtr message = WaitForBrokerMessage(
@@ -118,8 +123,12 @@ base::WritableSharedMemoryRegion Broker::GetWritableSharedMemoryRegion(
     }
     return base::WritableSharedMemoryRegion::Deserialize(
         base::subtle::PlatformSharedMemoryRegion::Take(
+#if BUILDFLAG(IS_OHOS)
+            handles[0].TakeFD(),
+#else
             base::subtle::ScopedFDPair(handles[0].TakeFD(),
                                        handles[1].TakeFD()),
+#endif
             base::subtle::PlatformSharedMemoryRegion::Mode::kWritable,
             num_bytes, guid.value()));
   }

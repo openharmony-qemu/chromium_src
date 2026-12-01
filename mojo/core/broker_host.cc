@@ -11,6 +11,7 @@
 #include "base/memory/platform_shared_memory_region.h"
 #include "base/memory/ref_counted.h"
 #include "base/task/single_thread_task_runner.h"
+#include "build/build_config.h"
 #include "mojo/core/broker_messages.h"
 #include "mojo/core/connection_params.h"
 #include "mojo/core/ipcz_driver/envelope.h"
@@ -44,10 +45,14 @@ void BrokerHost::OnBufferRequest(uint32_t num_bytes) {
   std::vector<PlatformHandleInTransit> handles;
   handles.reserve(2);
   if (region.IsValid()) {
+#if BUILDFLAG(IS_OHOS)
+    handles.emplace_back(PlatformHandle(region.PassPlatformHandle()));
+#else
     base::subtle::ScopedFDPair fds = region.PassPlatformHandle();
     DCHECK(fds.readonly_fd.is_valid());
     handles.emplace_back(PlatformHandle(std::move(fds.fd)));
     handles.emplace_back(PlatformHandle(std::move(fds.readonly_fd)));
+#endif
   }
 
   BufferResponseData* response;

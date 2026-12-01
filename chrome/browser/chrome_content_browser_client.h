@@ -18,6 +18,12 @@
 #if BUILDFLAG(IS_ARKWEB_EXT)
 #include "arkweb/ohos_nweb_ex/build/features/features.h"
 #endif
+#if BUILDFLAG(IS_ARKWEB)
+#include "content/public/browser/usb_delegate.h"
+namespace arkweb {
+class ArkWebUsbDelegate;
+}  // namespace arkweb
+#endif  // BUILDFLAG(IS_ARKWEB)
 #include "base/containers/flat_map.h"
 #include "base/functional/callback.h"
 #include "base/gtest_prod_util.h"
@@ -1400,7 +1406,11 @@ class ChromeContentBrowserClient : public content::ContentBrowserClient {
   std::unique_ptr<ChromeDirectSocketsDelegate> direct_sockets_delegate_;
 #endif
   std::unique_ptr<ChromeBluetoothDelegate> bluetooth_delegate_;
+#if BUILDFLAG(IS_ARKWEB)
+  std::unique_ptr<content::UsbDelegate> usb_delegate_;
+#else
   std::unique_ptr<ChromeUsbDelegate> usb_delegate_;
+#endif
   std::unique_ptr<ChromeSerialDelegate> serial_delegate_;
 
 #if BUILDFLAG(IS_CHROMEOS)

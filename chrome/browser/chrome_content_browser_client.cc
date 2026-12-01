@@ -7034,11 +7034,12 @@ content::BluetoothDelegate* ChromeContentBrowserClient::GetBluetoothDelegate() {
 }
 
 content::UsbDelegate* ChromeContentBrowserClient::GetUsbDelegate() {
-#if BUILDFLAG(IS_ARKWEB)
-  return nullptr;
-#endif
   if (!usb_delegate_) {
+#if BUILDFLAG(IS_ARKWEB)
+    usb_delegate_ = std::make_unique<arkweb::ArkWebUsbDelegate>();
+#else
     usb_delegate_ = std::make_unique<ChromeUsbDelegate>();
+#endif
   }
   return usb_delegate_.get();
 }

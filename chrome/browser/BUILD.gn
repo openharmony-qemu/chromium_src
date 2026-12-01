@@ -7292,8 +7292,21 @@ static_library("browser") {
       "media/webrtc/window_icon_util_ozone.cc",
     ]
     sources += arkweb_chrome_browser_notifications_sources
+    sources += arkweb_chrome_browser_usb_sources
     deps += [
       "//ohos/adapter:adapter",
+      "//ohos_nweb:cef_nweb",
+      "//ohos_nweb:nweb_sources",
+    ]
+    include_dirs = [
+      "//arkweb",
+      "//ohos_nweb",
+      "//ohos_nweb/include",
+      "//ohos_nweb/src",
+      "//ohos_nweb/src/cef_delegate",
+      "//ohos_nweb/src/capi",
+      "//cef",
+      "//cef/include",
     ]
   }
 

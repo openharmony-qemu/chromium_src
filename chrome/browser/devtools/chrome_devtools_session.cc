@@ -8,6 +8,10 @@
 #include <string_view>
 #include <type_traits>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+#include "arkweb/chromium_ext/chrome/browser/devtools/protocol/browser_handler_ohos.h"
+#endif
 #include "base/command_line.h"
 #include "base/feature_list.h"
 #include "base/metrics/histogram_functions.h"
@@ -109,8 +113,14 @@ ChromeDevToolsSession::ChromeDevToolsSession(
   }
   if (IsDomainAvailableToUntrustedClient<BrowserHandler>() ||
       channel->GetClient()->IsTrusted()) {
+#if BUILDFLAG(ARKWEB_DEVTOOLS)
+    browser_handler_ =
+        std::make_unique<ohos::BrowserHandlerOhos>(
+            &dispatcher_, agent_host->GetId());
+#else
     browser_handler_ =
         std::make_unique<BrowserHandler>(&dispatcher_, agent_host->GetId());
+#endif
   }
   if (IsDomainAvailableToUntrustedClient<SystemInfoHandler>() ||
       channel->GetClient()->IsTrusted()) {

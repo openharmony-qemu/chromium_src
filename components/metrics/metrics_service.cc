@@ -1026,8 +1026,13 @@ MetricsService::MetricsLogHistogramWriter::MetricsLogHistogramWriter(
     MetricsLog* log,
     base::HistogramBase::Flags required_flags)
     : required_flags_(required_flags),
+#if BUILDFLAG(ARKWEB_HISTOGRAM_DFX)
+      histogram_snapshot_manager_(
+          std::make_unique<ArkWebHistogramFilter>(log)) {}
+#else
       histogram_snapshot_manager_(
           std::make_unique<IndependentHistogramSnapshotManager>(log)) {}
+#endif
 
 MetricsService::MetricsLogHistogramWriter::~MetricsLogHistogramWriter() =
     default;
@@ -1050,8 +1055,12 @@ MetricsService::IndependentMetricsLoader::IndependentMetricsLoader(
     std::string app_version,
     std::string signing_key)
     : log_(std::move(log)),
+#if BUILDFLAG(ARKWEB_HISTOGRAM_DFX)
+      snapshot_manager_(std::make_unique<ArkWebHistogramFilter>(log_.get())),
+#else
       snapshot_manager_(
           std::make_unique<IndependentHistogramSnapshotManager>(log_.get())),
+#endif
       app_version_(std::move(app_version)),
       signing_key_(std::move(signing_key)) {
   CHECK(log_);

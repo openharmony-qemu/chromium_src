@@ -216,6 +216,9 @@ class CORE_EXPORT HTMLPermissionElement
                            IntersectionOccluderLogging);
   FRIEND_TEST_ALL_PREFIXES(HTMLPermissionElementIntersectionTest,
                            IntersectionVisibleOverlapsRecentAttachedInterval);
+  FRIEND_TEST_ALL_PREFIXES(
+      HTMLPermissionElementIntersectionTest,
+      IntersectionVisibleAfterRecentAttachedIntervalExpired);
   FRIEND_TEST_ALL_PREFIXES(HTMLPermissionElementFencedFrameTest,
                            NotAllowedInFencedFrame);
   FRIEND_TEST_ALL_PREFIXES(HTMLPermissionElementSimTest,

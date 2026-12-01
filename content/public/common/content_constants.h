@@ -16,7 +16,7 @@
 #include "build/build_config.h"
 #include "content/common/content_export.h"
 #if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-#include "base/byte_count.h"
+#include "base/byte_size.h"
 #include "content/common/content_constants_internal.h"
 #endif
 
@@ -76,7 +76,7 @@ CONTENT_EXPORT extern const int kPluginOomScore;
 #endif
 
 #if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-CONTENT_EXPORT extern const base::ByteCount kMaxLengthOfDataURLStringPub;
+CONTENT_EXPORT extern const base::ByteSize kMaxLengthOfDataURLStringPub;
 #endif
 
 #if BUILDFLAG(IS_ANDROID)

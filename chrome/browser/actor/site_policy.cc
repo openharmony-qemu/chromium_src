@@ -16,6 +16,7 @@
 #include "base/task/sequenced_task_runner.h"
 #include "chrome/browser/actor/actor_features.h"
 #include "chrome/browser/actor/actor_util.h"
+#include "extensions/common/constants.h"
 #include "chrome/browser/actor/aggregated_journal.h"
 #include "chrome/browser/browser_process.h"
 #include "chrome/browser/lookalikes/lookalike_url_service.h"
@@ -150,6 +151,18 @@ void MayActOnUrlInternal(
     return;
   }
 
+#if BUILDFLAG(IS_ARKWEB)
+  // ArkWeb: chrome-extension:// pages are first-party extension content in
+  // the embedded host (no external attack surface like desktop extension
+  // installs); they are trusted at the same level as localhost above. This
+  // is a local trust decision, independent of the safety-check bypass: the
+  // scheme/IP baseline rejections below still apply to every other scheme.
+  if (url.SchemeIs(extensions::kExtensionScheme)) {
+    decision_wrapper->Accept();
+    return;
+  }
+#endif
+
   if (!(url.SchemeIs(url::kHttpsScheme) ||
         (allow_insecure_http && url.SchemeIs(url::kHttpScheme)))) {
     decision_wrapper->Reject("Wrong scheme",
@@ -164,7 +177,18 @@ void MayActOnUrlInternal(
     return;
   }
 
+  // Baseline (crrev 144): the safety-check bypass sits after the scheme and
+  // IP-address baseline validations, so even with checks disabled (or on
+  // ArkWeb, where IsActorSafetyCheckDisabled() is compile-time true) those
+  // URL-level rejections still apply. Only the networked checks below
+  // (Safe Browsing, Optimization Guide, lookalikes) are covered by the
+  // bypass.
   if (IsActorSafetyCheckDisabled()) {
+    // On ArkWeb (compile-time) or with --disable-actor-safety-checks, the
+    // remaining networked checks below do not apply: Safe Browsing and
+    // Optimization Guide have no backend on embedded hosts, and the switch
+    // exists to opt out of them. chrome-extension:// test pages hit this
+    // path after passing the localhost/extension-page allowances above.
     decision_wrapper->Accept();
     return;
   }

@@ -13,6 +13,7 @@
 #include "base/task/single_thread_task_runner.h"
 #include "base/trace_event/trace_event.h"
 #include "base/types/pass_key.h"
+#include "build/build_config.h"
 #include "chrome/browser/actor/actor_features.h"
 #include "chrome/browser/actor/actor_keyed_service_factory.h"
 #include "chrome/browser/actor/actor_policy_checker.h"
@@ -386,9 +387,17 @@ void ActorKeyedService::RequestTabObservation(
              const GURL& last_committed_url,
              page_content_annotations::FetchPageContextResultCallbackArg
                  result) {
+#if !BUILDFLAG(IS_ARKWEB)
             if (result.has_value() &&
                 result.value()->annotated_page_content_result.has_value() &&
                 result.value()->screenshot_result.has_value()) {
+#else
+            // ArkWeb: screenshot capture is optional (it may be absent
+            // on embedded hosts); a missing screenshot is not a failure,
+            // so gate on APC presence only for DidObserveContent.
+            if (result.has_value() &&
+                result.value()->annotated_page_content_result.has_value()) {
+#endif
               auto& fetch_result = **result;
               size_t size = fetch_result.annotated_page_content_result->proto
                                 .ByteSizeLong();
@@ -399,18 +408,37 @@ void ActorKeyedService::RequestTabObservation(
                   last_committed_url, pending_journal_entry->GetTaskId(),
                   buffer);
 
+#if !BUILDFLAG(IS_ARKWEB)
               auto& data = fetch_result.screenshot_result->screenshot_data;
               pending_journal_entry->GetJournal().LogScreenshot(
                   last_committed_url, pending_journal_entry->GetTaskId(),
                   fetch_result.screenshot_result->mime_type,
                   base::as_byte_span(data));
+#else
+              // ArkWeb: screenshot is optional; only log if present.
+              if (fetch_result.screenshot_result.has_value()) {
+                auto& data = fetch_result.screenshot_result->screenshot_data;
+                pending_journal_entry->GetJournal().LogScreenshot(
+                    last_committed_url, pending_journal_entry->GetTaskId(),
+                    fetch_result.screenshot_result->mime_type,
+                    base::as_byte_span(data));
+              }
+#endif
               if (tab) {
                 actor::ActorTabData::From(tab.get())->DidObserveContent(
                     fetch_result.annotated_page_content_result->proto);
               }
             }
 
-            std::move(callback).Run(std::move(result).value());
+            // The fetch can legitimately fail (e.g. kWebContentsChanged
+            // when a navigation commits mid-collection). Forward the full
+            // expected so receivers can handle the error side; calling
+            // .value() on an error result trips a CHECK (SIGTRAP).
+            // All receivers already branch on result.has_value() /
+            // ExtractErrorMessageIfFailed, so the expected round-trips
+            // safely: FetchCallback (browser_action_util.cc),
+            // experimental_actor_api.cc, glic_actor_task_manager.cc.
+            std::move(callback).Run(std::move(result));
           },
           tab.GetWeakPtr(), std::move(callback), std::move(journal_entry),
           last_committed_url));

@@ -19,6 +19,7 @@
 #include "base/numerics/safe_conversions.h"
 #include "base/trace_event/trace_event.h"
 #include "base/types/expected.h"
+#include "build/build_config.h"
 #include "chrome/browser/actor/actor_keyed_service.h"
 #include "chrome/browser/actor/actor_task.h"
 #include "chrome/browser/actor/aggregated_journal.h"
@@ -887,6 +888,7 @@ void FetchCallback(
       has_screenshot ? apc::TabObservation::SCREENSHOT_OK
                      : apc::TabObservation::SCREENSHOT_ERROR);
 
+#if !BUILDFLAG(IS_ARKWEB)
   // Context for actor observations should always have an APC and a screenshot,
   // return failure if either is missing.
   if (!has_apc || !has_screenshot) {
@@ -894,6 +896,14 @@ void FetchCallback(
         apc::TabObservation::TAB_OBSERVATION_FETCH_ERROR);
     return;
   }
+#else
+  // ArkWeb: screenshot is optional; only fail if APC is missing.
+  if (!has_apc) {
+    tab_observation->set_result(
+        apc::TabObservation::TAB_OBSERVATION_FETCH_ERROR);
+    return;
+  }
+#endif
 
   tab_observation->set_result(apc::TabObservation::TAB_OBSERVATION_OK);
   {
@@ -913,6 +923,7 @@ void FetchCallback(
             fetch_context_time);
   }
 
+#if !BUILDFLAG(IS_ARKWEB)
   {
     apc::ActionsResult_LatencyInformation_LatencyStep* latency_step =
         latency_info->add_latency_steps();
@@ -926,6 +937,22 @@ void FetchCallback(
         "Actor.PageContext.Screenshot.Duration",
         fetch_result.screenshot_result.value().end_time - fetch_context_time);
   }
+#else
+  // ArkWeb: screenshot is optional; only record latency if screenshot is present.
+  if (has_screenshot) {
+    apc::ActionsResult_LatencyInformation_LatencyStep* latency_step =
+        latency_info->add_latency_steps();
+    latency_step->mutable_screenshot()->set_id(tab_observation->id());
+    latency_step->set_latency_start_ms(
+        (fetch_context_time - start_time).InMilliseconds());
+    latency_step->set_latency_stop_ms(
+        (fetch_result.screenshot_result.value().end_time - start_time)
+            .InMilliseconds());
+    base::UmaHistogramMediumTimes(
+        "Actor.PageContext.Screenshot.Duration",
+        fetch_result.screenshot_result.value().end_time - fetch_context_time);
+  }
+#endif
 
   // TODO(khushalsagar): Remove this once consumers use ActionResults for script
   // tool results.

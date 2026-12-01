@@ -2446,7 +2446,8 @@ void PaintLayer::UpdateCompositorFilterOperationsForFilter(
   operations =
       FilterEffectBuilder(reference_box, FilterViewport(), zoom,
                           style.VisitedDependentColor(GetCSSPropertyColor()),
-                          style.UsedColorScheme())
+                          style.UsedColorScheme(),
+                          GetLayoutObject().IsInCanvasSubtree())
           .BuildFilterOperations(filter);
 }
 
@@ -2488,7 +2489,8 @@ void PaintLayer::UpdateCompositorFilterOperationsForBackdropFilter(
   operations =
       FilterEffectBuilder(reference_box, FilterViewport(), zoom,
                           style.VisitedDependentColor(GetCSSPropertyColor()),
-                          style.UsedColorScheme(), nullptr, nullptr)
+                          style.UsedColorScheme(),
+                          GetLayoutObject().IsInCanvasSubtree())
           .BuildFilterOperations(filter_operations);
   // Note that |operations| may be empty here, if the |filter_operations| list
   // contains only invalid filters (e.g. invalid reference filters). See

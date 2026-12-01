@@ -490,6 +490,12 @@ LayoutObject::~LayoutObject() {
   InstanceCounters::DecrementCounter(InstanceCounters::kLayoutObjectCounter);
 }
 
+bool LayoutObject::IsInCanvasSubtree() const {
+  NOT_DESTROYED();
+  auto* element = DynamicTo<Element>(GetNode());
+  return element && element->IsInCanvasSubtree();
+}
+
 bool LayoutObject::IsDescendantOf(const LayoutObject* obj) const {
   NOT_DESTROYED();
   for (const LayoutObject* r = this; r; r = r->parent_) {

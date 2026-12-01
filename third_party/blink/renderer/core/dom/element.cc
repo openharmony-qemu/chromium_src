@@ -4271,9 +4271,9 @@ void Element::DidChangeIsCanvasOrInCanvasSubtree(CanvasSubtreePropagation) {
       // Aggressively rebuild compositor filter operations whenever content
       // moves into a canvas, to ensure privacy-preserving filters are
       // re-evaluated.
-      To<LayoutBoxModelObject>(layout_object)
-          ->Layer()
-          ->SetFilterOnEffectNodeDirty();
+      PaintLayer* layer = To<LayoutBoxModelObject>(layout_object)->Layer();
+      layer->SetFilterOnEffectNodeDirty();
+      layer->SetBackdropFilterOnEffectNodeDirty();
     }
     ObjectPaintInvalidator(*layout_object)
         .InvalidateDisplayItemClient(*layout_object,

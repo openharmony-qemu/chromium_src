@@ -235,6 +235,7 @@ class CORE_EXPORT SVGElement : public Element {
   InsertionNotificationRequest InsertedInto(ContainerNode&) override;
   void RemovedFrom(ContainerNode&) override;
   void ChildrenChanged(const ChildrenChange&) override;
+  void DidChangeIsCanvasOrInCanvasSubtree(CanvasSubtreePropagation) override;
 
   void DetachLayoutTree(bool performing_reattach) override;
 

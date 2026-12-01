@@ -839,6 +839,9 @@ class CORE_EXPORT LayoutObject : public GarbageCollected<LayoutObject>,
     NOT_DESTROYED();
     return false;
   }
+
+  // Returns true if the owning element is a canvas or is in a canvas subtree.
+  bool IsInCanvasSubtree() const;
   virtual bool IsCounter() const {
     NOT_DESTROYED();
     return false;

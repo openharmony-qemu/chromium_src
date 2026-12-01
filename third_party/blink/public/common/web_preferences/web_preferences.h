@@ -347,10 +347,13 @@ struct BLINK_COMMON_EXPORT WebPreferences {
   float text_zoom_factor = 1.0f;
 #endif
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   float font_scale_factor = 1.0f;
   int font_weight_adjustment = 0;
   int text_size_contrast_factor = 0;
+#if BUILDFLAG(IS_ARKWEB)
+  float device_scale_adjustment = 1.0f;
+#endif // BUILDFLAG(IS_ARKWEB)
   bool force_enable_zoom = false;
   bool enable_touchpad_overscroll_history_navigation = true;
   GURL default_video_poster_url;

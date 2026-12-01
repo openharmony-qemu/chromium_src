@@ -68,11 +68,31 @@ struct VIZ_COMMON_EXPORT SurfaceIdAndDeadline {
 // A frame token value of 0 indicates an invalid token.
 inline constexpr uint32_t kInvalidFrameToken = 0;
 
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+// A frame token value of `kLocalFrameToken` indicates a local frame token. A
+// local frame token is used inside viz when it creates its own CompositorFrame
+// for a surface.
+inline constexpr uint32_t kLocalFrameToken =
+    std::numeric_limits<uint32_t>::max();
+#endif
+
 class VIZ_COMMON_EXPORT FrameTokenGenerator {
  public:
   inline uint32_t operator++() {
+#if BUILDFLAG(ARKWEB_EVICT_UNLOCK_FRAMES)
+    // Skip the reserved local-frame token so generated tokens stay distinct
+    // from viz-created local CompositorFrames (see kLocalFrameToken above).
+    ++frame_token_;
+    if (frame_token_ == kLocalFrameToken) {
+      ++frame_token_;
+    }
+    if (frame_token_ == kInvalidFrameToken) {
+      ++frame_token_;
+    }
+#else
     CHECK_LT(frame_token_, std::numeric_limits<uint32_t>::max());
     ++frame_token_;
+#endif
     return frame_token_;
   }
 

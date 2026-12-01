@@ -58,8 +58,10 @@ void UrlLoaderNetworkServiceObserver::OnSSLCertificateError(
     int net_error,
     const net::SSLInfo& ssl_info,
     bool fatal,
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
     const GURL& origin_url,
     const std::string& referrer,
+#endif  // BUILDFLAG(ARKWEB_NETWORK_LOAD)
     OnSSLCertificateErrorCallback response) {
   std::move(response).Run(net_error);
 }

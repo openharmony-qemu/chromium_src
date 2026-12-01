@@ -6,6 +6,7 @@
 #define CHROME_BROWSER_DEVTOOLS_PROTOCOL_AUTOFILL_HANDLER_H_
 
 #include "base/scoped_observation.h"
+#include "build/build_config.h"
 #include "chrome/browser/devtools/protocol/autofill.h"
 #include "chrome/browser/devtools/protocol/protocol.h"
 #include "components/autofill/content/browser/content_autofill_driver.h"
@@ -50,6 +51,32 @@ class AutofillHandler : public protocol::Autofill::Backend,
                        std::unique_ptr<protocol::Autofill::Address> address,
                        std::unique_ptr<TriggerCallback> callback,
                        bool success);
+
+#if BUILDFLAG(IS_ARKWEB)
+  void ContinueTriggerForArkWeb(
+      content::RenderFrameHost* frame_rfh,
+      int field_id,
+      std::optional<String> frame_id,
+      std::unique_ptr<protocol::Autofill::CreditCard> card,
+      std::unique_ptr<protocol::Autofill::Address> address,
+      std::unique_ptr<TriggerCallback> callback,
+      bool success);
+
+  void RequestFormExtractionForArkWeb(
+      autofill::ContentAutofillDriver* driver,
+      autofill::FieldGlobalId field_id,
+      std::unique_ptr<protocol::Autofill::CreditCard> card,
+      std::unique_ptr<protocol::Autofill::Address> address,
+      std::unique_ptr<TriggerCallback> callback);
+
+  void OnFormExtractedForArkWeb(
+      autofill::FieldGlobalId field_id,
+      std::unique_ptr<protocol::Autofill::CreditCard> card,
+      std::unique_ptr<protocol::Autofill::Address> address,
+      std::unique_ptr<TriggerCallback> callback,
+      autofill::AutofillDriver* host_frame_driver,
+      const std::optional<autofill::FormData>& form);
+#endif  // BUILDFLAG(IS_ARKWEB)
 
   // Sets a list of addresses inside `AutofillManager`, used to provide
   // developers addresses from different countries so that they can be used for

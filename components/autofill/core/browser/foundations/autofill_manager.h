@@ -245,6 +245,19 @@ class AutofillManager
   // Returns a WeakPtr to the leaf class.
   virtual base::WeakPtr<AutofillManager> GetWeakPtr() = 0;
 
+#if BUILDFLAG(IS_ARKWEB)
+  // Fills `form` for CDP Autofill.trigger: applies the exactly-one-of
+  // `card`/`profile` payload without user interaction and returns whether at
+  // least one field was filled. The ArkWeb embedder overrides this so the
+  // command works without depending on BrowserAutofillManager.
+  virtual bool FillForDevTools(const FormData& form,
+                               const FieldGlobalId& field_id,
+                               const CreditCard* card,
+                               const AutofillProfile* profile) {
+    return false;
+  }
+#endif  // BUILDFLAG(IS_ARKWEB)
+
   // Events triggered by the renderer.
   // See autofill_driver.mojom for documentation.
   // Some functions are virtual for testing.

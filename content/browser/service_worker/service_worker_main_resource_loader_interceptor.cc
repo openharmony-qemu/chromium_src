@@ -72,6 +72,7 @@ ServiceWorkerMainResourceLoaderInterceptor::CreateForNavigation(
     base::WeakPtr<ServiceWorkerMainResourceHandle> navigation_handle,
     const NavigationRequestInfo& request_info) {
   DCHECK_CURRENTLY_ON(BrowserThread::UI);
+  CHECK(!request_info.is_pdf);
 
   if (!ShouldCreateForNavigation(
           url, request_info.common_params->request_destination,

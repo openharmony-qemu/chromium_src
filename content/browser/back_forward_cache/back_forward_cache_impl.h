@@ -10,6 +10,7 @@
 #include <optional>
 #include <set>
 
+#include "arkweb/build/features/features.h"
 #include "base/feature_list.h"
 #include "base/gtest_prod_util.h"
 #include "base/memory/memory_pressure_listener.h"
@@ -82,7 +83,7 @@ BASE_FEATURE(kBackForwardCachePrioritizedEntry,
 // unload. When enabled, pages with unload handlers may enter the
 // cache.
 BASE_FEATURE(kBackForwardCacheUnloadAllowed,
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(ARKWEB_BFCACHE)
              base::FEATURE_ENABLED_BY_DEFAULT
 #else
              base::FEATURE_DISABLED_BY_DEFAULT
@@ -507,6 +508,17 @@ class CONTENT_EXPORT BackForwardCacheImpl
   // than |target_entry_index|.
   void PruneForwardEntries(int target_entry_index);
 
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  size_t GetStoredEntriesNumber() override;
+  void SetCacheSize(int size) override;
+  int ArkWebGetCacheSize() const override { return size_; }
+  void SetTimeToLive(int timeToLive) override {
+    this->time_to_live_ = timeToLive;
+  }
+  int ArkWebGetTimeToLive() const override { return time_to_live_; }
+  base::TimeDelta ArkWebGetTimeToLiveInBackForwardCache() override;
+#endif
+
  private:
   // WebContentsObserver:
   void OnVisibilityChanged(content::Visibility visibility) override;
@@ -524,8 +536,14 @@ class CONTENT_EXPORT BackForwardCacheImpl
   // Returns true if the associated WebContents is visible.
   bool IsVisible();
 
+#if BUILDFLAG(ARKWEB_TEST)
+ public:
+#endif
   // Destroys all evicted frames in the BackForwardCache.
   void DestroyEvictedFrames();
+#if BUILDFLAG(ARKWEB_TEST)
+ private:
+#endif
 
   // Populates the reasons that are only relevant for main documents such as
   // browser settings, the main document's URL & HTTP status, etc.
@@ -759,6 +777,11 @@ class CONTENT_EXPORT BackForwardCacheImpl
   // total `max_cache_size_`. If nullopt, there is no foreground-specific limit,
   // and `max_cache_size_` prevails.
   std::optional<size_t> max_foreground_cache_size_;
+
+#if BUILDFLAG(ARKWEB_BFCACHE)
+  int size_ = -1;
+  int time_to_live_ = 600;
+#endif
 
   std::optional<base::TimeDelta> embedder_supplied_time_to_live_;
   std::optional<bool> embedder_supplied_cache_forward_entries_allowed_;

@@ -45,7 +45,7 @@ class UI_TOUCH_SELECTION_EXPORT LongPressDragSelector
   bool IsActive() const override;
 
 #if BUILDFLAG(ARKWEB_MENU)
-  bool IsDragging() const override { return state_ == DRAGGING; }
+  bool IsDragging() const override { return state_ == SelectionState::kDragging; }
 #endif
 
   // Called just prior to a longpress event being handled.

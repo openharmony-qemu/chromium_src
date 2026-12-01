@@ -13,6 +13,9 @@
 
 #include "arkweb/build/features/features.h"
 #include "base/containers/circular_deque.h"
+#if BUILDFLAG(ARKWEB_PARTIAL_DRAW)
+#include "base/logging.h"
+#endif
 #include "base/containers/flat_map.h"
 #include "base/memory/raw_ptr.h"
 #include "base/time/time.h"

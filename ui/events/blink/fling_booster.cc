@@ -8,6 +8,7 @@
 
 #if BUILDFLAG(ARKWEB_FLING)
 #include "arkweb/chromium_ext/ui/events/blink/fling_booster_utils.h"
+#include "base/logging.h"
 #endif  // BUILDFLAG(ARKWEB_FLING)
 using blink::WebGestureEvent;
 using blink::WebInputEvent;

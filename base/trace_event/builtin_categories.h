@@ -508,6 +508,9 @@ PERFETTO_DEFINE_CATEGORIES_IN_NAMESPACE_WITH_ATTRS(
     perfetto::Category::Group("gpu,startup"),
     perfetto::Category::Group("gpu,toplevel.flow"),
     perfetto::Category::Group("input,benchmark"),
+#if BUILDFLAG(IS_ARKWEB)
+    perfetto::Category::Group("input,benchmark,devtools.timeline,latencyInfo"),
+#endif
     perfetto::Category::Group("input,benchmark,latencyInfo"),
     perfetto::Category::Group("input,latency"),
     perfetto::Category::Group("input,rail"),

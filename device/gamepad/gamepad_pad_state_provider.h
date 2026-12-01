@@ -44,7 +44,13 @@ enum class GamepadSource {
   kWinWgi,
   kSimulated,
   kWinGameInput,
+#if BUILDFLAG(IS_OHOS)
+  // The original OHOS value collided with the new native Windows backend.
+  kOhos = 19,
+  kMaxValue = kOhos,
+#else
   kMaxValue = kWinGameInput,
+#endif
 };
 
 // PadState must not have a user-provided constructor so that it remains

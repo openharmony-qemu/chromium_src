@@ -63,7 +63,8 @@ static_assert(kPluginOomScore > 0, "kPluginOomScore should be greater than 0");
 #endif
 
 #if BUILDFLAG(ARKWEB_NETWORK_LOAD)
-constexpr base::ByteCount kMaxLengthOfDataURLStringPub = kMaxLengthOfDataURLString;
+constexpr base::ByteSize kMaxLengthOfDataURLStringPub =
+    kMaxLengthOfDataURLString;
 #endif
 
 #if BUILDFLAG(IS_ANDROID)

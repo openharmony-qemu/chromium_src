@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "arkweb/build/features/features.h"
 #include "base/functional/callback.h"
 #include "base/logging.h"
 #include "base/memory/scoped_refptr.h"
@@ -42,8 +43,10 @@ class UrlLoaderNetworkServiceObserver
                              int net_error,
                              const net::SSLInfo& ssl_info,
                              bool fatal,
+#if BUILDFLAG(ARKWEB_NETWORK_LOAD)
                              const GURL& origin_url,
                              const std::string& referrer,
+#endif  // BUILDFLAG(ARKWEB_NETWORK_LOAD)
                              OnSSLCertificateErrorCallback response) override;
   void OnCertificateRequested(
       const std::optional<base::UnguessableToken>& window_id,

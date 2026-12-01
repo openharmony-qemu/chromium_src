@@ -20,7 +20,6 @@
 #if BUILDFLAG(IS_ARKWEB_EXT)
 #include "arkweb/ohos_nweb_ex/build/features/features.h"
 #endif
-#include "base/allocator/partition_allocator/src/partition_alloc/partition_alloc_buildflags.h"
 #include "base/auto_reset.h"
 #include "base/callback_list.h"
 #include "base/containers/flat_map.h"

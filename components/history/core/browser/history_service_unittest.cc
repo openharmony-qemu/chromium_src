@@ -1619,4 +1619,20 @@ TEST_F(OrderingHistoryServiceTest, EnsureAddPageConstructsSelfLink) {
   EXPECT_EQ(weak_visit_delegate_->get_added_links(), expected_links);
 }
 
+#if BUILDFLAG(IS_ARKWEB)
+// ArkWeb persist filter: verify registration and retrieval.
+TEST(ArkWebPersistFilterTest, FilterSetAndGet) {
+  constexpr ContextID kGatedContext = 0xD1AB0E5ULL;
+  auto filter = base::BindRepeating([](ContextID context_id) {
+    return context_id != kGatedContext;
+  });
+  history::HistoryService::SetArkWebPersistFilter(std::move(filter));
+
+  auto installed = history::HistoryService::GetArkWebPersistFilter();
+  ASSERT_FALSE(installed.is_null());
+  EXPECT_FALSE(installed.Run(kGatedContext));
+  EXPECT_TRUE(installed.Run(kGatedContext + 1));
+}
+#endif  // BUILDFLAG(IS_ARKWEB)
+
 }  // namespace history

@@ -78,6 +78,10 @@
 #include "base/ios/scoped_critical_action.h"
 #endif
 
+#if BUILDFLAG(IS_ARKWEB)
+#include "components/history/core/browser/history_service.h"
+#endif
+
 using base::Time;
 using base::TimeTicks;
 using favicon::FaviconBitmap;
@@ -105,6 +109,12 @@ namespace {
 
 using OsType = syncer::DeviceInfo::OsType;
 using FormFactor = syncer::DeviceInfo::FormFactor;
+
+#if BUILDFLAG(IS_ARKWEB)
+// ArkWeb visited link persistence retention window, in days. See
+// NWebVisitedLinkCoordinator in chromium_arkweb and design.md D5.
+constexpr int kArkWebExpireDaysThreshold = 30;
+#endif
 
 #if DCHECK_IS_ON()
 // Use to keep track of paths used to host HistoryBackends. This class
@@ -970,6 +980,18 @@ void HistoryBackend::AddPage(const HistoryAddPageArgs& request) {
     return;
   }
 
+#if BUILDFLAG(IS_ARKWEB)
+  // ArkWeb per-context persist gate: when the embedder filter excludes this
+  // context (visitedLinkPersistEnabled disabled or incognito instance), feed
+  // the visited link system (in-memory coloring) but do not persist the
+  // visit to the database.
+  if (auto persist_filter = HistoryService::GetArkWebPersistFilter();
+      persist_filter && !persist_filter.Run(request.context_id)) {
+    delegate_->NotifyVisitedLinksAdded(request);
+    return;
+  }
+#endif
+
   // Will be filled with the visit ID of the last addition.
   VisitID last_visit_id = tracker_.GetLastVisit(
       request.context_id, request.nav_entry_id, request.referrer);
@@ -1246,7 +1268,17 @@ void HistoryBackend::AddPage(const HistoryAddPageArgs& request) {
 
   delegate_->NotifyVisitedLinksAdded(request);
 
+#if BUILDFLAG(IS_ARKWEB)
+  // ArkWeb visited link persistence: OHOS apps may be killed (SIGKILL) at
+  // any time without graceful shutdown, so pending visits in the open
+  // transaction would be lost if we wait for the 10-second scheduled commit.
+  // Commit immediately after adding the visit. This is safe for ArkWeb
+  // because history is only used for visited link records (infrequent,
+  // user-initiated visits), not for the omnibox or bulk page loads.
+  Commit();
+#else
   ScheduleCommit();
+#endif
 }
 
 void HistoryBackend::InitImpl(
@@ -1348,7 +1380,15 @@ void HistoryBackend::InitImpl(
   db_->GetStartDate(&first_recorded_time_);
 
   // Start expiring old stuff.
+#if BUILDFLAG(IS_ARKWEB)
+  // ArkWeb visited link persistence (proposal 20260915724170, see
+  // NWebVisitedLinkCoordinator in chromium_arkweb and design.md D5): records
+  // are retained for 30 days. Reuse the native batched expirer with the
+  // feature's threshold instead of the upstream default 90 days.
+  expirer_.StartExpiringOldStuff(base::Days(kArkWebExpireDaysThreshold));
+#else
   expirer_.StartExpiringOldStuff(base::Days(kExpireDaysThreshold));
+#endif
 }
 
 void HistoryBackend::OnMemoryPressure(

@@ -116,13 +116,26 @@ class HistoryService : public KeyedService,
   // not call any other functions. The given directory will be used for storing
   // the history files.
   bool Init(const HistoryDatabaseParams& history_database_params) {
-#if BUILDFLAG(IS_ARKWEB)
-    if (base::FeatureList::IsEnabled(network::features::kDeleteHistoryServiceDB)) {
-      return Init(true, history_database_params);
-    }
-#endif // IS_ARKWEB
     return Init(false, history_database_params);
   }
+
+#if BUILDFLAG(IS_ARKWEB)
+  // ArkWeb embedder-installed persist filter: consulted by
+  // HistoryBackend::AddPage on the history backend sequence. When the filter
+  // is installed and returns false for a given ContextID, the visit is still
+  // fed to the visited link system (in-memory coloring) but is NOT persisted
+  // to the History database. The filter must be installed exactly once,
+  // before any HistoryService is created, and remains immutable for the
+  // process lifetime.
+  using ArkWebPersistFilter = base::RepeatingCallback<bool(ContextID)>;
+
+  // Installs the persist filter. DCHECKs on repeat installation or null.
+  static void SetArkWebPersistFilter(ArkWebPersistFilter filter);
+
+  // Returns the installed filter, or a null callback when none is installed.
+  // Safe to call from any sequence once published.
+  static ArkWebPersistFilter GetArkWebPersistFilter();
+#endif  // BUILDFLAG(IS_ARKWEB)
 
   // Returns the directory containing the History databases.
   const base::FilePath& history_dir() const { return history_dir_; }

@@ -1367,6 +1367,7 @@ void TargetHandler::CreateTarget(
     std::optional<bool> background,
     std::optional<bool> for_tab,
     std::optional<bool> hidden,
+    std::optional<bool> /*focus*/,
     std::unique_ptr<CreateTargetCallback> callback) {
   if (access_mode_ == AccessMode::kAutoAttachOnly) {
     callback->sendFailure(Response::ServerError(kNotAllowedError));
@@ -1376,6 +1377,19 @@ void TargetHandler::CreateTarget(
   GURL gurl(url);
   if (gurl.is_empty()) {
     gurl = GURL(url::kAboutBlankURL);
+  }
+
+  GURL inner_url = gurl;
+  if (gurl.SchemeIs(content::kViewSourceScheme)) {
+    inner_url = GURL(gurl.GetContent());
+  }
+
+  if ((inner_url.SchemeIs(content::kChromeUIUntrustedScheme) ||
+       inner_url.SchemeIs(content::kChromeDevToolsScheme)) &&
+      !root_session_->GetClient()->IsTrusted()) {
+    callback->sendFailure(Response::ServerError(
+        "Navigating to a URL with a privileged scheme is not allowed"));
+    return;
   }
 
   if (hidden.value_or(false)) {

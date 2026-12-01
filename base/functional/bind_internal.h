@@ -781,6 +781,12 @@ struct DecayedFunctorTraits<IgnoreResultHelper<T>, BoundArgs...>
   using RunType = typename ForceVoidReturn<
       typename FunctorTraits<T, BoundArgs...>::RunType>::RunType;
 
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+  // IgnoreResultHelper is a class wrapper, not a C function pointer,
+  // even if the inner T is a function pointer.
+  static constexpr bool is_c_function_pointer = false;
+#endif
+
   template <typename IgnoreResultType, typename... RunArgs>
   static void Invoke(IgnoreResultType&& ignore_result_helper,
                      RunArgs&&... args) {
@@ -969,6 +975,17 @@ struct Invoker<Traits, StorageType, R(UnboundArgs...)> {
   static R RunOnce(BindStateBase* base,
                    PassingType<UnboundArgs>... unbound_args) {
     auto* const storage = static_cast<StorageType*>(base);
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    if constexpr (is_c_function_pointer_v<std::decay_t<decltype(storage->functor_)>>) {
+      // Authenticate the PAC-signed function pointer before use.
+      auto functor = reinterpret_cast<std::decay_t<decltype(storage->functor_)>>(
+          AuthInvokeFunc(reinterpret_cast<uintptr_t>(storage->functor_),
+                         &storage->functor_));
+      return RunImpl(std::move(functor),
+                     std::move(storage->bound_args_), Indices(),
+                     std::forward<UnboundArgs>(unbound_args)...);
+    }
+#endif
     return RunImpl(std::move(storage->functor_),
                    std::move(storage->bound_args_), Indices(),
                    std::forward<UnboundArgs>(unbound_args)...);
@@ -976,6 +993,16 @@ struct Invoker<Traits, StorageType, R(UnboundArgs...)> {
 
   static R Run(BindStateBase* base, PassingType<UnboundArgs>... unbound_args) {
     auto* const storage = static_cast<const StorageType*>(base);
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    if constexpr (is_c_function_pointer_v<std::decay_t<decltype(storage->functor_)>>) {
+      // Authenticate the PAC-signed function pointer before use.
+      auto functor = reinterpret_cast<std::decay_t<decltype(storage->functor_)>>(
+          AuthInvokeFunc(reinterpret_cast<uintptr_t>(storage->functor_),
+                         &storage->functor_));
+      return RunImpl(functor, storage->bound_args_, Indices(),
+                     std::forward<UnboundArgs>(unbound_args)...);
+    }
+#endif
     return RunImpl(storage->functor_, storage->bound_args_, Indices(),
                    std::forward<UnboundArgs>(unbound_args)...);
   }
@@ -1149,6 +1176,12 @@ struct BindState final : BindStateBase {
         functor_(std::forward<ForwardFunctor>(functor)),
         bound_args_(std::forward<ForwardBoundArgs>(bound_args)...) {
     CheckFunctorIsNonNull();
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    if constexpr (is_c_function_pointer_v<Functor>) {
+      functor_ = reinterpret_cast<Functor>(PacInvokeFunc(
+          reinterpret_cast<uintptr_t>(functor_), &functor_));
+    }
+#endif
   }
 
   template <typename ForwardFunctor, typename... ForwardBoundArgs>
@@ -1160,6 +1193,12 @@ struct BindState final : BindStateBase {
         functor_(std::forward<ForwardFunctor>(functor)),
         bound_args_(std::forward<ForwardBoundArgs>(bound_args)...) {
     CheckFunctorIsNonNull();
+#if BUILDFLAG(ARKWEB_ENABLE_PAC)
+    if constexpr (is_c_function_pointer_v<Functor>) {
+      functor_ = reinterpret_cast<Functor>(PacInvokeFunc(
+          reinterpret_cast<uintptr_t>(functor_), &functor_));
+    }
+#endif
   }
 
   ~BindState() = default;

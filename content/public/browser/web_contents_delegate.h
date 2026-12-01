@@ -393,6 +393,15 @@ class CONTENT_EXPORT WebContentsDelegate {
                                    const gfx::PointF& client_pt) {}
   virtual void PreHandleDragExit() {}
   virtual void HandleDragEnded() {}
+#if BUILDFLAG(ARKWEB_DRAG_DROP)
+  // Purpose: reverse notification for CDP cancelDragging so ArkUI resets its
+  // drag state machine and MSDP (fire-and-forget).
+  // Rationale: WebContentsDelegate bridges the content layer to the embedder;
+  // AlloyBrowserHostImpl overrides this and forwards it to
+  // NWebHandlerDelegate -> NWebRenderHandler -> NWebHandler::OnDragCancel.
+  // Necessity: without this, ArkUI/MSDP state becomes inconsistent.
+  virtual void NotifyDragCancelFromChromium() {}
+#endif  // BUILDFLAG(ARKWEB_DRAG_DROP)
 
   // Allows delegates to handle keyboard events before sending to the renderer.
   // See enum for description of return values.

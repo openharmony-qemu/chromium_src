@@ -65,6 +65,14 @@ class CORE_EXPORT DevToolsEmulator final
 
   bool ResizeIsDeviceSizeChange();
   void SetTouchEventEmulationEnabled(bool, int max_touch_points);
+  // Purpose: query whether CDP setTouchEmulationEnabled is currently on.
+  // Rationale: ApplyWebPreferences overwrites the touch Settings without a
+  // guard; this getter is used to decide whether to skip that overwrite.
+  // Necessity: without this, CDP touch settings get overwritten by platform
+  // values after a navigation or preference refresh.
+  bool IsTouchEventEmulationEnabled() const {
+    return touch_event_emulation_enabled_;
+  }
   void SetScriptExecutionDisabled(bool);
   void SetScrollbarsHidden(bool);
   void SetDocumentCookieDisabled(bool);

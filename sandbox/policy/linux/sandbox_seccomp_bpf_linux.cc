@@ -218,8 +218,10 @@ std::unique_ptr<BPFBasePolicy> SandboxSeccompBPF::PolicyForSandboxType(
       return std::make_unique<OnDeviceTranslationProcessPolicy>();
     case sandbox::mojom::Sandbox::kScreenAI:
       return std::make_unique<ScreenAIProcessPolicy>();
+#if !BUILDFLAG(IS_OHOS)
     case sandbox::mojom::Sandbox::kPlatformRuntime:
       return std::make_unique<ServiceProcessPolicy>();
+#endif
     case sandbox::mojom::Sandbox::kShapeDetection:
       return std::make_unique<UtilityProcessPolicy>();
 #if BUILDFLAG(ENABLE_OOP_VIDEO_DECODER)
@@ -314,7 +316,9 @@ void SandboxSeccompBPF::RunSandboxSanityChecks(
 #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS) || BUILDFLAG(IS_OHOS)
     case sandbox::mojom::Sandbox::kShapeDetection:
     case sandbox::mojom::Sandbox::kScreenAI:
+#if !BUILDFLAG(IS_OHOS)
     case sandbox::mojom::Sandbox::kPlatformRuntime:
+#endif
     case sandbox::mojom::Sandbox::kOnDeviceTranslation:
 #endif  // BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
 #if BUILDFLAG(IS_LINUX)

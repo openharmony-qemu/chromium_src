@@ -28,7 +28,6 @@
 #include "base/task/sequenced_task_runner.h"
 #include "base/task/single_thread_task_runner.h"
 #include "base/timer/elapsed_timer.h"
-#include "components/viz/common/gpu/vulkan_context_provider.h"
 #include "components/viz/service/display_embedder/output_presenter_ohos.h"
 #include "components/viz/service/display_embedder/skia_output_surface_dependency.h"
 #include "content/public/common/content_switches.h"

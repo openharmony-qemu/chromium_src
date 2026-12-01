@@ -396,11 +396,13 @@ void CreateAndAddChromeThrottlesForNavigation(
 
   content::BrowserContext* context =
       handle.GetWebContents()->GetBrowserContext();
+#if !BUILDFLAG(ARKWEB_URL_BLOCK_LIST)
   registry.AddThrottle(std::make_unique<PolicyBlocklistNavigationThrottle>(
       registry, user_prefs::UserPrefs::Get(context),
       ChromePolicyBlocklistServiceFactory::GetForProfile(
           Profile::FromBrowserContext(context)),
       SafeSearchFactory::GetForBrowserContext(context)));
+#endif
 
   // Before setting up SSL error detection, configure SSLErrorHandler to invoke
   // the relevant extension API whenever an SSL interstitial is shown.

@@ -31,6 +31,7 @@
 
 #if BUILDFLAG(ARKWEB_DELEGATE_COMPOSITING)
 #include "arkweb/chromium_ext/base/ohos/sys_info_utils_ext.h"
+#include "base/logging.h"
 #endif
 
 namespace viz {

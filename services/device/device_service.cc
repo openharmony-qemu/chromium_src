@@ -30,6 +30,10 @@
 #include "services/network/public/cpp/shared_url_loader_factory.h"
 #include "arkweb/build/features/features.h"
 
+#if BUILDFLAG(ARKWEB_BUGFIX_CRASH)
+#include "base/logging.h"
+#endif
+
 #if BUILDFLAG(IS_ANDROID)
 #include "base/android/jni_android.h"
 #include "services/device/device_service_jni_headers/InterfaceRegistrar_jni.h"

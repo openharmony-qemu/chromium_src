@@ -12,6 +12,7 @@
 #include "base/memory/raw_ptr.h"
 #include "base/memory/weak_ptr.h"
 #include "base/scoped_observation.h"
+#include "base/types/expected.h"
 #include "base/types/optional_ref.h"
 #include "components/services/storage/shared_storage/shared_storage_manager.h"
 #include "content/browser/attribution_reporting/attribution_observer.h"
@@ -23,9 +24,15 @@
 #include "content/public/browser/global_routing_id.h"
 #include "storage/browser/quota/quota_manager.h"
 #include "third_party/blink/public/common/shared_storage/shared_storage_utils.h"
+#include "third_party/blink/public/common/storage_key/storage_key.h"
+#include "url/origin.h"
 
 namespace storage {
 class QuotaOverrideHandle;
+}
+
+namespace url {
+class Origin;
 }
 
 namespace content {
@@ -281,6 +288,12 @@ class StorageHandler
   void GotAllCookies(
       std::unique_ptr<Storage::Backend::GetCookiesCallback> callback,
       const std::vector<net::CanonicalCookie>& cookies);
+
+  bool CanAccessOrigin(const url::Origin& origin) const;
+  base::expected<url::Origin, Response> GetOriginIfAccessible(
+      const std::string& origin_string) const;
+  base::expected<blink::StorageKey, Response> GetStorageKeyIfAccessible(
+      const std::string& storage_key_string) const;
 
   const raw_ptr<DevToolsAgentHostImpl> host_;
 

@@ -495,8 +495,7 @@ URLLoader::URLLoader(
 #if BUILDFLAG(ARKWEB_PRP_PRELOAD)
   bool isStartReplay = url_loader_utils_->HandlePrppLoaderStartReplay(
       prpp_loader, context, request, traffic_annotation,
-      shared_dictionary_manager, org_main_url, preload_info,
-      shared_storage_writable_eligible);
+      shared_dictionary_manager, org_main_url, preload_info);
   if (isStartReplay) {
     return;
   }

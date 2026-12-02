@@ -514,7 +514,12 @@ void PermissionServiceImpl::RequestPermissions(
 void PermissionServiceImpl::RequestPermissionsInternal(
     BrowserContext* browser_context,
     PermissionRequestDescription request_description,
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+    InternalRequestPermissionsCallback callback,
+    bool permissions_policy_verification) {
+#else
     InternalRequestPermissionsCallback callback) {
+#endif  // BUILDFLAG(ARKWEB_CLIPBOARD)
   const auto& permissions = request_description.permissions;
   if (!permissions.empty() &&
       PermissionUtil::IsDomainOverride(permissions[0])) {
@@ -542,11 +547,13 @@ void PermissionServiceImpl::RequestPermissionsInternal(
                            weak_factory_.GetWeakPtr(), pending_request_id));
 #if BUILDFLAG(ARKWEB_CLIPBOARD)
   } else if (!permissions_policy_verification) {
+    int pending_request_id =
+        CreatePendingRequest(permissions, std::move(callback));
     PermissionControllerImpl::FromBrowserContext(browser_context)
         ->RequestPermissionsSkipPermissionsPolicy(
             context_->render_frame_host(), std::move(request_description),
             base::BindOnce(&PermissionServiceImpl::OnRequestPermissionsResponse,
-                          weak_factory_.GetWeakPtr(), pending_request_id));
+                           weak_factory_.GetWeakPtr(), pending_request_id));
 #endif  // BUILDFLAG(ARKWEB_CLIPBOARD)
   } else {
     int pending_request_id =

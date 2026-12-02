@@ -49,6 +49,11 @@ class PermissionServiceImpl : public blink::mojom::PermissionService {
   class PendingRequest;
   using RequestsMap = base::IDMap<std::unique_ptr<PendingRequest>>;
 
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+  using PermissionStatusCallback =
+      base::OnceCallback<void(blink::mojom::PermissionStatus)>;
+#endif
+
 #if BUILDFLAG(IS_ARKWEB_EXT) && BUILDFLAG(ARKWEB_CLIPBOARD)
   void HasPermissionAsync(blink::mojom::PermissionDescriptorPtr permission,
                           PermissionStatusCallback callback);
@@ -99,7 +104,12 @@ class PermissionServiceImpl : public blink::mojom::PermissionService {
   void RequestPermissionsInternal(
       BrowserContext* browser_context,
       PermissionRequestDescription request_description,
+#if BUILDFLAG(ARKWEB_CLIPBOARD)
+      InternalRequestPermissionsCallback callback,
+      bool permissions_policy_verification = true);
+#else
       InternalRequestPermissionsCallback callback);
+#endif  // BUILDFLAG(ARKWEB_CLIPBOARD)
 
   int CreatePendingRequest(
       const std::vector<blink::mojom::PermissionDescriptorPtr>& permissions,

@@ -836,8 +836,13 @@ void RenderThreadImpl::InitializeWebKit(mojo::BinderMap* binders) {
     gin::Debug::SetJitCodeEventHandler(vTune::GetVtuneCodeEventHandler());
 #endif
 
+#if BUILDFLAG(IS_ARKWEB)
+  blink_platform_impl_ = std::make_unique<RendererBlinkPlatformImplExt>(
+      main_thread_scheduler_.get(), GetIOTaskRunner());
+#else
   blink_platform_impl_ = std::make_unique<RendererBlinkPlatformImpl>(
       main_thread_scheduler_.get(), GetIOTaskRunner());
+#endif
   // Whether this process may enable MojoJS is tracked in protected memory,
   // which has to be initialized before anything enables or queries the MojoJS
   // runtime features below.
@@ -1492,13 +1497,27 @@ void RenderThreadImpl::OnNetworkQualityChanged(
       transport_rtt, downlink_throughput_kbps);
 }
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
 void RenderThreadImpl::SetWebKitSharedTimersSuspended(bool suspend) {
+#if BUILDFLAG(IS_ANDROID)
   if (suspend) {
     main_thread_scheduler_->PauseTimersForAndroidWebView();
   } else {
     main_thread_scheduler_->ResumeTimersForAndroidWebView();
   }
+#elif BUILDFLAG(ARKWEB_SUSPEND_ALL_TIMERS)
+  if (suspend) {
+    main_thread_scheduler_->PauseTimersForOHOSWebView();
+  } else {
+    main_thread_scheduler_->ResumeTimersForOHOSWebView();
+  }
+#elif BUILDFLAG(ARKWEB_FULLSCREEN)
+  if (suspend) {
+    main_thread_scheduler_->PauseTimersForOHOSWebView();
+  } else {
+    main_thread_scheduler_->ResumeTimersForOHOSWebView();
+  }
+#endif
 }
 #endif
 

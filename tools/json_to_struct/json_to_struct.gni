@@ -7,7 +7,11 @@
 # Variables:
 #
 #   source (required)
-#       Single file name of source .json file.
+#       Source .json file used to name and locate the C++ outputs.
+#   generated_source (optional)
+#       Generated .json input to read instead of source.
+#   generated_source_deps (required with generated_source)
+#       Targets that produce generated_source.
 #
 #   schema_file (required)
 #       Single file name of the .json file that defines the schema.
@@ -44,8 +48,15 @@ template("json_to_struct") {
     visibility = [ ":$source_set_name" ]
     script = "//tools/json_to_struct/json_to_struct.py"
 
+    json_input = invoker.source
+    if (defined(invoker.generated_source)) {
+      assert(defined(invoker.generated_source_deps))
+      json_input = invoker.generated_source
+      deps = invoker.generated_source_deps
+    }
+
     inputs = JSON_TO_STRUCT_FILES + [
-               invoker.source,
+               json_input,
                invoker.schema_file,
              ]
 
@@ -57,7 +68,7 @@ template("json_to_struct") {
     ]
 
     args = [
-      rebase_path(invoker.source, root_build_dir),
+      rebase_path(json_input, root_build_dir),
       "--destbase=" + rebase_path(out_dir, root_build_dir),
       "--namespace=" + invoker.namespace,
       "--schema=" + rebase_path(invoker.schema_file, root_build_dir),

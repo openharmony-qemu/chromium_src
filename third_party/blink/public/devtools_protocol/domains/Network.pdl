@@ -297,7 +297,6 @@ domain Network
       corp-not-same-origin-after-defaulted-to-same-origin-by-coep-and-dip
       corp-not-same-site
       sri-message-signature-mismatch
-      malicious-url
 
   # The reason why request was blocked.
   type CorsError extends string

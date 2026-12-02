@@ -265,7 +265,7 @@ class NavigationEntry : public base::SupportsUserData {
 #endif
 
 #if BUILDFLAG(ARKWEB_SAFEBROWSING)
-  virtual int GetExtendedErrorCode() const = 0;
+  virtual bool IsMaliciousUrlBlocked() const = 0;
 #endif
 };
 

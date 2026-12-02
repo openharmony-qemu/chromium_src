@@ -151,6 +151,13 @@ class COMPONENT_EXPORT(NETWORK_CPP_BASE)
   }
 #endif
 
+#if BUILDFLAG(ARKWEB_SAFEBROWSING)
+  static bool malicious_url_blocked(
+      const network::URLLoaderCompletionStatus& status) {
+    return status.malicious_url_blocked;
+  }
+#endif
+
   static bool Read(network::mojom::URLLoaderCompletionStatusDataView data,
                    network::URLLoaderCompletionStatus* out);
 };

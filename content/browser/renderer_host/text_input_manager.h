@@ -43,7 +43,7 @@ class CONTENT_EXPORT TextInputManager {
 #endif
 #if BUILDFLAG(ARKWEB_MENU)
   friend class TextInputManagerUtils;
-  std::unique_ptr<TextInputManagerUtils> imp_utils_ = nullptr;
+  std::unique_ptr<TextInputManagerUtils> imp_utils_;
 #endif
   // The tab's top-level RWHV should be an observer of TextInputManager to get
   // notifications about changes in TextInputState or other IME related state

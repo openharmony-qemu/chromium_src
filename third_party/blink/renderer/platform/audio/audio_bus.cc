@@ -36,6 +36,12 @@
 #include <memory>
 #include <utility>
 
+#include "arkweb/build/features/features.h"
+#if BUILDFLAG(ARKWEB_MEDIA)
+#include <cmath>
+#include <limits>
+#endif
+
 #include "base/compiler_specific.h"
 #include "media/base/audio_bus.h"
 #include "third_party/blink/public/platform/platform.h"
@@ -619,9 +625,28 @@ scoped_refptr<AudioBus> AudioBus::CreateBySampleRateConverting(
     return AudioBus::CreateBufferFromRange(source_bus, 0, source_bus->length());
   }
 
+#if BUILDFLAG(ARKWEB_MEDIA)
+  if (!std::isfinite(sample_rate_ratio) || sample_rate_ratio <= 0.0) {
+    return nullptr;
+  }
+#endif  // BUILDFLAG(ARKWEB_MEDIA)
+
   if (source_bus->IsSilent()) {
+#if BUILDFLAG(ARKWEB_MEDIA)
+    constexpr double kMaxLength =
+        std::numeric_limits<unsigned>::max() / sizeof(float);
+    double silent_length = source_bus->length() / sample_rate_ratio;
+    if (!std::isfinite(silent_length) || silent_length < 0.0 ||
+        silent_length > kMaxLength) {
+      return nullptr;
+    }
     scoped_refptr<AudioBus> silent_bus = Create(
-        number_of_source_channels, source_bus->length() / sample_rate_ratio);
+        number_of_source_channels, static_cast<uint32_t>(silent_length));
+#else
+    scoped_refptr<AudioBus> silent_bus =
+        Create(number_of_source_channels,
+               source_bus->length() / sample_rate_ratio);
+#endif  // BUILDFLAG(ARKWEB_MEDIA)
     silent_bus->SetSampleRate(new_sample_rate);
     return silent_bus;
   }
@@ -638,8 +663,21 @@ scoped_refptr<AudioBus> AudioBus::CreateBySampleRateConverting(
   }
 
   // Calculate destination length based on the sample-rates.
+#if BUILDFLAG(ARKWEB_MEDIA)
+  int source_length = resampler_source_bus->length();
+  double destination_length_double = source_length / sample_rate_ratio;
+  constexpr double kMaxLength =
+      std::numeric_limits<unsigned>::max() / sizeof(float);
+  if (!std::isfinite(destination_length_double) ||
+      destination_length_double < 0.0 ||
+      destination_length_double > kMaxLength) {
+    return nullptr;
+  }
+  int destination_length = static_cast<int>(destination_length_double);
+#else
   int source_length = resampler_source_bus->length();
   int destination_length = source_length / sample_rate_ratio;
+#endif  // BUILDFLAG(ARKWEB_MEDIA)
 
   // Create destination bus with same number of channels.
   unsigned number_of_destination_channels =

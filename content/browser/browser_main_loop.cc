@@ -1567,9 +1567,7 @@ void BrowserMainLoop::PostCreateThreadsImpl() {
 #endif
 
 #if BUILDFLAG(ARKWEB_WPT)
-  if (base::FeatureList::IsEnabled(features::kFontSrcLocalMatching)) {
-    FontUniqueNameLookup::GetInstance();
-  }
+  FontUniqueNameLookup::GetInstance();
 #endif  // BUILDFLAG(ARKWEB_WPT)
 
 #if defined(ENABLE_IPC_FUZZER)

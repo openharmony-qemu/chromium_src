@@ -6,26 +6,21 @@ import("//build/config/chrome_build.gni")
 import("//tools/grit/grit_rule.gni")
 import("//tools/json_to_struct/json_to_struct.gni")
 
+_prepopulated_engines_source = "resources/definitions/prepopulated_engines.json"
+
 if (is_ohos) {
+  _ohos_prepopulated_engines_json = "$target_gen_dir/prepopulated_engines.json"
+
   action("create_prepopulated_engines_json") {
     script = "//arkweb/build/search_engines/prepopulated_engines.py"
+    inputs = [ _prepopulated_engines_source ]
+    outputs = [ _ohos_prepopulated_engines_json ]
     args = [
       "--input",
-      rebase_path("//third_party/search_engines_data/resources/definitions/prepopulated_engines.json", root_build_dir),
+      rebase_path(inputs[0], root_build_dir),
+      "--output",
+      rebase_path(outputs[0], root_build_dir),
     ]
-    outputs = [
-      "$root_out_dir/../../arkweb/build/search_engines/prepopulated_engines.json"
-    ]
-  }
-
-  copy("copy_prepopulated_engines_json") {
-    sources = [
-      "//arkweb/build/search_engines/prepopulated_engines.json"
-    ]
-    outputs = [
-      "$root_out_dir/../../third_party/search_engines_data/resources/definitions/prepopulated_engines.json"
-    ]
-    deps = [":create_prepopulated_engines_json"]
   }
 }
 
@@ -36,14 +31,13 @@ json_to_struct("prepopulated_engines") {
     "//components/search_engines:*",
   ]
 
-  source = "resources/definitions/prepopulated_engines.json"
+  source = _prepopulated_engines_source
   schema_file = "prepopulated_engines_schema.json"
   namespace = "TemplateURLPrepopulateData"
   deps = [ "//base" ]
   if (is_ohos) {
-    deps += [
-      ":copy_prepopulated_engines_json"
-    ]
+    generated_source = _ohos_prepopulated_engines_json
+    generated_source_deps = [ ":create_prepopulated_engines_json" ]
   }
 }
 

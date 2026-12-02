@@ -40,7 +40,7 @@ class CONTENT_EXPORT HostZoomMapImpl : public HostZoomMap {
  public:
 #if BUILDFLAG(ARKWEB_INPUT_EVENTS)
   friend class HostZoomMapImplUtils;
-  std::unique_ptr<HostZoomMapImplUtils> imp_utils_ = nullptr;
+  std::unique_ptr<HostZoomMapImplUtils> imp_utils_;
 #endif
   HostZoomMapImpl();
 

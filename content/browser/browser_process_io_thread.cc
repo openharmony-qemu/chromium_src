@@ -30,6 +30,12 @@
 #include "base/win/scoped_com_initializer.h"
 #endif
 
+#if BUILDFLAG(ARKWEB_PERFORMANCE_INC_FREQ)
+#include "third_party/ohos_ndk/includes/ohos_adapter/res_sched_client_adapter.h"
+
+using namespace OHOS::NWeb;
+#endif
+
 namespace content {
 
 BrowserProcessIOThread::BrowserProcessIOThread(
@@ -41,6 +47,11 @@ BrowserProcessIOThread::BrowserProcessIOThread(
 }
 
 BrowserProcessIOThread::~BrowserProcessIOThread() {
+#if BUILDFLAG(ARKWEB_PERFORMANCE_INC_FREQ)
+  ResSchedClientAdapter::ReportKeyThread(
+      ResSchedStatusAdapter::THREAD_DESTROYED, base::GetCurrentProcId(),
+      GetThreadId().raw(), ResSchedRoleAdapter::USER_INTERACT);
+#endif
   Stop();
 }
 

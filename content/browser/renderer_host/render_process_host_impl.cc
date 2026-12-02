@@ -1749,9 +1749,15 @@ RenderProcessHost* RenderProcessHostImpl::CreateRenderProcessHost(
   }
 #endif  // !BUILDFLAG(IS_ANDROID)
 
+#if BUILDFLAG(IS_ARKWEB)
+  return new ArkwebRenderProcessHostImplExt(
+      browser_context, storage_partition_impl, flags, is_spare_renderer,
+      is_for_outermost_main_frame);
+#else
   return new RenderProcessHostImpl(browser_context, storage_partition_impl,
                                    flags, is_spare_renderer,
                                    is_for_outermost_main_frame);
+#endif
 }
 
 // static

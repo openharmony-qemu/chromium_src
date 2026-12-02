@@ -1,22 +1,4 @@
 diff a/content/browser/renderer_host/render_process_host_impl.cc b/content/browser/renderer_host/render_process_host_impl.cc	(rejected hunks)
-@@ -1582,12 +1639,17 @@ RenderProcessHost* RenderProcessHostImpl::CreateRenderProcessHost(
-       flags |= RenderProcessFlags::kForInitialWebUI;
-     }
-   }
- #endif  // !BUILDFLAG(IS_ANDROID)
- 
-+#if BUILDFLAG(IS_ARKWEB)
-+  return new ArkwebRenderProcessHostImplExt(browser_context, storage_partition_impl,
-+                                   flags, is_spare_renderer);
-+#else
-   return new RenderProcessHostImpl(browser_context, storage_partition_impl,
-                                    flags, is_spare_renderer);
-+#endif
- }
- 
- // static
- RenderProcessHost* RenderProcessHostImpl::CreateRenderProcessHost(
-     BrowserContext* browser_context,
 @@ -4117,35 +4284,65 @@ void RenderProcessHostImpl::OnChannelConnected(int32_t peer_pid) {
  
    if (IsReady()) {

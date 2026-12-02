@@ -175,6 +175,10 @@ mojom("mojom") {
   if (is_arkweb) {
     enabled_features += [ "is_arkweb", "arkweb_activity_state" ]
 
+    if (arkweb_media_memory_pressure) {
+      enabled_features += [ "arkweb_media_memory_pressure" ]
+    }
+
     if (arkweb_custom_video_player) {
       enabled_features += [ "arkweb_custom_video_player" ]
     }
@@ -515,6 +519,10 @@ mojom("media_types") {
   ]
 
   enabled_features = []
+  if (is_arkweb) {
+    enabled_features += [ "is_arkweb" ]
+  }
+
   if (arkweb_media) {
     enabled_features += ["arkweb_media"]
   }

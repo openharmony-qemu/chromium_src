@@ -479,7 +479,7 @@ struct VideoFrameMetadata {
 
   EffectState background_blur;
 
-  [EnableIf=is_android]
+  [EnableIf=is_android|is_arkweb]
   gpu.mojom.VulkanYCbCrInfo? ycbcr_info;
 };
 

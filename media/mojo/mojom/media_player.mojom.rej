@@ -1,5 +1,5 @@
 diff a/media/mojo/mojom/media_player.mojom b/media/mojo/mojom/media_player.mojom	(rejected hunks)
-@@ -62,14 +120,83 @@ interface MediaPlayer {
+@@ -62,14 +120,80 @@ interface MediaPlayer {
    //
    // If this method is called multiple times in a row, the newest callback
    // always takes precedence. Previous ones are immediately run with `false`.
@@ -46,9 +46,6 @@ diff a/media/mojo/mojom/media_player.mojom b/media/mojo/mojom/media_player.mojom
 +
 +  [Sync, EnableIf=arkweb_video_assistant]
 +  GetVolume() => (double volume);
-+
-+  [EnableIf=arkweb_media_memory_pressure]
-+  NotifyMemoryLevel(int32 level);
 +
    // Request the media player to record auto picture in picture related
    // information. This information helps identify why a request to enter

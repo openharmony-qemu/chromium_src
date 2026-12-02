@@ -124,6 +124,9 @@ interface MediaPlayer {
   // always takes precedence. Previous ones are immediately run with `false`.
   RequestVisibility() => (bool has_sufficiently_visible_video);
 
+  [EnableIf=arkweb_media_memory_pressure]
+  NotifyMemoryLevel(int32 level);
+
   // Request the media player to record auto picture in picture related
   // information. This information helps identify why a request to enter
   // picture in picture automatically is denied/accepted.

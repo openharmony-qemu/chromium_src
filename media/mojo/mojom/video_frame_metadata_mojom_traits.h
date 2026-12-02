@@ -17,7 +17,7 @@
 #include "mojo/public/cpp/bindings/struct_traits.h"
 #include "ui/gfx/geometry/mojom/geometry_mojom_traits.h"
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
 #include "gpu/ipc/common/vulkan_ycbcr_info_mojom_traits.h"
 #endif
 
@@ -247,7 +247,7 @@ struct StructTraits<media::mojom::VideoFrameMetadataDataView,
                : intermediate::EffectState::kDisabled;
   }
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   static const std::optional<gpu::VulkanYCbCrInfo>& ycbcr_info(
       const media::VideoFrameMetadata& input) {
     return input.ycbcr_info;

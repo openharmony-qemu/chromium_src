@@ -18,7 +18,7 @@
 #include "media/gpu/buildflags.h"
 #include "ui/gfx/geometry/rect.h"
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
 #include "gpu/vulkan/vulkan_ycbcr_info.h"
 #endif
 
@@ -255,7 +255,7 @@ struct MEDIA_EXPORT VideoFrameMetadata {
   // Information about any background blur effect applied to the frame.
   std::optional<EffectInfo> background_blur;
 
-#if BUILDFLAG(IS_ANDROID)
+#if BUILDFLAG(IS_ANDROID) || BUILDFLAG(IS_ARKWEB)
   // Vulkan sampler conversion information for shared images backed by
   // multiplanar hardware buffers, such as those obtained from MediaCodec
   // or Camera2 via ImageReader.

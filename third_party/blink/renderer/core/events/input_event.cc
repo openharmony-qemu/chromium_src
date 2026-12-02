@@ -222,14 +222,8 @@ String InputEvent::inputType() const {
 
 StaticRangeVector InputEvent::getTargetRanges() const {
   StaticRangeVector static_ranges;
-  for (const auto& range : ranges_) {
-    if ((Retarget(DynamicTo<Element>(range->startContainer())) != range->startContainer() ||
-         Retarget(DynamicTo<Element>(range->endContainer())) != range->endContainer()) &&
-        RuntimeEnabledFeatures::GetTargetRangesRetargetingEnabled()) {
-      continue;
-    }
+  for (const auto& range : ranges_)
     static_ranges.push_back(StaticRange::Create(range));
-  }
   return static_ranges;
 }
 

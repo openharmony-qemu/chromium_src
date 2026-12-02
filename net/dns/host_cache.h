@@ -76,7 +76,13 @@ class NET_EXPORT HostCache {
         HostResolverFlags host_resolver_flags,
         HostResolverSource host_resolver_source,
         const NetworkAnonymizationKey& network_anonymization_key,
-        handles::NetworkHandle target_network);
+        handles::NetworkHandle target_network
+#if BUILDFLAG(ARKWEB_CUSTOM_DNS)
+        ,
+        bool secure = false,
+        bool external_added = false
+#endif
+        );
     Key();
     Key(const Key& key);
     Key(Key&& key);

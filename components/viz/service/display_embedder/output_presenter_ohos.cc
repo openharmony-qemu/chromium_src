@@ -430,7 +430,6 @@ void OutputPresenterOHOS::InitializeCapabilities(
   // We expect origin of buffers is at top left.
   capabilities->output_surface_origin = gfx::SurfaceOrigin::kTopLeft;
   capabilities->supports_post_sub_buffer = true;
-  capabilities->supports_surfaceless = true;
   capabilities->needs_background_image = false;
   capabilities->supports_non_backed_solid_color_overlays = true;
   capabilities->orientation_mode = OutputSurface::OrientationMode::kHardware;

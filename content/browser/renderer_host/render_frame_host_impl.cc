@@ -14354,7 +14354,13 @@ RenderFrameHostImpl::CreateURLLoaderFactoryParamsForMainWorld(
       config.trust_token_issuance_policy(),
       config.trust_token_redemption_policy(), config.cookie_setting_overrides(),
       config.network_restrictions_id(),
-      config.renderer_accessible_http_cache_write_enabled(), debug_tag);
+      config.renderer_accessible_http_cache_write_enabled(), debug_tag
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+      ,
+      config.main_url(),
+      config.addr_web_handle()
+#endif
+      );
 }
 
 bool RenderFrameHostImpl::CreateNetworkServiceDefaultFactoryAndObserve(

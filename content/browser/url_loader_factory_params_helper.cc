@@ -85,7 +85,13 @@ network::mojom::URLLoaderFactoryParamsPtr CreateParams(
     bool renderer_accessible_http_cache_write_enabled,
     const base::UnguessableToken& network_restrictions_id,
     bool has_effective_top_frame_for_storage_partitioning,
-    bool is_outermost_main_frame = false) {
+    bool is_outermost_main_frame = false
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    ,
+    const GURL& main_url = GURL(),
+    uint64_t addr_web_handle = 0
+#endif
+    ) {
   CHECK(process, base::NotFatalUntil::M159);
 
   network::mojom::URLLoaderFactoryParamsPtr params =
@@ -202,7 +208,13 @@ URLLoaderFactoryParamsHelper::CreateForFrame(
     net::CookieSettingOverrides cookie_setting_overrides,
     const base::UnguessableToken& network_restrictions_id,
     bool renderer_accessible_http_cache_write_enabled,
-    std::string_view debug_tag) {
+    std::string_view debug_tag
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+    ,
+    const GURL& main_url,
+    uint64_t addr_web_handle
+#endif
+    ) {
   const bool has_effective_top_frame_for_storage_partitioning =
       GetContentClient()->browser()->GetEffectiveTopFrameForPartitioning(
           frame) != nullptr;
@@ -228,7 +240,13 @@ URLLoaderFactoryParamsHelper::CreateForFrame(
       /*is_for_service_worker=*/false,
       renderer_accessible_http_cache_write_enabled, network_restrictions_id,
       has_effective_top_frame_for_storage_partitioning,
-      frame->IsOutermostMainFrame());
+      frame->IsOutermostMainFrame()
+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
+      ,
+      main_url,
+      addr_web_handle
+#endif
+      );
 }
 
 // static

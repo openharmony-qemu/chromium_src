@@ -55,25 +55,6 @@ diff a/content/browser/renderer_host/render_frame_host_impl.cc b/content/browser
  void RenderFrameHostImpl::MaybeSendFencedFrameAutomaticReportingBeacon(
      NavigationRequest& navigation_request,
      blink::mojom::AutomaticBeaconType event_type) {
-@@ -13769,11 +13985,17 @@ RenderFrameHostImpl::CreateURLLoaderFactoryParamsForMainWorld(
-       this, config.origin(), config.isolation_info(),
-       config.GetClientSecurityState(), config.GetCoepReporter(),
-       config.GetDipReporter(), GetProcess(),
-       config.trust_token_issuance_policy(),
-       config.trust_token_redemption_policy(), config.cookie_setting_overrides(),
--      config.network_restrictions_id(), debug_tag);
-+      config.network_restrictions_id(), debug_tag
-+#if BUILDFLAG(ARKWEB_PRP_PRELOAD)
-+      ,
-+      config.main_url(),
-+      config.addr_web_handle()
-+#endif
-+      );
- }
- 
- bool RenderFrameHostImpl::CreateNetworkServiceDefaultFactoryAndObserve(
-     network::mojom::URLLoaderFactoryParamsPtr params,
-     ukm::SourceIdObj ukm_source_id,
 @@ -16635,20 +16874,31 @@ void RenderFrameHostImpl::SendCommitFailedNavigation(
          GetSiteInstance()->browsing_instance_token();
    }
